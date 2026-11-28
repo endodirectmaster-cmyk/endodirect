@@ -17,7 +17,7 @@ A planilha de questões próprias (`origem: endodirect_questoes.csv`) trouxe có
 Tireoide 63, Diabetes 62, Obesidade 48, Pediátrica 23, Básica 22, Adrenal 11, Lípides 9, Masculina 6, Feminina 6. Quem tem só o plano vê só a cópia
 (o TEEM é exclusivo do EndoTEEM); quem tem o EndoTEEM vê as duas. Proposta: para quem tem o EndoTEEM, esconder a cópia quando a original
 TEEM está no pool (sem apagar nada). Decisão comercial à parte: se o conteúdo TEEM deve ficar só com o EndoTEEM.
-- Também aguarda: mover as 26 de anabolizantes da Masculina para o Esporte ("Anabolizantes e doping") e mover as 8 questões do tema "Andrologia" (área antiga "Endocrinologia Feminina e Andrologia") para Endocrinologia Masculina.
+- **AUTORIZADO pelo professor (28/11, "autorizado"), a fazer na próxima janela:** mover as 26 de anabolizantes da Masculina para o Esporte ("Anabolizantes e doping", area "Endocrinologia do Esporte") e mover as 8 questões do tema "Andrologia" (área antiga "Endocrinologia Feminina e Andrologia") para Endocrinologia Masculina.
 - Calculadora de risco CV × SBC Risco (sbcrisco.cardiol.br): bate em tudo; só no DM a SBC usa "LDL-c ≥ 190" e a T4.8 da diretriz "> 190" (nós) — perguntado ao professor.
 
 ## 💽 Disco do Supabase: cópias antigas podadas (28/11, FEITO com o "pode" do professor)
