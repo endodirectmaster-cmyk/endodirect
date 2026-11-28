@@ -636,7 +636,7 @@ dado ausente **nunca rebaixa**, vira pendência ("pode subir para…"). Regras c
 da diretriz (T4.1–T4.8, T5.1, §4.8, §4.9 e a recomendação da diálise): extremo (T4.2: ≥ 2 eventos
 maiores, ou 1 + ≥ 2 condições, entre elas evento agudo < 2 anos; SCA < 12 meses já preenche
 essa condição), muito alto (doença aterosclerótica clínica, obstrução ≥ 50%, CAC > 300, HF com
-CAC > 100, DM com EMAR ou ≥ 3 EAR, incluindo CT > 310 ou LDL-c > 190), alto (PREVENT ≥ 20%,
+CAC > 100, DM com EMAR ou ≥ 3 EAR, incluindo CT > 310 ou LDL-c ≥ 190 — professor, 28/11: "≥ 190 é o correto", como a SBC Risco; a T4.8 publicada escreve "> 190"), alto (PREVENT ≥ 20%,
 intermediário + agravante, placa < 50%, CAC > 100 ou p > 75, AAA, LDL-c ≥ 190, Lp(a) > 180 mg/dL
 ou > 390 nmol/L, DM2 ≥ 50 H / ≥ 56 M, DM com 1–2 EAR, ≥ 80 anos), intermediário e baixo. O
 PREVENT só categoriza de 30 a 79 anos e sem DM (o DM tem estratificação própria, T4.5–T4.8). A

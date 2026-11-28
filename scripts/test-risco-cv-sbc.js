@@ -321,9 +321,15 @@ for (const [id, d, k, mot, fonte] of OURO) {
   ok(sob.k === 'baixo' && sob.pendencias.some((p) => p.sobe === 'alto' && /Em uso de hipolipemiante, o LDL-c do laudo é sob tratamento: se o LDL-c antes do tratamento era de 190 ou mais, a categoria é alto \(§4\.1\)/.test(p.t)),
     '(2) LDL-c de 120 sob estatina não prova nada: pendência do LDL-c de antes do tratamento (E-19)');
   ok(E({ sexo: 'M', idade: 50, prevent: 3, ldl: 120, trat: { estatina: null } }).pendencias.some((p) => /^Uso de estatina não informado: se o LDL-c antes do tratamento/.test(p.t))
-    && E({ sexo: 'M', idade: 45, dm: 'DM2', dmDuracao: 2, ldl: 120, trat: { estatina: 'sim' } }).pendencias.some((p) => p.sobe === 'muitoalto' && /passava de 190, no diabetes a categoria é muito alto \(T4\.8\)/.test(p.t)),
-    '(2) estatina em branco, e estatina no diabetes (> 190 é muito alto): a pendência diz o corte certo');
+    && E({ sexo: 'M', idade: 45, dm: 'DM2', dmDuracao: 2, ldl: 120, trat: { estatina: 'sim' } }).pendencias.some((p) => p.sobe === 'muitoalto' && /era de 190 ou mais, no diabetes a categoria é muito alto \(T4\.8\)/.test(p.t)),
+    '(2) estatina em branco, e estatina no diabetes (≥ 190 é muito alto): a pendência diz o corte certo');
   ok(E({ sexo: 'M', idade: 50, prevent: 3, ldl: 120, ldlBasal: 175, trat: { estatina: 'alta' } }).k === 'intermediario', '(2) com o basal informado, é ele que decide 160–189');
+  // Professor, 28/11/2026: "LDL maior ou igual a 190 é o correto" (como a SBC Risco). No DM2, 190 exatos já é muito alto; 189, não.
+  ok(E({ sexo: 'M', idade: 45, dm: 'DM2', dmDuracao: 5, tfge: 75, rac: 10, ldl: 190, nac: 'ausente', retino: 'ausente', ag: { hfam: false, sm: false } }).k === 'muitoalto'
+    && /hipercolesterolemia grave \(LDL-c de 190 mg\/dL; CT > 310 ou LDL-c ≥ 190\)/.test(E({ sexo: 'M', idade: 45, dm: 'DM2', dmDuracao: 5, tfge: 75, rac: 10, ldl: 190 }).motivo),
+    '(2) DM2 com LDL-c de 190 exatos é muito alto (≥ 190, SBC Risco)');
+  ok(E({ sexo: 'M', idade: 45, dm: 'DM2', dmDuracao: 5, tfge: 75, rac: 10, ldl: 189, nac: 'ausente', retino: 'ausente', ag: { hfam: false, sm: false } }).k !== 'muitoalto',
+    '(2) DM2 com LDL-c de 189 não é muito alto pela hipercolesterolemia grave');
   // < 18: fora do escopo (§4.10).
   const ped = E({ sexo: 'F', idade: 15, prevent: 1 });
   ok(ped.k === null && ped.fora && /Tabela 4\.9/.test(ped.motivo), '(2) < 18 anos: fora do escopo, com a tabela pediátrica (§4.10)');
@@ -355,7 +361,7 @@ for (const [id, d, k, mot, fonte] of OURO) {
   const m2a = E({ sexo: 'M', idade: 50, prevent: 3, ldl: 200, ldlBasal: 150, trat: { estatina: 'alta' } });
   const m2b = E({ sexo: 'M', idade: 45, dm: 'DM2', dmDuracao: 2, ldl: 200, ldlBasal: 180, trat: { estatina: 'moderada' } });
   ok(m2a.k === 'alto' && /LDL-c ≥ 190/.test(m2a.motivo) && m2a.alertas.some((a) => /LDL-c sem tratamento informado \(150 mg\/dL\) abaixo do LDL-c atual \(200\)/.test(a)), '(2) ⚠️ M2: EAI com LDL-c 200 e "basal" 150 é ALTO (≥ 190), não baixo — e avisa: ' + m2a.k);
-  ok(m2b.k === 'muitoalto' && /hipercolesterolemia grave \(LDL-c de 200/.test(m2b.motivo), '(2) ⚠️ M2: DM2 com LDL-c 200 sob estatina e "basal" 180 é MUITO ALTO (LDL-c > 190, T4.8): ' + m2b.k);
+  ok(m2b.k === 'muitoalto' && /hipercolesterolemia grave \(LDL-c de 200/.test(m2b.motivo), '(2) ⚠️ M2: DM2 com LDL-c 200 sob estatina e "basal" 180 é MUITO ALTO (LDL-c ≥ 190, T4.8): ' + m2b.k);
   ok(E({ sexo: 'M', idade: 50, prevent: 3, ldl: 170, ldlBasal: 120, trat: { estatina: 'nao' } }).k === 'intermediario', '(2) M2: sem tratamento, duas dosagens — vale a maior para 160–189');
   const m2c = E({ sexo: 'M', idade: 50, prevent: 3, ldl: 150, ldlBasal: 120, trat: { estatina: 'alta' } });
   ok(m2c.k === 'baixo' && m2c.pendencias.some((x) => x.sobe === 'alto' && /sem tratamento informado abaixo do atual/.test(x.t)), '(2) M2: basal contraditório abaixo de 190: o verdadeiro pode passar de 190 — pendência');
