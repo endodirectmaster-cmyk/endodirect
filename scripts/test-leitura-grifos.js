@@ -140,11 +140,14 @@ ok(/:root mark\.grifo\.g-sub,:root\[data-theme\] mark\.grifo\.g-sub\{background:
   '🧨 CSS: cores via --gc (o tema escuro não pode forçar o amarelo) e o sublinhado sem fundo');
 // 8) O 🖍 AO LADO DA ESTRELA (27/11/2026): avisa que dá para grifar, sem depender de o aluno selecionar por acaso
 const card2 = corpo('dirCardHTML');
-ok(/var _grifoBtn=\(refFormat==='resumo'\)\?'<button type="button" class="grifo-dica-btn" data-grifo-dica aria-pressed="'\+\(grifoAuto\?'true':'false'\)\+'" title="Grifo contínuo: ligar ou desligar" aria-label="Grifo contínuo: ligar ou desligar">'\+grifoIco\(\)\+'<\/button>':'';/.test(card2)
-  && /'<span class="dir-card-acoes">'\+_grifoBtn\+favStarHTML\('resumo',d\)\+'<\/span>'/.test(card2), '🧨 o 🖍 tem de ficar ao lado da estrela no texto do capítulo (Resumos e Diretrizes)');
+// 28/11/2026: o 🖍 e a estrela foram para a barra presa no topo do capítulo (professor: "deixar [...] a barra de cima
+// fixa de fazer o grife [...] Se o aluno estiver rolando para baixo o capítulo, o grife desaparece").
+ok(/var _grifoTopo=\(refFormat==='resumo'&&refTemaSel\)\?grifoTopoHTML\(d\):'';/.test(card2)
+  && /\(_grifoTopo\|\|'<span class="dir-card-acoes">'\+favStarHTML\('resumo',d\)\+'<\/span>'\)/.test(card2), '🧨 o capítulo em texto tem de abrir com a barra fixa de grifos (e a estrela continua nos outros formatos)');
+ok(/\.grifo-topo\{position:sticky;top:env\(safe-area-inset-top,0px\);z-index:6;/.test(html), '🧨 a barra do topo tem de ficar presa ao rolar o capítulo (position:sticky)');
 // O ícone é desenho na cor do texto (no Windows o emoji 🖍 saía preto na tela escura, 27/11/2026).
 ok(/stroke="currentColor"/.test(corpo('grifoIco')) && !/🖍/.test(corpo('grifoIco')), '🧨 o ícone do marca-texto tem de usar a cor do texto (currentColor), não o emoji');
-ok(/\.grifo-dica-btn\{[^}]*color:var\(--t2\)/.test(html), '🧨 o botão do marca-texto precisa de cor própria (botão não herda a cor do texto e ficava preto na tela escura)');
+ok(/\.grifo-topo-btn\{[^}]*color:var\(--tx\)/.test(html), '🧨 o botão do marca-texto precisa de cor própria (botão não herda a cor do texto e ficava preto na tela escura)');
 // 9) GRIFO CONTÍNUO (27/11/2026, professor: "dá para deixar um modo de automaticamente, ao selecionar determinado
 // trecho da frase, já fazer o grifo"): o 🖍 liga e desliga; ligado, selecionar já grifa, sem tocar na cor.
 ok(/var gd=e\.target&&e\.target\.closest\?e\.target\.closest\('\[data-grifo-dica\]'\):null;\s*if\(gd\)\{grifoAutoLiga\(!grifoAuto\);return;\}/.test(corpo('grifosInit')), '🧨 o 🖍 do cartão liga e desliga o grifo contínuo');
@@ -155,7 +158,7 @@ ok(/Grifo contínuo ligado: selecione um trecho e ele é grifado na hora/.test(c
 ok(/\.grifo-dica-btn\[aria-pressed="true"\]\{/.test(html), 'o 🖍 aceso mostra que o grifo contínuo está ligado');
 vm.runInContext(html.match(/var grifoAuto=false,grifoAutoT=null,grifoPonteiro=false;/)[0], ctx);
 vm.runInContext('function lsGet(k){return __salvo.ls[k];}', ctx);
-['grifoPref', 'grifoPrefSalva', 'grifoBarraPinta', 'grifoBarra', 'grifoAutoLiga', 'grifoAutoCria', 'grifoAjustaPalavras', 'grifoSelecao', 'grifoCria'].forEach((n) => vm.runInContext(corpo(n), ctx));
+['grifoPref', 'grifoPrefSalva', 'grifoBarraPinta', 'grifoBarra', 'grifoAutoLiga', 'grifoAutoCria', 'grifoAjustaPalavras', 'grifoSelecao', 'grifoCria', 'grifoBarraSolta', 'grifoBarraPosiciona', 'grifoTopoPinta', 'grifoTopoHTML', 'grifoCardModal', 'grifoIco'].forEach((n) => vm.runInContext(corpo(n), ctx));
 const card3 = doc.createElement('div'); card3.className = 'dir-card';
 card3.innerHTML = '<button type="button" data-grifo-dica aria-pressed="false"></button><div class="dir-texto"><p>Selênio melhora a orbitopatia leve de Graves.</p></div>';
 doc.getElementById('resu-body').appendChild(card3);
@@ -194,6 +197,30 @@ run('grifoAutoLiga(false)');
 ok(!barraAuto.classList.contains('auto') && !barraAuto.classList.contains('on') && card3.querySelector('[data-grifo-dica]').getAttribute('aria-pressed') === 'false', 'desligar fecha a barra e apaga o 🖍');
 seleciona('Selênio'); run('grifoSelecao()');
 ok(run('grifoAutoT') === null || run('DB.grifos.length') === 2, 'desligado de novo, volta ao jeito de antes');
+// 10) MENU JUNTO DO TRECHO E 🃏 (28/11/2026): sem o grifo contínuo, a barra aparece colada na frase selecionada
+// (professor: "ao selecionar uma determinada frase, aparecer a opção de grifar"), e o 🃏 vira flashcard.
+run('Range.prototype.getBoundingClientRect=function(){return {left:200,top:300,right:420,bottom:320,width:220,height:20};};window.matchMedia=function(){return {matches:false};};');
+seleciona('orbitopatia'); run('grifoSelecao()');
+const bFlut = doc.getElementById('grifo-barra');
+ok(bFlut.classList.contains('on') && bFlut.classList.contains('flutua') && /px$/.test(bFlut.style.top) && parseInt(bFlut.style.top, 10) < 300,
+  '🧨 no mouse, a barra da seleção aparece logo ACIMA do trecho, não no rodapé: ' + bFlut.className + ' top=' + bFlut.style.top);
+run('window.matchMedia=function(){return {matches:true};};'); seleciona('Graves'); run('grifoSelecao()');
+ok(parseInt(bFlut.style.top, 10) > 320, '🧨 no toque, a barra vai ABAIXO do trecho (em cima fica o menu do celular): top=' + bFlut.style.top);
+ok(bFlut.querySelector('[data-grifar="card"]'), '🧨 a barra da seleção tem o 🃏 (criar flashcard com o trecho)');
+run('DB.fc=[];function canonSub(x){return x;}grifoCardModal(grifoSel)');
+const mCard = doc.getElementById('grifo-modal');
+ok(mCard && mCard.style.display === 'flex' && mCard.querySelector('#grifo-card-b').value === 'Graves', 'o 🃏 abre a janela com o trecho no verso');
+mCard.querySelector('#grifo-card-f').value = 'Doença associada à orbitopatia?'; mCard.querySelector('[data-grifo-card-salva]').click();
+ok(run('DB.fc.length') === 1 && run('DB.fc[0].front') === 'Doença associada à orbitopatia?' && run('DB.fc[0].back') === 'Graves' && run('DB.fc[0].cat') === 'Tireoide',
+  '🧨 salvar cria o card no baralho do aluno, na subespecialidade do capítulo: ' + run('JSON.stringify(DB.fc)'));
+run('grifoAutoLiga(true)');
+ok(!bFlut.classList.contains('flutua') && bFlut.style.top === '', 'ligar o grifo contínuo devolve a barra ao rodapé, com a explicação');
+run('grifoAutoLiga(false)');
+// barra do topo: cores, sublinhar, meus grifos, voltar ao início e a estrela
+run('function favStarHTML(){return "<button class=\\"fav-star\\"></button>";}');
+const topo = run('grifoTopoHTML({tema:"Hipotireoidismo",sub:"Tireoide"})');
+ok(/class="grifo-topo"/.test(topo) && (topo.match(/data-grifo-cor=/g) || []).length === 5 && /data-grifo-dica/.test(topo) && /data-grifo-sub/.test(topo)
+  && /data-grifos-ver/.test(topo) && /data-grifo-topo-subir/.test(topo) && /fav-star/.test(topo), '🧨 a barra do topo traz 🖍, as 5 cores, sublinhar, meus grifos, voltar ao início e a estrela: ' + topo.slice(0, 200));
 card3.remove();
 run('DB.grifos=[]');
 ok(run('grifosNotasItemHTML()') === '', 'sem grifos, nada na lista de Notas');

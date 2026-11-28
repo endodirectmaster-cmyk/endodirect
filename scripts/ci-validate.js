@@ -2607,10 +2607,20 @@ try {
 // e "paciente obeso [...] trocar para paciente com obesidade".
 try {
   execFileSync(process.execPath, [path.join('scripts', 'test-linguagem-pessoa.js')], { stdio: 'pipe' });
-  ok('Linguagem: sem "diabético"/"obeso" para a pessoa no texto das telas');
+  ok('Linguagem: sem "diabético"/"obeso" para a pessoa no texto das telas e na base de referência da IA');
 } catch (e) {
   const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
   fail('regressão da linguagem centrada na pessoa (index.html) falhou:\n' + out);
+}
+
+// CÓPIA ENDODIRECT DE QUESTÃO DO TEEM (28/11/2026). Professor: "Pode deixar conforme você sugeriu" (para quem tem o
+// EndoTEEM, a cópia sai do Banco quando a original TEEM está nele; nada é apagado).
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-copia-teem.js')], { stdio: 'pipe' });
+  ok('Banco: cópia ENDODIRECT de questão do TEEM some para quem tem o EndoTEEM');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão da cópia do TEEM no Banco (index.html) falhou:\n' + out);
 }
 
 // CÓDIGO DA QUESTÃO SÓ NO PAINEL DO PROFESSOR (28/11/2026). Professor: "Retirar o código da questão do painel dos

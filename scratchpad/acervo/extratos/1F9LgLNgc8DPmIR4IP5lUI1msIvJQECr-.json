@@ -5,7 +5,7 @@
  "area": "Lípides",
  "tipo": "diretriz",
  "ano": 2025,
- "conflito": "O NÚCLEO E ESTA FONTE CONCORDAM NAS METAS — não sobrescreva o que já está certo. O núcleo carrega esta mesma diretriz com as metas de LDL-c por categoria (extremo <40, muito alto <50, alto <70, intermediário <100, baixo <115) e elas batem com a Tabela 5.1. O que esta fonte ACRESCENTA e o núcleo não tem: (1) ⚠️ DRC EM DIÁLISE sem doença cardiovascular estabelecida — recomenda-se CONTRA iniciar estatina (recomendação FORTE, evidência ALTA); é contraintuitivo e contraria o reflexo de estatinizar todo renal crônico. (2) TETOS DE DOSE COM IMUNOSSUPRESSOR (ciclosporina, tacrolimus, everolimus, sirolimus) e com antirretroviral, dose a dose. (3) GESTAÇÃO: quando parar e quando reiniciar cada hipolipemiante. (4) PEDIATRIA com idades-gatilho por fármaco. (5) FITOSTERÓIS: a diretriz brasileira FREIA a recomendação europeia, citando evidência genética de potencial efeito aterogênico. (6) Gatilho prático que falta no núcleo: em risco baixo e intermediário, inicia-se ou intensifica-se fármaco quando LDL-c ou não-HDL-c está persistentemente ≥30 mg/dL acima da meta. ⚠️ REGISTRO, NÃO RESOLUÇÃO: o núcleo também carrega o ADA Standards of Care 2026, que fixa LDL <55 mg/dL no diabético com doença aterosclerótica estabelecida, enquanto esta diretriz fixa <50 para o muito alto risco. São duas diretrizes vigentes com números próximos e diferentes — ao ensinar, cite a fonte junto do número, nunca um número único. ⚠️ SEGUNDO REGISTRO, ACHADO NA AUDITORIA DE 08/08/2026 — o núcleo carrega uma TERCEIRA entrada de metas de LDL, a da SBD ('Dislipidemia no DM (SBD)'), que junta baixo e intermediário numa faixa só ('intermediário/baixo <100 mg/dL') e não tem a categoria de risco extremo. Esta diretriz separa: intermediário < 100 e BAIXO < 115. Então, para o paciente de BAIXO risco, o número do núcleo (SBD) e o desta fonte (SBC) DIVERGEM — 100 contra 115. Também aqui: registro, não resolução; cite a fonte junto do número.",
+ "conflito": "O NÚCLEO E ESTA FONTE CONCORDAM NAS METAS — não sobrescreva o que já está certo. O núcleo carrega esta mesma diretriz com as metas de LDL-c por categoria (extremo <40, muito alto <50, alto <70, intermediário <100, baixo <115) e elas batem com a Tabela 5.1. O que esta fonte ACRESCENTA e o núcleo não tem: (1) ⚠️ DRC EM DIÁLISE sem doença cardiovascular estabelecida — recomenda-se CONTRA iniciar estatina (recomendação FORTE, evidência ALTA); é contraintuitivo e contraria o reflexo de estatinizar todo renal crônico. (2) TETOS DE DOSE COM IMUNOSSUPRESSOR (ciclosporina, tacrolimus, everolimus, sirolimus) e com antirretroviral, dose a dose. (3) GESTAÇÃO: quando parar e quando reiniciar cada hipolipemiante. (4) PEDIATRIA com idades-gatilho por fármaco. (5) FITOSTERÓIS: a diretriz brasileira FREIA a recomendação europeia, citando evidência genética de potencial efeito aterogênico. (6) Gatilho prático que falta no núcleo: em risco baixo e intermediário, inicia-se ou intensifica-se fármaco quando LDL-c ou não-HDL-c está persistentemente ≥30 mg/dL acima da meta. ⚠️ REGISTRO, NÃO RESOLUÇÃO: o núcleo também carrega o ADA Standards of Care 2026, que fixa LDL <55 mg/dL na pessoa com diabetes e doença aterosclerótica estabelecida, enquanto esta diretriz fixa <50 para o muito alto risco. São duas diretrizes vigentes com números próximos e diferentes — ao ensinar, cite a fonte junto do número, nunca um número único. ⚠️ SEGUNDO REGISTRO, ACHADO NA AUDITORIA DE 08/08/2026 — o núcleo carrega uma TERCEIRA entrada de metas de LDL, a da SBD ('Dislipidemia no DM (SBD)'), que junta baixo e intermediário numa faixa só ('intermediário/baixo <100 mg/dL') e não tem a categoria de risco extremo. Esta diretriz separa: intermediário < 100 e BAIXO < 115. Então, para o paciente de BAIXO risco, o número do núcleo (SBD) e o desta fonte (SBC) DIVERGEM — 100 contra 115. Também aqui: registro, não resolução; cite a fonte junto do número.",
  "conflito_direcao": "lacuna",
  "nucleo_citado": [
   "muito alto <50, alto <70, intermediário/baixo <100 mg/dL",
@@ -560,7 +560,7 @@
    "cit_sha": "9c9e666c5c7ed50d"
   },
   {
-   "afirmacao": "O escore de cálcio coronário zero (CAC = 0) é forte marcador negativo de risco, com baixa taxa de eventos e de mortalidade em 10 anos — inclusive em idosos e em pessoas com múltiplos fatores de risco; esse valor protetor é menos evidente em diabéticos, tabagistas e com história familiar de aterosclerose prematura.",
+   "afirmacao": "O escore de cálcio coronário zero (CAC = 0) é forte marcador negativo de risco, com baixa taxa de eventos e de mortalidade em 10 anos — inclusive em idosos e em pessoas com múltiplos fatores de risco; esse valor protetor é menos evidente em pessoas com diabetes, tabagistas e com história familiar de aterosclerose prematura.",
    "secao": "4.5.1. Escore de Cálcio Coronário",
    "cit": [
     [
@@ -1557,7 +1557,7 @@
    "cit_sha": "612133499f5946c9"
   },
   {
-   "afirmacao": "No IMPROVE-IT, 18.144 pacientes com síndrome coronariana aguda foram randomizados para sinvastatina isolada ou com ezetimiba e seguidos por mediana de 6 anos: a combinação reduziu significativamente eventos cardiovasculares maiores (hazard ratio 0,936; IC95% 0,89-0,99; p = 0,016), proporcionalmente à redução adicional de LDL-c de cerca de 17 mg/dL, com benefício mais pronunciado em diabéticos e idosos.",
+   "afirmacao": "No IMPROVE-IT, 18.144 pacientes com síndrome coronariana aguda foram randomizados para sinvastatina isolada ou com ezetimiba e seguidos por mediana de 6 anos: a combinação reduziu significativamente eventos cardiovasculares maiores (hazard ratio 0,936; IC95% 0,89-0,99; p = 0,016), proporcionalmente à redução adicional de LDL-c de cerca de 17 mg/dL, com benefício mais pronunciado em pessoas com diabetes e em idosos.",
    "secao": "7.2. Ezetimiba",
    "cit": [
     [
@@ -3624,7 +3624,7 @@
    "cit_sha": "621cff59fe7fc80e"
   },
   {
-   "afirmacao": "Em pacientes DIABÉTICOS, a dose de 4 g/dia de ICOSAPENTA ETILA reduziu significativamente os eventos cardiovasculares, sendo considerada eficaz, mas com recomendação de MONITORAMENTO pelos efeitos ANTIPLAQUETÁRIOS do suplemento.",
+   "afirmacao": "Em pacientes COM DIABETES, a dose de 4 g/dia de ICOSAPENTA ETILA reduziu significativamente os eventos cardiovasculares, sendo considerada eficaz, mas com recomendação de MONITORAMENTO pelos efeitos ANTIPLAQUETÁRIOS do suplemento.",
    "secao": "9.3.3. Tratamento Medicamentoso no diabetes",
    "cit": [
     [
@@ -5298,7 +5298,7 @@
    "cit_sha": "f953d5e14ab87f1f"
   },
   {
-   "afirmacao": "Mesmo em NÃO DIABÉTICOS, o agonista de GLP-1 em dose elevada (SEMAGLUTIDA 2,4 mg) demonstrou redução dos triglicérides e do risco cardiovascular em pacientes com doença cardiovascular estabelecida e sobrepeso ou obesidade.",
+   "afirmacao": "Mesmo em pessoas SEM DIABETES, o agonista de GLP-1 em dose elevada (SEMAGLUTIDA 2,4 mg) demonstrou redução dos triglicérides e do risco cardiovascular em pacientes com doença cardiovascular estabelecida e sobrepeso ou obesidade.",
    "secao": "5.5. Triglicérides",
    "cit": [
     [
@@ -5706,7 +5706,7 @@
    "cit_sha": "9563800c149ba5b4"
   },
   {
-   "afirmacao": "O estudo PROMINENT avaliou PEMAFIBRATO em 10.497 pacientes diabéticos com triglicérides entre 200 e 499 mg/dL e HDL-c ≤ 40 mg/dL (mais de 95% em uso de estatina) e NÃO demonstrou redução significativa dos eventos cardiovasculares em comparação com placebo.",
+   "afirmacao": "O estudo PROMINENT avaliou PEMAFIBRATO em 10.497 pacientes com diabetes, triglicérides entre 200 e 499 mg/dL e HDL-c ≤ 40 mg/dL (mais de 95% em uso de estatina) e NÃO demonstrou redução significativa dos eventos cardiovasculares em comparação com placebo.",
    "secao": "7.7. Fibratos",
    "cit": [
     [
@@ -5754,7 +5754,7 @@
    "cit_sha": "db47dddb78c09b9e"
   },
   {
-   "afirmacao": "O estudo ACCORD comparou FENOFIBRATO com placebo em diabéticos dislipidêmicos JÁ EM USO DE SINVASTATINA e NÃO houve redução de eventos cardiovasculares fatais, infarto do miocárdio ou AVC — o resultado principal foi NEGATIVO. Só numa SUBANÁLISE de 941 pacientes com hipertrigliceridemia (TG ≥ 204 mg/dL) e HDL-c baixo (< 35 mg/dL) houve redução de eventos com o fibrato; outros estudos mostraram benefício especificamente nesse subgrupo de TG alto com HDL-c baixo, mas ainda seria necessário um ensaio randomizado dedicado a essa população — ensaio que veio a ser o PROMINENT, também negativo. Portanto, esta subanálise NÃO autoriza usar fibrato para reduzir risco cardiovascular em quem já está em estatina.",
+   "afirmacao": "O estudo ACCORD comparou FENOFIBRATO com placebo em pessoas com diabetes e dislipidemia JÁ EM USO DE SINVASTATINA e NÃO houve redução de eventos cardiovasculares fatais, infarto do miocárdio ou AVC — o resultado principal foi NEGATIVO. Só numa SUBANÁLISE de 941 pacientes com hipertrigliceridemia (TG ≥ 204 mg/dL) e HDL-c baixo (< 35 mg/dL) houve redução de eventos com o fibrato; outros estudos mostraram benefício especificamente nesse subgrupo de TG alto com HDL-c baixo, mas ainda seria necessário um ensaio randomizado dedicado a essa população — ensaio que veio a ser o PROMINENT, também negativo. Portanto, esta subanálise NÃO autoriza usar fibrato para reduzir risco cardiovascular em quem já está em estatina.",
    "secao": "7.7. Fibratos",
    "cit": [
     [

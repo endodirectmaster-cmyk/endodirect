@@ -2190,6 +2190,22 @@ html[data-theme="light"] .rec-forte{color:#047857}html[data-theme="light"] .rec-
 .grifo-estilo .grifo-modo{border:1px solid var(--bd2);background:var(--s2);color:var(--tx);border-radius:999px;font:inherit;font-size:.78rem;font-weight:600;padding:.4rem .75rem;cursor:pointer}
 .grifo-estilo .grifo-modo[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
 @media(max-width:400px){.grifo-barra{gap:4px;padding:5px}.grifo-barra .grifo-cor{width:26px;height:26px;min-width:26px}.grifo-barra .grifo-modo{min-width:34px;padding:.45rem .55rem}}
+/* Barra fixa do capítulo e menu junto do trecho selecionado (professor, 28/11/2026, com prints do Bookshelf: "deixar
+   [...] a barra de cima fixa de fazer o grife [...] Se o aluno estiver rolando para baixo o capítulo, o grife desaparece"
+   e "ao selecionar uma determinada frase, aparecer a opção de grifar"). */
+.grifo-topo{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;display:flex;align-items:center;gap:.35rem .5rem;flex-wrap:wrap;margin:0 0 .75rem;padding:.4rem .55rem;background:var(--surface);border:1px solid var(--bd);border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.grifo-topo .grifo-cores{padding:0;gap:5px}
+.grifo-topo .grifo-cor{width:24px;height:24px;min-width:24px;padding:0;border-radius:999px;border:2px solid var(--bd2);cursor:pointer;background:rgb(var(--gc))}
+.grifo-topo .grifo-cor[aria-pressed="true"]{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--tx)}
+.grifo-topo-btn{display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--bd2);background:var(--s2);color:var(--tx);border-radius:999px;font:inherit;font-size:.76rem;font-weight:600;line-height:1.2;padding:.32rem .65rem;cursor:pointer;white-space:nowrap}
+.grifo-topo-btn:hover{border-color:var(--t3)}
+.grifo-topo-btn:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.grifo-topo-btn[data-grifo-dica][aria-pressed="true"]{background:rgba(250,204,21,.28);border-color:rgba(250,204,21,.8)}
+.grifo-topo-btn[data-grifo-sub][aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.grifo-topo-esp{flex:1}
+@media(max-width:560px){.grifo-topo-rot{display:none}.grifo-topo{gap:.3rem}}
+.grifo-barra.flutua{bottom:auto;transform:none}
+.grifo-barra.auto [data-grifar="card"]{display:none}
 .grifo-modal{position:fixed;inset:0;z-index:99990;background:rgba(8,12,24,.6);display:none;align-items:flex-end;justify-content:center;padding:16px}
 .grifo-caixa{width:100%;max-width:560px;background:var(--surface,var(--s1,#fff));color:var(--tx);border:1px solid var(--bd2);border-radius:16px;padding:1rem 1.05rem calc(env(safe-area-inset-bottom,0px) + 1rem);max-height:85vh;overflow-y:auto}
 @media(min-width:700px){.grifo-modal{align-items:center}}
@@ -15224,8 +15240,29 @@ var INST_PADRAO=[];
 // quem compra o EndoTEEM). Espelha a regra do member_content no cliente, para
 // valer também no login demo (que não passa pelo member_content).
 function degHash(s){var h=0,t=String(s||'');for(var i=0;i<t.length;i++){h=((h<<5)-h+t.charCodeAt(i))|0;}return h>>>0;}
+// Cópia ENDODIRECT de questão do TEEM (28/11/2026; professor: "Pode deixar conforme você sugeriu"): 252 questões da
+// planilha própria repetem a prova do TEEM (mesmo enunciado e alternativas, comentário mais longo). Quem tem o
+// EndoTEEM já recebe a original TEEM e via as duas; para ele, a cópia sai do Banco. Nada é apagado: quem não tem o
+// EndoTEEM (o TEEM não chega) continua vendo a cópia. O painel do professor usa provasDB inteiro.
+var teemCopiaCache={ref:null,n:-1,lista:null};
+// Mesma questão = mesmo enunciado, mesmo gabarito e mesmo começo do texto da alternativa certa (a prova do TEEM às
+// vezes traz lixo do PDF no fim de uma alternativa). Se a cópia tiver gabarito diferente (corrigido), ela fica.
+function qChaveTeem(q){
+  var n=function(t){return String(t||'').toLowerCase().replace(/[^a-z0-9à-ú]/g,'');};
+  var o=(q&&q.options)||{},r=String((q&&q.answer)||'');
+  return n(q&&q.stem)+'|'+r+'|'+n(Array.isArray(o)?o['ABCDE'.indexOf(r)]:o[r]).slice(0,30);
+}
+function semCopiaTeem(lista){
+  if(!Array.isArray(lista))return [];
+  if(teemCopiaCache.ref===lista&&teemCopiaCache.n===lista.length)return teemCopiaCache.lista;
+  var teem={},tem=false;
+  lista.forEach(function(q){if(q&&String(q.inst||'')==='TEEM'){teem[qChaveTeem(q)]=1;tem=true;}});
+  var out=tem?lista.filter(function(q){return !(q&&String(q.inst||'')==='Endodirect'&&teem[qChaveTeem(q)]);}):lista;
+  teemCopiaCache={ref:lista,n:lista.length,lista:out};
+  return out;
+}
 function provasPool(){
-  if(!isDegustacao()||acessosPendentes())return provasDB;
+  if(!isDegustacao()||acessosPendentes())return semCopiaTeem(provasDB);
   var endo=provasDB.filter(function(q){return (q.inst||'')==='Endodirect';});
   endo.sort(function(a,b){return degHash((a.code||'')+'|'+(a.stem||''))-degHash((b.code||'')+'|'+(b.stem||''));});
   return endo.slice(0,50);
@@ -15279,8 +15316,8 @@ var QB_TEMAS={
  "Lípides":[["Hipertrigliceridemia","triglicer|quilomicr|pancreatite|fibrato|ômega|icosapent|lipase lipoproteica|volanesorsen|olezarsen"],["Lipoproteína(a)","lipoproteína ?\\(a\\)|lp\\(a\\)"],["Hipercolesterolemia familiar","hipercolesterolemia familiar|\\bhf\\b|dutch|xantoma|\\bldlr\\b|homozig|heterozig"],["Dislipidemias secundárias","secundári|hipotireoid|nefrótic|colestase|antirretrovir|isotretinoín"],["HDL e dislipidemias raras","\\bhdl\\b|tangier|abetalipoprot|disbetalipoprot|apo ?e|sitosterolem|\\blcat\\b|lipodistrof|wolman|lipase ácida"],["Tratamento do LDL e risco cardiovascular","estatin|ezetimib|pcsk9|inclisiran|evolocum|alirocum|bempedoic|bempedó|\\bldl|risco cardiovascular|aterosc"],["Metabolismo lipídico","metabolismo|apolipoprot|lipoproteín|colesterol|transport"]],
  "Osteometabolismo":[["Hiperparatireoidismo primário","hiperparatireoidismo primário|paratireoidectom|adenoma de paratireoide|cinacalcet|sestamibi|hiperparatireoidismo normocalcêmico"],["Hiperparatireoidismo secundário e DRC","hiperparatireoidismo (secundário|terciário)|doença renal crônica|\\bdrc\\b|diálise|calcifilax|osteodistrof"],["Hipercalcemia (outras causas)","hipercalcem|hipocalciúric|\\bhhf\\b|\\bcasr\\b|granulomat|sarcoid|pthrp|maligni"],["Hipoparatireoidismo e hipocalcemia","hipoparatireoid|hipocalcem|pseudo-?hipopara|palopegteriparat|tetania|chvostek|trousseau"],["Doença de Paget","paget"],["Doenças ósseas genéticas e raras","hipofosfatas|osteogênese imperfeita|displasia fibrosa|mccune|osteopetr|asfotase|fragilidades? óssea"],["Raquitismo, osteomalácia e fosfato","raquit|osteomalác|hipofosfatem|fgf-?23|burosumab|fosfatúric|fosfat"],["Vitamina D","vitamina d|25-?oh|colecalciferol|calcitriol"],["Osteoporose","osteoporo|fratura|densitometr|t-?score|\\bfrax\\b|bisfosfon|alendron|zoledr|denosumab|teriparat|romosozumab|abaloparat|\\btbs\\b|massa óssea|osteopenia|bariátric|doença óssea"],["Hiperparatireoidismo primário","hiperparatireoid|\\bpth\\b|paratormôn"]],
  "Endocrinologia Pediátrica":[["Diferenciação sexual (DDS)","diferenciação sexual|\\bdds\\b|genitália ambígua|ambígu|46,? ?xy|insensibilidade androgênica|5-?alfa|phalus|micropênis|sexo fetal|genitais"],["HAC, adrenal e hiperandrogenismo","hiperplasia adrenal|\\bhac\\b|21-?hidroxilase|adrenal|hirsut|acne"],["Síndromes genéticas (Turner, Prader-Willi, Noonan)","turner|prader|noonan|klinefelter|silver-?russell|williams|\\bshox\\b"],["Puberdade precoce","puberdade precoce|telarca precoce|pubarca precoce|análogo de gnrh|leuprorrel|triptorrel|precoce"],["Puberdade atrasada","puberdade atrasada|atraso puberal|retardo constitucional|hipogonadismo|kallmann|puberdade"],["Baixa estatura e GH","estatura|crescimento|deficiência de gh|somatropin|igf-?1|idade óssea|\\bgh\\b"],["Tireoide na infância","tireoid|teste do pezinho|\\btsh\\b"],["Diabetes e hipoglicemia na criança","diabetes|\\bdm1\\b|cetoacidose|hipoglicem|hiperinsulinism|hiperglicemia"],["Osteometabolismo na criança","raquit|cálcio|vitamina d|osteogênese|hipofosfat|ósse|fratura|osteometab"],["Obesidade e dislipidemia na criança","obesidade|sobrepeso|\\bimc\\b|colesterol|dislipidem"]],
- "Endocrinologia Feminina":[["Insuficiência ovariana prematura","insuficiência ovariana prematura|\\bpoi\\b|falência ovariana|pré-?mutação|fmr1"],["Síndrome dos ovários policísticos (SOP)","policístic|\\bsop\\b|\\bsomp\\b|rotterdam|ovariana metabólica"],["Menopausa e terapia hormonal","menopaus|climatér|fogach|ondas de calor|terapia hormonal|tibolona|fezolinetant|vasomotor|estetrol"],["Hirsutismo e hiperandrogenismo","hirsut|hiperandrogen|ferriman|virilizaç|tumor ovariano|androgên"],["Amenorreia","amenorr|sem menstruar|oligomenorr|ciclos? irregular|hipotalâmic|não (ter )?menstru|menarca|red-?s|disponibilidade energética"],["Contracepção e fertilidade","contracep|anticoncepcion|infertil|indução (da )?ovulação|fertilidade"],["Sexualidade","desejo sexual|libido|hipoativo|disfunção sexual"],["Fisiologia","ciclo menstrual|fisiolog|fase folicular|fase lútea|ovulação"],["Andrologia (ginecomastia e hipogonadismo masculino)","ginecomast|hipogonad|testosteron|\\bhomem\\b|masculin"]],
- "Endocrinologia Masculina":[["Abuso de esteroides anabolizantes","anabolizant|esteroides? androgênic|nandrolon|oxandrolon|fisicultur|doping"],["Ginecomastia","ginecomast"],["Klinefelter e Kallmann","klinefelter|kallmann|47,? ?xxy|anosmia"],["Infertilidade masculina","infertil|espermograma|azoosperm|oligosperm|varicocele|fertilidade"],["Disfunção erétil","disfunção erétil|ereção|sildenafil|tadalafil"],["Hipogonadismo e reposição de testosterona","hipogonad|testosteron|reposição|\\bshbg\\b|atraso puberal|finasterid"]],
+ "Endocrinologia Feminina":[["Insuficiência ovariana prematura","insuficiência ovariana prematura|\\bpoi\\b|falência ovariana|pré-?mutação|fmr1"],["Síndrome dos ovários policísticos (SOP)","policístic|\\bsop\\b|\\bsomp\\b|rotterdam|ovariana metabólica"],["Menopausa e terapia hormonal","menopaus|climatér|fogach|ondas de calor|terapia hormonal|tibolona|fezolinetant|vasomotor|estetrol"],["Hirsutismo e hiperandrogenismo","hirsut|hiperandrogen|ferriman|virilizaç|tumor ovariano|androgên"],["Amenorreia","amenorr|sem menstruar|oligomenorr|ciclos? irregular|hipotalâmic|não (ter )?menstru|menarca|red-?s|disponibilidade energética"],["Contracepção e fertilidade","contracep|anticoncepcion|infertil|indução (da )?ovulação|fertilidade"],["Sexualidade","desejo sexual|libido|hipoativo|disfunção sexual"],["Fisiologia","ciclo menstrual|fisiolog|fase folicular|fase lútea|ovulação"]],
+ "Endocrinologia Masculina":[["Ginecomastia","ginecomast"],["Klinefelter e Kallmann","klinefelter|kallmann|47,? ?xxy|anosmia"],["Infertilidade masculina","infertil|espermograma|azoosperm|oligosperm|varicocele|fertilidade"],["Disfunção erétil","disfunção erétil|ereção|sildenafil|tadalafil"],["Hipogonadismo e reposição de testosterona","hipogonad|testosteron|reposição|\\bshbg\\b|atraso puberal|finasterid"]],
  "Endocrinologia do Esporte":[["RED-S e tríade da mulher atleta","red-?s|tríade|deficiência energética|disponibilidade energética|amenorr"],["Anabolizantes e doping","anabolizant|doping|\\bwada\\b|androgên|testosteron|eritropoet"],["Exercício e diabetes","diabetes|insulin|glicemia|hipoglicem"],["Exercício, desempenho e suplementos","suplement|creatina|cafeína|performance|desempenho|hidratação|exercício|treino"]],
  "Transgeneridade":[["Criança e adolescente trans","adolescent|bloqueio puberal|bloqueador|tanner|criança"],["Homem trans","homem trans|transmasculin|testosteron"],["Mulher trans","mulher trans|transfeminin|estradiol|estrogên|ciproteron|espironolact"],["Aspectos gerais e cuidado","disforia|incongruênc|nome social|terminolog|ética|rastrei|monitoriz|cuidado|aspectos gerais"]],
  "Endocrinopatias":[["Imunoterapia (checkpoint)","checkpoint|ipilimum|nivolum|pembrolizum|imunoterap|anti-?pd-?1|anti-?ctla"],["Amiodarona","amiodaron"],["Lítio","lítio"],["Glicocorticoides","glicocorticoid|corticoid|prednison|dexametason"],["Antipsicóticos e psicotrópicos","antipsicótic|risperidon|olanzapin|psicotróp|antidepress|quetiapin"],["NEM e síndromes poliglandulares","nem[ -]?[124]|carney|mixoma|lentig|paragangliom|\\bret\\b|neoplasia endócrina múltipla|von hippel|\\bvhl\\b|poliglandular|poliendócrin|candidíase|\\baire\\b|hábito marfanoide|neuromas?"],["Tumores neuroendócrinos","carcinoid|rubor|insulinoma|jejum supervisionado|gastrinoma|zollinger|úlceras? duoden|vipoma|diarreia aquosa|glucagonoma|eritema necrolítico|neuroendócrin|somatostatinoma"]]
@@ -18931,7 +18968,7 @@ var GRIFO_CORES=[['amarelo','Amarelo'],['verde','Verde'],['azul','Azul'],['rosa'
 function grifoCorOk(c){for(var i=0;i<GRIFO_CORES.length;i++){if(GRIFO_CORES[i][0]===c)return c;}return 'amarelo';}
 function grifoClasse(g){return 'g-'+grifoCorOk(g&&g.cor)+((g&&g.estilo==='sub')?' g-sub':'');}
 function grifoPref(){var p=null;try{p=lsGet('grifo_pref');}catch(e){}return {cor:grifoCorOk(p&&p.cor),estilo:(p&&p.estilo==='sub')?'sub':'grifo'};}
-function grifoPrefSalva(cor,estilo){try{lsSet('grifo_pref',{cor:grifoCorOk(cor),estilo:estilo==='sub'?'sub':'grifo'});}catch(e){}}
+function grifoPrefSalva(cor,estilo){try{lsSet('grifo_pref',{cor:grifoCorOk(cor),estilo:estilo==='sub'?'sub':'grifo'});}catch(e){}try{grifoTopoPinta();}catch(e){}}
 function grifosLista(){return Array.isArray(DB.grifos)?DB.grifos:(DB.grifos=[]);}
 function grifosDoCapitulo(sub,tipo,tema,painel){painel=painel==='ref'?'ref':'resu';return grifosLista().filter(function(g){return g&&g.sub===sub&&(g.tipo||'capitulo')===tipo&&g.tema===tema&&((g.painel==='ref')?'ref':'resu')===painel;});}
 // O capítulo (Resumos) ou a diretriz (Diretrizes) do grifo ainda existe para este aluno?
@@ -18993,7 +19030,9 @@ function grifoBarra(){
     +'<button type="button" class="grifo-modo" data-grifo-modo="grifo" aria-label="Grifar" title="Grifar" aria-pressed="true">🖍</button>'
     +'<button type="button" class="grifo-modo grifo-modo-u" data-grifo-modo="sub" aria-label="Sublinhar" title="Sublinhar" aria-pressed="false">U</button>'
     +grifoCoresHTML(grifoPref().cor)
-    +'<button type="button" data-grifar="nota" aria-label="Marcar e anotar" title="Marcar e anotar">📝</button><button type="button" data-grifar="x" aria-label="Fechar">✕</button>';
+    +'<button type="button" data-grifar="nota" aria-label="Marcar e anotar" title="Marcar e anotar">📝</button>'
+    +'<button type="button" data-grifar="card" aria-label="Criar flashcard com este trecho" title="Criar flashcard com este trecho">🃏</button>'
+    +'<button type="button" data-grifar="x" aria-label="Fechar">✕</button>';
   // Tocar no botão não pode desfazer a seleção antes de o grifo ser criado.
   b.addEventListener('mousedown',function(e){e.preventDefault();});
   b.addEventListener('click',function(e){
@@ -19004,6 +19043,7 @@ function grifoBarra(){
     var t=e.target.closest?e.target.closest('[data-grifar]'):null;if(!t)return;
     var q=t.getAttribute('data-grifar');
     if(q==='x'){grifoSel=null;if(grifoAuto)grifoAutoLiga(false);b.classList.remove('on','auto');try{window.getSelection().removeAllRanges();}catch(er){}return;}
+    if(q==='card'){grifoCardModal(grifoSel);return;}
     grifoCria(q==='nota');
   });
   document.body.appendChild(b);return b;
@@ -19015,7 +19055,7 @@ function grifoAutoLiga(on){
   grifoAuto=!!on;clearTimeout(grifoAutoT);
   document.querySelectorAll('[data-grifo-dica]').forEach(function(x){x.setAttribute('aria-pressed',grifoAuto?'true':'false');});
   var b=grifoAuto?grifoBarra():document.getElementById('grifo-barra');if(!b)return;
-  if(grifoAuto){grifoBarraPinta(b);b.classList.add('on','auto');}
+  if(grifoAuto){grifoBarraSolta(b);grifoBarraPinta(b);b.classList.add('on','auto');}
   else{b.classList.remove('auto');if(!grifoSel)b.classList.remove('on');}
 }
 // Grifa o trecho selecionado no modo contínuo. No mouse, ao soltar o botão; no toque (e no teclado), quando a
@@ -19053,7 +19093,78 @@ function grifoSelecao(){
   grifoSel={txt:txt,sub:refSubSel,tipo:refTipoSel,tema:refTemaSel,painel:painel};
   grifoBarraPinta(b);
   b.classList.add('on');
+  if(grifoAuto)grifoBarraSolta(b);else grifoBarraPosiciona(b,s);
   if(grifoAuto){clearTimeout(grifoAutoT);if(!grifoPonteiro)grifoAutoT=setTimeout(grifoAutoCria,900);}
+}
+// Menu da seleção junto do trecho (28/11/2026): no mouse, logo acima da frase; no toque, logo abaixo, porque o
+// menu do próprio celular (Copiar...) aparece em cima. Sem espaço, vai para o outro lado. No grifo contínuo a
+// barra fica no rodapé, com a explicação.
+function grifoBarraSolta(b){if(!b)return;b.classList.remove('flutua');b.style.top='';b.style.left='';}
+function grifoBarraPosiciona(b,s){
+  try{
+    var r=s.getRangeAt(0).getBoundingClientRect();if(!r||(!r.width&&!r.height)){grifoBarraSolta(b);return;}
+    b.classList.add('flutua');
+    var bw=b.offsetWidth||320,bh=b.offsetHeight||46,vw=window.innerWidth||800,vh=window.innerHeight||600,m=8,toque=false;
+    try{toque=window.matchMedia('(pointer:coarse)').matches;}catch(e){}
+    var top=toque?r.bottom+14:r.top-bh-10;
+    if(!toque&&top<m)top=r.bottom+10;
+    if(toque&&top+bh>vh-m)top=r.top-bh-14;
+    top=Math.min(Math.max(m,top),Math.max(m,vh-bh-m));
+    var left=Math.min(Math.max(m,r.left+r.width/2-bw/2),Math.max(m,vw-bw-m));
+    b.style.top=Math.round(top)+'px';b.style.left=Math.round(left)+'px';
+  }catch(e){grifoBarraSolta(b);}
+}
+// Barra fixa no topo do capítulo (Resumos e Diretrizes, formato texto): fica presa ao rolar.
+function grifoTopoHTML(d){
+  var p=grifoPref(),n=grifosDoCapitulo(refSubSel,refTipoSel,refTemaSel,refPrivadoMode?'resu':'ref').length;
+  return '<div class="grifo-topo" role="toolbar" aria-label="Grifos do capítulo">'
+    +'<button type="button" class="grifo-topo-btn grifo-dica-btn" data-grifo-dica aria-pressed="'+(grifoAuto?'true':'false')+'" title="Grifo contínuo: ligado, cada trecho selecionado é grifado na hora" aria-label="Grifo contínuo: ligar ou desligar">'+grifoIco()+'<span class="grifo-topo-rot">Grifar</span></button>'
+    +grifoCoresHTML(p.cor)
+    +'<button type="button" class="grifo-topo-btn" data-grifo-sub aria-pressed="'+(p.estilo==='sub'?'true':'false')+'" title="Sublinhar em vez de grifar" aria-label="Sublinhar em vez de grifar"><u>U</u><span class="grifo-topo-rot">Sublinhar</span></button>'
+    +'<span class="grifo-topo-esp"></span>'
+    +'<button type="button" class="grifo-topo-btn" data-grifos-ver title="Ver os grifos e as notas na aba Notas">🗂<span class="grifo-topo-rot" data-grifos-n>Meus grifos'+(n?' ('+n+')':'')+'</span></button>'
+    +'<button type="button" class="grifo-topo-btn" data-grifo-topo-subir title="Voltar ao início do capítulo" aria-label="Voltar ao início do capítulo">↑</button>'
+    +favStarHTML('resumo',d)
+    +'</div>';
+}
+function grifoTopoPinta(){
+  var p=grifoPref();
+  document.querySelectorAll('.grifo-topo').forEach(function(t){
+    t.querySelectorAll('[data-grifo-cor]').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-grifo-cor')===p.cor?'true':'false');});
+    t.querySelectorAll('[data-grifo-sub]').forEach(function(x){x.setAttribute('aria-pressed',p.estilo==='sub'?'true':'false');});
+    var nEl=t.querySelector('[data-grifos-n]');
+    if(nEl&&refTemaSel){var n=grifosDoCapitulo(refSubSel,refTipoSel,refTemaSel,refPrivadoMode?'resu':'ref').length;nEl.textContent='Meus grifos'+(n?' ('+n+')':'');}
+  });
+  var b=document.getElementById('grifo-barra');if(b)grifoBarraPinta(b);
+}
+// 🃏 da barra da seleção: cria um flashcard no baralho do aluno, com o trecho no verso.
+function grifoCardModal(s){
+  if(!s)return;
+  var m=document.getElementById('grifo-modal');
+  if(!m){m=document.createElement('div');m.id='grifo-modal';m.className='grifo-modal';document.body.appendChild(m);
+    m.addEventListener('click',function(e){if(e.target===m)m.style.display='none';});}
+  m.innerHTML='<div class="grifo-caixa" role="dialog" aria-label="Novo flashcard">'
+    +'<div class="grifo-cab">🃏 Novo flashcard<span>'+esc(s.tema)+' · '+esc(s.sub)+'</span></div>'
+    +'<label class="grifo-lab" for="grifo-card-f">Frente (pergunta)</label>'
+    +'<textarea id="grifo-card-f" rows="2" placeholder="Escreva a pergunta"></textarea>'
+    +'<label class="grifo-lab" for="grifo-card-b" style="margin-top:.6rem">Verso (resposta)</label>'
+    +'<textarea id="grifo-card-b" rows="5">'+esc(s.txt)+'</textarea>'
+    +'<div class="grifo-acoes"><span style="flex:1"></span><button type="button" class="btn btn-outline btn-sm" data-grifo-fecha>Cancelar</button>'
+    +'<button type="button" class="btn btn-primary btn-sm" data-grifo-card-salva>Salvar card</button></div></div>';
+  m.style.display='flex';
+  grifoSel=null;var gb=document.getElementById('grifo-barra');if(gb&&!grifoAuto)gb.classList.remove('on');
+  try{window.getSelection().removeAllRanges();}catch(e){}
+  m.querySelector('[data-grifo-fecha]').onclick=function(){m.style.display='none';};
+  m.querySelector('[data-grifo-card-salva]').onclick=function(){
+    var f=String(m.querySelector('#grifo-card-f').value||'').trim(),v=String(m.querySelector('#grifo-card-b').value||'').trim();
+    if(!f||!v){try{notify('Preencha a pergunta e a resposta.','err');}catch(e){}return;}
+    if(!Array.isArray(DB.fc))DB.fc=[];
+    var cat=s.sub;try{cat=canonSub(s.sub)||s.sub;}catch(e){}
+    DB.fc.push({id:Date.now(),front:f.slice(0,600),back:v.slice(0,1500),cat:cat,at:Date.now(),origem:'resumo'});
+    persist();m.style.display='none';
+    try{notify('Flashcard criado em Flashcards ('+cat+').','ok');}catch(e){}
+  };
+  try{m.querySelector('#grifo-card-f').focus();}catch(e){}
 }
 function grifoCria(comNota){
   var s=grifoSel;if(!s)return;
@@ -19073,6 +19184,7 @@ function grifoCria(comNota){
     var depois=ids(),cobertos=Object.keys(antes).filter(function(k){return !depois[k];});
     if(cobertos.length){DB.grifos=grifosLista().filter(function(x){return !(x&&cobertos.indexOf(x.id)>=0&&!String(x.nota||'').trim());});persist();}
   }
+  try{grifoTopoPinta();}catch(e){}
   // Sem aviso verde a cada grifo (professor, 27/11/2026: "Essa mensagem [...] fica aparecendo para os alunos").
   // Que os grifos ficam na aba Notas, a dica do 🖍 já diz.
   if(comNota)grifoModal(g.id);
@@ -19139,7 +19251,15 @@ function grifosInit(){
   document.addEventListener('selectionchange',function(){clearTimeout(t);t=setTimeout(grifoSelecao,220);});
   // Grifo contínuo: com o mouse, o trecho é grifado ao soltar o botão. Enquanto o dedo ou o mouse estão
   // apertados a seleção ainda está mudando, então nada é grifado.
-  var fora=function(e){return e&&e.target&&e.target.closest&&e.target.closest('#grifo-barra,.grifo-modal');};
+  var fora=function(e){return e&&e.target&&e.target.closest&&e.target.closest('#grifo-barra,.grifo-modal,.grifo-topo');};
+  // Tocar na cor da barra do topo não pode desfazer a seleção antes de o grifo ser criado.
+  document.addEventListener('mousedown',function(e){if(e.target&&e.target.closest&&e.target.closest('.grifo-topo [data-grifo-cor],.grifo-topo [data-grifo-sub]'))e.preventDefault();},true);
+  // O menu junto do trecho acompanha a frase quando a página (ou o painel) rola.
+  document.addEventListener('scroll',function(){
+    var b=document.getElementById('grifo-barra');if(!b||!b.classList.contains('on')||!b.classList.contains('flutua'))return;
+    var s=null;try{s=window.getSelection();}catch(er){}
+    if(s&&!s.isCollapsed&&s.rangeCount)grifoBarraPosiciona(b,s);
+  },true);
   document.addEventListener('pointerdown',function(e){if(fora(e))return;grifoPonteiro=true;clearTimeout(grifoAutoT);},true);
   document.addEventListener('pointercancel',function(){grifoPonteiro=false;},true);
   document.addEventListener('pointerup',function(e){
@@ -19155,6 +19275,14 @@ function grifosInit(){
   document.addEventListener('click',function(e){
     var gd=e.target&&e.target.closest?e.target.closest('[data-grifo-dica]'):null;
     if(gd){grifoAutoLiga(!grifoAuto);return;}
+    var tp=e.target&&e.target.closest?e.target.closest('.grifo-topo'):null;
+    if(tp){
+      var tc=e.target.closest('[data-grifo-cor]');
+      if(tc){var p1=grifoPref();grifoPrefSalva(tc.getAttribute('data-grifo-cor'),p1.estilo);if(grifoSel)grifoCria(false);return;}
+      if(e.target.closest('[data-grifo-sub]')){var p2=grifoPref();grifoPrefSalva(p2.cor,p2.estilo==='sub'?'grifo':'sub');return;}
+      if(e.target.closest('[data-grifos-ver]')){try{goPanel('notas');}catch(er){}setTimeout(function(){try{grifosNotasAbre();}catch(er){}},40);return;}
+      if(e.target.closest('[data-grifo-topo-subir]')){var dc=tp.closest('.dir-card')||tp;try{dc.scrollIntoView({block:'start',behavior:'smooth'});}catch(er){try{dc.scrollIntoView(true);}catch(er2){}}return;}
+    }
     var mk=e.target&&e.target.closest?e.target.closest('mark.grifo'):null;
     if(!mk||mk.closest('.wys-edit'))return;
     var s=null;try{s=window.getSelection();}catch(er){}
@@ -21227,9 +21355,11 @@ function dirCardHTML(d,i){
   // estrelinha, para ele saber que existe essa opção de grifar"): abre a barra de cores com a dica.
   // O ícone é desenho (marca-texto na cor do tema + traço amarelo), não o emoji: no Windows o 🖍 saía preto
   // na tela escura (professor, 27/11/2026: "O lápis ficou bem escuro na tela escura").
-  var _grifoBtn=(refFormat==='resumo')?'<button type="button" class="grifo-dica-btn" data-grifo-dica aria-pressed="'+(grifoAuto?'true':'false')+'" title="Grifo contínuo: ligar ou desligar" aria-label="Grifo contínuo: ligar ou desligar">'+grifoIco()+'</button>':'';
-  return '<div class="dir-card'+(refPrivadoMode?' dir-marca':'')+(_grifoBtn?' dir-com-grifo':'')+'" style="position:relative" data-fav-tit="'+esc(d.titulo||d.tema||'')+'" data-fav-sub="'+esc(d.sub||'')+'">'
-    +'<span class="dir-card-acoes">'+_grifoBtn+favStarHTML('resumo',d)+'</span>'
+  // 28/11/2026: o 🖍 e a estrela foram para uma barra presa no topo do capítulo (grifoTopoHTML), que acompanha a
+  // rolagem (professor: "Se o aluno estiver rolando para baixo o capítulo, o grife desaparece").
+  var _grifoTopo=(refFormat==='resumo'&&refTemaSel)?grifoTopoHTML(d):'';
+  return '<div class="dir-card'+(refPrivadoMode?' dir-marca':'')+'" style="position:relative" data-fav-tit="'+esc(d.titulo||d.tema||'')+'" data-fav-sub="'+esc(d.sub||'')+'">'
+    +(_grifoTopo||'<span class="dir-card-acoes">'+favStarHTML('resumo',d)+'</span>')
     +head+body+'</div>';
 }
 // Editor WYSIWYG do resumo — edição DIRETA no texto formatado, na própria tela.
