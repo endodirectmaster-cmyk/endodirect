@@ -106,7 +106,7 @@ function caixa(extra) {
     corpo('isAdminUser'), corpo('hasScope'), corpo('isDegustacao'), corpo('currentPlanKey'), corpo('planRank'),
     corpo('trialUsed'), corpo('trialLeft'), corpo('degStart'), corpo('degDias'), corpo('degDiasRestantes'), corpo('degExpired'),
     corpo('muralDegDiasRestantes'), corpo('muralTrialActive'), corpo('consumeTrial'), corpo('canSeePanel'),
-    corpo('homePanel'), corpo('maybeTrialModal'), corpo('degHash'), corpo('provasPool'),
+    corpo('homePanel'), corpo('maybeTrialModal'), corpo('degHash'), 'var teemCopiaCache={ref:null,n:-1,lista:null};', corpo('qChaveTeem'), corpo('semCopiaTeem'), corpo('provasPool'),
   ].join('\n'), c);
   return c;
 }
@@ -239,7 +239,7 @@ const run = (c, codigo) => vm.runInContext(codigo, c);
   ok(/if\(isDegustacao\(\)&&!acessosPendentes\(\)\)\{\s*if\(!bar\)\{/.test(corpo('renderDegustacaoBar')), 'renderDegustacaoBar: pendente não mostra a faixa amarela');
   ok(/var label=k\?labels\[k\]:\(acessosPendentes\(\)\?'…':'Degustação'\);/.test(corpo('updatePlanBadge')), 'updatePlanBadge: pendente mostra "…", não "Degustação"');
   ok(/function applyQuestDegustacao\(\)\{\s*if\(!isDegustacao\(\)\|\|acessosPendentes\(\)\)return;/.test(html), 'applyQuestDegustacao: pendente não força as abas da degustação');
-  ok(/function provasPool\(\)\{\s*if\(!isDegustacao\(\)\|\|acessosPendentes\(\)\)return provasDB;/.test(html), 'provasPool: pendente não corta o banco em 50');
+  ok(/function provasPool\(\)\{\s*if\(!isDegustacao\(\)\|\|acessosPendentes\(\)\)return semCopiaTeem\(provasDB\);/.test(html), 'provasPool: pendente não corta o banco em 50 (só tira a cópia ENDODIRECT de questão do TEEM, 28/11/2026)');
   const upi = corpo('updateProvaInfo');
   ok(/var hideAno=\(isDegustacao\(\)&&!acessosPendentes\(\)\)\|\|inst==='Endodirect';/.test(upi) && /else if\(isDegustacao\(\)&&!acessosPendentes\(\)\)\{/.test(upi), 'updateProvaInfo: pendente não escreve "Degustação: mostrando…" nem esconde o ano');
   const da = corpo('definirAcessos');
