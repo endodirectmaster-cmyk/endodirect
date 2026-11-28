@@ -11,7 +11,9 @@ atualizado: 2026-11-28
 - **`lib/clinical-deep-data.js`**: ~265 ocorrências na base de referência da IA (trechos e citações de diretrizes). Levar ao professor antes de mexer.
 - Conferir de novo em alguns dias que nenhum painel aberto antes de 28/11 13h56 UTC devolveu o texto antigo (o save reaplica a cópia da memória no Mural de artigos).
 
-## 🔁 Banco: 252 questões TEEM com cópia ENDODIRECT idêntica (28/11, aguarda o professor)
+## 🔁 Banco: 252 questões TEEM com cópia ENDODIRECT idêntica (28/11; AUTORIZADO: "Pode deixar conforme você sugeriu", a fazer na próxima janela)
+
+- Decisão do professor: para quem tem o EndoTEEM, esconder a cópia ENDODIRECT quando a original TEEM está no pool (nada é apagado). Quem tem só o plano segue vendo as cópias como hoje (ele não pediu mudança nisso).
 
 A planilha de questões próprias (`origem: endodirect_questoes.csv`) trouxe cópias das provas TEEM (mesmo enunciado e alternativas, comentário mais longo):
 Tireoide 63, Diabetes 62, Obesidade 48, Pediátrica 23, Básica 22, Adrenal 11, Lípides 9, Masculina 6, Feminina 6. Quem tem só o plano vê só a cópia
