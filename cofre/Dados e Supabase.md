@@ -145,6 +145,16 @@ atualizado: 2026-11-28
 
 ## ✍️ Gravar item grande do acervo: função `gravar-diretriz` (25/10/2026)
 
+- **Modos de 28/11/2026** (fonte no scratchpad da sessão, não no repositório; a função fica no 410 entre usos):
+  `acrescentar` (questões novas), `substituir`, `recategorizar` (só `category`, guarda pelo md5 do enunciado),
+  `retirar` (cópia exata, ou `mesma_decisao` com a que fica conferida) e `trocar` (trechos exatos de texto em
+  provas, diretrizes, adm_cursos, ig_stories, radar_avisos, podcasts, adm_avisos, fc_shared e ig_pending: md5 do
+  campo, cada trecho uma vez, um UPDATE só e prova de reversão). Coleções sem `id` (diretrizes, radar, podcasts,
+  avisos) são achadas pela posição com o título como guarda: se a lista andou, nada é gravado.
+- **Cuidado com painel aberto:** o save do professor reaplica a cópia da memória no Mural de artigos (radar) e
+  casa podcasts por áudio + título. Texto trocado no banco volta (ou o podcast duplica) se um painel carregado
+  ANTES da troca salvar depois. Peça F5 ao professor antes e depois de trocas em massa.
+
 - **Para quê:** uma Diretriz completa tem ~30 mil caracteres, e o SQL com o item inteiro dá
   ~55 KB por instrução. A função recebe o item por POST e roda **um** comando SQL no banco
   (`postgres` do npm com o `SUPABASE_DB_URL`, que a função já recebe do Supabase).
