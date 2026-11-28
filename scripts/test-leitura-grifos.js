@@ -145,6 +145,11 @@ const card2 = corpo('dirCardHTML');
 ok(/var _grifoTopo=\(refFormat==='resumo'&&refTemaSel\)\?grifoTopoHTML\(d\):'';/.test(card2)
   && /\(_grifoTopo\|\|'<span class="dir-card-acoes">'\+favStarHTML\('resumo',d\)\+'<\/span>'\)/.test(card2), '🧨 o capítulo em texto tem de abrir com a barra fixa de grifos (e a estrela continua nos outros formatos)');
 ok(/\.grifo-topo\{position:sticky;top:env\(safe-area-inset-top,0px\);z-index:6;/.test(html), '🧨 a barra do topo tem de ficar presa ao rolar o capítulo (position:sticky)');
+// No celular quem rola é o html; se o body também tiver overflow (auto/hidden/scroll), ele vira a caixa de rolagem
+// da barra e o sticky não gruda (iPhone, 28/11/2026).
+const celular = html.slice(html.indexOf('@media (max-width:820px){'), html.indexOf('@media (max-width:820px){') + 1500);
+ok(/\bhtml\{height:auto;min-height:100%;overflow:auto\}/.test(celular) && /\bbody\{height:auto;min-height:100%;overflow:visible\}/.test(celular) && !/html,body\{[^}]*overflow:auto/.test(celular),
+  '🧨 no celular o body não pode ter overflow próprio (senão a barra de grifo do topo não fica presa no iPhone)');
 // O ícone é desenho na cor do texto (no Windows o emoji 🖍 saía preto na tela escura, 27/11/2026).
 ok(/stroke="currentColor"/.test(corpo('grifoIco')) && !/🖍/.test(corpo('grifoIco')), '🧨 o ícone do marca-texto tem de usar a cor do texto (currentColor), não o emoji');
 ok(/\.grifo-topo-btn\{[^}]*color:var\(--tx\)/.test(html), '🧨 o botão do marca-texto precisa de cor própria (botão não herda a cor do texto e ficava preto na tela escura)');
