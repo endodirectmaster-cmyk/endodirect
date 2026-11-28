@@ -5,6 +5,14 @@ atualizado: 2026-11-28
 
 # Pendências
 
+## ✅ "Pode em tudo" do professor (28/11, fim da janela; fazer na próxima, em ritmo leve)
+
+- **HAC não clássica:** nota de atualização (ES 2018: sem glicocorticoide de rotina na mulher que não deseja gestar;
+  ACO ± antiandrogênico para hirsutismo e ciclos) nas USPSP-2024-81 e USPSP-2025-6, mantendo o gabarito oficial; corrigir a ENDODIRECT-677.
+- **Flashcard repetido** `fc-seed-1795874288226-0`: retirar (com o painel do professor recarregado antes, senão o save dele o devolve).
+- **`lib/clinical-deep-data.js`:** trocar "diabético(a)"/"obeso(a)" para a pessoa; citação literal de diretriz em inglês fica como está.
+- Mais as já autorizadas: anabolizantes → Esporte, Andrologia → Masculina, esconder a cópia TEEM para quem tem o EndoTEEM.
+
 ## 🗣️ Linguagem: o que falta da varredura (28/11)
 
 - **Flashcard repetido** `fc-seed-1795874288226-0` ("Anti-hipertensivo preferencial no diabético com albuminúria?"), recriado pelo painel na v522. Com a v523 no ar e o painel recarregado (F5), retirar com o "pode" do professor (ou ele apaga no painel). Se sair do banco com um painel antigo aberto, o próximo save desse painel o devolve.
