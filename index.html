@@ -210,7 +210,7 @@ function currentTheme(){try{return localStorage.getItem('endodirect_theme')||'da
       sendClientReports: false,
       maxBreadcrumbs: 30,
       allowUrls: [/endodirect\.com\.br/, /\.vercel\.app/],
-      ignoreErrors: [/ResizeObserver loop/, /^Script error\.?$/],
+      ignoreErrors: [/ResizeObserver loop/, /^Script error\.?$/, /AbortError: The operation was aborted/], // AbortError: aviso do Safari ao recarregar o vídeo (28/11/2026, sem efeito para o aluno)
       initialScope: { tags: { plataforma: ehApp() ? 'app-ios' : 'web' } },
       beforeBreadcrumb: antesDaTrilha,
       beforeSend: antesDeEnviar
@@ -1723,7 +1723,11 @@ details.sup-card[open]>.sup-sum::before{transform:rotate(90deg)}
 html[data-theme="light"] .cat-pill{background:#f8f9fc;border-color:var(--bd2);color:var(--tx)}
 html[data-theme="light"] .cat-pill.on{background:var(--blue);border-color:var(--blue);color:#fff}
 @media (max-width:820px){
-  html,body{height:auto;min-height:100%;overflow:auto}
+  /* 28/11/2026: só o html rola. Com overflow:auto também no body, o body virava uma caixa de rolagem que nunca
+     rola, e a barra de grifo presa no topo do capítulo (position:sticky) não grudava no celular (professor, print do
+     iPhone: "No iPhone não está aparecendo o grifo em barra fixa"). */
+  html{height:auto;min-height:100%;overflow:auto}
+  body{height:auto;min-height:100%;overflow:visible}
   body{min-height:100dvh;touch-action:manipulation}
   #login-screen{align-items:flex-start;overflow:auto;padding:calc(16px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom))}
   .login-card{width:100%;max-width:430px;margin:auto;border-radius:20px}
