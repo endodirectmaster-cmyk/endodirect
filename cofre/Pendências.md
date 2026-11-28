@@ -9,7 +9,7 @@ atualizado: 2026-11-28
 
 - Feitos: HAC não clássica (notas USP-SP + ENDODIRECT-677), flashcard repetido retirado, base da IA trocada, anabolizantes → Esporte,
   Andrologia → Masculina (5; 2 em Amenorreia; 1 em Transgeneridade), cópia TEEM escondida para quem tem o EndoTEEM. Ver [[Decisões]].
-- **Próximos temas do Banco (professor, 28/11):** completar por tema a **Tireoide** e, em seguida, a **Endocrinologia Pediátrica**, com o mesmo
+- **Próximos temas do Banco (professor, 28/11):** ~~Tireoide~~ (feita em 28/11, +53) e, em seguida, a **Endocrinologia Pediátrica**, com o mesmo
   roteiro (≥ 40 nos temas grandes, ~15 nos específicos, retirar repetidas). Limite semanal de uso estava em aviso em 28/11: começar só com folga.
 
 ## 🗣️ Linguagem: o que falta da varredura (28/11)
