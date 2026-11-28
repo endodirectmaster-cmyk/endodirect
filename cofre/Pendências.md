@@ -12,6 +12,7 @@ atualizado: 2026-11-28
 - **Flashcard repetido** `fc-seed-1795874288226-0`: retirar (com o painel do professor recarregado antes, senão o save dele o devolve).
 - **`lib/clinical-deep-data.js`:** trocar "diabético(a)"/"obeso(a)" para a pessoa; citação literal de diretriz em inglês fica como está.
 - Mais as já autorizadas: anabolizantes → Esporte, Andrologia → Masculina, esconder a cópia TEEM para quem tem o EndoTEEM.
+- **Próximos temas do Banco (professor, 28/11):** depois de fechar os itens acima, completar por tema a **Tireoide** e, em seguida, a **Endocrinologia Pediátrica**, com o mesmo roteiro (≥ 40 nos temas grandes, ~15 nos específicos, retirar repetidas).
 
 ## 🗣️ Linguagem: o que falta da varredura (28/11)
 
