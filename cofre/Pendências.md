@@ -5,13 +5,19 @@ atualizado: 2026-11-28
 
 # Pendências
 
+## 🗣️ Linguagem: o que falta da varredura (28/11)
+
+- **Flashcard repetido** `fc-seed-1795874288226-0` ("Anti-hipertensivo preferencial no diabético com albuminúria?"), recriado pelo painel na v522. Com a v523 no ar e o painel recarregado (F5), retirar com o "pode" do professor (ou ele apaga no painel). Se sair do banco com um painel antigo aberto, o próximo save desse painel o devolve.
+- **`lib/clinical-deep-data.js`**: ~265 ocorrências na base de referência da IA (trechos e citações de diretrizes). Levar ao professor antes de mexer.
+- Conferir de novo em alguns dias que nenhum painel aberto antes de 28/11 13h56 UTC devolveu o texto antigo (o save reaplica a cópia da memória no Mural de artigos).
+
 ## 🔁 Banco: 252 questões TEEM com cópia ENDODIRECT idêntica (28/11, aguarda o professor)
 
 A planilha de questões próprias (`origem: endodirect_questoes.csv`) trouxe cópias das provas TEEM (mesmo enunciado e alternativas, comentário mais longo):
 Tireoide 63, Diabetes 62, Obesidade 48, Pediátrica 23, Básica 22, Adrenal 11, Lípides 9, Masculina 6, Feminina 6. Quem tem só o plano vê só a cópia
 (o TEEM é exclusivo do EndoTEEM); quem tem o EndoTEEM vê as duas. Proposta: para quem tem o EndoTEEM, esconder a cópia quando a original
 TEEM está no pool (sem apagar nada). Decisão comercial à parte: se o conteúdo TEEM deve ficar só com o EndoTEEM.
-- Também aguarda: mover as 8 questões do tema "Andrologia" (área antiga "Endocrinologia Feminina e Andrologia") para Endocrinologia Masculina.
+- Também aguarda: mover as 26 de anabolizantes da Masculina para o Esporte ("Anabolizantes e doping") e mover as 8 questões do tema "Andrologia" (área antiga "Endocrinologia Feminina e Andrologia") para Endocrinologia Masculina.
 - Calculadora de risco CV × SBC Risco (sbcrisco.cardiol.br): bate em tudo; só no DM a SBC usa "LDL-c ≥ 190" e a T4.8 da diretriz "> 190" (nós) — perguntado ao professor.
 
 ## 💽 Disco do Supabase: cópias antigas podadas (28/11, FEITO com o "pode" do professor)
