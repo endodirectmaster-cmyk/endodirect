@@ -2603,6 +2603,16 @@ try {
   fail('regressão do Banco embaralhado (index.html) falhou:\n' + out);
 }
 
+// LINGUAGEM CENTRADA NA PESSOA (28/11/2026). Professor: "Troque todos os termos diabético para paciente com diabetes"
+// e "paciente obeso [...] trocar para paciente com obesidade".
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-linguagem-pessoa.js')], { stdio: 'pipe' });
+  ok('Linguagem: sem "diabético"/"obeso" para a pessoa no texto das telas');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão da linguagem centrada na pessoa (index.html) falhou:\n' + out);
+}
+
 // CÓDIGO DA QUESTÃO SÓ NO PAINEL DO PROFESSOR (28/11/2026). Professor: "Retirar o código da questão do painel dos
 // alunos, deixar mostrando somente no painel do professor."
 try {
