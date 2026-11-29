@@ -100,6 +100,25 @@ ok(bd.querySelector('tr.on').getAttribute('data-adm-bq-sel') === '12' && bd.quer
 b.eval("admBancoCode='nada-disso'");
 ok(/Nenhuma questão encontrada/.test(b.eval('admProvasListHTML()')), 'busca sem resultado avisa');
 
+// Questão do Dia (29/11/2026)
+const st = corpo('admStoriesHTML');
+ok(/var admStoriesView='fila';/.test(html), '🧨 a Questão do Dia abre na Fila');
+ok(/acao\('aluno','eye','Como o aluno vê'\)\+acao\('manual','edit','Nova questão'\)\+acao\('lote','spark','Gerar lote com IA',true\)/.test(st), 'Como o aluno vê, Nova questão e Gerar lote com IA no topo');
+ok(/aba\('fila','Fila',q\.length\)\+aba\('postados','Postadas',nPosted\)/.test(st), 'abas Fila e Postadas, com as contagens');
+ok(/<div class="ig-fila-card ig-fila-linha" data-ig-idx="'\+idx\+'">/.test(st) && /<span class="ig-drag" data-ig-drag="'\+idx\+'"/.test(st), '🧨 a linha da fila mantém o que o arrastar usa (.ig-fila-card, data-ig-idx, .ig-drag)');
+['data-ig-load', 'data-ig-dlq', 'data-ig-toggle', 'data-ig-del'].forEach((k) => ok(new RegExp('class="ig-ic-btn[^"]*" ' + k + '="\'\\+idx\\+\'" title="[^"]+" aria-label="[^"]+"').test(st), 'botão de ícone com nome acessível: ' + k));
+ok(/igArteOk\(prox\)\?'<img class="ig-hero-arte" src="'\+esc\(prox\.storyArte\.url\)/.test(st), 'o destaque mostra a arte real do story quando ela já foi gerada');
+const d3 = new JSDOM('<!doctype html><body><button class="adm-seg-it on" data-stview="fila"></button><button class="adm-seg-it" data-stview="postados"></button><button class="btn btn-primary adm-st-acao" data-stview="lote" aria-pressed="false"></button>'
+  + ['lote', 'manual', 'fila', 'postados', 'aluno', 'promo'].map((v) => '<div id="stview-' + v + '"></div>').join('') + '</body>', { runScripts: 'outside-only', virtualConsole: vc });
+d3.window.eval('var admStoriesView="fila";function renderAdmQotdAluno(){}');
+d3.window.eval(corpo('stShowView'));
+d3.window.eval('stShowView("lote")');
+const dd = d3.window.document;
+ok(dd.getElementById('stview-lote').style.display === 'block' && dd.getElementById('stview-fila').style.display === 'none', 'Gerar lote troca o conteúdo');
+ok(!dd.querySelector('.adm-seg-it.on') && dd.querySelector('.adm-st-acao').getAttribute('aria-pressed') === 'true' && dd.querySelector('.adm-st-acao').classList.contains('btn-primary'), 'o botão do topo fica marcado sem perder a cor; nenhuma aba acesa');
+d3.window.eval('stShowView("postados")');
+ok(dd.querySelector('[data-stview="postados"]').classList.contains('on') && dd.querySelector('.adm-st-acao').getAttribute('aria-pressed') === 'false', 'tocar em Postadas acende a aba');
+
 if (falhas.length) {
   console.error('test-painel-telas-novas: ' + falhas.length + ' falha(s)');
   falhas.forEach((f) => console.error(' - ' + f));

@@ -2033,6 +2033,49 @@ html[data-theme="light"] .adm-bq-cod{color:#2f5fc4}
   .adm-tbl td.adm-bq-sit{grid-column:2;grid-row:1}
   .adm-tbl td:nth-child(2){grid-column:1/-1;padding:.1rem .8rem .65rem}
 }
+/* Questão do Dia (29/11/2026): destaque da próxima, abas e fila em linhas com botões de ícone */
+.adm-seg{display:inline-flex;background:var(--s2);border:1px solid var(--bd);border-radius:10px;padding:3px;gap:2px}
+html[data-theme="light"] .adm-seg{background:#e7ebf3;border-color:transparent}
+.adm-seg-it{height:30px;padding:0 .85rem;display:inline-flex;align-items:center;gap:.35rem;border-radius:8px;font:600 .78rem inherit;font-family:inherit;color:var(--t2);background:none;border:0;cursor:pointer}
+.adm-seg-it i{font-style:normal;font-size:.7rem;color:var(--t3);font-weight:600}
+.adm-seg-it.on{background:var(--surface);color:var(--tx);box-shadow:0 1px 2px rgba(26,39,68,.14)}
+.adm-st-acao[aria-pressed="true"]{box-shadow:0 0 0 2px rgba(85,133,232,.35)}
+.ig-hero{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:1.4rem;margin-bottom:1rem;padding:1.1rem 1.2rem}
+.ig-hero-tit{font-size:1rem;font-weight:700;color:var(--tx);margin-top:.25rem}
+.ig-hero-meta{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-top:.5rem}
+.ig-hero-stem{margin-top:.7rem;font-size:.86rem;line-height:1.55;color:var(--tx);max-width:68ch}
+.ig-hero-prev{display:flex;justify-content:center;align-items:flex-start}
+.ig-hero-arte{width:100%;max-width:230px;border-radius:14px;border:1px solid var(--bd);display:block}
+.ig-hero-story{width:100%;background:linear-gradient(170deg,#1a2744 0%,#22345c 100%);border-radius:14px;padding:.85rem .8rem;color:#fff;display:flex;flex-direction:column;gap:.4rem;font-size:.66rem}
+.ig-hs-top{display:flex;justify-content:space-between;gap:.4rem;font-size:.56rem;letter-spacing:.08em}
+.ig-hs-top b{color:#f5c542}.ig-hs-top span{opacity:.7;letter-spacing:0;text-align:right}
+.ig-hs-q{font-size:.72rem;font-weight:600;line-height:1.45;margin:.2rem 0}
+.ig-hs-o{display:flex;gap:.45rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:7px;padding:.3rem .45rem;line-height:1.35}
+.ig-hs-o b{color:#f5c542}
+.ig-hs-f{text-align:center;opacity:.55;font-size:.58rem;margin-top:.2rem}
+.ig-abas{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin-bottom:.7rem}
+.ig-abas .adm-mini .adm-ic{width:12px;height:12px;vertical-align:-2px}
+.ig-fila-card-lista{padding:.3rem .6rem}
+.ig-fila-linha{display:flex;align-items:center;gap:.75rem;padding:.7rem .4rem;border-bottom:1px solid var(--bd);background:transparent}
+.ig-fila-linha:last-child{border-bottom:0}
+.ig-fila-linha .ig-drag{color:var(--t3);display:grid;cursor:grab;touch-action:none}
+.ig-fila-linha .ig-drag .adm-ic{width:16px;height:16px}
+.ig-pos{width:62px;flex:none;font-size:.74rem;font-weight:700;color:var(--t2);font-variant-numeric:tabular-nums}
+.ig-pos-1{color:var(--blue2)}
+html[data-theme="light"] .ig-pos-1{color:#2f5fc4}
+.ig-fila-tx{flex:1;min-width:0}
+.ig-fila-meta{display:flex;gap:.5rem;align-items:center;margin-bottom:.2rem}
+.ig-fila-stem{font-size:.8rem;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ig-fila-ic{display:flex;gap:4px;flex:none}
+.ig-ic-btn{width:30px;height:30px;border:1px solid var(--bd);border-radius:8px;display:grid;place-items:center;color:var(--t2);background:var(--surface);cursor:pointer;padding:0}
+.ig-ic-btn:hover{color:var(--blue2);border-color:var(--blue2)}
+.ig-ic-btn.ig-ic-del:hover{color:var(--red);border-color:var(--red)}
+.ig-ic-btn .adm-ic{width:15px;height:15px}
+@media(max-width:760px){
+  .ig-hero{grid-template-columns:1fr}.ig-hero-prev{order:-1}.ig-hero-arte,.ig-hero-story{max-width:220px}
+  .ig-fila-linha{flex-wrap:wrap;row-gap:.4rem}.ig-pos{width:auto}.ig-fila-tx{flex-basis:calc(100% - 60px)}.ig-fila-stem{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .ig-fila-ic{width:100%;justify-content:flex-end}
+}
 /* MENU DO PROFESSOR NO FORMATO NOVO (29/11/2026; professor: "A mudança do layout não entrou no painel do professor.
    Modifique aqui também."). Mesmo desenho do menu do aluno (ícones de traço, grupos que recolhem, item aceso azul-claro com
    filete, recolher a faixa só de ícones, rodapé Perfil/Suporte/Sair), preso a #panel-adm. No computador (≥ 761 px, o corte
@@ -24374,7 +24417,7 @@ function bindAdmPendencias(){
   host.querySelectorAll('[data-pend-ok]').forEach(function(b){b.addEventListener('click',function(){pendApprove(b.dataset.pendOk);});});
   host.querySelectorAll('[data-pend-del]').forEach(function(b){b.addEventListener('click',function(){pendDiscard(b.dataset.pendDel);});});
 }
-var admStoriesView='lote'; // aba ativa da seção Questão do Dia (lote/manual/fila/postados/aluno/promo)
+var admStoriesView='fila'; // aba ativa da seção Questão do Dia (lote/manual/fila/postados/aluno/promo); abre na Fila desde 29/11/2026
 function igLoteTemas(sub){
   var temas=(typeof FC_SUBTOPICS!=='undefined'&&FC_SUBTOPICS[sub])?FC_SUBTOPICS[sub]:[];
   return '<option value="">Todos os temas</option>'+temas.map(function(t){return '<option>'+esc(t)+'</option>';}).join('');
@@ -24384,7 +24427,11 @@ function stShowView(v){
   admStoriesView=v;
   ['lote','manual','fila','postados','aluno','promo'].forEach(function(id){
     var el=document.getElementById('stview-'+id);if(el)el.style.display=(id===v?'block':'none');
-    var b=document.querySelector('[data-stview="'+id+'"]');if(b){b.classList.toggle('btn-primary',id===v);b.classList.toggle('btn-outline',id!==v);}
+    document.querySelectorAll('[data-stview="'+id+'"]').forEach(function(b){
+      if(b.classList.contains('adm-seg-it'))b.classList.toggle('on',id===v);
+      else if(b.classList.contains('adm-st-acao'))b.setAttribute('aria-pressed',id===v?'true':'false');
+      else{b.classList.toggle('btn-primary',id===v);b.classList.toggle('btn-outline',id!==v);}
+    });
   });
   if(v==='aluno')renderAdmQotdAluno(); // a lista do aluno se desenha ao abrir a aba
 }
@@ -24479,30 +24526,53 @@ function admStoriesHTML(){
   // A FILA mostra só as NÃO postadas. Ao marcar "✓ Postada" (manual ou cron), a
   // questão SAI da fila e passa a aparecer na aba "Postados".
   var q=(igStories||[]).filter(function(it){return it&&it.status!=='posted';});
-  var filaHint='<div style="font-size:.72rem;color:var(--t2);margin-bottom:.55rem;line-height:1.5">A ordem abaixo é a <b>ordem de publicação</b> (o topo é a próxima a ir ao ar/Story). <b>Segure a alça ⠿ e arraste</b> para reordenar. Ao marcar <b>✓ Postada</b>, a questão sai da fila e vai para <b>Postados</b>.</div>';
+  var filaHint=''; // a explicação (ordem = publicação; arrastar para reordenar) fica na linha das abas desde 29/11/2026
   var fila=q.length?(filaHint+'<div id="ig-fila-lista">'+q.map(function(it,i){
     var idx=igStories.indexOf(it);
-    var tag=(i===0)?'<span class="tag tag-blue">🔜 próxima</span>':'<span class="tag">na fila</span>';
-    return '<div class="ig-fila-card" data-ig-idx="'+idx+'" style="border:1px solid var(--bd);border-radius:12px;padding:.7rem .8rem;margin-bottom:.5rem;background:var(--s2)">'
-      +'<div style="display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;align-items:center">'
-      +'<div style="font-size:.8rem;font-weight:700;color:var(--tx);display:flex;align-items:center;gap:.45rem">'
-        +'<span class="ig-drag" data-ig-drag="'+idx+'" title="Arraste para reordenar" aria-label="Arraste para reordenar esta questão">⠿</span>'
-        +dirSubIcon(it.sub)+' '+esc(it.sub||'')+' '+tag+'</div>'
-      +'<div style="display:flex;gap:.3rem;flex-wrap:wrap">'
-      +'<button class="btn btn-outline btn-sm" data-ig-load="'+idx+'">✎ Editar</button>'
-      +'<button class="btn btn-outline btn-sm" data-ig-dlq="'+idx+'">⬇ Imagem</button>'
-      +'<button class="btn btn-outline btn-sm" data-ig-toggle="'+idx+'">✓ Postada</button>'
-      +'<button class="btn btn-outline btn-sm" data-ig-del="'+idx+'">🗑</button>'
-      +'</div></div>'
-      +'<div style="font-size:.72rem;color:var(--t2);margin-top:.35rem">'+esc(String(it.stem||'').slice(0,150))+(String(it.stem||'').length>150?'…':'')+'</div>'
-      +'</div>';
+    // Linha da fila (29/11/2026, prévia aprovada): alça de arrastar, posição, subespecialidade, o começo do enunciado
+    // e quatro botões de ícone (Editar, Baixar imagem, Marcar como postada, Excluir) no lugar dos quatro de texto.
+    // Mantém .ig-fila-card/data-ig-idx/.ig-drag: o arrastar (bindIgFilaDrag) depende deles.
+    var pos=(i===0)?'<span class="ig-pos ig-pos-1">próxima</span>':'<span class="ig-pos">'+(i+1)+'ª</span>';
+    return '<div class="ig-fila-card ig-fila-linha" data-ig-idx="'+idx+'">'
+      +'<span class="ig-drag" data-ig-drag="'+idx+'" title="Arraste para reordenar" aria-label="Arraste para reordenar esta questão">'+admIco('grip')+'</span>'
+      +pos
+      +'<div class="ig-fila-tx"><div class="ig-fila-meta"><span class="adm-chip">'+esc(it.sub||'')+'</span>'+(igArteOk(it)?'<span class="adm-mini">arte pronta</span>':'')+'</div>'
+      +'<div class="ig-fila-stem">'+esc(String(it.stem||'').replace(/\s+/g,' ').slice(0,220))+'</div></div>'
+      +'<div class="ig-fila-ic">'
+        +'<button type="button" class="ig-ic-btn" data-ig-load="'+idx+'" title="Editar" aria-label="Editar">'+admIco('edit')+'</button>'
+        +'<button type="button" class="ig-ic-btn" data-ig-dlq="'+idx+'" title="Baixar imagem" aria-label="Baixar imagem">'+admIco('down')+'</button>'
+        +'<button type="button" class="ig-ic-btn" data-ig-toggle="'+idx+'" title="Marcar como postada" aria-label="Marcar como postada">'+admIco('check')+'</button>'
+        +'<button type="button" class="ig-ic-btn ig-ic-del" data-ig-del="'+idx+'" title="Excluir" aria-label="Excluir">'+admIco('trash')+'</button>'
+      +'</div></div>';
   }).join('')+'</div>'):'<div class="empty">Nenhuma questão na fila. As postadas ficam na aba "Postados" — gere/aprove novas para reabastecer.</div>';
   var view=admStoriesView||'lote';
   var nPosted=(igStories||[]).filter(function(q){return q&&q.status==='posted';}).length;
   function nb(id,label){return '<button class="btn '+(view===id?'btn-primary':'btn-outline')+' btn-sm" data-stview="'+id+'" style="padding:.52rem 1.05rem">'+label+'</button>';}
   function vs(id){return (view===id)?'':'display:none';}
-  return '<div class="adm-ph"><h1>📲 Questão do Dia</h1></div><div class="adm-pc">'
-   +'<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.1rem">'+nb('lote','🤖 Gerar lote')+nb('manual','✏️ Manual')+nb('fila','📋 Fila ('+q.length+')')+nb('postados','✅ Postados ('+nPosted+')')+nb('aluno','👁 Como o aluno vê')+'</div>'
+  // LAYOUT NOVO (29/11/2026, prévia aprovada): "Gerar lote com IA", "Nova questão" e "Como o aluno vê" no topo;
+  // em destaque, a próxima da fila com a arte do story (ou um desenho da questão, se a arte ainda não saiu);
+  // abaixo, as abas Fila e Postadas.
+  function acao(id,ico,label,pri){return '<button type="button" class="btn btn-sm adm-btn-ic adm-st-acao '+(pri?'btn-primary':'btn-outline')+'" data-stview="'+id+'" aria-pressed="'+(view===id?'true':'false')+'">'+admIco(ico)+label+'</button>';}
+  function aba(id,label,n){return '<button type="button" class="adm-seg-it'+(view===id?' on':'')+'" data-stview="'+id+'">'+label+(n!=null?' <i>'+n+'</i>':'')+'</button>';}
+  var prox=q[0],destaque='';
+  if(prox){
+    var pi=igStories.indexOf(prox),ops=prox.options||{};
+    var arte=igArteOk(prox)?'<img class="ig-hero-arte" src="'+esc(prox.storyArte.url)+'" alt="Arte do story">'
+      :'<div class="ig-hero-story"><div class="ig-hs-top"><b>QUESTÃO DO DIA</b><span>'+esc(prox.sub||'')+'</span></div><div class="ig-hs-q">'+esc(String(prox.stem||'').replace(/\s+/g,' ').slice(0,170))+(String(prox.stem||'').length>170?'…':'')+'</div>'
+        +['A','B','C','D'].filter(function(L){return ops[L];}).map(function(L){return '<div class="ig-hs-o"><b>'+L+'</b>'+esc(String(ops[L]).slice(0,70))+'</div>';}).join('')+'<div class="ig-hs-f">arte ainda não gerada</div></div>';
+    destaque='<div class="card ig-hero"><div class="ig-hero-tx"><div class="adm-sect" style="margin:0">Próxima publicação</div>'
+      +'<div class="ig-hero-tit">Story das 18h e Questão do Dia do app</div>'
+      +'<div class="ig-hero-meta"><span class="adm-chip">'+esc(prox.sub||'')+'</span><span class="adm-mini">1ª da fila · '+q.length+' na fila</span></div>'
+      +'<div class="ig-hero-stem">'+esc(String(prox.stem||'').replace(/\s+/g,' ').slice(0,320))+(String(prox.stem||'').length>320?'…':'')+'</div>'
+      +'<div class="adm-ph-acts" style="margin-top:.9rem"><button class="btn btn-outline btn-sm adm-btn-ic" data-ig-dlq="'+pi+'">'+admIco('down')+'Baixar imagem</button><button class="btn btn-outline btn-sm adm-btn-ic" data-ig-load="'+pi+'">'+admIco('edit')+'Editar</button><button class="btn btn-outline btn-sm adm-btn-ic" data-ig-toggle="'+pi+'">'+admIco('check')+'Marcar como postada</button></div>'
+      +'<div class="adm-mini" style="margin-top:.8rem" id="ig-auto-status">'+igAutoStatusHTML()+'</div></div>'
+      +'<div class="ig-hero-prev">'+arte+'</div></div>';
+  }
+  return '<div class="adm-ph adm-ph2"><div><div class="adm-crumb">Comunicação</div><h1>Questão do Dia</h1></div><div class="adm-ph-acts">'
+     +acao('aluno','eye','Como o aluno vê')+acao('manual','edit','Nova questão')+acao('lote','spark','Gerar lote com IA',true)+'</div></div><div class="adm-pc">'
+   +destaque
+   +'<div class="ig-abas"><div class="adm-seg" role="tablist">'+aba('fila','Fila',q.length)+aba('postados','Postadas',nPosted)+'</div>'
+   +'<span class="adm-mini">A ordem é a de publicação: uma por dia, às 18h. Segure a alça ⠿ e arraste para mudar a ordem.</span></div>'
    +'<div id="stview-lote" style="'+vs('lote')+'">'
    +'<div class="card" style="margin-bottom:1rem"><div class="card-head"><span class="card-title">🤖 Gerar em lote</span></div>'
    +'<div style="font-size:.74rem;color:var(--t2);margin-bottom:.6rem">Gera várias questões de uma vez (modelo Opus). Revise cada uma e <b>edite</b>, <b>aprove</b> ou <b>descarte</b> — ou aprove todas. Em <b>Casos e diretas</b>, cerca de 1 em cada 3 sai direta, sem caso clínico, e 2 em cada 3 casos pedem figura (exame de imagem ou foto do sinal clínico), que entra quando o PubMed Central tem uma que combine com o enunciado.</div>'
@@ -24556,7 +24626,8 @@ function admStoriesHTML(){
    +'<div style="text-align:center">'+igLbl('Imagem do caso (story)')+'<img id="ig-prev-q" alt="" style="width:190px;border-radius:12px;border:1px solid var(--bd)"></div></div>'
    +'</div>'
    +'</div>'
-   +'<div id="stview-fila" style="'+vs('fila')+'"><div class="card"><div class="card-head"><span class="card-title">📋 Fila de questões</span><span class="tag">'+q.length+'</span></div><div id="ig-auto-status" style="font-size:.74rem;color:var(--t2);line-height:1.5;margin:-.2rem 0 .7rem">'+igAutoStatusHTML()+'</div>'+fila+'</div></div>'
+   // Sem fila, o status do robô continua visível (com fila, ele fica no destaque da próxima).
+   +'<div id="stview-fila" style="'+vs('fila')+'"><div class="card ig-fila-card-lista">'+(q.length?'':'<div id="ig-auto-status" class="adm-mini" style="margin-bottom:.7rem">'+igAutoStatusHTML()+'</div>')+fila+'</div></div>'
    +'<div id="stview-postados" style="'+vs('postados')+'">'+admPostadosHTML()+'</div>'
    +'<div id="stview-aluno" style="'+vs('aluno')+'">'+admQotdAlunoHTML()+'</div>'
    +'<div id="stview-promo" style="'+vs('promo')+'"><div class="card"><div class="card-head"><span class="card-title">📣 Stories de divulgação (domingo)</span></div>'

@@ -8,6 +8,14 @@ atualizado: 2026-11-29
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **📲 QUESTÃO DO DIA (PAINEL) NO FORMATO NOVO (2026-11-29, v533; prévia aprovada: *"Aprovo todas as pendencias"*).**
+  Abre na Fila (`admStoriesView='fila'`). No topo: "Como o aluno vê", "Nova questão" e "Gerar lote com IA" (classe
+  `adm-st-acao`, marcados por `aria-pressed`). Destaque da próxima da fila com a arte real do story quando já existe
+  (`igArteOk` → `storyArte.url`) ou um desenho da questão, os três botões (Baixar imagem, Editar, Marcar como postada) e a
+  situação do robô das 18h (`#ig-auto-status`, que o atualizador procura). Abas Fila e Postadas (`adm-seg-it`). Fila em
+  linhas com alça, posição ("próxima", 2ª, 3ª…), subespecialidade, começo do enunciado e quatro botões de ícone com nome
+  acessível; mantém `.ig-fila-card`/`data-ig-idx`/`.ig-drag` do arrastar. **Sem datas por linha:** a prévia mostrava
+  datas, mas a publicação diária não segue um calendário que o painel conheça com certeza; fica a posição.
 - **🧾 PAINEL DO PROFESSOR — ANALYTICS E PROVAS & QUESTÕES NO FORMATO NOVO; BANCO COM NOMES UNIFICADOS; NOTA NA
   TEEM2025-034 (2026-11-29, v532; professor, sobre as prévias e as pendências: *"Aprovo todas as pendencias"*).**
   - **Analytics:** números com ícone (`kpi(val,lbl,cor,sub,ico)`, `admIco`/`ADM_ICONES`); **"Para agir hoje"**

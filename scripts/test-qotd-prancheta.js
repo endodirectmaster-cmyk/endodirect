@@ -116,7 +116,8 @@ const Q = { id: 'ig-3', status: 'posted', postedAt: 3, sub: 'Osteometabolismo', 
 }
 
 // ── 5. a aba fica logo depois de "Postados" ────────────────────────────────────
-ok(/nb\('postados','✅ Postados \('\+nPosted\+'\)'\)\+nb\('aluno','👁 Como o aluno vê'\)/.test(html), 'a aba "👁 Como o aluno vê" não está logo depois de "Postados"');
+// 29/11/2026 (layout novo aprovado): "Como o aluno vê" virou botão no topo da tela, ao lado de "Nova questão".
+ok(/acao\('aluno','eye','Como o aluno vê'\)\+acao\('manual','edit','Nova questão'\)/.test(html), 'o botão "Como o aluno vê" não está no topo da Questão do Dia');
 ok(/\['lote','manual','fila','postados','aluno','promo'\]/.test(html), 'stShowView não conhece a aba "aluno" (o botão não alternaria)');
 
 if (falhas.length) {
