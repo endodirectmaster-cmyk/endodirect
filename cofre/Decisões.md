@@ -8,6 +8,17 @@ atualizado: 2026-11-29
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **🧪 BANCO: ENDOCRINOLOGIA BÁSICA +19 E ENDOCRINOPATIAS +75 (2026-11-29, ENDODIRECT-2977 a 3070; professor: *"agora vamos
+  fazer os temas endocrinologia básica e endocrinopatias no banco de questões"*).** Básica: hormônios e receptores 33 → 40,
+  laboratório e interferências 10 → 17, disruptores 10 → 15 (genética 70 e eixos 49 já passavam de 40). Endocrinopatias
+  (era 28 no total): checkpoint 3 → 15, psicofármacos 2 → 15, NEM e poliglandulares 7 → 15, TNE 7 → 15, glicocorticoides
+  2 → 13, amiodarona 1 → 13, lítio 1 → 12. Quatro redatores e quatro revisores: 2 descartadas (denosumabe = 497/1853;
+  retirada de glicocorticoide = 2277), 2 reescritas (gestante com lítio pela ATA 2026 de gestação, Korevaar, Thyroid 2026;
+  jejum supervisionado que repetia a questão da Básica → pelagra na síndrome carcinoide). Banco 3.793 → 3.887.
+  `gravar-diretriz` v55 (acrescentar, áreas Básica e Endocrinopatias), v56 de volta ao 410, `.tok` apagado, 410 conferido.
+  - **Sem temas novos no filtro** (professor: SIADH, hipercalcemia humoral e Cushing ectópico já estão nas áreas próprias —
+    SIADH 52 em Neuro, Cushing ectópico 29 em Adrenal/Neuro, PTHrP 18 em Osteometabolismo). Lacuna: hipoglicemia por IGF-2
+    (só 1 questão), oferecida para uma próxima rodada de Diabetes.
 - **🦠 CAPÍTULO NOVO "MICROBIOTA INTESTINAL E OBESIDADE" + BANCO PEDIÁTRICA/ESPORTE + v526 (2026-11-29).**
   - **Capítulo** (professor: *"vale um capítulo à parte no resumo de obesidade sobre esse tema de microbiota intestinal"*),
     a partir do cap. 111 do Tratado de Obesidade (prints) e de estudos conferidos no PubMed (Cani 2007, Ridaura 2013,
