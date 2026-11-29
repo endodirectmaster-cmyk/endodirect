@@ -8,6 +8,15 @@ atualizado: 2026-11-29
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **📝 NOTA NA USPR3ENDOCRINOLOGIA-2025-18 E COMENTÁRIO CORRIGIDO DA TEEM2025-006 (2026-11-29; professor: "pode").**
+  USPR3-2025-18 (3º dia pós-paratireoidectomia, cálcio 8,9, PTH 96): gabarito oficial B mantido, com "Atualização" no padrão
+  das notas de HAC: pela AAES 2016 (Wilhelm et al., JAMA Surg 2016) persistência é falta de normocalcemia nos 6 primeiros
+  meses; PTH alto com cálcio normal aparece em 39% aos 6 meses (Lang et al., Ann Surg Oncol 2012) e se trata com cálcio,
+  então a defensável é C; o "limite superior" do comentário antigo (8,9 é limite inferior) saiu. TEEM2025-006: comentário
+  dizia que a ES 2024 sugere suplementar de 50 a 74 anos; corrigido (sem dosagem de rotina e sem suplementar acima da DRI
+  antes dos 75; empírica só de 1 a 18 anos, ≥ 75, gestação e pré-diabetes de alto risco — Demay et al., JCEM 2024).
+  SQL com backup `main-antes-notas-usprp18-teem006-2026-11-29`, guarda por code e md5 do comentário antigo; resto do
+  payload igual ao backup. Gabaritos não mudaram.
 - **🦴 BANCO: OSTEOMETABOLISMO +23 E TRANSGENERIDADE +14 (2026-11-29, ENDODIRECT-3072 a 3108; professor: *"Faça de
   transgeneridade e osteometabolismo. Vamos deixar diabetes por último."*).** Osteometabolismo: HPT secundário e DRC 4 → 15,
   HPT primário 35 → 40, vitamina D 36 → 40, Paget 12 → 15 (osteoporose 112; hipoparatireoidismo 24, raquitismo e fosfato 23,
