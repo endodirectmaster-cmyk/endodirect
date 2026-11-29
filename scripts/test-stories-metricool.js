@@ -181,7 +181,8 @@ console.error = () => {};
   ok('🧨 o painel preserva ig_story_auto no save (chave do servidor)', /'trial_emails','ig_story_auto'\]\.forEach\(function\(k\)\{if\(payload\[k\]!==undefined\)globalServerKeys\[k\]=payload\[k\];\}\);/.test(html));
   ok('🧨 toda mudança da fila agenda a revisão das artes', /function persistIgStories\(immediate\)\{try\{lsSet\('ig_stories',igStories\);\}catch\(e\)\{\}try\{igArtesAgenda\(\);\}catch\(e\)\{\}/.test(html));
   ok('🧨 a fila que chega do servidor também (abrir o painel gera as que faltam)', /renderQotdArchive\(\);\}catch\(e\)\{\}\n\s*try\{igArtesAgenda\(8000\);\}catch\(e\)\{\}\}/.test(html));
-  ok('linha de situação na aba Fila', /id="ig-auto-status"[^>]*>'\+igAutoStatusHTML\(\)\+'<\/div>'\+fila/.test(html));
+  // 29/11/2026: com fila, a situação do robô fica no destaque da próxima; sem fila, no alto da aba Fila.
+  ok('linha de situação na aba Fila', /id="ig-auto-status">'\+igAutoStatusHTML\(\)\+'<\/div><\/div>'/.test(html) && /'<div id="ig-auto-status" class="adm-mini" style="margin-bottom:\.7rem">'\+igAutoStatusHTML\(\)\+'<\/div>'\)\+fila/.test(html));
 
   async function painel(opts) {
     const o = opts || {};
