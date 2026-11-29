@@ -8,6 +8,14 @@ atualizado: 2026-11-29
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **🦴 BANCO: OSTEOMETABOLISMO +23 E TRANSGENERIDADE +14 (2026-11-29, ENDODIRECT-3072 a 3108; professor: *"Faça de
+  transgeneridade e osteometabolismo. Vamos deixar diabetes por último."*).** Osteometabolismo: HPT secundário e DRC 4 → 15,
+  HPT primário 35 → 40, vitamina D 36 → 40, Paget 12 → 15 (osteoporose 112; hipoparatireoidismo 24, raquitismo e fosfato 23,
+  hipercalcemia 21 e doenças genéticas 17 já passavam de 15). Transgeneridade: criança e adolescente trans 1 → 15 (homem
+  trans 29, mulher trans 28, aspectos gerais 20). As questões de adolescente seguem a Resolução CFM 2.427/2025, sem depender
+  de ponto ainda em discussão no STF; a de regra de transição virou caso de HAC. Banco 3.888 → 3.925 (a Questão do Dia de
+  29/11 entrou antes como 3071). `gravar-diretriz` v57 (acrescentar, áreas Osteometabolismo e Transgeneridade), v58 de volta
+  ao 410, `.tok` apagado, 410 conferido; resto do payload e as 3.888 antigas com md5 iguais, 37 de 37 conferidas.
 - **🩺 OSCE EM MÚLTIPLA ESCOLHA SEM "PONTOS A MELHORAR" NEM "FALTOU EXPLICITAR" (2026-11-29, v527, PR #1217; professor, prints:
   *"não tem sentido esse pontos a melhorar, tendo em vista que foi formato de múltipla escolha"* e, grifando "Faltou explicitar
   a monitorização…" na Conduta, *"o aluno não teve a opção de escrever e detalhar melhor a sua conduta"*).** No modo `mc`:
