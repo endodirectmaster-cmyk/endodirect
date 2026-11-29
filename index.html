@@ -1821,6 +1821,27 @@ html[data-theme="light"] .cat-pill.on{background:var(--blue);border-color:var(--
   .modal-box{width:100vw;max-height:92dvh;border-radius:18px 18px 0 0;overflow:auto}
 }
 .mural-filtros-bt,.mural-mais{display:none}
+/* BARRA DE BAIXO NO CELULAR (29/11/2026; professor, aprovando a prévia: "Pode ser assim"). Início, Cursos, Resumos,
+   Questões e Mais (abre o menu de sempre). Só no celular e só com body.tabbar-on (tabbarSync): some no chat, no OSCE,
+   no simulado, na prescrição, no consultório, nos flashcards e na revisão (têm botões embaixo), com vídeo tocando e
+   com o teclado aberto. Fica abaixo do menu lateral (z 80) e das telas cheias (questão em tela cheia, z 850). */
+.tabbar{display:none}
+@media (max-width:820px){
+  .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:60;height:calc(56px + env(safe-area-inset-bottom,0px));padding:5px max(4px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(4px,env(safe-area-inset-left,0px));justify-content:space-around;align-items:flex-start;background:var(--surface);border-top:1px solid var(--bd);box-shadow:0 -4px 16px rgba(10,20,40,.08)}
+  body.tabbar-on:not(.teclado-aberto):not(.video-tocando) .tabbar{display:flex}
+  .tb-it{flex:1;min-width:0;height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0;border:0;background:transparent;color:var(--t2);font-family:var(--font);font-size:10.5px;font-weight:600;letter-spacing:.01em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .tb-it svg{width:24px;height:24px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .tb-it.on{color:var(--blue2);font-weight:700}
+  html[data-theme="light"] .tb-it.on{color:var(--blue)}
+  .tb-it.on svg{stroke-width:2.1}
+  .tb-it:focus-visible{outline:2px solid var(--blue2);outline-offset:-2px;border-radius:10px}
+  /* O fim da tela não fica escondido atrás da barra, e o que já ficava preso embaixo sobe por cima dela. */
+  body.tabbar-on .workspace{padding-bottom:calc(56px + env(safe-area-inset-bottom,0px))}
+  body.tabbar-on .panel{min-height:calc(100dvh - 58px - 56px - env(safe-area-inset-bottom,0px))}
+  body.tabbar-on .notify{bottom:calc(1.2rem + 56px + env(safe-area-inset-bottom,0px))}
+  body.tabbar-on .grifo-barra{bottom:calc(env(safe-area-inset-bottom,0px) + 70px)}
+  body.tabbar-on #ed-update-banner{bottom:calc(18px + 56px + env(safe-area-inset-bottom,0px))!important}
+}
 .note-voltar{display:none}
 .lista-por{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin-bottom:.6rem;font-size:.74rem;color:var(--t3)}
 .lista-por select{width:auto;max-width:170px;font-size:.74rem;padding:.3rem .5rem}
@@ -3661,6 +3682,14 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
   </div>
 
   <div class="mobile-nav-backdrop" id="mobile-nav-backdrop"></div>
+  <!-- Barra de baixo no celular (29/11/2026, ver .tabbar e tabbarSync). -->
+  <nav class="tabbar" id="tabbar" aria-label="Navegação principal">
+    <button class="tb-it" type="button" data-tab="dash"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7V19a1.5 1.5 0 0 1-1.5 1.5h-4.5v-6h-5v6H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span>Início</span></button>
+    <button class="tb-it" type="button" data-tab="cursos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.2 9.2v5.6l4.6-2.8z"/></svg><span>Cursos</span></button>
+    <button class="tb-it" type="button" data-tab="resu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.8C10 5.3 7 4.8 3.8 5.2v13c3.2-.4 6.2.1 8.2 1.6 2-1.5 5-2 8.2-1.6v-13C17 4.8 14 5.3 12 6.8zM12 6.8v13"/></svg><span>Resumos</span></button>
+    <button class="tb-it" type="button" data-tab="quest"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M7.8 9l1.5 1.5 2.6-2.7M14 9.5h2.8M7.8 15l1.5 1.5 2.6-2.7M14 15.5h2.8"/></svg><span>Questões</span></button>
+    <button class="tb-it" type="button" data-tab="mais" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18.5" cy="12" r="1.4"/></svg><span>Mais</span></button>
+  </nav>
   <div class="workspace">
     <div class="sidebar">
       <div class="mobile-nav-head"><span>Menu</span><button class="mobile-nav-close" id="btn-mobile-nav-close" type="button" aria-label="Fechar menu">&times;</button></div>
@@ -11584,6 +11613,7 @@ function doLogout(){
   document.body.classList.remove('mobile-nav-open','admin-menu-open');
   document.getElementById('app-screen').classList.remove('admin-mode');
   document.getElementById('app-screen').style.display='none';
+  try{tabbarSync();}catch(e){} // barra de baixo some com a sessão
   document.getElementById('login-screen').style.display='flex';
   document.getElementById('user-menu').style.display='none';
   if(travarFaceId)faceIdMostrarTrava(false);else faceIdEsconderTrava();
@@ -12924,6 +12954,55 @@ function closeMobileNav(){
   var b=document.getElementById('btn-mobile-nav');
   if(b)b.setAttribute('aria-expanded','false');
 }
+// BARRA DE BAIXO NO CELULAR (29/11/2026; professor: "Pode ser assim", sobre a prévia com Início, Cursos, Resumos,
+// Questões e Mais). Ela só pinta o estado: quem decide aparecer é body.tabbar-on (aluno logado, fora das telas com
+// botões embaixo); teclado aberto e vídeo tocando escondem por classe própria. O "Mais" abre o menu de sempre.
+var TABBAR_ESCONDE={chat:1,sim:1,simfull:1,rx:1,presc:1,flash:1,sr:1,adm:1};
+var TABBAR_ALVO={dash:'dash',cursos:'cursos',resu:'resu',quest:'quest',qotd:'quest'};
+function tabbarSync(id){
+  var bar=document.getElementById('tabbar');if(!bar)return;
+  var app=document.getElementById('app-screen');
+  if(!id){var on=document.querySelector('.panel.on');id=on?on.id.replace('panel-',''):'';}
+  var logado=!!(app&&app.style.display&&app.style.display!=='none');
+  var admin=!!(app&&app.classList.contains('admin-mode'));
+  document.body.classList.toggle('tabbar-on',logado&&!admin&&!TABBAR_ESCONDE[id]);
+  var alvo=TABBAR_ALVO[id]||'mais';
+  bar.querySelectorAll('[data-tab]').forEach(function(b){
+    var ativo=b.dataset.tab===alvo;
+    b.classList.toggle('on',ativo);
+    if(ativo)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+  });
+  tabbarVideo();
+}
+// Campo que abre o teclado do celular (caixa marcável, botão e lista de opções não abrem).
+function tabbarCampoDeTexto(t){
+  if(!t||!t.tagName)return false;
+  if(t.tagName==='TEXTAREA'||t.isContentEditable)return true;
+  if(t.tagName!=='INPUT')return false;
+  return !/^(checkbox|radio|button|submit|reset|range|color|file|image|hidden)$/i.test(t.type||'text');
+}
+// Vídeo tocando na tela (o de uma tela que ficou para trás não conta).
+function tabbarVideo(){
+  var algum=[].some.call(document.querySelectorAll('video'),function(v){return !v.paused&&!v.ended&&v.offsetParent!==null;});
+  document.body.classList.toggle('video-tocando',algum);
+}
+function tabbarIniciar(){
+  var bar=document.getElementById('tabbar');if(!bar||bar.dataset.ok)return;
+  bar.dataset.ok='1';
+  bar.addEventListener('click',function(ev){
+    var b=ev.target.closest('[data-tab]');if(!b)return;
+    if(b.dataset.tab==='mais'){toggleMobileNav();return;}
+    goPanel(b.dataset.tab);
+    try{(document.scrollingElement||document.documentElement).scrollTop=0;}catch(e){}
+  });
+  document.addEventListener('focusin',function(e){if(tabbarCampoDeTexto(e.target))document.body.classList.add('teclado-aberto');});
+  document.addEventListener('focusout',function(){
+    setTimeout(function(){if(!tabbarCampoDeTexto(document.activeElement))document.body.classList.remove('teclado-aberto');},60);
+  });
+  ['play','pause','ended','emptied'].forEach(function(n){
+    document.addEventListener(n,function(e){if(e.target&&e.target.tagName==='VIDEO')tabbarVideo();},true);
+  });
+}
 function toggleMobileNav(){
   var open=!document.body.classList.contains('mobile-nav-open');
   document.body.classList.toggle('mobile-nav-open',open);
@@ -13580,6 +13659,7 @@ function goPanel(id){
   if(id==='perfil')renderPerfil();
   if(id==='support')initSupportForm();
   if(id==='adm')renderAdmSec(admRestoreSec());
+  try{tabbarSync(id);}catch(e){} // barra de baixo do celular
   closeMobileNav();
 }
 
@@ -31434,6 +31514,7 @@ document.addEventListener('DOMContentLoaded',function(){
   var mobileNavBackdrop=document.getElementById('mobile-nav-backdrop');
   if(mobileNavBackdrop)mobileNavBackdrop.addEventListener('click',closeMobileNav);
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeMobileNav();closeAdminNav();}});
+  try{tabbarIniciar();}catch(e){} // barra de baixo do celular
 
   // NAV
   document.querySelectorAll('.sb-item[data-p]').forEach(function(b){b.addEventListener('click',function(){goPanel(b.dataset.p);});});

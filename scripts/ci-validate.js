@@ -2622,6 +2622,15 @@ try {
   const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
   fail('regressão do relatório do OSCE em múltipla escolha (index.html) falhou:\n' + out);
 }
+// BARRA DE BAIXO NO CELULAR (29/11/2026). Professor, aprovando a prévia: "Pode ser assim" (Início, Cursos, Resumos,
+// Questões e Mais; some nas telas com botões embaixo, com teclado aberto e com vídeo tocando).
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-barra-inferior.js')], { stdio: 'pipe' });
+  ok('Barra de baixo no celular: 5 botões, só para o aluno logado, some no chat/OSCE/simulado/flashcards e com teclado');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão da barra de baixo do celular (index.html) falhou:\n' + out);
+}
 
 // CÓPIA ENDODIRECT DE QUESTÃO DO TEEM (28/11/2026). Professor: "Pode deixar conforme você sugeriu" (para quem tem o
 // EndoTEEM, a cópia sai do Banco quando a original TEEM está nele; nada é apagado).

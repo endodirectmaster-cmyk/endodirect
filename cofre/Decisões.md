@@ -8,6 +8,54 @@ atualizado: 2026-11-29
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **📱 BARRA DE BAIXO NO CELULAR (2026-11-29, v528; professor, sobre a prévia: *"Pode ser assim"*).** Início, Cursos,
+  Resumos, Questões e Mais (abre o menu de sempre), com ícones de traço e o item aberto em azul. Escolha pelos dados de uso
+  de 30 dias (Início 34 alunos, Cursos 22, Resumos 21, Calculadoras 20, Questão do Dia 18, Banco 14; Podcasts 9 ficou no
+  "Mais"). Só no celular (≤ 820 px) e só com `body.tabbar-on`, que `tabbarSync` (fim do `goPanel` e ao sair da conta)
+  liga para o aluno logado; some no painel do professor, em chat, OSCE, simulado, prescrição, consultório, flashcards e
+  revisão (`TABBAR_ESCONDE`: telas com botões embaixo), com teclado aberto (`teclado-aberto`, campo de texto em foco) e
+  com vídeo tocando na tela (`video-tocando`). Questão do Dia acende "Questões"; o que está no menu acende "Mais". O fim
+  da tela ganha 56 px + faixa do iPhone; menu do grifo, aviso e "Nova versão" sobem por cima dela. z-index 60 (abaixo do
+  menu lateral e das telas cheias). O app do iPhone carrega o site, então recebe junto. Teste `test-barra-inferior`
+  (jsdom; mutação conferida). Proposta do menu lateral novo no computador (escura × clara) enviada; aguarda a escolha.
+- **🩸 BANCO: DIABETES +75 (2026-11-29, ENDODIRECT-3109 a 3183; professor: *"fazer diabetes"*). Banco chega a 4.000.**
+  Hospital e perioperatório 25 → 40, gestação 32 → 40, coração/IC/risco CV 29 → 39, idoso 2 → 15, fisiopatologia 4 → 15,
+  nutrição e estilo de vida 4 → 15, esteatose 11 → 15, diagnóstico 13 → 15, hipoglicemia por big IGF-2 +1 (em
+  Complicações agudas, 61 → 62). Quatro redatores e quatro revisores (texto integral da ADA 2026 no PMC, SBD, PubMed):
+  1 descartada (estatina na IC com LDL < 130 — recomendação da SBD que contraria a ADA para quem tem diabetes),
+  3 reescritas (circunferência abdominal fetal > p75, critério só opcional → cetoacidose na gestante; hipotensão ortostática
+  repetida entre lotes → hipertensão resistente com espironolactona; glucagon na dieta cetogênica, que extrapolava
+  Ranjan 2017 → leitura dos dados do ensaio), 30 corrigidas (números conferidos: Tabela 13.2, RABBIT 2 Surgery,
+  transição IV→SC, 1 U/10 g na parenteral, PROT-AGE, peptídeo C do consenso ADA/EASD 2021). Coração ficou em 39 pela
+  descartada. Banco 3.925 → 4.000; `gravar-diretriz` v59 (acrescentar, área Diabetes), v60 de volta ao 410, `.tok`
+  apagado, 410 conferido; resto do payload e as 3.925 antigas com md5 iguais, 75 de 75 conferidas.
+  - Achado para o professor (não mexido): TEEM2025-034 (oficial, gabarito D: "um só exame com critério → reavaliar em
+    6 meses") parece divergir do capítulo 127 e da ADA 2026 (repetir o exame alterado sem demora).
+- **📝 NOTA NA USPR3ENDOCRINOLOGIA-2025-18 E COMENTÁRIO CORRIGIDO DA TEEM2025-006 (2026-11-29; professor: "pode").**
+  USPR3-2025-18 (3º dia pós-paratireoidectomia, cálcio 8,9, PTH 96): gabarito oficial B mantido, com "Atualização" no padrão
+  das notas de HAC: pela AAES 2016 (Wilhelm et al., JAMA Surg 2016) persistência é falta de normocalcemia nos 6 primeiros
+  meses; PTH alto com cálcio normal aparece em 39% aos 6 meses (Lang et al., Ann Surg Oncol 2012) e se trata com cálcio,
+  então a defensável é C; o "limite superior" do comentário antigo (8,9 é limite inferior) saiu. TEEM2025-006: comentário
+  dizia que a ES 2024 sugere suplementar de 50 a 74 anos; corrigido (sem dosagem de rotina e sem suplementar acima da DRI
+  antes dos 75; empírica só de 1 a 18 anos, ≥ 75, gestação e pré-diabetes de alto risco — Demay et al., JCEM 2024).
+  SQL com backup `main-antes-notas-usprp18-teem006-2026-11-29`, guarda por code e md5 do comentário antigo; resto do
+  payload igual ao backup. Gabaritos não mudaram.
+- **🦴 BANCO: OSTEOMETABOLISMO +23 E TRANSGENERIDADE +14 (2026-11-29, ENDODIRECT-3072 a 3108; professor: *"Faça de
+  transgeneridade e osteometabolismo. Vamos deixar diabetes por último."*).** Osteometabolismo: HPT secundário e DRC 4 → 15,
+  HPT primário 35 → 40, vitamina D 36 → 40, Paget 12 → 15 (osteoporose 112; hipoparatireoidismo 24, raquitismo e fosfato 23,
+  hipercalcemia 21 e doenças genéticas 17 já passavam de 15). Transgeneridade: criança e adolescente trans 1 → 15 (homem
+  trans 29, mulher trans 28, aspectos gerais 20). As questões de adolescente seguem a Resolução CFM 2.427/2025, sem depender
+  de ponto ainda em discussão no STF; a de regra de transição virou caso de HAC. Banco 3.888 → 3.925 (a Questão do Dia de
+  29/11 entrou antes como 3071). `gravar-diretriz` v57 (acrescentar, áreas Osteometabolismo e Transgeneridade), v58 de volta
+  ao 410, `.tok` apagado, 410 conferido; resto do payload e as 3.888 antigas com md5 iguais, 37 de 37 conferidas.
+- **🩺 OSCE EM MÚLTIPLA ESCOLHA SEM "PONTOS A MELHORAR" NEM "FALTOU EXPLICITAR" (2026-11-29, v527, PR #1217; professor, prints:
+  *"não tem sentido esse pontos a melhorar, tendo em vista que foi formato de múltipla escolha"* e, grifando "Faltou explicitar
+  a monitorização…" na Conduta, *"o aluno não teve a opção de escrever e detalhar melhor a sua conduta"*).** No modo `mc`:
+  `simReportPontosHTML` troca a caixa da IA por **"Onde errou"**, montada das respostas (`simErrosMC`: marcou × correta + o
+  comentário do passo), só quando houve erro (sem erro, pontos fortes na largura toda); o pedido do relatório ganha `regraMC`
+  (só marcou alternativas; "fracos" só com escolha errada; raciocínio e conduta como ensino); `simSemCobranca` tira frases com
+  "faltou/faltaram/não explicitou/não detalhou/…" de veredito, raciocínio, conduta e conclusão; `selectSimOpt` guarda o texto
+  da alternativa marcada e da correta. Modo discursivo igual. Teste `test-osce-relatorio-mc` no ci-validate.
 - **🧪 BANCO: ENDOCRINOLOGIA BÁSICA +19 E ENDOCRINOPATIAS +75 (2026-11-29, ENDODIRECT-2977 a 3070; professor: *"agora vamos
   fazer os temas endocrinologia básica e endocrinopatias no banco de questões"*).** Básica: hormônios e receptores 33 → 40,
   laboratório e interferências 10 → 17, disruptores 10 → 15 (genética 70 e eixos 49 já passavam de 40). Endocrinopatias
