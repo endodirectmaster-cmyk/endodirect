@@ -494,7 +494,10 @@ process.on('exit', (code) => {
     ok(/var estado=bancoEstado\(\);/.test(upi), 'updateProvaInfo: consulta o estado do banco');
     const iCarr = upi.indexOf("if(estado==='carregando')"), iDeg = upi.indexOf('else if(isDegustacao()&&!acessosPendentes()){');
     ok(iCarr >= 0 && iDeg >= 0 && iCarr < iDeg, 'updateProvaInfo: carregando/erro vêm ANTES da faixa de degustação (sem acessos, um Gold pareceria degustação) — e os dois ramos existem');
-    ok(/if\(estado\)\{var rs=document\.getElementById\('q-gen-results'\);if\(rs\)rs\.innerHTML=bancoEstadoHTML\(estado\);\}/.test(upi), 'updateProvaInfo: a área de resultados mostra o estado');
+    ok(/var rs=document\.getElementById\('q-gen-results'\);\s*if\(rs\)\{if\(estado\)rs\.innerHTML=bancoEstadoHTML\(estado\);/.test(upi), 'updateProvaInfo: a área de resultados mostra o estado');
+    // 28/11/2026 (professor: "aparece no banco de questões carregando lá embaixo de forma contínua"): e o aviso SAI
+    // quando o banco chega — antes nada o apagava fora do "Tentar de novo".
+    ok(/else if\(rs\.querySelector\('\[data-banco-estado\]'\)\)rs\.innerHTML='';/.test(upi), 'updateProvaInfo: o aviso de carregando/erro sai quando o banco chega');
     const rpr = corpo('renderProvaResults');
     ok(/bancoEstado\(\)/.test(rpr) && /bancoEstadoHTML\(_est\)/.test(rpr), 'renderProvaResults: busca vazia durante carga/erro mostra o estado, não "Nenhuma questão encontrada"');
     ok(/document\.getElementById\('q-gen-results'\)\.addEventListener\('click',function\(e\)\{\s*var b=e\.target&&e\.target\.closest\?e\.target\.closest\('#btn-banco-retry'\):null;\s*if\(b\)bancoTentarDeNovo\(b\);/.test(html), 'Banco: o clique em Tentar de novo está ligado (delegado no contêiner)');
