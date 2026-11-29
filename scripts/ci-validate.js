@@ -2640,6 +2640,24 @@ try {
   const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
   fail('regressão do menu lateral novo (index.html) falhou:\n' + out);
 }
+// MENU DO PROFESSOR NO FORMATO NOVO (29/11/2026). Professor: "A mudança do layout não entrou no painel do professor.
+// Modifique aqui também." Mesmos grupos que recolhem, faixa só de ícones e rodapé com Perfil/Suporte/Sair.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-menu-professor.js')], { stdio: 'pipe' });
+  ok('Menu do professor no formato novo: 4 grupos que recolhem, as 23 seções, faixa recolhida e rodapé com Sair');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão do menu do professor (index.html) falhou:\n' + out);
+}
+// GRIFO NO PAINEL DO PROFESSOR (29/11/2026). Professor: "a parte de grifar só entrou no painel do aluno, deixe também
+// no painel do professor". Resumos e Diretrizes do painel, "Meus grifos" em janela, editor nunca grifado.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-grifo-professor.js')], { stdio: 'pipe' });
+  ok('Grifo também no painel do professor (Resumos e Diretrizes), com "Meus grifos" em janela e sem grifar o editor');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão do grifo no painel do professor (index.html) falhou:\n' + out);
+}
 
 // CÓPIA ENDODIRECT DE QUESTÃO DO TEEM (28/11/2026). Professor: "Pode deixar conforme você sugeriu" (para quem tem o
 // EndoTEEM, a cópia sai do Banco quando a original TEEM está nele; nada é apagado).

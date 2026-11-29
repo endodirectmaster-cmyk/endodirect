@@ -44,7 +44,7 @@ vm.runInContext(`
 const ini = html.indexOf('var leituraRestaurando=false');
 ok(ini > 0, 'o bloco de leitura/grifos sumiu');
 vm.runInContext(html.match(/var GRIFO_CORES=\[[^\n]*\];/)[0], ctx);
-['leituraItem', 'leituraSalva', 'leituraPosDe', 'resuPosRender', 'renderDashContinuar', 'grifoCorOk', 'grifoClasse', 'grifoCapituloExiste', 'grifoCoresHTML', 'grifosLista', 'grifosDoCapitulo', 'grifoMarca', 'grifosAplicar',
+['leituraItem', 'leituraSalva', 'leituraPosDe', 'resuPosRender', 'renderDashContinuar', 'grifoCorOk', 'grifoClasse', 'grifoCapituloExiste', 'grifoCoresHTML', 'grifosLista', 'grifosDoCapitulo', 'grifoMarca', 'grifoNoPainelProf', 'grifoCtx', 'grifoRaiz', 'grifosAplicar',
   'grifosNotasItemHTML', 'grifosNotasHTML', 'grifoRemove', 'grifosNotasAtualiza'].forEach((n) => vm.runInContext(corpo(n), ctx));
 vm.runInContext('var leituraRestaurando=false,leituraUltSalva=0,leituraUltRemota=0,grifoSel=null,grifosLigado=true;function grifosInit(){}function renderNoteList(){}function abrirLeitura(){}function offlineLigarBotoes(){}function offlineTrocaFiguras(){}function marcaAplicar(){}', ctx);
 const run = (c) => vm.runInContext(c, ctx);
@@ -97,7 +97,7 @@ box2.remove();
 const cria = corpo('grifoCria');
 ok(!/notify\(/.test(cria), '🧨 o aviso verde "Trecho grifado..." não aparece mais a cada grifo (professor, 27/11/2026)');
 ok(/cobertos=Object\.keys\(antes\)\.filter/.test(cria) && /!String\(x\.nota\|\|''\)\.trim\(\)/.test(cria), 'o grifo antigo coberto por inteiro sai da lista (menos o que tem nota)');
-ok(/Os grifos ficam reunidos na aba Notas\./.test(corpo('grifoBarra')), 'a dica do 🖍 diz que os grifos ficam na aba Notas');
+ok(/var GRIFO_DICA_ALUNO='[^']*Os grifos ficam reunidos na aba Notas\.';/.test(html) && /GRIFO_DICA_ALUNO/.test(corpo('grifoBarra')), 'a dica do 🖍 diz que os grifos ficam na aba Notas');
 // 4) remover desfaz a marca sem mexer no texto
 run('DB.grifos=[{id:"g1",sub:"Tireoide",tipo:"capitulo",tema:"Hipotireoidismo",txt:"T4 livre normal",nota:"",at:2}];grifoRemove("g1")');
 ok(!box.querySelector('mark.grifo') && run('DB.grifos.length') === 0 && box.textContent.indexOf('T4 livre normal') > 0, 'remover o grifo não desfez a marca');
@@ -134,7 +134,7 @@ const barra = corpo('grifoBarra');
 ok(/data-grifo-modo="grifo" aria-label="Grifar"/.test(barra) && /data-grifo-modo="sub" aria-label="Sublinhar"/.test(barra) && /grifoCoresHTML\(grifoPref\(\)\.cor\)/.test(barra), '🧨 a barra da seleção tem de oferecer grifar/sublinhar e as cores');
 ok(/if\(cr\)\{var p1=grifoPref\(\);grifoPrefSalva\(cr\.getAttribute\('data-grifo-cor'\),p1\.estilo\);grifoBarraPinta\(b\);grifoCria\(false\);return;\}/.test(barra), '🧨 tocar numa cor marca o trecho com ela (e lembra a escolha)');
 ok(/cor:pf\.cor,estilo:pf\.estilo,painel:s\.painel==='ref'\?'ref':'resu'/.test(corpo('grifoCria')), 'o grifo novo guarda cor, estilo e painel');
-ok(/var painel=refPrivadoMode\?'resu':'ref';/.test(corpo('grifoSelecao')) && /document\.getElementById\(painel==='resu'\?'resu-body':'ref-body'\)/.test(corpo('grifoSelecao')), '🧨 selecionar texto nas Diretrizes também oferece grifar');
+ok(/var c=grifoCtx\(\),painel=c\.painel;/.test(corpo('grifoSelecao')) && /root=c\.root;/.test(corpo('grifoSelecao')) && /painel:refPrivadoMode\?'resu':'ref',root:document\.getElementById\(refPrivadoMode\?'resu-body':'ref-body'\)/.test(corpo('grifoCtx')), '🧨 selecionar texto nas Diretrizes também oferece grifar');
 ok(/data-grifo-modo="sub" aria-pressed=/.test(corpo('grifoModal')) && /grifoRepinta\(g\)/.test(corpo('grifoModal')), 'a janela do grifo troca a cor e o estilo de um grifo que já existe');
 ok(/:root mark\.grifo\.g-sub,:root\[data-theme\] mark\.grifo\.g-sub\{background:transparent;/.test(html) && /mark\.grifo\.g-vermelho\{--gc:248,113,113\}/.test(html) && /:root\[data-theme="dark"\] mark\.grifo\{background:rgba\(var\(--gc\),\.3\)\}/.test(html),
   '🧨 CSS: cores via --gc (o tema escuro não pode forçar o amarelo) e o sublinhado sem fundo');
@@ -142,7 +142,7 @@ ok(/:root mark\.grifo\.g-sub,:root\[data-theme\] mark\.grifo\.g-sub\{background:
 const card2 = corpo('dirCardHTML');
 // 28/11/2026: o 🖍 e a estrela foram para a barra presa no topo do capítulo (professor: "deixar [...] a barra de cima
 // fixa de fazer o grife [...] Se o aluno estiver rolando para baixo o capítulo, o grife desaparece").
-ok(/var _grifoTopo=\(refFormat==='resumo'&&refTemaSel\)\?grifoTopoHTML\(d\):'';/.test(card2)
+ok(/var _grifoTopo=\(refFormat==='resumo'&&grifoCtx\(\)\.tema\)\?grifoTopoHTML\(d\):'';/.test(card2)
   && /\(_grifoTopo\|\|'<span class="dir-card-acoes">'\+favStarHTML\('resumo',d\)\+'<\/span>'\)/.test(card2), '🧨 o capítulo em texto tem de abrir com a barra fixa de grifos (e a estrela continua nos outros formatos)');
 ok(/\.grifo-topo\{position:sticky;top:env\(safe-area-inset-top,0px\);z-index:6;/.test(html), '🧨 a barra do topo tem de ficar presa ao rolar o capítulo (position:sticky)');
 // No celular quem rola é o html; se o body também tiver overflow (auto/hidden/scroll), ele vira a caixa de rolagem
@@ -159,11 +159,12 @@ ok(/var gd=e\.target&&e\.target\.closest\?e\.target\.closest\('\[data-grifo-dica
 ok(/if\(e\.pointerType==='mouse'\|\|e\.pointerType==='pen'\)setTimeout\(grifoAutoCria,30\);/.test(corpo('grifosInit')) && /grifoPonteiro=true;clearTimeout\(grifoAutoT\);/.test(corpo('grifosInit')),
   '🧨 no mouse, o trecho é grifado ao soltar o botão (e nunca enquanto ainda está apertado)');
 ok(/grifoAutoLiga\(false\)/.test(corpo('goPanel')), 'o grifo contínuo desliga ao trocar de tela');
-ok(/Grifo contínuo ligado: selecione um trecho e ele é grifado na hora/.test(corpo('grifoBarra')), 'a barra explica o grifo contínuo');
+ok(/var GRIFO_DICA_ALUNO='Grifo contínuo ligado: selecione um trecho e ele é grifado na hora/.test(html), 'a barra explica o grifo contínuo');
 ok(/\.grifo-dica-btn\[aria-pressed="true"\]\{/.test(html), 'o 🖍 aceso mostra que o grifo contínuo está ligado');
 vm.runInContext(html.match(/var grifoAuto=false,grifoAutoT=null,grifoPonteiro=false;/)[0], ctx);
+vm.runInContext(html.match(/var GRIFO_DICA_ALUNO='[^\n]*';/)[0] + html.match(/var GRIFO_DICA_PROF='[^\n]*';/)[0], ctx);
 vm.runInContext('function lsGet(k){return __salvo.ls[k];}', ctx);
-['grifoPref', 'grifoPrefSalva', 'grifoBarraPinta', 'grifoBarra', 'grifoAutoLiga', 'grifoAutoCria', 'grifoAjustaPalavras', 'grifoSelecao', 'grifoCria', 'grifoBarraSolta', 'grifoBarraPosiciona', 'grifoTopoPinta', 'grifoTopoHTML', 'grifoCardModal', 'grifoIco'].forEach((n) => vm.runInContext(corpo(n), ctx));
+['grifoPref', 'grifoPrefSalva', 'grifoBarraPinta', 'grifoBarraModo', 'grifoBarra', 'grifoAutoLiga', 'grifoAutoCria', 'grifoAjustaPalavras', 'grifoSelecao', 'grifoCria', 'grifoBarraSolta', 'grifoBarraPosiciona', 'grifoTopoPinta', 'grifoTopoHTML', 'grifoCardModal', 'grifoIco'].forEach((n) => vm.runInContext(corpo(n), ctx));
 const card3 = doc.createElement('div'); card3.className = 'dir-card';
 card3.innerHTML = '<button type="button" data-grifo-dica aria-pressed="false"></button><div class="dir-texto"><p>Selênio melhora a orbitopatia leve de Graves.</p></div>';
 doc.getElementById('resu-body').appendChild(card3);

@@ -8,6 +8,20 @@ atualizado: 2026-11-29
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **🧭 MENU DO PROFESSOR NO FORMATO NOVO + 🖍 GRIFO NO PAINEL (2026-11-29, v531; professor: *"A mudança do layout não
+  entrou no painel do professor. Modifique aqui também."* e *"a parte de grifar só entrou no painel do aluno, deixe também
+  no painel do professor"*).** O menu do painel ganhou o desenho do menu do aluno (v529): ícones de traço, 4 grupos que
+  recolhem (Gestão, Comunicação, Conteúdo, Clínica), item aceso com filete, faixa recolhida de 68 px (`body.adm-recolhido`;
+  localStorage `adm_recolhido` e `adm_grupos_fechados`), Perfil/Suporte/Sair no rodapé, logo que segue o tema. No celular
+  continua a gaveta azul-marinho (≤760 px). As 23 seções são as mesmas de antes (conferido contra a main).
+  Grifo: um contexto único, `grifoCtx()`, diz se a tela é a do aluno (`#resu-body`/`#ref-body`, `refSubSel`...) ou a do
+  professor (`#app-screen.admin-mode`: `#adm-main`, `admRefSub/admRefTema/admRefTipo`, painel `resu` em Resumos e `ref` em
+  Diretrizes, só com `admCurrentSec` em `ref`/`resumos`). Os grifos são os pessoais (`DB.grifos`, já sincronizados também
+  para o admin) e usam as mesmas chaves do aluno. No painel: barra do topo e menu da seleção iguais, sem o 🃏 (o baralho
+  pessoal não aparece no painel); "Meus grifos" abre uma janela (`#grifos-prof`; o painel não tem a aba Notas) e "Abrir no
+  capítulo" abre o capítulo no próprio painel; o editor (`.wys-edit`) nunca é grifado; o grifo contínuo desliga ao trocar
+  de seção. De quebra: o Analytics e Estudantes entravam em laço infinito (estouro de pilha) quando a biblioteca do Supabase
+  não carregava; agora só redesenham na 1ª falha. Testes: `test-menu-professor.js` e `test-grifo-professor.js`.
 - **🫧 BARRA DE BAIXO EM VIDRO FLUTUANTE (2026-11-29, v530; professor, com print do WhatsApp no iOS 26: *"Dá para deixar
   esses botões inferiores nesse formato meio que suspenso, transparente"*; prévia aprovada: *"Pode fazer"*).** A barra
   vira pílula flutuante (12 px das laterais, raio 32, 64 px de altura), translúcida com desfoque do conteúdo de trás
