@@ -2076,6 +2076,26 @@ html[data-theme="light"] .ig-pos-1{color:#2f5fc4}
   .ig-fila-linha{flex-wrap:wrap;row-gap:.4rem}.ig-pos{width:auto}.ig-fila-tx{flex-basis:calc(100% - 60px)}.ig-fila-stem{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
   .ig-fila-ic{width:100%;justify-content:flex-end}
 }
+/* Diretrizes e Resumos (29/11/2026): caminho no topo, abas com ícone, leitura com coluna ao lado */
+.adm-ref-cab h1{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.adm-capn{font-size:.8rem;font-weight:700;color:var(--blue2);background:rgba(85,133,232,.14);border-radius:7px;padding:.15rem .45rem;font-variant-numeric:tabular-nums}
+html[data-theme="light"] .adm-capn{color:#2f5fc4;background:#eef2ff}
+.adm-ref-sub{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-top:.45rem}
+.adm-ref-abas{margin-bottom:1rem}
+.adm-seg-it .adm-ic{width:15px;height:15px}
+.adm-ref-g{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start}
+.adm-ref-main{min-width:0}
+.adm-ref-rail{display:flex;flex-direction:column;gap:14px;position:sticky;top:.5rem;min-width:0}
+.adm-ref-rail>.card{margin:0}
+.adm-toc{display:flex;flex-direction:column;gap:2px}
+.adm-toc-it{display:flex;align-items:center;gap:.55rem;width:100%;text-align:left;padding:.42rem .5rem;border-radius:8px;border:0;background:none;font:inherit;font-size:.78rem;color:var(--t2);cursor:pointer;line-height:1.35}
+.adm-toc-it:hover{background:var(--s2);color:var(--tx)}
+.adm-toc-it.on{background:rgba(85,133,232,.12);color:var(--blue2);font-weight:600}
+html[data-theme="light"] .adm-toc-it.on{color:#2f5fc4}
+.adm-toc-n{width:20px;height:20px;flex:none;border-radius:6px;border:1px solid var(--bd);background:var(--s2);display:grid;place-items:center;font-size:.64rem;font-weight:700;color:var(--t2)}
+.adm-ref-nav{display:flex;flex-direction:column;gap:.5rem}
+.adm-ref-nav .btn{justify-content:flex-start;white-space:normal;text-align:left;line-height:1.3;height:auto;padding:.5rem .7rem}
+@media(max-width:1100px){.adm-ref-g{grid-template-columns:1fr}.adm-ref-rail{position:static}}
 /* MENU DO PROFESSOR NO FORMATO NOVO (29/11/2026; professor: "A mudança do layout não entrou no painel do professor.
    Modifique aqui também."). Mesmo desenho do menu do aluno (ícones de traço, grupos que recolhem, item aceso azul-claro com
    filete, recolher a faixa só de ícones, rodapé Perfil/Suporte/Sair), preso a #panel-adm. No computador (≥ 761 px, o corte
@@ -26822,7 +26842,7 @@ function admRefMapaGenAI(i){
   .catch(function(e){notify('Erro ao gerar mapa: '+((e&&e.message)||'falha'),'err');if(btn){btn.disabled=false;btn.innerHTML=lbl;}});
 }
 function admRefSecHTML(){
-  var L=refLabels();
+  var L=refLabels(),capCab=null;
   var g=(admRefEdit!==null&&diretrizes[admRefEdit])?diretrizes[admRefEdit]:null;
   var _fArt=(admRefMode==='res'&&admRefTipo==='artigo'); // formulário no modo Artigos
   var formHTML=(admRefShowForm||admRefInline!==null)?(
@@ -26943,8 +26963,12 @@ function admRefSecHTML(){
     // somente leitura — acrescida do botão Editar/Excluir por diretriz.
     var list=diretrizes.map(function(d,i){return {d:d,i:i};})
       .filter(function(x){return dirModeMatch(x.d)&&(String(x.d.sub||'Geral').trim()||'Geral')===admRefSub&&dirTemaOf(x.d)===admRefTema;});
-    var rhead='<button class="dir-back" data-admref-tback>← '+esc(admRefSub)+'</button>'
-      +'<div class="ph" style="margin-top:0"><h1>'+esc(admRefTema)+'</h1></div>';
+    // LAYOUT NOVO (29/11/2026, prévia aprovada): o caminho (Resumos › Obesidade › 02 · capítulo) sobe para o cabeçalho
+    // da página, com o selo de onde o capítulo aparece e "Editar" à direita; ver capCab no fim de admRefSecHTML.
+    var rhead='';
+    var _temasSub=dirTemaList(admRefSub,true,dirModeMatch,admRefMode==='res'?admRefTipo:null).map(function(t){return t.tema;});
+    var _capIdx=_temasSub.indexOf(admRefTema),_ehCap=(admRefMode==='res'&&admRefTipo!=='artigo');
+    capCab={num:(_ehCap&&_capIdx>=0)?((_capIdx<9?'0':'')+(_capIdx+1)):'',chip:'',meta:'',acoes:'',temas:_temasSub,idx:_capIdx};
     if(!list.length){
       body=rhead+'<div class="dir-empty-fmt">Nenhum '+L.one+' neste tema. Clique em “+ '+L.nova+'” para criar o primeiro.</div>';
     }else{
@@ -26956,11 +26980,13 @@ function admRefSecHTML(){
       // Videoaulas: no painel aparece em todo capítulo dos Resumos, para o professor adicionar.
       var _vidOk=(admRefMode==='res'&&!_fmtArt);
       if(refFormat==='video'&&!_vidOk)refFormat='resumo';
-      var fmts=[['resumo','📄 Resumo'],['flash','🃏 Flashcards'],['mapa','🧠 Mapas mentais']];
-      if(_vidOk)fmts.push(['video','🎬 Videoaulas']);
+      var _nFc=list.reduce(function(a,x){return a+(Array.isArray(x.d.flashcards)?x.d.flashcards.length:0);},0);
+      var _nVid=list.reduce(function(a,x){return a+dirVideosDe(x.d).length;},0);
+      var fmts=[['resumo','Resumo','doc'],['flash','Flashcards','cards',_nFc],['mapa','Mapa mental','map']];
+      if(_vidOk)fmts.push(['video','Videoaulas','play',_nVid]);
       var fmtAtivo=(refFormat==='flash'||refFormat==='mapa'||refFormat==='video')?refFormat:'resumo';
       body=rhead
-        +(_fmtArt?'':('<div class="dir-fmt">'+fmts.map(function(f){return '<button class="dir-fmt-btn'+(fmtAtivo===f[0]?' on':'')+'" data-admref-fmt="'+f[0]+'">'+f[1]+'</button>';}).join('')+'</div>'))
+        +(_fmtArt?'':('<div class="adm-seg adm-ref-abas" role="tablist">'+fmts.map(function(f){return '<button type="button" class="adm-seg-it'+(fmtAtivo===f[0]?' on':'')+'" data-admref-fmt="'+f[0]+'">'+admIco(f[2])+f[1]+(f[3]!=null?' <i>'+f[3]+'</i>':'')+'</button>';}).join('')+'</div>'))
         +list.map(function(x){
           // Flashcards e Mapas editam in-loco (não precisam de "Editar tudo").
           // O Resumo é só-leitura → ganha um botão ✏️ Editar no canto superior.
@@ -27003,10 +27029,26 @@ function admRefSecHTML(){
           // Editar; tocar no cartão abre na leitura, como o aluno (admCapMapaHTML).
           if(fmtAtivo==='mapa'&&admCapMM!==x.i&&dirMapaParaMM(x.d))editBtn='<button class="btn btn-outline btn-sm" data-adm-capmm-editar="'+x.i+'">✏️ Editar</button>';
           var head='<div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin-bottom:.4rem">'+statusTag+'<div style="display:flex;gap:.4rem;flex-wrap:wrap">'+toggleBtn+editBtn+'</div></div>';
+          if(list.length===1){
+            capCab.chip=rasc?'<span class="adm-chip adm-chip-gold">Rascunho · só você vê</span>'
+              :(priv?'<span class="adm-chip adm-chip-gold">No ar para assinantes</span>':'<span class="adm-chip adm-chip-grn">Publicado nas Diretrizes</span>');
+            capCab.acoes=toggleBtn.replace('class="btn btn-primary btn-sm"','class="btn btn-primary btn-sm adm-btn-ic"')
+              +editBtn.replace('class="btn btn-outline btn-sm"','class="btn btn-outline btn-sm adm-btn-ic"').replace('✏️ Editar',admIco('edit')+'Editar');
+            head='';
+          }
           return '<div class="adm-ref-view" style="margin-bottom:1.1rem">'
             +head
             +((admRefInline===x.i&&isResumo)?admRefWysHTML(x.d):(fmtAtivo==='flash'?admRefFlashHTML(x.d,x.i):fmtAtivo==='mapa'?admCapMapaHTML(x.d,x.i):fmtAtivo==='video'?admRefVideoHTML(x.d,x.i):dirCardHTML(x.d,x.i)))+'</div>';
         }).join('');
+      // Um capítulo só, em texto e fora do editor: coluna de leitura e, ao lado, sumário, ficha e vizinhos.
+      if(list.length===1&&fmtAtivo==='resumo'&&admRefInline===null){
+        var _d=list[0].d,_info=(admRefMode==='res'&&!_fmtArt)?resuCapInfo(admRefSub,admRefTema,dirModeMatch):null;
+        var _meta=[];if(_d.fonte)_meta.push(esc(_d.fonte));if(_d.ano)_meta.push(esc(String(_d.ano)));if(_info&&_info.min)_meta.push('≈ '+_info.min+' min de leitura');
+        capCab.meta=_meta.join(' · ');
+        var _seq=1;
+        body=body.replace(/<div class="adm-ref-view"/,'<div class="adm-ref-g"><div class="adm-ref-main"><div class="adm-ref-view"')+'</div>'
+          +'<aside class="adm-ref-rail">'+admRefRailHTML(_d,_info,capCab,L)+'</aside></div>';
+      }
     }
   }
   // Botão de ação contextual: dentro do tema → "Nova diretriz"; na grade de
@@ -27017,8 +27059,54 @@ function admRefSecHTML(){
     if(admRefSub&&admRefTema)addBtn='<button class="btn btn-primary" id="btn-adm-ref-new" style="padding:.55rem 1.1rem">+ '+L.nova+'</button>';
     else if(admRefSub)addBtn='<button class="btn btn-primary" id="btn-adm-ref-new" style="padding:.55rem 1.1rem">➕ Adicionar '+((admRefMode==='res'&&admRefTipo==='artigo')?'artigo':'tema')+'</button>';
   }
-  return '<div class="adm-ph" style="display:flex;align-items:flex-start;justify-content:space-between;gap:.6rem;flex-wrap:wrap"><div><h1>'+L.h1+'</h1></div><div style="display:flex;gap:.5rem;flex-wrap:wrap">'+addBtn+'</div></div>'
+  if(capCab&&!admRefShowForm){
+    var _ch=admIco('chev');
+    return '<div class="adm-ph adm-ph2 adm-ref-cab"><div style="min-width:0">'
+        +'<div class="adm-crumb"><button type="button" data-admref-back>'+L.h1+'</button>'+_ch+'<button type="button" data-admref-tback>'+esc(admRefSub)+'</button>'+_ch+'<b>'+(capCab.num?capCab.num+' · ':'')+esc(admRefTema)+'</b></div>'
+        +'<h1>'+(capCab.num?'<span class="adm-capn">'+capCab.num+'</span>':'')+esc(admRefTema)+'</h1>'
+        +((capCab.chip||capCab.meta)?'<div class="adm-ref-sub">'+capCab.chip+(capCab.meta?'<span class="adm-mini">'+capCab.meta+'</span>':'')+'</div>':'')
+      +'</div><div class="adm-ph-acts">'+capCab.acoes+addBtn.replace('class="btn btn-primary" id="btn-adm-ref-new" style="padding:.55rem 1.1rem">+ ','class="btn btn-primary btn-sm adm-btn-ic" id="btn-adm-ref-new">'+admIco('plus'))+'</div></div>'
+      +'<div class="adm-pc">'+body+'</div>';
+  }
+  return '<div class="adm-ph adm-ph2"><div><div class="adm-crumb">Conteúdo</div><h1>'+L.h1+'</h1></div><div class="adm-ph-acts">'+addBtn+'</div></div>'
     +'<div class="adm-pc">'+body+'</div>';
+}
+// Coluna ao lado do capítulo (29/11/2026): sumário (títulos ## e ### do texto), ficha e os vizinhos da subespecialidade.
+// O sumário rola até o título (data-adm-toc = posição entre os h2/h3 do texto); os vizinhos abrem pelo mesmo
+// data-admref-tema da grade de temas.
+function admRefTitulos(md){
+  var out=[];String(md||'').split('\n').forEach(function(l){var m=/^#{2,3}\s+(.+)$/.exec(l.trim());if(m)out.push(m[1].replace(/[*_`]/g,'').trim());});
+  return out;
+}
+function admRefRailHTML(d,info,cab,L){
+  var tit=admRefTitulos(d.resumo),h='';
+  if(tit.length){
+    h+='<div class="card"><div class="card-head"><span class="card-title">Neste capítulo</span><span class="adm-mini">'+tit.length+' seç'+(tit.length===1?'ão':'ões')+'</span></div><div class="adm-toc">'
+      +tit.slice(0,14).map(function(t,k){return '<button type="button" class="adm-toc-it" data-adm-toc="'+k+'"><span class="adm-toc-n">'+(k+1)+'</span>'+esc(t)+'</button>';}).join('')
+      +(tit.length>14?'<div class="adm-mini" style="padding:.3rem .5rem">+ '+(tit.length-14)+' seções</div>':'')+'</div></div>';
+  }
+  var priv=dirIsPrivate(d),rasc=dirIsRascunho(d);
+  var nFc=Array.isArray(d.flashcards)?d.flashcards.length:0,temMapa=!!(d.mapa&&typeof d.mapa==='object'&&((d.mapa.nodes&&d.mapa.nodes.length)||d.mapa.central));
+  var linha=function(a,b){return '<div class="adm-agir-l"><span>'+a+'</span><b>'+b+'</b></div>';};
+  h+='<div class="card"><div class="card-head"><span class="card-title">Sobre '+(admRefMode==='res'?'o capítulo':'esta diretriz')+'</span></div>'
+    +(cab.num&&cab.temas.length?linha('Capítulo',cab.num+' de '+cab.temas.length):'')
+    +(d.fonte?linha('Fonte',esc(d.fonte)):'')+(d.ano?linha('Ano',esc(String(d.ano))):'')
+    +linha('Onde aparece',rasc?'só você (rascunho)':(priv?'Resumos (assinantes)':'Diretrizes (todos os alunos)'))
+    +linha('Flashcards',nFc)+linha('Mapa mental',temMapa?'sim':'não')
+    +(admRefMode==='res'?linha('Videoaulas',dirVideosDe(d).length):'')
+    +'</div>';
+  if(cab.temas.length>1){
+    if(cab.num&&cab.idx>=0){
+      var ant=cab.temas[cab.idx-1],prox=cab.temas[cab.idx+1],nn=function(k){return (k<9?'0':'')+(k+1);};
+      h+='<div class="adm-ref-nav">'+(ant?'<button type="button" class="btn btn-outline btn-sm adm-btn-ic" data-admref-tema="'+esc(ant)+'">'+admIco('chevl')+nn(cab.idx-1)+' · '+esc(ant)+'</button>':'<span></span>')
+        +(prox?'<button type="button" class="btn btn-outline btn-sm adm-btn-ic" data-admref-tema="'+esc(prox)+'">'+nn(cab.idx+1)+' · '+esc(prox)+admIco('chev')+'</button>':'')+'</div>';
+    }else{
+      h+='<div class="card"><div class="card-head"><span class="card-title">'+esc(admRefSub)+'</span><span class="adm-mini">'+cab.temas.length+' '+L.many+'</span></div><div class="adm-toc">'
+        +cab.temas.slice(0,12).map(function(t){var on=t===admRefTema;return '<button type="button" class="adm-toc-it'+(on?' on':'')+'"'+(on?'':' data-admref-tema="'+esc(t)+'"')+'>'+esc(t)+'</button>';}).join('')
+        +(cab.temas.length>12?'<button type="button" class="adm-toc-it adm-mini" data-admref-tback2>ver todas</button>':'')+'</div></div>';
+    }
+  }
+  return h;
 }
 // ── EDIÇÃO INLINE (painel Diretrizes): cada flashcard e cada linha do mapa ──
 // Só no admin (admRefSecHTML). O aluno segue vendo dirCardHTML (somente leitura).
@@ -29151,6 +29239,12 @@ function bindAdmSec(sec){
     // Visão do tema (idêntica ao aluno): troca de formato, flip dos flashcards e
     // abre/fecha dos ramos do mapa mental.
     main.querySelectorAll('[data-admref-fmt]').forEach(function(b){b.addEventListener('click',function(){refFormat=b.dataset.admrefFmt;rerenderRef();});});
+    main.querySelectorAll('[data-adm-toc]').forEach(function(b){b.addEventListener('click',function(){
+      var hs=main.querySelectorAll('.adm-ref-main .dir-texto h2, .adm-ref-main .dir-texto h3'),h=hs[parseInt(b.getAttribute('data-adm-toc'),10)];
+      if(h&&h.scrollIntoView){try{h.scrollIntoView({block:'start',behavior:'smooth'});}catch(e){h.scrollIntoView(true);}}
+      main.querySelectorAll('[data-adm-toc]').forEach(function(x){x.classList.toggle('on',x===b);});
+    });});
+    main.querySelectorAll('[data-admref-tback2]').forEach(function(b){b.addEventListener('click',function(){admRefTema='';refResetTemaUi();rerenderRef();});});
     // Buscador de imagem aberta (PMC/Open-i) no editor de Resumos
     if(admOpenImgTema!==admRefTema){admOpenImgTema=admRefTema;admOpenImgResults=[];}
     if(document.getElementById('adm-oi-panel'))admOpenImgBind(document.getElementById('adm-oi-panel'));

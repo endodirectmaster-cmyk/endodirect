@@ -119,6 +119,18 @@ ok(!dd.querySelector('.adm-seg-it.on') && dd.querySelector('.adm-st-acao').getAt
 d3.window.eval('stShowView("postados")');
 ok(dd.querySelector('[data-stview="postados"]').classList.contains('on') && dd.querySelector('.adm-st-acao').getAttribute('aria-pressed') === 'false', 'tocar em Postadas acende a aba');
 
+// Diretrizes e Resumos (29/11/2026)
+const rf = corpo('admRefSecHTML');
+ok(/'<div class="adm-crumb"><button type="button" data-admref-back>'\+L\.h1\+'<\/button>'\+_ch\+'<button type="button" data-admref-tback>'/.test(rf), '🧨 o caminho no topo volta para a lista (data-admref-back) e para os temas (data-admref-tback)');
+ok(!/<button class="dir-back" data-admref-tback>/.test(rf), 'o botão "← voltar" antigo saiu (só um data-admref-tback na tela: o bind usa querySelector)');
+ok(/var fmts=\[\['resumo','Resumo','doc'\],\['flash','Flashcards','cards',_nFc\],\['mapa','Mapa mental','map'\]\];/.test(rf) && /class="adm-seg-it'\+\(fmtAtivo===f\[0\]\?' on':''\)\+'" data-admref-fmt="'/.test(rf), 'abas sem emoji, com ícone e contagem, e o mesmo data-admref-fmt');
+ok(/if\(list\.length===1&&fmtAtivo==='resumo'&&admRefInline===null\)\{/.test(rf), 'a coluna ao lado só entra com um capítulo, em texto e fora do editor');
+const d4 = new JSDOM('<!doctype html><body></body>', { runScripts: 'outside-only', virtualConsole: vc });
+d4.window.eval(corpo('admRefTitulos'));
+ok(JSON.stringify(d4.window.eval('admRefTitulos("## Um\\ntexto\\n### Dois **forte**\\n#### fora\\n# Título\\n## Três")')) === JSON.stringify(['Um', 'Dois forte', 'Três']), 'o sumário lista os títulos ## e ### (sem marcação), na ordem');
+ok(/data-admref-tema="'\+esc\(ant\)\+'"/.test(corpo('admRefRailHTML')) && /data-admref-tema="'\+esc\(prox\)\+'"/.test(corpo('admRefRailHTML')), 'capítulo anterior e seguinte abrem pelo mesmo data-admref-tema da grade');
+ok(/main\.querySelectorAll\('\[data-adm-toc\]'\)/.test(html) && /\.adm-ref-main \.dir-texto h2, \.adm-ref-main \.dir-texto h3/.test(html), 'tocar no sumário rola até o título');
+
 if (falhas.length) {
   console.error('test-painel-telas-novas: ' + falhas.length + ' falha(s)');
   falhas.forEach((f) => console.error(' - ' + f));

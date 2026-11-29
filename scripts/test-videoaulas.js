@@ -86,7 +86,7 @@ ok('o card mostra as videoaulas no formato video', card.indexOf("}else if(refFor
 
 // ---- 5. o painel ---------------------------------------------------------------------------
 const adm = extrai('admRefSecHTML');
-ok('painel: aba em todo capítulo dos Resumos (fora dos artigos)', adm.indexOf("var _vidOk=(admRefMode==='res'&&!_fmtArt);") > 0 && adm.indexOf("if(_vidOk)fmts.push(['video','🎬 Videoaulas']);") > 0);
+ok('painel: aba em todo capítulo dos Resumos (fora dos artigos)', adm.indexOf("var _vidOk=(admRefMode==='res'&&!_fmtArt);") > 0 && adm.indexOf("if(_vidOk)fmts.push(['video','Videoaulas','play',_nVid]);") > 0); // 29/11/2026: aba com ícone e contagem
 ok('painel: o formato video abre o editor de videoaulas', adm.indexOf("fmtAtivo==='video'?admRefVideoHTML(x.d,x.i)") > 0);
 ok('painel: o editor do resumo só abre no formato resumo', adm.indexOf("var isResumo=(fmtAtivo==='resumo');") > 0);
 const ed = extrai('admRefVideoHTML');

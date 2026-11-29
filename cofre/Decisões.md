@@ -8,6 +8,15 @@ atualizado: 2026-11-29
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **📚 DIRETRIZES E RESUMOS (PAINEL) NO FORMATO NOVO (2026-11-29, v534; prévia aprovada: *"Aprovo todas as pendencias"*).**
+  No capítulo aberto: caminho no topo (Resumos › Obesidade › 02 · capítulo), com `data-admref-back`/`data-admref-tback`
+  (o "← voltar" antigo saiu: o bind usa `querySelector`, só pode haver um de cada); título com o número do capítulo;
+  selo de onde aparece (Rascunho / No ar para assinantes / Publicado nas Diretrizes) e fonte · ano · minutos de leitura;
+  "Editar" (e "Liberar", no rascunho) e "+ Novo" à direita (`capCab`). Abas sem emoji, com ícone e contagem (mesmo
+  `data-admref-fmt`). Com um só item, em texto e fora do editor: leitura à esquerda e, ao lado (`admRefRailHTML`),
+  sumário dos títulos ## e ### (rola até o título), ficha (capítulo N de M, fonte, ano, onde aparece, flashcards, mapa,
+  videoaulas) e capítulo anterior/seguinte (Resumos) ou as outras diretrizes da subespecialidade (Diretrizes), pelo
+  mesmo `data-admref-tema` da grade. Com mais de um item no tema, cada um segue com o seu selo e botões, como antes.
 - **📲 QUESTÃO DO DIA (PAINEL) NO FORMATO NOVO (2026-11-29, v533; prévia aprovada: *"Aprovo todas as pendencias"*).**
   Abre na Fila (`admStoriesView='fila'`). No topo: "Como o aluno vê", "Nova questão" e "Gerar lote com IA" (classe
   `adm-st-acao`, marcados por `aria-pressed`). Destaque da próxima da fila com a arte real do story quando já existe
