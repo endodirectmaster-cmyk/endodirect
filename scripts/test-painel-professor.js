@@ -171,8 +171,9 @@ const semComentarios = SRC.replace(/^\s*\/\/.*$/gm, '');
 {
   ok('busca a RPC do perfil', /rpc\('endodirect_admin_overview_perfil'\)/.test(semComentarios));
   ok('falha da RPC não derruba o Analytics', /catch\(function\(\)\{admPerfilPro=null;\}\)/.test(semComentarios));
+  // 29/11/2026: "Quem são os alunos" põe o perfil e a origem lado a lado (perfil à esquerda).
   ok('o card entra na página antes da origem geográfica',
-     semComentarios.indexOf("+perfilHtml\n  +geoHtml") > 0);
+     semComentarios.indexOf("'<div class=\"adm-g2\">'+perfilHtml+'<div class=\"adm-col\">'+geoHtml+'</div></div>'") > 0);
   // O denominador é quem informou.
   ok('o percentual usa comPerfil como denominador', /comPerfil\?Math\.round\(n\(x\.n\)\/comPerfil\*100\)/.test(semComentarios));
   ok('e não usa o total de alunos', semComentarios.indexOf('n(x.n)/n(ov.alunos)') < 0);

@@ -8,6 +8,29 @@ atualizado: 2026-11-29
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **🧾 PAINEL DO PROFESSOR — ANALYTICS E PROVAS & QUESTÕES NO FORMATO NOVO; BANCO COM NOMES UNIFICADOS; NOTA NA
+  TEEM2025-034 (2026-11-29, v532; professor, sobre as prévias e as pendências: *"Aprovo todas as pendencias"*).**
+  - **Analytics:** números com ícone (`kpi(val,lbl,cor,sub,ico)`, `admIco`/`ADM_ICONES`); **"Para agir hoje"**
+    (`admAgirHTML`) com vencidas, sem acesso e conversão lado a lado, e "Ver nomes" abre o cartão completo embaixo já com
+    a lista aberta (`admAgirAberto`); desempenho das subespecialidades em barras com 3 melhores e 3 piores marcadas (no
+    lugar de "Maior acerto/erro" e da tabela recolhida); conteúdo de estudo e uso das ferramentas (este segue recolhido,
+    pedido de 18/11) à direita; "Quem são os alunos" com perfil e origem lado a lado. "Atualizar" recarrega números e
+    alunos. Corrigido um `<div>` sem fechamento no cartão de perfil (a origem caía dentro dele).
+  - **Provas & Questões:** abre no Banco (`admProvaSubtab='banco'`); "Importar PDF com IA" e "Nova questão" viraram
+    botões no topo (com caminho de volta); 5 números (total, Endodirect, TEEM, casos discursivos, com imagem); filtros
+    numa linha, com busca por código **ou trecho do enunciado**; tabela de 25 por página, **mais novas primeiro**, com a
+    questão escolhida aberta ao lado (o mesmo cartão de Editar/Excluir). Alternativas do cartão legíveis no tema claro
+    (saiu o fundo `#161f38` fixo). Na prévia eu tinha escrito "80 sem comentário": eram os 80 casos discursivos do TEEM;
+    nenhuma de múltipla escolha está sem comentário (8 anuladas, 29 com `revisar_gabarito`).
+  - **Banco (SQL, backup `main-antes-areas-e-nota-teem034-2026-11-29`, guarda por md5 de `provas`):** "Básica" (141) →
+    Endocrinologia Básica; "Dislipidemia e Aterosclerose" (9) → Lípides; "Endocrinologia Feminina e Andrologia" (14) →
+    11 Feminina e 3 Masculina (TEEM2019-075, TEEM2019-CASO-04, TEEM2020-084: hipogonadismo e testosterona no homem).
+    165 questões, só o campo `area` (e a nota abaixo) mudou; 14 subespecialidades. `AREA_CANON` ganhou Básica e
+    Dislipidemia (aba antiga não devolve o rótulo). A troca de anabolizantes para o Esporte, autorizada em 28/11, já
+    estava feita (25 no Esporte, nenhuma na Masculina).
+  - **TEEM2025-034:** gabarito oficial D mantido; "Atualização" no padrão das notas: pela ADA 2026, sem hiperglicemia
+    inequívoca o diagnóstico exige dois resultados alterados e o segundo exame se faz sem demora; reteste em 3 a 6 meses
+    só para resultados próximos do limiar (Standards of Care 2026, seção 2).
 - **🧭 MENU DO PROFESSOR NO FORMATO NOVO + 🖍 GRIFO NO PAINEL (2026-11-29, v531; professor: *"A mudança do layout não
   entrou no painel do professor. Modifique aqui também."* e *"a parte de grifar só entrou no painel do aluno, deixe também
   no painel do professor"*).** O menu do painel ganhou o desenho do menu do aluno (v529): ícones de traço, 4 grupos que

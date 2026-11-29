@@ -1,0 +1,108 @@
+// Regressão: telas do painel do professor no formato novo (29/11/2026; o professor aprovou as prévias: "Aprovo todas
+// as pendencias"). Analytics: "Para agir hoje" com os três cartões lado a lado e a lista completa embaixo em "Ver
+// nomes". Provas & Questões: o Banco é a tela principal, com busca por código ou trecho do enunciado, tabela (mais
+// novas primeiro) e a questão escolhida aberta ao lado. Banco: rótulos antigos de subespecialidade canonizados.
+const fs = require('fs');
+const path = require('path');
+const { JSDOM, VirtualConsole } = require('jsdom');
+
+const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+const falhas = [];
+function ok(c, m) { if (!c) falhas.push(m); }
+function corpo(nome) {
+  const i = html.indexOf('\nfunction ' + nome + '(');
+  if (i < 0) throw new Error('função ' + nome + ' não encontrada');
+  let d = 0;
+  for (let j = html.indexOf('{', i); j < html.length; j++) {
+    if (html[j] === '{') d++;
+    else if (html[j] === '}') { d--; if (!d) return html.slice(i, j + 1); }
+  }
+  throw new Error('não fechou ' + nome);
+}
+
+// Estrutura
+const an = corpo('admAnalyticsHTML');
+ok(/html\+=admAgirHTML\(\);/.test(an) && an.indexOf('admAgirHTML()') < an.indexOf("'Desempenho por subespecialidade'".slice(1, -1)), '🧨 "Para agir hoje" logo abaixo dos números, antes do desempenho');
+ok(/id="adm-analytics-atualizar"/.test(an) && /loadAdmOverview\(true\);\}catch\(er\)\{\}try\{loadAdmEstudantes\(true\);/.test(corpo('admAgirIniciar')), 'botão "Atualizar" recarrega os números e a lista de alunos');
+ok(html.includes('try{admAgirIniciar();}catch(e){}'), 'admAgirIniciar é chamado na carga');
+ok(/var admCurrentSec='analytics',admProvaSubtab='banco',/.test(html), '🧨 Provas & Questões abre no Banco');
+ok(!/class="adm-subtabs"/.test(corpo('admProvasSecHTML')) && /data-psub="importar"/.test(corpo('admProvasSecHTML')) && /data-psub="manual"/.test(corpo('admProvasSecHTML')), 'Importar PDF e Nova questão viram botões no topo (sem as três abas)');
+ok(/bindBancoSel\(\);\n  \}\n\n  if\(sec==='flashcards'\)/.test(html), 'tocar numa linha do Banco abre a questão ao lado');
+ok(!/#161f38/.test(corpo('admProvaCardHTML')), 'alternativas da questão legíveis no tema claro (sem fundo escuro fixo)');
+ok(/var AREA_CANON=\{'Andrologia':'Endocrinologia Masculina','Básica':'Endocrinologia Básica','Dislipidemia e Aterosclerose':'Lípides'\};/.test(html), '🧨 rótulos antigos de subespecialidade canonizados ao carregar (banco unificado em 29/11/2026)');
+
+// Comportamento: Analytics
+const vc = new VirtualConsole(); vc.on('jsdomError', function () {});
+const dom = new JSDOM('<!doctype html><body><div id="adm-main"></div></body>', { runScripts: 'outside-only', virtualConsole: vc });
+const w = dom.window;
+w.eval(`
+  var ADM_VENCE_EM_DIAS=7,ADM_SUMIDO_DIAS=14,admListasAbertas={},admEstErr='',admEstData=null,renders=0;
+  var VENC=[],SUM=[];function admVencidasLista(){return VENC;}function admSumidosLista(){return SUM;}
+  function admConvIsPaying(e){return e&&e.pago;}
+  function admVencidasCardHTML(){return '<div class="card">LISTA-VENCIDAS '+(admListasAbertas.vencendo?'aberta':'fechada')+'</div>';}
+  function admSumidosCardHTML(){return '<div class="card">LISTA-SUMIDOS</div>';}
+  function admConversionCardHTML(){return '<div class="card">CONVERSAO</div>';}
+  function renderAdmSec(s){renders++;document.getElementById('adm-main').innerHTML=admAgirHTML();}
+  function loadAdmOverview(){}function loadAdmEstudantes(){}
+`);
+w.eval(html.match(/var ADM_ICONES=\{[\s\S]*?\n\};/)[0]);
+['admIco', 'admConvNumeros', 'admAgirCard', 'admAgirHTML', 'admAgirIniciar'].forEach((n) => w.eval(corpo(n)));
+w.eval(html.match(/var admAgirAberto='',admAgirLigado=false;/)[0]);
+const doc = w.document;
+ok(/…/.test(w.eval('admAgirHTML()')), 'enquanto a lista de alunos carrega, os cartões mostram "…"');
+w.eval(`admEstData={students:[{pago:1},{pago:1},{pago:0},{pago:0}],este_mes:3};VENC=[{v:{dias:-2}},{v:{dias:0}},{v:{dias:5}}];SUM=[{dias:16},{dias:40},{dias:null}];`);
+let h = w.eval('admAgirHTML()');
+doc.getElementById('adm-main').innerHTML = h;
+const cards = [...doc.querySelectorAll('.adm-agir-card')];
+ok(cards.length === 3, 'três cartões lado a lado (' + cards.length + ')');
+ok(cards[0].querySelector('.adm-agir-n').textContent === '3' && /Já vencidas\s*2/.test(cards[0].textContent.replace(/\s+/g, ' ')) && /Vencem em até 7 dias\s*1/.test(cards[0].textContent.replace(/\s+/g, ' ')), '🧨 vencidas: 3 no total, 2 já vencidas e 1 vencendo');
+ok(cards[1].querySelector('.adm-agir-n').textContent === '3' && /14 a 29 dias\s*1/.test(cards[1].textContent.replace(/\s+/g, ' ')) && /30 dias ou mais \(ou nunca\)\s*2/.test(cards[1].textContent.replace(/\s+/g, ' ')), 'sem acesso: 3, sendo 1 de 14 a 29 dias e 2 de 30+ ou nunca');
+ok(cards[2].querySelector('.adm-agir-n').textContent === '50%' && /2 · 2/.test(cards[2].textContent), 'conversão: 50% (2 assinantes, 2 em degustação)');
+ok(!doc.getElementById('adm-agir-det'), 'fechado, a lista completa não aparece');
+w.eval('admAgirIniciar()');
+doc.querySelector('[data-adm-agir="vencidas"]').dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+ok(w.eval('admAgirAberto') === 'vencidas' && /LISTA-VENCIDAS aberta/.test(doc.getElementById('adm-agir-det').textContent), '🧨 "Ver nomes" abre a lista completa embaixo, já aberta');
+ok(doc.querySelector('[data-adm-agir="vencidas"]').textContent === 'Fechar' && doc.querySelector('.adm-agir-card.on'), 'o cartão aberto fica marcado e o botão vira "Fechar"');
+doc.querySelector('[data-adm-agir="vencidas"]').dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+ok(w.eval('admAgirAberto') === '' && !doc.getElementById('adm-agir-det'), '"Fechar" recolhe');
+w.eval("admEstErr='x'");
+ok(/—/.test(w.eval('admAgirHTML()')), 'falha ao carregar alunos: "—" nos cartões, sem quebrar');
+
+// Comportamento: Banco em tabela
+const d2 = new JSDOM('<!doctype html><body></body>', { runScripts: 'outside-only', virtualConsole: vc });
+const b = d2.window;
+b.eval(`
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function canonSub(s){return s;}function rotuloSubesp(s){return s;}function qbTemaDe(){return '';}
+  function admProvaCardHTML(q,i){return '<div class="card" data-card="'+i+'">'+esc(q.code)+'</div>';}
+  var admBancoArea='',admBancoTema='',admBancoCode='',admBancoAno='',admBancoInst='',admBancoPage=0,admBancoEditIdx=null;
+  var provasDB=[];for(var k=0;k<60;k++)provasDB.push({code:'Q-'+k,stem:k===7?'Paciente com doença de Paget e claudicação':'Enunciado '+k,area:'Diabetes',inst:k%2?'TEEM':'Endodirect',ano:'2026',options:{A:'a',B:'b'},answer:k===3?'':'A',explanation:k===4?'':'ok',type:k===5?'disc':undefined,img:k===6?'x.png':''});
+`);
+b.eval(html.match(/var ADM_ICONES=\{[\s\S]*?\n\};/)[0]);
+b.eval(corpo('admIco'));
+b.eval(html.match(/function admBancoActiveFilter\(\)\{[^\n]*/)[0]);
+['admProvasFilter', 'admBancoCount', 'admBqSituacao', 'admProvasListHTML'].forEach((n) => b.eval(corpo(n)));
+b.eval(html.match(/var admBancoSel=null,ADM_BANCO_LINHAS=25;/)[0]);
+const bd = b.document;
+bd.body.innerHTML = b.eval('admProvasListHTML()');
+const linhas = [...bd.querySelectorAll('tr[data-adm-bq-sel]')];
+ok(linhas.length === 25, '🧨 sem filtro, a tabela já mostra o banco (25 por página): ' + linhas.length);
+ok(linhas[0].getAttribute('data-adm-bq-sel') === '59' && linhas[0].classList.contains('on') && bd.querySelector('[data-card="59"]'), '🧨 mais novas primeiro, e a primeira linha já abre ao lado');
+ok(/1–25 de 60/.test(bd.body.textContent) && bd.getElementById('adm-bq-next'), 'rodapé com a contagem e as setas de página');
+const sit = (i) => b.eval('admBqSituacao(provasDB[' + i + '])');
+ok(/anulada/.test(sit(3)) && /sem comentário/.test(sit(4)) && /caso discursivo/.test(sit(5)) && /imagem/.test(sit(6)) && /completa/.test(sit(8)), 'situação: anulada, sem comentário, caso discursivo, imagem, completa');
+b.eval("admBancoCode='paget';admBancoPage=0");
+bd.body.innerHTML = b.eval('admProvasListHTML()');
+ok(bd.querySelectorAll('tr[data-adm-bq-sel]').length === 1 && bd.querySelector('[data-card="7"]'), '🧨 a busca acha também por trecho do enunciado');
+b.eval("admBancoCode='q-1';admBancoSel=12");
+bd.body.innerHTML = b.eval('admProvasListHTML()');
+ok(bd.querySelector('tr.on').getAttribute('data-adm-bq-sel') === '12' && bd.querySelector('[data-card="12"]'), 'a questão escolhida continua aberta ao lado');
+b.eval("admBancoCode='nada-disso'");
+ok(/Nenhuma questão encontrada/.test(b.eval('admProvasListHTML()')), 'busca sem resultado avisa');
+
+if (falhas.length) {
+  console.error('test-painel-telas-novas: ' + falhas.length + ' falha(s)');
+  falhas.forEach((f) => console.error(' - ' + f));
+  process.exit(1);
+}
+console.log('test-painel-telas-novas: ok');

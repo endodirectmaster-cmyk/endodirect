@@ -2658,6 +2658,14 @@ try {
   const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
   fail('regressão do grifo no painel do professor (index.html) falhou:\n' + out);
 }
+// TELAS DO PAINEL DO PROFESSOR NO FORMATO NOVO (29/11/2026). Professor, sobre as prévias: "Aprovo todas as pendencias".
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-painel-telas-novas.js')], { stdio: 'pipe' });
+  ok('Painel do professor: Analytics com "Para agir hoje" e Banco de questões em tabela (busca, mais novas primeiro, questão ao lado)');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão das telas novas do painel do professor (index.html) falhou:\n' + out);
+}
 
 // CÓPIA ENDODIRECT DE QUESTÃO DO TEEM (28/11/2026). Professor: "Pode deixar conforme você sugeriu" (para quem tem o
 // EndoTEEM, a cópia sai do Banco quando a original TEEM está nele; nada é apagado).
