@@ -11,10 +11,13 @@ atualizado: 2026-11-29
   Andrologia → Masculina (5; 2 em Amenorreia; 1 em Transgeneridade), cópia TEEM escondida para quem tem o EndoTEEM. Ver [[Decisões]].
 - **Próximos temas do Banco (professor, 28/11):** ~~Tireoide~~ (feita em 28/11, +53) e, em seguida, a **Endocrinologia Pediátrica**, com o mesmo
   roteiro (≥ 40 nos temas grandes, ~15 nos específicos, retirar repetidas). Limite semanal de uso estava em aviso em 28/11: começar só com folga.
-  - Em andamento (29/11): Pediátrica 60 (puberdade/síndromes 32 e esporte 14 revisados; DM/tireoide/obesidade 28 em revisão) + Esporte 14.
-    Depois: cross_dedup, prep_geral por área (códigos a partir de ENDODIRECT-2950), gravar, recontar.
+  - Feito (29/11): Pediátrica +60 e Esporte +14 (ENDODIRECT-2903 a 2976). Contagem: puberdade precoce 35, diabetes e
+    hipoglicemia 26, tireoide 22, obesidade/dislipidemia 16, síndromes 15; Esporte: exercício e diabetes 15, desempenho 15.
+- **Banco por tema (29/11):** feitas também Endocrinologia Básica (+19) e Endocrinopatias (+75), ENDODIRECT-2977 a 3070.
+  Possível próxima rodada: hipoglicemia por IGF-2 (tumor de células não ilhotas) em Diabetes, se o professor quiser.
 - **Tratado de Obesidade (Mancini, 4ª ed.):** o professor manda prints dos capítulos; comparar com os resumos de obesidade e propor só o que
-  falta (texto nosso, citando o livro). Pedir o Sumário com as Partes 2 a 8 abertas para escolher os capítulos. Cap. 76 feito em 29/11.
+  falta (texto nosso, citando o livro). Feitos em 29/11: cap. 76 (tirzepatida, bloco no resumo 74), cap. 111 (capítulo novo
+  de microbiota), cap. 8 (já coberto). Candidatos: 110 (ferro e esteatose metabólica) e 113 (melatonina).
 
 ## 🗣️ Linguagem: o que falta da varredura (28/11)
 

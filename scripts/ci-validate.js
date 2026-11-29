@@ -2613,6 +2613,16 @@ try {
   fail('regressão da linguagem centrada na pessoa (index.html) falhou:\n' + out);
 }
 
+// OSCE EM MÚLTIPLA ESCOLHA (29/11/2026). Professor: "não tem sentido esse pontos a melhorar, tendo em vista que foi formato
+// de múltipla escolha" e, sobre "Faltou explicitar…" na Conduta, "o aluno não teve a opção de escrever e detalhar".
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-osce-relatorio-mc.js')], { stdio: 'pipe' });
+  ok('OSCE: relatório da múltipla escolha sem "Pontos a melhorar" nem "faltou explicitar"; "Onde errou" só com erro');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão do relatório do OSCE em múltipla escolha (index.html) falhou:\n' + out);
+}
+
 // CÓPIA ENDODIRECT DE QUESTÃO DO TEEM (28/11/2026). Professor: "Pode deixar conforme você sugeriu" (para quem tem o
 // EndoTEEM, a cópia sai do Banco quando a original TEEM está nele; nada é apagado).
 try {

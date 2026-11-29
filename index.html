@@ -30676,7 +30676,9 @@ selectSimOpt=function(letter){
   var s=simState.data.steps[simState.step];
   var ok=letter===s.correct;
   if(ok)simState.score++;
-  simState.answers.push({question:s.pergunta,answer:letter,correct:s.correct,ok:ok,feedback:s.feedback||''});
+  // Texto das alternativas junto da letra: o relatório da múltipla escolha mostra o que foi marcado e o que era certo.
+  simState.answers.push({question:s.pergunta,answer:letter,correct:s.correct,ok:ok,feedback:s.feedback||'',
+    answerText:String((s.options||{})[letter]||''),correctText:String((s.options||{})[s.correct]||'')});
   var msgs=document.getElementById('sim-msgs');
   msgs.innerHTML+='<div class="sim-bubble '+(ok?'feed':'er')+'"><strong>'+(ok?'✓':'✕')+' Você: '+letter+'</strong> - '+esc(s.feedback||'')+(ok?'':' (Correto: '+esc(s.correct||'')+')')+'</div>';
   simState.step++;
@@ -30699,15 +30701,51 @@ submitSimOpen=function(){
   }).catch(function(e){notify('Erro: '+e.message,'err');wrap.innerHTML='';});
 };
 function simReportRestart(){var r=document.getElementById('sim-result');if(r)r.style.display='none';var s=document.getElementById('sim-setup');if(s)s.style.display='block';}
+// OSCE em MÚLTIPLA ESCOLHA (professor, 29/11/2026, print do relatório: "não tem sentido esse pontos a melhorar, tendo em
+// vista que foi formato de múltipla escolha. Esse pontos a melhorar faz sentido quando for um OSCE de forma discursiva").
+// Quem só marcou alternativas não pode ser cobrado pelo que "não explicitou". Na múltipla escolha a caixa vira "Onde errou",
+// montada das respostas (o que marcou × o que era certo, com o comentário do passo), e só aparece se houve erro; sem erro,
+// os pontos fortes ocupam a largura toda. No modo discursivo continua "Pontos a melhorar", vindo da IA.
+function simReportPontosHTML(d,lis){
+  d=d||{};
+  var fortes='<div class="sim-report-box"><h4>✅ Pontos fortes</h4><ul>'+lis(d.fortes)+'</ul></div>';
+  if(simState.mode!=='mc')
+    return '<div class="sim-report-grid">'+fortes+'<div class="sim-report-box"><h4>⚠️ Pontos a melhorar</h4><ul>'+lis(d.fracos)+'</ul></div></div>';
+  var erros=simErrosMC(simState.answers);
+  if(!erros.length)return '<div class="sim-report-grid" style="grid-template-columns:1fr">'+fortes+'</div>';
+  return '<div class="sim-report-grid">'+fortes+'<div class="sim-report-box"><h4>❌ Onde errou</h4><ul>'+lis(erros)+'</ul></div></div>';
+}
+// Rede de segurança do mesmo pedido (professor, 29/11/2026, grifando na seção Conduta "Faltou explicitar a monitorização…":
+// "também não tem sentido no OSCE de múltipla escolha, porque o aluno não teve a opção de escrever e detalhar"). O pedido
+// à IA já proíbe; se ainda vier, a frase que cobra o que não foi escrito sai do texto da múltipla escolha.
+function simSemCobranca(txt){
+  if(simState.mode!=='mc'||!txt)return txt;
+  var cobra=/\b(faltou|faltaram|faltaria|n[ãa]o (explicitou|detalhou|mencionou|abordou|citou|especificou|discutiu|descreveu|comentou))\b/i;
+  var frases=String(txt).match(/[^.!?]+[.!?]+(\s+|$)|[^.!?]+$/g)||[String(txt)];
+  var fica=frases.filter(function(f){return !cobra.test(f);});
+  return fica.join('').trim();
+}
+function simErrosMC(answers){
+  var out=[];
+  (answers||[]).forEach(function(a,i){
+    if(!a||a.ok)return;
+    var marcou=String(a.answer||'')+(a.answerText?' ('+a.answerText+')':'');
+    var certa=String(a.correct||'')+(a.correctText?' ('+a.correctText+')':'');
+    var por=String(a.feedback||'').replace(/\s+/g,' ').trim();
+    out.push('Passo '+(i+1)+': você marcou '+marcou+'; a correta era '+certa+'.'+(por?' '+por.slice(0,240):''));
+  });
+  return out;
+}
 function renderSimReport(d,pct,total){
   d=d||{};
+  ['veredito','raciocinio','conduta','conclusao'].forEach(function(k){if(typeof d[k]==='string')d[k]=simSemCobranca(d[k]);});
   function lis(arr){return (Array.isArray(arr)&&arr.length?arr:['—']).map(function(x){return '<li>'+esc(String(x))+'</li>';}).join('');}
   var nota=(d.nota!=null&&isFinite(parseFloat(d.nota)))?(String(d.nota).replace('.',',')+'/10'):null;
   var result=document.getElementById('sim-result');
   result.innerHTML='<div class="sim-report">'
     +'<div class="sim-report-head"><div><div class="sim-report-kicker">Relatório final</div><h3>Simulação concluída</h3><p>'+esc(simState.sub)+(simState.tema?' · '+esc(simState.tema):'')+' · '+esc(simState.level)+'</p></div><div class="sim-report-score"><strong>'+pct+'%</strong><span>'+simState.score+'/'+total+' passos'+(nota?' · nota '+esc(nota):'')+'</span></div></div>'
     +(d.veredito?'<div class="sim-report-verdict">'+esc(d.veredito)+'</div>':'')
-    +'<div class="sim-report-grid"><div class="sim-report-box"><h4>✅ Pontos fortes</h4><ul>'+lis(d.fortes)+'</ul></div><div class="sim-report-box"><h4>⚠️ Pontos a melhorar</h4><ul>'+lis(d.fracos)+'</ul></div></div>'
+    +simReportPontosHTML(d,lis)
     +(d.raciocinio?'<div class="sim-report-box" style="margin-top:.7rem"><h4>🧠 Raciocínio clínico</h4><p style="font-size:.85rem;line-height:1.6;color:var(--t2)">'+esc(d.raciocinio)+'</p></div>':'')
     +(d.conduta?'<div class="sim-report-box" style="margin-top:.7rem"><h4>💊 Conduta, doses e segurança</h4><p style="font-size:.85rem;line-height:1.6;color:var(--t2)">'+esc(d.conduta)+'</p></div>':'')
     +(d.conclusao?'<div class="sim-report-box" style="margin-top:.7rem"><h4>📌 Conclusão</h4><p style="font-size:.85rem;line-height:1.6;color:var(--t2)">'+esc(d.conclusao)+'</p></div>':'')
@@ -30733,8 +30771,11 @@ finishSim=function(){
   var result=document.getElementById('sim-result');
   result.style.display='block';
   result.innerHTML='<div class="sim-report"><div class="sim-report-head"><div><div class="sim-report-kicker">Relatório final</div><h3>Gerando relatório do desempenho…</h3><p>'+esc(simState.sub)+' · '+esc(simState.level)+'</p></div><div class="sim-report-score"><strong>'+pct+'%</strong><span>'+simState.score+'/'+total+' passos</span></div></div><div style="margin-top:.6rem">'+ldHTML('Analisando suas condutas…')+'</div></div>';
-  var transcript=(simState.answers||[]).map(function(a,i){return 'Passo '+(i+1)+'\nPergunta: '+a.question+'\nResposta do aluno: '+a.answer+'\nReferência ideal: '+(a.correct||'')+'\nResultado: '+(a.ok?'adequada':'inadequada')+(a.feedback?('\nFeedback: '+a.feedback):'');}).join('\n\n');
-  var sys=groundSys('Você é preceptor de endocrinologia avaliando o desempenho de um residente em um caso clínico simulado. Produza um RELATÓRIO técnico, específico e completo em português do Brasil. Responda em JSON APENAS: {"nota":<número 0-10 com uma casa decimal>,"veredito":"frase curta de síntese","fortes":["ponto específico 1","2","3"],"fracos":["ponto específico 1","2"],"raciocinio":"análise do raciocínio clínico, priorização diagnóstica e interpretação dos exames (3-5 frases)","conduta":"adequação das condutas, doses, titulação, monitorização e segurança (3-5 frases)","conclusao":"CONCLUSÃO FINAL detalhada: diagnóstico correto do caso, a conduta ideal completa (com valores de corte, doses e monitorização) e as principais mensagens de aprendizado (4-6 frases)","estudar":["tópico objetivo 1","2","3"]}. Cite alvos, valores de corte, doses e diretrizes (SBEM, SBD, ADA, Endocrine Society, AACE) quando pertinente. Baseie-se apenas nos dados do caso; não invente. Terminologia atual: use "doença renal do diabetes" (não "nefropatia diabética") e "albuminúria"/RAC (não "microalbuminúria" nem "macroalbuminúria").');
+  var mc=simState.mode==='mc';
+  var transcript=(simState.answers||[]).map(function(a,i){return 'Passo '+(i+1)+'\nPergunta: '+a.question+'\nResposta do aluno: '+a.answer+(mc&&a.answerText?' — '+a.answerText:'')+'\nReferência ideal: '+(a.correct||'')+(mc&&a.correctText?' — '+a.correctText:'')+'\nResultado: '+(a.ok?'adequada':'inadequada')+(a.feedback?('\nFeedback: '+a.feedback):'');}).join('\n\n');
+  // Múltipla escolha: o residente só marcou alternativas (professor, 29/11/2026). Nada de cobrar o que ele "não explicitou".
+  var regraMC=mc?' FORMATO DE MÚLTIPLA ESCOLHA: em cada passo o residente apenas escolheu uma alternativa; ele não escreveu justificativa nem plano. NÃO o avalie pelo que deixou de explicitar, detalhar ou mencionar. Em "fracos", liste SÓ os passos em que ele marcou a alternativa errada (o que marcou, qual era a certa e por quê); se acertou todos, devolva "fracos": []. Em "raciocinio" e "conduta", descreva o raciocínio e a conduta IDEAIS do caso como ensino ("A conduta inclui…"), sem frases como "faltou explicitar", "não detalhou" ou "não mencionou".':'';
+  var sys=groundSys('Você é preceptor de endocrinologia avaliando o desempenho de um residente em um caso clínico simulado. Produza um RELATÓRIO técnico, específico e completo em português do Brasil. Responda em JSON APENAS: {"nota":<número 0-10 com uma casa decimal>,"veredito":"frase curta de síntese","fortes":["ponto específico 1","2","3"],"fracos":["ponto específico 1","2"],"raciocinio":"análise do raciocínio clínico, priorização diagnóstica e interpretação dos exames (3-5 frases)","conduta":"adequação das condutas, doses, titulação, monitorização e segurança (3-5 frases)","conclusao":"CONCLUSÃO FINAL detalhada: diagnóstico correto do caso, a conduta ideal completa (com valores de corte, doses e monitorização) e as principais mensagens de aprendizado (4-6 frases)","estudar":["tópico objetivo 1","2","3"]}. Cite alvos, valores de corte, doses e diretrizes (SBEM, SBD, ADA, Endocrine Society, AACE) quando pertinente. Baseie-se apenas nos dados do caso; não invente. Terminologia atual: use "doença renal do diabetes" (não "nefropatia diabética") e "albuminúria"/RAC (não "microalbuminúria" nem "macroalbuminúria").'+regraMC);
   var usr='Caso ('+simState.sub+(simState.tema?', tema: '+simState.tema:'')+', complexidade '+simState.level+'):\n'+(simState.data.intro||'')+'\n\nDesempenho passo a passo (acertos '+simState.score+'/'+total+'):\n'+transcript;
   simRetry(function(){return callAIJson(sys,usr,2400,0,AI_MODEL_CLINICO,'',{area:simState.area||'',profundoMax:FERRAMENTA_PROFUNDO});})
   .then(function(d){renderSimReport(d,pct,total);})
