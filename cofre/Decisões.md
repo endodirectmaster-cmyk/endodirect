@@ -8,6 +8,19 @@ atualizado: 2026-11-29
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **🩸 BANCO: DIABETES +75 (2026-11-29, ENDODIRECT-3109 a 3183; professor: *"fazer diabetes"*). Banco chega a 4.000.**
+  Hospital e perioperatório 25 → 40, gestação 32 → 40, coração/IC/risco CV 29 → 39, idoso 2 → 15, fisiopatologia 4 → 15,
+  nutrição e estilo de vida 4 → 15, esteatose 11 → 15, diagnóstico 13 → 15, hipoglicemia por big IGF-2 +1 (em
+  Complicações agudas, 61 → 62). Quatro redatores e quatro revisores (texto integral da ADA 2026 no PMC, SBD, PubMed):
+  1 descartada (estatina na IC com LDL < 130 — recomendação da SBD que contraria a ADA para quem tem diabetes),
+  3 reescritas (circunferência abdominal fetal > p75, critério só opcional → cetoacidose na gestante; hipotensão ortostática
+  repetida entre lotes → hipertensão resistente com espironolactona; glucagon na dieta cetogênica, que extrapolava
+  Ranjan 2017 → leitura dos dados do ensaio), 30 corrigidas (números conferidos: Tabela 13.2, RABBIT 2 Surgery,
+  transição IV→SC, 1 U/10 g na parenteral, PROT-AGE, peptídeo C do consenso ADA/EASD 2021). Coração ficou em 39 pela
+  descartada. Banco 3.925 → 4.000; `gravar-diretriz` v59 (acrescentar, área Diabetes), v60 de volta ao 410, `.tok`
+  apagado, 410 conferido; resto do payload e as 3.925 antigas com md5 iguais, 75 de 75 conferidas.
+  - Achado para o professor (não mexido): TEEM2025-034 (oficial, gabarito D: "um só exame com critério → reavaliar em
+    6 meses") parece divergir do capítulo 127 e da ADA 2026 (repetir o exame alterado sem demora).
 - **📝 NOTA NA USPR3ENDOCRINOLOGIA-2025-18 E COMENTÁRIO CORRIGIDO DA TEEM2025-006 (2026-11-29; professor: "pode").**
   USPR3-2025-18 (3º dia pós-paratireoidectomia, cálcio 8,9, PTH 96): gabarito oficial B mantido, com "Atualização" no padrão
   das notas de HAC: pela AAES 2016 (Wilhelm et al., JAMA Surg 2016) persistência é falta de normocalcemia nos 6 primeiros

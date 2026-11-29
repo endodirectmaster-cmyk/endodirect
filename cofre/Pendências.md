@@ -14,9 +14,11 @@ atualizado: 2026-11-29
   - Feito (29/11): Pediátrica +60 e Esporte +14 (ENDODIRECT-2903 a 2976). Contagem: puberdade precoce 35, diabetes e
     hipoglicemia 26, tireoide 22, obesidade/dislipidemia 16, síndromes 15; Esporte: exercício e diabetes 15, desempenho 15.
 - **Banco por tema (29/11):** feitas também Endocrinologia Básica (+19) e Endocrinopatias (+75), ENDODIRECT-2977 a 3070.
-  E Osteometabolismo (+23) e Transgeneridade (+14), ENDODIRECT-3072 a 3108. **Falta só Diabetes** (o professor deixou por
-  último): gestação 32 → 40, coração 29 → 40, hospital 25 → 40, diagnóstico 13 → 15, esteatose 11 → 15, fisiopatologia 4 → 15,
-  nutrição 4 → 15, idoso 2 → 15, e hipoglicemia por IGF-2 (tumor de células não ilhotas), ~+75 ao todo.
+  E Osteometabolismo (+23) e Transgeneridade (+14), ENDODIRECT-3072 a 3108, e **Diabetes (+75), ENDODIRECT-3109 a 3183:
+  todas as 14 subespecialidades feitas** (banco 4.000). Abaixo da meta: Coração/IC em Diabetes 39 (1 descartada),
+  Lp(a) 38, hipofisite e outros temas de Neuro sem decisão nova.
+- **Conferir com o professor:** TEEM2025-034 (oficial, gabarito D, reavaliar em 6 meses com um só exame alterado) × capítulo
+  127 e ADA 2026 (repetir sem demora). Se ele quiser, nota no padrão "gabarito oficial / literatura atual".
 - **Tratado de Obesidade (Mancini, 4ª ed.):** o professor manda prints dos capítulos; comparar com os resumos de obesidade e propor só o que
   falta (texto nosso, citando o livro). Feitos em 29/11: cap. 76 (tirzepatida, bloco no resumo 74), cap. 111 (capítulo novo
   de microbiota), cap. 8 (já coberto). Candidatos: 110 (ferro e esteatose metabólica) e 113 (melatonina).
