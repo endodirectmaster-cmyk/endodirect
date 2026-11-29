@@ -100,9 +100,12 @@ const aluno = (o) => Object.assign({ name: 'X', email: 'x@y.z', plano: 'Gold' },
 // ---- 4. a ligação na tela ---------------------------------------------------
 {
   ok('o card é montado por admSumidosCardHTML', /function admSumidosCardHTML\(\)\{/.test(semComentarios));
-  ok('o Analytics renderiza o card', /html\+=admSumidosCardHTML\(\);/.test(semComentarios));
-  const iSum = semComentarios.indexOf('html+=admSumidosCardHTML();');
-  const iConv = semComentarios.indexOf('html+=admConversionCardHTML();');
+  // 29/11/2026 (layout novo aprovado): os três cartões ficam lado a lado em "Para agir hoje" (admAgirHTML); o cartão
+  // completo, com a lista, abre embaixo em "Ver nomes".
+  const agir = semComentarios.slice(semComentarios.indexOf('function admAgirHTML('), semComentarios.indexOf('function admAgirIniciar('));
+  ok('o Analytics renderiza o card', /html\+=admAgirHTML\(\);/.test(semComentarios) && /admSumidosLista\(\)/.test(agir) && /det=admSumidosCardHTML\(\);/.test(agir));
+  const iSum = agir.indexOf("admAgirCard('sumidos'");
+  const iConv = agir.indexOf("admAgirCard('conv'");
   ok('vem ANTES do card de conversão', iSum > 0 && iConv > 0 && iSum < iConv,
      'é o único indicador da tela que gera ação no mesmo dia');
   // O card lê a mesma lista da aba Estudantes; se essa carga parar de avisar o
@@ -148,7 +151,9 @@ const aluno = (o) => Object.assign({ name: 'X', email: 'x@y.z', plano: 'Gold' },
   const an = extrai('admAnalyticsHTML');
   ok('🧨 "Simulados recentes" saiu do Analytics', !/Simulados recentes<\/span>/.test(an) && !/simulados_recentes/.test(an));
   ok('o número "Simulados realizados" continua no topo', /'Simulados realizados'/.test(an));
-  ok('🧨 "Desempenho por subespecialidade" recolhido atrás do botão', /\+admListaRecolhida\('subesp',perfOrd\.length,'<div class="adm-table"><div class="adm-table-head"><span style="flex:2\.5">Subespecialidade/.test(an) && /'📊 Ver as '\+perfOrd\.length\+' subespecialidades'\)/.test(an));
+  // 29/11/2026: no layout novo aprovado pelo professor, o desempenho vira um cartão de barras (uma linha por
+  // subespecialidade, 3 melhores e 3 piores marcadas) ao lado do conteúdo de estudo, no lugar da tabela recolhida.
+  ok('🧨 "Desempenho por subespecialidade" em barras, com melhores e piores marcadas', /<span class="card-title">Desempenho por subespecialidade<\/span>/.test(an) && /adm-mk adm-mk-bom">melhor/.test(an) && /adm-mk adm-mk-low">atenção/.test(an) && !/Maior acerto/.test(an));
   const ctxR = { admListasAbertas: {}, esc: (x) => String(x) };
   vm.createContext(ctxR);
   vm.runInContext(extrai('admListaRecolhida'), ctxR);

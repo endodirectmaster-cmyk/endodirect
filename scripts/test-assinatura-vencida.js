@@ -96,7 +96,7 @@ ctx.admEstData = null;
 ok(lista().length === 0, 'sem dados carregados, a lista é vazia e não quebra');
 
 // ── Ligações ────────────────────────────────────────────────────────────────────
-ok(/html\+=admVencidasCardHTML\(\);/.test(html), 'o card tem de estar ligado na tela de Estudantes');
+ok(/html\+=admAgirHTML\(\);/.test(html) && /if\(admAgirAberto==='vencidas'\)\{admListasAbertas\.vencendo=true;det=admVencidasCardHTML\(\);\}/.test(html) && /admVencidasLista\(\)/.test(html.slice(html.indexOf('function admAgirHTML('))), 'o card tem de estar ligado no Analytics ("Para agir hoje": contagem no cartão e a lista completa em "Ver nomes", 29/11/2026)');
 ok(/function admVencidasCardHTML/.test(html), 'o card precisa existir');
 // ⚠️ A lista sozinha induz à conclusão errada: vencer não prova que a cobrança falhou.
 ok(/pagou e perdeu o acesso/.test(html) && /pagar\.me distingue/.test(html),

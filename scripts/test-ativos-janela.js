@@ -46,7 +46,7 @@ const ok = (nome, cond, det) => { if (cond) return; bad++; console.log('  ✗ ' 
   // do OUTRO card: passava verdinho com o do Analytics quebrado.
   const iFn = APP.indexOf('function admAnalyticsHTML(){');
   ok('achei a função do Analytics', iFn > 0, 'sem ela o teste mede o card errado');
-  const i = APP.indexOf('  var kpi=function(val,lbl,cor,sub){', iFn);
+  const i = APP.indexOf('  var kpi=function(val,lbl,cor,sub,ico){', iFn);
   const j = APP.indexOf('\n', APP.indexOf("+'</div></div>';};", i));
   ok('achei o helper de KPI do Analytics', i > 0 && j > i);
   const ctx = {};

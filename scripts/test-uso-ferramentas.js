@@ -88,7 +88,7 @@ ok(run("usoRotulo('trava_chat')") === '🔒 Chat IA (sem acesso)' && run("usoRot
   run('admUsoInserir(document.getElementById("adm-main"))');
   ok(/Ainda sem registros/.test(doc.getElementById('adm-uso').innerHTML), 'painel: preenche o lugar do cartão');
   const an = corpo('admAnalyticsHTML');
-  ok(/Conteúdo de estudo dos alunos[\s\S]*\+'<div id="adm-uso">'\+admUsoHTML\(\)\+'<\/div>'\s*\+perfilHtml/.test(an), 'Analytics: cartão de uso abaixo de "Conteúdo de estudo dos alunos"');
+  ok(/Conteúdo de estudo dos alunos[\s\S]*\+'<div id="adm-uso">'\+admUsoHTML\(\)\+'<\/div>/.test(an) && an.indexOf("'<div id=\"adm-uso\">'") > an.indexOf('Conteúdo de estudo dos alunos'), 'Analytics: cartão de uso abaixo de "Conteúdo de estudo dos alunos"');
   ok(an.indexOf('adm-uso') > an.indexOf("kpi(n(ov.alunos),'Alunos cadastrados'"), 'Analytics: no topo, os números como antes');
   ok(!/insertAdjacentHTML\('afterbegin'/.test(corpo('admUsoInserir')), 'Analytics: o cartão não vai mais para o topo');
   run("respostas.endodirect_uso_admin={data:{dias:7,alunos:0,pagantes:0,itens:[]}};chamadas.length=0");

@@ -17,8 +17,7 @@ atualizado: 2026-11-29
   E Osteometabolismo (+23) e Transgeneridade (+14), ENDODIRECT-3072 a 3108, e **Diabetes (+75), ENDODIRECT-3109 a 3183:
   todas as 14 subespecialidades feitas** (banco 4.000). Abaixo da meta: Coração/IC em Diabetes 39 (1 descartada),
   Lp(a) 38, hipofisite e outros temas de Neuro sem decisão nova.
-- **Conferir com o professor:** TEEM2025-034 (oficial, gabarito D, reavaliar em 6 meses com um só exame alterado) × capítulo
-  127 e ADA 2026 (repetir sem demora). Se ele quiser, nota no padrão "gabarito oficial / literatura atual".
+- ~~TEEM2025-034~~ nota gravada em 29/11 ("Aprovo todas as pendencias"), gabarito D mantido.
 - **Tratado de Obesidade (Mancini, 4ª ed.):** o professor manda prints dos capítulos; comparar com os resumos de obesidade e propor só o que
   falta (texto nosso, citando o livro). Feitos em 29/11: cap. 76 (tirzepatida, bloco no resumo 74), cap. 111 (capítulo novo
   de microbiota), cap. 8 (já coberto). Candidatos: 110 (ferro e esteatose metabólica) e 113 (melatonina).
@@ -37,7 +36,7 @@ A planilha de questões próprias (`origem: endodirect_questoes.csv`) trouxe có
 Tireoide 63, Diabetes 62, Obesidade 48, Pediátrica 23, Básica 22, Adrenal 11, Lípides 9, Masculina 6, Feminina 6. Quem tem só o plano vê só a cópia
 (o TEEM é exclusivo do EndoTEEM); quem tem o EndoTEEM vê as duas. Proposta: para quem tem o EndoTEEM, esconder a cópia quando a original
 TEEM está no pool (sem apagar nada). Decisão comercial à parte: se o conteúdo TEEM deve ficar só com o EndoTEEM.
-- **AUTORIZADO pelo professor (28/11, "autorizado"), a fazer na próxima janela:** mover as 26 de anabolizantes da Masculina para o Esporte ("Anabolizantes e doping", area "Endocrinologia do Esporte") e mover as 8 questões do tema "Andrologia" (área antiga "Endocrinologia Feminina e Andrologia") para Endocrinologia Masculina.
+- ~~Anabolizantes para o Esporte e Andrologia para a Masculina~~ FEITO: anabolizantes já estavam no Esporte; das 14 da área antiga "Endocrinologia Feminina e Andrologia", 3 (homem) foram para a Masculina e 11 para a Feminina (29/11, junto com Básica e Dislipidemia).
 - Calculadora de risco CV × SBC Risco (sbcrisco.cardiol.br): bate em tudo; só no DM a SBC usa "LDL-c ≥ 190" e a T4.8 da diretriz "> 190" (nós) — perguntado ao professor.
 
 ## 💽 Disco do Supabase: cópias antigas podadas (28/11, FEITO com o "pode" do professor)
