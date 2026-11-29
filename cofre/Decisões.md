@@ -8,6 +8,14 @@ atualizado: 2026-11-29
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **🩺 OSCE EM MÚLTIPLA ESCOLHA SEM "PONTOS A MELHORAR" NEM "FALTOU EXPLICITAR" (2026-11-29, v527, PR #1217; professor, prints:
+  *"não tem sentido esse pontos a melhorar, tendo em vista que foi formato de múltipla escolha"* e, grifando "Faltou explicitar
+  a monitorização…" na Conduta, *"o aluno não teve a opção de escrever e detalhar melhor a sua conduta"*).** No modo `mc`:
+  `simReportPontosHTML` troca a caixa da IA por **"Onde errou"**, montada das respostas (`simErrosMC`: marcou × correta + o
+  comentário do passo), só quando houve erro (sem erro, pontos fortes na largura toda); o pedido do relatório ganha `regraMC`
+  (só marcou alternativas; "fracos" só com escolha errada; raciocínio e conduta como ensino); `simSemCobranca` tira frases com
+  "faltou/faltaram/não explicitou/não detalhou/…" de veredito, raciocínio, conduta e conclusão; `selectSimOpt` guarda o texto
+  da alternativa marcada e da correta. Modo discursivo igual. Teste `test-osce-relatorio-mc` no ci-validate.
 - **🧪 BANCO: ENDOCRINOLOGIA BÁSICA +19 E ENDOCRINOPATIAS +75 (2026-11-29, ENDODIRECT-2977 a 3070; professor: *"agora vamos
   fazer os temas endocrinologia básica e endocrinopatias no banco de questões"*).** Básica: hormônios e receptores 33 → 40,
   laboratório e interferências 10 → 17, disruptores 10 → 15 (genética 70 e eixos 49 já passavam de 40). Endocrinopatias
