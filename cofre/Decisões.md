@@ -8,6 +8,16 @@ atualizado: 2026-11-29
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **📱 BARRA DE BAIXO NO CELULAR (2026-11-29, v528; professor, sobre a prévia: *"Pode ser assim"*).** Início, Cursos,
+  Resumos, Questões e Mais (abre o menu de sempre), com ícones de traço e o item aberto em azul. Escolha pelos dados de uso
+  de 30 dias (Início 34 alunos, Cursos 22, Resumos 21, Calculadoras 20, Questão do Dia 18, Banco 14; Podcasts 9 ficou no
+  "Mais"). Só no celular (≤ 820 px) e só com `body.tabbar-on`, que `tabbarSync` (fim do `goPanel` e ao sair da conta)
+  liga para o aluno logado; some no painel do professor, em chat, OSCE, simulado, prescrição, consultório, flashcards e
+  revisão (`TABBAR_ESCONDE`: telas com botões embaixo), com teclado aberto (`teclado-aberto`, campo de texto em foco) e
+  com vídeo tocando na tela (`video-tocando`). Questão do Dia acende "Questões"; o que está no menu acende "Mais". O fim
+  da tela ganha 56 px + faixa do iPhone; menu do grifo, aviso e "Nova versão" sobem por cima dela. z-index 60 (abaixo do
+  menu lateral e das telas cheias). O app do iPhone carrega o site, então recebe junto. Teste `test-barra-inferior`
+  (jsdom; mutação conferida). Proposta do menu lateral novo no computador (escura × clara) enviada; aguarda a escolha.
 - **🩸 BANCO: DIABETES +75 (2026-11-29, ENDODIRECT-3109 a 3183; professor: *"fazer diabetes"*). Banco chega a 4.000.**
   Hospital e perioperatório 25 → 40, gestação 32 → 40, coração/IC/risco CV 29 → 39, idoso 2 → 15, fisiopatologia 4 → 15,
   nutrição e estilo de vida 4 → 15, esteatose 11 → 15, diagnóstico 13 → 15, hipoglicemia por big IGF-2 +1 (em
