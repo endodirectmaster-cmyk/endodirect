@@ -2631,6 +2631,15 @@ try {
   const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
   fail('regressão da barra de baixo do celular (index.html) falhou:\n' + out);
 }
+// MENU LATERAL NOVO (29/11/2026). Professor, entre duas prévias (escura e clara): "a clara". Ícones de traço, grupos que
+// recolhem, um só item aceso, busca no topo (Ctrl K), faixa só de ícones, Chat IA em destaque e rodapé com Perfil/Suporte/Feedback.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-menu-lateral.js')], { stdio: 'pipe' });
+  ok('Menu lateral novo: ícones de traço, grupos que recolhem, busca com Ctrl K, faixa recolhida e avisos de revisão/Questão do Dia');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão do menu lateral novo (index.html) falhou:\n' + out);
+}
 
 // CÓPIA ENDODIRECT DE QUESTÃO DO TEEM (28/11/2026). Professor: "Pode deixar conforme você sugeriu" (para quem tem o
 // EndoTEEM, a cópia sai do Banco quando a original TEEM está nele; nada é apagado).

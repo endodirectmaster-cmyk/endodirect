@@ -483,10 +483,11 @@ const ACERVO_PRE = 'var DB={acervoVisto:0};function lsSet(){}function queueRemot
 
 // ── 6. Os nomes que o professor trocou ────────────────────────────────────
 {
-  ok(html.indexOf('data-p="mural">📢 Mural de artigos<') > 0, '⚠️ o menu voltou a dizer só "Mural"');
+  // Desde 29/11/2026 o item é ícone de traço + rótulo em <span class="sb-tx"> (menu lateral novo).
+  ok(/data-p="mural"><svg class="sb-ic"[^>]*>[\s\S]*?<\/svg><span class="sb-tx">Mural de artigos<\/span>/.test(html), '⚠️ o menu voltou a dizer só "Mural"');
   ok(html.indexOf('<h1>Mural de artigos ') > 0, 'o título da tela do Mural não acompanhou o menu');
   ok(html.indexOf("mural:'Mural de artigos'") > 0, 'o rótulo do painel (usado na barra de topo) não acompanhou');
-  ok(html.indexOf('data-p="quest">📝 Banco de questões<') > 0, '⚠️ o menu voltou a dizer só "Questões"');
+  ok(/data-p="quest"><svg class="sb-ic"[^>]*>[\s\S]*?<\/svg><span class="sb-tx">Banco de questões<\/span>/.test(html), '⚠️ o menu voltou a dizer só "Questões"');
   ok(html.indexOf('<h1>Banco de questões</h1>') > 0, 'o título da tela de questões não acompanhou o menu');
   ok(html.indexOf("quest:'Banco de questões'") > 0, 'o rótulo do painel de questões não acompanhou');
   // ⚠️ A aba interna dizia exatamente o nome que a PÁGINA passou a ter.

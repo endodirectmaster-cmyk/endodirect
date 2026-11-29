@@ -83,7 +83,7 @@ const DIA = 86400000;
 }
 
 // (4) ligações na tela
-ok(/<button class="sb-item" data-p="congressos" id="sb-congressos" style="display:none">📅 Congressos<\/button>/.test(html), 'item "Congressos" nasce escondido');
+ok(/<button class="sb-item" data-p="congressos" id="sb-congressos" style="display:none"><svg class="sb-ic"[^>]*>[\s\S]*?<\/svg><span class="sb-tx">Congressos<\/span><\/button>/.test(html), 'item "Congressos" nasce escondido');
 ok(/<span class="tb-selo" id="tb-selo" style="display:none"/.test(html) && /🏅 Embaixador Endodirect/.test(html), 'selo nasce escondido (topo) e aparece no perfil');
 ok(/client\.rpc\('endodirect_meu_embaixador'\)/.test(html) && /b\.style\.display=meuEmbaixador\?'':'none'/.test(html), 'item e selo só para quem o banco diz que é embaixador');
 ok(/client\.rpc\('endodirect_congresso_salvar',\{p:p\}\)/.test(html) && /client\.rpc\('endodirect_congressos_mural'\)/.test(html), 'publicação e mural pelas RPCs (o banco confere quem publica)');
