@@ -27,7 +27,8 @@ const semComentarios = SRC.replace(/^\s*\/\/.*$/gm, '');
   ok('e usa o host quando recebido', /var el=host\|\|document\.getElementById\('favs-body'\)/.test(semComentarios));
   ok('o professor tem container com id PRÓPRIO', SRC.indexOf("id=\"adm-favs-body\"") > 0);
   ok('o id do professor difere do id do aluno', SRC.indexOf('id="adm-favs-body"') !== SRC.indexOf('id="favs-body"'));
-  ok('há botão de Favoritos na navegação do professor', /data-asec="favs">⭐ Favoritos/.test(SRC));
+  // Desde 29/11/2026 o item é ícone de traço + rótulo (menu do professor no formato novo).
+  ok('há botão de Favoritos na navegação do professor', /data-asec="favs"><svg class="sb-ic"[^>]*>[\s\S]*?<\/svg><span class="sb-tx">Favoritos<\/span>/.test(SRC));
   ok('a seção despacha para admFavsHTML', /sec==='favs'\)m\.innerHTML=admFavsHTML\(\)/.test(semComentarios));
   ok('e renderiza a lista no container do professor',
      /sec==='favs'\)\{\s*try\{renderFavoritos\(document\.getElementById\('adm-favs-body'\)\)/.test(semComentarios));

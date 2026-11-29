@@ -1932,6 +1932,69 @@ html[data-theme="light"] .cat-pill.on{background:var(--blue);border-color:var(--
   body.sb-recolhido .workspace>.sidebar .sb-mini #sup-nav-badge{position:absolute;top:3px;right:6px}
 }
 @media (prefers-reduced-motion:reduce){.tb-logo,.workspace>.sidebar,.sb-recolher .sb-ic,.sb-chev{transition:none!important}}
+/* MENU DO PROFESSOR NO FORMATO NOVO (29/11/2026; professor: "A mudança do layout não entrou no painel do professor.
+   Modifique aqui também."). Mesmo desenho do menu do aluno (ícones de traço, grupos que recolhem, item aceso azul-claro com
+   filete, recolher a faixa só de ícones, rodapé Perfil/Suporte/Sair), preso a #panel-adm. No computador (≥ 761 px, o corte
+   do painel) segue o tema; na gaveta do celular continua azul-marinho. */
+.adm-sb-topo{display:flex;align-items:center;gap:9px;padding:1rem .9rem .8rem;border-bottom:1px solid rgba(255,255,255,.1)}
+.adm-sb-logo{width:30px;height:30px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.adm-sb-nome{font-size:1.05rem;font-weight:700;color:#fff;white-space:nowrap}
+.adm-recolher{display:none}
+.adm-sb-lista{flex:1;padding:.7rem .55rem}
+.adm-sb-pe{padding:.55rem;border-top:1px solid rgba(255,255,255,.1)}
+#panel-adm .sb-mini{display:block}
+@media(max-width:760px){
+  /* gaveta azul-marinho: o logo fica dourado mesmo no tema claro */
+  html[data-theme="light"] #panel-adm .adm-sb-logo .tb-logo-light{display:inline-block}
+  html[data-theme="light"] #panel-adm .adm-sb-logo .tb-logo-dark{display:none}
+  #panel-adm .sb-grp>.sb-sec{display:flex!important;padding:.55rem .72rem .28rem}
+}
+@media(min-width:761px){
+  #panel-adm{--adm-sb-w:248px}
+  body.adm-recolhido #panel-adm{--adm-sb-w:68px}
+  #panel-adm .adm-sidebar{width:var(--adm-sb-w);background:var(--surface);border-right:1px solid var(--bd);overflow:hidden;transition:width .18s ease}
+  #panel-adm .adm-sb-topo{height:56px;box-sizing:border-box;padding:0 .65rem 0 1rem;border-bottom:1px solid var(--bd);flex-shrink:0}
+  #panel-adm .adm-sb-nome{color:var(--tx)}
+  #panel-adm .adm-recolher{display:grid;place-items:center;margin-left:auto;width:32px;height:32px;flex:0 0 32px;padding:0;border:1px solid var(--bd);border-radius:9px;background:transparent;color:var(--t3);cursor:pointer}
+  #panel-adm .adm-recolher:hover{color:var(--tx);background:var(--s2)}
+  #panel-adm .adm-recolher .sb-ic{width:15px;height:15px;flex-basis:15px;transition:transform .18s}
+  #panel-adm .adm-sb-lista{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:.35rem .65rem .5rem;scrollbar-width:thin}
+  #panel-adm .sb-grp>.sb-sec{padding:.75rem .65rem .3rem;margin:0;font-size:.64rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--t3)}
+  #panel-adm .sb-grp>.sb-sec:hover{color:var(--t2)}
+  #panel-adm .adm-nav{position:relative;gap:11px;height:34px;padding:0 .65rem;margin:0 0 1px;border-radius:9px;font-size:.84rem;font-weight:500;color:var(--tx);white-space:nowrap;line-height:1}
+  #panel-adm .adm-nav .sb-ic{color:var(--t2)}
+  #panel-adm .adm-nav:hover{background:var(--s2);color:var(--tx)}
+  #panel-adm .adm-nav.on{background:var(--blue-l);color:var(--blue2);font-weight:650}
+  html[data-theme="light"] #panel-adm .adm-nav.on{color:#2f5fc4}
+  #panel-adm .adm-nav.on .sb-ic{color:inherit}
+  #panel-adm .sb-grp .adm-nav.on::before{content:"";position:absolute;left:-.65rem;top:7px;bottom:7px;width:3px;border-radius:0 3px 3px 0;background:var(--blue)}
+  #panel-adm .adm-nav:focus-visible,#panel-adm .sb-grp>.sb-sec:focus-visible,#panel-adm .adm-recolher:focus-visible{outline:2px solid var(--blue2);outline-offset:-2px}
+  #panel-adm .adm-sb-lista .adm-nav>span[id$="-badge"]{margin-left:auto!important;font-size:.72rem;color:var(--blue2)}
+  #panel-adm .adm-sb-pe{border-top:1px solid var(--bd);padding:.6rem .65rem .7rem}
+  #panel-adm .sb-mini{display:flex;gap:4px}
+  #panel-adm .sb-mini .adm-nav{flex:1;min-width:0;justify-content:center;gap:5px;height:32px;padding:0 .25rem;margin:0;font-size:.72rem;color:var(--t2);background:var(--s2)}
+  html[data-theme="light"] #panel-adm .sb-mini .adm-nav{background:#f6f8fb}
+  #panel-adm .sb-mini .adm-nav.on{background:var(--blue-l);color:var(--blue2)}
+  html[data-theme="light"] #panel-adm .sb-mini .adm-nav.on{color:#2f5fc4}
+  #panel-adm .sb-mini .sb-ic{width:15px;height:15px;flex-basis:15px}
+  #panel-adm .sb-mini #adm-support-badge{margin-left:2px!important}
+  /* Recolhido: faixa só de ícones; o nome aparece ao parar o mouse (title, ver admMenuIniciar). */
+  body.adm-recolhido #panel-adm .sb-tx{display:none}
+  body.adm-recolhido #panel-adm .adm-sb-topo{flex-direction:column;justify-content:center;gap:6px;height:auto;min-height:56px;padding:.5rem 0}
+  body.adm-recolhido #panel-adm .adm-recolher{margin:0}
+  body.adm-recolhido #panel-adm .adm-recolher .sb-ic{transform:scaleX(-1)}
+  body.adm-recolhido #panel-adm .adm-sb-lista{padding:.35rem .5rem .5rem}
+  body.adm-recolhido #panel-adm .sb-grp>.sb-sec{height:1px;padding:0;margin:.55rem .45rem;background:var(--bd);pointer-events:none}
+  body.adm-recolhido #panel-adm .sb-chev{display:none}
+  body.adm-recolhido #panel-adm .sb-grp.fechado .sb-grp-itens{display:block}
+  body.adm-recolhido #panel-adm .adm-nav{justify-content:center;padding:0}
+  body.adm-recolhido #panel-adm .sb-grp .adm-nav.on::before{left:-.5rem}
+  body.adm-recolhido #panel-adm .adm-nav>span[id$="-badge"]{position:absolute;top:2px;right:3px;margin:0!important;font-size:.58rem}
+  body.adm-recolhido #panel-adm .sb-mini{flex-direction:column}
+  body.adm-recolhido #panel-adm .sb-mini .adm-nav{flex:none;width:100%} /* em coluna, flex:1 achatava os botões */
+  body.adm-recolhido #panel-adm .adm-sb-pe{padding:.6rem .5rem .7rem}
+}
+@media (prefers-reduced-motion:reduce){#panel-adm .adm-sidebar,#panel-adm .adm-recolher .sb-ic{transition:none!important}}
 .note-voltar{display:none}
 .lista-por{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin-bottom:.6rem;font-size:.74rem;color:var(--t3)}
 .lista-por select{width:auto;max-width:170px;font-size:.74rem;padding:.3rem .5rem}
@@ -2321,6 +2384,9 @@ html[data-theme="light"] .rec-forte{color:#047857}html[data-theme="light"] .rec-
 @media(max-width:560px){.grifo-topo-rot{display:none}.grifo-topo{gap:.3rem}}
 .grifo-barra.flutua{bottom:auto;transform:none}
 .grifo-barra.auto [data-grifar="card"]{display:none}
+#grifo-modal{z-index:99992} /* a janela de um grifo abre por cima da lista "Meus grifos" do professor */
+.grifo-barra.adm [data-grifar="card"]{display:none}
+.grifos-prof-caixa{max-width:640px}.grifos-prof-caixa .grifos-cab{justify-content:space-between}
 .grifo-modal{position:fixed;inset:0;z-index:99990;background:rgba(8,12,24,.6);display:none;align-items:flex-end;justify-content:center;padding:16px}
 .grifo-caixa{width:100%;max-width:560px;background:var(--surface,var(--s1,#fff));color:var(--tx);border:1px solid var(--bd2);border-radius:16px;padding:1rem 1.05rem calc(env(safe-area-inset-bottom,0px) + 1rem);max-height:85vh;overflow-y:auto}
 @media(min-width:700px){.grifo-modal{align-items:center}}
@@ -4397,40 +4463,62 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 
     <div class="panel" id="panel-adm" style="overflow:hidden;flex-direction:row;padding:0">
       <div class="adm-sidebar">
-        <div style="padding:1rem .9rem .8rem;border-bottom:1px solid rgba(255,255,255,.1);display:flex;align-items:center;gap:9px">
-          <div id="logo-adm-img" style="width:30px;height:30px;display:flex;align-items:center;justify-content:center"></div>
-          <span style="font-size:1.05rem;font-weight:700;color:#fff">Endodirect</span>
+        <!-- MENU DO PROFESSOR NO FORMATO NOVO (29/11/2026; professor: "A mudança do layout não entrou no painel do professor.
+             Modifique aqui também."). Mesmos ícones de traço, grupos que recolhem e item aceso do menu do aluno; ver admMenuIniciar. -->
+        <div class="adm-sb-topo">
+          <div id="logo-adm-img" class="adm-sb-logo"></div>
+          <span class="adm-sb-nome sb-tx">Endodirect</span>
+          <button class="adm-recolher" type="button" id="adm-recolher" aria-label="Recolher menu" title="Recolher menu" aria-expanded="true"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6M19 6v12"/></svg></button>
         </div>
-        <div style="padding:.7rem .55rem;flex:1">
-          <div class="sb-sec">Gestão</div>
-          <button class="adm-nav on" data-asec="analytics">📊 Analytics</button>
-          <button class="adm-nav" data-asec="stories">📲 Questão do Dia</button>
-          <button class="adm-nav" data-asec="qotdarq" style="display:none">🧠 Questão do Dia</button>
-          <button class="adm-nav" data-asec="pendencias">📥 Pendências <span id="adm-pend-badge" style="display:none;margin-left:.2rem;font-weight:700"></span></button>
-          <button class="adm-nav" data-asec="mural">📣 Mural de artigos</button>
-          <button class="adm-nav" data-asec="avisos">📌 Avisos aos alunos <span id="adm-congr-badge" style="display:none;margin-left:.2rem;font-weight:700"></span></button>
-          <button class="adm-nav" data-asec="ref">📋 Diretrizes</button>
-          <button class="adm-nav" data-asec="resumos">📄 Resumos</button>
-          <button class="adm-nav" data-asec="provas">📝 Provas &amp; Questões</button>
-          <button class="adm-nav" data-asec="cursos">🎬 Cursos</button>
-          <button class="adm-nav" data-asec="estudantes">👥 Estudantes</button>
-          <button class="adm-nav" data-asec="parcerias">🤝 Parcerias</button>
-          <button class="adm-nav" data-asec="cme">🎓 Enquete EMC</button>
-          <button class="adm-nav" data-asec="conteudo">🎧 Podcasts</button>
-          <button class="adm-nav" data-asec="mapas">✦ Mapas Mentais</button>
-          <button class="adm-nav" data-asec="flashcards">🃏 Flashcards</button>
-          <button class="adm-nav" data-asec="favs">⭐ Favoritos</button>
-          <button class="adm-nav" data-asec="calc">🧮 Calculadoras</button>
-          <button class="adm-nav" data-asec="consultorio">⚕️ Consultório</button>
-          <button class="adm-nav" data-asec="rx">💊 Prescrição Comentada</button>
-          <button class="adm-nav" data-asec="chat">💬 Chat</button>
-          <div class="sb-sec" style="margin-top:.8rem">Conta</div>
-          <button class="adm-nav" data-asec="perfil">👤 Perfil</button>
-          <button class="adm-nav" data-asec="suporte">❔ Suporte <span id="adm-support-badge" style="display:none;margin-left:.2rem;font-weight:700"></span></button>
+        <div class="adm-sb-lista">
+          <div class="sb-grp" data-grp="gestao">
+            <button class="sb-sec" type="button" aria-expanded="true"><span class="sb-tx">Gestão</span><svg class="sb-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <div class="sb-grp-itens">
+              <button class="adm-nav on" data-asec="analytics"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><rect x="5.5" y="11" width="3" height="7" rx="1"/><rect x="10.5" y="6" width="3" height="12" rx="1"/><rect x="15.5" y="13" width="3" height="5" rx="1"/></svg><span class="sb-tx">Analytics</span></button>
+              <button class="adm-nav" data-asec="estudantes"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.3"/><path d="M3 20c.5-3.4 3-5.2 6-5.2s5.5 1.8 6 5.2"/><path d="M16 4.8a3.2 3.2 0 0 1 0 6.4M18 14.6c1.7.6 2.8 2.4 3 5.4"/></svg><span class="sb-tx">Estudantes</span></button>
+              <button class="adm-nav" data-asec="parcerias"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l4-4 4 2 3-3 4 1 3 4-6 6-2-2-2 2-4-4z"/><path d="M11 10l3 3"/></svg><span class="sb-tx">Parcerias</span></button>
+              <button class="adm-nav" data-asec="pendencias"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l2.5-7.5A2 2 0 0 1 8.4 4h7.2a2 2 0 0 1 1.9 1.5L20 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 13h4.5l1.5 2.5h4l1.5-2.5H20"/></svg><span class="sb-tx">Pendências</span> <span id="adm-pend-badge" style="display:none;margin-left:.2rem;font-weight:700"></span></button>
+              <button class="adm-nav" data-asec="cme"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-4.5L21 9l-9 4.5z"/><path d="M7 11v4.5c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V11M21 9v5"/></svg><span class="sb-tx">Enquete EMC</span></button>
+            </div>
+          </div>
+          <div class="sb-grp" data-grp="comunicacao">
+            <button class="sb-sec" type="button" aria-expanded="true"><span class="sb-tx">Comunicação</span><svg class="sb-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <div class="sb-grp-itens">
+              <button class="adm-nav" data-asec="stories"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15.5" rx="2.2"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"/></svg><span class="sb-tx">Questão do Dia</span></button>
+              <button class="adm-nav" data-asec="qotdarq" style="display:none"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15.5" rx="2.2"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"/></svg><span class="sb-tx">Questão do Dia</span></button>
+              <button class="adm-nav" data-asec="mural"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l6 4.5v-13L7 10z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span class="sb-tx">Mural de artigos</span></button>
+              <button class="adm-nav" data-asec="avisos"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.5h6l-1 5.5 3.2 3V14H6.8v-2L10 9z"/><path d="M12 14v6.5"/></svg><span class="sb-tx">Avisos aos alunos</span> <span id="adm-congr-badge" style="display:none;margin-left:.2rem;font-weight:700"></span></button>
+            </div>
+          </div>
+          <div class="sb-grp" data-grp="conteudo">
+            <button class="sb-sec" type="button" aria-expanded="true"><span class="sb-tx">Conteúdo</span><svg class="sb-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <div class="sb-grp-itens">
+              <button class="adm-nav" data-asec="ref"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 4.5V3.5h6v1M8.5 10h7M8.5 13.5h7M8.5 17h4.5"/></svg><span class="sb-tx">Diretrizes</span></button>
+              <button class="adm-nav" data-asec="resumos"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.8C10 5.3 7 4.8 3.8 5.2v13c3.2-.4 6.2.1 8.2 1.6 2-1.5 5-2 8.2-1.6v-13C17 4.8 14 5.3 12 6.8zM12 6.8v13"/></svg><span class="sb-tx">Resumos</span></button>
+              <button class="adm-nav" data-asec="provas"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M7.8 9l1.5 1.5 2.6-2.7M14 9.5h2.8M7.8 15l1.5 1.5 2.6-2.7M14 15.5h2.8"/></svg><span class="sb-tx">Provas &amp; Questões</span></button>
+              <button class="adm-nav" data-asec="cursos"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.2 9.2v5.6l4.6-2.8z"/></svg><span class="sb-tx">Cursos</span></button>
+              <button class="adm-nav" data-asec="conteudo"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15.5V13a8 8 0 0 1 16 0v2.5"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.6"/></svg><span class="sb-tx">Podcasts</span></button>
+              <button class="adm-nav" data-asec="mapas"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="6" r="1.9"/><circle cx="19" cy="6" r="1.9"/><circle cx="5" cy="18" r="1.9"/><circle cx="19" cy="18" r="1.9"/><path d="M6.5 7.3l3.4 3M17.5 7.3l-3.4 3M6.5 16.7l3.4-3M17.5 16.7l-3.4-3"/></svg><span class="sb-tx">Mapas Mentais</span></button>
+              <button class="adm-nav" data-asec="flashcards"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="13.5" height="11.5" rx="2"/><path d="M7.5 7.5V6A1.5 1.5 0 0 1 9 4.5h10.5A1.5 1.5 0 0 1 21 6v9a1.5 1.5 0 0 1-1.5 1.5h-3"/></svg><span class="sb-tx">Flashcards</span></button>
+              <button class="adm-nav" data-asec="favs"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z"/></svg><span class="sb-tx">Favoritos</span></button>
+            </div>
+          </div>
+          <div class="sb-grp" data-grp="clinica">
+            <button class="sb-sec" type="button" aria-expanded="true"><span class="sb-tx">Clínica</span><svg class="sb-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <div class="sb-grp-itens">
+              <button class="adm-nav" data-asec="calc"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.2"/><rect x="8" y="6" width="8" height="3.2" rx=".8"/><path d="M8.6 13h.01M12 13h.01M15.4 13h.01M8.6 16.8h.01M12 16.8h.01M15.4 16.8h.01" stroke-width="2.4"/></svg><span class="sb-tx">Calculadoras</span></button>
+              <button class="adm-nav" data-asec="consultorio"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2.2"/><path d="M9 6V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V6M12 10v6M9 13h6"/></svg><span class="sb-tx">Consultório</span></button>
+              <button class="adm-nav" data-asec="rx"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 3.9a4.8 4.8 0 0 1 6.8 6.8l-6.7 6.7a4.8 4.8 0 0 1-6.8-6.8z"/><path d="M7.3 7.2l6.8 6.8"/></svg><span class="sb-tx">Prescrição Comentada</span></button>
+              <button class="adm-nav" data-asec="chat"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2H9.5L5 20.5v-4H6"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></svg><span class="sb-tx">Chat</span></button>
+            </div>
+          </div>
         </div>
-        <div style="padding:.55rem;border-top:1px solid rgba(255,255,255,.1)">
-          <div class="sb-sec" style="padding-top:0">Sair</div>
-          <button class="adm-nav" id="adm-logout">↩ Encerrar sessão</button>
+        <div class="adm-sb-pe">
+          <div class="sb-mini">
+            <button class="adm-nav" data-asec="perfil"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c.6-3.7 3.6-5.6 7.5-5.6s6.9 1.9 7.5 5.6"/></svg><span class="sb-tx">Perfil</span></button>
+            <button class="adm-nav" data-asec="suporte"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1.1 1-1.1 1.7v.5M12 16.8h.01"/></svg><span class="sb-tx">Suporte</span> <span id="adm-support-badge" style="display:none;margin-left:.2rem;font-weight:700"></span></button>
+            <button class="adm-nav" id="adm-logout" title="Encerrar sessão"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="M15 16l4-4-4-4M19 12H9"/></svg><span class="sb-tx">Sair</span></button>
+          </div>
         </div>
       </div>
       <button class="adm-backdrop" id="adm-backdrop" aria-label="Fechar menu administrativo"></button>
@@ -11492,7 +11580,7 @@ function startApp(){
   if(isAdmin){
     refreshAdminIdentity();
     var al=document.getElementById('logo-adm-img');var tbLogo=document.getElementById('logo-tb-img');
-    if(al&&tbLogo)al.innerHTML='<img src="'+tbLogo.src+'" alt="Endodirect" style="width:30px;height:30px;object-fit:contain">';
+    if(al&&tbLogo)al.innerHTML='<img class="tb-logo-light" src="'+tbLogo.src+'" alt="Endodirect" style="width:30px;height:30px;object-fit:contain"><img class="tb-logo-dark" src="Icone%20-%20MD%202.png" alt="Endodirect" style="width:30px;height:30px;object-fit:contain">'; // logo segue o tema (menu novo, 29/11/2026)
     // Reload mantém a última seção (adm_sec persiste); logout limpa adm_sec, então
     // um login novo cai no padrão (Analytics) via admRestoreSec().
     goPanel('adm');
@@ -13174,6 +13262,40 @@ function sbAvisos(){
 function sbAbrirGrupoDoAtivo(id){
   var b=document.querySelector('.workspace>.sidebar .sb-grp .sb-item[data-p="'+id+'"]');if(!b)return;
   var g=b.closest('.sb-grp');if(g&&g.classList.contains('fechado')){sbGrupoAplicar(g,false);sbGruposSalvar();}
+}
+// MENU DO PROFESSOR NO FORMATO NOVO (29/11/2026; "Modifique aqui também"): grupos que recolhem e faixa só de ícones,
+// com o estado no aparelho (chaves próprias, separadas das do menu do aluno).
+function admMenuIniciar(){
+  var sb=document.querySelector('#panel-adm .adm-sidebar');if(!sb||sb.dataset.ok)return;
+  sb.dataset.ok='1';
+  sb.querySelectorAll('.adm-nav').forEach(function(b){if(!b.title){var t=b.querySelector('.sb-tx');if(t)b.title=t.textContent.trim();}});
+  var fechados=[];try{var a=JSON.parse(lsGet('adm_grupos_fechados')||'[]');if(Array.isArray(a))fechados=a;}catch(e){}
+  sb.querySelectorAll('.sb-grp').forEach(function(g){
+    sbGrupoAplicar(g,fechados.indexOf(g.dataset.grp)>=0);
+    var bt=g.querySelector('.sb-sec');
+    if(bt)bt.addEventListener('click',function(){
+      if(document.body.classList.contains('adm-recolhido')&&window.matchMedia&&matchMedia('(min-width:761px)').matches)return;
+      sbGrupoAplicar(g,!g.classList.contains('fechado'));admMenuGruposSalvar();
+    });
+  });
+  var rb=document.getElementById('adm-recolher');
+  if(rb)rb.addEventListener('click',function(){admMenuRecolher(!document.body.classList.contains('adm-recolhido'));});
+  admMenuRecolher(lsGet('adm_recolhido')==='1',true);
+}
+function admMenuGruposSalvar(){
+  var a=[];document.querySelectorAll('#panel-adm .adm-sidebar .sb-grp.fechado').forEach(function(g){a.push(g.dataset.grp);});
+  try{lsSet('adm_grupos_fechados',JSON.stringify(a));}catch(e){}
+}
+function admMenuRecolher(on,semSalvar){
+  document.body.classList.toggle('adm-recolhido',!!on);
+  var rb=document.getElementById('adm-recolher');
+  if(rb){var t=on?'Abrir menu':'Recolher menu';rb.setAttribute('aria-label',t);rb.title=t;rb.setAttribute('aria-expanded',on?'false':'true');}
+  if(!semSalvar)try{lsSet('adm_recolhido',on?'1':'0');}catch(e){}
+}
+// Seção aberta por outro caminho (link de notificação, atalho do Analytics) num grupo recolhido: o grupo abre.
+function admMenuAbrirGrupoDaSecao(sec){
+  var b=document.querySelector('#panel-adm .sb-grp .adm-nav[data-asec="'+sec+'"]');if(!b)return;
+  var g=b.closest('.sb-grp');if(g&&g.classList.contains('fechado')){sbGrupoAplicar(g,false);admMenuGruposSalvar();}
 }
 function toggleMobileNav(){
   var open=!document.body.classList.contains('mobile-nav-open');
@@ -19247,8 +19369,8 @@ function grifosDoCapitulo(sub,tipo,tema,painel){painel=painel==='ref'?'ref':'res
 // O capítulo (Resumos) ou a diretriz (Diretrizes) do grifo ainda existe para este aluno?
 function grifoCapituloExiste(g){
   if(!g)return false;
-  var priv=g.painel!=='ref',tipo=g.tipo==='artigo'?'artigo':'capitulo';
-  return (diretrizes||[]).some(function(d){return d&&!dirIsRascunho(d)&&(d.privado===true)===priv&&dirTipoOf(d)===tipo&&estSubDe(d)===g.sub&&dirTemaOf(d)===g.tema;});
+  var priv=g.painel!=='ref',tipo=g.tipo==='artigo'?'artigo':'capitulo',prof=grifoNoPainelProf(); // o professor também abre rascunho
+  return (diretrizes||[]).some(function(d){return d&&(prof||!dirIsRascunho(d))&&(d.privado===true)===priv&&dirTipoOf(d)===tipo&&estSubDe(d)===g.sub&&dirTemaOf(d)===g.tema;});
 }
 // Reencontra o trecho no texto (ignorando espaços e quebras, que a seleção do navegador
 // altera entre parágrafos) e embrulha cada pedaço em <mark class="grifo">.
@@ -19278,9 +19400,21 @@ function grifoMarca(raiz,txt,id,g){
   }
   return true;
 }
+// Onde o grifo vale agora. Aluno: Resumos (#resu-body) ou Diretrizes (#ref-body). Professor (29/11/2026: "a parte
+// de grifar só entrou no painel do aluno, deixe também no painel do professor"): o capítulo aberto em Resumos ou
+// Diretrizes do painel (#adm-main), com os mesmos grifos pessoais (DB.grifos) e as mesmas chaves do aluno.
+function grifoNoPainelProf(){var a=document.getElementById('app-screen');return !!(a&&a.classList.contains('admin-mode'));}
+function grifoCtx(){
+  if(grifoNoPainelProf()){
+    var res=admRefMode==='res',aberto=admCurrentSec==='ref'||admCurrentSec==='resumos';
+    return {adm:true,sub:admRefSub,tipo:(res&&admRefTipo==='artigo')?'artigo':'capitulo',tema:aberto?admRefTema:'',painel:res?'resu':'ref',root:document.getElementById('adm-main')};
+  }
+  return {adm:false,sub:refSubSel,tipo:refTipoSel,tema:refTemaSel,painel:refPrivadoMode?'resu':'ref',root:document.getElementById(refPrivadoMode?'resu-body':'ref-body')};
+}
+function grifoRaiz(painel){return grifoNoPainelProf()?document.getElementById('adm-main'):document.getElementById(painel==='ref'?'ref-body':'resu-body');}
 function grifosAplicar(root){
-  var painel=(root&&root.id==='ref-body')?'ref':'resu';
-  var lst=grifosDoCapitulo(refSubSel,refTipoSel,refTemaSel,painel);if(!lst.length)return;
+  var c=grifoCtx(),painel=(root&&root.id==='ref-body')?'ref':(root&&root.id==='resu-body')?'resu':c.painel;
+  var lst=grifosDoCapitulo(c.sub,c.tipo,c.tema,painel);if(!lst.length)return;
   var caixas=root.querySelectorAll('.dir-card .dir-texto,.dir-card .dir-pts');
   lst.forEach(function(g){for(var i=0;i<caixas.length;i++){if(grifoMarca(caixas[i],g.txt,g.id,g))break;}});
 }
@@ -19299,7 +19433,7 @@ function grifoBarra(){
   var b=document.getElementById('grifo-barra');if(b)return b;
   b=document.createElement('div');b.id='grifo-barra';b.className='grifo-barra';
   // Grifar ou sublinhar, as 5 cores (tocar numa cor já marca o trecho), anotar e fechar.
-  b.innerHTML='<span class="grifo-dica-txt">Grifo contínuo ligado: selecione um trecho e ele é grifado na hora, na cor escolhida abaixo. Os grifos ficam reunidos na aba Notas.</span>'
+  b.innerHTML='<span class="grifo-dica-txt">'+GRIFO_DICA_ALUNO+'</span>'
     +'<button type="button" class="grifo-modo" data-grifo-modo="grifo" aria-label="Grifar" title="Grifar" aria-pressed="true">🖍</button>'
     +'<button type="button" class="grifo-modo grifo-modo-u" data-grifo-modo="sub" aria-label="Sublinhar" title="Sublinhar" aria-pressed="false">U</button>'
     +grifoCoresHTML(grifoPref().cor)
@@ -19324,11 +19458,19 @@ function grifoBarra(){
 // O 🖍 do cartão liga e desliga o grifo contínuo. Ligado, a barra fica aberta com a explicação, as cores e o
 // grifar/sublinhar; cada trecho selecionado vira grifo sem precisar tocar na cor. Desliga no ✕, no próprio 🖍
 // ou ao trocar de tela. Desligado, vale o jeito de antes: selecionar e tocar na cor.
+var GRIFO_DICA_ALUNO='Grifo contínuo ligado: selecione um trecho e ele é grifado na hora, na cor escolhida abaixo. Os grifos ficam reunidos na aba Notas.';
+var GRIFO_DICA_PROF='Grifo contínuo ligado: selecione um trecho e ele é grifado na hora, na cor escolhida abaixo. Os grifos ficam reunidos em “Meus grifos”, no topo do capítulo.';
+// No painel do professor a barra não oferece o 🃏 (o baralho pessoal não aparece no painel) e a dica aponta
+// para "Meus grifos", porque o painel não tem a aba Notas.
+function grifoBarraModo(b){
+  if(!b)return;var prof=grifoNoPainelProf();b.classList.toggle('adm',prof);
+  var dt=b.querySelector('.grifo-dica-txt');if(dt)dt.textContent=prof?GRIFO_DICA_PROF:GRIFO_DICA_ALUNO;
+}
 function grifoAutoLiga(on){
   grifoAuto=!!on;clearTimeout(grifoAutoT);
   document.querySelectorAll('[data-grifo-dica]').forEach(function(x){x.setAttribute('aria-pressed',grifoAuto?'true':'false');});
   var b=grifoAuto?grifoBarra():document.getElementById('grifo-barra');if(!b)return;
-  if(grifoAuto){grifoBarraSolta(b);grifoBarraPinta(b);b.classList.add('on','auto');}
+  if(grifoAuto){grifoBarraModo(b);grifoBarraSolta(b);grifoBarraPinta(b);b.classList.add('on','auto');}
   else{b.classList.remove('auto');if(!grifoSel)b.classList.remove('on');}
 }
 // Grifa o trecho selecionado no modo contínuo. No mouse, ao soltar o botão; no toque (e no teclado), quando a
@@ -19358,13 +19500,13 @@ function grifoSelecao(){
   if(!s||s.isCollapsed||!s.rangeCount){grifoSel=null;if(!grifoAuto)b.classList.remove('on');return;}
   var txt=String(s.toString()||'').trim();
   var el=function(n){return n&&(n.nodeType===1?n:n.parentNode);};
-  // Resumos (#resu-body) e, desde 27/11/2026, Diretrizes (#ref-body).
-  var painel=refPrivadoMode?'resu':'ref';
-  var a=el(s.anchorNode),f=el(s.focusNode),root=document.getElementById(painel==='resu'?'resu-body':'ref-body');
+  // Resumos (#resu-body) e, desde 27/11/2026, Diretrizes (#ref-body); no painel do professor, #adm-main (grifoCtx).
+  var c=grifoCtx(),painel=c.painel;
+  var a=el(s.anchorNode),f=el(s.focusNode),root=c.root;
   var dentro=function(x){return x&&root&&root.contains(x)&&x.closest&&x.closest('.dir-texto,.dir-pts')&&!x.closest('.wys-edit');};
-  if(!refTemaSel||txt.length<3||txt.length>800||!dentro(a)||!dentro(f)||a.closest('.dir-card')!==f.closest('.dir-card')){grifoSel=null;if(!grifoAuto)b.classList.remove('on');return;}
-  grifoSel={txt:txt,sub:refSubSel,tipo:refTipoSel,tema:refTemaSel,painel:painel};
-  grifoBarraPinta(b);
+  if(!c.tema||txt.length<3||txt.length>800||!dentro(a)||!dentro(f)||a.closest('.dir-card')!==f.closest('.dir-card')){grifoSel=null;if(!grifoAuto)b.classList.remove('on');return;}
+  grifoSel={txt:txt,sub:c.sub,tipo:c.tipo,tema:c.tema,painel:painel};
+  grifoBarraModo(b);grifoBarraPinta(b);
   b.classList.add('on');
   if(grifoAuto)grifoBarraSolta(b);else grifoBarraPosiciona(b,s);
   if(grifoAuto){clearTimeout(grifoAutoT);if(!grifoPonteiro)grifoAutoT=setTimeout(grifoAutoCria,900);}
@@ -19389,7 +19531,7 @@ function grifoBarraPosiciona(b,s){
 }
 // Barra fixa no topo do capítulo (Resumos e Diretrizes, formato texto): fica presa ao rolar.
 function grifoTopoHTML(d){
-  var p=grifoPref(),n=grifosDoCapitulo(refSubSel,refTipoSel,refTemaSel,refPrivadoMode?'resu':'ref').length;
+  var p=grifoPref(),c=grifoCtx(),n=grifosDoCapitulo(c.sub,c.tipo,c.tema,c.painel).length;
   return '<div class="grifo-topo" role="toolbar" aria-label="Grifos do capítulo">'
     +'<button type="button" class="grifo-topo-btn grifo-dica-btn" data-grifo-dica aria-pressed="'+(grifoAuto?'true':'false')+'" title="Grifo contínuo: ligado, cada trecho selecionado é grifado na hora" aria-label="Grifo contínuo: ligar ou desligar">'+grifoIco()+'<span class="grifo-topo-rot">Grifar</span></button>'
     +grifoCoresHTML(p.cor)
@@ -19406,7 +19548,8 @@ function grifoTopoPinta(){
     t.querySelectorAll('[data-grifo-cor]').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-grifo-cor')===p.cor?'true':'false');});
     t.querySelectorAll('[data-grifo-sub]').forEach(function(x){x.setAttribute('aria-pressed',p.estilo==='sub'?'true':'false');});
     var nEl=t.querySelector('[data-grifos-n]');
-    if(nEl&&refTemaSel){var n=grifosDoCapitulo(refSubSel,refTipoSel,refTemaSel,refPrivadoMode?'resu':'ref').length;nEl.textContent='Meus grifos'+(n?' ('+n+')':'');}
+    var c=grifoCtx();
+    if(nEl&&c.tema){var n=grifosDoCapitulo(c.sub,c.tipo,c.tema,c.painel).length;nEl.textContent='Meus grifos'+(n?' ('+n+')':'');}
   });
   var b=document.getElementById('grifo-barra');if(b)grifoBarraPinta(b);
 }
@@ -19448,7 +19591,7 @@ function grifoCria(comNota){
   grifoSel=null;clearTimeout(grifoAutoT);
   var gb=grifoBarra();if(grifoAuto)gb.classList.add('on','auto');else gb.classList.remove('on','auto');
   try{window.getSelection().removeAllRanges();}catch(e){}
-  var root=document.getElementById(g.painel==='ref'?'ref-body':'resu-body');
+  var root=grifoRaiz(g.painel);
   if(root){
     var ids=function(){var o={};root.querySelectorAll('mark.grifo[data-grifo]').forEach(function(x){o[x.getAttribute('data-grifo')]=1;});return o;};
     var antes=ids();
@@ -19505,12 +19648,22 @@ function grifoRemove(id){
 function grifoAbreNoCapitulo(id){
   var g=grifosLista().filter(function(x){return x.id===id;})[0];if(!g)return;
   if(!grifoCapituloExiste(g)){try{notify('Este capítulo não está disponível agora.','err');}catch(e){}return;}
-  var ref=g.painel==='ref';
-  goPanel(ref?'ref':'resu');
-  refPrivadoMode=!ref;
-  refSubSel=g.sub;refTipoSel=g.tipo==='artigo'?'artigo':'capitulo';refTemaSel=g.tema;refFormat='resumo';refVoltaCap=null;refRevArt=null;
-  var root=document.getElementById(ref?'ref-body':'resu-body');if(!root)return;
-  renderDiretrizesInto(root);
+  var ref=g.painel==='ref',root;
+  if(grifoNoPainelProf()){
+    // Painel do professor: abre o capítulo nos Resumos ou nas Diretrizes do próprio painel.
+    var nm=ref?'dir':'res';
+    if(admRefMode!==nm){admRefMode=nm;admRefTemaAdd=false;admRefTemaEdit=null;}
+    admRefSub=g.sub;admRefTipo=(!ref&&g.tipo==='artigo')?'artigo':'capitulo';admRefTema=g.tema;
+    admRefShowForm=false;admRefEdit=null;admRefInline=null;refFormat='resumo';
+    renderAdmSec(ref?'ref':'resumos');
+    root=document.getElementById('adm-main');if(!root)return;
+  }else{
+    goPanel(ref?'ref':'resu');
+    refPrivadoMode=!ref;
+    refSubSel=g.sub;refTipoSel=g.tipo==='artigo'?'artigo':'capitulo';refTemaSel=g.tema;refFormat='resumo';refVoltaCap=null;refRevArt=null;
+    root=document.getElementById(ref?'ref-body':'resu-body');if(!root)return;
+    renderDiretrizesInto(root);
+  }
   setTimeout(function(){
     var mk=root.querySelector('mark.grifo[data-grifo="'+id+'"]');if(!mk)return;
     var det=mk.closest('details');if(det)det.open=true;
@@ -19553,7 +19706,7 @@ function grifosInit(){
       var tc=e.target.closest('[data-grifo-cor]');
       if(tc){var p1=grifoPref();grifoPrefSalva(tc.getAttribute('data-grifo-cor'),p1.estilo);if(grifoSel)grifoCria(false);return;}
       if(e.target.closest('[data-grifo-sub]')){var p2=grifoPref();grifoPrefSalva(p2.cor,p2.estilo==='sub'?'grifo':'sub');return;}
-      if(e.target.closest('[data-grifos-ver]')){try{goPanel('notas');}catch(er){}setTimeout(function(){try{grifosNotasAbre();}catch(er){}},40);return;}
+      if(e.target.closest('[data-grifos-ver]')){if(grifoNoPainelProf()){grifosProfLista();return;}try{goPanel('notas');}catch(er){}setTimeout(function(){try{grifosNotasAbre();}catch(er){}},40);return;}
       if(e.target.closest('[data-grifo-topo-subir]')){var dc=tp.closest('.dir-card')||tp;try{dc.scrollIntoView({block:'start',behavior:'smooth'});}catch(er){try{dc.scrollIntoView(true);}catch(er2){}}return;}
     }
     var mk=e.target&&e.target.closest?e.target.closest('mark.grifo'):null;
@@ -19569,9 +19722,11 @@ function grifosNotasItemHTML(){
   var n=grifosLista().length;if(!n)return '';
   return '<div class="note-item note-grifos" data-note-grifos><div class="note-title">🖍 Grifos (Resumos e Diretrizes)</div><div class="note-sub">'+n+' '+(n===1?'trecho marcado':'trechos marcados')+'</div></div>';
 }
-function grifosNotasHTML(){
+function grifosNotasHTML(janela){
   var lst=grifosLista().slice().sort(function(a,b){return (b.at||0)-(a.at||0);});
-  var cab='<div class="grifos-cab"><button type="button" class="note-tb-btn note-voltar" data-grifos-volta>← Notas</button><h2>🖍 Grifos (Resumos e Diretrizes)</h2></div>';
+  var cab=janela
+    ?'<div class="grifos-cab"><h2>🖍 Meus grifos (Resumos e Diretrizes)</h2><button type="button" class="btn btn-outline btn-sm grifos-fechar" data-grifos-volta>Fechar</button></div>'
+    :'<div class="grifos-cab"><button type="button" class="note-tb-btn note-voltar" data-grifos-volta>← Notas</button><h2>🖍 Grifos (Resumos e Diretrizes)</h2></div>';
   if(!lst.length)return cab+'<div class="empty">Nenhum trecho marcado. Nos Resumos ou nas Diretrizes, selecione um trecho do texto e escolha a cor para grifar ou sublinhar.</div>';
   var grupos={},ordem=[];
   lst.forEach(function(g){var k=(g.painel==='ref'?'ref':'resu')+'||'+g.sub+'||'+g.tema;if(!grupos[k]){grupos[k]=[];ordem.push(k);}grupos[k].push(g);});
@@ -19601,6 +19756,20 @@ function grifosNotasAbre(){
   if(e1)e1.style.display='none';if(e2)e2.style.display='none';
   gv.style.display='block';gv.innerHTML=grifosNotasHTML();
   notaAbertaCelular(true);renderNoteList();
+}
+// Painel do professor: "Meus grifos" abre a lista numa janela, porque o painel não tem a aba Notas.
+function grifosProfPinta(m){m.innerHTML='<div class="grifo-caixa grifos-prof-caixa" role="dialog" aria-label="Meus grifos">'+grifosNotasHTML(true)+'</div>';}
+function grifosProfLista(){
+  var m=document.getElementById('grifos-prof');
+  if(!m){m=document.createElement('div');m.id='grifos-prof';m.className='grifo-modal';document.body.appendChild(m);
+    m.addEventListener('click',function(e){
+      var c=function(s){return e.target.closest?e.target.closest(s):null;},x;
+      if(e.target===m||c('[data-grifos-volta]')){m.style.display='none';return;}
+      if((x=c('[data-grifo-abre]'))){m.style.display='none';grifoAbreNoCapitulo(x.getAttribute('data-grifo-abre'));return;}
+      if((x=c('[data-grifo-edita]'))){grifoModal(x.getAttribute('data-grifo-edita'));return;}
+      if((x=c('[data-grifo-remove]'))){grifoRemove(x.getAttribute('data-grifo-remove'));return;}
+    });}
+  grifosProfPinta(m);m.style.display='flex';
 }
 function grifosNotasEsconde(){var gv=document.getElementById('grifos-view');if(gv)gv.style.display='none';}
 // ── BUSCA ÚNICA (17/11/2026) ───────────────────────────────────────────────────────────
@@ -20413,6 +20582,7 @@ function revisaAbrir(chave){
 }
 function grifosNotasAtualiza(){
   var gv=document.getElementById('grifos-view');if(gv&&gv.style.display!=='none')gv.innerHTML=grifosNotasHTML();
+  var gp=document.getElementById('grifos-prof');if(gp&&gp.style.display==='flex')grifosProfPinta(gp); // lista do professor
   try{renderNoteList();}catch(e){}
 }
 
@@ -21630,7 +21800,7 @@ function dirCardHTML(d,i){
   // na tela escura (professor, 27/11/2026: "O lápis ficou bem escuro na tela escura").
   // 28/11/2026: o 🖍 e a estrela foram para uma barra presa no topo do capítulo (grifoTopoHTML), que acompanha a
   // rolagem (professor: "Se o aluno estiver rolando para baixo o capítulo, o grife desaparece").
-  var _grifoTopo=(refFormat==='resumo'&&refTemaSel)?grifoTopoHTML(d):'';
+  var _grifoTopo=(refFormat==='resumo'&&grifoCtx().tema)?grifoTopoHTML(d):''; // aluno e, desde 29/11/2026, professor
   return '<div class="dir-card'+(refPrivadoMode?' dir-marca':'')+'" style="position:relative" data-fav-tit="'+esc(d.titulo||d.tema||'')+'" data-fav-sub="'+esc(d.sub||'')+'">'
     +(_grifoTopo||'<span class="dir-card-acoes">'+favStarHTML('resumo',d)+'</span>')
     +head+body+'</div>';
@@ -25373,9 +25543,11 @@ function admCmeHTML(d){
 }
 function renderAdmSec(sec){
   if(sec==='stories'&&!isQotdOwner())sec='pendencias'; // o gerador da Questão do Dia é só do dono; os demais caem nas Pendências
+  try{if(grifoAuto&&admCurrentSec!==sec)grifoAutoLiga(false);}catch(e){} // o grifo contínuo não acompanha para outra seção
   admCurrentSec=sec;
   try{lsSet('adm_sec',sec);}catch(e){}
   document.querySelectorAll('.adm-nav[data-asec]').forEach(function(b){b.classList.toggle('on',b.dataset.asec===sec);});
+  try{admMenuAbrirGrupoDaSecao(sec);}catch(e){} // menu do professor: abre o grupo da seção aberta
   var titles={provas:'Provas & Questões',cursos:'Cursos',estudantes:'Estudantes',analytics:'Analytics',mural:'Mural de artigos',avisos:'Avisos aos alunos',ref:'Diretrizes',resumos:'Resumos',conteudo:'Podcasts',mapas:'Mapas Mentais',flashcards:'Flashcards',stories:'Questão do Dia (Stories)',parcerias:'Parcerias',qotdarq:'Questão do Dia',pendencias:'Pendências',favs:'Favoritos',calc:'Calculadoras',consultorio:'Consultório',rx:'Prescrição Comentada',chat:'Chat',perfil:'Perfil',suporte:'Suporte',cme:'Enquete — Educação Médica Continuada'};
   setText('adm-sec-title',titles[sec]||sec);
   var m=document.getElementById('adm-main');if(!m)return;
@@ -25520,7 +25692,7 @@ function loadAdmEstudantes(force){
   if(admEstLoading)return;
   if(admEstData&&!force)return;
   var client=getSupabaseClient();
-  if(!client){admEstErr='Supabase indisponível.';if(admCurrentSec==='estudantes')renderAdmSec('estudantes');return;}
+  if(!client){var jaFalhou=admEstErr==='Supabase indisponível.';admEstErr='Supabase indisponível.';if(!jaFalhou&&admCurrentSec==='estudantes')renderAdmSec('estudantes');return;} // só na 1ª falha (sem laço)
   admEstLoading=true;admEstErr='';
   client.rpc('endodirect_admin_students').then(function(res){
     admEstLoading=false;
@@ -27581,7 +27753,8 @@ function loadAdmOverview(force){
   if(admOverviewLoading)return;
   if(admOverview&&!force)return;
   var client=getSupabaseClient();
-  if(!client){admOverviewErr='Supabase indisponível.';if(admCurrentSec==='analytics')renderAdmSec('analytics');return;}
+  // Só redesenha na 1ª falha: o redesenho do Analytics chama esta função de novo (sem a guarda, laço infinito).
+  if(!client){var jaFalhou=admOverviewErr==='Supabase indisponível.';admOverviewErr='Supabase indisponível.';if(!jaFalhou&&admCurrentSec==='analytics')renderAdmSec('analytics');return;}
   admOverviewLoading=true;admOverviewErr='';
   // RPC separada de propósito: o overview já é grande e o perfil profissional é
   // uma agregação independente. Falha aqui não pode derrubar o Analytics inteiro,
@@ -28626,6 +28799,8 @@ function bindAdmSec(sec){
   }
 
   if(sec==='ref'||sec==='resumos'){
+    // Grifo (29/11/2026): como na leitura do aluno, no texto do capítulo aberto (o editor fica de fora).
+    if(admRefTema&&!admRefShowForm&&refFormat!=='flash'&&refFormat!=='mapa'&&refFormat!=='video'){try{grifosInit();grifosAplicar(main);}catch(e){}}
     function refResetTemaUi(){admRefTemaAdd=false;admRefTemaEdit=null;}
     // Mapa editável in-loco (Resumos): texto salva ao sair da caixa; ＋/× mudam a estrutura.
     main.querySelectorAll('.dmap-edit').forEach(function(el){
@@ -31691,6 +31866,7 @@ document.addEventListener('DOMContentLoaded',function(){
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeMobileNav();closeAdminNav();}});
   try{tabbarIniciar();}catch(e){} // barra de baixo do celular
   try{sbIniciar();}catch(e){} // menu lateral novo (grupos, recolher, busca com Ctrl K)
+  try{admMenuIniciar();}catch(e){} // menu do professor no formato novo
 
   // NAV
   document.querySelectorAll('.sb-item[data-p]').forEach(function(b){b.addEventListener('click',function(){goPanel(b.dataset.p);});});
