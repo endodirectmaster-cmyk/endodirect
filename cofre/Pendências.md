@@ -1,6 +1,6 @@
 ---
 tags: [cofre, pendencias]
-atualizado: 2026-11-28
+atualizado: 2026-11-29
 ---
 
 # Pendências
@@ -9,8 +9,12 @@ atualizado: 2026-11-28
 
 - Feitos: HAC não clássica (notas USP-SP + ENDODIRECT-677), flashcard repetido retirado, base da IA trocada, anabolizantes → Esporte,
   Andrologia → Masculina (5; 2 em Amenorreia; 1 em Transgeneridade), cópia TEEM escondida para quem tem o EndoTEEM. Ver [[Decisões]].
-- **Próximos temas do Banco (professor, 28/11):** completar por tema a **Tireoide** e, em seguida, a **Endocrinologia Pediátrica**, com o mesmo
+- **Próximos temas do Banco (professor, 28/11):** ~~Tireoide~~ (feita em 28/11, +53) e, em seguida, a **Endocrinologia Pediátrica**, com o mesmo
   roteiro (≥ 40 nos temas grandes, ~15 nos específicos, retirar repetidas). Limite semanal de uso estava em aviso em 28/11: começar só com folga.
+  - Em andamento (29/11): Pediátrica 60 (puberdade/síndromes 32 e esporte 14 revisados; DM/tireoide/obesidade 28 em revisão) + Esporte 14.
+    Depois: cross_dedup, prep_geral por área (códigos a partir de ENDODIRECT-2950), gravar, recontar.
+- **Tratado de Obesidade (Mancini, 4ª ed.):** o professor manda prints dos capítulos; comparar com os resumos de obesidade e propor só o que
+  falta (texto nosso, citando o livro). Pedir o Sumário com as Partes 2 a 8 abertas para escolher os capítulos. Cap. 76 feito em 29/11.
 
 ## 🗣️ Linguagem: o que falta da varredura (28/11)
 

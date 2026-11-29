@@ -14697,8 +14697,17 @@ function acervoContagem(){
   // responde e num clone sem rede; para `provas` e `podcasts` ela subestima de
   // propósito (é o que existe em mãos), e é por isso que o número do servidor
   // ganha quando chega.
+  // Questões: o Dashboard conta o que o BANCO mostra (professor, 28/11/2026: "discordância entre o número de
+  // questões mostrado no dashboard e, de fato, o número de questões no banco" — 3.793 × 3.548). Para quem tem o
+  // EndoTEEM, o Banco esconde as cópias ENDODIRECT de questões do TEEM (`semCopiaTeem`, v524), e o total do servidor
+  // as conta. Aqui elas saem dos dois lados: do que o aluno tem (`provasPool`, a mesma lista do Banco) e do total
+  // da plataforma. Contar as cópias no servidor custaria ~1,5 s a cada carga (regex em todo enunciado); o aparelho
+  // já tem a conta pronta. Quem não recebe o TEEM não tem as originais: nada a descontar, como antes.
+  var qDB=(typeof provasDB!=='undefined'&&Array.isArray(provasDB))?provasDB:[];
+  var qPool=qDB.length;try{if(qDB.length)qPool=provasPool().length;}catch(e){}
+  var qCopias=0;try{if(qDB.length)qCopias=qDB.length-semCopiaTeem(qDB).length;}catch(e){}
   var local={
-    questoes:(typeof provasDB!=='undefined'&&Array.isArray(provasDB))?provasDB.length:0,
+    questoes:qPool,
     diretrizes:pub.filter(function(d){return !(d&&d.privado)&&!dirSoNosResumos(d);}).length,
     resumos:priv.filter(function(d){return dirTipoOf(d)==='capitulo';}).length,
     artigos:priv.filter(function(d){return dirTipoOf(d)==='artigo';}).length,
@@ -14715,7 +14724,7 @@ function acervoContagem(){
   var t=(acervoTotais&&typeof acervoTotais==='object')?acervoTotais:{};
   var num=function(v,reserva){var n=Number(v);return isFinite(n)&&n>=0?n:reserva;};
   var totais={
-    questoes:num(t.provas,local.questoes),
+    questoes:Math.max(0,num(t.provas,local.questoes+qCopias)-qCopias),
     diretrizes:num(t.diretrizes,local.diretrizes),
     resumos:num(t.resumos,local.resumos),
     artigos:num(t.artigos,local.artigos),
@@ -15451,7 +15460,12 @@ function updateProvaInfo(){
   }
   // Enquanto carrega ou depois de falhar, a área de resultados explica — em vez
   // de o aluno clicar em Buscar e ler "Nenhuma questão encontrada".
-  if(estado){var rs=document.getElementById('q-gen-results');if(rs)rs.innerHTML=bancoEstadoHTML(estado);}
+  // E quando o banco chega, o aviso SAI (professor, 28/11/2026, print: "aparece no banco de questões carregando lá
+  // embaixo de forma contínua"). Só o aviso de estado era escrito; nada o apagava ao fim da carga, e quem abria o
+  // Banco antes de as páginas chegarem ficava com "Carregando…" embaixo da contagem já certa. Só sai o que é aviso
+  // de estado (data-banco-estado): "Nenhuma questão encontrada" e o resto da área ficam como estão.
+  var rs=document.getElementById('q-gen-results');
+  if(rs){if(estado)rs.innerHTML=bancoEstadoHTML(estado);else if(rs.querySelector('[data-banco-estado]'))rs.innerHTML='';}
   // O botão "Estudar" diz quantas questões entram (pedido do professor, 13/11/2026).
   var bt=document.getElementById('btn-filter-provas');
   if(bt){var podeN=(!estado&&n>0)?n:0;bt.disabled=!podeN;bt.textContent=podeN?('▶ Estudar '+nBR(podeN)+(podeN===1?' questão':' questões')):'▶ Estudar';}
@@ -15470,8 +15484,8 @@ function bancoEstado(){
   return '';
 }
 function bancoEstadoHTML(estado){
-  if(estado==='carregando')return '<div class="empty">'+ldHTML('Carregando o banco de questões…')+'</div>';
-  if(estado==='erro')return '<div class="ref-soon" style="margin-top:.2rem"><div class="ref-soon-ico">📡</div>'
+  if(estado==='carregando')return '<div class="empty" data-banco-estado="carregando">'+ldHTML('Carregando o banco de questões…')+'</div>';
+  if(estado==='erro')return '<div class="ref-soon" data-banco-estado="erro" style="margin-top:.2rem"><div class="ref-soon-ico">📡</div>'
     +'<h2>Não foi possível carregar o banco de questões</h2>'
     +'<p>A conexão falhou antes de a lista completa chegar. As questões estão no servidor; basta tentar de novo.</p>'
     +'<button class="btn btn-primary btn-sm" id="btn-banco-retry" style="margin-top:.6rem">🔄 Tentar de novo</button></div>';
