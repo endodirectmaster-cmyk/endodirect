@@ -37,6 +37,13 @@ ok(med.includes('body.tabbar-on:not(.teclado-aberto):not(.video-tocando) .tabbar
 ok(/\.tabbar\{position:fixed;[^}]*z-index:60;/.test(med), 'barra fixa embaixo, abaixo do menu lateral (z 80) e das telas cheias');
 ok(/env\(safe-area-inset-bottom/.test(med), 'respeita a faixa do indicador do iPhone');
 ok(med.includes('body.tabbar-on .workspace{padding-bottom:'), 'o fim da tela não fica escondido atrás da barra');
+// Vidro flutuante (29/11/2026; professor, com print do WhatsApp: "nesse formato meio que suspenso, transparente"; "Pode fazer").
+ok(/\.tabbar\{position:fixed;left:max\(12px,[^}]*bottom:var\(--tb-b\);[^}]*border-radius:32px;[^}]*-webkit-backdrop-filter:blur\(18px\)[^}]*backdrop-filter:blur\(18px\)/.test(med), '🧨 barra em pílula flutuante, afastada das bordas, com desfoque (inclusive o -webkit- do iPhone)');
+ok(/--tb-b:max\(10px,calc\(env\(safe-area-inset-bottom,0px\) - 10px\)\)/.test(med), 'a folga de baixo sai do indicador do iPhone e fica em 10 px sem ele');
+ok(/html\[data-theme="light"\] \.tabbar\{background:rgba\(255,255,255,\.62\)/.test(med) && /\.tabbar\{[^}]*background:rgba\(22,35,63,\.62\)/.test(med), 'vidro claro no tema claro e escuro no tema escuro');
+ok(/html\[data-theme="light"\] \.tb-it\.on\{color:var\(--blue\);background:rgba\(26,39,68,\.08\)\}/.test(med) && /\.tb-it\{[^}]*border-radius:26px/.test(med), 'botão aberto numa pílula própria');
+ok(/body\.tabbar-on \.workspace\{padding-bottom:calc\(var\(--tb-h\) \+ var\(--tb-b\) \+ 10px\)\}/.test(med), 'o fim da tela reserva a altura da barra e a folga de baixo');
+ok(/@supports not \(\(-webkit-backdrop-filter:blur\(1px\)\) or \(backdrop-filter:blur\(1px\)\)\)\{\n  \.tabbar\{background:var\(--surface\)!important\}/.test(html), 'sem suporte a desfoque, a barra fica opaca');
 ok(med.includes('body.tabbar-on .grifo-barra{') && med.includes('body.tabbar-on .notify{') && med.includes('body.tabbar-on #ed-update-banner{'), 'o menu do grifo, o aviso e o "Nova versão" sobem por cima da barra');
 
 // Ganchos: goPanel sincroniza, sair da conta esconde, os ouvintes são ligados no início.

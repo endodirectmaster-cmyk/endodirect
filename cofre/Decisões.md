@@ -8,6 +8,15 @@ atualizado: 2026-11-29
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **🫧 BARRA DE BAIXO EM VIDRO FLUTUANTE (2026-11-29, v530; professor, com print do WhatsApp no iOS 26: *"Dá para deixar
+  esses botões inferiores nesse formato meio que suspenso, transparente"*; prévia aprovada: *"Pode fazer"*).** A barra
+  vira pílula flutuante (12 px das laterais, raio 32, 64 px de altura), translúcida com desfoque do conteúdo de trás
+  (`backdrop-filter` + `-webkit-` para o iPhone; vidro claro rgba(255,255,255,.62) no tema claro e escuro rgba(22,35,63,.62)
+  no escuro), e o botão aberto ganha pílula própria. `--tb-b` = folga até a borda de baixo, `max(10px, indicador − 10px)`;
+  o fim da tela, o aviso, o menu do grifo e o "Nova versão" reservam `--tb-h + --tb-b`. Sem suporte a desfoque
+  (`@supports not`), a barra fica opaca. Regras de quando aparece/some não mudaram. Lição de teste: a captura de TELA
+  INTEIRA do Playwright com emulação de iPhone não pinta o `backdrop-filter`; a captura recortada (clip) pinta — conferir
+  vidro sempre com clip.
 - **🧭 MENU LATERAL NOVO NO COMPUTADOR (2026-11-29, v529; professor, entre as prévias escura e clara: *"a clara"*).**
   Ícones de traço (SVG inline, sem emoji) em todo item, também na gaveta do celular; 4 grupos que recolhem pelo título
   (Estudar, Praticar, Clínica, Meu estudo; estado em `sb_grupos_fechados` no aparelho; o grupo do item aberto por outro
