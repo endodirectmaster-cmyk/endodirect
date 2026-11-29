@@ -29,7 +29,7 @@ ok('🧨 botão de 44 px, rádio escondido mas presente, marcado em azul, travad
 ok('trava da degustação continua mexendo no label (closest)', /var lab=r\.closest\('label'\);/.test(corpo('applyDegLocks')));
 // 16. Feedback
 ok('🧨 sem botão de Feedback no topo', !/id="btn-feedback-cta"/.test(html));
-ok('🧨 "Enviar feedback" no menu, antes do Suporte, abrindo o formulário', /<button class="sb-item" id="sb-feedback" type="button">💬 Enviar feedback<\/button>\n\s*<button class="sb-item" data-p="support">/.test(html) && /getElementById\('sb-feedback'\);if\(_sbfb\)_sbfb\.addEventListener\('click',function\(\)\{document\.body\.classList\.remove\('mobile-nav-open'\);openFeedback\(\);\}\)/.test(html));
+ok('🧨 "Feedback" no menu (rodapé, ao lado do Suporte; menu lateral novo de 29/11/2026), abrindo o formulário', /<button class="sb-item" data-p="support">[\s\S]*?<\/button>\n\s*<button class="sb-item" id="sb-feedback" type="button"><svg class="sb-ic"[^>]*>[\s\S]*?<\/svg><span class="sb-tx">Feedback<\/span><\/button>/.test(html) && /getElementById\('sb-feedback'\);if\(_sbfb\)_sbfb\.addEventListener\('click',function\(\)\{document\.body\.classList\.remove\('mobile-nav-open'\);openFeedback\(\);\}\)/.test(html));
 ok('"Sua opinião" no Perfil, ligado no wirePerfil', /<span class="card-title">💬 Sua opinião<\/span>/.test(html) && /getElementById\('perfil-feedback'\);if\(_pfb\)_pfb\.addEventListener\('click',openFeedback\)/.test(corpo('wirePerfil')));
 ok('o convite automático de feedback segue', /maybeAskFeedback\(\);/.test(html) && /function maybeAskFeedback\(\)/.test(html));
 if (bad) { console.log('✗ Chat, escolhas e feedback: ' + bad + ' falha(s)'); process.exit(1); }

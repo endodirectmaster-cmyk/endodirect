@@ -8,6 +8,19 @@ atualizado: 2026-11-29
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **🧭 MENU LATERAL NOVO NO COMPUTADOR (2026-11-29, v529; professor, entre as prévias escura e clara: *"a clara"*).**
+  Ícones de traço (SVG inline, sem emoji) em todo item, também na gaveta do celular; 4 grupos que recolhem pelo título
+  (Estudar, Praticar, Clínica, Meu estudo; estado em `sb_grupos_fechados` no aparelho; o grupo do item aberto por outro
+  caminho reabre); Dashboard primeiro e Mural de artigos logo abaixo (pedido antigo, protegido no test-dashboard-aluno);
+  um só item aceso (azul-claro + filete à esquerda); busca no topo do menu com Ctrl K (a lupa do topo some no
+  computador); botão de recolher a faixa de 68 px só com ícones (`sb_recolhido`; o nome vira `title`); Chat IA em
+  destaque e Perfil/Suporte/Feedback no rodapé fixo (só a lista rola); avisos: número de cartões para revisar hoje
+  (`srSessionCount`, o mesmo do Dashboard) e ponto na Questão do Dia enquanto a de hoje não for respondida (`sbAvisos`,
+  no goPanel, no refreshDash e no qotdPick). No computador o menu SEGUE O TEMA (branco no claro, superfície escura no
+  escuro) e a faixa do logo também (logo azul no claro). Tudo preso a `.workspace>.sidebar`: o painel do professor usa as
+  mesmas classes e não mudou. Cadeado de acesso passou a cobrir o rodapé (`.sb-pe`). Testes antigos ajustados ao formato
+  novo (dashboard-aluno, embaixador, chat-escolhas-feedback, resumos-e-logo, barra-inferior); teste novo
+  `test-menu-lateral` (jsdom; mutação do cadeado conferida). A gaveta do celular continua azul-marinho.
 - **📱 BARRA DE BAIXO NO CELULAR (2026-11-29, v528; professor, sobre a prévia: *"Pode ser assim"*).** Início, Cursos,
   Resumos, Questões e Mais (abre o menu de sempre), com ícones de traço e o item aberto em azul. Escolha pelos dados de uso
   de 30 dias (Início 34 alunos, Cursos 22, Resumos 21, Calculadoras 20, Questão do Dia 18, Banco 14; Podcasts 9 ficou no

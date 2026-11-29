@@ -40,7 +40,7 @@ ok(med.includes('body.tabbar-on .workspace{padding-bottom:'), 'o fim da tela nã
 ok(med.includes('body.tabbar-on .grifo-barra{') && med.includes('body.tabbar-on .notify{') && med.includes('body.tabbar-on #ed-update-banner{'), 'o menu do grifo, o aviso e o "Nova versão" sobem por cima da barra');
 
 // Ganchos: goPanel sincroniza, sair da conta esconde, os ouvintes são ligados no início.
-ok(/try\{tabbarSync\(id\);\}catch\(e\)\{\} \/\/ barra de baixo do celular\n  closeMobileNav\(\);\n\}/.test(html), 'goPanel chama tabbarSync no fim');
+ok(/try\{tabbarSync\(id\);\}catch\(e\)\{\} \/\/ barra de baixo do celular\n(?:  [^\n]*\n)?  closeMobileNav\(\);\n\}/.test(html), 'goPanel chama tabbarSync no fim');
 ok(/style\.display='none';\n  try\{tabbarSync\(\);\}catch\(e\)\{\} \/\/ barra de baixo some com a sessão/.test(html), 'sair da conta chama tabbarSync');
 ok(html.includes('try{tabbarIniciar();}catch(e){} // barra de baixo do celular'), 'tabbarIniciar é chamado na carga');
 
