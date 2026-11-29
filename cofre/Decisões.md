@@ -8,6 +8,24 @@ atualizado: 2026-11-29
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **🦠 CAPÍTULO NOVO "MICROBIOTA INTESTINAL E OBESIDADE" + BANCO PEDIÁTRICA/ESPORTE + v526 (2026-11-29).**
+  - **Capítulo** (professor: *"vale um capítulo à parte no resumo de obesidade sobre esse tema de microbiota intestinal"*),
+    a partir do cap. 111 do Tratado de Obesidade (prints) e de estudos conferidos no PubMed (Cani 2007, Ridaura 2013,
+    Trasande 2013, Pedersen 2016, Sze e Schloss 2016, Rothschild 2018, Depommier 2019, Vrieze 2012, Yu 2020, Zahavi 2023).
+    Acrescentado ao fim de `diretrizes` (índice 343, `privado`, sub Obesidade), com 10 pontos, mapa de 6 ramos e 5 flashcards.
+    **A razão Firmicutes/Bacteroidetes não se confirma em humanos** (Sze e Schloss): a Fisiopatologia (índice 68) dizia o
+    contrário (tabela 60/40 e "↑ F/B"); a seção dela virou um parágrafo que remete ao capítulo novo. Errei e corrigi no mesmo
+    dia: o ácido desoxicólico é secundário, não primário. Backup `main-antes-capitulo-microbiota-2026-11-29`; md5 conferido.
+  - **Fisiopatologia × livro (cap. 8):** o professor avaliou que o nosso capítulo já cobre o cap. 8 (inclusive ciclagem
+    ponderal, ponto de ajuste e termogênese adaptativa); a regulação central fica no capítulo "Regulação do Apetite".
+  - **Banco:** +74 questões, ENDODIRECT-2903 a 2976 (Pediátrica 60: puberdade precoce 22, síndromes 10, diabetes e
+    hipoglicemia 11, tireoide 7, obesidade e dislipidemia 10; Esporte 14). Três redatores e três revisores; nenhuma
+    descartada, 5 reescritas por repetirem decisão do banco. Banco 3.719 → 3.793. `gravar-diretriz` v53 (acrescentar, áreas
+    Pediátrica e Esporte), v54 de volta ao 410, `.tok` apagado, 410 conferido.
+  - **v526 (PR #1216):** o Dashboard contava 3.793 e o Banco 3.548 para quem tem o EndoTEEM (as 245 cópias escondidas
+    desde a v524). `acervoContagem` agora usa `provasPool()` e desconta as cópias do total. Contar as cópias no servidor
+    (`endodirect_acervo_totais`) custava ~1,5 s por carga, por isso a conta ficou no aparelho. E o aviso "Carregando o banco
+    de questões…" não saía nunca depois da carga (só o "Tentar de novo" o apagava): agora sai (`data-banco-estado`).
 - **📗 TRATADO DE OBESIDADE (MANCINI, 4ª ED.) COMO FONTE INTERNA + RM NA PUBERDADE PRECOCE (2026-11-29; professor: *"Pode fazer tudo acima"*).**
   - **Livro:** o professor quer usar o livro (VitalSource/Bookshelf) para completar os resumos de obesidade, sem repassar aos alunos. Combinado: **nada de conversor que tire a trava do Bookshelf** (licença e Lei 9.610/98, art. 107) e **nunca o livro no repositório** (é público). Caminhos aceitos: prints, copiar e colar pelo próprio Bookshelf, a impressão em PDF do Bookshelf salva no Drive particular dele, ou um PDF sem trava comprado da editora. Na plataforma entra só texto nosso, citando o livro; nada de trecho literal, tabela ou figura.
   - **Cap. 76 (Tirzepatida) lido pelos prints:** quase tudo já estava nos resumos (SURPASS-1 a 6, SURMOUNT, estrutura da molécula), e o livro está atrás em SURPASS-CVOT e SURMOUNT-5 ("em andamento"). **O livro inverte a afinidade pelos receptores** (diz GLP-1R ≈ nativo e GIPR 1/3); a literatura diz o contrário (Willard 2020, JCI Insight; Coskun 2018, Mol Metab): não usar esse trecho. Entrou no resumo "Tratamento Farmacológico da Obesidade" (diretrizes 74), logo após o mecanismo da tirzepatida: tabela GLP-1 × GIP por órgão, por que somar o GIP (tecido adiposo, núcleo ventromedial, náusea), o paradoxo do GIP e o estudo com clamp (Heise 2022). `atEdit` novo, `at` mantido.
