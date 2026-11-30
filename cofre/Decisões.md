@@ -8,6 +8,26 @@ atualizado: 2026-11-30
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **🧹 TAREFA DO CLAUDE CODE: CARTAS/EDITORIAIS FORA, SÓ COMUNICADO IMPORTANTE, RSS DE REVISTA COM CARD (2026-11-30).**
+  Regras do professor: (1) *carta, resposta a carta ("Reply to", "Letter", "Comment on", "Correspondence"), editorial,
+  comentário, Perspective e errata* → `radar_hidden` SEMPRE, mesmo com resumo, nunca página/card (`ponte.tipoOculto`: tipo
+  de publicação do PubMed/Europe PMC — `lib/pubmed.js` `fetchArticles` passou a devolver `publicationTypes` —, DOI do
+  NEJM NEJMp/pv/e/c/x, página "L" da Oxford, título, "tipo de estudo" do radar; o que escapar, quem escreve responde
+  `"ocultar"`), no radar (etapa 2) e no Mural (etapa 4, `ocultar.sql`); (2) *"Dos comunicados, deixar apenas coisas mais
+  importantes (edital do TEEM, posicionamento da SBD, SBEM etc.)"*: entram só TEEM, posicionamento/alerta/nota técnica/
+  consenso/diretriz de sociedade e decisão regulatória ou de política de saúde (Anvisa, Conitec/SUS, Ministério da
+  Saúde); evento, data comemorativa, campanha, departamento/liga, "fato ou fake", texto educativo, eleição/assembleia →
+  `radar_hidden` (`criterioComunicado` tira pelo título só o claramente fora; na dúvida, o Claude Code decide; 14 antigos
+  ocultados à mão no mesmo dia); (3) opção escolhida para os artigos de RSS de revista (`journalrss:`) sem PMID/PMC
+  (94 nos 30 dias; desde a v556 não aparecem sem card): página + card a partir do RESUMO publicado (DOI/título no Europe
+  PMC, ou PubMed), `artigo.js sql-journalrss`, falha `sem_resumo` volta em 3 dias. O front já pedia e mostrava o card
+  de `journalrss:` (`muralExigeCard`, rpc `_cards` sem filtro de prefixo): sem mudança no index.html. Achados da 1ª
+  rodada: `semAbstract` sem `resumo` era recusado (resumo provisório só para o lib decidir); notícia `fora` voltava a
+  cada checagem (agora `news_fora` em `endodirect_tarefa_cc_bkp`, excluída no SQL das chaves por 90 dias); slug cortado
+  em 90 juntava artigos do ScienceDirect num arquivo; teto do Mural = 25 somando fila + esgotados + journalrss; um
+  `gravar.sql` por artigo além do lote; a rodada é orquestrada pela sessão principal (1 subagente por lote, até 3).
+  `RE_VETADAS` barrava "doença renal crônica não diabética" (o `\b` do JS separava "ã" de "o"): lookbehind Unicode.
+  Teste `scripts/test-tarefa-claude-code-regras.js` no CI.
 - **📰 NOTÍCIAS SÓ DE FONTE OFICIAL: FDA, ANVISA E SITE DAS FARMACÊUTICAS (2026-11-30).** Professor: *"Deixa somente a FDA
   e a Anvisa, das agências regulatórias. Lembrando de evitar sites não oficiais"*; depois *"Pode incluir também a busca
   nesses sites das empresas, Novo Nordisk, Lilly, por exemplo. Mas nunca em sites de imprensa, fofocas, etc."* e

@@ -18,6 +18,20 @@ do servidor: rótulos canônicos, fármacos em DCB (`farmacosPt`), conferência 
 caracteres. A ferramenta gera o `.sql` com backup, guarda e conferência por md5; você roda o SQL no conector.
 **Nunca chame api.anthropic.com** (a API cobrada à parte); nenhuma ferramenta daqui chama.
 
+**Quem orquestra.** A rodada é ORQUESTRADA pela sessão principal (a que tem a ferramenta `Agent`): ela roda os SQL de
+leitura, as ferramentas `ler`/`candidatas`/`texto`, decide os lotes e lança **um subagente por lote, no máximo 3 ao mesmo
+tempo**; cada subagente escreve, valida e grava o **seu** `gravar.sql` (seção 7). Subagente não lança subagente.
+
+**Regras do professor de 30/11/2026 que mandam item para o `radar_hidden` (nunca para o Mural):**
+- **Carta, resposta a carta** ("Reply to", "Response to …:", "Letter", "Comment on", "Correspondence"), **editorial,
+  comentário, Perspective e errata** ("Correction to:", "Erratum", retratação): SEMPRE, mesmo com resumo; nunca página
+  nem card. As ferramentas acham pelo tipo de publicação do PubMed/Europe PMC, pelo DOI do NEJM (NEJMp/NEJMpv =
+  Perspective, NEJMe = editorial, NEJMc = correspondência, NEJMx = errata), pela página "L" da Oxford (carta), pelo título
+  e pelo "tipo de estudo" que o radar escreveu ("Carta…", "Errata…", "Perspectiva…", "Comentário…") (`tipoOculto` em
+  ponte.js). O que escapar, quem escreve oculta: `{"id":…,"ocultar":"carta|resposta a carta|editorial|comentário|perspectiva|errata"}`.
+- **Comunicado de sociedade** (`society:`; *"Dos comunicados, deixar apenas coisas mais importantes (edital do TEEM,
+  posicionamento da SBD, SBEM etc.)"*): ver a etapa 2.
+
 ## 0. Preparação
 
 - Pasta de trabalho FORA do repositório: a pasta de rascunho (scratchpad) que o sistema indicar, ou `/tmp/mural-cc-AAAAMMDD`.
@@ -32,7 +46,7 @@ caracteres. A ferramenta gera o `.sql` com backup, guarda e conferência por md5
   `jsonb_insert` e `||`). Junto sai `ensaio.sql`: o mesmo SQL, mas a conferência vira um erro proposital ("ENSAIO (nada
   gravado): …") e a transação é desfeita. Use na primeira rodada ou na dúvida; depois rode o `gravar.sql`.
 - Backup: toda gravação guarda antes o estado anterior de cada item em `endodirect_tarefa_cc_bkp` (etapa, chave, antes,
-  md5_antes, motivo; `antes` nulo = não existia). A tabela existe desde 30/11; se sumir, recrie com
+  md5_antes, motivo; `antes` nulo = não existia; na etapa `news_fora`, `antes` é a notícia candidata decidida 'fora'). A tabela existe desde 30/11; se sumir, recrie com
   `supabase/tarefa-claude-code-bkp.sql`. Nunca regrave o payload inteiro de fora: o radar_avisos é alterado item a item,
   dentro do banco, com o payload travado (`FOR UPDATE`).
 - Rede: as ferramentas que leem PubMed/PMC/Europe PMC/feeds se relançam com `NODE_USE_ENV_PROXY=1` (o fetch do Node só
@@ -76,6 +90,9 @@ Os de PubMed/RSS ficam OCULTOS para o aluno até ganharem o resumo (`muralResumo
    `lote.md` (o sistema e as instruções do `summarizeWithAI` de lib/radar.js uma vez e os dados de cada item,
    exatamente como a API os receberia). Até 15 itens, na própria `$T/radar`; com mais, uma subpasta `lote-N/` por 15.
    Artigo do PubMed cujo resumo não veio (falha de rede) fica fora do lote e volta amanhã, nunca como `semAbstract`.
+   **Ocultados pela regra** (carta, resposta a carta, editorial, comentário, Perspective, errata; comunicado claramente
+   fora do critério pelo título) não entram no lote de escrita: vão marcados no `itens.json` do 1º lote (lista no fim do
+   `lote.md`, "não escreva nada") e o `validar` os manda ao `radar_hidden` sem resposta (`ocultar_pela_regra` na saída).
 3. Escreva, para cada item, o JSON pedido no `lote.md` e grave em `respostas.json` na pasta do lote:
    `{"itens":[{"id":"<sourceId>","semAbstract":false,"tituloPt":"…","tipo":"…","subespecialidade":"…","tipoMural":"…","resumo":"…","porque":"…","cautela":"…"}]}`
    (comunicado de sociedade: só `tituloPt` e `resumo`, prosa formal de 4 a 8 linhas, sem tópicos nem emojis).
@@ -84,15 +101,35 @@ Os de PubMed/RSS ficam OCULTOS para o aluno até ganharem o resumo (`muralResumo
    - `tipoMural`: exatamente um de Diretriz, Metanálise, Artigo de Revisão, Ensaio Clínico, Estudo Genético,
      Perspectiva Clínica, Estudo Original (`MURAL_TYPE_NAMES`).
    - `tipo`: o desenho em português ("Ensaio clínico randomizado", "Coorte retrospectiva", "Relato de caso"…).
-   - `semAbstract: true` só quando não há conteúdo científico (só título, errata, aviso de copyright). O item vai para o
-     `radar_hidden` (some do Mural e não volta), como o servidor fazia ao descartá-lo. No RSS de revista com resumo de
-     mais de 200 caracteres, o servidor não descartava, e a ferramenta também não.
+   - `semAbstract: true` só quando não há conteúdo científico (só título, aviso de copyright). Pode vir sem `resumo`: a
+     ferramenta põe um resumo provisório só para o lib decidir o descarte (1ª rodada: o item era recusado com "aiSummary
+     não ficou true"); o provisório nunca vai ao banco. O item vai para o `radar_hidden` (some do Mural e não volta),
+     como o servidor fazia ao descartá-lo. No RSS de revista com resumo de mais de 200 caracteres, o servidor não
+     descartava, e a ferramenta também não: aí ela recusa o `semAbstract` sem resumo (escreva o resumo, ou `ocultar`).
+   - **Carta, resposta a carta, editorial, comentário, Perspective ou errata** (regra de 30/11) que a ferramenta não
+     pegou: responda só `{"id":"…","ocultar":"carta"}` (ou `resposta a carta`, `editorial`, `comentário`,
+     `perspectiva`, `errata`). `tipoMural` Perspectiva Clínica com `tipo` começando por "Perspectiva", "Comentário",
+     "Carta", "Editorial" ou "Errata" também é ocultado; revisão narrativa é "Artigo de Revisão", relato de caso é
+     "Estudo Original".
+   - **Comunicado de sociedade: só o importante** (professor, 30/11/2026: *"Dos comunicados, deixar apenas coisas mais
+     importantes (edital do TEEM, posicionamento da SBD, SBEM etc.)"*). ENTRAM só: TEEM (edital, inscrições, datas,
+     lista de aprovados); posicionamento, alerta, nota técnica, consenso ou diretriz de sociedade (SBD, SBEM, ABESO e
+     afins); decisão regulatória ou de política de saúde relevante (Anvisa, Conitec/incorporação ao SUS, Ministério da
+     Saúde sobre medicamento). FICAM FORA (`{"id":"…","ocultar":"comunicado"}`): evento (corrida, caminhada, congresso
+     social, "SBD faz ação na Bienal do Livro"), data comemorativa e campanha ("Outubro Rosa…", "Dia das Crianças…",
+     "Dia Mundial do Coração…"), notícia de departamento ou de liga ("Departamento de Enfermagem promove mapeamento de
+     Ligas Acadêmicas", "Enfermagem que Conecta"), "fato ou fake", texto educativo de blog ("Comprimido de semaglutida
+     também ajuda a controlar o diabetes", "Educação permanente"), eleição ou assembleia da sociedade. Exemplo que
+     ENTRA: "Departamento de Enfermagem da SBD elabora recomendações para o preparo e a aplicação segura de insulina"
+     (recomendação da sociedade). `criterioComunicado` (radar.js) já tira pelo título o que é claramente fora (evento,
+     data, campanha, departamento/liga, fato ou fake, dica/receita, eleição/assembleia, sem nada do que entra); o que
+     tem "posicionamento", "edital", "TEEM", "recomendações", "Anvisa"… ou não se sabe, vem para você decidir.
    - Com 2 ou mais lotes, um subagente por lote (no máximo 3 ao mesmo tempo), pelo protocolo da seção 7.
 4. `node $F/radar.js validar <pasta do lote>` (ou `$T/radar`, que junta os lotes num SQL só) → monta cada item com `buildMuralItem`/`buildJournalRssItem`/
    `summarizeSocietyWithAI` (texto no formato `📅 Data de publicação / 🔬 Tipo de estudo / 📝 Resumo: / 💡 Na prática: /
    ⚠️ Cautela/limitação:`), preenche `titulo_pt`, `tipo`, `studyType`, `subespecialidade`, `texto`, `resumo`, `porque`
    e `aiSummary:true`, e escreve `$T/radar/gravar.sql`. Recusa (palavra vetada, resposta sem resumo) → corrija e valide de novo.
-5. Rode `gravar.sql` (fora das janelas). Confira: toda linha com `confere = true` (e `oculto` true nos ocultados).
+5. Rode `gravar.sql` (fora das janelas). Confira: toda linha com `confere = true` (`situacao` 'oculto' nos ocultados).
 
 ## 3. Notícias (Breaking News)
 
@@ -127,10 +164,14 @@ comercial entram como um comunicado"*):**
        from g, jsonb_array_elements(coalesce(g.payload->'adm_avisos', '[]'::jsonb)) x
      union all
      select h #>> '{}' from g, jsonb_array_elements(coalesce(g.payload->'radar_hidden', '[]'::jsonb)) h where h #>> '{}' like 'news:%'
+     union all
+     select unnest(array[b.chave, b.antes->>'titulo', b.antes->>'link']) from public.endodirect_tarefa_cc_bkp b
+      where b.etapa = 'news_fora' and b.em > now() - interval '90 days'
    )
    select coalesce(jsonb_agg(distinct k) filter (where k is not null and k <> ''), '[]'::jsonb) as chaves from k;
    ```
-   Salve em `$T/news/chaves.json`.
+   Salve em `$T/news/chaves.json`. As candidatas já decididas `fora` (etapa `news_fora`, abaixo) entram nas chaves e não
+   voltam (1ª rodada: voltavam a cada checagem).
 2. `node $F/noticias.js candidatas $T/news/chaves.json $T/news` → `candidatasNews` (feeds da FDA e da Lilly, buscas da
    ANVISA, da Novo Nordisk e da Lilly; fonte oficial, palavras de aprovação/lançamento, data, duplicata; comunicado de
    empresa só se fala de FDA/Anvisa ou de lançamento) e escreve `candidatas.json`, `lote.md` (o pedido do
@@ -142,12 +183,20 @@ comercial entram como um comunicado"*):**
    `pushPendente: true` quando a fonte é oficial (`isBreakingTrusted`), e o radar manda o push na rodada seguinte
    (10:30 ou 20:00 UTC; um por dia, evento de até 7 dias). Lançamento: Comunicado sem `breaking` nem push, com
    "🏷️ Tipo: Lançamento comercial de medicamento"; "lançamento" que não vem do site da empresa é recusado. Escreve
-   `gravar.sql`: guarda de duplicata e `jsonb_insert` no topo do `radar_avisos`, item a item.
-5. Rode `gravar.sql` (fora das janelas). Confira `gravada` e `confere` true.
+   `gravar.sql`: guarda de duplicata e `jsonb_insert` no topo do `radar_avisos`, item a item. Cada decisão `fora` (e a
+   notícia velha que a trava de data do `classifyNews` descarta) é registrada em `endodirect_tarefa_cc_bkp`, etapa
+   `news_fora`, chave = o id `news:…`, `antes` = a candidata vista (título, link, fonte, data): o SQL das chaves a exclui
+   por 90 dias. Só decisões `fora` → o `gravar.sql` só registra (não toca o payload; vale também na janela do radar).
+5. Rode `gravar.sql` (fora das janelas, quando há notícia a inserir). Confira `gravada` e `confere` true (`situacao`
+   'fora' nas decisões registradas).
 
 ## 4. Mural: página + card-infográfico dos artigos novos
 
-1. Fila (RPC do servidor; `node $F/artigo.js sql-fila 25` imprime o mesmo). Limite por rodada: 25.
+**Teto da rodada: 25 artigos com texto**, somando, nesta ordem, a fila, os esgotados e os journalrss (o `texto` corta no
+25º e devolve o resto em `ficam_para_amanha`; ocultado e sem texto não contam). Os três SQL abaixo podem ir com 25; o
+corte é da ferramenta.
+
+1. Fila (RPC do servidor; `node $F/artigo.js sql-fila 25` imprime o mesmo).
 
    ```sql
    with st as materialized (select payload from public.endodirect_global_state where id = 'main'),
@@ -161,8 +210,8 @@ comercial entram como um comunicado"*):**
    Salve a linha inteira em `$T/mural/fila.json`.
    **Esgotados (sempre, depois da fila):** artigo dos últimos 30 dias que o servidor marcou `falhou` duas vezes (números
    fora do texto, JSON inválido…; 23 em 30/11/2026). A RPC da fila os pula (tentativas ≥ 2) e o aluno veria
-   "Infográfico em preparo" para sempre. Pegue até completar 25 na rodada (`node $F/artigo.js sql-esgotados <25 − fila>`;
-   o SQL com 25 está abaixo) e salve em `$T/mural/esgotados.json`. Ficam de fora: sem texto, `meta.pular`, falha do
+   "Infográfico em preparo" para sempre. `node $F/artigo.js sql-esgotados 25` imprime o SQL abaixo (o
+   corte em 25 da rodada é do `texto`); salve em `$T/mural/esgotados.json`. Ficam de fora: sem texto, `meta.pular`, falha do
    próprio Claude Code (`meta.por = 'claude-code'`) e item oculto pelo professor. São refeitos como os da fila e
    gravados por cima com a mesma guarda (`status <> 'ok'`).
 
@@ -180,23 +229,63 @@ comercial entram como um comunicado"*):**
            and (i.x->>'at') ~ '^[0-9]+$' and (i.x->>'at')::numeric >= (extract(epoch from now()) - 30 * 86400) * 1000
          order by a.updated_at desc limit 25) e;
    ```
-   Fila e esgotados vazios → pule.
-2. `node $F/artigo.js texto $T/mural/fila.json $T/mural/esgotados.json $T/mural` (as duas listas juntas, sem repetir) → `obterTexto` (texto integral do PMC; senão o resumo do
-   PubMed) → uma subpasta `lote-N/` por lote (até 5 artigos da mesma base), com `lote.md` (o sistema e o pedido do
-   `montarPrompt`, com as `REGRAS_CARD_V2` do card-infográfico, uma vez e o ARTIGO de cada um) e os `<slug>.fonte.json`.
-   Artigo sem texto fica em `$T/mural/<slug>.fonte.json` (vira falha `sem_texto`, como no servidor).
+   **Journalrss (sempre, depois dos esgotados):** artigo de RSS de revista (`journalrss:…`: NEJM, Bone, Endocrine
+   Practice, DOM, Cell Metabolism…) dos últimos 30 dias sem PMID nem link do PMC. A RPC da fila exige PMID ou PMC, e
+   desde a v556 o Mural só mostra artigo do formato novo com card (`muralExigeCard` cobre `journalrss:`; a rpc
+   `endodirect_mural_artigos_cards` devolve o card pelo `source_id`, sem filtro de prefixo): sem isto eles não
+   aparecem. Professor (30/11/2026), opção escolhida: página + card a partir do RESUMO publicado. 94 em 30/11/2026.
+   `node $F/artigo.js sql-journalrss 25` imprime o mesmo; salve em `$T/mural/journalrss.json`. Ficam de fora: resumo do
+   radar ainda pendente (a etapa 2 decide antes), página pronta, `meta.pular`, `sem_resumo` há menos de 3 dias e oculto.
+
+   ```sql
+   with st as materialized (select payload from public.endodirect_global_state where id = 'main'),
+   oc as materialized (select coalesce(payload->'radar_hidden', '[]'::jsonb) as hs from st)
+   select coalesce(jsonb_agg(jsonb_build_object('source_id', s.x->>'sourceId', 'titulo', s.x->>'titulo', 'titulo_pt', s.x->>'titulo_pt',
+       'fonte', s.x->>'fonte', 'publicationDate', s.x->>'publicationDate', 'tipo', s.x->>'tipo', 'studyType', s.x->>'studyType',
+       'link', s.x->>'link', 'pmid', s.x->>'pmid') order by s.q desc), '[]'::jsonb) as fila
+   from (select x, case when (x->>'at') ~ '^[0-9]+$' then (x->>'at')::numeric else 0 end as q
+         from st, oc, jsonb_array_elements(st.payload->'radar_avisos') x
+         where x->>'sourceId' like 'journalrss:%' and coalesce(x->>'aiSummary', '') <> 'false'
+           and (case when (x->>'at') ~ '^[0-9]+$' then (x->>'at')::numeric else 0 end) >= (extract(epoch from now()) - 30 * 86400) * 1000
+           and coalesce(x->>'tipo', '') not in ('Comunicado', 'Breaking News', 'Discussão Clínica')
+           and coalesce(x->>'pmid', '') !~ '^[0-9]+$' and coalesce(x->>'link', '') !~* 'pmc'
+           and not (oc.hs ? (x->>'sourceId'))
+           and not exists (select 1 from public.endodirect_mural_artigos a where a.source_id = x->>'sourceId'
+                             and (a.status = 'ok' or a.meta ? 'pular'
+                                  or (a.meta->>'motivo' = 'sem_resumo' and a.updated_at > now() - interval '3 days')))
+         order by 2 desc limit 25) s;
+   ```
+   Fila, esgotados e journalrss vazios → pule.
+2. `node $F/artigo.js texto $T/mural/fila.json $T/mural/esgotados.json $T/mural/journalrss.json $T/mural` (as listas
+   juntas, nesta ordem, sem repetir; `--teto N` muda o teto de 25 só a pedido) → `obterTexto` (texto integral do PMC;
+   senão o resumo do PubMed; journalrss: o resumo publicado pelo DOI/título no Europe PMC, ou no PubMed pelo PMID que o
+   Europe PMC achar) → uma subpasta `lote-N/` por lote (até 5 artigos da mesma base), com `lote.md` (o sistema e o
+   pedido do `montarPrompt`, com as `REGRAS_CARD_V2` do card-infográfico, uma vez e o ARTIGO de cada um) e os
+   `<slug>.fonte.json`. Artigo sem texto fica em `$T/mural/<slug>.fonte.json` (vira falha `sem_texto`, como no
+   servidor); journalrss sem resumo publicado, falha `sem_resumo` (tentativas +1; volta em 3 dias, porque o PubMed indexa
+   depois do RSS).
+   **O Mural também pula carta, resposta a carta, editorial, comentário, Perspective e errata** (regra de 30/11; tipo
+   de publicação do PubMed ou do Europe PMC, DOI do NEJM, página "L" da Oxford, título, tipo de estudo): não viram lote;
+   vão para `$T/mural/ocultar.json` e `$T/mural/ocultar.sql` (radar_hidden com backup, `radar_oculto`). Rode o
+   `ocultar.sql` fora das janelas do radar (ele mexe no payload) e confira `confere` true.
 3. Escrever: um subagente por lote, no máximo 3 ao mesmo tempo, pelo protocolo da seção 7 (com 1 ou 2 lotes, faça
    você). Para cada artigo, `<pasta do lote>/<slug>.resposta.json` = exatamente `{"card":{…},"pagina":{…}}`.
    - O card-infográfico é obrigatório: `titulo_card`, `objetivo`, `desfecho`, `resultado` com `grafico` ou `numeros`,
      e 2 a 4 `pratica`. Sem ele a ferramenta recusa (o site espera `card.resultado`).
    - Todo número tem de estar no texto, escrito com vírgula decimal ("8·7%" da Lancet = "8,7%"). Nada de calcular.
    - Dentro dos textos, nunca aspas duplas (use simples).
+   - O texto mostra que é carta, resposta a carta, editorial, comentário, Perspective ou errata: grave no
+     `<slug>.resposta.json` só `{"ocultar":"carta"}` (ou a categoria certa); o `validar` o põe no `ocultar.sql` da pasta.
 4. `node $F/artigo.js validar <pasta do lote>` (ou `$T/mural`, que junta tudo, inclusive os sem texto) → `gerarArtigo` do lib (normalizar, `conferirNumeros` até `MAX_NUMEROS_FORA`,
    `normCardV2`) + palavras vetadas em todo o texto. Recusado → corrija a resposta e valide de novo. Depois de 2
    tentativas sem passar, `node $F/artigo.js validar $T/mural --falhas` grava a falha como o servidor (status `falhou`,
-   `meta.motivo`; sem texto = tentativas 2; com `meta.pular`, para não voltar todo dia). Escreve `gravar.sql`: linha como o `gravar` do lib (status ok, card, pagina,
-   base, meta com `modelo: 'claude-code'`, `em`, `palavras`/`pmid`, `numeros_fora`, origem), sem sobrescrever página pronta.
-5. Rode `gravar.sql`. Confira `status ok`, `card_confere`, `pagina_confere` e `card_infografico` true.
+   `meta.motivo`; sem texto = tentativas 2; com `meta.pular`, para não voltar todo dia). Escreve `gravar.sql` (o lote
+   inteiro) e, ao lado de cada artigo, `<slug>.gravar.sql` (só ele: SQL menor, para rodar um a um quando o do lote for
+   grande demais para o conector; a mesma guarda impede gravar duas vezes): linha como o `gravar` do lib (status ok,
+   card, pagina, base, meta com `modelo: 'claude-code'`, `em`, `palavras`/`pmid`, `numeros_fora`, origem `fila` ou
+   `journalrss`), sem sobrescrever página pronta. Com `{"ocultar":…}` nas respostas, também `ocultar.sql`.
+5. Rode `gravar.sql` (ou os `<slug>.gravar.sql`). Confira `status ok`, `card_confere`, `pagina_confere` e
+   `card_infografico` true. Rode o `ocultar.sql`, se houver (fora das janelas do radar).
 
 Refazer cards antigos no formato card-infográfico é outra ferramenta (`card-v2.js`, só a pedido do professor).
 
@@ -249,14 +338,19 @@ Refazer cards antigos no formato card-infográfico é outra ferramenta (`card-v2
 
 - Ordem: radar → notícias → Mural → discussões (o essencial primeiro; o modo essencial para depois da etapa 3). O modo
   só notícias (seção 8) é outra coisa: duas checagens curtas por dia, só da etapa 3.
-- Tetos por rodada: radar 60, notícias 6 (o do servidor), Mural 25, discussões 5.
-- Lotes: o pedido comum vai uma vez por lote. Subagentes no máximo 3 por vez. **Protocolo do subagente:** recebe só o
-  caminho da pasta do seu lote (nunca o texto colado no prompt) e esta instrução: "Leia o lote.md (ou <slug>.pedido.md)
-  desta pasta, escreva as respostas nos arquivos que ele indica, rode `node .claude/skills/mural-claude-code/<ferramenta>
-  validar <pasta>`, corrija as recusas e valide de novo, rode o `gravar.sql` da pasta inteiro numa chamada do
-  `mcp__Supabase__execute_sql` (projeto eutizblmrcypzyqzczgq) e devolva uma linha: quantos gravados, quantos recusados e
-  a conferência." Assim o SQL grande (o texto vai inteiro nele) não passa pela conversa principal. Sem o conector no
-  subagente, ele devolve o caminho do `gravar.sql` e você roda.
+- Tetos por rodada: radar 60, notícias 6 (o do servidor), Mural 25 (fila + esgotados + journalrss, juntos), discussões 5.
+- **Orquestração (a sessão principal, que tem a ferramenta `Agent`):** prepara tudo (SQL de leitura e `ler`/`texto`),
+  lança **um subagente por lote, no máximo 3 ao mesmo tempo** (o 4º só quando um dos 3 terminar), e cada subagente
+  grava o **seu** `gravar.sql`. A principal não escreve resposta de lote que deu a um subagente e não junta os SQL dos
+  lotes (o `validar` da pasta de cima é só para conferir ou registrar as falhas no fim). Lotes: o pedido comum vai uma
+  vez por lote. **Protocolo do subagente:** recebe só o caminho da pasta do seu lote (nunca o texto colado no prompt) e
+  esta instrução: "Leia o lote.md (ou <slug>.pedido.md) desta pasta, escreva as respostas nos arquivos que ele indica,
+  rode `node .claude/skills/mural-claude-code/<ferramenta> validar <pasta>`, corrija as recusas e valide de novo, rode
+  o `gravar.sql` da pasta inteiro numa chamada do `mcp__Supabase__execute_sql` (projeto eutizblmrcypzyqzczgq; no Mural,
+  se o conector recusar o tamanho, um `<slug>.gravar.sql` por chamada; e o `ocultar.sql`, se houver, fora das janelas
+  do radar) e devolva uma linha: quantos gravados, quantos ocultados, quantos recusados e a conferência." Assim o SQL
+  grande (o texto vai inteiro nele) não passa pela conversa principal. Sem o conector no subagente, ele devolve o
+  caminho do `gravar.sql` e a principal roda.
 - Pouco trabalho (até ~10 itens do radar, 1–2 lotes do Mural, 1 discussão): faça você mesmo; subagente custa a partida.
 - Nunca leia o payload inteiro (~9,7 MB): use só os SQL acima. Não releia o que a ferramenta já conferiu.
 
@@ -274,7 +368,7 @@ rode o mesmo `gravar.sql` de novo.
    relatório ao professor. É o caso comum.
 2. Com candidata: rode o SQL das chaves (etapa 3, passo 1), salve em `$T/news/chaves.json` e rode de novo
    `node $F/noticias.js candidatas $T/news/chaves.json $T/news` (tira o que já está em `radar_avisos`, nos avisos do
-   professor ou no `radar_hidden`). Zero → silêncio.
+   professor, no `radar_hidden` ou já decidido `fora` nas checagens anteriores). Zero → silêncio.
 3. Categoria de cada candidata: `aprovacao` só para APROVAÇÃO, REGISTRO ou INDICAÇÃO NOVA de medicamento de
    endocrinologia/metabolismo pela Anvisa ou pela FDA (site da agência ou comunicado oficial da empresa), com o evento
    nos últimos 30 dias (a data no texto, não a do feed); `lancamento` só para lançamento comercial no site oficial da
@@ -282,7 +376,8 @@ rode o mesmo `gravar.sql` de novo.
    `$T/news/respostas.json`.
 4. `node $F/noticias.js validar $T/news` → `gravar.sql` (aprovação sai como Breaking News com `pushPendente: true`
    quando a fonte é oficial: o push vai na próxima rodada do radar, 17h de Brasília; gravado depois disso, 7h30 do dia
-   seguinte; um por dia. Lançamento sai como Comunicado, sem push). Nada a inserir → silêncio.
+   seguinte; um por dia. Lançamento sai como Comunicado, sem push). Só `fora` → rode o `gravar.sql` assim mesmo (ele só
+   registra as decisões `news_fora`, para não voltarem) e termine em silêncio.
 5. Rode `gravar.sql` e confira `gravada`/`confere`. Relatório: uma linha por item ("Breaking News: <título> (FDA),
    push na próxima rodada do radar" ou "Comunicado: <título> (Novo Nordisk)").
 
@@ -292,7 +387,8 @@ diga isso numa linha só na primeira checagem do dia em que acontecer, não em t
 
 ## 9. Relatório (curto)
 
-Uma linha por etapa que teve trabalho, por exemplo: "Radar: 31 resumos (2 ocultos). Notícias: 1 Breaking News (push
-na próxima rodada do radar). Mural: 22 páginas, 1 falha (sem texto). Discussões: 3." Inclua o que ficou para amanhã
+Uma linha por etapa que teve trabalho, por exemplo: "Radar: 31 resumos (2 ocultos sem resumo, 3 pela regra de cartas/
+editoriais, 4 comunicados fora do critério). Notícias: 1 Breaking News (push na próxima rodada do radar). Mural: 22
+páginas (5 de RSS de revista), 1 falha (sem texto), 2 ocultados (carta, Perspective). Discussões: 3." Inclua o que ficou para amanhã
 (modo essencial, janela, recusa sem solução) e host recusado pelo proxy. Se nenhuma etapa tinha pendente, silêncio:
 termine sem relatório.

@@ -10,12 +10,40 @@
 //   node radar.js validar <pasta>
 //        → lê <pasta>/respostas.json ({"itens":[{"id":"<sourceId>", ...JSON pedido...}]}), monta cada item como o
 //          servidor e escreve <pasta>/gravar.sql (backup por item + jsonb_set por item + conferência por md5)
+//
+// REGRAS DO PROFESSOR (30/11/2026) que mandam item para o radar_hidden em vez do resumo:
+//  - carta, resposta a carta, editorial, comentário, Perspective e errata: SEMPRE (ponte.tipoOculto: tipo de publicação
+//    do PubMed/Europe PMC, DOI do NEJM, página "L" da Oxford, título e "tipo de estudo"; quem escreve também pode
+//    responder {"id":…,"ocultar":"carta|resposta a carta|editorial|comentário|perspectiva|errata"});
+//  - comunicado de sociedade: só TEEM, posicionamento/alerta/nota técnica/consenso/diretriz de sociedade e decisão
+//    regulatória ou de política de saúde (Anvisa, Conitec/SUS, Ministério da Saúde). Evento, data comemorativa,
+//    campanha, notícia de departamento ou liga, "fato ou fake", texto educativo de blog, eleição/assembleia: fora.
+//    `criterioComunicado` tira pelo título só o que é claramente fora; o resto quem escreve decide ("ocultar":"comunicado").
 'use strict';
 const path = require('path');
 const P = require('./ponte');
 
 const LIMITE_PADRAO = 60;
 const LOTE_ITENS = 15;
+
+// Comunicado de sociedade (professor, 30/11/2026: "Dos comunicados, deixar apenas coisas mais importantes (edital do
+// TEEM, posicionamento da SBD, SBEM etc.)"). 'fora' só quando o título é claramente de evento, data comemorativa,
+// campanha, departamento/liga, "fato ou fake", dica/receita ou eleição/assembleia E não traz nada do que entra; o que
+// entra ('entra') ou não se sabe ('duvida') vai para quem escreve, que oculta com "ocultar":"comunicado".
+const COMUNICADO_ENTRA = /\bTEEM\b|t[ií]tulo de especialista|\bedita(?:l|is)\b|inscri[cç](?:[aã]o|[oõ]es)|\baprovad[oa]s\b|posicionamento|\bnota\s+(?:t[eé]cnica|oficial|de\s+esclarecimento|conjunta|de\s+alerta)|\balerta\b|consenso|diretriz|recomenda[cç](?:[aã]o|[oõ]es)|\bparecer\b|\banvisa\b|conitec|incorpora[cç][aã]o|\bSUS\b|minist[eé]rio\s+da\s+sa[uú]de|pol[ií]tica\s+(?:nacional|p[uú]blica)|\baprova(?:[cç][aã]o|da|do)?\b/i;
+const COMUNICADO_FORA = /\b(?:corrida|caminhada|maratona|bienal|feira|festa|confraterniza[cç][aã]o|happy\s+hour)\b|\bfaz\s+a[cç][aã]o\b|(?:^|[:–—-]\s*)dia\s+(?:mundial\s+|nacional\s+|internacional\s+)?d[aeo]s?\s|\bdia\s+(?:mundial|nacional|internacional)\s+d[aeo]s?\s|\b(?:janeiro|fevereiro|mar[cç]o|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\s+(?:rosa|azul|amarelo|verde|roxo|laranja|branco|vermelho|dourado|lil[aá]s)\b|\bcampanha\b|fato\s+ou\s+fake|\bfake\s+news\b|\bmitos?\s+e\s+verdades?\b|voc[eê]\s+sabia|\bdicas?\b|\breceitas?\b|\belei[cç](?:[aã]o|[oõ]es)\b|\bassembleia\b|\bchapas?\b|\bposse\b|\benfermagem\b|\bligas?\s+acad[eê]micas?\b/i;
+function criterioComunicado(titulo) {
+  const t = String(titulo || '');
+  if (COMUNICADO_ENTRA.test(t)) return 'entra';
+  return COMUNICADO_FORA.test(t) ? 'fora' : 'duvida';
+}
+const CRITERIO_COMUNICADO = 'Critério do professor (30/11/2026: "Dos comunicados, deixar apenas coisas mais importantes (edital do TEEM, '
+  + 'posicionamento da SBD, SBEM etc.)"). ENTRAM só: TEEM (edital, inscrições, datas, aprovados); posicionamento, alerta, nota '
+  + 'técnica, consenso ou diretriz de sociedade (SBD, SBEM, ABESO e afins); decisão regulatória ou de política de saúde '
+  + '(Anvisa, Conitec/incorporação ao SUS, Ministério da Saúde sobre medicamento). FICAM FORA: evento (corrida, congresso '
+  + 'social, ação em feira), data comemorativa e campanha (Outubro Rosa, Dia das Crianças, Dia do Coração), notícia de '
+  + 'departamento ou de liga, "fato ou fake", texto educativo de blog ("comprimido de X também ajuda…"), eleição ou '
+  + 'assembleia da sociedade. Fora do critério: responda só {"id":"<id>","ocultar":"comunicado"} (vai para o radar_hidden).';
 const CAMPOS_ARTIGO = ['titulo_pt', 'tipo', 'studyType', 'subespecialidade', 'texto', 'resumo', 'porque', 'aiSummary'];
 
 function sqlPendentes(limite) {
@@ -58,26 +86,46 @@ async function europePmc(consulta) {
     return (d && d.resultList && d.resultList.result) || [];
   } catch (e) { return []; } finally { clearTimeout(t); }
 }
-// Resumo de um item de RSS de revista: pelo DOI do link no Europe PMC (que já traz o PMID quando o PubMed indexou), ou
-// pelo título exato; sem nada, o resumo do próprio RSS que ficou gravado.
-async function resumoDoRss(it) {
+// Resumo publicado de um artigo de RSS de revista (sem PMID no item): pelo DOI do link no Europe PMC (que já traz o
+// PMID quando o PubMed indexou) ou pelo título exato; com o PMID e sem o resumo no Europe PMC, o do PubMed. Traz também
+// o tipo de publicação (Letter, Editorial, Comment…: regra do professor de 30/11). Usado aqui (radar) e no artigo.js
+// (página + card dos journalrss). abstract '' = não achou.
+async function buscarResumo(it) {
   const doi = doiDe(it.link);
   let rs = doi ? await europePmc('DOI:"' + doi + '"') : [];
   if (!rs.length && it.titulo) rs = (await europePmc('TITLE:"' + String(it.titulo).replace(/"/g, ' ') + '"')).filter((x) => normTit(x.title) === normTit(it.titulo));
   const achado = rs.find((x) => x && x.abstractText && x.abstractText.length >= 200);
-  if (achado) return { abstract: semTags(achado.abstractText), origem: 'europepmc' + (achado.pmid ? ' (PMID ' + achado.pmid + ')' : '') };
+  const ref = achado || rs[0] || null;
+  const out = { abstract: '', origem: 'nada', doi: doi || (ref && ref.doi) || '', pmid: String((ref && ref.pmid) || ''), pmcid: String((ref && ref.pmcid) || ''),
+    pubTypes: [].concat((ref && ref.pubTypeList && ref.pubTypeList.pubType) || []).map(String) };
+  if (achado) return Object.assign(out, { abstract: semTags(achado.abstractText), origem: 'europepmc' + (out.pmid ? ' (PMID ' + out.pmid + ')' : '') });
+  if (/^\d+$/.test(out.pmid)) {
+    const { fetchArticles } = P.lib('pubmed.js');
+    const a = ((await fetchArticles([out.pmid]).catch(() => [])) || [])[0];
+    if (a) {
+      out.pubTypes = out.pubTypes.concat(a.publicationTypes || []);
+      const ab = P.entidades(a.abstract || '').trim();
+      if (ab.length >= 200) return Object.assign(out, { abstract: ab, origem: 'pubmed (PMID ' + out.pmid + ')' });
+    }
+  }
+  return out;
+}
+// No radar: sem o resumo publicado, o resumo do próprio RSS que ficou gravado.
+async function resumoDoRss(it) {
+  const r = await buscarResumo(it);
+  if (r.abstract) return r;
   const rss = semTags(it.resumo);
-  return { abstract: rss, origem: rss ? 'rss gravado' : 'nada' };
+  return Object.assign(r, { abstract: rss, origem: rss ? 'rss gravado' : 'nada' });
 }
 
 async function ler(pendentes, pasta) {
   const { fetchArticles } = P.lib('pubmed.js');
   const lista = (Array.isArray(pendentes) ? pendentes : []).filter((x) => x && x.sourceId);
   const pmids = lista.filter((x) => /^pubmed:\d+$/.test(x.sourceId)).map((x) => x.sourceId.split(':')[1]);
-  const abstracts = {};
+  const abstracts = {}, pubTypes = {};
   for (let i = 0; i < pmids.length; i += 50) {
     const arts = await fetchArticles(pmids.slice(i, i + 50)).catch(() => []);
-    arts.forEach((a) => { abstracts[a.pmid] = P.entidades(a.abstract || ''); });
+    arts.forEach((a) => { abstracts[a.pmid] = P.entidades(a.abstract || ''); pubTypes[a.pmid] = a.publicationTypes || []; });
   }
   let itens = [];
   for (const it of lista) {
@@ -85,17 +133,27 @@ async function ler(pendentes, pasta) {
     const base = { id: it.sourceId, tipo, titulo: it.titulo || '', fonte: it.fonte || '', link: it.link || '', publicationDate: it.publicationDate || '' };
     if (tipo === 'pubmed') {
       const pmid = it.sourceId.split(':')[1];
-      itens.push(Object.assign(base, { pmid, studyType: it.studyType || '', subespecialidade: it.subespecialidade || '', abstract: abstracts[pmid] || '', origem: abstracts[pmid] ? 'pubmed' : 'nada' }));
+      itens.push(Object.assign(base, { pmid, studyType: it.studyType || '', subespecialidade: it.subespecialidade || '', abstract: abstracts[pmid] || '', origem: abstracts[pmid] ? 'pubmed' : 'nada',
+        regra: P.tipoOculto({ titulo: it.titulo, link: it.link, studyType: it.studyType, pubTypes: pubTypes[pmid] }) }));
     } else if (tipo === 'journalrss') {
-      const r = await resumoDoRss(it);
-      itens.push(Object.assign(base, { sigla: it.sourceId.split(':')[1] || '', abstract: r.abstract, origem: r.origem }));
-      await P.dormir(300);
+      // Carta/editorial/errata pelo título ou pelo link: oculta sem ir à rede.
+      const pre = P.tipoOculto({ titulo: it.titulo, link: it.link, studyType: it.studyType });
+      const r = pre ? { abstract: '', origem: 'não buscado (regra)', pubTypes: [] } : await resumoDoRss(it);
+      itens.push(Object.assign(base, { sigla: it.sourceId.split(':')[1] || '', abstract: r.abstract, origem: r.origem,
+        regra: pre || P.tipoOculto({ titulo: it.titulo, link: it.link, pubTypes: r.pubTypes }) }));
+      if (!pre) await P.dormir(300);
     } else if (tipo === 'society') {
       const texto = String(it.texto || '');
       const corte = texto.indexOf('\n\n');
-      itens.push(Object.assign(base, { sigla: it.sourceId.split(':')[1] || '', cabecalho: corte > 0 ? texto.slice(0, corte) : '', abstract: corte > 0 ? texto.slice(corte + 2) : texto, origem: 'texto gravado' }));
+      const crit = criterioComunicado(it.titulo);
+      itens.push(Object.assign(base, { sigla: it.sourceId.split(':')[1] || '', cabecalho: corte > 0 ? texto.slice(0, corte) : '', abstract: corte > 0 ? texto.slice(corte + 2) : texto, origem: 'texto gravado',
+        criterio: crit, regra: crit === 'fora' ? { categoria: 'comunicado', por: 'título fora do critério dos comunicados' } : null }));
     }
   }
+  // Ocultados pela regra do professor: não vão ao lote de escrita (validar os manda ao radar_hidden sem resposta). Ficam
+  // no itens.json do 1º lote, marcados com `regra`.
+  const regra = itens.filter((x) => x.regra);
+  itens = itens.filter((x) => !x.regra);
   // Artigo do PubMed sem resumo lido é falha de rede (o radar só aceita artigo com resumo de 200+ caracteres): fica fora
   // do lote e tenta de novo amanhã, em vez de virar semAbstract e sumir do Mural.
   const semLeitura = itens.filter((x) => x.tipo === 'pubmed' && !x.abstract).map((x) => x.id);
@@ -104,17 +162,19 @@ async function ler(pendentes, pasta) {
   // escreve, valida e grava o seu lote; o SQL grande não passa pela conversa principal).
   const lotes = [];
   for (let i = 0; i < itens.length; i += LOTE_ITENS) lotes.push(itens.slice(i, i + LOTE_ITENS));
+  if (!lotes.length && regra.length) lotes.push([]);
   const pastas = [];
   for (let k = 0; k < lotes.length; k++) {
     const dir = lotes.length === 1 ? pasta : path.join(pasta, 'lote-' + (k + 1));
-    await escreverLote(dir, lotes[k], k + 1, lotes.length);
+    await escreverLote(dir, lotes[k], k + 1, lotes.length, k === 0 ? regra : []);
     pastas.push(dir);
   }
-  return { itens: itens.length, lotes: pastas, sem_leitura_fica_para_amanha: semLeitura, sem_texto: itens.filter((x) => !x.abstract).map((x) => x.id), origem: itens.map((x) => x.id + ' ← ' + x.origem) };
+  return { itens: itens.length, lotes: pastas, ocultar_pela_regra: regra.map((x) => x.id + ' (' + x.regra.categoria + ': ' + x.regra.por + ')'),
+    sem_leitura_fica_para_amanha: semLeitura, sem_texto: itens.filter((x) => !x.abstract).map((x) => x.id), origem: itens.map((x) => x.id + ' ← ' + x.origem) };
 }
 
 // O pedido de cada item, exatamente como o lib o mandaria à API: sistema e instruções uma vez, os dados de cada item.
-async function escreverLote(dir, itens, k, total) {
+async function escreverLote(dir, itens, k, total, regra) {
   const radar = P.lib('radar.js');
   const grupos = {};
   for (const it of itens) {
@@ -126,17 +186,27 @@ async function escreverLote(dir, itens, k, total) {
     grupos[g] = grupos[g] || { sistema: ped.sistema, instrucoes: corte > 0 ? ped.mensagem.slice(corte + 2) : '', itens: [] };
     grupos[g].itens.push({ id: it.id, dados: corte > 0 ? ped.mensagem.slice(0, corte) : ped.mensagem });
   }
-  P.gravar(path.join(dir, 'itens.json'), itens);
+  P.gravar(path.join(dir, 'itens.json'), itens.concat(regra || []));
   const partes = ['# Radar: lote ' + k + ' de ' + total + ' (' + itens.length + ' item(ns)) para o Mural', '',
     'Para CADA item, escreva o JSON pedido nas instruções do grupo dele, usando SÓ o texto do item. Grave tudo em',
     '`' + path.join(dir, 'respostas.json') + '` assim: {"itens":[{"id":"<id exato>", ...campos do JSON pedido...}]}.',
     'Depois: node .claude/skills/mural-claude-code/radar.js validar ' + dir + ' e rode o gravar.sql dessa pasta (fora das janelas do radar).',
-    'Português do Brasil; fármacos pela DCB; nunca "diabético(a)"/"obeso(a)" para a pessoa; sem "freio", "desmame/desmamar", "justamente".', ''];
+    'Português do Brasil; fármacos pela DCB; nunca "diabético(a)"/"obeso(a)" para a pessoa; sem "freio", "desmame/desmamar", "justamente".',
+    'Regra do professor (30/11/2026): carta, resposta a carta, editorial, comentário, Perspective e errata NUNCA vão ao Mural,',
+    'mesmo com resumo. Se o texto mostrar que o artigo é um desses, responda só {"id":"<id>","ocultar":"carta|resposta a carta|',
+    'editorial|comentário|perspectiva|errata"} (vai para o radar_hidden). "tipoMural" Perspectiva Clínica com "tipo" começando por',
+    'Perspectiva/Comentário/Carta/Editorial/Errata também é ocultado; revisão narrativa é "Artigo de Revisão".', ''];
+  if (grupos['comunicado de sociedade']) partes.push('**Comunicados de sociedade.** ' + CRITERIO_COMUNICADO, '');
   Object.keys(grupos).forEach((g) => {
     const G = grupos[g];
     partes.push('## Grupo: ' + g, '', '### Sistema', G.sistema, '', '### Instruções', G.instrucoes, '', '### Itens', '');
     G.itens.forEach((x) => partes.push('#### id: ' + x.id, x.dados, ''));
   });
+  if ((regra || []).length) {
+    partes.push('## Ocultados pela regra (NÃO escreva nada para estes: o validar os manda ao radar_hidden)', '');
+    regra.forEach((x) => partes.push('- ' + x.id + ' — ' + x.regra.categoria + ' (' + x.regra.por + '): ' + String(x.titulo || '').slice(0, 120)));
+    partes.push('');
+  }
   P.gravar(path.join(dir, 'lote.md'), partes.join('\n'));
 }
 
@@ -154,27 +224,47 @@ function artigoDe(it) {
 // ---------------------------------------------------------------------------------------------------------------------
 function escolher(o, campos) { const r = {}; campos.forEach((k) => { if (o[k] !== undefined) r[k] = o[k]; }); return r; }
 
+// Resumo provisório para a resposta com semAbstract:true sem "resumo" (1ª rodada, 30/11: o summarizeWithAI do lib
+// devolvia null por "JSON sem resumo", o buildJournalRssItem caía no resumo do RSS e o item era recusado com "aiSummary
+// não ficou true"). Com ele, o lib vê o semAbstract e decide o descarte como fazia; ele nunca chega ao banco.
+const RESUMO_PROVISORIO = '(sem resumo: semAbstract)';
 async function montar(it, resp) {
   const radar = P.lib('radar.js');
-  const txt = JSON.stringify(Object.assign({}, resp, { id: undefined }));
+  // Regra do professor (30/11/2026): carta/editorial/errata/comentário/Perspective e comunicado fora do critério nunca
+  // vão ao Mural, com ou sem resposta.
+  if (it.regra) return { ocultar: true, regra: true, motivo: 'regra do professor (30/11): ' + it.regra.categoria + ' (' + it.regra.por + ')' };
+  if (resp && typeof resp === 'object' && resp.ocultar) {
+    const cat = P.categoriaOcultar(resp.ocultar, it.tipo === 'society' ? ['comunicado'] : []);
+    if (!cat) return { recusa: '"ocultar" só aceita ' + P.CATEGORIAS_OCULTAS.join(', ') + (it.tipo === 'society' ? ' ou comunicado' : '') };
+    if (cat === 'comunicado' && it.tipo !== 'society') return { recusa: '"ocultar":"comunicado" é só para comunicado de sociedade' };
+    return { ocultar: true, regra: true, motivo: 'regra do professor (30/11): ' + cat + ' (decisão do Claude Code)' };
+  }
   const sem = resp && resp.semAbstract === true;
   if (!resp || typeof resp !== 'object' || !resp.resumo && !sem) return { recusa: 'resposta sem "resumo"' };
+  const provisorio = sem && !resp.resumo;
+  const txt = JSON.stringify(Object.assign({}, resp, { id: undefined }, provisorio ? { resumo: RESUMO_PROVISORIO } : {}));
+  // O que o radar escreveu como tipo também vale para a regra ("Carta ao editor", "Errata", "Perspectiva clínica…").
+  const pelaRegra = (b) => { const r = P.tipoOculto({ titulo: it.titulo, studyType: b.studyType }); return r && { ocultar: true, regra: true, motivo: 'regra do professor (30/11): ' + r.categoria + ' (' + r.por + ')' }; };
   if (it.tipo === 'pubmed') {
     if (sem && !it.abstract) return { recusa: 'semAbstract sem resumo lido (falha de leitura, não de conteúdo): não ocultar' };
     const b = await P.comIA(() => txt, () => radar.buildMuralItem(artigoDe(it), 'claude-code'));
-    if (!b) return sem ? { ocultar: true } : { recusa: 'o radar descartou a resposta' };
-    return { patch: escolher(b, CAMPOS_ARTIGO) };
+    if (!b) return sem ? { ocultar: true, motivo: 'sem resumo científico (semAbstract): oculto via radar_hidden' } : { recusa: 'o radar descartou a resposta' };
+    if (provisorio) return { recusa: 'semAbstract sem "resumo" e o radar não descartou: escreva o resumo' };
+    return pelaRegra(b) || { patch: escolher(b, CAMPOS_ARTIGO) };
   }
   if (it.tipo === 'journalrss') {
     const entry = { title: it.titulo, link: it.link, pubDate: '', summary: it.abstract || '' };
     const b = await P.comIA(() => txt, () => radar.buildJournalRssItem(entry, { sigla: it.sigla, journal: it.fonte }, 'claude-code'));
-    if (!b) return sem ? { ocultar: true } : { recusa: 'o radar descartou a resposta' };
+    if (!b) return sem ? { ocultar: true, motivo: 'sem resumo científico (semAbstract): oculto via radar_hidden' } : { recusa: 'o radar descartou a resposta' };
+    // RSS com resumo de mais de 200 caracteres: o servidor não descartava (buildJournalRssItem), e o resumo provisório
+    // não pode ir ao Mural.
+    if (provisorio) return { recusa: 'semAbstract sem "resumo", mas o RSS tem mais de 200 caracteres (o servidor não descartava): escreva o resumo, ou "ocultar" se for carta/editorial/errata' };
     // A data vem do <pubDate> do feed no servidor; aqui, da que já está gravada no item (mesmo texto).
     if (it.publicationDate) b.texto = '📅 Data de publicação: ' + it.publicationDate + '\n' + b.texto;
-    return { patch: escolher(b, CAMPOS_ARTIGO) };
+    return pelaRegra(b) || { patch: escolher(b, CAMPOS_ARTIGO) };
   }
   if (it.tipo === 'society') {
-    if (sem) return { recusa: 'comunicado de sociedade não tem semAbstract (o servidor não descartava)' };
+    if (sem) return { recusa: 'comunicado de sociedade não tem semAbstract (o servidor não descartava); fora do critério: "ocultar":"comunicado"' };
     const ai = await P.comIA(() => txt, () => radar.summarizeSocietyWithAI('claude-code', { title: it.titulo, summary: it.abstract }, it.sigla));
     if (!ai || !ai.resumo) return { recusa: 'resposta sem "resumo"' };
     const porque = ai.porque || '';
@@ -192,10 +282,10 @@ async function validar(pasta) {
   dirs.forEach((d) => { const porId = P.lerRespostas(d); P.lerJson(path.join(d, 'itens.json')).forEach((it) => pares.push([it, porId[it.id]])); });
   const patches = [], ocultar = [], recusas = [], semResposta = [];
   for (const [it, r] of pares) {
-    if (!r) { semResposta.push(it.id); continue; }
+    if (!r && !it.regra) { semResposta.push(it.id); continue; }
     const m = await montar(it, r);
     if (m.recusa) { recusas.push([it.id, m.recusa]); continue; }
-    if (m.ocultar) { ocultar.push({ sid: it.id, chave: it.id }); continue; }
+    if (m.ocultar) { ocultar.push({ sid: it.id, chave: it.id, motivo: m.motivo, regra: !!m.regra }); continue; }
     const vet = P.vetadaEm(m.patch);
     if (vet) { recusas.push([it.id, 'palavra vetada (ou FT4/FT3) em: ' + vet]); continue; }
     if (m.patch.aiSummary !== true) { recusas.push([it.id, 'aiSummary não ficou true']); continue; }
@@ -203,7 +293,7 @@ async function validar(pasta) {
   }
   const sql = patches.length || ocultar.length ? sqlGravar(patches, ocultar) : '';
   P.gravarSql(pasta, sql);
-  return { resumos: patches.length, ocultar: ocultar.map((x) => x.sid), recusas, sem_resposta: semResposta, sql: sql ? path.join(pasta, 'gravar.sql') : '' };
+  return { resumos: patches.length, ocultar: ocultar.map((x) => x.sid), ocultar_motivo: ocultar.map((x) => x.sid + ': ' + x.motivo), recusas, sem_resposta: semResposta, sql: sql ? path.join(pasta, 'gravar.sql') : '' };
 }
 
 function sqlGravar(patches, ocultar) {
@@ -230,33 +320,23 @@ begin
     p := jsonb_set(p, array['radar_avisos', pos::text], (p->'radar_avisos'->pos) || r.patch);
     n := n + 1;
   end loop;
-  for r in select * from jsonb_to_recordset(${P.jb(ocultar)}) as x(sid text, chave text) loop
-    continue when coalesce(p->'radar_hidden', '[]'::jsonb) ? r.chave;
-    continue when not exists (select 1 from jsonb_array_elements(p->'radar_avisos') v where v->>'sourceId' = r.sid and v->>'aiSummary' = 'false');
-    insert into public.endodirect_tarefa_cc_bkp (etapa, chave, antes, md5_antes, motivo)
-      select 'radar_oculto', r.sid, v, md5(v::text), 'sem resumo científico (semAbstract): oculto via radar_hidden'
-      from jsonb_array_elements(p->'radar_avisos') v where v->>'sourceId' = r.sid limit 1;
-    p := jsonb_set(p, '{radar_hidden}', coalesce(p->'radar_hidden', '[]'::jsonb) || to_jsonb(r.chave));
-    n := n + 1;
-  end loop;
-  if n > 0 then
+${P.sqlOcultarBloco(ocultar)}  if n > 0 then
     update public.endodirect_global_state set payload = p where id = 'main';
   end if;
 end $radar_cc$;
 -- Conferência: cada resumo gravado bate com o md5 calculado na ferramenta; cada ocultado está no radar_hidden.
-select v.sid, x->>'aiSummary' as ai_summary,
+select v.sid, x->>'aiSummary' as situacao,
   md5((select jsonb_object_agg(k, x->k) from unnest(string_to_array(v.chaves, ',')) k)::text) = v.md5 as confere
 from (values ${conf.length ? conf.join(',\n  ') : "(null::text, null::text, null::text)"}) v(sid, md5, chaves)
 left join lateral (select x from public.endodirect_global_state g, jsonb_array_elements(g.payload->'radar_avisos') x
                    where g.id = 'main' and x->>'sourceId' = v.sid limit 1) y on true
 where v.sid is not null
 union all
-select h.sid, 'oculto', coalesce((select payload->'radar_hidden' ? h.sid from public.endodirect_global_state where id = 'main'), false)
-from (values ${ocultar.length ? ocultar.map((o) => '(' + P.q(o.sid) + ')').join(', ') : '(null::text)'}) h(sid) where h.sid is not null;
+${P.sqlOcultarConf(ocultar)};
 `;
 }
 
-module.exports = { sqlPendentes, ler, validar, montar, sqlGravar, doiDe, semTags };
+module.exports = { sqlPendentes, ler, validar, montar, sqlGravar, doiDe, semTags, buscarResumo, europePmc, criterioComunicado, CRITERIO_COMUNICADO, RESUMO_PROVISORIO };
 
 if (require.main === module) {
   const [cmd, a, b] = process.argv.slice(2);

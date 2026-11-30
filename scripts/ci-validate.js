@@ -2804,5 +2804,17 @@ try {
   fail('regressão da tarefa diária do Claude Code (.claude/skills/mural-claude-code, lib/mural-artigo, lib/fulltext) falhou:\n' + out);
 }
 
+// Regras da tarefa do Claude Code achadas na 1ª rodada e pedidas pelo professor em 30/11/2026: semAbstract sem resumo,
+// notícias 'fora' registradas (news_fora), carta/resposta/editorial/comentário/Perspective/errata e comunicado fora do
+// critério para o radar_hidden, journalrss sem PMID/PMC com página + card a partir do resumo publicado, teto de 25 e SQL
+// por artigo no Mural, e o RE_VETADAS com fronteira de palavra acentuada ("não diabética" passa).
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-tarefa-claude-code-regras.js')], { stdio: 'pipe' });
+  ok('tarefa do Claude Code: regras de 30/11 (cartas/editoriais, comunicados, notícias fora, journalrss, semAbstract)');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão das regras da tarefa do Claude Code (.claude/skills/mural-claude-code, lib/mural-artigo RE_VETADAS) falhou:\n' + out);
+}
+
 if (errors) { console.error(`\n${errors} verificação(ões) falharam.`); process.exit(1); }
 console.log('\nTodas as verificações passaram.');

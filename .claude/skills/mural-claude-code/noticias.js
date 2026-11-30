@@ -13,7 +13,8 @@
 //          <pasta>/candidatas.json, <pasta>/lote.md (o pedido de cada uma) e <pasta>/saude.json (feeds que falharam)
 //   node noticias.js validar <pasta>
 //        → lê <pasta>/respostas.json ({"itens":[{"id":"news:…","categoria":"aprovacao|lancamento|fora","droga":"…","data_evento":"AAAA-MM-DD",
-//          "resumo":"…","orgao":"…"}]}) e escreve <pasta>/gravar.sql (insere no topo do radar_avisos, item a item)
+//          "resumo":"…","orgao":"…"}]}) e escreve <pasta>/gravar.sql (insere no topo do radar_avisos, item a item, e
+//          registra cada decisão 'fora' em endodirect_tarefa_cc_bkp, etapa 'news_fora', para a candidata não voltar)
 'use strict';
 const path = require('path');
 const P = require('./ponte');
@@ -21,7 +22,8 @@ const P = require('./ponte');
 function sqlChaves() {
   return `-- Notícias: chaves do Mural que a busca de Breaking News precisa evitar. É o existingMuralKeys do radar, só com o que
 -- pode repetir notícia (o resto não casa com item de feed): sourceId e título dos itens breaking/Comunicado/news do radar,
--- sourceId e título de todos os avisos do professor (link só dos que são notícia) e os news: do radar_hidden.
+-- sourceId e título de todos os avisos do professor (link só dos que são notícia), os news: do radar_hidden e as candidatas
+-- já decididas 'fora' (etapa 'news_fora' de endodirect_tarefa_cc_bkp, 90 dias: a chave news:…, o título e o link).
 with g as materialized (select payload from public.endodirect_global_state where id = 'main'),
 k as (
   select unnest(array[x->>'sourceId', x->>'titulo']) as k
@@ -32,6 +34,9 @@ k as (
     from g, jsonb_array_elements(coalesce(g.payload->'adm_avisos', '[]'::jsonb)) x
   union all
   select h #>> '{}' from g, jsonb_array_elements(coalesce(g.payload->'radar_hidden', '[]'::jsonb)) h where h #>> '{}' like 'news:%'
+  union all
+  select unnest(array[b.chave, b.antes->>'titulo', b.antes->>'link']) from public.endodirect_tarefa_cc_bkp b
+   where b.etapa = 'news_fora' and b.em > now() - interval '90 days'
 )
 select coalesce(jsonb_agg(distinct k) filter (where k is not null and k <> ''), '[]'::jsonb) as chaves from k;
 `;
@@ -74,7 +79,10 @@ async function validar(pasta) {
   const news = P.lib('news.js');
   const cands = P.lerJson(path.join(pasta, 'candidatas.json'));
   const porId = P.lerRespostas(pasta);
-  const itens = [], recusas = [], descartadas = [], semResposta = [];
+  const itens = [], recusas = [], descartadas = [], semResposta = [], fora = [];
+  // A decisão 'fora' (e a notícia velha que a trava de data do classifyNews descarta) fica registrada: sem isso, a mesma
+  // candidata voltava a cada checagem (09h43, 16h43 e a rodada diária) e pedia nova decisão.
+  const registrarFora = (c, motivo) => { descartadas.push(c.id); fora.push({ sid: c.id, motivo, antes: { titulo: c.title || '', link: c.link || '', fonte: c.fonte || '', data: c.at ? new Date(c.at).toISOString().slice(0, 10) : '' } }); };
   for (const c of cands) {
     const r = porId[c.id];
     if (!r) { semResposta.push(c.id); continue; }
@@ -82,12 +90,12 @@ async function validar(pasta) {
     // Professor, 30/11/2026: "Breaking News mesmo, apenas aprovação das medicações. Esses outros temas como lançamento
     // comercial entram como um comunicado." categoria: aprovacao → Breaking News; lancamento → Comunicado; fora → nada.
     const categoria = ['aprovacao', 'lancamento', 'fora'].indexOf(r.categoria) >= 0 ? r.categoria : (r.breaking === true ? 'aprovacao' : 'fora');
-    if (categoria === 'fora') { descartadas.push(c.id); continue; }
+    if (categoria === 'fora') { registrarFora(c, 'fora: decisão do Claude Code'); continue; }
     if (categoria === 'lancamento' && news.fonteOficial(c) !== 'empresa') { recusas.push([c.id, 'lançamento comercial só entra do site oficial da empresa']); continue; }
     const txt = JSON.stringify(Object.assign({}, r, { id: undefined, categoria: undefined, breaking: true }));
     // A mesma classifyNews do servidor: aplica a segunda trava de data (data_evento velha → descarta) e o DCB.
     const ai = await P.comIA(() => txt, () => news.classifyNews('claude-code', c));
-    if (!ai || !ai.breaking) { descartadas.push(c.id); continue; }
+    if (!ai || !ai.breaking) { registrarFora(c, 'fora: evento antigo (trava de data do classifyNews)'); continue; }
     if (!ai.resumo) { recusas.push([c.id, 'sem "resumo"']); continue; }
     const item = news.buildBreakingItem(c, ai);
     const vet = P.vetadaEm({ resumo: ai.resumo, texto: item.texto });
@@ -99,15 +107,34 @@ async function validar(pasta) {
     } else if (news.isBreakingTrusted(item)) item.pushPendente = true;
     itens.push(item);
   }
-  const sql = itens.length ? sqlGravar(itens) : '';
+  const sql = itens.length || fora.length ? sqlGravar(itens, fora) : '';
   P.gravarSql(pasta, sql);
-  return { inserir: itens.map((x) => x.sourceId + (x.breaking ? ' (Breaking News' + (x.pushPendente ? ', push pendente)' : ')') : ' (Comunicado)')), descartadas, recusas, sem_resposta: semResposta, sql: sql ? path.join(pasta, 'gravar.sql') : '' };
+  return { inserir: itens.map((x) => x.sourceId + (x.breaking ? ' (Breaking News' + (x.pushPendente ? ', push pendente)' : ')') : ' (Comunicado)')), descartadas, fora_registradas: fora.length, recusas, sem_resposta: semResposta, sql: sql ? path.join(pasta, 'gravar.sql') : '' };
 }
 
-function sqlGravar(itens) {
+// Decisões 'fora' em endodirect_tarefa_cc_bkp (etapa 'news_fora'; `antes` = a candidata vista: título, link, fonte,
+// data). Não toca o payload: não precisa de trava nem respeita janela. Uma vez por chave.
+function sqlFora(fora) {
+  return `insert into public.endodirect_tarefa_cc_bkp (etapa, chave, antes, md5_antes, motivo)
+select 'news_fora', f.sid, f.antes, md5(f.antes::text), f.motivo
+from jsonb_to_recordset(${P.jb(fora)}) as f(sid text, motivo text, antes jsonb)
+where not exists (select 1 from public.endodirect_tarefa_cc_bkp b where b.etapa = 'news_fora' and b.chave = f.sid);
+`;
+}
+const sqlForaConf = (fora) => `select f.sid, 'fora' as situacao, true as gravada, exists (select 1 from public.endodirect_tarefa_cc_bkp b where b.etapa = 'news_fora' and b.chave = f.sid) as confere, null::text as push_pendente
+from (values ${fora.map((f) => '(' + P.q(f.sid) + ')').join(', ')}) f(sid)`;
+
+function sqlGravar(itens, fora) {
+  fora = fora || [];
+  if (!itens.length) {
+    return `-- Notícias: nenhuma a inserir; ${fora.length} decisão(ões) 'fora' registrada(s) (noticias.js validar, ${new Date().toISOString()}).
+${sqlFora(fora)}-- Conferência: cada decisão 'fora' está registrada (etapa 'news_fora').
+${sqlForaConf(fora)};
+`;
+  }
   if (JSON.stringify(itens).indexOf('$noticia_cc$') >= 0) throw new Error('o texto contém a etiqueta $noticia_cc$ do bloco SQL');
   const conf = itens.map((it) => '(' + P.q(it.sourceId) + ', ' + P.q(P.md5(P.jsonbTexto(it))) + ')');
-  return `-- Notícias: ${itens.length} Breaking News do Claude Code (noticias.js validar, ${new Date().toISOString()}).
+  return `-- Notícias: ${itens.length} Breaking News do Claude Code e ${fora.length} decisão(ões) 'fora' (noticias.js validar, ${new Date().toISOString()}).
 -- Uma transação: payload travado, guarda de duplicata (sourceId, link ou título já no radar_avisos), registro em
 -- endodirect_tarefa_cc_bkp (antes = null: não existia) e jsonb_insert POR ITEM no topo. Recusa nas janelas do radar.
 do $noticia_cc$
@@ -130,15 +157,15 @@ begin
     update public.endodirect_global_state set payload = p where id = 'main';
   end if;
 end $noticia_cc$;
--- Conferência: cada notícia está no radar_avisos e é idêntica à que a ferramenta montou.
-select v.sid, (y.x is not null) as gravada, md5(y.x::text) = v.md5 as confere, y.x->>'pushPendente' as push_pendente
+${fora.length ? sqlFora(fora) : ''}-- Conferência: cada notícia está no radar_avisos e é idêntica à que a ferramenta montou (e cada 'fora' registrada).
+select v.sid, 'noticia' as situacao, (y.x is not null) as gravada, md5(y.x::text) = v.md5 as confere, y.x->>'pushPendente' as push_pendente
 from (values ${conf.join(',\n  ')}) v(sid, md5)
 left join lateral (select x from public.endodirect_global_state g, jsonb_array_elements(g.payload->'radar_avisos') x
-                   where g.id = 'main' and x->>'sourceId' = v.sid limit 1) y on true;
+                   where g.id = 'main' and x->>'sourceId' = v.sid limit 1) y on true${fora.length ? '\nunion all\n' + sqlForaConf(fora) : ''};
 `;
 }
 
-module.exports = { sqlChaves, candidatas, validar, sqlGravar };
+module.exports = { sqlChaves, candidatas, validar, sqlGravar, sqlFora };
 
 if (require.main === module) {
   const [cmd, a, b] = process.argv.slice(2);

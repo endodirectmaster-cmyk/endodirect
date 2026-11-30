@@ -6,6 +6,10 @@
 -- anterior do item: o item do radar_avisos (etapa 'radar' ou 'radar_oculto'), a linha de endodirect_mural_artigos
 -- ('mural') ou de endodirect_mural_discussoes ('discussao'); `antes` nulo = não existia ('noticia', linha nova).
 -- 'discussao_falhou' registra o artigo sem texto integral, que a fila pula por 14 dias.
+-- 'news_fora' (30/11/2026) registra a notícia candidata decidida 'fora' (`antes` = a candidata vista: título, link,
+-- fonte, data): o SQL das chaves de noticias.js a exclui por 90 dias, e ela não volta a cada checagem.
+-- 'radar_oculto' também guarda o item que a regra do professor de 30/11 manda ao radar_hidden (carta, resposta a carta,
+-- editorial, comentário, Perspective, errata; comunicado de sociedade fora do critério), com o motivo.
 --
 -- Uma tabela só, em vez de uma _bkp_ datada por dia: o backup é por item (alguns KB), não do payload (~9,7 MB).
 -- Para desfazer um item do radar: jsonb_set do `antes` na posição do sourceId (nunca regravar o payload inteiro).
