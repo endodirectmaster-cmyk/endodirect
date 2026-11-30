@@ -78,7 +78,7 @@ ok('capítulo com vídeo: um bloco por vídeo válido', (ctx.dirVideosHTML(cap).
 const view = extrai('diretrizesViewHTML');
 ok('aluno: aba só nos Resumos, fora dos artigos e só com vídeo', /var _temVideo=refPrivadoMode&&!_ehArtigo&&list\.some\(function\(x\)\{return _vidsDe\(x\.d\)\.length>0;\}\);/.test(view) && view.indexOf('var _vidsDe=function(d){var v=dirVideosDe(d);return _vidSo?v.filter(dirVideoLiberado):v;};') > 0);
 ok('aluno: sem vídeo, o formato volta para o resumo', view.indexOf("if(refFormat==='video'&&!_temVideo)refFormat='resumo';") > 0);
-ok('aluno: o botão entra depois de Mapas mentais', /\['mapa','🧠 Mapas mentais'\]\];\s*if\(_temVideo\|\|_vidTrancado\)fmts\.push\(\['video','🎬 Videoaulas'\]\);/.test(view));
+ok('aluno: o botão entra depois de Mapas mentais', /\['mapa','Mapas mentais','map'\]\];\s*if\(_temVideo\|\|_vidTrancado\)fmts\.push\(\['video','Videoaulas','play',_nVidA\]\);/.test(view));
 ok('aluno: a aba de vídeo fica ativa quando escolhida', view.indexOf("refFormat==='video')?refFormat:'resumo'") > 0);
 ok('degustação: o aviso cita as videoaulas quando o capítulo só tem vídeo trancado', /_vidTrancado\?'<b>Flashcards<\/b>, <b>mapas mentais<\/b> e <b>videoaulas<\/b>'/.test(view));
 const card = extrai('dirCardHTML');
@@ -111,7 +111,7 @@ ok('envio: grava pelo persistDiretrizes', /d\.videos\.push\(v\);persistDiretrize
 ok('aluno: renderDiretrizesInto monta o HLS', /function renderDiretrizesInto\(root\)\{[^\n]*montarVideosHls\(root\);\}/.test(SRC));
 ok('painel: bindAdmSec monta o HLS', bind.indexOf('montarVideosHls(main);') > 0);
 const hls = extrai('montarVideosHls');
-ok('HLS: Safari nativo, hls.js nos outros, até 20 tentativas', hls.indexOf("canPlayType('application/vnd.apple.mpegurl')") > 0 && hls.indexOf('window.Hls.isSupported()') > 0 && hls.indexOf('(tent||0)<20') > 0);
+ok('HLS: Safari nativo, hls.js nos outros, até 20 tentativas', hls.indexOf("hlsNativo(v,") > 0 && hls.indexOf('window.Hls.isSupported()') > 0 && hls.indexOf('(tent||0)<20') > 0);
 
 if (bad) { console.log('\n' + bad + ' falha(s) nas videoaulas'); process.exit(1); }
 console.log('videoaulas: ok');

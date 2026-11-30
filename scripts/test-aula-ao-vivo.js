@@ -84,7 +84,7 @@ const player=corpo('aoVivoPlayerHTML');
 ok(/m3u8/.test(player),'tem de aceitar HLS (.m3u8) — é o que o Bunny entrega e o que já tocamos na landing');
 ok(/vimeoId\(/.test(player)&&/ytId\(/.test(player),'tem de aceitar Vimeo e YouTube também');
 const hls=corpo('aoVivoMontarHls');
-ok(/canPlayType\('application\/vnd\.apple\.mpegurl'\)/.test(hls),'Safari toca HLS nativo — não pode forçar a biblioteca');
+ok(/hlsNativo\(v,true\)/.test(hls),'Safari toca HLS nativo (hlsNativo) — não pode forçar a biblioteca');
 ok(/window\.Hls&&window\.Hls\.isSupported\(\)/.test(hls),'os demais navegadores precisam do hls.js');
 
 // --- a aula começa com a plataforma ABERTA ------------------------------------

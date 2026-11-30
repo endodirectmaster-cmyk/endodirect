@@ -227,6 +227,19 @@ function currentTheme(){try{return localStorage.getItem('endodirect_theme')||'da
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js" defer></script>
 <script src="https://player.vimeo.com/api/player.js" defer></script>
 <script>
+// HLS NATIVO SÓ NA APPLE (30/11/2026). O Chrome passou a responder "maybe" para .m3u8 (medido no
+// 153), e o código mandava o .m3u8 direto para o <video>. O player nativo do Chrome não abre parte
+// das aulas (as da EndoTEEM dão DEMUXER_ERROR_COULD_NOT_PARSE) e falhou numa aula da EMC na tela do
+// professor ("Não foi possível carregar a videoaula"). Agora: Safari e iPhone tocam nativo; os outros
+// vão pelo hls.js, como desde 08/2026. `ultimo`: o hls.js não chegou (CDN fora), então vale o nativo.
+function hlsNativo(v,ultimo){
+  try{
+    if(!v||!v.canPlayType||!v.canPlayType('application/vnd.apple.mpegurl'))return false;
+    if(/Apple/i.test(navigator.vendor||'')||/iPhone|iPad|iPod/.test(navigator.userAgent||''))return true;
+    if(window.Hls&&window.Hls.isSupported())return false;
+    return !!ultimo;
+  }catch(e){return false;}
+}
 // Players dos professores na landing: streams HLS (.m3u8 do Bunny) via hls.js
 // no Chrome/Firefox e HLS nativo no Safari. Lazy: só inicia ao entrar na tela.
 function initProfVideos(){
@@ -240,7 +253,7 @@ function initProfVideos(){
     function seekRandom(){var d=v.duration; if(isFinite(d)&&d>14){try{v.currentTime=d*(0.15+Math.random()*0.6);}catch(e){}}}
     function loop(){setTimeout(function(){seekRandom();loop();},12000+Math.random()*6000);}
     try{
-      if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=src;}
+      if(hlsNativo(v,true)){v.src=src;}
       else if(window.Hls&&window.Hls.isSupported()){var h=new window.Hls();h.loadSource(src);h.attachMedia(v);}
       else{v.src=src;}
       v.muted=true;
@@ -2076,6 +2089,28 @@ html[data-theme="light"] .ig-pos-1{color:#2f5fc4}
   .ig-fila-linha{flex-wrap:wrap;row-gap:.4rem}.ig-pos{width:auto}.ig-fila-tx{flex-basis:calc(100% - 60px)}.ig-fila-stem{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
   .ig-fila-ic{width:100%;justify-content:flex-end}
 }
+/* Topo do capítulo desafogado (30/11/2026): só caminho e título, com ar; abas e tempo de leitura na mesma linha.
+   O aluno usa o mesmo formato (dir-cab), com o caminho clicável. */
+.adm-ref-cab{padding-top:1.7rem;padding-bottom:1.05rem}
+.adm-ref-cab .adm-crumb{margin-bottom:.55rem}
+.dir-cab{margin:.2rem 0 1.05rem}
+.dir-cab .dir-crumb{margin-bottom:.55rem}
+.dir-cab-tit{display:block;margin:0;font-size:1.45rem;font-weight:700;letter-spacing:-.01em;line-height:1.25;color:var(--tx);text-wrap:balance}
+.dir-cab-tit .adm-capn{display:inline-block;vertical-align:.18em;margin-right:.55rem;line-height:1.3}
+.dir-abas-l{display:flex;align-items:center;justify-content:space-between;gap:.6rem 1rem;flex-wrap:wrap;margin-bottom:1rem}
+.dir-abas{max-width:100%;overflow-x:auto;scrollbar-width:none}
+.dir-abas::-webkit-scrollbar{display:none}
+.dir-abas .adm-seg-it{white-space:nowrap}
+.dir-abas .adm-seg-it.dir-fmt-locked{opacity:.7}
+.dir-abas .adm-seg-it.dir-fmt-locked .adm-ic:last-child{width:13px;height:13px;margin-left:.1rem}
+.dir-leitura{display:inline-flex;align-items:center;gap:.35rem;font-size:.76rem;color:var(--t2);font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dir-leitura svg{color:var(--t3)}
+@media(max-width:600px){
+  .dir-cab-tit{font-size:1.2rem}.dir-abas-l{gap:.5rem}
+  .dir-crumb b{display:none}
+  .dir-abas,.adm-ref-abas .adm-seg{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .dir-abas .adm-seg-it,.adm-ref-abas .adm-seg-it{justify-content:center}
+}
 /* Diretrizes e Resumos (29/11/2026): caminho no topo, abas com ícone, leitura com coluna ao lado */
 .adm-ref-cab h1{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
 .adm-capn{font-size:.8rem;font-weight:700;color:var(--blue2);background:rgba(85,133,232,.14);border-radius:7px;padding:.15rem .45rem;font-variant-numeric:tabular-nums}
@@ -2615,7 +2650,7 @@ html[data-theme="light"] .dir-back{background:#f8f9fc;border-color:var(--bd2);co
 .dir-estudo-f{font-size:.7rem;color:var(--t3)}
 .dir-estudo-d{font-size:.76rem;color:var(--t2);line-height:1.35}
 .dir-voltacap{display:flex;width:100%;align-items:flex-start;gap:.35rem;margin:0 0 .6rem;font-size:.8rem;font-weight:600;color:var(--blue);background:none;border:0;padding:0;cursor:pointer;text-align:left;line-height:1.35;scroll-margin-top:90px}
-.dir-estudos,#panel-resu .dir-back,#panel-resu .ph{scroll-margin-top:90px}
+.dir-estudos,#panel-resu .dir-back,#panel-resu .dir-cab,#panel-resu .ph{scroll-margin-top:90px}
 .dir-rev-btn{margin:0 0 1rem}
 .dir-rev-prog{font-size:.78rem;color:var(--t2);margin:-.3rem 0 .6rem;font-variant-numeric:tabular-nums}
 .dir-rev-card{background:var(--s2);border:1px solid var(--bd2);border-radius:16px;padding:1rem 1.05rem 1.1rem;touch-action:pan-y}
@@ -14145,7 +14180,7 @@ function aoVivoMontarHls(a){
   var v=document.getElementById('aovivo-video');if(!v)return;
   try{if(aoVivoHls){aoVivoHls.destroy();aoVivoHls=null;}}catch(e){}
   try{
-    if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=src;}
+    if(hlsNativo(v,true)){v.src=src;}
     else if(window.Hls&&window.Hls.isSupported()){
       aoVivoHls=new window.Hls({liveDurationInfinity:true});
       aoVivoHls.loadSource(src);aoVivoHls.attachMedia(v);
@@ -17815,13 +17850,14 @@ function montarAulaHls(raiz,tent){
   var v=raiz&&raiz.querySelector('video[data-hls]');if(!v)return;
   var src=v.getAttribute('data-hls');if(!src)return;
   if(!tent)aulaSoltarHls();
-  if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=src;return;}   // Safari/iOS: nativo
+  if(hlsNativo(v,false)){v.src=src;return;}   // Safari/iOS: nativo
   if(window.Hls&&window.Hls.isSupported()){
     try{aulaHls=new window.Hls();videoHlsLigar(v,aulaHls);aulaHls.loadSource(src);aulaHls.attachMedia(v);return;}catch(e){}
   }
   // O hls.js entra por <script defer> de CDN: pode ainda não ter chegado quando
   // o aluno abre a aula. Espera até 10s antes de desistir — e desistir é FALAR.
   if((tent||0)<20){setTimeout(function(){montarAulaHls(raiz,(tent||0)+1);},500);return;}
+  if(hlsNativo(v,true)){v.src=src;return;}   // sem hls.js: o nativo do navegador, se houver
   var box=v.parentNode;if(!box)return;
   box.innerHTML='<div style="padding:1.5rem;text-align:center;color:#e9eef8;font-size:.82rem;line-height:1.65">Não consegui carregar o reprodutor de vídeo neste navegador.'
     +'<div style="color:#a7b2c6;font-size:.75rem;margin-top:.3rem">Costuma ser conexão. Recarregue a página; se continuar, avise pelo Suporte.</div>'
@@ -21912,7 +21948,7 @@ function montarVideosHls(raiz,tent){
   var falta=false;
   raiz.querySelectorAll('.dir-video video[data-hls]:not([data-hls-ok])').forEach(function(v){
     var src=v.getAttribute('data-hls');
-    if(v.canPlayType&&v.canPlayType('application/vnd.apple.mpegurl')){v.src=src;v.setAttribute('data-hls-ok','1');return;}
+    if(hlsNativo(v,(tent||0)>=20)){v.src=src;v.setAttribute('data-hls-ok','1');return;}
     if(window.Hls&&window.Hls.isSupported()){try{var h=new window.Hls();videoHlsLigar(v,h);h.loadSource(src);h.attachMedia(v);v.setAttribute('data-hls-ok','1');return;}catch(e){}}
     falta=true;
   });
@@ -22075,7 +22111,7 @@ function videoRecarregar(v){
   var t=v.currentTime||0;
   try{if(v.__hls)v.__hls.destroy();}catch(e){}v.__hls=null;
   if(v.id==='aula-video'){try{aulaSoltarHls();}catch(e){}}
-  var hls=v.getAttribute('data-hls')&&!(v.canPlayType&&v.canPlayType('application/vnd.apple.mpegurl'));
+  var hls=v.getAttribute('data-hls')&&!hlsNativo(v,true);
   if(hls&&window.Hls&&window.Hls.isSupported()){
     var h=new window.Hls();videoHlsLigar(v,h);if(v.id==='aula-video')aulaHls=h;h.loadSource(src);h.attachMedia(v);
   }else if(hls){videoFalhaMostrar(v);return;}
@@ -22480,6 +22516,20 @@ function resuCapInfo(sub,tema,pred){
 }
 var RESU_ICO_RELOGIO='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>';
 var RESU_ICO_VIDEO='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="m10 9 5 3-5 3z"></path></svg>';
+// TEMPO DE LEITURA EM TODO CAPÍTULO E DIRETRIZ (30/11/2026). Professor: "vale a pena também, em todos os resumos dos
+// capítulos e nas diretrizes, o tempo de leitura". Mesma conta da grade dos Resumos: palavras do texto ÷ 200 por minuto.
+function dirMinLeitura(itens){
+  var pal=0;
+  (itens||[]).forEach(function(d){
+    if(!d)return;
+    var txt=String(d.resumo||''),pts=Array.isArray(d.pts)?d.pts.join(' '):'';
+    var ck='L|'+txt.length+'|'+pts.length+'|'+txt.slice(0,48),n=resuInfoCache[ck];
+    if(n==null){var pl=buscaPlano(txt+' '+pts);n=pl?pl.split(/\s+/).length:0;resuInfoCache[ck]=n;}
+    pal+=n;
+  });
+  return pal?Math.max(1,Math.round(pal/200)):0;
+}
+function dirLeituraHTML(min){return min?'<span class="dir-leitura">'+RESU_ICO_RELOGIO+'≈ '+min+' min de leitura</span>':'';}
 function resuMetaHTML(info){
   if(!info)return '<span>Sem conteúdo ainda</span>';
   var h='';
@@ -22663,8 +22713,17 @@ function diretrizesViewHTML(){
   list.sort(function(a,b){return (acervoEhNovo(b.d)?1:0)-(acervoEhNovo(a.d)?1:0);});
   // Quem chegou por um estudo-chave do capítulo (ou pela revisão rápida) volta para lá.
   var _voltaCap=(refPrivadoMode&&refVoltaCap)?'<button class="dir-voltacap" data-dir-voltacap>← '+(refVoltaCap.rev!=null?'Voltar à revisão rápida':('Voltar ao capítulo: '+esc(refVoltaCap.tema)))+'</button>':'';
-  var head=_voltaCap+'<button class="dir-back" data-dir-temaback>← '+esc(refSubSel)+'</button>'
-    +'<div class="ph" style="margin-top:0"><h1>'+esc(refTemaSel)+'</h1></div>';
+  // CABEÇALHO NO FORMATO DO PAINEL DO PROFESSOR (30/11/2026). Professor: "ficou legal como você deixou os botões de
+  // resumo, flashcard, mapa mental, videoaula, só que está diferente do painel do aluno". Caminho clicável
+  // (Resumos › área › 01 · capítulo), título com o número do capítulo e, embaixo, as abas com ícone.
+  var _tNum=(refPrivadoMode&&refTipoSel!=='artigo')?dirTemaList(refSubSel,false,dirIsVisible):[],_tIx=-1;
+  _tNum.forEach(function(t,k){if(t.tema===refTemaSel)_tIx=k;});
+  var _num=_tIx>=0?((_tIx<9?'0':'')+(_tIx+1)):'',_chev=admIco('chev');
+  var head=_voltaCap+'<div class="dir-cab"><nav class="adm-crumb dir-crumb" aria-label="Caminho">'
+    +'<button type="button" data-dir-back>'+(refPrivadoMode?'Resumos':'Diretrizes')+'</button>'+_chev
+    +'<button type="button" data-dir-temaback>'+esc(refSubSel)+'</button>'+_chev
+    +'<b>'+(_num?_num+' · ':'')+esc(refTemaSel)+'</b></nav>'
+    +'<h1 class="dir-cab-tit">'+(_num?'<span class="adm-capn">'+_num+'</span>':'')+esc(refTemaSel)+'</h1></div>';
   if(!list.length){
     return head+'<div class="dir-empty-fmt">Nenhum conteúdo neste tema.</div>';
   }
@@ -22689,11 +22748,16 @@ function diretrizesViewHTML(){
   var _temVideo=refPrivadoMode&&!_ehArtigo&&list.some(function(x){return _vidsDe(x.d).length>0;});
   var _vidTrancado=_vidSo&&!_ehArtigo&&!_temVideo&&list.some(function(x){return Math.max(+x.d.videos_total||0,dirVideosDe(x.d).length)>0;});
   if(refFormat==='video'&&!_temVideo)refFormat='resumo';
-  var fmts=[['resumo','📄 Resumo'],['flash','🃏 Flashcards'],['mapa','🧠 Mapas mentais']];
-  if(_temVideo||_vidTrancado)fmts.push(['video','🎬 Videoaulas']);
+  var _nFcA=list.reduce(function(a,x){return a+(Array.isArray(x.d.flashcards)?x.d.flashcards.length:0);},0);
+  var _nVidA=list.reduce(function(a,x){return a+_vidsDe(x.d).length;},0);
+  var fmts=[['resumo','Resumo','doc'],['flash','Flashcards','cards',_nFcA],['mapa','Mapas mentais','map']];
+  if(_temVideo||_vidTrancado)fmts.push(['video','Videoaulas','play',_nVidA]);
   var fmtAtivo=(refFormat==='flash'||refFormat==='mapa'||refFormat==='video')?refFormat:'resumo';
+  var _leitura=dirLeituraHTML(dirMinLeitura(list.map(function(x){return x.d;})));
   return head
-    +(_ehArtigo?'':('<div class="dir-fmt">'+fmts.map(function(f){var lk=(_degFmt&&f[0]!=='resumo'&&!(f[0]==='video'&&_temVideo))||(_stdVid&&f[0]==='video'&&!_temVideo);return '<button class="dir-fmt-btn'+(fmtAtivo===f[0]?' on':'')+(lk?' dir-fmt-locked':'')+'" data-dir-'+(lk?'fmtlock':'fmt')+'="'+f[0]+'">'+f[1]+(lk?' 🔒':'')+'</button>';}).join('')+'</div>'))
+    +'<div class="dir-abas-l">'
+    +(_ehArtigo?'':('<div class="adm-seg dir-abas" role="tablist">'+fmts.map(function(f){var lk=(_degFmt&&f[0]!=='resumo'&&!(f[0]==='video'&&_temVideo))||(_stdVid&&f[0]==='video'&&!_temVideo);return '<button type="button" class="adm-seg-it'+(fmtAtivo===f[0]?' on':'')+(lk?' dir-fmt-locked':'')+'" data-dir-'+(lk?'fmtlock':'fmt')+'="'+f[0]+'">'+admIco(f[2])+f[1]+(lk?admIco('cadeado'):((f[3]&&!lk)?' <i>'+f[3]+'</i>':''))+'</button>';}).join('')+'</div>'))
+    +_leitura+'</div>'
     +((_degFmt&&!_ehArtigo)?'<div class="dir-deg-note">🔒 '+(_vidTrancado?'<b>Flashcards</b>, <b>mapas mentais</b> e <b>videoaulas</b>':'<b>Flashcards</b> e <b>mapas mentais</b>')+' deste capítulo são exclusivos para assinantes.'+(_temVideo?' 🎁 A videoaula liberada desta área está na aba <b>🎬 Videoaulas</b>.':'')+'</div>':'')
     +((_stdVid&&!_ehArtigo&&_vidTrancado)?'<div class="dir-deg-note">🔒 As <b>videoaulas</b> deste capítulo são do plano <b>Gold</b>.</div>':'')
     +list.map(function(x){return dirCardHTML(x.d,x.i);}).join('')
@@ -22734,7 +22798,7 @@ function bindDiretrizesView(root){
   });});
   root.querySelectorAll('[data-dir-abremapa]').forEach(function(b){b.addEventListener('click',function(){abrirMapaDoCapitulo(+b.getAttribute('data-dir-abremapa'));});});
   // ── Estudos-chave, capítulos relacionados e revisão rápida (17/11/2026) ──
-  var _rolaTopo=function(){try{var h=root.querySelector('.dir-voltacap,.dir-back,.ph');if(h&&h.scrollIntoView)h.scrollIntoView({block:'start'});}catch(e){}};
+  var _rolaTopo=function(){try{var h=root.querySelector('.dir-voltacap,.dir-cab,.dir-back,.ph');if(h&&h.scrollIntoView)h.scrollIntoView({block:'start'});}catch(e){}};
   root.querySelectorAll('[data-dir-estudo]').forEach(function(b){b.addEventListener('click',function(){
     var p=String(b.getAttribute('data-dir-estudo')||'').split('||');if(p.length<2)return;
     refVoltaCap={sub:refSubSel,tema:refTemaSel};refRevArt=null;
@@ -27277,7 +27341,7 @@ function admRefSecHTML(){
     var rhead='';
     var _temasSub=dirTemaList(admRefSub,true,dirModeMatch,admRefMode==='res'?admRefTipo:null).map(function(t){return t.tema;});
     var _capIdx=_temasSub.indexOf(admRefTema),_ehCap=(admRefMode==='res'&&admRefTipo!=='artigo');
-    capCab={num:(_ehCap&&_capIdx>=0)?((_capIdx<9?'0':'')+(_capIdx+1)):'',chip:'',meta:'',acoes:'',temas:_temasSub,idx:_capIdx};
+    capCab={num:(_ehCap&&_capIdx>=0)?((_capIdx<9?'0':'')+(_capIdx+1)):'',acoes:'',temas:_temasSub,idx:_capIdx};
     if(!list.length){
       body=rhead+'<div class="dir-empty-fmt">Nenhum '+L.one+' neste tema. Clique em “+ '+L.nova+'” para criar o primeiro.</div>';
     }else{
@@ -27295,7 +27359,11 @@ function admRefSecHTML(){
       if(_vidOk)fmts.push(['video','Videoaulas','play',_nVid]);
       var fmtAtivo=(refFormat==='flash'||refFormat==='mapa'||refFormat==='video')?refFormat:'resumo';
       body=rhead
-        +(_fmtArt?'':('<div class="adm-seg adm-ref-abas" role="tablist">'+fmts.map(function(f){return '<button type="button" class="adm-seg-it'+(fmtAtivo===f[0]?' on':'')+'" data-admref-fmt="'+f[0]+'">'+admIco(f[2])+f[1]+(f[3]!=null?' <i>'+f[3]+'</i>':'')+'</button>';}).join('')+'</div>'))
+        // Topo desafogado (30/11/2026): o selo "No ar para assinantes" e a linha da fonte saíram do cabeçalho (seguem
+        // na ficha "Sobre o capítulo"); o tempo de leitura fica na linha das abas, à direita.
+        +'<div class="dir-abas-l adm-ref-abas">'
+        +(_fmtArt?'':('<div class="adm-seg" role="tablist">'+fmts.map(function(f){return '<button type="button" class="adm-seg-it'+(fmtAtivo===f[0]?' on':'')+'" data-admref-fmt="'+f[0]+'">'+admIco(f[2])+f[1]+(f[3]!=null?' <i>'+f[3]+'</i>':'')+'</button>';}).join('')+'</div>'))
+        +dirLeituraHTML(dirMinLeitura(list.map(function(x){return x.d;})))+'</div>'
         +list.map(function(x){
           // Flashcards e Mapas editam in-loco (não precisam de "Editar tudo").
           // O Resumo é só-leitura → ganha um botão ✏️ Editar no canto superior.
@@ -27339,8 +27407,6 @@ function admRefSecHTML(){
           if(fmtAtivo==='mapa'&&admCapMM!==x.i&&dirMapaParaMM(x.d))editBtn='<button class="btn btn-outline btn-sm" data-adm-capmm-editar="'+x.i+'">✏️ Editar</button>';
           var head='<div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin-bottom:.4rem">'+statusTag+'<div style="display:flex;gap:.4rem;flex-wrap:wrap">'+toggleBtn+editBtn+'</div></div>';
           if(list.length===1){
-            capCab.chip=rasc?'<span class="adm-chip adm-chip-gold">Rascunho · só você vê</span>'
-              :(priv?'<span class="adm-chip adm-chip-gold">No ar para assinantes</span>':'<span class="adm-chip adm-chip-grn">Publicado nas Diretrizes</span>');
             capCab.acoes=toggleBtn.replace('class="btn btn-primary btn-sm"','class="btn btn-primary btn-sm adm-btn-ic"')
               +editBtn.replace('class="btn btn-outline btn-sm"','class="btn btn-outline btn-sm adm-btn-ic"').replace('✏️ Editar',admIco('edit')+'Editar');
             head='';
@@ -27352,8 +27418,6 @@ function admRefSecHTML(){
       // Um capítulo só, em texto e fora do editor: coluna de leitura e, ao lado, sumário, ficha e vizinhos.
       if(list.length===1&&fmtAtivo==='resumo'&&admRefInline===null){
         var _d=list[0].d,_info=(admRefMode==='res'&&!_fmtArt)?resuCapInfo(admRefSub,admRefTema,dirModeMatch):null;
-        var _meta=[];if(_d.fonte)_meta.push(esc(_d.fonte));if(_d.ano)_meta.push(esc(String(_d.ano)));if(_info&&_info.min)_meta.push('≈ '+_info.min+' min de leitura');
-        capCab.meta=_meta.join(' · ');
         var _seq=1;
         body=body.replace(/<div class="adm-ref-view"/,'<div class="adm-ref-g"><div class="adm-ref-main"><div class="adm-ref-view"')+'</div>'
           +'<aside class="adm-ref-rail">'+admRefRailHTML(_d,_info,capCab,L)+'</aside></div>';
@@ -27373,7 +27437,6 @@ function admRefSecHTML(){
     return '<div class="adm-ph adm-ph2 adm-ref-cab"><div style="min-width:0">'
         +'<div class="adm-crumb"><button type="button" data-admref-back>'+L.h1+'</button>'+_ch+'<button type="button" data-admref-tback>'+esc(admRefSub)+'</button>'+_ch+'<b>'+(capCab.num?capCab.num+' · ':'')+esc(admRefTema)+'</b></div>'
         +'<h1>'+(capCab.num?'<span class="adm-capn">'+capCab.num+'</span>':'')+esc(admRefTema)+'</h1>'
-        +((capCab.chip||capCab.meta)?'<div class="adm-ref-sub">'+capCab.chip+(capCab.meta?'<span class="adm-mini">'+capCab.meta+'</span>':'')+'</div>':'')
       +'</div><div class="adm-ph-acts">'+capCab.acoes+addBtn.replace('class="btn btn-primary" id="btn-adm-ref-new" style="padding:.55rem 1.1rem">+ ','class="btn btn-primary btn-sm adm-btn-ic" id="btn-adm-ref-new">'+admIco('plus'))+'</div></div>'
       +'<div class="adm-pc">'+body+'</div>';
   }
@@ -27400,6 +27463,7 @@ function admRefRailHTML(d,info,cab,L){
   h+='<div class="card"><div class="card-head"><span class="card-title">Sobre '+(admRefMode==='res'?'o capítulo':'esta diretriz')+'</span></div>'
     +(cab.num&&cab.temas.length?linha('Capítulo',cab.num+' de '+cab.temas.length):'')
     +(d.fonte?linha('Fonte',esc(d.fonte)):'')+(d.ano?linha('Ano',esc(String(d.ano))):'')
+    +(dirMinLeitura([d])?linha('Leitura','≈ '+dirMinLeitura([d])+' min'):'')
     +linha('Onde aparece',rasc?'só você (rascunho)':(priv?'Resumos (assinantes)':'Diretrizes (todos os alunos)'))
     +linha('Flashcards',nFc)+linha('Mapa mental',temMapa?'sim':'não')
     +(admRefMode==='res'?linha('Videoaulas',dirVideosDe(d).length):'')
@@ -28661,7 +28725,7 @@ var ADM_ICONES={
   book:'<path d="M12 6.8C10 5.3 7 4.8 3.8 5.2v13c3.2-.4 6.2.1 8.2 1.6 2-1.5 5-2 8.2-1.6v-13C17 4.8 14 5.3 12 6.8zM12 6.8v13"/>',
   timer:'<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9.5 3h5"/>',
   target:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/>',
-  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',cadeado:'<rect x="5.5" y="11" width="13" height="9.5" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/>',
   bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
   card:'<rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="M3 10h18M7 15h4"/>',
   refresh:'<path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v3.5h3.5M4 13a8 8 0 0 0 14.6 4.5M20 20v-3.5h-3.5"/>',

@@ -8,6 +8,21 @@ atualizado: 2026-11-30
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **🎬 HLS NATIVO SÓ NA APPLE + TOPO DO CAPÍTULO DESAFOGADO E TEMPO DE LEITURA (2026-11-30, v538).** (1) Aula da EMC
+  "Não foi possível carregar a videoaula" no Chrome do professor. Causa: o Chrome passou a responder "maybe" a
+  `canPlayType('application/vnd.apple.mpegurl')` (medido no Chromium 153) e o código mandava o .m3u8 para o player nativo
+  dele, que não abre as aulas da EndoTEEM (TS, `DEMUXER_ERROR_COULD_NOT_PARSE`, medido) e falhou nessa aula da EMC. O
+  arquivo no Bunny estava íntegro (playlist, 5 qualidades, áudio e segmentos respondendo; toca no hls.js). Agora
+  `hlsNativo(v,ultimo)` decide em todos os players (aula, Resumos, ao vivo, landing, "Tentar de novo"): nativo só no
+  Safari/iPhone (`navigator.vendor` Apple); nos outros, hls.js; o nativo só entra se o hls.js não chegar em 10 s.
+  Teste `scripts/test-hls-nativo-apple.js`. (2) Professor: *"ficou muito imprensado lá em cima... esse no ar para
+  assinantes e tudo que tem escrito depois dele, dá para tirar"*, *"no aluno poder deixar nesse mesmo formato também"* e
+  *"em todos os resumos dos capítulos e nas diretrizes, o tempo de leitura"*. Topo do capítulo só com caminho e título, com
+  mais ar; selo e fonte seguem na ficha "Sobre o capítulo" (com a linha "Leitura"). Aluno no mesmo formato: caminho
+  clicável (Resumos/Diretrizes › área › 01 · capítulo), número, abas `adm-seg` com ícone e contagem (cadeado na
+  degustação), sem emoji; no celular, abas em 2×2 e o caminho sem repetir o título. Tempo de leitura
+  (`dirMinLeitura`: palavras ÷ 200) na linha das abas em todo capítulo, artigo e diretriz, nos dois painéis. Teste
+  `scripts/test-cabecalho-capitulo.js`.
 - **🧑‍🏫 PAINEL DO PROFESSOR, 2ª LEVA NO FORMATO NOVO: ESTUDANTES, ENQUETE, PODCASTS, CURSOS, MAPAS E MURAL (2026-11-30,
   v537; professor, com prints: *"Melhorar layout, deixar mais bonito, moderno e funcional"*).** Helpers `admCabHTML`
   (cabeçalho com caminho), `admKpiHTML` (número com ícone) e `admQuandoTxt` ("hoje", "ontem", "há N dias").
