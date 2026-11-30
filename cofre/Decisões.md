@@ -23,6 +23,9 @@ Log de decisões de produto e técnicas (mais recentes no topo).
   em leque (8 por partida, janela de 4 min) pelos mesmos gatilhos das discussões (crons e carona no
   `/api/checkout/config`). Artigo com mais de 30 dias: `artigo_sob_demanda`, a ÚNICA ação do endpoint aberta ao
   aluno, com teto de 40 por hora. A fila começou com ~535 artigos. A interface vem depois, com prévia funcionando.
+  Ajuste no mesmo dia, depois das 8 primeiras gerações (6 boas, 2 recusadas): resultados e discussão deixam de ser
+  obrigatórios (revisão narrativa e resumo publicado não os têm), reparo de vírgula sobrando/aspas tipográficas no
+  JSON e diagnóstico (`meta.detalhe`) na linha que falhar.
 - **🧮 CALCULADORAS EM PAINÉIS POR ÁREA (2026-11-30, v542; professor, sobre a v541: *"com essas linhas separando os
   temas, não ficou tão bom ainda. Minha ideia era deixar um pouco mais organizada essa página"*; pediu prévia antes
   de subir e aprovou: *"ficou melhor"*, *"pode subir"*).** Cada área vira um painel: cabeçalho com o ícone da

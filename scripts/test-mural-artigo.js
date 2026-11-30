@@ -69,6 +69,9 @@ ok('barras com 1 item só → sem visual', M.normVisual({ tipo: 'barras', itens:
 ok('números com 1 item só → sem visual', M.normVisual({ tipo: 'numeros', itens: [{ valor: '1', rotulo: 'a' }] }) === null);
 const semConclusao = JSON.parse(JSON.stringify(SAIDA)); delete semConclusao.pagina.conclusao;
 ok('sem conclusão → inválido', M.normalizar(semConclusao) === null);
+const semDiscussao = JSON.parse(JSON.stringify(SAIDA)); semDiscussao.pagina.discussao = []; semDiscussao.pagina.resultados = { tabelas: [], itens: [] };
+ok('sem discussão e sem resultados (resumo, revisão narrativa) → aceito', !!M.normalizar(semDiscussao));
+ok('vírgula sobrando e aspas tipográficas → reparo', !!M.extrairJson('{"card":{"frase":“x”,},"pagina":{}}'));
 const longo = M.limpar('palavra '.repeat(80), 40);
 ok('corta no teto, em palavra inteira, com reticências', longo.length <= 41 && /…$/.test(longo) && !/palavr…$/.test(longo), longo);
 ok('"limitação" não vira nada', M.limpar('limitação e limitado') === 'limitação e limitado');
