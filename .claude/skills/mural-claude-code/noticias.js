@@ -1,0 +1,134 @@
+#!/usr/bin/env node
+// NOTÍCIAS (Breaking News): o runNews do servidor só junta as candidatas e devolve [] desde 30/11/2026 (NEWS_PELA_API
+// desligado). Aqui o Claude Code decide quais são Breaking News de verdade e o item é montado pelas próprias funções de
+// lib/news.js (classifyNews com a "API" simulada + buildBreakingItem), com `pushPendente:true` quando a fonte é oficial
+// ou confiável (o radar manda o push na rodada seguinte, pela regra de sempre: 1 por dia, evento de até 7 dias).
+//
+//   node noticias.js sql-chaves                  → SQL das chaves que já estão no Mural (salve o JSON em chaves.json)
+//   node noticias.js candidatas <chaves.json> <pasta>
+//        → lê os feeds (rede), aplica os filtros do servidor (fonte confiável, palavras, data, duplicata) e escreve
+//          <pasta>/candidatas.json, <pasta>/lote.md (o pedido de cada uma) e <pasta>/saude.json (feeds que falharam)
+//   node noticias.js validar <pasta>
+//        → lê <pasta>/respostas.json ({"itens":[{"id":"news:…","breaking":true|false,"droga":"…","data_evento":"AAAA-MM-DD",
+//          "resumo":"…","orgao":"…"}]}) e escreve <pasta>/gravar.sql (insere no topo do radar_avisos, item a item)
+'use strict';
+const path = require('path');
+const P = require('./ponte');
+
+function sqlChaves() {
+  return `-- Notícias: chaves do Mural que a busca de Breaking News precisa evitar (o mesmo que existingMuralKeys faz, só com o
+-- que pode repetir notícia: itens breaking/Comunicado/news do radar, todos os avisos do professor e o radar_hidden).
+with g as materialized (select payload from public.endodirect_global_state where id = 'main')
+select coalesce(jsonb_agg(distinct k) filter (where k is not null and k <> ''), '[]'::jsonb) as chaves from (
+  select unnest(array[x->>'sourceId', x->>'link', x->>'titulo']) as k
+    from g, jsonb_array_elements(g.payload->'radar_avisos') x
+   where x->>'breaking' = 'true' or x->>'tipo' in ('Comunicado', 'Breaking News') or x->>'sourceId' like 'news:%'
+  union all
+  select unnest(array[x->>'sourceId', x->>'link', x->>'titulo']) from g, jsonb_array_elements(coalesce(g.payload->'adm_avisos', '[]'::jsonb)) x
+  union all
+  select h #>> '{}' from g, jsonb_array_elements(coalesce(g.payload->'radar_hidden', '[]'::jsonb)) h
+) s;
+`;
+}
+
+async function candidatas(chaves, pasta) {
+  const news = P.lib('news.js');
+  const exclude = new Set((Array.isArray(chaves) ? chaves : []).map(String));
+  const lista = await news.candidatasNews(exclude);
+  const saude = news.saudeDosFeeds();
+  const cands = lista.map((it) => Object.assign({ id: news.newsKey(it) }, it));
+  let sistema = '', instr = '';
+  const blocos = [];
+  for (const c of cands) {
+    const ped = await P.capturarPedido(() => news.classifyNews('claude-code', c));
+    const corte = ped.mensagem.indexOf('\n\nHoje e ');
+    sistema = ped.sistema;
+    if (corte > 0) instr = ped.mensagem.slice(corte + 2);
+    blocos.push('#### id: ' + c.id + '\n' + (corte > 0 ? ped.mensagem.slice(0, corte) : ped.mensagem)
+      + '\nData do feed: ' + (c.at ? new Date(c.at).toISOString().slice(0, 10) : '(sem data)') + ' · oficial: ' + (c.official ? 'sim' : 'não')
+      + (c.sourceName ? ' · origem: ' + c.sourceName : '') + '\nLink: ' + (c.link || ''));
+  }
+  P.gravar(path.join(pasta, 'candidatas.json'), cands);
+  P.gravar(path.join(pasta, 'saude.json'), saude);
+  const md = ['# Notícias: ' + cands.length + ' candidata(s) a Breaking News', '',
+    'Para CADA candidata, decida pelas instruções (aprovação ou lançamento de MEDICAMENTO endócrino-metabólico, evento',
+    'recente, fonte oficial) e grave tudo em `' + path.join(pasta, 'respostas.json') + '` assim:',
+    '{"itens":[{"id":"<id exato>","breaking":true|false,"droga":"…","data_evento":"AAAA-MM-DD ou vazio","resumo":"…","orgao":"…"}]}.',
+    'Na dúvida, breaking:false. Com breaking:false basta {"id":"…","breaking":false}.', '',
+    '## Sistema', sistema, '', '## Instruções', instr, '', '## Candidatas', ''].concat(blocos).join('\n');
+  P.gravar(path.join(pasta, 'lote.md'), md);
+  return { candidatas: cands.length, feeds_com_falha: saude.filter((f) => !f.ok).map((f) => f.nome + (f.erro ? ' (' + f.erro + ')' : ' (HTTP ' + f.status + ')')) };
+}
+
+async function validar(pasta) {
+  const news = P.lib('news.js');
+  const cands = P.lerJson(path.join(pasta, 'candidatas.json'));
+  const resp = P.lerJson(path.join(pasta, 'respostas.json'));
+  const porId = {};
+  ((resp && resp.itens) || []).forEach((r) => { if (r && r.id) porId[String(r.id).trim()] = r; });
+  const itens = [], recusas = [], descartadas = [], semResposta = [];
+  for (const c of cands) {
+    const r = porId[c.id];
+    if (!r) { semResposta.push(c.id); continue; }
+    if (itens.length >= news.MAX_NEWS_PER_RUN) { recusas.push([c.id, 'teto de ' + news.MAX_NEWS_PER_RUN + ' por rodada']); continue; }
+    const txt = JSON.stringify(Object.assign({}, r, { id: undefined }));
+    // A mesma classifyNews do servidor: aplica a segunda trava de data (data_evento velha → breaking:false) e o DCB.
+    const ai = await P.comIA(() => txt, () => news.classifyNews('claude-code', c));
+    if (!ai || !ai.breaking) { descartadas.push(c.id); continue; }
+    if (!ai.resumo) { recusas.push([c.id, 'breaking sem "resumo"']); continue; }
+    const item = news.buildBreakingItem(c, ai);
+    const vet = P.vetadaEm({ resumo: ai.resumo, texto: item.texto });
+    if (vet) { recusas.push([c.id, 'palavra vetada em: ' + vet]); continue; }
+    if (news.isBreakingTrusted(item)) item.pushPendente = true;
+    itens.push(item);
+  }
+  const sql = itens.length ? sqlGravar(itens) : '';
+  P.gravar(path.join(pasta, 'gravar.sql'), sql);
+  return { inserir: itens.map((x) => x.sourceId + (x.pushPendente ? ' (push pendente)' : '')), descartadas, recusas, sem_resposta: semResposta, sql: sql ? path.join(pasta, 'gravar.sql') : '' };
+}
+
+function sqlGravar(itens) {
+  const conf = itens.map((it) => '(' + P.q(it.sourceId) + ', ' + P.q(P.md5(P.jsonbTexto(it))) + ')');
+  return `-- Notícias: ${itens.length} Breaking News do Claude Code (noticias.js validar, ${new Date().toISOString()}).
+-- Uma transação: payload travado, guarda de duplicata (sourceId, link ou título já no radar_avisos), registro em
+-- endodirect_tarefa_cc_bkp (antes = null: não existia) e jsonb_insert POR ITEM no topo. Recusa nas janelas do radar.
+do $$
+declare p jsonb; n int := 0; r record;
+begin
+  if ${P.JANELA_RADAR_SQL} then
+    raise exception 'janela do radar (10:20-10:50 e 19:50-20:20 UTC): rode de novo fora dela';
+  end if;
+  select payload into p from public.endodirect_global_state where id = 'main' for update;
+  for r in select value as it from jsonb_array_elements(${P.jb(itens)}) loop
+    continue when exists (select 1 from jsonb_array_elements(p->'radar_avisos') v
+      where v->>'sourceId' = r.it->>'sourceId' or (r.it->>'link' <> '' and v->>'link' = r.it->>'link') or v->>'titulo' = r.it->>'titulo');
+    continue when coalesce(p->'radar_hidden', '[]'::jsonb) ? (r.it->>'sourceId');
+    insert into public.endodirect_tarefa_cc_bkp (etapa, chave, antes, md5_antes, motivo)
+      values ('noticia', r.it->>'sourceId', null, null, 'Breaking News inserida pelo Claude Code');
+    p := jsonb_insert(p, '{radar_avisos,0}', r.it);
+    n := n + 1;
+  end loop;
+  if n > 0 then
+    update public.endodirect_global_state set payload = p where id = 'main';
+  end if;
+end $$;
+-- Conferência: cada notícia está no radar_avisos e é idêntica à que a ferramenta montou.
+select v.sid, (y.x is not null) as gravada, md5(y.x::text) = v.md5 as confere, y.x->>'pushPendente' as push_pendente
+from (values ${conf.join(',\n  ')}) v(sid, md5)
+left join lateral (select x from public.endodirect_global_state g, jsonb_array_elements(g.payload->'radar_avisos') x
+                   where g.id = 'main' and x->>'sourceId' = v.sid limit 1) y on true;
+`;
+}
+
+module.exports = { sqlChaves, candidatas, validar, sqlGravar };
+
+if (require.main === module) {
+  const [cmd, a, b] = process.argv.slice(2);
+  (async () => {
+    if (cmd === 'sql-chaves') return console.log(sqlChaves());
+    if (cmd === 'candidatas' && a && b) { P.garantirProxy(); return console.log(JSON.stringify(await candidatas(P.lerJsonSql(a), b), null, 1)); }
+    if (cmd === 'validar' && a) return console.log(JSON.stringify(await validar(a), null, 1));
+    console.error('uso: noticias.js sql-chaves | candidatas <chaves.json> <pasta> | validar <pasta>');
+    process.exit(2);
+  })().catch((e) => { console.error(e && e.stack || e); process.exit(1); });
+}
