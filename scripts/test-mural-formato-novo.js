@@ -34,6 +34,8 @@ ok(/if\(!admin\)\{try\{var _mt=Number\(acervoTotais&&acervoTotais\.mural\);if\(i
 const sqlMural = require('fs').readFileSync(require('path').join(__dirname, '..', 'supabase', 'mural-total-no-acervo.sql'), 'utf8');
 ok(/'mural',\s+coalesce\(\(select n from mural\), 0\)/.test(sqlMural) && /ocultos as materialized/.test(sqlMural) && !/where not \(coalesce\(g\.p->'radar_hidden'/.test(sqlMural), 'SQL: total do Mural com os ocultos lidos uma vez (a 1ª versão relia o payload por item e passou de 60 s)');
 ok(/\n\.mv-grade\{align-items:stretch\}/.test(html) && /\n\.mv-card>\.mv-pe\{margin-top:auto\}/.test(html), 'cards da mesma linha com a mesma altura e o rodapé embaixo (professor: "Uniformizar")');
+ok(/if\(v\.tipo==='esquema'\)return '<div class="mv-esq">'/.test(js) && /v\.tipo==='barras'\|\|v\.tipo==='esquema'/.test(js), 'esquema desenhado no card e no topo da página do artigo');
+ok(/<div class="mv-prep">/.test(js) && /Infográfico em preparo/.test(js) && /\n\.mv-prep\{flex:1 1 auto/.test(html), 'card ainda sem infográfico não fica vazio (resumo ou aviso que ocupa o espaço)');
 ok(/MURAL_PER_PAGE=9;/.test(js), '9 artigos por página (professor: "não deixar muitos artigos numa página só")');
 ok(/admMuralSecHTML=function\(\)\{[\s\S]*?muralGradeHTML\(true\)/.test(js) && /initMural=function\(\)\{[\s\S]*?muralGradeHTML\(false\)/.test(js), 'a mesma grade no painel do aluno e no do professor');
 ok(/function muralPodeGerar\(a\)\{return !!\(a&&a\.sourceId&&!muralEhComunicado\(a\)/.test(js), 'página completa nunca é pedida para comunicado/Breaking News');

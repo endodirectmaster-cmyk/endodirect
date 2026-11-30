@@ -47,7 +47,7 @@ ok(!/calc-card-ds/.test(card) && !/esc\(c\.desc\)\+'<\/div>/.test(card), '(2) a 
 ok(!/\.calc-card-ds\{/.test(SRC), '(2) o CSS da descrição do cartão voltou sem uso');
 // 15/11/2026: o rótulo aceita `rotuloExt` (o piloto da Mayo Clinic é "Ferramenta dos autores"),
 // e "Ferramenta oficial" segue como padrão (FRAX).
-ok(/c\.external\?'<span class="calc-unit calc-ext">'\+esc\(c\.rotuloExt\|\|'Ferramenta oficial'\)\+' ↗<\/span>'/.test(card), '(2) a ferramenta externa não é marcada');
+ok(!/calc-unit/.test(card) && /var rodape='';/.test(card), '(2) 30/11/2026: sem legenda embaixo do nome (nem unidade nem "Ferramenta oficial")');
 ok(!/c\.unit\?'<span class="calc-unit"/.test(card) && !/esc\(c\.unit\)/.test(card), '(2) 30/11/2026: a unidade do resultado SAIU do cartão');
 ok(/<span class="calc-go" aria-hidden="true">'\+CALC_ICO_SETA\+'<\/span>/.test(card), '(2) a seta de abrir sumiu');
 ok(/data-busca="'\+esc\(calcNormaliza\(c\.name\+' '\+c\.desc\+' '\+\(c\.area\|\|''\)\)\)\+'"/.test(card), '(2) o texto de busca do cartão não cobre nome, descrição e área');

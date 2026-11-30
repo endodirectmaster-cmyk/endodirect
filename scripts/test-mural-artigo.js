@@ -67,6 +67,13 @@ ok('Destaque mantém itens', n && n.pagina.metodologia.some((m) => m.rotulo === 
 ok('mantém o negrito da frase (markdown)', n && /\*\*3 pontos alterados\*\*/.test(n.card.frase));
 ok('barras com 1 item só → sem visual', M.normVisual({ tipo: 'barras', itens: [{ rotulo: 'a', valor: 1, texto: '1' }] }) === null);
 ok('números com 1 item só → sem visual', M.normVisual({ tipo: 'numeros', itens: [{ valor: '1', rotulo: 'a' }] }) === null);
+// 30/11/2026 (professor: "todo card fique preenchido, de preferência com algum esquema, algum infográfico"):
+// artigo sem números ganha o esquema (blocos do raciocínio), e o visual passou a ser obrigatório no prompt.
+const esq = M.normVisual({ tipo: 'esquema', titulo: 'Três dimensões', itens: [{ rotulo: 'Fenótipo metabólico', texto: 'Muda com dieta e jejum' }, { rotulo: 'Bioquímico', texto: 'Marcadores' }, { rotulo: 'Clínico', texto: 'Sinais' }] });
+ok('🧨 esquema com 3 blocos é aceito (título, rótulo e texto)', esq && esq.tipo === 'esquema' && esq.itens.length === 3 && esq.titulo === 'Três dimensões' && esq.itens[0].texto === 'Muda com dieta e jejum');
+ok('esquema com 1 bloco só → sem visual', M.normVisual({ tipo: 'esquema', itens: [{ rotulo: 'a', texto: 'b' }] }) === null);
+const pr = M.montarPrompt({ titulo: 'x' }, { base: 'resumo', texto: 'y' });
+ok('🧨 prompt: visual obrigatório, com o esquema para artigo sem números (sem a saída "null")', /visual: OBRIGATÓRIO/.test(pr) && /"tipo":"esquema"/.test(pr) && !/c\) null/.test(pr) && !/"visual":\{\.\.\.\} ou null/.test(pr));
 const semConclusao = JSON.parse(JSON.stringify(SAIDA)); delete semConclusao.pagina.conclusao;
 ok('sem conclusão → inválido', M.normalizar(semConclusao) === null);
 const semDiscussao = JSON.parse(JSON.stringify(SAIDA)); semDiscussao.pagina.discussao = []; semDiscussao.pagina.resultados = { tabelas: [], itens: [] };

@@ -8,6 +8,17 @@ atualizado: 2026-11-30
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **📊 MURAL: TODO CARD COM INFOGRÁFICO + FILA DA GERAÇÃO CONSERTADA + CALCULADORAS SEM LEGENDA (2026-11-30, v549).**
+  Professor (print): *"alguns estão preenchendo mais, outros menos. A ideia é que todo o card fique preenchido, de
+  preferência com algum esquema, algum infográfico"*. (1) A geração tinha PARADO às 13h44 UTC: `endodirect_mural_artigos_fila`
+  levava 22 s (o planejador refazia a leitura de `radar_hidden` no payload de ~9,7 MB para cada um dos 462 artigos) e
+  passava dos 8 s → HTTP 500 em toda chamada da cadeia. Conserto: CTEs `materialized` (migração
+  `mural_artigos_fila_ocultos_uma_vez`; 0,14 s). É a mesma lição do `acervo_totais` — em SQL que lê o payload global,
+  materializar o que dele se extrai. (2) Visual OBRIGATÓRIO no prompt (`lib/mural-artigo.js`) e tipo novo `esquema`
+  (3–4 blocos numerados do raciocínio, para revisão/perspectiva/diretriz sem números), desenhado no card e no topo da
+  página. (3) Card ainda sem infográfico: resumo, se houver; senão o aviso `.mv-prep` ("Infográfico em preparo" nos
+  últimos 30 dias; "Página completa do artigo" nos mais antigos). (4) Os cards já gerados sem visual voltam à fila.
+  Calculadoras (professor: *"não só a unidade ... mas essa legenda em si"*): sem nenhuma legenda embaixo do nome.
 - **🐞 PODCASTS DO ALUNO COM "EXCLUIR" (v546 → corrigido no v548) + CALCULADORAS SEM A UNIDADE (2026-11-30).** Professor,
   com print da tela do aluno: *"Esse botão excluir não é para existir no painel do aluno."* Causa: `_mostra.map(podCardHTML)`
   — o map passa o ÍNDICE como 2º argumento, e `podCardHTML(p,adm)` tratava índice 1, 2... como "professor": o 2º e o 3º
