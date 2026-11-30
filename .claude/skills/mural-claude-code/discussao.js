@@ -76,7 +76,7 @@ async function validar(pasta, opts) {
     ok.push({ sid: item.sourceId, markdown: out.markdown, meta, md5: P.md5(out.markdown), fora });
   }
   const sql = ok.length || falhas.length ? sqlGravar(ok, falhas, refazer) : '';
-  P.gravar(path.join(pasta, 'gravar.sql'), sql);
+  P.gravarSql(pasta, sql);
   return { ok: ok.map((x) => x.sid + ' (' + x.markdown.length + ' caracteres; tabelas ' + JSON.stringify(x.meta.tabelas_inseridas) + (x.fora.length ? '; números a conferir: ' + x.fora.join(' ') : '') + ')'),
     falhas: falhas.map((x) => x.sid + ': ' + x.motivo), recusas, sem_resposta: semResposta, sql: sql ? path.join(pasta, 'gravar.sql') : '' };
 }

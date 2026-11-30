@@ -135,6 +135,8 @@ const semDelete = (sql) => !/\bdelete\b/i.test(sql);
     ok('notícias/SQL: guarda de duplicata, jsonb_insert no topo, backup e janela', /jsonb_insert\(p, '\{radar_avisos,0\}', r\.it\)/.test(sql) && /v->>'sourceId' = r\.it->>'sourceId'/.test(sql) && /'noticia'/.test(sql) && sql.indexOf(P.JANELA_RADAR_SQL) > 0);
     ok('notícias/SQL: conferência por md5 do item inteiro', sql.indexOf(P.md5(P.jsonbTexto(it))) > 0);
     ok('notícias/SQL: sem a palavra DELETE', semDelete(sql));
+    const ens = fs.readFileSync(path.join(d, 'ensaio.sql'), 'utf8');
+    ok('ensaio.sql: o mesmo SQL com a conferência como erro proposital (tudo desfeito)', ens.indexOf(sql.slice(0, sql.lastIndexOf('\n-- Conferência'))) === 0 && /raise exception 'ENSAIO \(nada gravado\): %', r;\nend \$ensaio\$;\n$/.test(ens));
   }
 
   // ---- 4. Mural ----------------------------------------------------------------------------------------------------

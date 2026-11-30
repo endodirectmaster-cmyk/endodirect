@@ -180,7 +180,7 @@ async function validar(pasta) {
     patches.push({ sid: it.id, patch: m.patch, md5: P.md5(P.jsonbTexto(m.patch)), chaves: Object.keys(m.patch).join(',') });
   }
   const sql = patches.length || ocultar.length ? sqlGravar(patches, ocultar) : '';
-  P.gravar(path.join(pasta, 'gravar.sql'), sql);
+  P.gravarSql(pasta, sql);
   return { resumos: patches.length, ocultar: ocultar.map((x) => x.sid), recusas, sem_resposta: semResposta, sql: sql ? path.join(pasta, 'gravar.sql') : '' };
 }
 

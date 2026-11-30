@@ -125,6 +125,23 @@ const jb = (o) => q(JSON.stringify(o)) + '::jsonb';
 // radar_avisos dentro destas janelas é recusada pelo próprio SQL (a do radar podia sobrescrever a nossa).
 const JANELA_RADAR_SQL = "((now() at time zone 'utc')::time between '10:20' and '10:50' or (now() at time zone 'utc')::time between '19:50' and '20:20')";
 
+// gravar.sql (o que vale) e ensaio.sql: o MESMO SQL, mas a conferência final vira um erro proposital com o resultado
+// dela na mensagem; a transação inteira é desfeita. Serve para provar o SQL no banco sem gravar (primeira vez, dúvida).
+function gravarSql(pasta, sql) {
+  gravar(path.join(pasta, 'gravar.sql'), sql);
+  if (!sql) { gravar(path.join(pasta, 'ensaio.sql'), ''); return; }
+  const i = sql.lastIndexOf('\n-- Conferência');
+  let ensaio;
+  if (i < 0) ensaio = sql + "do $ensaio$ begin raise exception 'ENSAIO: nada foi gravado'; end $ensaio$;\n";
+  else {
+    const conf = sql.slice(i + 1).split('\n').filter((l) => !/^--/.test(l)).join('\n').trim().replace(/;\s*$/, '');
+    ensaio = sql.slice(0, i + 1) + '-- ENSAIO: a conferência vira erro proposital; nada fica gravado.\n'
+      + 'do $ensaio$ declare r text; begin\n  select string_agg(row_to_json(c)::text, \' | \') into r from (\n' + conf
+      + '\n  ) c;\n  raise exception \'ENSAIO (nada gravado): %\', r;\nend $ensaio$;\n';
+  }
+  gravar(path.join(pasta, 'ensaio.sql'), ensaio);
+}
+
 // ---------------------------------------------------------------------------------------------------------------------
 // Regras de escrita do professor (as mesmas de normCardV2/temVetada) aplicadas a todo texto que a ferramenta grava.
 // ---------------------------------------------------------------------------------------------------------------------
@@ -152,6 +169,6 @@ function jsonDaResposta(txt) {
 }
 
 module.exports = {
-  RAIZ, lib, garantirProxy, dormir, comIA, capturarPedido, lerJsonSql, lerJson, lerRespostas, gravar, slug, entidades,
+  RAIZ, lib, garantirProxy, dormir, comIA, capturarPedido, lerJsonSql, lerJson, lerRespostas, gravar, gravarSql, slug, entidades,
   q, jb, jsonbTexto, md5, JANELA_RADAR_SQL, textos, vetadaEm, jsonDaResposta
 };

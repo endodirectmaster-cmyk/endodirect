@@ -29,7 +29,8 @@ caracteres. A ferramenta gera o `.sql` com backup, guarda e conferência por md5
 - SQL gerado (`gravar.sql`): rode o arquivo INTEIRO numa única chamada do `execute_sql`. Cada chamada é uma transação
   (testado: erro no meio desfaz tudo); o último `select` é a conferência, e é o que o conector mostra. Não edite o SQL à
   mão: corrija a resposta e rode `validar` de novo. O conector recusa a palavra DELETE (as ferramentas usam `jsonb_set`,
-  `jsonb_insert` e `||`).
+  `jsonb_insert` e `||`). Junto sai `ensaio.sql`: o mesmo SQL, mas a conferência vira um erro proposital ("ENSAIO (nada
+  gravado): …") e a transação é desfeita. Use na primeira rodada ou na dúvida; depois rode o `gravar.sql`.
 - Backup: toda gravação guarda antes o estado anterior de cada item em `endodirect_tarefa_cc_bkp` (etapa, chave, antes,
   md5_antes, motivo; `antes` nulo = não existia). A tabela existe desde 30/11; se sumir, recrie com
   `supabase/tarefa-claude-code-bkp.sql`. Nunca regrave o payload inteiro de fora: o radar_avisos é alterado item a item,

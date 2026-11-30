@@ -118,7 +118,7 @@ async function validar(pasta, opts) {
       md5_card: P.md5(P.jsonbTexto(out.card)), md5_pagina: P.md5(P.jsonbTexto(out.pagina)), numeros_fora: out.meta.numeros_fora || [] });
   }
   const sql = ok.length || falhas.length ? sqlGravar(ok, falhas) : '';
-  P.gravar(path.join(pasta, 'gravar.sql'), sql);
+  P.gravarSql(pasta, sql);
   return { ok: ok.map((x) => x.sid + ' (' + x.base + (x.numeros_fora.length ? '; números a conferir: ' + x.numeros_fora.join(' ') : '') + ')'),
     falhas: falhas.map((x) => x.sid + ': ' + x.meta.motivo), recusas, sem_resposta: semResposta, sql: sql ? path.join(pasta, 'gravar.sql') : '' };
 }

@@ -84,7 +84,7 @@ async function validar(pasta) {
     itens.push(item);
   }
   const sql = itens.length ? sqlGravar(itens) : '';
-  P.gravar(path.join(pasta, 'gravar.sql'), sql);
+  P.gravarSql(pasta, sql);
   return { inserir: itens.map((x) => x.sourceId + (x.pushPendente ? ' (push pendente)' : '')), descartadas, recusas, sem_resposta: semResposta, sql: sql ? path.join(pasta, 'gravar.sql') : '' };
 }
 

@@ -8,6 +8,17 @@ atualizado: 2026-11-30
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **🤖 ROTINA DIÁRIA DO CLAUDE CODE PARA RADAR, NOTÍCIAS, MURAL E DISCUSSÕES (2026-11-30).** Skill
+  `.claude/skills/mural-claude-code/SKILL.md` com as ferramentas `radar.js`, `noticias.js`, `artigo.js`, `discussao.js`
+  (+ `ponte.js`): o Claude Code escreve o texto e a ferramenta o entrega às próprias funções do servidor (`buildMuralItem`,
+  `classifyNews`/`buildBreakingItem`, `gerarArtigo`, `gerarDiscussao`) no lugar da resposta da API, com fetch simulado que
+  recusa rede; gera o SQL com backup por item em `endodirect_tarefa_cc_bkp` (tabela nova, RLS sem política;
+  `supabase/tarefa-claude-code-bkp.sql`), guarda e conferência por md5 (`jsonb::text` reproduzido em JS). No radar_avisos,
+  `jsonb_set`/`jsonb_insert` por item dentro de um `DO` com o payload `FOR UPDATE`; recusa entre 10:20–10:50 e
+  19:50–20:20 UTC (janelas do radar). Teste `scripts/test-tarefa-claude-code.js` no CI. Correções no lib achadas no
+  caminho: `parseSecoes` só lia `<body>` sem atributo (JATS da Wiley → 11 discussões da fila sem texto desde outubro) e
+  `conferirNumeros` lia "8·7" (Lancet) e "5&#xb7;9" (entidade crua do PubMed) como outros números (10 dos 24 esgotados
+  do Mural). Rede: `news.google.com` e `investor.lilly.com` recusados pelo proxy deste ambiente (as notícias só veem a FDA).
 - **🔌 MURAL, DISCUSSÕES, RADAR E NOTÍCIAS SEM A API (2026-11-30, v555).** Escolha do professor: essas quatro passam para a
   tarefa diária do Claude Code; Chat IA/Resumidor (api/ai.js) ficam na API. Constantes `ARTIGO_PELA_API`,
   `DISCUSSAO_PELA_API` (api/admin/refresh-radar.js), `RADAR_PELA_API` (lib/radar.js: chave vazia só para buildMuralItem,
