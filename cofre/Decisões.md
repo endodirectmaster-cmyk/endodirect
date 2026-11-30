@@ -37,6 +37,10 @@ Log de decisões de produto e técnicas (mais recentes no topo).
   Na rodada seguinte, 2 passaram a ler mas deram `campos_faltando: conclusao`: a chave esquecida era de um objeto do
   MEIO (ex.: `resultados`), e as seções seguintes ficaram dentro dele. `normalizar` agora sobe (`icarSecoes`) cada
   seção da página que faltar e estiver um nível abaixo (e aceita `pagina` dentro de `card`).
+  Resultado: 6 dos 10 com infográfico; 3 caem na conferência de números (`numeros_fora_do_texto`, de propósito). O
+  da Imunossupressão quebrava no MEIO (posição 3.256 de 9.074, "…como evidên"): o começo da 1ª tentativa, cortado,
+  emendado na resposta do modelo de reserva. `lerResposta` (lib/modelos-ia.js) passa a devolver também `posFallback`
+  (só o texto depois do último bloco de fallback), e o Mural tenta esse texto quando o inteiro não fecha.
 - **📰 MURAL: BREAKING NEWS SÓ NA FAIXA DO TOPO + LISTA DOS FILTROS COM FONTE MENOR (2026-11-30, v550).**
   Professor (print do Mural): *"Os cards de Breaking News não precisam aparecer juntamente com os outros tipos [...]
   Deve aparecer, no caso o mais recente, apenas nessa parte superior [...] a não ser que o aluno filtre para buscar os
