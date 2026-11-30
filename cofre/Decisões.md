@@ -8,6 +8,16 @@ atualizado: 2026-11-30
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **🔢 DASHBOARD "0 DE 4.001" NO F5 (2026-11-30, v545).** Professor (prints): *"Quando aperto F5, ora aparece 0
+  questões, ora aparece 4001"*; certo (3.756) só no 4º F5. Causa nos logs: as 8 páginas de
+  `endodirect_member_provas_pagina` iam juntas e cada uma refaz no banco a lista inteira do aluno (lê o payload de
+  ~9,7 MB, filtra ~4 mil questões, md5 da lista) — juntas passavam dos 8 s do `authenticated` (500, `57014 canceling
+  statement due to statement timeout`; 8 de 9 caíram às 14:12 UTC). `erroDeRede` não repetia 57014, a carga das
+  questões falhava, a conta terminava e o card fazia `0 de 4.001`. Conserto: (1) no máximo **3 páginas ao mesmo
+  tempo** (`PROVAS_PARALELO`); (2) `57014` conta como falha passageira (3 tentativas); (3) sem as questões em mãos o
+  card mostra só o total, nunca "0 de"; (4) a última conta de cópias do TEEM do aluno fica no aparelho
+  (`acv_copias_teem`, por uid), para o card não pular de 4.001 para 3.756. Se voltar a cair: a solução de fundo é o
+  servidor não recalcular a lista inteira por página (cache da lista por perfil de acesso).
 - **🎧 PODCASTS EM CARDS LADO A LADO + 📰 MURAL COM FILTROS EM CAIXA NO COMPUTADOR (2026-11-30, v544; professor
   aprovou a prévia: *"Ficou ótimo, apenas com relação aos podcasts na tela do computador, aparecer menos episódios por
   página, para que a página não fique muito poluída"* → 6 por página).** Podcasts (proposta A; professor: *"achei melhor esse do modelo um ao lado do outro no

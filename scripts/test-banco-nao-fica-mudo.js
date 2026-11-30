@@ -66,7 +66,7 @@ function caixa(extra) {
   }, extra || {});
   vm.createContext(c);
   vm.runInContext([
-    'var conteudoErro=false;var conteudoEmVoo=null;var provasErro=false;var provasEmVoo=null;var sessaoEncerrada=false;',
+    'var conteudoErro=false;var conteudoEmVoo=null;var provasErro=false;var PROVAS_PARALELO=3;var provasEmVoo=null;var sessaoEncerrada=false;',
     'var ACESSOS_GUARDADOS_MS=' + (html.match(/var ACESSOS_GUARDADOS_MS=([^;]+);/) || [, '0'])[1] + ';',
     corpo('esc'), corpo('ldHTML'), corpo('erroDeRede'),
     corpo('contaAtual'), corpo('mesmaContaQue'), corpo('conteudoEmVooDesta'),
@@ -264,6 +264,31 @@ process.on('exit', (code) => {
     const srv = servidorDePaginas(banco(1200), { erro: { 0: { message: 'Could not find the function', code: 'PGRST202' } } });
     await vm.runInContext('carregarProvas(client)', Object.assign(c, { client: srv }));
     ok(srv.porPagina[0] === 1 && c.provasErro === true, 'questões: erro com código (função ausente) NÃO repete e marca provasErro');
+  }
+  // F5 do professor (30/11/2026): 8 páginas de uma vez passavam dos 8 s no banco ("statement timeout", código
+  // 57014, erro 500) e o Dashboard mostrava "0 de 4.001". No máximo 3 páginas ao mesmo tempo, e o tempo-limite
+  // conta como falha passageira (repete), como a rede.
+  {
+    const c = caixa();
+    const lista = banco(4001);
+    let noAr = 0, pico = 0, caiuTempo = 0;
+    const st = { porPagina: {} };
+    c.client = {
+      rpc(nome, args) {
+        const pg = args.p_pagina; st.porPagina[pg] = (st.porPagina[pg] || 0) + 1;
+        noAr++; pico = Math.max(pico, noAr);
+        return new Promise((r) => setImmediate(() => {
+          noAr--;
+          if (pg === 4 && st.porPagina[pg] === 1) { caiuTempo++; return r({ data: null, error: { message: 'canceling statement due to statement timeout', code: '57014' } }); }
+          r({ data: { versao: 'v1', total: lista.length, por_pagina: 500, paginas: 9, pagina: pg, itens: lista.slice(pg * 500, (pg + 1) * 500) }, error: null });
+        }));
+      },
+    };
+    await vm.runInContext('carregarProvas(client)', c);
+    ok(pico <= 3, 'questões: no máximo 3 páginas ao mesmo tempo (foram ' + pico + ')');
+    ok(c.provasDB.length === 4001 && c.provasDB[0].code === 'ED-1' && c.provasDB[4000].code === 'ED-4001' && c.provasErro === false, 'questões: 9 páginas juntadas na ordem, com 3 de cada vez');
+    ok(caiuTempo === 1 && st.porPagina[4] === 2, '🧨 tempo-limite do banco (57014) repete a página em vez de deixar o banco vazio');
+    ok(vm.runInContext("erroDeRede({code:'57014'})&&!erroDeRede({code:'PGRST202'})&&erroDeRede({code:'503'})", c), 'erroDeRede: 57014 e 5xx repetem; erro de função ausente não');
   }
   {
     const c = caixa();
