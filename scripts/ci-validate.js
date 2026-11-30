@@ -92,6 +92,18 @@ try {
   fail('regressão da discussão automática falhou (verifique lib/discussao-auto.js + lib/discussao.js):\n' + out);
 }
 
+// 6b. Formato novo do Mural (lib/mural-artigo.js, 30/11/2026): card-infográfico + página do
+//     artigo. Números conferidos com o texto do artigo, linguagem do professor ("mimetizar",
+//     sem frase de efeito, sem modelo estatístico), JSON limpo e a porta estreita do aluno
+//     (só a ação sob demanda) no endpoint do professor.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-mural-artigo.js')], { stdio: 'pipe' });
+  ok('regressão formato novo do Mural: números conferidos, linguagem, JSON limpo, porta do aluno');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão do formato novo do Mural falhou (verifique lib/mural-artigo.js + api/admin/refresh-radar.js):\n' + out);
+}
+
 // 7. Renderização do corpo do card do Mural: régua horizontal (`---`, usada pela
 //    discussão completa entre seções) sem quebrar tabela nem lista.
 try {

@@ -14,7 +14,8 @@ const { sendTestNewsletter, loadPayload, serviceKey: newsletterServiceKey, curre
 const { pushQotd } = require('../../lib/push-qotd');
 const { gerarDiscussao } = require('../../lib/discussao');
 const { selecionar } = require('../../lib/discussao-auto');
-const { dispararCadeia } = require('../../lib/discussao-kick');
+const { dispararCadeia, dispararArtigos } = require('../../lib/discussao-kick');
+const muralArtigo = require('../../lib/mural-artigo');
 const { pmcIdFromLink } = require('../../lib/fulltext');
 const push = require('../../lib/push');
 const { processarAlertasAparelho } = require('../../lib/aparelho-alerta');
@@ -92,7 +93,14 @@ module.exports = async function handler(req, res) {
     const user = await userFromToken(token);
     const email = user && String(user.email || '').toLowerCase();
     if (!email) return json(res, 401, { ok: false, error: 'Sessao invalida.' });
-    if (!(await isAdminEmail(email))) return json(res, 403, { ok: false, error: 'Apenas administradores podem usar este recurso.' });
+    if (!(await isAdminEmail(email))) {
+      // O aluno chega a UMA ação só: pedir a página de um artigo mais antigo do Mural (formato
+      // novo, 30/11/2026). Gera em segundo plano, com teto por hora; ver artigoSobDemanda.
+      let corpoAluno = {};
+      try { corpoAluno = JSON.parse((await readRawBody(req)).toString('utf8') || '{}'); } catch (e) { corpoAluno = {}; }
+      if (corpoAluno && corpoAluno.action === 'artigo_sob_demanda') return artigoSobDemanda(res, corpoAluno);
+      return json(res, 403, { ok: false, error: 'Apenas administradores podem usar este recurso.' });
+    }
   }
 
   // Corpo opcional. { action: 'push', title, body, url } → dispara a notificação
@@ -173,6 +181,53 @@ module.exports = async function handler(req, res) {
   // { action: 'discussao_fila' } → só a LISTA de quem falta, sem gerar nada.
   // É barata (lê o estado e a tabela) e cabe folgado no teto de execução; quem
   // gera é o cliente, chamando `discussao` uma vez por artigo.
+  // ---- FORMATO NOVO DO MURAL (card + página do artigo, 30/11/2026; lib/mural-artigo.js) ----
+  // { action: 'artigo_cadeia' } → partida: pega até LOTE_ARTIGOS da fila dos 30 dias, dispara as
+  // folhas de uma vez (leque, como as discussões) e gera a sua. Com `sourceId`, é uma folha.
+  if (payload && payload.action === 'artigo_cadeia') {
+    try {
+      const folha = String(payload.sourceId || '').trim();
+      const origem = payload.origem === 'sob_demanda' ? 'sob_demanda' : 'fila';
+      let alvo = folha;
+      let disparados = 0;
+      if (!folha) {
+        const ids = (await muralArtigo.filaDeArtigos(LOTE_ARTIGOS, 30)).slice(0, LOTE_ARTIGOS);
+        if (!ids.length) return json(res, 200, { ok: true, fim: true, geradas: 0 });
+        alvo = ids[0];
+        const resto = ids.slice(1);
+        if (resto.length) await Promise.all(resto.map((id) => dispararArtigos({ sourceId: id })));
+        disparados = resto.length;
+      }
+      const out = await muralArtigo.gerarEGravar(alvo, { origem });
+      return json(res, 200, Object.assign({ disparados }, out));
+    } catch (error) {
+      console.error('[refresh-radar:artigo_cadeia] erro:', (error && error.stack) || error);
+      return json(res, 500, { ok: false, error: (error && error.message) || 'Falha na cadeia de artigos.' });
+    }
+  }
+  // { action: 'artigo', sourceId, refazer } → o professor gera (ou refaz) a página de UM artigo,
+  // esperando a resposta (~1 min).
+  if (payload && payload.action === 'artigo') {
+    const sourceId = String(payload.sourceId || '').trim();
+    if (!sourceId) return json(res, 400, { ok: false, error: 'sourceId ausente.' });
+    try {
+      const out = await muralArtigo.gerarEGravar(sourceId, { origem: 'professor', refazer: !!payload.refazer });
+      return json(res, out.ok ? 200 : 422, out);
+    } catch (error) {
+      console.error('[refresh-radar:artigo] erro:', (error && error.stack) || error);
+      return json(res, 500, { ok: false, error: (error && error.message) || 'Falha ao gerar a pagina do artigo.' });
+    }
+  }
+  // { action: 'artigo_fila' } → quantos faltam nos 30 dias (barato, sem IA).
+  if (payload && payload.action === 'artigo_fila') {
+    try {
+      const fila = await muralArtigo.filaDeArtigos(500, 30);
+      return json(res, 200, { ok: true, faltam: fila.length, proximos: fila.slice(0, 10) });
+    } catch (error) {
+      return json(res, 500, { ok: false, error: (error && error.message) || 'Falha ao ler a fila.' });
+    }
+  }
+
   if (payload && payload.action === 'discussao_fila') {
     try {
       const fila = await filaDeDiscussoes();
@@ -253,6 +308,35 @@ module.exports = async function handler(req, res) {
     return json(res, 500, { ok: false, error: (error && error.message) || 'Falha ao atualizar o radar.' });
   }
 };
+
+// Formato novo do Mural: quantos artigos uma partida põe na cadeia (cada um com a sua
+// invocação de até 120 s). 8 gerações simultâneas cabem no plano e no limite de taxa da IA.
+const LOTE_ARTIGOS = 8;
+// Teto de páginas geradas sob demanda (artigos com mais de 30 dias) por hora, para todos os
+// alunos juntos: cada uma é uma chamada de IA; sem teto, um laço no cliente viraria custo.
+const TETO_SOB_DEMANDA_HORA = 40;
+
+// O aluno abriu um artigo mais antigo, que ainda não tem a página no formato novo.
+// Responde na hora; a geração corre numa invocação própria (dispararArtigos), e o cliente
+// consulta a RPC endodirect_mural_artigo até a página aparecer.
+async function artigoSobDemanda(res, corpo) {
+  try {
+    const sourceId = String((corpo && corpo.sourceId) || '').trim();
+    if (!/^[A-Za-z0-9:._\-]{3,80}$/.test(sourceId)) return json(res, 400, { ok: false, motivo: 'id_invalido' });
+    const item = await muralArtigo.itemDoRadar(sourceId);
+    if (!item || typeof item !== 'object') return json(res, 404, { ok: false, motivo: 'nao_encontrado' });
+    const temTexto = /^\d+$/.test(String(item.pmid || '')) || /pmc/i.test(String(item.link || ''));
+    if (!temTexto || ['Comunicado', 'Breaking News', 'Discussão Clínica'].indexOf(String(item.tipo || '')) >= 0) {
+      return json(res, 200, { ok: false, motivo: 'sem_texto' });
+    }
+    if ((await muralArtigo.sobDemandaNaHora()) >= TETO_SOB_DEMANDA_HORA) return json(res, 200, { ok: false, motivo: 'limite' });
+    const disparou = await dispararArtigos({ sourceId, origem: 'sob_demanda' });
+    return json(res, 200, { ok: !!disparou, iniciado: !!disparou });
+  } catch (error) {
+    console.error('[refresh-radar:artigo_sob_demanda] erro:', (error && error.stack) || error);
+    return json(res, 500, { ok: false, motivo: 'erro' });
+  }
+}
 
 // Quantos artigos uma partida põe na cadeia. Como cada elo dispara o seguinte
 // ANTES de gerar, os do lote sobem quase juntos — daí o teto: 6 gerações

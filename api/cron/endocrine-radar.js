@@ -11,7 +11,7 @@ const { sendLembreteEnquete } = require('../../lib/enquete-lembrete');
 // Dá a partida na cadeia de discussões: uma requisição ao próprio backend, que
 // gera um artigo por invocação e chama a próxima. Não espera a resposta — o que
 // importa é a primeira invocação ter começado.
-const { dispararCadeia } = require('../../lib/discussao-kick');
+const { dispararCadeia, dispararArtigos } = require('../../lib/discussao-kick');
 const { sendAlert, alertarFeedsMudos } = require('../../lib/alert');
 
 function json(res, status, body) {
@@ -145,7 +145,11 @@ module.exports = async function handler(req, res) {
     let discussoes = { partida: false };
     try { discussoes = { partida: await dispararCadeia() }; }
     catch (e) { console.error('[cron-radar] cadeia discussoes erro:', (e && e.stack) || e); discussoes = { partida: false }; }
-    return json(res, 200, { ok: true, ...result, qotd, newsletter, podcasts, trialEmails, novidades, reengajamento, aovivo, enqueteLembrete, igStory, discussoes });
+    // Formato novo do Mural (card + página do artigo, 30/11/2026): mesma partida, outra cadeia.
+    let artigos = { partida: false };
+    try { artigos = { partida: await dispararArtigos() }; }
+    catch (e) { console.error('[cron-radar] cadeia artigos erro:', (e && e.stack) || e); }
+    return json(res, 200, { ok: true, ...result, qotd, newsletter, podcasts, trialEmails, novidades, reengajamento, aovivo, enqueteLembrete, igStory, discussoes, artigos });
   } catch (error) {
     console.error('[cron-radar] erro:', (error && error.stack) || error);
     try { await sendAlert('Radar diário falhou', ['O cron endocrine-radar lançou erro e NÃO atualizou o mural hoje.', 'Erro: ' + ((error && error.message) || error)]); } catch (_) {}
