@@ -443,19 +443,29 @@ html[data-theme="light"] #login-screen{box-shadow:inset 0 env(safe-area-inset-to
    largo cabem 4 ou 5 cartões por linha, em vez de 3 cartões esticados com uma
    linha de texto cada; a altura é igual na linha (stretch) e o rodapé do cartão
    fica alinhado embaixo (margin-top:auto). */
-.calc-area-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:12px;align-items:stretch}
-.calc-area-grid .calc-card{display:flex;flex-direction:column;gap:.3rem;padding:.8rem .9rem .7rem;min-height:5.4rem;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
-.calc-area-grid .calc-card:hover,.calc-area-grid .calc-card:focus-visible{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.22);outline:none}
-.calc-area-grid .calc-card:focus-visible{box-shadow:0 0 0 2px var(--blue),0 10px 26px rgba(0,0,0,.22)}
-.calc-card-nm{font-size:.86rem;font-weight:700;color:var(--tx);line-height:1.3}
-.calc-card-ft{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding-top:.45rem}
-.calc-unit{font-size:.6rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--t3);background:var(--s3,rgba(127,127,127,.12));border-radius:999px;padding:.12rem .5rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:72%}
+/* CARTÃO NOVO (30/11/2026; professor, print da grade: "Melhore o layout aqui da calculadora. Deixe ele mais
+   organizado e mais moderno"). No formato das grades de Resumos e Diretrizes: ícone num quadrado com a cor da
+   área (classe tag-sub-* de muralSubMeta, a mesma do Mural), nome em até 2 linhas, unidade do resultado embaixo
+   e uma seta; sem a faixa colorida grossa à esquerda. 4 colunas no computador, 3, 2 e 1 conforme a largura. */
+.calc-area-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem;align-items:stretch}
+@media(max-width:1280px){.calc-area-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:980px){.calc-area-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc-area-grid .calc-card{display:grid;grid-template-columns:2.6rem minmax(0,1fr) auto;align-items:center;column-gap:.8rem;margin:0;padding:.85rem .85rem .85rem .9rem;min-height:4.7rem;border:1px solid var(--bd);border-radius:14px;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.calc-area-grid .calc-card:hover,.calc-area-grid .calc-card:focus-visible{transform:translateY(-2px);border-color:var(--blue);box-shadow:0 10px 26px rgba(0,0,0,.18);outline:none}
+.calc-area-grid .calc-card:focus-visible{box-shadow:0 0 0 2px var(--blue),0 10px 26px rgba(0,0,0,.18)}
+.calc-ico{width:2.6rem;height:2.6rem;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.calc-ico svg{width:1.3rem;height:1.3rem}
+.calc-txt{display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;min-width:0}
+.calc-card-nm{font-size:.86rem;font-weight:700;color:var(--tx);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-wrap:balance}
+.calc-card-ft{display:flex;align-items:center;min-width:0;max-width:100%}
+.calc-unit{font-size:.6rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--t3);background:var(--s3,rgba(127,127,127,.12));border-radius:999px;padding:.12rem .5rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .calc-unit.calc-ext{color:var(--blue2)}
 .calc-embed{margin:.7rem 0 0;border:1px solid var(--bd);border-radius:12px;overflow:hidden;background:#fff}
 .calc-embed iframe{display:block;width:100%;height:min(1150px,calc(100vh - 140px));min-height:620px;border:0}
 .calc-piloto{align-self:flex-start;font-size:.6rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gold,#b7791f);border:1px solid currentColor;border-radius:999px;padding:.08rem .45rem;line-height:1.4}
-.calc-go{font-size:.68rem;font-weight:700;color:var(--blue2);opacity:.7;white-space:nowrap}
-.calc-card:hover .calc-go,.calc-card:focus-visible .calc-go{opacity:1}
+.calc-go{display:inline-flex;color:var(--t3);transition:transform .15s ease,color .15s ease}
+.calc-go svg{width:1rem;height:1rem}
+.calc-card:hover .calc-go,.calc-card:focus-visible .calc-go{color:var(--blue2);transform:translateX(2px)}
 /* Busca por nome, ao lado das abas de área. */
 .calc-busca{flex:0 1 17rem;min-width:11rem;position:relative;display:block}
 /* `input[type=search]` no seletor: a regra global de inputs (mais abaixo) tem a mesma
@@ -465,7 +475,7 @@ html[data-theme="light"] #login-screen{box-shadow:inset 0 env(safe-area-inset-to
 .calc-busca svg{position:absolute;left:.75rem;top:50%;transform:translateY(-50%);width:.9rem;height:.9rem;color:var(--t3);pointer-events:none}
 .calc-oculto{display:none!important}
 .calc-vazio{grid-column:1/-1;padding:1.2rem;text-align:center;color:var(--t3);font-size:.8rem;border:1px dashed var(--bd2);border-radius:var(--r)}
-@media (prefers-reduced-motion:reduce){.calc-area-grid .calc-card{transition:none}.calc-area-grid .calc-card:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.calc-area-grid .calc-card,.calc-go{transition:none}.calc-area-grid .calc-card:hover,.calc-card:hover .calc-go{transform:none}}
 /* ⚠️ `min-width:0` é o que impede a faixa de abas de ESTOURAR A PÁGINA no
    celular. Em telas estreitas o .pill-tab-row vira nowrap + overflow-x:auto;
    como item de grade, o padrão `min-width:auto` faz o item se recusar a encolher
@@ -536,11 +546,6 @@ html[data-theme="light"] #login-screen{box-shadow:inset 0 env(safe-area-inset-to
 .dav-mais{margin-top:.6rem;background:none;border:0;color:var(--blue);font-family:var(--font);font-size:.76rem;font-weight:600;cursor:pointer;padding:.2rem 0}
 @media (max-width:520px){.dav-item{grid-template-columns:auto minmax(0,1fr)}.dav-abrir{grid-column:2;justify-self:start;margin-top:.45rem}}
 .filtro-linha{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.6rem;margin:.2rem 0 .9rem}
-/* A cor do card vem das classes `mural-card-*`, que só definem
-   `border-left-color` — por isso a borda em si é declarada aqui. Card de área
-   sem cor mapeada fica com a borda neutra, e não sem borda: alinhamento
-   diferente entre os grupos seria pior que a falta de cor. */
-.calc-card{border-left:3px solid var(--bd2)}
 /* O ponto herda a cor de fundo da classe `tag-sub-*` da subespecialidade. */
 .sph-pt{cursor:pointer;outline:none}
 .sph-pt .sph-tip{opacity:0;pointer-events:none;transition:opacity .12s}
@@ -2338,16 +2343,13 @@ html[data-theme="light"] .adm-toc-it.on{color:#2f5fc4}
   .g3.contadores{grid-template-columns:repeat(3,1fr);gap:8px}
   .g4.contadores{grid-template-columns:repeat(2,1fr);gap:8px}
   .contadores .card{padding:.7rem .35rem}
-  /* CALCULADORAS COMPACTAS (proposta 15): nome e unidade numa linha; o cartão inteiro abre (sai o "Abrir →"). */
+  /* CALCULADORAS COMPACTAS (proposta 15; cartão novo de 30/11/2026): uma linha por calculadora, com ícone
+     menor, nome e unidade um embaixo do outro e a seta; o cartão inteiro abre. */
   .calc-area-grid{gap:8px}
-  .calc-area-grid .calc-card{flex-direction:row;flex-wrap:wrap;align-items:center;gap:.3rem .6rem;padding:.7rem .85rem}
-  .calc-area-grid .calc-card{flex-wrap:nowrap}
-  .calc-area-grid .calc-card .calc-card-nm{flex:1 1 0;min-width:0}
-  .calc-area-grid .calc-card .calc-card-ft{margin-top:0;padding-top:0;flex:0 1 auto;min-width:0;max-width:46%;justify-content:flex-end}
-  .calc-area-grid .calc-card .calc-unit{max-width:100%}
-  .calc-area-grid .calc-card .calc-go{display:none}
-  .calc-area-grid .calc-card:has(.calc-piloto){flex-wrap:wrap}
-  .calc-area-grid .calc-card .calc-piloto{order:3}
+  .calc-area-grid .calc-card{grid-template-columns:2.2rem minmax(0,1fr) auto;column-gap:.7rem;padding:.65rem .75rem;min-height:0;border-radius:12px}
+  .calc-area-grid .calc-card .calc-ico{width:2.2rem;height:2.2rem;border-radius:10px}
+  .calc-area-grid .calc-card .calc-ico svg{width:1.1rem;height:1.1rem}
+  .calc-area-grid .calc-card .calc-txt{gap:.25rem}
 }
 /* ESCOLHAS COMO BOTÕES GRANDES (proposta 14 da revisão de formatação, 17/11/2026): Fonte do Simulado, Modo de
    resposta do OSCE e Horário do Cronograma eram bolinhas de rádio pequenas, difíceis de tocar. Viram botões lado a
@@ -18418,13 +18420,19 @@ function calcAplicarBusca(el){
 // Sem a linha de descrição desde 31/10/2026, a pedido do professor ("Retirar
 // esses subtítulos de cada calculadora"): o cartão fica com nome, unidade e
 // "Abrir". A descrição continua no texto de busca ("fibrose" ainda acha o FIB-4).
+// Cartão novo (30/11/2026): ícone com a cor da área, nome, unidade e seta (ver o CSS "CARTÃO NOVO").
+var CALC_ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15v2.5M8.5 18.5h.01M12 18.5h.01"/></svg>';
+var CALC_ICO_EXT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg>';
+var CALC_ICO_SETA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
 function calcCardHTML(c,meta){
   var rodape=c.external?'<span class="calc-unit calc-ext">'+esc(c.rotuloExt||'Ferramenta oficial')+' ↗</span>'
-    :(c.unit?'<span class="calc-unit" title="Resultado em '+esc(c.unit)+'">'+esc(c.unit)+'</span>':'<span></span>');
-  return '<div class="card calc-card'+meta.card+'" data-calc="'+c.id+'" role="button" tabindex="0" data-busca="'+esc(calcNormaliza(c.name+' '+c.desc+' '+(c.area||'')))+'">'
-    +'<div class="calc-card-nm">'+esc(c.name)+'</div>'
-    +(c.soProfessor?'<span class="calc-piloto">Piloto · só professores</span>':'')
-    +'<div class="calc-card-ft">'+rodape+'<span class="calc-go">Abrir →</span></div></div>';
+    :(c.unit?'<span class="calc-unit" title="Resultado em '+esc(c.unit)+'">'+esc(c.unit)+'</span>':'');
+  return '<div class="card calc-card" data-calc="'+c.id+'" role="button" tabindex="0" data-busca="'+esc(calcNormaliza(c.name+' '+c.desc+' '+(c.area||'')))+'">'
+    +'<span class="calc-ico '+meta.tag+'" aria-hidden="true">'+(c.external?CALC_ICO_EXT:CALC_ICO)+'</span>'
+    +'<span class="calc-txt"><span class="calc-card-nm">'+esc(c.name)+'</span>'
+      +(c.soProfessor?'<span class="calc-piloto">Piloto · só professores</span>':'')
+      +(rodape?'<span class="calc-card-ft">'+rodape+'</span>':'')+'</span>'
+    +'<span class="calc-go" aria-hidden="true">'+CALC_ICO_SETA+'</span></div>';
 }
 function renderCalcGrid(){
   var el=calcEl('#calc-grid');if(!el)return;

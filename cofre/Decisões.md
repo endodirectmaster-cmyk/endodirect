@@ -8,6 +8,25 @@ atualizado: 2026-11-30
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **🧮 CALCULADORAS COM CARTÃO NOVO (2026-11-30, v541; professor, print da grade: *"Melhore o layout aqui da
+  calculadora. Deixe ele mais organizado e mais moderno"*).** No formato das grades novas (Resumos, Diretrizes):
+  ícone num quadrado com a cor da área (classe `tag-sub-*` de `muralSubMeta`, a mesma do Mural), nome em até 2 linhas,
+  unidade do resultado embaixo e seta à direita; sai a faixa colorida grossa da esquerda e o "Abrir →". Ferramenta
+  externa com ícone de link e a marca "Ferramenta oficial ↗". 4 colunas no computador (3 abaixo de 1280 px, 2 abaixo
+  de 980 px); no celular, uma linha compacta por calculadora. Vale para o aluno e o painel do professor (mesma grade).
+  Testes `test-calc-grade`, `test-contadores-calc-qotd` e `test-painel-professor` atualizados.
+- **📋 VARREDURA MENSAL DE DIRETRIZES NOVAS NO PUBMED, COM INSERÇÃO AUTOMÁTICA (2026-11-30; professor: *"Deixe
+  programado uma automação para fazer uma varredura se há alguma diretriz nova uma vez por mês no PubMed [...]
+  Automaticamente já fazer a inserção da nova na nossa plataforma"*).** Tarefa agendada todo dia 1º, 22h43 de
+  Brasília, nesta sessão, seguindo a skill `.claude/skills/diretriz-nova-pubmed/SKILL.md`: três buscas no PubMed
+  (título nas revistas da área, tipo de publicação e nome da sociedade, por data de entrada), triagem por sociedade
+  reconhecida e pelas 14 subespecialidades, conferência com o que a plataforma já tem (nova × atualização do mesmo
+  tema × já temos), texto completo obrigatório (PMC, editora em acesso aberto ou Drive; sem ele, pede o PDF),
+  redator e revisor independente no formato do piloto aprovado em 24/10 (todas as recomendações, "∣" no lugar de
+  "|", 25 pts, 25 flashcards, mapa, fluxogramas), gravação pela `gravar-diretriz` com backup e guarda. Até 3 por
+  mês. A inserção na aba Diretrizes é automática, como ele pediu; a atualização substitui o item do mesmo tema (o
+  anterior fica no backup). Continua pedindo o "pode": núcleo `CLINICAL_GUIDELINES`, Banco, Resumos e Mural.
+  Registro em [[Diretrizes novas (varredura mensal)]].
 - **✨ MURAL: "GERAR TEXTO COM IA" TAMBÉM AO EDITAR O CARD (2026-11-30, v540; professor, editando um comunicado do
   radar sobre a semaglutida sintética: *"Quando cliquei para editar, não apareceu a opção de jogar o link da url e
   gerar texto por IA"*).** Só o "Novo aviso" tinha. O editor do card (`muralInlineEditHTML`) ganhou, logo acima do
