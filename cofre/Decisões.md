@@ -8,6 +8,19 @@ atualizado: 2026-11-30
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **🧑‍🏫 PAINEL DO PROFESSOR, 2ª LEVA NO FORMATO NOVO: ESTUDANTES, ENQUETE, PODCASTS, CURSOS, MAPAS E MURAL (2026-11-30,
+  v537; professor, com prints: *"Melhorar layout, deixar mais bonito, moderno e funcional"*).** Helpers `admCabHTML`
+  (cabeçalho com caminho), `admKpiHTML` (número com ícone) e `admQuandoTxt` ("hoje", "ontem", "há N dias").
+  Estudantes: busca e Atualizar no topo, 4 números, abas que filtram (todos, assinantes, degustação, sem 1º acesso,
+  cortesia), 25 por página, nome e e-mail juntos; os alertas continuam NO FIM (pedido de 24/08), agora em 3 cartões
+  ("Pagantes que nunca estudaram", "Estudaram uma vez e sumiram", "Possível conta compartilhada") com "Ver nomes" que abre
+  o bloco antigo logo abaixo (`admEstVer`), e a conta de revisão das lojas recolhida. Enquete: números com ícone, ranking
+  numerado (ordem pelo voto Gold), aulas já gravadas na EMC por subespecialidade, "O que gravar a seguir" (mais pedidos sem
+  aula) e sugestões livres ao lado; botão Atualizar. Podcasts: números, busca por título/número, "Só os sem
+  subespecialidade", tabela de 25 por página; ▶ abre o episódio na linha e só então monta o player; "Dislipidemia" aparece
+  como Lípides (`rotuloSubesp`; o valor gravado continua o mesmo). Cursos: botões Catálogo/Importar no topo, números,
+  cartões com pacote, ativo, aulas/módulos e capítulos/resumo, "+ Aula" já com o curso escolhido, "Sem aulas ainda"; no
+  celular, 2 colunas como antes. Mapas mentais na grade dos Resumos. Mural: cabeçalho novo e filtros numa linha.
 - **🧑‍🎓 TELAS DO ALUNO NO FORMATO NOVO: DIRETRIZES, CURSOS, FLASHCARDS, MAPAS MENTAIS E PODCASTS (2026-11-30, v536;
   professor, com prints: *"Melhorar o layout dessas duas ferramentas no painel do aluno"*, *"Melhorar o layout também
   desses dois"* e *"Layout dos podcasts também"*).** Diretrizes, Flashcards e Mapas mentais na grade dos Resumos

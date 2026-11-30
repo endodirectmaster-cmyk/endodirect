@@ -20,7 +20,8 @@ const painel = (id) => (html.match(new RegExp('<div class="panel" id="' + id + '
 // 8
 ok('🧨 Revisão: contadores com a classe da linha única', !!painel('panel-sr'));
 ok('🧨 Caderno de erros: contadores com a classe da linha única', !!painel('panel-erros'));
-ok('🧨 Enquete EMC: 4 contadores em 2×2', /var cab='<div class="g4 contadores" style="margin-bottom:1rem">'/.test(html));
+// 30/11/2026: a Enquete usa os números do formato novo (.adm-kpis), que ficam em 2×2 abaixo de 1100 px.
+ok('🧨 Enquete EMC: 4 contadores em 2×2', /var cab='<div class="adm-kpis">'/.test(html) && /@media\(max-width:1100px\)\{\.adm-agir\{grid-template-columns:1fr\}\.adm-kpis\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)\}/.test(html));
 const cel = (html.match(/\/\* CONTADORES NUMA LINHA[\s\S]*?@media \(max-width:820px\)\{([\s\S]*?)\n\}/) || ['', ''])[1];
 ok('no celular: 3 numa linha, 4 em 2×2', /\.g3\.contadores\{grid-template-columns:repeat\(3,1fr\)/.test(cel) && /\.g4\.contadores\{grid-template-columns:repeat\(2,1fr\)/.test(cel));
 ok('"Dominados" sem o "(≥7d)"', !/Dominados \(≥7d\)/.test(html));

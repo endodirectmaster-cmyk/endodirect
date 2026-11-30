@@ -21,8 +21,10 @@ function corpo(nome) {
 const cel = (html.match(/\/\* ACERTOS FINOS[\s\S]*?@media \(max-width:820px\)\{([\s\S]*?)\n\}/) || ['', ''])[1];
 // 9
 ok('🧨 abas de Provas: três colunas iguais, texto pode quebrar', /\.adm-subtabs \.adm-subtab\{flex:1 1 0;min-width:0;white-space:normal;text-align:center/.test(cel));
-ok('🧨 abas de Cursos sem quebrar texto', /<div class="pill-tab-row adm-curso-tabs">/.test(html) && /\.adm-curso-tabs \.pill-tab\{white-space:nowrap;flex:0 0 auto/.test(cel));
-ok('🧨 capas dos cursos do professor em 2 colunas no celular', /<div class="dir-sub-grid adm-cursos-grade">/.test(html) && /\.dir-sub-grid\.adm-cursos-grade\{grid-template-columns:1fr 1fr/.test(cel));
+// 30/11/2026: as abas de Cursos viraram botões no cabeçalho (formato novo); o texto continua sem quebrar.
+ok('🧨 botões de Cursos (antes abas) sem quebrar texto', /data-csub="catalogo">'\+admIco\('grid'\)\+'Catálogo<\/button>/.test(html) && /\n\.adm-ph-acts \.btn\{white-space:nowrap\}/.test(html));
+const celProf = (html.match(/PAINEL DO PROFESSOR, 2ª LEVA[\s\S]*?@media\(max-width:760px\)\{([\s\S]*?)\n\}/) || ['', ''])[1];
+ok('🧨 capas dos cursos do professor em 2 colunas no celular', /<div class="adm-curso-grade">/.test(html) && /\.adm-curso-grade\{grid-template-columns:1fr 1fr/.test(celProf));
 // 10
 ok('🧨 título dentro do .pc sem recuo duplo (Diretrizes/Resumos)', /\n\.pc>\.ph:first-child\{padding-left:0;padding-right:0;padding-top:0\}/.test(html));
 ok('Simulado (montagem e relatório) com o recuo das outras telas no celular', /#sf-setup,#sf-report\{padding:\.85rem \.9rem!important\}/.test(cel));
