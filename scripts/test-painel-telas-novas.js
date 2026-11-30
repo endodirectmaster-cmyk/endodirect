@@ -131,6 +131,14 @@ ok(JSON.stringify(d4.window.eval('admRefTitulos("## Um\\ntexto\\n### Dois **fort
 ok(/data-admref-tema="'\+esc\(ant\)\+'"/.test(corpo('admRefRailHTML')) && /data-admref-tema="'\+esc\(prox\)\+'"/.test(corpo('admRefRailHTML')), 'capítulo anterior e seguinte abrem pelo mesmo data-admref-tema da grade');
 ok(/main\.querySelectorAll\('\[data-adm-toc\]'\)/.test(html) && /\.adm-ref-main \.dir-texto h2, \.adm-ref-main \.dir-texto h3/.test(html), 'tocar no sumário rola até o título');
 
+// Desempenho por subespecialidade: rótulos antigos do `perf` somados no nome atual (30/11/2026: "Básica" e
+// "Endocrinologia Básica" apareciam em duas linhas); rótulo sem subespecialidade vira nota, não barra.
+const d5 = new JSDOM('<!doctype html><body></body>', { runScripts: 'outside-only', virtualConsole: vc });
+d5.window.eval(html.match(/var AREA_CANON=\{[^}]*\};/)[0] + html.match(/var DIR_SUBS=\[[^\]]*\];/)[0] + corpo('canonSub') + corpo('admPerfCanon'));
+const pj = d5.window.eval('JSON.stringify(admPerfCanon([{area:"Básica",total:17,correct:9},{area:"Endocrinologia Básica",total:15,correct:11},{area:"Endocrinologia",total:16,correct:14},{area:"Endocrinologia Esportiva",total:4,correct:2},{area:"Diabetes",total:10,correct:7}]))');
+ok(pj === JSON.stringify({ lista: [{ area: 'Endocrinologia Básica', total: 32, correct: 20 }, { area: 'Endocrinologia do Esporte', total: 4, correct: 2 }, { area: 'Diabetes', total: 10, correct: 7 }], fora: 16 }), '🧨 desempenho: "Básica" soma em Endocrinologia Básica e "Endocrinologia" (sem subespecialidade) sai das barras: ' + pj);
+ok(/var perfJunto=admPerfCanon\(/.test(corpo('admAnalyticsHTML')) && /perfJunto\.fora\?/.test(corpo('admAnalyticsHTML')), 'o Analytics usa a soma canonizada e avisa das respostas fora das barras');
+
 if (falhas.length) {
   console.error('test-painel-telas-novas: ' + falhas.length + ' falha(s)');
   falhas.forEach((f) => console.error(' - ' + f));
