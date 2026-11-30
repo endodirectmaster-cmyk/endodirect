@@ -97,7 +97,7 @@ ok(run('podOcultaOuvidos') === true && salvo.ls.pod_oculta_ouvidos === 1 && run(
 // 6) estático: lista, sincronização e Spotify
 const pod = corpo('renderPodcasts');
 ok(/var _ver=podOcultaOuvidos\?list\.filter\(function\(p\)\{return !podOuvido\(p\);\}\):list;/.test(pod) && /el\.innerHTML=podProgHTML\(\)\+/.test(pod), '"Ocultar os já ouvidos" filtra a lista; a linha de progresso fica no topo');
-ok(/data-pod-key="'\+esc\(podKey\(p\)\)\+'"/.test(corpo('podCardHTML')) && /podBotaoOuvidoHTML\(ok\)/.test(corpo('podCardHTML')) && /_mostra\.map\(podCardHTML\)/.test(pod) && /podAudioLigar\(el\);/.test(pod), 'cada cartão tem a chave, o botão, e o áudio é ligado depois de desenhar');
+ok(/data-pod-key="'\+esc\(podKey\(p\)\)\+'"/.test(corpo('podCardHTML')) && /podBotaoOuvidoHTML\(ok\)/.test(corpo('podCardHTML')) && /_mostra\.map\(function\(p\)\{return podCardHTML\(p\);\}\)/.test(pod) && /podAudioLigar\(el\);/.test(pod), 'cada cartão tem a chave, o botão, e o áudio é ligado depois de desenhar');
 ok(/var PERSONAL_STATE_KEYS=\[[^\]]*'podOuvidos'/.test(html), '🧨 podOuvidos tem de ser chave PESSOAL (sincroniza entre aparelhos e não vai para o estado geral)');
 ok(/podOuvidos:DB\.podOuvidos,/.test(html) && /lsSet\('podOuvidos',DB\.podOuvidos\);/.test(corpo('persist')), 'podOuvidos vai para o servidor e fica no aparelho');
 ok(/if\(payload\.podOuvidos&&typeof payload\.podOuvidos==='object'&&!Array\.isArray\(payload\.podOuvidos\)\)DB\.podOuvidos=payload\.podOuvidos;/.test(html), 'o estado do servidor aplica os ouvidos');

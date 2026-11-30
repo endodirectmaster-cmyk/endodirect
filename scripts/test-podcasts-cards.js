@@ -140,6 +140,10 @@ ok(/var lista=podOrdenada\(podcasts\.filter/.test(corpo('podcastAbrirEpisodio'))
 // 5) estático: grade, filtros e por página
 ok(/:is\(#pod-list,#adm-pod-lista\) \.pod-grade\{display:grid;grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/.test(html) && /@media\(max-width:1180px\)\{:is\(#pod-list,#adm-pod-lista\) \.pod-grade\{grid-template-columns:repeat\(2,/.test(html) && /@media\(max-width:700px\)\{:is\(#pod-list,#adm-pod-lista\) \.pod-grade\{grid-template-columns:1fr/.test(html), 'grade 3/2/1 colunas (aluno e professor)');
 const rp = corpo('renderPodcasts');
+// 🧨 v546: `_mostra.map(podCardHTML)` passava o índice como `adm` e o 2º/3º card do aluno saíam com "Excluir".
+ok(/_mostra\.map\(function\(p\)\{return podCardHTML\(p\);\}\)/.test(rp) && !/\.map\(podCardHTML\)/.test(html), '🧨 a lista do aluno chama podCardHTML(p) — nunca map(podCardHTML), que passa o índice como "professor"');
+const idx = W.document.createElement('div'); idx.innerHTML = run("[podcasts[0],podcasts[1],podcasts[2]].map(function(p,i){return podCardHTML(p,i);}).join('')");
+ok(!idx.querySelector('.pod-adm-linha') && !idx.querySelector('[data-adm-delpod]') && idx.querySelectorAll('[data-pod-ouvido]').length === 3, '🧨 mesmo com um número no 2º argumento, o card do aluno não vira o do professor');
 ok(/podSelHTML\('Subespecialidade','podfilter'/.test(rp) && /podSelHTML\('Ordenar','podordem'/.test(rp), 'filtros em caixa: Subespecialidade e Ordenar');
 ok(/k==='podordem'\)\{podOrdem=v==='antigos'\?'antigos':'recentes';try\{lsSet\('pod_ordem',podOrdem\);\}catch\(e\)\{\}podPagina=0;renderPodcasts\(\);\}/.test(html), 'trocar a ordem volta à página 1 e fica guardada');
 ok(/<div class="ph"><h1>Podcasts<\/h1><p id="pod-sub"><\/p><\/div>/.test(html) && /o mais recente em /.test(rp), 'cabeçalho com "N episódios · o mais recente em"');

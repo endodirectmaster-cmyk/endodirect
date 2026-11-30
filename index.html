@@ -17705,7 +17705,11 @@ function podPlayerLigar(){
       if(a.paused){try{a.playbackRate=podVel;var pr=a.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}}}
   });
 }
+// ⚠️ NUNCA passar podCardHTML direto ao .map(): o map passa o índice como 2º argumento, e índice 1, 2... vira `adm` verdadeiro —
+// foi assim que o 2º e o 3º card do ALUNO saíram com a subespecialidade e "Excluir" do professor (v546, print do
+// professor, 30/11/2026). Chame sempre podCardHTML(p) (aluno) ou podCardHTML(p,true) (professor).
 function podCardHTML(p,adm){
+  adm=adm===true;
   var a=podArea(p),dt=podDataStr(p),pt=podDescPartes(p.desc),tp=podTituloPartes(p.title),ok=!adm&&podOuvido(p);
   return '<article class="pod-card'+(ok?' pod-ouvido':'')+'" data-pod-at="'+(+p.at||0)+'" data-pod-key="'+esc(podKey(p))+'">'
     +'<div class="pod-meta">'+(tp.num?'<span class="pod-num">'+esc(tp.num)+'</span>':'')+'<span class="'+podSubClasse(a)+'">'+esc(rotuloSubesp(a))+'</span>'
@@ -17762,7 +17766,7 @@ function renderPodcasts(){
   var _mostra=_ver.slice(podPagina*podPor,podPagina*podPor+podPor);
   el.innerHTML=podProgHTML()+listaPorHTML('pod',podPor,_ver.length,(_ver.length===1?'episódio':'episódios')+(_pg.paginas>1?' · página '+(podPagina+1)+' de '+_pg.paginas:''),POD_POR_OPCOES)
     +(_ver.length?'':'<div class="empty">Você já ouviu todos os episódios desta lista. Desmarque "Ocultar os já ouvidos" para vê-los de novo.</div>')
-    +'<div class="pod-grade">'+_mostra.map(podCardHTML).join('')+'</div>'+muralPagerHTML(podPagina,_pg.paginas,'pod-pag');
+    +'<div class="pod-grade">'+_mostra.map(function(p){return podCardHTML(p);}).join('')+'</div>'+muralPagerHTML(podPagina,_pg.paginas,'pod-pag');
   podMaisAjusta(el);
   podAudioLigar(el);
   qotdArchLigaPaginacao(el,'pod',function(n){podPor=n;lsSet('pod_por_pagina',n);podPagina=0;renderPodcasts();},function(d){podPagina+=d;renderPodcasts();});
@@ -18792,8 +18796,10 @@ function calcAplicarBusca(el){
 // ferramenta externa) e seta. A cor e o ícone ficam no cabeçalho do painel.
 var CALC_ICO_SETA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
 function calcCardHTML(c){
-  var rodape=c.external?'<span class="calc-unit calc-ext">'+esc(c.rotuloExt||'Ferramenta oficial')+' ↗</span>'
-    :(c.unit?'<span class="calc-unit" title="Resultado em '+esc(c.unit)+'">'+esc(c.unit)+'</span>':'');
+  // Sem a unidade do resultado embaixo do nome (professor, 30/11/2026, com print: "retirar essa legenda em cada uma
+  // dessas calculadoras. Por exemplo, do sódio corrigido, mEq/L"). Fica só a marca da ferramenta externa (sai da
+  // plataforma). A unidade continua no resultado, dentro da calculadora.
+  var rodape=c.external?'<span class="calc-unit calc-ext">'+esc(c.rotuloExt||'Ferramenta oficial')+' ↗</span>':'';
   return '<div class="calc-card" data-calc="'+c.id+'" role="button" tabindex="0" data-busca="'+esc(calcNormaliza(c.name+' '+c.desc+' '+(c.area||'')))+'">'
     +'<span class="calc-txt"><span class="calc-card-nm">'+esc(c.name)+'</span>'
       +(c.soProfessor?'<span class="calc-piloto">Piloto · só professores</span>':'')
