@@ -184,13 +184,13 @@ module.exports = async function handler(req, res) {
   // ---- FORMATO NOVO DO MURAL (card + página do artigo, 30/11/2026; lib/mural-artigo.js) ----
   // { action: 'artigo_cadeia' } → partida: pega até LOTE_ARTIGOS da fila dos 30 dias, dispara as
   // folhas de uma vez (leque, como as discussões) e gera a sua. Com `sourceId`, é uma folha.
-  // { action: 'artigo_card_v2' } → refaz no formato card-infográfico até 9 cards já prontos (3 chamadas de 3 em
+  // { action: 'artigo_card_v2' } → refaz no formato card-infográfico até 18 cards já prontos (6 chamadas de 3 em
   // paralelo, a partir da página gravada) e passa adiante enquanto houver card no formato anterior (cardV2Lote).
   if (payload && payload.action === 'artigo_card_v2') {
     try {
-      const out = await muralArtigo.cardV2Lote(9);
+      const out = await muralArtigo.cardV2Lote(18);
       let continuou = false;
-      if (out.processados >= 9) { try { continuou = await dispararCadeia({ action: 'artigo_card_v2' }); } catch (e) { continuou = false; } }
+      if (out.processados >= 18) { try { continuou = await dispararCadeia({ action: 'artigo_card_v2' }); } catch (e) { continuou = false; } }
       return json(res, 200, Object.assign({ ok: true, continuou }, out));
     } catch (error) {
       console.error('[refresh-radar:artigo_card_v2] erro:', (error && error.stack) || error);
