@@ -28,6 +28,11 @@ ok(grade.length > 500 && !/class="mv-chip/.test(grade) && !/data-mv-sub=/.test(g
 ok(/\n\.mv-filtros-cel\{display:grid;grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/.test(html) && !/\n\.mv-filtros-cel\{display:none\}/.test(html), 'caixas visíveis no computador (4 colunas) e 2×2 no celular');
 const faixa = grade.slice(grade.indexOf("faixa='<div class=\"mv-destaque\""), grade.indexOf('var filtrosAtivos'));
 ok(faixa.length > 50 && /<b>'\+esc\(muralTitulo\(destaque\)/.test(faixa) && !/muralResumoCurto/.test(faixa) && /data-mural-abrir=/.test(faixa), 'faixa do Comunicado/Breaking News só com o título; o texto abre no clique');
+// Total igual nos dois painéis (professor, 30/11/2026: "2.129 artigos" no dele × "247" no do aluno): o aluno usa o total
+// do servidor (acervo_totais.mural, mesma conta do painel do professor), nunca só o que já chegou ao aparelho.
+ok(/if\(!admin\)\{try\{var _mt=Number\(acervoTotais&&acervoTotais\.mural\);if\(isFinite\(_mt\)&&_mt>total\)total=_mt;\}catch\(e\)\{\}\}/.test(grade), 'aluno: total do Mural vem do servidor (o mesmo do painel do professor)');
+const sqlMural = require('fs').readFileSync(require('path').join(__dirname, '..', 'supabase', 'mural-total-no-acervo.sql'), 'utf8');
+ok(/'mural',\s+coalesce\(\(select n from mural\), 0\)/.test(sqlMural) && /ocultos as materialized/.test(sqlMural) && !/where not \(coalesce\(g\.p->'radar_hidden'/.test(sqlMural), 'SQL: total do Mural com os ocultos lidos uma vez (a 1ª versão relia o payload por item e passou de 60 s)');
 ok(/MURAL_PER_PAGE=9;/.test(js), '9 artigos por página (professor: "não deixar muitos artigos numa página só")');
 ok(/admMuralSecHTML=function\(\)\{[\s\S]*?muralGradeHTML\(true\)/.test(js) && /initMural=function\(\)\{[\s\S]*?muralGradeHTML\(false\)/.test(js), 'a mesma grade no painel do aluno e no do professor');
 ok(/function muralPodeGerar\(a\)\{return !!\(a&&a\.sourceId&&!muralEhComunicado\(a\)/.test(js), 'página completa nunca é pedida para comunicado/Breaking News');

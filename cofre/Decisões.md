@@ -8,6 +8,22 @@ atualizado: 2026-11-30
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **🎧 PODCASTS DO PROFESSOR NO LAYOUT DO ALUNO (2026-11-30, v546; professor: *"Deixe esse layout do podcast também
+  igual no painel do professor"*, depois *"pode"*).** `admConteudoHTML` (lista) usa os mesmos cards (`podCardHTML(p,true)`)
+  em grade 3/2/1, 6/12/24 por página, caixas Subespecialidade (com "Sem subespecialidade (N)") e Ordenar
+  (`data-filtro` admpodsub/admpodordem/admpodpor), busca por título/número e "Categorizar automaticamente". No card,
+  no lugar de "Marcar como ouvido", a linha do professor (`podCardAdmHTML`): subespecialidade (muda na hora,
+  `data-adm-pod-cat`) e Excluir (`data-adm-delpod`, com confirmação). Saíram os 4 números do topo e a tabela de 25
+  por página. CSS dos cards em `:is(#pod-list,#adm-pod-lista)`; player e "Ler mais" valem em qualquer `.pod-area`.
+- **🔢 MURAL: MESMO TOTAL NOS DOIS PAINÉIS (2026-11-30, v546).** Professor (prints): *"No mural de artigos do painel
+  do professor mostram 2.129 artigos, enquanto que no [do aluno] está mostrando aí 247"*. O aluno recebe só os ~200
+  artigos do radar mais recentes (+ avisos do professor; o resto por "Carregar artigos mais antigos") e a tela contava
+  o que tinha chegado. `endodirect_acervo_totais()` ganhou `mural` (avisos do professor + radar, fora `radar_hidden`,
+  sem duplicatas título+fonte — a conta do painel do professor; 2.129 nos dois) e o aluno usa esse número
+  (`supabase/mural-total-no-acervo.sql`). ⚠️ LIÇÃO: a 1ª versão lia `g.p->'radar_hidden'` dentro do WHERE, por item:
+  relia o payload de ~9,7 MB ~2.100 vezes e passou de 60 s — esta função vai em TODA carga do aluno (limite 8 s).
+  Corrigida em ~2 min (ocultos numa CTE materializada, ~0,6 s); nenhuma carga de aluno caiu nesse intervalo (logs).
+  Em função que lê o payload global, extrair as chaves UMA vez, nunca dentro de WHERE/linha a linha.
 - **🔢 DASHBOARD "0 DE 4.001" NO F5 (2026-11-30, v545).** Professor (prints): *"Quando aperto F5, ora aparece 0
   questões, ora aparece 4001"*; certo (3.756) só no 4º F5. Causa nos logs: as 8 páginas de
   `endodirect_member_provas_pagina` iam juntas e cada uma refaz no banco a lista inteira do aluno (lê o payload de

@@ -3440,60 +3440,71 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
    ao lado do outro no computador"). Grade de 3/2/1 colunas; no card: número do episódio, subespecialidade e data no
    topo, título, descrição em 3 linhas com "Ler mais", player próprio (botão, barra, tempo, velocidade) e, no pé,
    Referências e "Marcar como ouvido". Filtros em caixa com o rótulo dentro, como no Mural de artigos. */
-#pod-filter-row .pod-filtros{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:.6rem;align-items:stretch}
-#pod-filter-row .pod-sel{flex:0 1 15rem}
-#pod-filter-row .pod-sel:last-child{flex:0 0 10rem}
-#pod-list .pod-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;align-items:stretch}
-@media(max-width:1180px){#pod-list .pod-grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){#pod-list .pod-grade{grid-template-columns:1fr;gap:.75rem}}
-#pod-list .pod-card{background:var(--surface);border:1px solid var(--bd);border-radius:16px;padding:1rem 1.05rem .85rem;display:flex;flex-direction:column;gap:.6rem;min-width:0;margin:0;transition:border-color .15s,box-shadow .15s}
-#pod-list .pod-card:hover{border-color:var(--blue)}
-#pod-list .pod-card.pod-tocando{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
-#pod-list .pod-card.pod-ouvido{border-color:rgba(52,211,153,.45)}
-#pod-list .pod-card.pod-destaque{box-shadow:0 0 0 2px var(--gold)}
-#pod-list .pod-meta{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:0;font-size:.7rem}
-#pod-list .pod-meta .tag{font-size:.62rem;margin:0!important}
-#pod-list .pod-num{padding:2px 8px;border-radius:7px}
-#pod-list .pod-data{margin-left:auto;font-size:.7rem;color:var(--t3)}
-#pod-list .pod-ouvido-tag{font-size:.64rem}
-#pod-list .pod-nome{margin:0;display:block;font-size:.98rem;line-height:1.35;font-weight:700;color:var(--tx);text-wrap:balance}
-#pod-list .pod-card .pod-desc{margin:0;font-size:.8rem;line-height:1.55;color:var(--t2);text-align:justify;text-align-last:left;-webkit-hyphens:auto;hyphens:auto;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-#pod-list .pod-card .pod-desc p{display:inline;margin:0}
-#pod-list .pod-card .pod-desc p+p::before{content:' '}
-#pod-list .pod-card.pod-aberto .pod-desc{display:block;-webkit-line-clamp:unset;overflow:visible}
-#pod-list .pod-card.pod-aberto .pod-desc p{display:block;margin:0 0 .45rem}
-#pod-list .pod-card.pod-aberto .pod-desc p:last-child{margin-bottom:0}
-#pod-list .pod-card.pod-aberto .pod-desc p+p::before{content:none}
-#pod-list .pod-mais{display:inline-flex;align-self:flex-start;border:0;background:none;padding:0;margin:-.3rem 0 0;color:var(--blue2);font:600 .74rem var(--font);cursor:pointer}
-#pod-list .pod-mais[hidden]{display:none}
-#pod-list .pod-player{display:flex;align-items:center;gap:.6rem;padding:.45rem .6rem .45rem .45rem;border-radius:999px;background:var(--s2);margin-top:auto}
-#pod-list .pod-play{width:34px;height:34px;flex:0 0 34px;border-radius:50%;border:0;background:var(--blue);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
-#pod-list .pod-play svg{width:14px;height:14px}
-#pod-list .pod-play:focus-visible,#pod-list .pod-vel:focus-visible,#pod-list .pod-ouv:focus-visible,#pod-list .pod-mais:focus-visible,#pod-list input.pod-barra:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-#pod-list input.pod-barra{-webkit-appearance:none;appearance:none;flex:1;min-width:40px;width:auto;height:5px;margin:0;padding:0;border:0;border-radius:99px;background:linear-gradient(to right,var(--blue) var(--p,0%),var(--bd2) var(--p,0%));cursor:pointer;box-shadow:none}
-#pod-list input.pod-barra::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:13px;height:13px;border-radius:50%;background:var(--blue);border:0;box-shadow:0 0 0 3px var(--s2)}
-#pod-list input.pod-barra::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--blue);border:0;box-shadow:0 0 0 3px var(--s2)}
-#pod-list input.pod-barra::-moz-range-track{background:transparent}
-#pod-list .pod-card:not(.pod-iniciado) input.pod-barra::-webkit-slider-thumb{opacity:0}
-#pod-list .pod-card:not(.pod-iniciado) input.pod-barra::-moz-range-thumb{opacity:0}
-#pod-list .pod-tempo{font-size:.7rem;color:var(--t3);font-variant-numeric:tabular-nums;white-space:nowrap}
-#pod-list .pod-vel{border:1px solid var(--bd2);background:transparent;color:var(--t2);border-radius:8px;padding:.12rem .38rem;font:700 .66rem var(--font);cursor:pointer;font-variant-numeric:tabular-nums;flex:0 0 auto}
-#pod-list .pod-spotify{margin-top:auto}
-#pod-list .pod-pe{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:.5rem}
-#pod-list .pod-pe>*{grid-row:1}
-#pod-list .pod-pe>.pod-refs{grid-column:1;margin:0;padding-top:.2rem}
-#pod-list .pod-pe>.pod-refs[open]{grid-column:1 / -1}
-#pod-list .pod-pe>.pod-ouv{grid-column:2;position:relative;z-index:1}
-#pod-list .pod-refs>summary{color:var(--t2);font-size:.76rem}
-#pod-list .pod-refs ol{text-align:left}
-#pod-list .pod-ouv{border:1px solid var(--bd2);background:var(--surface);color:var(--t2);border-radius:999px;padding:.28rem .65rem;font:600 .72rem var(--font);white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:.3rem}
-#pod-list .pod-ouv.feito{border-color:rgba(52,211,153,.5);color:var(--grn);background:rgba(52,211,153,.1)}
+.pod-filtros{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:.6rem;align-items:stretch}
+.pod-filtros .pod-sel{flex:0 1 15rem}
+.pod-filtros .pod-sel:last-child{flex:0 0 10rem}
+:is(#pod-list,#adm-pod-lista) .pod-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;align-items:stretch}
+@media(max-width:1180px){:is(#pod-list,#adm-pod-lista) .pod-grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){:is(#pod-list,#adm-pod-lista) .pod-grade{grid-template-columns:1fr;gap:.75rem}}
+:is(#pod-list,#adm-pod-lista) .pod-card{background:var(--surface);border:1px solid var(--bd);border-radius:16px;padding:1rem 1.05rem .85rem;display:flex;flex-direction:column;gap:.6rem;min-width:0;margin:0;transition:border-color .15s,box-shadow .15s}
+:is(#pod-list,#adm-pod-lista) .pod-card:hover{border-color:var(--blue)}
+:is(#pod-list,#adm-pod-lista) .pod-card.pod-tocando{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
+:is(#pod-list,#adm-pod-lista) .pod-card.pod-ouvido{border-color:rgba(52,211,153,.45)}
+:is(#pod-list,#adm-pod-lista) .pod-card.pod-destaque{box-shadow:0 0 0 2px var(--gold)}
+:is(#pod-list,#adm-pod-lista) .pod-meta{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:0;font-size:.7rem}
+:is(#pod-list,#adm-pod-lista) .pod-meta .tag{font-size:.62rem;margin:0!important}
+:is(#pod-list,#adm-pod-lista) .pod-num{padding:2px 8px;border-radius:7px}
+:is(#pod-list,#adm-pod-lista) .pod-data{margin-left:auto;font-size:.7rem;color:var(--t3)}
+:is(#pod-list,#adm-pod-lista) .pod-ouvido-tag{font-size:.64rem}
+:is(#pod-list,#adm-pod-lista) .pod-nome{margin:0;display:block;font-size:.98rem;line-height:1.35;font-weight:700;color:var(--tx);text-wrap:balance}
+:is(#pod-list,#adm-pod-lista) .pod-card .pod-desc{margin:0;font-size:.8rem;line-height:1.55;color:var(--t2);text-align:justify;text-align-last:left;-webkit-hyphens:auto;hyphens:auto;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+:is(#pod-list,#adm-pod-lista) .pod-card .pod-desc p{display:inline;margin:0}
+:is(#pod-list,#adm-pod-lista) .pod-card .pod-desc p+p::before{content:' '}
+:is(#pod-list,#adm-pod-lista) .pod-card.pod-aberto .pod-desc{display:block;-webkit-line-clamp:unset;overflow:visible}
+:is(#pod-list,#adm-pod-lista) .pod-card.pod-aberto .pod-desc p{display:block;margin:0 0 .45rem}
+:is(#pod-list,#adm-pod-lista) .pod-card.pod-aberto .pod-desc p:last-child{margin-bottom:0}
+:is(#pod-list,#adm-pod-lista) .pod-card.pod-aberto .pod-desc p+p::before{content:none}
+:is(#pod-list,#adm-pod-lista) .pod-mais{display:inline-flex;align-self:flex-start;border:0;background:none;padding:0;margin:-.3rem 0 0;color:var(--blue2);font:600 .74rem var(--font);cursor:pointer}
+:is(#pod-list,#adm-pod-lista) .pod-mais[hidden]{display:none}
+:is(#pod-list,#adm-pod-lista) .pod-player{display:flex;align-items:center;gap:.6rem;padding:.45rem .6rem .45rem .45rem;border-radius:999px;background:var(--s2);margin-top:auto}
+:is(#pod-list,#adm-pod-lista) .pod-play{width:34px;height:34px;flex:0 0 34px;border-radius:50%;border:0;background:var(--blue);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+:is(#pod-list,#adm-pod-lista) .pod-play svg{width:14px;height:14px}
+:is(#pod-list,#adm-pod-lista) .pod-play:focus-visible,:is(#pod-list,#adm-pod-lista) .pod-vel:focus-visible,:is(#pod-list,#adm-pod-lista) .pod-ouv:focus-visible,:is(#pod-list,#adm-pod-lista) .pod-mais:focus-visible,:is(#pod-list,#adm-pod-lista) input.pod-barra:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+:is(#pod-list,#adm-pod-lista) input.pod-barra{-webkit-appearance:none;appearance:none;flex:1;min-width:40px;width:auto;height:5px;margin:0;padding:0;border:0;border-radius:99px;background:linear-gradient(to right,var(--blue) var(--p,0%),var(--bd2) var(--p,0%));cursor:pointer;box-shadow:none}
+:is(#pod-list,#adm-pod-lista) input.pod-barra::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:13px;height:13px;border-radius:50%;background:var(--blue);border:0;box-shadow:0 0 0 3px var(--s2)}
+:is(#pod-list,#adm-pod-lista) input.pod-barra::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--blue);border:0;box-shadow:0 0 0 3px var(--s2)}
+:is(#pod-list,#adm-pod-lista) input.pod-barra::-moz-range-track{background:transparent}
+:is(#pod-list,#adm-pod-lista) .pod-card:not(.pod-iniciado) input.pod-barra::-webkit-slider-thumb{opacity:0}
+:is(#pod-list,#adm-pod-lista) .pod-card:not(.pod-iniciado) input.pod-barra::-moz-range-thumb{opacity:0}
+:is(#pod-list,#adm-pod-lista) .pod-tempo{font-size:.7rem;color:var(--t3);font-variant-numeric:tabular-nums;white-space:nowrap}
+:is(#pod-list,#adm-pod-lista) .pod-vel{border:1px solid var(--bd2);background:transparent;color:var(--t2);border-radius:8px;padding:.12rem .38rem;font:700 .66rem var(--font);cursor:pointer;font-variant-numeric:tabular-nums;flex:0 0 auto}
+:is(#pod-list,#adm-pod-lista) .pod-spotify{margin-top:auto}
+:is(#pod-list,#adm-pod-lista) .pod-pe{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:.5rem}
+:is(#pod-list,#adm-pod-lista) .pod-pe>*{grid-row:1}
+:is(#pod-list,#adm-pod-lista) .pod-pe>.pod-refs{grid-column:1;margin:0;padding-top:.2rem}
+:is(#pod-list,#adm-pod-lista) .pod-pe>.pod-refs[open]{grid-column:1 / -1}
+:is(#pod-list,#adm-pod-lista) .pod-pe>.pod-ouv{grid-column:2;position:relative;z-index:1}
+:is(#pod-list,#adm-pod-lista) .pod-refs>summary{color:var(--t2);font-size:.76rem}
+:is(#pod-list,#adm-pod-lista) .pod-refs ol{text-align:left}
+:is(#pod-list,#adm-pod-lista) .pod-ouv{border:1px solid var(--bd2);background:var(--surface);color:var(--t2);border-radius:999px;padding:.28rem .65rem;font:600 .72rem var(--font);white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:.3rem}
+:is(#pod-list,#adm-pod-lista) .pod-ouv.feito{border-color:rgba(52,211,153,.5);color:var(--grn);background:rgba(52,211,153,.1)}
 @media(max-width:700px){
-  #pod-filter-row .pod-filtros{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
-  #pod-filter-row .pod-sel,#pod-filter-row .pod-sel:last-child{flex:none}
-  #pod-list .pod-card{padding:.9rem .95rem .8rem}
+  .pod-filtros{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+  .pod-filtros .pod-sel,.pod-filtros .pod-sel:last-child{flex:none}
+  :is(#pod-list,#adm-pod-lista) .pod-card{padding:.9rem .95rem .8rem}
 }
-@media(prefers-reduced-motion:reduce){#pod-list .pod-card{transition:none}}
+@media(prefers-reduced-motion:reduce){:is(#pod-list,#adm-pod-lista) .pod-card{transition:none}}
+/* Painel do professor (30/11/2026; professor: "Deixe esse layout do podcast também igual no painel do professor"):
+   os mesmos cards; no lugar de "Marcar como ouvido", a subespecialidade e Excluir, numa linha como no Mural. */
+.pod-filtros .pod-busca{flex:1 1 16rem;max-width:24rem;display:flex}
+.pod-filtros .pod-busca input{height:auto}
+.pod-filtros .pod-recat{margin-left:auto;align-self:center}
+#adm-pod-lista .pod-adm-linha{display:flex;align-items:center;gap:.5rem;border-top:1px dashed var(--bd2);padding-top:.6rem}
+#adm-pod-lista .pod-adm-linha .pod-cat-sel{flex:1 1 auto;min-width:0;height:32px;padding:0 .5rem;font-size:.74rem;border:1px solid var(--bd2);border-radius:8px;background:var(--surface);color:var(--tx)}
+#adm-pod-lista .pod-adm-linha .pod-cat-sel.vazio{border-style:dashed;border-color:var(--gold);color:var(--gold);background:rgba(245,158,11,.08)}
+#adm-pod-lista .pod-adm-del{flex:0 0 auto;border:1px solid var(--red);color:var(--red);background:transparent;border-radius:8px;padding:.3rem .6rem;font:600 .72rem var(--font);cursor:pointer;display:inline-flex;align-items:center;gap:.3rem}
+#adm-pod-lista .pod-adm-del svg{width:13px;height:13px}
+.pod-sub-adm{margin:-.35rem 0 .9rem;font-size:.82rem;color:var(--t2)}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/tus-js-client@4/dist/tus.min.js"></script>
@@ -4565,7 +4576,7 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
       <div class="ph"><h1>Podcasts</h1><p id="pod-sub"></p></div>
       <div class="pc">
         <div id="pod-filter-row" class="filtro-linha" style="margin:0 0 .85rem"></div>
-        <div id="pod-list" style="display:flex;flex-direction:column;gap:8px"></div>
+        <div id="pod-list" class="pod-area" style="display:flex;flex-direction:column;gap:8px"></div>
       </div>
     </div>
 
@@ -17588,8 +17599,9 @@ function podTituloPartes(t){
   return m?{num:m[1].replace(/\s+/,' ').toUpperCase(),tit:m[2]}:{num:'',tit:s};
 }
 // Mais recentes (padrão) ou mais antigos, pelo dia de publicação.
-function podOrdenada(list){
-  var a=list.slice(),s=podOrdem==='antigos'?1:-1;
+function podOrdenada(list){return podOrdenadaPor(list,podOrdem);}
+function podOrdenadaPor(list,ordem){
+  var a=list.slice(),s=ordem==='antigos'?1:-1;
   a.sort(function(x,y){return s*((+x.at||0)-(+y.at||0));});
   return a;
 }
@@ -17634,18 +17646,18 @@ function podPlayerLigar(){
     var pl=b.closest('.pod-player'),a=pl&&pl.querySelector('audio');if(!a)return;
     if(b.hasAttribute('data-pod-vel')){
       podVel=POD_VELS[(POD_VELS.indexOf(podVel)+1)%POD_VELS.length];try{lsSet('pod_vel',podVel);}catch(e){}
-      document.querySelectorAll('#pod-list [data-pod-vel]').forEach(function(x){x.textContent=podVelTxt(podVel);});
-      document.querySelectorAll('#pod-list audio').forEach(function(x){try{x.playbackRate=podVel;}catch(e){}});
+      document.querySelectorAll('.pod-area [data-pod-vel]').forEach(function(x){x.textContent=podVelTxt(podVel);});
+      document.querySelectorAll('.pod-area audio').forEach(function(x){try{x.playbackRate=podVel;}catch(e){}});
       return;
     }
     if(a.paused){
-      document.querySelectorAll('#pod-list audio').forEach(function(x){if(x!==a&&!x.paused)try{x.pause();}catch(e){}});
+      document.querySelectorAll('.pod-area audio').forEach(function(x){if(x!==a&&!x.paused)try{x.pause();}catch(e){}});
       try{a.playbackRate=podVel;}catch(e){}
       try{var pr=a.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}
     }else{try{a.pause();}catch(e){}}
   });
   // Eventos de mídia não sobem; na captura, um ouvinte só serve para todos os cards.
-  var noCard=function(ev){var a=ev.target;return a&&a.tagName==='AUDIO'&&a.closest&&a.closest('#pod-list .pod-player')?a:null;};
+  var noCard=function(ev){var a=ev.target;return a&&a.tagName==='AUDIO'&&a.closest&&a.closest('.pod-area .pod-player')?a:null;};
   document.addEventListener('play',function(ev){
     var a=noCard(ev);if(!a)return;
     var card=a.closest('.pod-card'),b=card&&card.querySelector('[data-pod-play]');
@@ -17670,7 +17682,7 @@ function podPlayerLigar(){
   ['timeupdate','loadedmetadata','durationchange'].forEach(function(n){document.addEventListener(n,function(ev){var a=noCard(ev);if(a)podPlayerPinta(a);},true);});
   // Barra: arrastar leva o áudio ao ponto; se ainda não carregou, começa a tocar dali.
   document.addEventListener('input',function(ev){
-    var r=ev.target;if(!r||!r.matches||!r.matches('#pod-list [data-pod-barra]'))return;
+    var r=ev.target;if(!r||!r.matches||!r.matches('.pod-area [data-pod-barra]'))return;
     var a=r.closest('.pod-player').querySelector('audio');r.style.setProperty('--p',(+r.value/10)+'%');
     var d=a.duration;
     if(d>0&&isFinite(d)){try{a.currentTime=d*(+r.value)/1000;}catch(e){}r._arrasta=false;}
@@ -17678,8 +17690,8 @@ function podPlayerLigar(){
       if(a.paused){try{a.playbackRate=podVel;var pr=a.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}}}
   });
 }
-function podCardHTML(p){
-  var a=podArea(p),dt=podDataStr(p),pt=podDescPartes(p.desc),tp=podTituloPartes(p.title),ok=podOuvido(p);
+function podCardHTML(p,adm){
+  var a=podArea(p),dt=podDataStr(p),pt=podDescPartes(p.desc),tp=podTituloPartes(p.title),ok=!adm&&podOuvido(p);
   return '<article class="pod-card'+(ok?' pod-ouvido':'')+'" data-pod-at="'+(+p.at||0)+'" data-pod-key="'+esc(podKey(p))+'">'
     +'<div class="pod-meta">'+(tp.num?'<span class="pod-num">'+esc(tp.num)+'</span>':'')+'<span class="'+podSubClasse(a)+'">'+esc(rotuloSubesp(a))+'</span>'
     +(ok?'<span class="pod-ouvido-tag">✓ Ouvido</span>':'')+(dt?'<span class="pod-data">'+esc(dt)+'</span>':'')+'</div>'
@@ -17688,7 +17700,30 @@ function podCardHTML(p){
       +'<button type="button" class="pod-mais" data-pod-mais aria-expanded="false">Ler mais</button>':'')
     +podPlayerHTML(p)
     +'<div class="pod-pe">'+(pt.refs.length?'<details class="pod-refs"><summary>📚 Referências ('+pt.refs.length+')<span class="pr-caret" aria-hidden="true">▾</span></summary><ol>'+pt.refs.map(function(r){return '<li>'+esc(r)+'</li>';}).join('')+'</ol></details>':'<span></span>')
-    +podBotaoOuvidoHTML(ok)+'</div></article>';
+    +(adm?'':podBotaoOuvidoHTML(ok))+'</div>'+(adm?podCardAdmHTML(p):'')+'</article>';
+}
+// Linha do professor no card: subespecialidade (muda na hora, como na lista antiga) e Excluir.
+var POD_SUBS_ADM=['Diabetes','Obesidade','Tireoide','Adrenal','Neuroendocrinologia','Osteometabolismo','Dislipidemia','Endocrinologia Pediátrica','Endocrinologia Esportiva','Endocrinologia Masculina','Endocrinologia Feminina','Transgeneridade'];
+function podCardAdmHTML(p){
+  var i=podcasts.indexOf(p);
+  return '<div class="pod-adm-linha"><select class="pod-cat-sel'+(p.area?'':' vazio')+'" data-adm-pod-cat="'+i+'" aria-label="Subespecialidade" title="Editar subespecialidade"><option value="">Sem subespecialidade</option>'
+    +POD_SUBS_ADM.map(function(s){return '<option value="'+esc(s)+'"'+(p.area===s?' selected':'')+'>'+esc(rotuloSubesp(s))+'</option>';}).join('')+'</select>'
+    +'<button type="button" class="pod-adm-del" data-adm-delpod="'+i+'" title="Excluir episódio" aria-label="Excluir episódio">'+admIco('trash')+'Excluir</button></div>';
+}
+// "Ler mais" da descrição (3 linhas no card), ligado uma vez só, para a lista do aluno e a do professor.
+function podMaisLigar(){
+  if(podMaisLigado)return;podMaisLigado=true;
+  document.addEventListener('click',function(ev){
+    var b=ev.target&&ev.target.closest&&ev.target.closest('[data-pod-mais]');if(!b)return;
+    var c=b.closest('.pod-card');if(!c)return;
+    var abre=!c.classList.contains('pod-aberto');c.classList.toggle('pod-aberto',abre);
+    b.textContent=abre?'Mostrar menos':'Ler mais';b.setAttribute('aria-expanded',abre?'true':'false');
+  });
+}
+// "Ler mais" só onde a descrição passa das 3 linhas (medido depois de desenhar, com a tela visível).
+function podMaisAjusta(el){
+  if(!el)return;
+  el.querySelectorAll('.pod-card .pod-desc').forEach(function(d){var b=d.nextElementSibling;if(b&&b.hasAttribute('data-pod-mais')&&d.clientHeight>0&&d.scrollHeight<=d.clientHeight+2)b.hidden=true;});
 }
 function renderPodcasts(){
   var frow=document.getElementById('pod-filter-row');
@@ -17705,14 +17740,7 @@ function renderPodcasts(){
   var el=document.getElementById('pod-list');if(!el)return;
   var list=podOrdenada(podFilter?podcasts.filter(function(p){return podArea(p)===podFilter;}):podcasts);
   if(!list.length){el.innerHTML='<div class="empty">Nenhum podcast disponível ainda. O admin pode adicionar episódios.</div>';return;}
-  // "Ler mais" da descrição (3 linhas no card), ligado uma vez só.
-  if(!podMaisLigado){podMaisLigado=true;document.addEventListener('click',function(ev){
-    var b=ev.target&&ev.target.closest&&ev.target.closest('[data-pod-mais]');if(!b)return;
-    var c=b.closest('.pod-card');if(!c)return;
-    var abre=!c.classList.contains('pod-aberto');c.classList.toggle('pod-aberto',abre);
-    b.textContent=abre?'Mostrar menos':'Ler mais';b.setAttribute('aria-expanded',abre?'true':'false');
-  });}
-  podOuvidoLigar();podPlayerLigar();
+  podMaisLigar();podOuvidoLigar();podPlayerLigar();
   // "Ocultar os já ouvidos" tira da lista o que o aluno já marcou; a linha de progresso conta a subespecialidade inteira.
   var _ver=podOcultaOuvidos?list.filter(function(p){return !podOuvido(p);}):list;
   var _pg=listaPaginas(_ver.length,podPor,podPagina);podPagina=_pg.pagina;
@@ -17720,8 +17748,7 @@ function renderPodcasts(){
   el.innerHTML=podProgHTML()+listaPorHTML('pod',podPor,_ver.length,(_ver.length===1?'episódio':'episódios')+(_pg.paginas>1?' · página '+(podPagina+1)+' de '+_pg.paginas:''),POD_POR_OPCOES)
     +(_ver.length?'':'<div class="empty">Você já ouviu todos os episódios desta lista. Desmarque "Ocultar os já ouvidos" para vê-los de novo.</div>')
     +'<div class="pod-grade">'+_mostra.map(podCardHTML).join('')+'</div>'+muralPagerHTML(podPagina,_pg.paginas,'pod-pag');
-  // "Ler mais" só onde a descrição passa das 3 linhas.
-  el.querySelectorAll('.pod-card .pod-desc').forEach(function(d){var b=d.nextElementSibling;if(b&&b.hasAttribute('data-pod-mais')&&d.clientHeight>0&&d.scrollHeight<=d.clientHeight+2)b.hidden=true;});
+  podMaisAjusta(el);
   podAudioLigar(el);
   qotdArchLigaPaginacao(el,'pod',function(n){podPor=n;lsSet('pod_por_pagina',n);podPagina=0;renderPodcasts();},function(d){podPagina+=d;renderPodcasts();});
 }
@@ -28716,53 +28743,34 @@ function admConteudoHTML(){
     +'<div class="upload-status" id="adm-pod-rss-status"></div>'
     +'<button class="btn btn-primary" id="btn-adm-rss-import">🔄 Atualizar episódios (RSS)</button></div>';
 
-  // PODCASTS NO FORMATO NOVO (30/11/2026; professor: "Melhorar layout, deixar mais bonito, moderno e funcional").
-  // Números no topo; busca por título ou número, subespecialidade, "só os sem subespecialidade" e "Categorizar
-  // automaticamente" numa linha; lista enxuta de 25 por página: ▶ abre o episódio na própria linha (descrição,
-  // referências e player, que só é montado nessa hora), a subespecialidade muda ali mesmo e a lixeira exclui.
+  // PODCASTS DO PROFESSOR NO LAYOUT DO ALUNO (30/11/2026; professor: "Deixe esse layout do podcast também igual no
+  // painel do professor"). Os mesmos cards em grade, as mesmas caixas de filtro (com "Sem subespecialidade" na
+  // própria caixa), a mesma ordem e paginação; no card, a subespecialidade e Excluir no lugar de "Marcar como ouvido".
+  // A busca por título ou número (ex.: FD 111) e "Categorizar automaticamente" continuam.
   var semSub=podcasts.filter(function(p){return !p.area;}).length;
-  var maisArea='',maisN=0;Object.keys(cont).forEach(function(k){if(cont[k]>maisN){maisN=cont[k];maisArea=k;}});
-  var ult=podcasts.reduce(function(m,p){return (+p.at||0)>(+m.at||0)?p:m;},podcasts[0]||{});
-  var ultNum=(String(ult.title||'').match(/^\s*(FD\s*\d+)/i)||[])[1];
+  var ult=podcasts.reduce(function(m,p){return (+p.at||0)>(+m.at||0)?p:m;},podcasts[0]||{}),_du=podDataStr(ult);
   var busca=String(admPodBusca||'').trim().toLowerCase();
-  if(admPodSemSub)lista=lista.filter(function(p){return !p.area;});
+  if(admPodSemSub)lista=podcasts.filter(function(p){return !p.area;});
   if(busca)lista=lista.filter(function(p){return String(p.title||'').toLowerCase().replace(/\s+/g,' ').indexOf(busca.replace(/\s+/g,' '))>=0;});
-  var POR=25,pags=Math.max(1,Math.ceil(lista.length/POR));
+  lista=podOrdenadaPor(lista,admPodOrdem);
+  var POR=admPodPor,pags=Math.max(1,Math.ceil(lista.length/POR));
   if(admPodPag>=pags)admPodPag=pags-1;if(admPodPag<0)admPodPag=0;
   var ini=admPodPag*POR,pg=lista.slice(ini,ini+POR);
-  var nums='<div class="adm-kpis">'
-    +admKpiHTML(podcasts.length,'Episódios','var(--blue)','','head')
-    +admKpiHTML(semSub,'Sem subespecialidade','var(--gold)',semSub?'o aluno não os acha pelo filtro':'todos classificados','tag')
-    +admKpiHTML(ultNum?ultNum.toUpperCase():(podDataStr(ult)||'—'),'Último episódio','var(--grn)',podDataStr(ult),'play')
-    +admKpiHTML(maisN,maisArea?('em '+esc(rotuloSubesp(maisArea))+', a que mais tem'):'por subespecialidade','var(--pur)','','target')
+  var subAtual=admPodSemSub?'__sem':(admPodFiltro||'');
+  var filtros='<div class="pod-filtros" style="margin-bottom:.85rem">'
+    +'<label class="mv-busca pod-busca">'+admIco('search')+'<input type="search" id="adm-pod-busca" placeholder="Buscar por título ou número (ex.: FD 111)" aria-label="Buscar episódio" value="'+esc(admPodBusca||'')+'"></label>'
+    +podSelHTML('Subespecialidade','admpodsub',[{v:'',t:'Todas ('+podcasts.length+')'}].concat(SUB.filter(function(x){return cont[x];}).map(function(x){return {v:x,t:rotuloSubesp(x)+' ('+cont[x]+')'};})).concat(semSub?[{v:'__sem',t:'Sem subespecialidade ('+semSub+')'}]:[]),subAtual)
+    +podSelHTML('Ordenar','admpodordem',[{v:'recentes',t:'Mais recentes'},{v:'antigos',t:'Mais antigos'}],admPodOrdem)
+    +'<button class="btn btn-outline btn-sm adm-btn-ic pod-recat" id="btn-adm-pod-recat">'+admIco('tag')+'Categorizar automaticamente</button>'
     +'</div>';
-  var barra='<div class="card adm-pod-filtros">'
-    +'<label class="adm-busca adm-busca-larga">'+admIco('search')+'<input type="search" id="adm-pod-busca" placeholder="Buscar por título ou número (ex.: FD 111)" aria-label="Buscar episódio" value="'+esc(admPodBusca||'')+'"></label>'
-    +'<select id="adm-pod-filtersel" aria-label="Subespecialidade"><option value="">Subespecialidade: todas ('+podcasts.length+')</option>'+SUB.map(function(s){return '<option value="'+esc(s)+'"'+(admPodFiltro===s?' selected':'')+'>'+esc(rotuloSubesp(s))+' ('+(cont[s]||0)+')</option>';}).join('')+'</select>'
-    +(semSub?'<button type="button" class="adm-chip adm-chip-gold adm-pod-semsub'+(admPodSemSub?' on':'')+'" data-adm-pod-semsub aria-pressed="'+(admPodSemSub?'true':'false')+'">Só os sem subespecialidade · '+semSub+'</button>':'')
-    +(admPodFiltro?'<button class="btn btn-ghost btn-sm" id="adm-pod-clearfilter">Limpar</button>':'')
-    +'<button class="btn btn-outline btn-sm adm-btn-ic" id="btn-adm-pod-recat" style="margin-left:auto">'+admIco('tag')+'Categorizar automaticamente</button>'
-    +'</div>';
-  var linhas=pg.map(function(p){
-    var i=podcasts.indexOf(p),dt=podDataStr(p),pt=podDescPartes(p.desc);
-    var sel='<select class="pod-cat-sel'+(p.area?'':' vazio')+'" data-adm-pod-cat="'+i+'" title="Editar subespecialidade" aria-label="Subespecialidade"><option value="">Sem subespecialidade</option>'+SUB.map(function(s){return '<option value="'+esc(s)+'"'+(p.area===s?' selected':'')+'>'+esc(rotuloSubesp(s))+'</option>';}).join('')+((p.area&&SUB.indexOf(p.area)<0)?'<option value="'+esc(p.area)+'" selected>'+esc(rotuloSubesp(p.area))+'</option>':'')+'</select>';
-    var meta=p.asset?'<div class="asset-meta">Supabase Storage: '+esc(p.asset.name||'audio')+' · '+formatBytes(p.asset.size)+'</div>':'';
-    return '<tr class="adm-pod-tr" data-adm-pod-i="'+i+'">'
-      +'<td class="adm-pod-play"><button type="button" class="adm-pod-btn" data-adm-pod-abre="'+i+'" aria-expanded="false" aria-label="Abrir o episódio">'+admIco('tri')+'</button></td>'
-      +'<td class="adm-pod-ep"><div class="adm-pod-tit">'+podTituloHTML(p.title)+'</div>'
-        +(pt.texto.length?'<div class="adm-pod-res">'+esc(pt.texto[0])+'</div>':'')
-        +'<div class="adm-pod-det" hidden>'+podDescCompletoHTML(p.desc)+meta+'<div class="adm-pod-player"></div></div></td>'
-      +'<td class="adm-pod-data">'+esc(dt)+'</td>'
-      +'<td class="adm-pod-sub">'+sel+'</td>'
-      +'<td class="adm-pod-acao"><button type="button" class="adm-pod-del" data-adm-delpod="'+i+'" title="Excluir episódio" aria-label="Excluir episódio">'+admIco('trash')+'</button></td>'
-    +'</tr>';
-  }).join('');
-  var tabela='<div class="card adm-bq-tab" id="adm-pod-list">'
-    +(pg.length?('<div class="adm-bq-rolo"><table class="adm-tbl adm-pod-tbl"><thead><tr><th></th><th>Episódio</th><th>Data</th><th>Subespecialidade</th><th></th></tr></thead><tbody>'+linhas+'</tbody></table></div>')
+  var tabela='<div id="adm-pod-lista" class="pod-area">'
+    +'<div class="lista-por"><span>'+lista.length+(lista.length===1?' episódio':' episódios')+(pags>1?' · página '+(admPodPag+1)+' de '+pags:'')+'</span><select data-filtro="admpodpor" aria-label="Itens por página">'
+      +POD_POR_OPCOES.map(function(n){return '<option value="'+n+'"'+(n===POR?' selected':'')+'>'+n+' por página</option>';}).join('')+'</select></div>'
+    +(pg.length?'<div class="pod-grade">'+pg.map(function(p){return podCardHTML(p,true);}).join('')+'</div>'
       :'<div class="empty" style="padding:1.2rem">Nenhum podcast '+(busca?'com “'+esc(admPodBusca)+'”':(admPodSemSub?'sem subespecialidade':(admPodFiltro?'nesta subespecialidade':'cadastrado ainda')))+'.</div>')
-    +'<div class="adm-bq-pag"><span class="adm-mini">'+(lista.length?(ini+1)+'–'+(ini+pg.length)+' de '+lista.length:'0')+' · '+POR+' por página · ▶ abre o episódio aqui mesmo</span>'
-      +(pags>1?'<div style="display:flex;gap:.4rem"><button type="button" class="btn btn-outline btn-sm adm-btn-ic" data-adm-pod-pag="-1"'+(admPodPag?'':' disabled')+' aria-label="Página anterior">'+admIco('chevl')+'</button><button type="button" class="btn btn-outline btn-sm adm-btn-ic" data-adm-pod-pag="1"'+(admPodPag<pags-1?'':' disabled')+' aria-label="Próxima página">'+admIco('chev')+'</button></div>':'')
-    +'</div></div>';
+    +(pags>1?'<section class="mural-pager" style="display:flex;align-items:center;justify-content:center;gap:.9rem;margin-top:1.1rem"><button type="button" class="btn btn-outline btn-sm" data-adm-pod-pag="-1"'+(admPodPag?'':' disabled')+'>‹ Anterior</button><span style="font-size:.78rem;color:var(--t2)">Página '+(admPodPag+1)+' de '+pags+'</span><button type="button" class="btn btn-outline btn-sm" data-adm-pod-pag="1"'+(admPodPag<pags-1?'':' disabled')+'>Próxima ›</button></section>':'')
+    +'</div>';
+  var nums='<p class="pod-sub-adm">'+podcasts.length+(podcasts.length===1?' episódio':' episódios')+(_du?' · o mais recente em '+esc(_du):'')+'</p>',barra=filtros;
   var noLista=admPodSubtab!=='adicionar';
   var cab=noLista
     ?admCabHTML('Conteúdo','Podcasts','<button type="button" class="btn btn-outline btn-sm adm-btn-ic" data-podsub="adicionar">'+admIco('rss')+'Buscar episódios novos (RSS)</button><button type="button" class="btn btn-primary btn-sm adm-btn-ic" data-podsub="adicionar">'+admIco('plus')+'Adicionar podcast</button>')
@@ -28770,7 +28778,7 @@ function admConteudoHTML(){
   return cab+'<div class="adm-pc">'+(noLista?(nums+barra+tabela):formHTML)+'</div>';
 }
 // Lista de podcasts do professor: busca, "só os sem subespecialidade", páginas e ▶ que abre o episódio na linha.
-var admPodBusca='',admPodSemSub=false,admPodPag=0;
+var admPodBusca='',admPodSemSub=false,admPodPag=0,admPodOrdem='recentes',admPodPor=POD_POR_OPCOES[0];
 if(!window.__admPodIniciado){
   window.__admPodIniciado=true;
   document.addEventListener('click',function(e){
@@ -28786,7 +28794,7 @@ if(!window.__admPodIniciado){
       return;
     }
     var pg=t.closest('[data-adm-pod-pag]');
-    if(pg){admPodPag+=Number(pg.getAttribute('data-adm-pod-pag'))||0;renderAdmSec('conteudo');try{document.getElementById('adm-pod-list').scrollIntoView({block:'start',behavior:'smooth'});}catch(er){}return;}
+    if(pg){admPodPag+=Number(pg.getAttribute('data-adm-pod-pag'))||0;renderAdmSec('conteudo');try{var _pl=document.getElementById('adm-pod-lista');if(_pl)_pl.scrollIntoView({block:'start',behavior:'smooth'});}catch(er){}return;}
     if(t.closest('[data-adm-pod-semsub]')){admPodSemSub=!admPodSemSub;admPodPag=0;renderAdmSec('conteudo');}
   });
   document.addEventListener('input',function(e){
@@ -29979,6 +29987,7 @@ function bindAdmSec(sec){
 
   if(sec==='conteudo'){
     main.querySelectorAll('[data-podsub]').forEach(function(b){b.addEventListener('click',function(){admPodSubtab=b.dataset.podsub;renderAdmSec('conteudo');});});
+    try{podMaisLigar();podPlayerLigar();podMaisAjusta(document.getElementById('adm-pod-lista'));}catch(e){}
     if(admPodSubtab==='adicionar'){
       var bp=document.getElementById('btn-adm-addpod');
       if(bp)bp.addEventListener('click',function(){
@@ -30836,6 +30845,9 @@ document.addEventListener('change',function(e){
   else if(k==='admfctema'){admFcTema=v;admFcEditId=null;renderAdmSec('flashcards');}
   else if(k==='admmmtema'){admMMTema=v;renderAdmSec('mapas');}
   else if(k==='podfilter'){podFilter=v;podPagina=0;renderPodcasts();}
+  else if(k==='admpodsub'){admPodSemSub=v==='__sem';admPodFiltro=admPodSemSub?'':v;admPodPag=0;renderAdmSec('conteudo');}
+  else if(k==='admpodordem'){admPodOrdem=v==='antigos'?'antigos':'recentes';admPodPag=0;renderAdmSec('conteudo');}
+  else if(k==='admpodpor'){var _np=+v;if(POD_POR_OPCOES.indexOf(_np)>=0)admPodPor=_np;admPodPag=0;renderAdmSec('conteudo');}
   else if(k==='podordem'){podOrdem=v==='antigos'?'antigos':'recentes';try{lsSet('pod_ordem',podOrdem);}catch(e){}podPagina=0;renderPodcasts();}
 });
 document.addEventListener('click',function(e){
@@ -33210,7 +33222,11 @@ function muralGradeHTML(admin){
   var tipoOpts=[['','Todos os tipos']].concat(tipoList.map(function(t){return [t,t];}));
   var perOpts=[['','Todos os periódicos']].concat((perOpt.items||[]).map(function(it){return [it.k,it.label];}));
   var sortOpts=[['novos','Mais recentes'],['relevantes','Mais relevantes'],['antigos','Mais antigos']];
+  // Total do Mural igual nos dois painéis (professor, 30/11/2026, com prints: "2.129 artigos" no dele × "247" no do
+  // aluno). O aluno recebe só os ~200 mais recentes (o resto vem por "Carregar artigos mais antigos"); o número da
+  // plataforma vem do servidor (acervo_totais.mural, a mesma conta do painel do professor).
   var total=admAvisos.length;
+  if(!admin){try{var _mt=Number(acervoTotais&&acervoTotais.mural);if(isFinite(_mt)&&_mt>total)total=_mt;}catch(e){}}
   var busca='<label class="mv-busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><input type="search" id="'+(admin?'adm-mural-busca':'mural-busca')+'" placeholder="Buscar por tema, fármaco ou estudo" value="'+esc(e.q||'')+'" aria-label="Buscar no Mural"></label>';
   // Filtros em 4 caixas no computador e no celular (professor, 30/11/2026, com print do Mural no computador:
   // "deixa os filtros de modo semelhante como aparece no iPhone"; as pílulas Todos/Diabetes/.../Mais áreas saíram).
