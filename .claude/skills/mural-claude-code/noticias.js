@@ -5,7 +5,7 @@
 // ou confiável (o radar manda o push na rodada seguinte, pela regra de sempre: 1 por dia, evento de até 7 dias).
 //
 //   node noticias.js sql-chaves                  → SQL das chaves que já estão no Mural (salve o JSON em chaves.json)
-//   node noticias.js candidatas <chaves.json> <pasta>
+//   node noticias.js candidatas <chaves.json | -> <pasta>   ("-" = sem as chaves do banco: só para ver se há candidata)
 //        → lê os feeds (rede), aplica os filtros do servidor (fonte confiável, palavras, data, duplicata) e escreve
 //          <pasta>/candidatas.json, <pasta>/lote.md (o pedido de cada uma) e <pasta>/saude.json (feeds que falharam)
 //   node noticias.js validar <pasta>
@@ -128,9 +128,10 @@ if (require.main === module) {
   const [cmd, a, b] = process.argv.slice(2);
   (async () => {
     if (cmd === 'sql-chaves') return console.log(sqlChaves());
-    if (cmd === 'candidatas' && a && b) { P.garantirProxy(); return console.log(JSON.stringify(await candidatas(P.lerJsonSql(a), b), null, 1)); }
+    // chaves "-" = sem a lista do banco (o primeiro passo barato do modo só notícias: sem candidata, nem precisa do SQL)
+    if (cmd === 'candidatas' && a && b) { P.garantirProxy(); return console.log(JSON.stringify(await candidatas(a === '-' ? [] : P.lerJsonSql(a), b), null, 1)); }
     if (cmd === 'validar' && a) return console.log(JSON.stringify(await validar(a), null, 1));
-    console.error('uso: noticias.js sql-chaves | candidatas <chaves.json> <pasta> | validar <pasta>');
+    console.error('uso: noticias.js sql-chaves | candidatas <chaves.json | -> <pasta> | validar <pasta>');
     process.exit(2);
   })().catch((e) => { console.error(e && e.stack || e); process.exit(1); });
 }

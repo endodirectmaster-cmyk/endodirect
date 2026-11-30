@@ -211,7 +211,8 @@ Refazer cards antigos no formato card-infográfico é outra ferramenta (`card-v2
 
 ## 7. Economia
 
-- Ordem: radar → notícias → Mural → discussões (o essencial primeiro; o modo essencial para depois da etapa 3).
+- Ordem: radar → notícias → Mural → discussões (o essencial primeiro; o modo essencial para depois da etapa 3). O modo
+  só notícias (seção 8) é outra coisa: duas checagens curtas por dia, só da etapa 3.
 - Tetos por rodada: radar 60, notícias 6 (o do servidor), Mural 25, discussões 5.
 - Lotes: o pedido comum vai uma vez por lote. Subagentes no máximo 3 por vez. **Protocolo do subagente:** recebe só o
   caminho da pasta do seu lote (nunca o texto colado no prompt) e esta instrução: "Leia o lote.md (ou <slug>.pedido.md)
@@ -223,7 +224,31 @@ Refazer cards antigos no formato card-infográfico é outra ferramenta (`card-v2
 - Pouco trabalho (até ~10 itens do radar, 1–2 lotes do Mural, 1 discussão): faça você mesmo; subagente custa a partida.
 - Nunca leia o payload inteiro (~9,7 MB): use só os SQL acima. Não releia o que a ferramenta já conferiu.
 
-## 8. Relatório (curto)
+## 8. Modo só notícias (checagem das 11h17 e das 15h17 de Brasília)
+
+Pedido do professor (30/11/2026): além da rodada diária completa (madrugada), duas checagens por dia SÓ de Breaking
+News regulatórias: aprovação de medicamento de endocrinologia pela Anvisa ou pela FDA. Nesse modo **não** se faz radar,
+páginas do Mural nem discussões, e não se gasta mais que o necessário (sem `get_session`, sem subagente, sem ler a
+SKILL inteira de novo: só esta seção e a etapa 3). 14h17 e 18h17 UTC ficam fora das janelas do radar.
+
+1. `node $F/noticias.js candidatas - $T/news` (sem SQL: só os feeds). Zero candidatas → **termine em silêncio**, sem
+   relatório ao professor. É o caso comum.
+2. Com candidata: rode o SQL das chaves (etapa 3, passo 1), salve em `$T/news/chaves.json` e rode de novo
+   `node $F/noticias.js candidatas $T/news/chaves.json $T/news` (tira o que já está em `radar_avisos`, nos avisos do
+   professor ou no `radar_hidden`). Zero → silêncio.
+3. `breaking: true` só para APROVAÇÃO, REGISTRO ou INDICAÇÃO NOVA de medicamento de endocrinologia/metabolismo pela
+   Anvisa ou pela FDA, com o evento nos últimos 30 dias (a data no texto, não a do feed). Lançamento comercial, ensaio,
+   congresso, alerta de segurança, recolhimento e notícia de outra área = `false`. Grave `$T/news/respostas.json`.
+4. `node $F/noticias.js validar $T/news` → `gravar.sql` (o item sai com `pushPendente: true` quando a fonte é oficial;
+   o push vai na próxima rodada do radar, 17h ou 7h30 de Brasília, um por dia). Nada a inserir → silêncio.
+5. Rode `gravar.sql` e confira `gravada`/`confere`. Relatório: uma linha só ("Breaking News: <título> (FDA), push na
+   próxima rodada do radar").
+
+⚠️ A Anvisa chega pelo Google News (`news.google.com`; o gov.br não tem feed). Se o proxy recusar esse host (403, como
+neste ambiente em 30/11), só a FDA é vista: diga isso numa linha só na primeira checagem do dia em que acontecer, não em
+toda checagem.
+
+## 9. Relatório (curto)
 
 Uma linha por etapa que teve trabalho, por exemplo: "Radar: 31 resumos (2 ocultos). Notícias: 1 Breaking News (push
 na próxima rodada do radar). Mural: 22 páginas, 1 falha (sem texto). Discussões: 3." Inclua o que ficou para amanhã
