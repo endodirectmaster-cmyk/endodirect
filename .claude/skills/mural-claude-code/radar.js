@@ -185,12 +185,13 @@ async function validar(pasta) {
 }
 
 function sqlGravar(patches, ocultar) {
+  if (JSON.stringify([patches, ocultar]).indexOf('$radar_cc$') >= 0) throw new Error('o texto contém a etiqueta $radar_cc$ do bloco SQL');
   const lp = patches.map((p) => ({ sid: p.sid, patch: p.patch }));
   const conf = patches.map((p) => '(' + [P.q(p.sid), P.q(p.md5), P.q(p.chaves)].join(', ') + ')');
   return `-- Radar: ${patches.length} resumo(s) e ${ocultar.length} ocultado(s) pelo Claude Code (radar.js validar, ${new Date().toISOString()}).
 -- Uma transação: payload travado (FOR UPDATE), backup de cada item em endodirect_tarefa_cc_bkp, jsonb_set POR ITEM
 -- (só em item que ainda está com aiSummary=false) e uma gravação no fim. Recusa nas janelas do radar (10:30/20:00 UTC).
-do $$
+do $radar_cc$
 declare p jsonb; pos int; n int := 0; r record;
 begin
   if ${P.JANELA_RADAR_SQL} then
@@ -219,7 +220,7 @@ begin
   if n > 0 then
     update public.endodirect_global_state set payload = p where id = 'main';
   end if;
-end $$;
+end $radar_cc$;
 -- Conferência: cada resumo gravado bate com o md5 calculado na ferramenta; cada ocultado está no radar_hidden.
 select v.sid, x->>'aiSummary' as ai_summary,
   md5((select jsonb_object_agg(k, x->k) from unnest(string_to_array(v.chaves, ',')) k)::text) = v.md5 as confere

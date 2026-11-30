@@ -89,11 +89,12 @@ async function validar(pasta) {
 }
 
 function sqlGravar(itens) {
+  if (JSON.stringify(itens).indexOf('$noticia_cc$') >= 0) throw new Error('o texto contém a etiqueta $noticia_cc$ do bloco SQL');
   const conf = itens.map((it) => '(' + P.q(it.sourceId) + ', ' + P.q(P.md5(P.jsonbTexto(it))) + ')');
   return `-- Notícias: ${itens.length} Breaking News do Claude Code (noticias.js validar, ${new Date().toISOString()}).
 -- Uma transação: payload travado, guarda de duplicata (sourceId, link ou título já no radar_avisos), registro em
 -- endodirect_tarefa_cc_bkp (antes = null: não existia) e jsonb_insert POR ITEM no topo. Recusa nas janelas do radar.
-do $$
+do $noticia_cc$
 declare p jsonb; n int := 0; r record;
 begin
   if ${P.JANELA_RADAR_SQL} then
@@ -112,7 +113,7 @@ begin
   if n > 0 then
     update public.endodirect_global_state set payload = p where id = 'main';
   end if;
-end $$;
+end $noticia_cc$;
 -- Conferência: cada notícia está no radar_avisos e é idêntica à que a ferramenta montou.
 select v.sid, (y.x is not null) as gravada, md5(y.x::text) = v.md5 as confere, y.x->>'pushPendente' as push_pendente
 from (values ${conf.join(',\n  ')}) v(sid, md5)
