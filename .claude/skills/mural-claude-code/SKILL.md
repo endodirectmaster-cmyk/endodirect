@@ -46,7 +46,7 @@ tempo**; cada subagente escreve, valida e grava o **seu** `gravar.sql` (seção 
   `jsonb_insert` e `||`). Junto sai `ensaio.sql`: o mesmo SQL, mas a conferência vira um erro proposital ("ENSAIO (nada
   gravado): …") e a transação é desfeita. Use na primeira rodada ou na dúvida; depois rode o `gravar.sql`.
 - Backup: toda gravação guarda antes o estado anterior de cada item em `endodirect_tarefa_cc_bkp` (etapa, chave, antes,
-  md5_antes, motivo; `antes` nulo = não existia). A tabela existe desde 30/11; se sumir, recrie com
+  md5_antes, motivo; `antes` nulo = não existia; na etapa `news_fora`, `antes` é a notícia candidata decidida 'fora'). A tabela existe desde 30/11; se sumir, recrie com
   `supabase/tarefa-claude-code-bkp.sql`. Nunca regrave o payload inteiro de fora: o radar_avisos é alterado item a item,
   dentro do banco, com o payload travado (`FOR UPDATE`).
 - Rede: as ferramentas que leem PubMed/PMC/Europe PMC/feeds se relançam com `NODE_USE_ENV_PROXY=1` (o fetch do Node só

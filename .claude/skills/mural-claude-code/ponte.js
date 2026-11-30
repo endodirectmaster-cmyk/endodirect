@@ -109,8 +109,13 @@ function arquivosFonte(pasta) {
   });
   return out.sort();
 }
-// Nome de arquivo a partir do sourceId (pubmed:123 → pubmed_123).
-function slug(id) { return String(id || '').replace(/^https?:\/\//, '').replace(/[^A-Za-z0-9.-]+/g, '_').slice(0, 90); }
+// Nome de arquivo a partir do sourceId (pubmed:123 → pubmed_123). Id comprido (journalrss: com o link inteiro) fica com
+// o começo, o fim e um pedaço do md5: cortar em 90 juntava os artigos da mesma revista do ScienceDirect
+// ("…_pii_S1530891X2601…") num arquivo só.
+function slug(id) {
+  const s = String(id || '').replace(/^https?:\/\//, '').replace(/[^A-Za-z0-9.-]+/g, '_');
+  return s.length <= 90 ? s : s.slice(0, 40) + '_' + s.slice(-36) + '_' + crypto.createHash('md5').update(String(id), 'utf8').digest('hex').slice(0, 8);
+}
 
 // ---------------------------------------------------------------------------------------------------------------------
 // SQL
