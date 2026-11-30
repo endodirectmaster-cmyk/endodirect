@@ -2666,6 +2666,15 @@ try {
   const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
   fail('regressão das telas novas do painel do professor (index.html) falhou:\n' + out);
 }
+// TELAS DO ALUNO NO FORMATO NOVO (30/11/2026). Professor: "Melhorar o layout dessas duas ferramentas no painel do
+// aluno", "Melhorar o layout também desses dois" e "Layout dos podcasts também".
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-telas-aluno-novas.js')], { stdio: 'pipe' });
+  ok('Aluno: Diretrizes, Flashcards e Mapas na grade dos Resumos; Cursos com progresso e "Em breve"; Podcasts com o número em selo');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão das telas novas do aluno (index.html) falhou:\n' + out);
+}
 
 // CÓPIA ENDODIRECT DE QUESTÃO DO TEEM (28/11/2026). Professor: "Pode deixar conforme você sugeriu" (para quem tem o
 // EndoTEEM, a cópia sai do Banco quando a original TEEM está nele; nada é apagado).

@@ -2234,6 +2234,21 @@ html[data-theme="light"] .adm-toc-it.on{color:#2f5fc4}
 .pod-prog .pod-oculta input{accent-color:var(--grn);width:15px;height:15px;margin:0}
 .pod-corpo{margin-left:calc(46px + .8rem)}
 .pod-mais{display:none}
+/* Podcasts no formato novo (30/11/2026; professor: "Layout dos podcasts também"): número do episódio em selo,
+   descrição mais legível, player e "Marcar como ouvido" na mesma linha, sem a linha "Acesse/Siga" (o aluno já
+   está no Endodirect). */
+#pod-list .pod-card{padding:1rem 1.15rem}
+.pod-ico{background:var(--blue-l)}
+.pod-nome{font-size:.95rem;line-height:1.35;display:flex;align-items:baseline;gap:.45rem;flex-wrap:wrap}
+.pod-num{display:inline-flex;align-items:center;padding:1px 7px;border-radius:6px;background:var(--blue);color:#fff;font-size:.66rem;font-weight:800;letter-spacing:.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pod-meta{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.pod-meta .tag{margin-right:0!important}
+.pod-data{font-size:.72rem;color:var(--t3);font-variant-numeric:tabular-nums}
+#pod-list .pod-card .pod-desc{font-size:.8rem;color:var(--t2);line-height:1.6}
+.pod-card .pod-links{display:none}
+.pod-corpo{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:.8rem;align-items:center}
+.pod-corpo>.pod-texto,.pod-corpo>.pod-mais,.pod-corpo>.asset-meta{grid-column:1 / -1}
+.pod-corpo>.pod-acoes{margin-top:0}
 /* QUANDO REVISAR, EM PALAVRAS (proposta 12): na linha da subespecialidade. */
 .sr-quando{color:var(--grn);font-weight:600}
 .sr-quando.hoje{color:var(--red)}
@@ -2241,7 +2256,8 @@ html[data-theme="light"] .adm-toc-it.on{color:#2f5fc4}
   .pod-ico{width:36px;height:36px;font-size:1.05rem;border-radius:9px}
   .pod-nome{font-size:.9rem}
   .pod-meta{margin-bottom:0}
-  .pod-corpo{margin-left:0;margin-top:.6rem}
+  .pod-corpo{margin-left:0;margin-top:.6rem;display:block}
+  .pod-corpo>.pod-acoes{margin-top:.55rem}
   .pod-card .pod-desc{font-size:.8rem;line-height:1.55}
   .pod-card .pod-links{display:none}
   .pod-longo:not(.pod-aberto) .pod-texto .pod-desc{max-height:4.7em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent);margin-bottom:.2rem}
@@ -2392,6 +2408,30 @@ html[data-theme="light"] .adm-toc-it.on{color:#2f5fc4}
 .curso-tile .ct-nome{font-size:.88rem;font-weight:700;color:var(--tx);line-height:1.3;padding:.15rem .15rem 0}
 .curso-tile .ct-sub{font-size:.72rem;color:var(--t3);padding:0 .15rem .1rem}
 .curso-tile .ct-sub.gold{color:var(--gold);font-weight:700}
+/* Cursos do aluno no formato novo (30/11/2026; professor: "Melhorar o layout dessas duas ferramentas no painel do
+   aluno"): no computador, cards maiores com módulos e progresso; curso sem aula vira "Em breve" no fim. */
+.curso-grade{display:flex;flex-wrap:wrap;gap:.9rem;width:100%}
+@media(min-width:900px){.curso-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}.curso-grade .curso-tile{max-width:none;min-width:0;padding:.6rem .6rem .85rem}.curso-grade .curso-tile .ct-nome{font-size:.98rem}}
+.curso-tile .ct-prog{display:flex;flex-direction:column;gap:.3rem;padding:.4rem .15rem 0;font-size:.72rem;color:var(--t2)}
+.curso-tile .ct-bar{display:block;height:5px;border-radius:5px;background:var(--bd);overflow:hidden}
+.curso-tile .ct-bar>span{display:block;height:100%;border-radius:5px;background:var(--blue2)}
+.curso-tile .ct-bar>span.ok{background:var(--grn)}
+.curso-tile.breve{cursor:default;border-style:dashed;opacity:.78}
+.curso-tile.breve:hover{transform:none;border-color:var(--bd2)}
+.ct-chip{display:inline-block;font-size:.66rem;font-weight:700;padding:.1rem .55rem;border-radius:999px;background:var(--s2);border:1px solid var(--bd);color:var(--t2)}
+/* Flashcards (30/11/2026): ações no cabeçalho, título da subespecialidade aberta e cartões sem a faixa grossa
+   colorida à esquerda (a cor fica num filete no topo e no rótulo). */
+.fc-ph{display:flex;align-items:flex-end;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+.fc-ph .fc-acoes{display:flex;gap:8px;flex-wrap:wrap}
+.fc-sub-tit{display:flex;align-items:center;gap:.65rem;width:100%;margin:0 0 .45rem}
+.fc-sub-tit .dsb-ico{display:inline-flex;align-items:center;justify-content:center;width:2.3rem;height:2.3rem;border-radius:11px;background:var(--blue-l);font-size:1.15rem;flex:none}
+.fc-sub-tit h2{margin:0;font-size:1.1rem;color:var(--tx);line-height:1.25}
+.fc-sub-tit>span:last-child{font-size:.78rem;color:var(--t3);white-space:nowrap}
+#panel-flash .fc-grid{grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px}
+#panel-flash .fc-card{min-height:164px}
+#panel-flash .fc-face-front,#panel-flash .fc-face-back{border-top:3px solid var(--fc-cor,var(--bd))}
+#panel-flash .fc-cat{font-size:.6rem}
+#panel-flash .fc-front{font-size:.86rem;font-weight:600;line-height:1.45}
 /* Mesma capa no painel do professor, dentro do card de curso já existente. */
 .dir-sub-btn .curso-capa{margin-bottom:.55rem}
 .dir-back{display:inline-flex;align-items:center;gap:.35rem;background:#e8eefb;border:1px solid #c7d3ee;color:#16223f;font-weight:700;cursor:pointer;font-size:.78rem;padding:.4rem .85rem;border-radius:999px;margin-bottom:.9rem;transition:.15s;font-family:var(--font)}
@@ -4161,12 +4201,13 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
     </div>
     <div class="panel" id="panel-flash">
       <div class="breadcrumb">Dashboard <b>/ Flashcards</b></div>
-      <div class="ph"><h1>Flashcards</h1></div>
-      <div class="pc">
-        <div class="fc-acoes" style="display:flex;gap:8px;margin-bottom:.85rem;flex-wrap:wrap">
-          <button class="btn btn-primary" id="fc-btn-create">+ Novo card</button>
-          <button class="btn btn-outline" id="fc-btn-study">📖 Estudar</button>
+      <div class="ph fc-ph"><h1>Flashcards</h1>
+        <div class="fc-acoes">
+          <button class="btn btn-outline" id="fc-btn-create">+ Novo card</button>
+          <button class="btn btn-primary" id="fc-btn-study">Estudar</button>
         </div>
+      </div>
+      <div class="pc">
         <div id="fc-create" style="display:none" class="gen-box">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.65rem"><span class="sec-title">Novo card</span><button class="btn btn-ghost btn-sm" id="fc-create-cancel">✕</button></div>
           <div class="fld2"><label>Frente</label><textarea id="fc-f" rows="2" placeholder="Pergunta"></textarea></div>
@@ -16137,8 +16178,12 @@ function renderFC(){
     // GRADE de subespecialidades — mesmo layout do painel do professor.
     if(frow)frow.style.display='none';
     el.className='';
-    el.innerHTML='<div class="dir-sub-grid">'+fcSubList().map(function(o){
-      return '<button class="dir-sub-btn" data-fcsub="'+esc(o.sub)+'"><div class="dsb-ico">'+dirSubIcon(o.sub)+'</div><h3>'+esc(o.sub)+novosDeTotalHTML(o.novos,o.count,false)+'</h3><div class="dsb-cnt">'+o.count+' card'+(o.count===1?'':'s')+'</div></button>';
+    // Formato dos Resumos (30/11/2026; professor: "Melhorar o layout também desses dois"): resumo no topo,
+    // 4 colunas, ícone em quadrado.
+    var _fl=fcSubList(),_ft=0;_fl.forEach(function(o){_ft+=o.count;});
+    el.innerHTML='<div class="resu-resumo"><span><b>'+_fl.length+'</b> '+(_fl.length===1?'subespecialidade':'subespecialidades')+'</span><span><b>'+_ft.toLocaleString('pt-BR')+'</b> '+(_ft===1?'card':'cards')+'</span></div>'
+      +'<div class="dir-sub-grid resu-grade">'+_fl.map(function(o){
+      return '<button class="dir-sub-btn resu-subbtn" data-fcsub="'+esc(o.sub)+'"><div class="dsb-ico">'+dirSubIcon(o.sub)+'</div><h3>'+esc(o.sub)+novosDeTotalHTML(o.novos,o.count,false)+'</h3><div class="dsb-cnt">'+o.count.toLocaleString('pt-BR')+' card'+(o.count===1?'':'s')+'</div></button>';
     }).join('')+'</div>';
     return;
   }
@@ -16146,7 +16191,8 @@ function renderFC(){
   var subList=DB.fc.filter(function(c){return subOf(c)===fcFilter;});
   if(frow){
     frow.style.display='flex';
-    var tabs='<button class="dir-back" data-fcsub="">← Subespecialidades</button>';
+    var tabs='<button class="dir-back" data-fcsub="">← Subespecialidades</button>'
+      +'<div class="fc-sub-tit"><span class="dsb-ico">'+dirSubIcon(fcFilter)+'</span><h2>'+esc(fcFilter)+'</h2><span>'+subList.length+' card'+(subList.length===1?'':'s')+'</span></div>';
     tabs+=filtroCaixaHTML('Subtópico','fctema',
       [{v:'',t:'Todos ('+subList.length+')'}].concat(temaListFor(subList,fcFilter).map(function(o){return {v:o.tema,t:o.tema+' ('+o.count+')'};})),
       fcTema);
@@ -16163,7 +16209,7 @@ function renderFC(){
   el.innerHTML=list.map(function(c){var i=DB.fc.indexOf(c);var col=fcCatColor(c.cat);return'<div class="fc-card" data-fctoggle="'+i+'" data-fav-tit="'+esc(c.front||'')+'" data-fav-sub="'+esc(c.cat||'')+'">'
       // A estrela fica FORA do .fc-inner que gira: dentro, ela viraria de cabeca
       // para baixo junto com o card ao ser revelado.
-      +'<span style="position:absolute;top:.4rem;right:2rem;z-index:3">'+favStarHTML('flashcard',c)+'</span>'+'<div class="fc-inner"><div class="fc-face fc-face-front" style="border-left:5px solid '+col+'"><div class="fc-cat" style="color:'+col+'">'+esc(c.cat||'Geral')+(c.shared?novoSeloHTML(c):'')+'</div><div class="fc-front">'+esc(c.front)+'</div><div class="fc-hint">Clique para virar ↻</div></div><div class="fc-face fc-face-back" style="border-left:5px solid '+col+'"><div class="fc-cat" style="color:'+col+'">Resposta</div><div class="fc-back">'+esc(c.back)+'</div><div class="fc-hint">Clique para voltar ↺</div></div></div></div>';}).join('')
+      +'<span style="position:absolute;top:.4rem;right:2rem;z-index:3">'+favStarHTML('flashcard',c)+'</span>'+'<div class="fc-inner"><div class="fc-face fc-face-front" style="--fc-cor:'+col+'"><div class="fc-cat" style="color:'+col+'">'+esc(c.cat||'Geral')+(c.shared?novoSeloHTML(c):'')+'</div><div class="fc-front">'+esc(c.front)+'</div><div class="fc-hint">Clique para virar ↻</div></div><div class="fc-face fc-face-back" style="--fc-cor:'+col+'"><div class="fc-cat" style="color:'+col+'">Resposta</div><div class="fc-back">'+esc(c.back)+'</div><div class="fc-hint">Clique para voltar ↺</div></div></div></div>';}).join('')
     +(fcPaginas>1?'<div class="fc-pag" style="grid-column:1/-1">'
       +'<div style="text-align:center;font-size:.72rem;color:var(--t3);margin-top:.4rem">'+(fcIni+1)+'–'+(fcIni+list.length)+' de '+todos.length+' flashcards</div>'
       +muralPagerHTML(fcPagina,fcPaginas,'fc-pag')+'</div>':'');
@@ -16558,11 +16604,16 @@ function renderMMList(){
   if(!mmSubSel){
     if(panel)panel.classList.add('mm-grid');
     if(head)head.innerHTML='';
-    var cards=mmSubGrid().map(function(s){
-      return '<button class="dir-sub-btn" data-mmsubsel="'+esc(s.sub)+'"><div class="dsb-ico">'+dirSubIcon(s.sub)+'</div><h3>'+esc(s.sub)+novosDeTotalHTML(s.novos,s.count,false)+'</h3><div class="dsb-cnt">'+s.count+' mapa'+(s.count===1?'':'s')+'</div></button>';
+    // Formato dos Resumos (30/11/2026; professor: "Melhorar o layout também desses dois"): resumo no topo no
+    // lugar de "Salvos (82)", 4 colunas, ícone em quadrado.
+    var _mg=mmSubGrid();
+    var cards=_mg.map(function(s){
+      return '<button class="dir-sub-btn resu-subbtn" data-mmsubsel="'+esc(s.sub)+'"><div class="dsb-ico">'+dirSubIcon(s.sub)+'</div><h3>'+esc(s.sub)+novosDeTotalHTML(s.novos,s.count,false)+'</h3><div class="dsb-cnt">'+s.count+' mapa'+(s.count===1?'':'s')+'</div></button>';
     }).join('');
-    setText('mm-count','('+(shared.length+(DB.mm||[]).filter(function(m){return !(m&&m.seed);}).length)+')');
-    el.innerHTML='<div class="dir-sub-grid">'+cards+'</div>';
+    var _mt=shared.length+(DB.mm||[]).filter(function(m){return !(m&&m.seed);}).length;
+    setText('mm-count','('+_mt+')');
+    el.innerHTML='<div class="resu-resumo"><span><b>'+_mg.length+'</b> '+(_mg.length===1?'subespecialidade':'subespecialidades')+'</span><span><b>'+_mt+'</b> '+(_mt===1?'mapa':'mapas')+'</span></div>'
+      +'<div class="dir-sub-grid resu-grade">'+cards+'</div>';
     return;
   }
   // Nível 2 — dentro da subespecialidade: cabeçalho + abas de subtópico + lista.
@@ -17150,6 +17201,12 @@ function podAudioLigar(el){
     a.addEventListener('timeupdate',chk);a.addEventListener('ended',chk);
   });
 }
+// Número do episódio em destaque (30/11/2026; professor: "Layout dos podcasts também"): "FD 111 - Devo..." vira
+// o selo "FD 111" e o título sem o número.
+function podTituloHTML(t){
+  var s=String(t||''),m=s.match(/^\s*(FD\s*\d+)\s*[-–—:.]\s*(\S[\s\S]*)$/i);
+  return m?'<span class="pod-num">'+esc(m[1].replace(/\s+/,' ').toUpperCase())+'</span>'+esc(m[2]):esc(s);
+}
 function podDataStr(p){var t=p&&Number(p.at);if(!t)return '';var d=new Date(t);return isNaN(d.getTime())?'':d.toLocaleDateString('pt-BR');}
 function renderPodcasts(){
   var frow=document.getElementById('pod-filter-row');
@@ -17174,7 +17231,7 @@ function renderPodcasts(){
   var _ver=podOcultaOuvidos?list.filter(function(p){return !podOuvido(p);}):list;
   var _pg=listaPaginas(_ver.length,podPor,podPagina);podPagina=_pg.pagina;
   var _mostra=_ver.slice(podPagina*podPor,podPagina*podPor+podPor);
-  el.innerHTML=podProgHTML()+listaPorHTML('pod',podPor,_ver.length,_ver.length===1?'episódio':'episódios')+(_ver.length?'':'<div class="empty">Você já ouviu todos os episódios desta lista. Desmarque "Ocultar os já ouvidos" para vê-los de novo.</div>')+_mostra.map(function(p){var a=podArea(p);var dt=podDataStr(p);var _pt=podDescPartes(p.desc),_longo=_pt.texto.join(' ').length>180;var _ok=podOuvido(p);return'<div class="card pod-card'+(_ok?' pod-ouvido':'')+'" data-pod-at="'+(+p.at||0)+'" data-pod-key="'+esc(podKey(p))+'"><div class="pod-cab"><div class="pod-ico">🎧</div><div class="pod-tit"><div class="pod-nome">'+esc(p.title)+'</div><div class="pod-meta"><span class="tag tag-blue" style="margin-right:5px">'+esc(rotuloSubesp(a))+'</span>'+(dt?'<span style="margin-right:5px">📅 '+esc(dt)+'</span>':'')+(_ok?'<span class="pod-ouvido-tag">✓ Ouvido</span>':'')+'</div></div></div><div class="pod-corpo'+(_longo?' pod-longo':'')+'"><div class="pod-texto">'+podDescCompletoHTML(p.desc)+'</div>'+(_longo?'<button type="button" class="pod-mais" data-pod-mais aria-expanded="false">Ler mais</button>':'')+podcastPlayerHTML(p)+podBotaoOuvidoHTML(_ok)+'</div></div>';}).join('')+muralPagerHTML(podPagina,_pg.paginas,'pod-pag');
+  el.innerHTML=podProgHTML()+listaPorHTML('pod',podPor,_ver.length,_ver.length===1?'episódio':'episódios')+(_ver.length?'':'<div class="empty">Você já ouviu todos os episódios desta lista. Desmarque "Ocultar os já ouvidos" para vê-los de novo.</div>')+_mostra.map(function(p){var a=podArea(p);var dt=podDataStr(p);var _pt=podDescPartes(p.desc),_longo=_pt.texto.join(' ').length>180;var _ok=podOuvido(p);return'<div class="card pod-card'+(_ok?' pod-ouvido':'')+'" data-pod-at="'+(+p.at||0)+'" data-pod-key="'+esc(podKey(p))+'"><div class="pod-cab"><div class="pod-ico">🎧</div><div class="pod-tit"><div class="pod-nome">'+podTituloHTML(p.title)+'</div><div class="pod-meta"><span class="tag tag-blue" style="margin-right:5px">'+esc(rotuloSubesp(a))+'</span>'+(dt?'<span class="pod-data">'+esc(dt)+'</span>':'')+(_ok?'<span class="pod-ouvido-tag">✓ Ouvido</span>':'')+'</div></div></div><div class="pod-corpo'+(_longo?' pod-longo':'')+'"><div class="pod-texto">'+podDescCompletoHTML(p.desc)+'</div>'+(_longo?'<button type="button" class="pod-mais" data-pod-mais aria-expanded="false">Ler mais</button>':'')+podcastPlayerHTML(p)+podBotaoOuvidoHTML(_ok)+'</div></div>';}).join('')+muralPagerHTML(podPagina,_pg.paginas,'pod-pag');
   podAudioLigar(el);
   qotdArchLigaPaginacao(el,'pod',function(n){podPor=n;lsSet('pod_por_pagina',n);podPagina=0;renderPodcasts();},function(d){podPagina+=d;renderPodcasts();});
 }
@@ -17453,6 +17510,22 @@ function cursoCapaHTML(nome,slug,capaUrl,altura,cinza){
     +(img?'<img class="cc-img" src="'+esc(img)+'" alt="" loading="lazy" onerror="this.remove()">':'')
     +'</div>';
 }
+// Progresso no curso aberto (30/11/2026): "Você concluiu 5 de 37 aulas" + atalho para a próxima aula não
+// concluída, na ordem dos módulos (a mesma da grade) e, dentro do módulo, na ordem do professor.
+function cursoProgHTML(aulas){
+  if(!aulas||!aulas.length)return '';
+  var data=Array.isArray(admCursos)?admCursos:[];
+  var ord=aulas.slice().sort(function(a,b){
+    var ma=(a.modulo||'Geral').trim()||'Geral',mb=(b.modulo||'Geral').trim()||'Geral';
+    return ma===mb?data.indexOf(a)-data.indexOf(b):ma.localeCompare(mb,'pt-BR');
+  });
+  var ok=ord.filter(cursoAulaDone).length,n=ord.length,prox=null;
+  for(var k=0;k<ord.length;k++){if(!cursoAulaDone(ord[k])){prox=ord[k];break;}}
+  var txt=ok===n?('Você concluiu <b>todas as '+n+'</b> aulas'):(ok?('Você concluiu <b>'+ok+' de '+n+'</b> aulas'):'Você ainda não concluiu nenhuma aula');
+  return '<div class="resu-prog" style="grid-column:1/-1"><span>'+txt+'</span><span class="resu-prog-bar"><span'+(ok===n?' class="ok"':'')+' style="width:'+Math.round(100*ok/n)+'%"></span></span>'
+    +(prox?'<button type="button" class="resu-prog-go" data-curso-play="'+data.indexOf(prox)+'">'+(ok?'Continuar':'Começar')+': '+esc(prox.title||'Videoaula')+' →</button>':'')
+    +'</div>';
+}
 function renderCursosAluno(){
   try{aplicarCursoLinkPendente();}catch(e){}
   var data=Array.isArray(admCursos)?admCursos:[];
@@ -17480,16 +17553,36 @@ function renderCursosAluno(){
         +cursoCapaHTML(nome,slug,capa,0,true)
         +'<span class="ct-nome" style="color:var(--t2)">'+esc(nome)+'</span><span class="ct-sub">'+textoCompra('🔒 Fazer upgrade','🔒 Não incluído')+'</span></button>';
     }
-    var subline=sample?'<span class="ct-sub gold">🎁 amostra grátis</span>':'<span class="ct-sub">'+n+' aula'+(n===1?'':'s')+'</span>';
+    // Curso ainda sem aula (30/11/2026; professor, com print de "Hiperglicemia Hospitalar · 0 aulas": "Melhorar o
+    // layout"): vira "Em breve", sem clique, no fim da grade.
+    if(!n&&!sample){
+      return '<div class="curso-tile breve" aria-disabled="true">'+cursoCapaHTML(nome,slug,capa,0,true)
+        +'<span class="ct-nome">'+esc(nome)+'</span><span class="ct-sub"><span class="ct-chip">Em breve</span></span></div>';
+    }
+    // Módulos e progresso do aluno no curso ("5 de 37 concluídas").
+    var _al=data.filter(function(c){return c.curso===slug&&aulaLiberada(c);}),_md={},_ok=0;
+    _al.forEach(function(c){_md[(c.modulo||'Geral').trim()||'Geral']=1;if(cursoAulaDone(c))_ok++;});
+    var _nm=Object.keys(_md).length,_pc=_al.length?Math.round(100*_ok/_al.length):0;
+    var subline=sample?'<span class="ct-sub gold">🎁 amostra grátis</span>'
+      :'<span class="ct-sub">'+n+' aula'+(n===1?'':'s')+(_nm>1?' · '+_nm+' módulos':'')+'</span>'
+        +'<span class="ct-prog"><span class="ct-bar"><span'+(_ok&&_ok===_al.length?' class="ok"':'')+' style="width:'+_pc+'%"></span></span>'
+        +'<span>'+(_ok?(_ok===_al.length?'Curso concluído':_ok+' de '+_al.length+' concluídas'):'Nenhuma aula concluída')+'</span></span>';
     return '<button type="button" class="curso-tile'+(active?' on':'')+'" data-cursofilter="'+esc(slug)+'">'
       +cursoCapaHTML(nome,slug,capa,0,false)
       +'<span class="ct-nome">'+esc(nome)+'</span>'+subline+'</button>';
   }
   var allCount=data.filter(function(c){return cursoAcessivel(c.curso);}).length;
   var catVis=catalog.filter(function(cc){return cursoVisivel(cc.slug);});
+  // Os que ainda não têm aula vão para o fim (o resto segue a ordem do catálogo).
+  var _vazio=function(cc){return cursoAcessivel(cc.slug)&&!(cnt[cc.slug]||0);};
+  catVis=catVis.filter(function(cc){return !_vazio(cc);}).concat(catVis.filter(_vazio));
+  var _cAc=catVis.filter(function(cc){return cursoAcessivel(cc.slug)&&(cnt[cc.slug]||0);});
+  var _aAc=0,_aOk=0;_cAc.forEach(function(cc){_aAc+=cnt[cc.slug]||0;});
+  data.forEach(function(c){if(cursoAcessivel(c.curso)&&aulaLiberada(c)&&cursoAulaDone(c))_aOk++;});
+  var _rc=_cAc.length?'<div class="resu-resumo" style="width:100%"><span><b>'+_cAc.length+'</b> '+(_cAc.length===1?'curso':'cursos')+'</span><span><b>'+_aAc+'</b> '+(_aAc===1?'aula':'aulas')+'</span><span><b>'+_aOk+'</b> '+(_aOk===1?'concluída':'concluídas')+'</span></div>':'';
   if(frow)frow.innerHTML=cursoFilter?''
-    :('<div style="font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);margin-bottom:.6rem;width:100%">Escolha um curso para abrir</div>'
-      +'<div style="display:flex;flex-wrap:wrap;gap:.7rem;width:100%">'+catVis.map(function(cc){return aTile(cc.slug,cc.nome,cnt[cc.slug]||0,cc.capa);}).join('')+'</div>');
+    :(_rc+'<div style="font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);margin:.1rem 0 .55rem;width:100%">Escolha um curso para abrir</div>'
+      +'<div class="curso-grade">'+catVis.map(function(cc){return aTile(cc.slug,cc.nome,cnt[cc.slug]||0,cc.capa);}).join('')+'</div>');
   if(cursoFilter&&!cursoAcessivel(cursoFilter)&&!cursoTemLiberada(cursoFilter)){cursoFilter='';cursoMod='';}
   var el=document.getElementById('curso-list');if(!el)return;
   // Primeira entrada: mostra só os cards de curso (frow). As subespecialidades
@@ -17510,14 +17603,19 @@ function renderCursosAluno(){
   }
   // Nível 1 — grade de subespecialidades (módulos) do escopo.
   if(!cursoMod){
-    var seen={};scope.forEach(function(c){var m=(c.modulo||'Geral').trim()||'Geral';seen[m]=(seen[m]||0)+1;});
+    var seen={},feitos={};scope.forEach(function(c){var m=(c.modulo||'Geral').trim()||'Geral';seen[m]=(seen[m]||0)+1;if(cursoAulaDone(c))feitos[m]=(feitos[m]||0)+1;});
     var mods=Object.keys(seen).sort(function(a,b){return a.localeCompare(b,'pt-BR');});
     var cnome=cursoNomeBySlug(cursoFilter);
     var ccat=(Array.isArray(catalogoCursos)?catalogoCursos:[]).filter(function(x){return x&&x.slug===cursoFilter;})[0];
     // SÓ "← VOLTAR" (14/11/2026; print do professor na tela do curso: "Apenas 'Voltar'"), como na aula aberta.
     el.innerHTML='<button class="dir-back" data-cursobackcursos style="grid-column:1/-1;justify-self:start;margin-bottom:.4rem">← Voltar</button>'
       +'<div class="ph" style="grid-column:1/-1;margin-top:0;display:flex;align-items:center;gap:.7rem"><div style="width:62px;flex-shrink:0">'+cursoCapaHTML(cnome,cursoFilter,ccat&&ccat.capa,44,false)+'</div><h1 style="font-size:1.05rem;margin:0">'+esc(cnome)+'</h1></div>'
-      +mods.map(function(m){return '<button class="dir-sub-btn" data-cursomod="'+esc(m)+'"><div class="dsb-ico">'+dirSubIcon(m)+'</div><h3>'+esc(m)+'</h3><div class="dsb-cnt">'+seen[m]+' aula'+(seen[m]===1?'':'s')+'</div></button>';}).join('')
+      +cursoProgHTML(scope)
+      +'<div class="dir-sub-grid resu-grade" style="grid-column:1/-1;margin-top:.2rem">'+mods.map(function(m){
+        var f=feitos[m]||0,t=seen[m],pc=Math.round(100*f/t);
+        return '<button class="dir-sub-btn resu-subbtn" data-cursomod="'+esc(m)+'"><div class="dsb-ico">'+dirSubIcon(m)+'</div><h3>'+esc(m)+'</h3><div class="dsb-cnt">'+t+' aula'+(t===1?'':'s')+'</div>'
+          +'<span class="resu-sub-prog"><span class="resu-prog-bar"><span'+(f===t?' class="ok"':'')+' style="width:'+pc+'%"></span></span><span>'+(f===t?'Todas concluídas':(f?f+' de '+t+' concluídas':'Nenhuma concluída ainda'))+'</span></span></button>';
+      }).join('')+'</div>'
       +cursoAmostraCTA(cursoFilter);
     return;
   }
@@ -22390,18 +22488,25 @@ function diretrizesViewHTML(){
         +'<button class="btn btn-primary btn-sm" id="btn-resumos-retry" style="margin-top:.6rem">🔄 Tentar de novo</button></div>';
     }
     // Resumos (27/11/2026): "14 subespecialidades · 118 capítulos · 153 artigos" e 4 colunas.
+    // Diretrizes no mesmo formato (30/11/2026; professor, com print da grade antiga: "Melhorar o layout dessas
+    // duas ferramentas no painel do aluno"): "13 subespecialidades · 72 diretrizes", 4 colunas, ícone em
+    // quadrado, sem a faixa azul à esquerda.
     var _r1='';
+    if(!refPrivadoMode){
+      var _td=0;subs.forEach(function(s){_td+=s.count;});
+      _r1='<div class="resu-resumo"><span><b>'+subs.length+'</b> '+(subs.length===1?'subespecialidade':'subespecialidades')+'</span><span><b>'+_td+'</b> '+(_td===1?'diretriz':'diretrizes')+'</span></div>';
+    }
     if(refPrivadoMode){
       var _tc=0,_ta=0;subs.forEach(function(s){var a=dirArtigoCount(s.sub);_ta+=a;_tc+=s.count-a;});
       _r1='<div class="resu-resumo"><span><b>'+subs.length+'</b> '+(subs.length===1?'subespecialidade':'subespecialidades')+'</span><span><b>'+_tc+'</b> '+(_tc===1?'capítulo':'capítulos')+'</span>'+(_ta?'<span><b>'+_ta+'</b> '+(_ta===1?'artigo':'artigos')+'</span>':'')+'</div>';
     }
     return '<div class="ph"><h1>'+_T+'</h1></div>'+_r1+_avisoDir+offlineAvisoHTML()
-      +'<div class="dir-sub-grid'+(refPrivadoMode?' resu-grade':'')+'">'+subs.map(function(s){
+      +'<div class="dir-sub-grid resu-grade">'+subs.map(function(s){
         var _c=refPrivadoMode?_cntSub(s.count,dirArtigoCount(s.sub)):_cnt(s.count);
         var _nv=dirNovosNaSub(s.sub,refPrivadoMode?dirIsVisibleAnyTipo:dirIsVisible);
         // Degustação: a área com videoaula liberada avisa já na grade.
         var _vl=(_degFmt&&dirVideoAmostraDaSub(s.sub))?'<div class="dsb-vid">🎬 1 videoaula liberada</div>':'';
-        return '<button class="dir-sub-btn'+(refPrivadoMode?' resu-subbtn':'')+'" data-dir-sub="'+esc(s.sub)+'"><div class="dsb-ico">'+dirSubIcon(s.sub)+'</div><h3>'+esc(s.sub)+novosSufixoHTML(_nv,!refPrivadoMode)+'</h3><div class="dsb-cnt">'+_c+'</div>'+_vl+((refPrivadoMode&&offlineIdx[s.sub]&&!offlineUsando)?'<div class="dsb-off">✓ disponível sem internet</div>':'')+((refPrivadoMode&&!_deg1)?resuSubProgressoHTML(s.sub):'')+'</button>';
+        return '<button class="dir-sub-btn resu-subbtn" data-dir-sub="'+esc(s.sub)+'"><div class="dsb-ico">'+dirSubIcon(s.sub)+'</div><h3>'+esc(s.sub)+novosSufixoHTML(_nv,!refPrivadoMode)+'</h3><div class="dsb-cnt">'+_c+'</div>'+_vl+((refPrivadoMode&&offlineIdx[s.sub]&&!offlineUsando)?'<div class="dsb-off">✓ disponível sem internet</div>':'')+((refPrivadoMode&&!_deg1)?resuSubProgressoHTML(s.sub):'')+'</button>';
       }).join('')+'</div>';
   }
   // Nível 2 — grade de temas dentro da subespecialidade.
