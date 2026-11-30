@@ -20,7 +20,9 @@ ok(/\.mv-met-box\{position:relative;max-height:17rem/.test(html), 'metodologia r
 ok(/\.mv-sec p,\.mv-sec li,\.mv-met dd,\.mv-frase,[^{]*\{text-align:justify/.test(html), 'texto justificado (computador e celular)');
 ok(/\.mv-sel select\{[^}]*font-size:16px/.test(html) && /\.mv-chip-sel select\{[^}]*font-size:16px/.test(html), 'selects de filtro com 16px (iPhone não dá zoom)');
 ok(/\.mv-busca input\{font-size:16px\}/.test(html), 'busca com 16px no celular');
-ok(/muralSelCelHTML\('Área','sub'/.test(js) && /muralSelCelHTML\('Tipo','tipo'/.test(js) && /muralSelCelHTML\('Periódico','per'/.test(js) && /muralSelCelHTML\('Ordenar','sort'/.test(js), 'celular: 4 caixas (Área, Tipo, Periódico, Ordenar)');
+ok(/muralSelCelHTML\('Área','f'/.test(js) && /muralSelCelHTML\('Tipo','t'/.test(js) && /muralSelCelHTML\('Periódico','p'/.test(js) && /muralSelCelHTML\('Ordenar','s'/.test(js), 'celular: 4 caixas (Área, Tipo, Periódico, Ordenar)');
+ok(/MURAL_PER_PAGE=9;/.test(js), '9 artigos por página (professor: "não deixar muitos artigos numa página só")');
+ok(/admMuralSecHTML=function\(\)\{[\s\S]*?muralGradeHTML\(true\)/.test(js) && /initMural=function\(\)\{[\s\S]*?muralGradeHTML\(false\)/.test(js), 'a mesma grade no painel do aluno e no do professor');
 ok(/function muralPodeGerar\(a\)\{return !!\(a&&a\.sourceId&&!muralEhComunicado\(a\)/.test(js), 'página completa nunca é pedida para comunicado/Breaking News');
 ok(/rpc\('endodirect_mural_artigos_cards'/.test(js) && /rpc\('endodirect_mural_artigo'/.test(js), 'card e página vêm das RPCs (fora do payload)');
 ok(/action:'artigo_sob_demanda'/.test(js) && /n>22/.test(js), 'artigo antigo: pedido sob demanda com espera limitada');

@@ -32967,6 +32967,81 @@ function muralChipSelHTML(rot,f,opts,atual,ativo){
   return '<label class="mv-chip mv-chip-sel'+(ativo?' on':'')+'">'+esc(lab)+'<select data-mv-f="'+f+'" aria-label="'+esc(rot)+'">'
     +opts.map(function(o){return '<option value="'+esc(o[0])+'"'+(String(o[0])===String(atual)?' selected':'')+'>'+esc(o[1])+'</option>';}).join('')+'</select></label>';
 }
+// Professor, 30/11/2026: "não deixar muitos artigos numa página só, para também não ficar muito
+// poluído" → 9 por página (três linhas de três no computador), nos dois painéis.
+MURAL_PER_PAGE=9;
+var muralBuscaAdm='';
+// Estado dos filtros de cada painel (aluno e professor têm os seus, como antes).
+function muralEstado(admin){return admin?{f:admMuralFilter,t:admMuralTipoFilter,p:admMuralPeriodicoFilter,s:admMuralSort,pg:admMuralPage,q:muralBuscaAdm}:{f:muralFilter,t:muralTipoFilter,p:muralPeriodicoFilter,s:muralSort,pg:muralPage,q:muralBusca};}
+function muralMudar(admin,k,v){
+  if(admin){if(k==='f')admMuralFilter=v;else if(k==='t')admMuralTipoFilter=v;else if(k==='p')admMuralPeriodicoFilter=v;else if(k==='s')admMuralSort=v||'novos';else if(k==='pg')admMuralPage=v;else if(k==='q')muralBuscaAdm=v;}
+  else{if(k==='f')muralFilter=v;else if(k==='t')muralTipoFilter=v;else if(k==='p')muralPeriodicoFilter=v;else if(k==='s')muralSort=v||'novos';else if(k==='pg')muralPage=v;else if(k==='q')muralBusca=v;}
+}
+// A grade do Mural (busca, filtros, faixa de destaque, cards e paginação), a MESMA nos dois
+// painéis (professor, 30/11/2026: "serve tanto para o painel do aluno como do professor").
+// No professor: todos os artigos (sem o teto de 2 por área), o comunicado também fica na grade
+// (para Editar/Excluir) e a edição abre no lugar do card, como antes.
+function muralGradeHTML(admin){
+  var e=muralEstado(admin);
+  var opt=muralFilterOptions(admAvisos,e.f);if(opt.current!==e.f){muralMudar(admin,'f',opt.current);e.f=opt.current;}
+  var tiposSet={};admAvisos.forEach(function(a){tiposSet[muralDisplayType(a)]=1;});
+  var tipoList=Object.keys(tiposSet).sort(function(a,b){return a.localeCompare(b,'pt-BR');});
+  if(e.t&&tipoList.indexOf(e.t)<0){muralMudar(admin,'t','');e.t='';}
+  var perOpt=muralPeriodicoOptions(admAvisos,e.p);if(perOpt.current!==e.p){muralMudar(admin,'p',perOpt.current);e.p=perOpt.current;}
+  var destaque=muralDestaqueItem(admAvisos);
+  var q=muralNorm(String(e.q||'').trim());
+  var avisos=muralSortList(admAvisos,e.s).filter(function(a){
+    return (admin||a!==destaque)&&(!e.f||muralSubspecialty(a)===e.f)&&(!e.t||muralDisplayType(a)===e.t)&&(!e.p||muralPeriodicoKey(a)===e.p)&&(!q||muralCasaBusca(a,q));
+  });
+  if(!admin&&!e.f&&!q){
+    var per={},capped=[];
+    avisos.forEach(function(a){var s=muralSubspecialty(a);if(!s){capped.push(a);return;}per[s]=per[s]||0;if(per[s]<2){capped.push(a);per[s]++;}});
+    avisos=capped;
+  }
+  var pp=MURAL_PER_PAGE,pages=Math.max(1,Math.ceil(avisos.length/pp)),pg=e.pg;
+  if(pg>=pages)pg=pages-1;if(pg<0)pg=0;if(pg!==e.pg)muralMudar(admin,'pg',pg);
+  var pageAvisos=avisos.slice(pg*pp,pg*pp+pp);
+  var cont={};admAvisos.forEach(function(a){var s=muralSubspecialty(a);if(s)cont[s]=(cont[s]||0)+1;});
+  var top=Object.keys(cont).sort(function(x,y){return cont[y]-cont[x];}).slice(0,4);
+  var subsOpts=[['','Todas as áreas']].concat(Object.keys(cont).sort(function(x,y){return x.localeCompare(y,'pt-BR');}).map(function(s){return [s,s];}));
+  var tipoOpts=[['','Todos os tipos']].concat(tipoList.map(function(t){return [t,t];}));
+  var perOpts=[['','Todos os periódicos']].concat((perOpt.items||[]).map(function(it){return [it.k,it.label];}));
+  var sortOpts=[['novos','Mais recentes'],['relevantes','Mais relevantes'],['antigos','Mais antigos']];
+  var total=admAvisos.length;
+  var busca='<label class="mv-busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><input type="search" id="'+(admin?'adm-mural-busca':'mural-busca')+'" placeholder="Buscar por tema, fármaco ou estudo" value="'+esc(e.q||'')+'" aria-label="Buscar no Mural"></label>';
+  var chips='<button type="button" class="mv-chip'+(!e.f?' on':'')+'" data-mv-sub="">Todos</button>'
+    +top.map(function(s){return '<button type="button" class="mv-chip'+(e.f===s?' on':'')+'" data-mv-sub="'+esc(s)+'">'+esc(s)+'</button>';}).join('')
+    +muralChipSelHTML('Mais áreas','f',subsOpts,(top.indexOf(e.f)<0?e.f:''),!!e.f&&top.indexOf(e.f)<0)
+    +muralChipSelHTML('Tipo','t',tipoOpts,e.t,!!e.t)
+    +muralChipSelHTML('Periódico','p',perOpts,e.p,!!e.p)
+    +muralChipSelHTML('Ordenar','s',sortOpts,e.s,false);
+  var cel='<div class="mv-filtros-cel">'+muralSelCelHTML('Área','f',subsOpts,e.f)+muralSelCelHTML('Tipo','t',tipoOpts,e.t)+muralSelCelHTML('Periódico','p',perOpts,e.p)+muralSelCelHTML('Ordenar','s',sortOpts,e.s)+'</div>';
+  var faixa='';
+  if(destaque){
+    faixa='<div class="mv-destaque" data-mural-abrir="'+esc(avisoKeyStr(destaque))+'" role="button" tabindex="0"><div class="mv-ico" aria-hidden="true">📢</div><div><small>'+esc(muralDisplayType(destaque))+' · '+esc(muralFonteDe(destaque))+(muralDataBR(destaque.at)?' · '+muralDataBR(destaque.at):'')+'</small><b>'+esc(muralTitulo(destaque)||'Comunicado')+'</b><span>'+esc(muralResumoCurto(destaque))+'</span></div><span class="btn btn-outline btn-sm">Ler →</span></div>';
+  }
+  var filtrosAtivos=!!(e.f||e.t||e.p||q);
+  var cards=pageAvisos.map(function(a){return (admin&&muralInlineEdit!==null&&admAvisos.indexOf(a)===muralInlineEdit)?('<div class="mural-inline-edit mv-vazio">'+muralInlineEditHTML(a)+'</div>'):muralNoticeCardHTML(a,admin);}).join('');
+  var html='<div class="mv mv-painel" data-mv-painel="'+(admin?'adm':'aluno')+'">'
+    +'<p class="mv-sub">'+total.toLocaleString('pt-BR')+' '+(total===1?'artigo':'artigos')+' · cada cartão abre a página completa do artigo'+(filtrosAtivos?' · <b>'+avisos.length+'</b> com estes filtros':'')+'</p>'
+    +'<div class="mv-filtros">'+busca+chips+'</div>'+cel+faixa
+    +'<section class="mv-grade"'+(admin?' id="adm-av-list"':'')+'>'+(cards||'<div class="empty mural-empty mv-vazio">Nenhum artigo encontrado para estes filtros.</div>')+'</section>'
+    +muralPagerHTML(pg,pages,admin?'adm-mv':'mural')
+    +'</div>';
+  return {html:html,pageAvisos:pageAvisos,pages:pages};
+}
+function muralGradeBind(root,admin,pages){
+  if(!root)return;
+  function ir(){if(admin)muralRender(true);else initMural();}
+  root.querySelectorAll('[data-mv-sub]').forEach(function(b){b.addEventListener('click',function(){muralMudar(admin,'f',b.getAttribute('data-mv-sub')||'');muralMudar(admin,'pg',0);ir();});});
+  root.querySelectorAll('select[data-mv-f]').forEach(function(s){s.addEventListener('change',function(){muralMudar(admin,s.getAttribute('data-mv-f'),s.value);muralMudar(admin,'pg',0);ir();});});
+  var idb=admin?'adm-mural-busca':'mural-busca',bi=document.getElementById(idb);
+  if(bi){var tm=null;bi.addEventListener('input',function(){clearTimeout(tm);var val=bi.value;tm=setTimeout(function(){muralMudar(admin,'q',val);muralMudar(admin,'pg',0);ir();var nb=document.getElementById(idb);if(nb){nb.focus();try{nb.setSelectionRange(val.length,val.length);}catch(e){}}},300);});}
+  var pfx=admin?'adm-mv':'mural';
+  function topo(){try{var g=root.querySelector('.mv-filtros');var sp=muralScrollPai(g);if(sp)sp.scrollTop=0;window.scrollTo(0,0);}catch(e){}}
+  var mp=document.getElementById(pfx+'-prev');if(mp)mp.addEventListener('click',function(){var pg=muralEstado(admin).pg;if(pg>0){muralMudar(admin,'pg',pg-1);ir();topo();}});
+  var mn=document.getElementById(pfx+'-next');if(mn)mn.addEventListener('click',function(){var pg=muralEstado(admin).pg;if(pg<pages-1){muralMudar(admin,'pg',pg+1);ir();topo();}});
+}
 initMural=function(){
   try{ensureLightbox();}catch(e){}
   var el=document.getElementById('mural-pc');if(!el)return;
@@ -32978,84 +33053,40 @@ initMural=function(){
     if(ab){el.innerHTML=muralDetalheHTML(ab,false);if(ab.sourceId)muralCarregarPagina(ab,false);return;}
     muralDetalhe=null;
   }
-  var opt=muralFilterOptions(admAvisos,muralFilter);muralFilter=opt.current;
-  var tiposSet={};admAvisos.forEach(function(a){tiposSet[muralDisplayType(a)]=1;});
-  var tipoList=Object.keys(tiposSet).sort(function(a,b){return a.localeCompare(b,'pt-BR');});
-  if(muralTipoFilter&&tipoList.indexOf(muralTipoFilter)<0)muralTipoFilter='';
-  var perOpt=muralPeriodicoOptions(admAvisos,muralPeriodicoFilter);muralPeriodicoFilter=perOpt.current;
-  var destaque=muralDestaqueItem(admAvisos);
-  var q=muralNorm(muralBusca.trim());
-  var avisos=muralSortList(admAvisos,muralSort).filter(function(a){
-    return a!==destaque&&(!muralFilter||muralSubspecialty(a)===muralFilter)&&(!muralTipoFilter||muralDisplayType(a)===muralTipoFilter)&&(!muralPeriodicoFilter||muralPeriodicoKey(a)===muralPeriodicoFilter)&&(!q||muralCasaBusca(a,q));
-  });
-  if(!muralFilter&&!q){
-    var per={},capped=[];
-    avisos.forEach(function(a){var s=muralSubspecialty(a);if(!s){capped.push(a);return;}per[s]=per[s]||0;if(per[s]<2){capped.push(a);per[s]++;}});
-    avisos=capped;
-  }
-  var porPag=12,mPages=Math.max(1,Math.ceil(avisos.length/porPag));
-  if(muralPage>=mPages)muralPage=mPages-1;if(muralPage<0)muralPage=0;
-  var pageAvisos=avisos.slice(muralPage*porPag,muralPage*porPag+porPag);
-  // Chips do computador: as 4 áreas com mais artigos; as outras em "Mais áreas".
-  var cont={};admAvisos.forEach(function(a){var s=muralSubspecialty(a);if(s)cont[s]=(cont[s]||0)+1;});
-  var top=Object.keys(cont).sort(function(x,y){return cont[y]-cont[x];}).slice(0,4);
-  var subsOpts=[['','Todas as áreas']].concat(Object.keys(cont).sort(function(x,y){return x.localeCompare(y,'pt-BR');}).map(function(s){return [s,s];}));
-  var tipoOpts=[['','Todos os tipos']].concat(tipoList.map(function(t){return [t,t];}));
-  var perOpts=[['','Todos os periódicos']].concat((perOpt.items||[]).map(function(it){return [it.k,it.label];}));
-  var sortOpts=[['novos','Mais recentes'],['relevantes','Mais relevantes'],['antigos','Mais antigos']];
-  var total=admAvisos.length;
-  var busca='<label class="mv-busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><input type="search" id="mural-busca" placeholder="Buscar por tema, fármaco ou estudo" value="'+esc(muralBusca)+'" aria-label="Buscar no Mural"></label>';
-  var chips='<button type="button" class="mv-chip'+(!muralFilter?' on':'')+'" data-mv-sub="">Todos</button>'
-    +top.map(function(s){return '<button type="button" class="mv-chip'+(muralFilter===s?' on':'')+'" data-mv-sub="'+esc(s)+'">'+esc(s)+'</button>';}).join('')
-    +muralChipSelHTML('Mais áreas','sub',subsOpts,(top.indexOf(muralFilter)<0?muralFilter:''),!!muralFilter&&top.indexOf(muralFilter)<0)
-    +muralChipSelHTML('Tipo','tipo',tipoOpts,muralTipoFilter,!!muralTipoFilter)
-    +muralChipSelHTML('Periódico','per',perOpts,muralPeriodicoFilter,!!muralPeriodicoFilter)
-    +muralChipSelHTML('Ordenar','sort',sortOpts,muralSort,false);
-  var cel='<div class="mv-filtros-cel">'+muralSelCelHTML('Área','sub',subsOpts,muralFilter)+muralSelCelHTML('Tipo','tipo',tipoOpts,muralTipoFilter)+muralSelCelHTML('Periódico','per',perOpts,muralPeriodicoFilter)+muralSelCelHTML('Ordenar','sort',sortOpts,muralSort)+'</div>';
-  var faixa='';
-  if(destaque){
-    faixa='<div class="mv-destaque" data-mural-abrir="'+esc(avisoKeyStr(destaque))+'" role="button" tabindex="0"><div class="mv-ico" aria-hidden="true">📢</div><div><small>'+esc(muralDisplayType(destaque))+' · '+esc(muralFonteDe(destaque))+(muralDataBR(destaque.at)?' · '+muralDataBR(destaque.at):'')+'</small><b>'+esc(muralTitulo(destaque)||'Comunicado')+'</b><span>'+esc(muralResumoCurto(destaque))+'</span></div><span class="btn btn-outline btn-sm">Ler →</span></div>';
-  }
-  var filtrosAtivos=!!(muralFilter||muralTipoFilter||muralPeriodicoFilter||q);
-  el.innerHTML='<div class="mural-shell mv">'
-    +muralPushCtaHTML()
-    +'<p class="mv-sub">'+total.toLocaleString('pt-BR')+' '+(total===1?'artigo':'artigos')+' · cada cartão abre a página completa do artigo'+(filtrosAtivos?' · <b>'+avisos.length+'</b> com estes filtros':'')+'</p>'
-    +'<div class="mv-filtros">'+busca+chips+'</div>'+cel
-    +faixa
-    +'<section class="mv-grade">'+(pageAvisos.length?pageAvisos.map(function(a){return muralNoticeCardHTML(a,false);}).join(''):'<div class="empty mural-empty mv-vazio">Nenhum artigo encontrado para estes filtros.</div>')+'</section>'
-    +muralPagerHTML(muralPage,mPages,'mural')
+  var g=muralGradeHTML(false);
+  el.innerHTML='<div class="mural-shell">'+muralPushCtaHTML()+g.html
     +((muralHasMore&&admAvisos.filter(function(a){return isRadarAuto(a);}).length>=MURAL_RADAR_WINDOW)?'<section style="text-align:center;margin-top:.8rem"><button type="button" class="btn btn-outline" id="mural-loadmore"'+(muralLoadingMore?' disabled':'')+'>'+(muralLoadingMore?ldHTML('Carregando…'):'⤓ Carregar artigos mais antigos')+'</button><div style="font-size:.72rem;color:var(--t3);margin-top:.4rem">Mostrando os mais recentes — carregue o histórico dos últimos ~90 dias.</div></section>':'')
     +'</div>';
-  function aplicar(f,v){if(f==='sub')muralFilter=v;else if(f==='tipo')muralTipoFilter=v;else if(f==='per')muralPeriodicoFilter=v;else if(f==='sort')muralSort=v||'novos';muralPage=0;initMural();}
-  el.querySelectorAll('[data-mv-sub]').forEach(function(b){b.addEventListener('click',function(){aplicar('sub',b.getAttribute('data-mv-sub')||'');});});
-  el.querySelectorAll('select[data-mv-f]').forEach(function(s){s.addEventListener('change',function(){aplicar(s.getAttribute('data-mv-f'),s.value);});});
-  var bi=document.getElementById('mural-busca');
-  if(bi){var tm=null;bi.addEventListener('input',function(){clearTimeout(tm);var val=bi.value;tm=setTimeout(function(){muralBusca=val;muralPage=0;initMural();var nb=document.getElementById('mural-busca');if(nb){nb.focus();try{nb.setSelectionRange(val.length,val.length);}catch(e){}}},300);});}
-  function muralScrollTop(){try{var p=document.getElementById('panel-mural');if(p)p.scrollTop=0;}catch(e){}try{window.scrollTo(0,0);}catch(e){}}
-  var mp=document.getElementById('mural-prev');if(mp)mp.addEventListener('click',function(){if(muralPage>0){muralPage--;initMural();muralScrollTop();}});
-  var mn=document.getElementById('mural-next');if(mn)mn.addEventListener('click',function(){if(muralPage<mPages-1){muralPage++;initMural();muralScrollTop();}});
+  muralGradeBind(el,false,g.pages);
   var mlm=document.getElementById('mural-loadmore');if(mlm)mlm.addEventListener('click',function(){
     if(muralLoadingMore)return;muralLoadingMore=true;mlm.disabled=true;mlm.innerHTML=ldHTML('Carregando…');
     muralLoadMore().then(function(n){muralLoadingMore=false;initMural();if(!n)notify('Não há mais artigos antigos.','info');})
       .catch(function(e){muralLoadingMore=false;initMural();notify('Não foi possível carregar mais agora.','err');});
   });
   bindMuralPushCta();
-  muralCarregarCardsIds(pageAvisos.map(function(a){return a.sourceId;}),function(){if(!muralDetalhe&&document.getElementById('mural-pc')&&document.activeElement&&document.activeElement.id!=='mural-busca')initMural();});
+  muralCarregarCardsIds(g.pageAvisos.map(function(a){return a.sourceId;}),function(){if(!muralDetalhe&&document.getElementById('mural-pc')&&document.activeElement&&document.activeElement.id!=='mural-busca')initMural();});
 };
-// Painel do professor: a mesma página do artigo dentro da seção Mural; os cards novos já vêm de
-// muralNoticeCardHTML(a,true) (com Notificar, Editar, Gerar/Refazer página e Excluir).
+// Painel do professor: a MESMA grade e a mesma página do artigo. Do HTML antigo fica só o
+// cabeçalho (com "Atualizar radar agora" e "Novo aviso") e o formulário de "Novo aviso".
 var __admMuralSecHTMLNovo=admMuralSecHTML;
 admMuralSecHTML=function(){
   if(admMuralDetalhe){var a=muralAchar(admMuralDetalhe);if(a)return admCabHTML('Comunicação','Mural de artigos','')+'<div class="adm-pc">'+muralDetalheHTML(a,true)+'</div>';admMuralDetalhe=null;}
-  return __admMuralSecHTMLNovo();
+  var base=__admMuralSecHTMLNovo();
+  var iPc=base.indexOf('<div class="adm-pc">'),iF=base.indexOf('<section class="mural-filter-card');
+  if(iPc<0||iF<iPc)return base; // formato inesperado: fica o antigo, em vez de quebrar a seção
+  var g=muralGradeHTML(true);
+  admMuralUltPaginas=g.pages;
+  return base.slice(0,iPc)+'<div class="adm-pc">'+base.slice(iPc+20,iF)+g.html+'</div>';
 };
+var admMuralUltPaginas=1;
 var __bindAdmSecMuralNovo=bindAdmSec;
 bindAdmSec=function(sec){
   __bindAdmSecMuralNovo(sec);
   if(sec!=='mural')return;
   if(admMuralDetalhe){var a=muralAchar(admMuralDetalhe);if(a&&a.sourceId)muralCarregarPagina(a,true);return;}
+  muralGradeBind(document.querySelector('[data-mv-painel="adm"]'),true,admMuralUltPaginas);
   var ids=[].slice.call(document.querySelectorAll('#adm-av-list [data-mural-sid]')).map(function(e){return e.getAttribute('data-mural-sid');});
-  muralCarregarCardsIds(ids,function(){if(!admMuralDetalhe&&muralInlineEdit===null&&admCurrentSec==='mural')try{renderAdmSec('mural');}catch(e){}});
+  muralCarregarCardsIds(ids,function(){if(!admMuralDetalhe&&muralInlineEdit===null&&admCurrentSec==='mural'&&!(document.activeElement&&document.activeElement.id==='adm-mural-busca'))try{renderAdmSec('mural');}catch(e){}});
 };
 document.addEventListener('DOMContentLoaded',function(){setupOnboardProfileChoices();document.querySelectorAll('input[name="ob-perfil"]').forEach(function(r){r.addEventListener('change',setupOnboardProfileChoices);});});
 
