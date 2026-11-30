@@ -34,7 +34,7 @@ const c = {};
 vm.createContext(c);
 vm.runInContext(corpo('rotuloSubesp'), c);
 ok('rótulo: Esportiva → do Esporte; o resto igual', vm.runInContext("rotuloSubesp('Endocrinologia Esportiva')", c) === 'Endocrinologia do Esporte' && vm.runInContext("rotuloSubesp('Diabetes')", c) === 'Diabetes');
-ok('Podcasts e Cronograma usam o rótulo', /esc\(rotuloSubesp\(a\)\)/.test(corpo('renderPodcasts')) && /t:rotuloSubesp\(c\)\+' \('/.test(corpo('renderPodcasts')) && /esc\(rotuloSubesp\(a\.name\)\)\+'<\/span><input type="number"[^>]*data-crono-area="'\+esc\(a\.name\)/.test(html));
+ok('Podcasts e Cronograma usam o rótulo', /esc\(rotuloSubesp\(a\)\)/.test(corpo('podCardHTML')) && /t:rotuloSubesp\(c\)\+' \('/.test(corpo('renderPodcasts')) && /esc\(rotuloSubesp\(a\.name\)\)\+'<\/span><input type="number"[^>]*data-crono-area="'\+esc\(a\.name\)/.test(html));
 // Feedback pontual
 const ls = {};
 const f = { Date, Number, Array, currentUser: { role: 'aluno', id: 'u1', name: 'A' }, lsGet: (k) => ls[k], fbSessionEmail: () => 'a@b.co' };

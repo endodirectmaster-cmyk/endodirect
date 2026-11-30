@@ -104,6 +104,15 @@ try {
   fail('regressão do formato novo do Mural falhou (verifique lib/mural-artigo.js + api/admin/refresh-radar.js):\n' + out);
 }
 
+// 6d. Podcasts em cards lado a lado (index.html, 30/11/2026; proposta A aprovada pelo professor).
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-podcasts-cards.js')], { stdio: 'pipe' });
+  ok('regressão Podcasts em cards: ordem, card completo, player próprio, filtros e grade 3/2/1');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão dos Podcasts em cards falhou (index.html):\n' + out);
+}
+
 // 6c. Interface do formato novo do Mural (index.html, 30/11/2026).
 try {
   execFileSync(process.execPath, [path.join('scripts', 'test-mural-formato-novo.js')], { stdio: 'pipe' });

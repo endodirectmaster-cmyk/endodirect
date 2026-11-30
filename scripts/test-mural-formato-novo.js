@@ -21,6 +21,13 @@ ok(/\.mv-sec p,\.mv-sec li,\.mv-met dd,\.mv-frase,[^{]*\{text-align:justify/.tes
 ok(/\.mv-sel select\{[^}]*font-size:16px/.test(html) && /\.mv-chip-sel select\{[^}]*font-size:16px/.test(html), 'selects de filtro com 16px (iPhone não dá zoom)');
 ok(/\.mv-busca input\{font-size:16px\}/.test(html), 'busca com 16px no celular');
 ok(/muralSelCelHTML\('Área','f'/.test(js) && /muralSelCelHTML\('Tipo','t'/.test(js) && /muralSelCelHTML\('Periódico','p'/.test(js) && /muralSelCelHTML\('Ordenar','s'/.test(js), 'celular: 4 caixas (Área, Tipo, Periódico, Ordenar)');
+// Professor, 30/11/2026 (print do Mural no computador): "deixa os filtros de modo semelhante como aparece no iPhone"
+// e, na faixa do Comunicado/Breaking News, "a legenda embaixo não precisa aparecer ... só aparecer após clicar".
+const grade = js.slice(js.indexOf('function muralGradeHTML('), js.indexOf('function muralGradeBind('));
+ok(grade.length > 500 && !/class="mv-chip/.test(grade) && !/data-mv-sub=/.test(grade) && /'<div class="mv-filtros">'\+busca\+cel\+'<\/div>'/.test(grade), 'computador: as mesmas 4 caixas do celular (sem as pílulas Todos/Diabetes/.../Mais áreas)');
+ok(/\n\.mv-filtros-cel\{display:grid;grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/.test(html) && !/\n\.mv-filtros-cel\{display:none\}/.test(html), 'caixas visíveis no computador (4 colunas) e 2×2 no celular');
+const faixa = grade.slice(grade.indexOf("faixa='<div class=\"mv-destaque\""), grade.indexOf('var filtrosAtivos'));
+ok(faixa.length > 50 && /<b>'\+esc\(muralTitulo\(destaque\)/.test(faixa) && !/muralResumoCurto/.test(faixa) && /data-mural-abrir=/.test(faixa), 'faixa do Comunicado/Breaking News só com o título; o texto abre no clique');
 ok(/MURAL_PER_PAGE=9;/.test(js), '9 artigos por página (professor: "não deixar muitos artigos numa página só")');
 ok(/admMuralSecHTML=function\(\)\{[\s\S]*?muralGradeHTML\(true\)/.test(js) && /initMural=function\(\)\{[\s\S]*?muralGradeHTML\(false\)/.test(js), 'a mesma grade no painel do aluno e no do professor');
 ok(/function muralPodeGerar\(a\)\{return !!\(a&&a\.sourceId&&!muralEhComunicado\(a\)/.test(js), 'página completa nunca é pedida para comunicado/Breaking News');

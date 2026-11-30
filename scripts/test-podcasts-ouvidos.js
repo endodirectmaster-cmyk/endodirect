@@ -39,7 +39,8 @@ vm.runInContext(`
   function renderPodcasts(){renderizou++;}
 `, ctx);
 vm.runInContext(html.match(/var POD_OUVIDO_PCT=0\.8,podOcultaOuvidos=!!lsGet\('pod_oculta_ouvidos'\),podOuvidoLigado=false;/)[0], ctx);
-['podOuvidosMapa', 'podKey', 'podOuvido', 'podMarcaOuvido', 'podPorChave', 'podListaAtual', 'podProgHTML', 'podBotaoOuvidoHTML', 'podCardPinta', 'podOuvidoLigar', 'podAudioLigar']
+vm.runInContext(html.match(/\nvar POD_ICO_OUVIR=[^\n]+\n/)[0], ctx);
+['podBotaoOuvidoInner', 'podOuvidosMapa', 'podKey', 'podOuvido', 'podMarcaOuvido', 'podPorChave', 'podListaAtual', 'podProgHTML', 'podBotaoOuvidoHTML', 'podCardPinta', 'podOuvidoLigar', 'podAudioLigar']
   .forEach((n) => vm.runInContext(corpo(n), ctx));
 const run = (c) => vm.runInContext(c, ctx);
 const doc = dom.window.document;
@@ -64,13 +65,13 @@ lista.innerHTML = '<div id="pod-prog"></div><div class="card pod-card" data-pod-
 run('podOuvidoLigar()');
 const card = lista.querySelector('[data-pod-key="a1700000000003"]');
 const btn = card.querySelector('[data-pod-ouvido]');
-ok(btn.textContent === 'Marcar como ouvido' && btn.className.indexOf('btn-primary') >= 0, 'botão "Marcar como ouvido" como o "Marcar como concluída" das aulas');
+ok(btn.textContent.trim() === 'Marcar como ouvido' && btn.className === 'pod-ouv', 'botão "Marcar como ouvido" no pé do card');
 btn.dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true }));
-ok(run('podOuvido(podcasts[2])') && card.classList.contains('pod-ouvido') && card.querySelector('.pod-ouvido-tag') && btn.textContent === '✓ Ouvido (desfazer)', '🧨 tocar no botão marca, mostra o selo "✓ Ouvido" e troca o botão');
+ok(run('podOuvido(podcasts[2])') && card.classList.contains('pod-ouvido') && card.querySelector('.pod-ouvido-tag') && btn.textContent === '✓ Ouvido' && /feito/.test(btn.className) && btn.title === 'Toque para desfazer', '🧨 tocar no botão marca, mostra o selo "✓ Ouvido" e troca o botão');
 ok(run('renderizou') === 0 && card.querySelector('audio'), '🧨 marcar NÃO redesenha a lista (o áudio que está tocando continua)');
 ok(/Você ouviu <b>2 de 3<\/b>/.test(doc.getElementById('pod-prog').outerHTML), 'a linha de progresso é atualizada no lugar');
 btn.dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true }));
-ok(!run('podOuvido(podcasts[2])') && !card.querySelector('.pod-ouvido-tag') && btn.textContent === 'Marcar como ouvido', 'tocar de novo desfaz');
+ok(!run('podOuvido(podcasts[2])') && !card.querySelector('.pod-ouvido-tag') && btn.textContent.trim() === 'Marcar como ouvido', 'tocar de novo desfaz');
 // 4) áudio do site: marca sozinho a partir de 90%, nunca antes, nunca desmarca
 const a = card.querySelector('audio');
 let dur = 1000, pos = 500;
@@ -96,7 +97,7 @@ ok(run('podOcultaOuvidos') === true && salvo.ls.pod_oculta_ouvidos === 1 && run(
 // 6) estático: lista, sincronização e Spotify
 const pod = corpo('renderPodcasts');
 ok(/var _ver=podOcultaOuvidos\?list\.filter\(function\(p\)\{return !podOuvido\(p\);\}\):list;/.test(pod) && /el\.innerHTML=podProgHTML\(\)\+/.test(pod), '"Ocultar os já ouvidos" filtra a lista; a linha de progresso fica no topo');
-ok(/data-pod-key="'\+esc\(podKey\(p\)\)\+'"/.test(pod) && /podBotaoOuvidoHTML\(_ok\)/.test(pod) && /podAudioLigar\(el\);/.test(pod), 'cada cartão tem a chave, o botão, e o áudio é ligado depois de desenhar');
+ok(/data-pod-key="'\+esc\(podKey\(p\)\)\+'"/.test(corpo('podCardHTML')) && /podBotaoOuvidoHTML\(ok\)/.test(corpo('podCardHTML')) && /_mostra\.map\(podCardHTML\)/.test(pod) && /podAudioLigar\(el\);/.test(pod), 'cada cartão tem a chave, o botão, e o áudio é ligado depois de desenhar');
 ok(/var PERSONAL_STATE_KEYS=\[[^\]]*'podOuvidos'/.test(html), '🧨 podOuvidos tem de ser chave PESSOAL (sincroniza entre aparelhos e não vai para o estado geral)');
 ok(/podOuvidos:DB\.podOuvidos,/.test(html) && /lsSet\('podOuvidos',DB\.podOuvidos\);/.test(corpo('persist')), 'podOuvidos vai para o servidor e fica no aparelho');
 ok(/if\(payload\.podOuvidos&&typeof payload\.podOuvidos==='object'&&!Array\.isArray\(payload\.podOuvidos\)\)DB\.podOuvidos=payload\.podOuvidos;/.test(html), 'o estado do servidor aplica os ouvidos');

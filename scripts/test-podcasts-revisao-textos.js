@@ -19,8 +19,11 @@ function corpo(nome) {
 }
 // 11. Podcasts
 const pod = corpo('renderPodcasts');
-ok('🧨 cabeçalho (ícone + título) separado do corpo (texto e player)', /<div class="card pod-card(?:'\+\(_ok\?' pod-ouvido':''\)\+')?"( data-pod-at="'\+\(\+p\.at\|\|0\)\+'")?(?: data-pod-key="'\+esc\(podKey\(p\)\)\+'")?><div class="pod-cab"><div class="pod-ico">🎧<\/div><div class="pod-tit">/.test(pod) && /<div class="pod-corpo'\+\(_longo\?' pod-longo':''\)\+'"><div class="pod-texto">/.test(pod));
-ok('🧨 "Ler mais" só na descrição longa (> 180 caracteres de texto)', /_longo=_pt\.texto\.join\(' '\)\.length>180;/.test(pod) && /\(_longo\?'<button type="button" class="pod-mais" data-pod-mais aria-expanded="false">Ler mais<\/button>':''\)/.test(pod));
+// Cards lado a lado (30/11/2026, proposta A aprovada): topo (número, área, data), título, descrição em 3 linhas,
+// player e o pé com Referências e "Marcar como ouvido".
+const cardH = corpo('podCardHTML');
+ok('🧨 card: topo, título, descrição, player e pé, nessa ordem', /<article class="pod-card/.test(cardH) && cardH.indexOf('class="pod-meta"') < cardH.indexOf('class="pod-nome"') && cardH.indexOf('class="pod-nome"') < cardH.indexOf('class="pod-desc"') && cardH.indexOf('class="pod-desc"') < cardH.indexOf('podPlayerHTML(p)') && cardH.indexOf('podPlayerHTML(p)') < cardH.indexOf('class="pod-pe"'));
+ok('🧨 "Ler mais" escondido quando a descrição cabe nas 3 linhas', /d\.clientHeight>0&&d\.scrollHeight<=d\.clientHeight\+2\)b\.hidden=true;/.test(pod) && /-webkit-line-clamp:3/.test(html));
 ok('🧨 "Ler mais" ligado uma vez só', /if\(!podMaisLigado\)\{podMaisLigado=true;document\.addEventListener\('click'/.test(pod));
 const cssPod = (html.match(/\/\* PODCASTS COMPACTOS[\s\S]*?\n@media \(max-width:820px\)\{([\s\S]*?)\n\}/) || ['', ''])[1];
 ok('no computador, o texto segue recuado ao lado do ícone (desenho de antes)', /\n\.pod-corpo\{margin-left:calc\(46px \+ \.8rem\)\}/.test(html) && /\n\.pod-mais\{display:none\}/.test(html));

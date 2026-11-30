@@ -3311,9 +3311,9 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
    Classes `mv-*`. Texto corrido justificado, a pedido fixo do professor. */
 .mv{--mv-r:16px}
 .mv-sub{margin:.1rem 0 .9rem;font-size:.8rem;color:var(--t2)}
-.mv-filtros{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1.1rem}
-.mv-busca{flex:1 1 260px;max-width:380px;position:relative;margin:0}
-.mv-busca input{width:100%;box-sizing:border-box;padding:.6rem .9rem .6rem 2.2rem;border-radius:999px;border:1px solid var(--bd2);background:var(--surface);color:var(--tx);font:inherit;font-size:.82rem}
+.mv-filtros{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,3fr);gap:.6rem;align-items:stretch;margin-bottom:1.1rem}
+.mv-busca{position:relative;margin:0;display:flex;align-items:stretch}
+.mv-busca input{width:100%;box-sizing:border-box;padding:.6rem .9rem .6rem 2.2rem;border-radius:11px;border:1px solid var(--bd2);background:var(--surface);color:var(--tx);font:inherit;font-size:.82rem}
 .mv-busca svg{position:absolute;left:.8rem;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--t3);pointer-events:none}
 .mv-chip{display:inline-flex;align-items:center;gap:.35rem;padding:.42rem .8rem;border-radius:999px;border:1px solid var(--bd2);background:var(--surface);color:var(--t2);font:inherit;font-size:.78rem;font-weight:600;white-space:nowrap;cursor:pointer;position:relative}
 .mv-chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
@@ -3321,7 +3321,8 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 .mv-chip-sel::after{content:'▾';position:absolute;right:.65rem;top:50%;transform:translateY(-50%);font-size:.7rem;pointer-events:none}
 .mv-chip-sel select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
 .mv-chip:focus-within{outline:2px solid var(--blue);outline-offset:1px}
-.mv-filtros-cel{display:none}
+.mv-filtros-cel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
+@media(max-width:1100px){.mv-filtros{grid-template-columns:minmax(0,1fr)}}
 .mv-sel{position:relative;display:flex;flex-direction:column;gap:.05rem;padding:.38rem .65rem;border:1px solid var(--bd2);border-radius:11px;background:var(--surface);min-width:0;margin:0}
 .mv-sel small{font-size:.52rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--t3)}
 .mv-sel-v{display:block;font-size:.8rem;font-weight:600;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:1rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238a94a8' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right center}
@@ -3419,10 +3420,8 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 .mv-sec p,.mv-sec li,.mv-met dd,.mv-frase,.mv-cautela,.mv-resumo,.mv-destaque span,.mv-nota,.mv-sub,.mv-simples .mural-text{text-align:justify;text-align-last:left;-webkit-hyphens:auto;hyphens:auto}
 @media(max-width:700px){
   .mv-grade{grid-template-columns:minmax(0,1fr);gap:.75rem}
-  .mv-filtros .mv-chip{display:none}
-  .mv-busca{max-width:none;flex-basis:100%}
   .mv-busca input{font-size:16px}
-  .mv-filtros-cel{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:-.4rem 0 1.1rem}
+  .mv-filtros-cel{grid-template-columns:1fr 1fr}
   .mv-destaque{grid-template-columns:auto minmax(0,1fr);padding:.85rem .95rem}
   .mv-destaque .btn{grid-column:1/-1}
   .mv-hero2{grid-template-columns:1fr}
@@ -3437,6 +3436,64 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
   .mv-met-box .mv-met dd{font-size:.64rem;line-height:1.38;padding:.38rem .5rem}
   .mv-met-box .mv-met dd ul{padding-left:.75rem}
 }
+/* PODCASTS EM CARDS LADO A LADO (30/11/2026; proposta A aprovada pelo professor: "achei melhor esse do modelo um
+   ao lado do outro no computador"). Grade de 3/2/1 colunas; no card: número do episódio, subespecialidade e data no
+   topo, título, descrição em 3 linhas com "Ler mais", player próprio (botão, barra, tempo, velocidade) e, no pé,
+   Referências e "Marcar como ouvido". Filtros em caixa com o rótulo dentro, como no Mural de artigos. */
+#pod-filter-row .pod-filtros{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:.6rem;align-items:stretch}
+#pod-filter-row .pod-sel{flex:0 1 15rem}
+#pod-filter-row .pod-sel:last-child{flex:0 0 10rem}
+#pod-list .pod-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;align-items:stretch}
+@media(max-width:1180px){#pod-list .pod-grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){#pod-list .pod-grade{grid-template-columns:1fr;gap:.75rem}}
+#pod-list .pod-card{background:var(--surface);border:1px solid var(--bd);border-radius:16px;padding:1rem 1.05rem .85rem;display:flex;flex-direction:column;gap:.6rem;min-width:0;margin:0;transition:border-color .15s,box-shadow .15s}
+#pod-list .pod-card:hover{border-color:var(--blue)}
+#pod-list .pod-card.pod-tocando{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
+#pod-list .pod-card.pod-ouvido{border-color:rgba(52,211,153,.45)}
+#pod-list .pod-card.pod-destaque{box-shadow:0 0 0 2px var(--gold)}
+#pod-list .pod-meta{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:0;font-size:.7rem}
+#pod-list .pod-meta .tag{font-size:.62rem;margin:0!important}
+#pod-list .pod-num{padding:2px 8px;border-radius:7px}
+#pod-list .pod-data{margin-left:auto;font-size:.7rem;color:var(--t3)}
+#pod-list .pod-ouvido-tag{font-size:.64rem}
+#pod-list .pod-nome{margin:0;display:block;font-size:.98rem;line-height:1.35;font-weight:700;color:var(--tx);text-wrap:balance}
+#pod-list .pod-card .pod-desc{margin:0;font-size:.8rem;line-height:1.55;color:var(--t2);text-align:justify;text-align-last:left;-webkit-hyphens:auto;hyphens:auto;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#pod-list .pod-card .pod-desc p{display:inline;margin:0}
+#pod-list .pod-card .pod-desc p+p::before{content:' '}
+#pod-list .pod-card.pod-aberto .pod-desc{display:block;-webkit-line-clamp:unset;overflow:visible}
+#pod-list .pod-card.pod-aberto .pod-desc p{display:block;margin:0 0 .45rem}
+#pod-list .pod-card.pod-aberto .pod-desc p:last-child{margin-bottom:0}
+#pod-list .pod-card.pod-aberto .pod-desc p+p::before{content:none}
+#pod-list .pod-mais{display:inline-flex;align-self:flex-start;border:0;background:none;padding:0;margin:-.3rem 0 0;color:var(--blue2);font:600 .74rem var(--font);cursor:pointer}
+#pod-list .pod-mais[hidden]{display:none}
+#pod-list .pod-player{display:flex;align-items:center;gap:.6rem;padding:.45rem .6rem .45rem .45rem;border-radius:999px;background:var(--s2);margin-top:auto}
+#pod-list .pod-play{width:34px;height:34px;flex:0 0 34px;border-radius:50%;border:0;background:var(--blue);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+#pod-list .pod-play svg{width:14px;height:14px}
+#pod-list .pod-play:focus-visible,#pod-list .pod-vel:focus-visible,#pod-list .pod-ouv:focus-visible,#pod-list .pod-mais:focus-visible,#pod-list input.pod-barra:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#pod-list input.pod-barra{-webkit-appearance:none;appearance:none;flex:1;min-width:40px;width:auto;height:5px;margin:0;padding:0;border:0;border-radius:99px;background:linear-gradient(to right,var(--blue) var(--p,0%),var(--bd2) var(--p,0%));cursor:pointer;box-shadow:none}
+#pod-list input.pod-barra::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:13px;height:13px;border-radius:50%;background:var(--blue);border:0;box-shadow:0 0 0 3px var(--s2)}
+#pod-list input.pod-barra::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--blue);border:0;box-shadow:0 0 0 3px var(--s2)}
+#pod-list input.pod-barra::-moz-range-track{background:transparent}
+#pod-list .pod-card:not(.pod-iniciado) input.pod-barra::-webkit-slider-thumb{opacity:0}
+#pod-list .pod-card:not(.pod-iniciado) input.pod-barra::-moz-range-thumb{opacity:0}
+#pod-list .pod-tempo{font-size:.7rem;color:var(--t3);font-variant-numeric:tabular-nums;white-space:nowrap}
+#pod-list .pod-vel{border:1px solid var(--bd2);background:transparent;color:var(--t2);border-radius:8px;padding:.12rem .38rem;font:700 .66rem var(--font);cursor:pointer;font-variant-numeric:tabular-nums;flex:0 0 auto}
+#pod-list .pod-spotify{margin-top:auto}
+#pod-list .pod-pe{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:.5rem}
+#pod-list .pod-pe>*{grid-row:1}
+#pod-list .pod-pe>.pod-refs{grid-column:1;margin:0;padding-top:.2rem}
+#pod-list .pod-pe>.pod-refs[open]{grid-column:1 / -1}
+#pod-list .pod-pe>.pod-ouv{grid-column:2;position:relative;z-index:1}
+#pod-list .pod-refs>summary{color:var(--t2);font-size:.76rem}
+#pod-list .pod-refs ol{text-align:left}
+#pod-list .pod-ouv{border:1px solid var(--bd2);background:var(--surface);color:var(--t2);border-radius:999px;padding:.28rem .65rem;font:600 .72rem var(--font);white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:.3rem}
+#pod-list .pod-ouv.feito{border-color:rgba(52,211,153,.5);color:var(--grn);background:rgba(52,211,153,.1)}
+@media(max-width:700px){
+  #pod-filter-row .pod-filtros{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+  #pod-filter-row .pod-sel,#pod-filter-row .pod-sel:last-child{flex:none}
+  #pod-list .pod-card{padding:.9rem .95rem .8rem}
+}
+@media(prefers-reduced-motion:reduce){#pod-list .pod-card{transition:none}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/tus-js-client@4/dist/tus.min.js"></script>
@@ -4505,7 +4562,7 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 
     <div class="panel" id="panel-podcast">
       <div class="breadcrumb">Dashboard <b>/ Podcasts</b></div>
-      <div class="ph"><h1>Podcasts</h1></div>
+      <div class="ph"><h1>Podcasts</h1><p id="pod-sub"></p></div>
       <div class="pc">
         <div id="pod-filter-row" class="filtro-linha" style="margin:0 0 .85rem"></div>
         <div id="pod-list" style="display:flex;flex-direction:column;gap:8px"></div>
@@ -17365,14 +17422,19 @@ var podFilter='';
 // PAGINAÇÃO 10/30/50 EM PODCASTS E REVISÃO (proposta 5 da revisão de formatação, 17/11/2026): os ~210 episódios e os
 // ~930 cards vinham numa página só. Mesmas opções e mesma navegação da Questão do Dia (QOTD_POR_OPCOES,
 // muralPagerHTML, qotdArchLigaPaginacao); a escolha fica guardada no aparelho.
-function listaPorLido(chave){var v=+lsGet(chave);return QOTD_POR_OPCOES.indexOf(v)>=0?v:10;}
+function listaPorLido(chave,opcoes){var op=opcoes||QOTD_POR_OPCOES,v=+lsGet(chave);return op.indexOf(v)>=0?v:op[0];}
 function listaPaginas(total,por,pagina){var n=Math.max(1,Math.ceil(total/por));return {paginas:n,pagina:Math.min(Math.max(0,pagina|0),n-1)};}
-function listaPorHTML(pre,por,total,rotulo){
+function listaPorHTML(pre,por,total,rotulo,opcoes){
   return '<div class="lista-por"><span>'+(rotulo?total+' '+rotulo:'')+'</span><select id="'+pre+'-por" aria-label="Itens por página">'
-    +QOTD_POR_OPCOES.map(function(n){return '<option value="'+n+'"'+(n===por?' selected':'')+'>'+n+' por página</option>';}).join('')
+    +(opcoes||QOTD_POR_OPCOES).map(function(n){return '<option value="'+n+'"'+(n===por?' selected':'')+'>'+n+' por página</option>';}).join('')
     +'</select></div>';
 }
-var podPor=listaPorLido('pod_por_pagina'),podPagina=0,podMaisLigado=false;
+// Podcasts em cards lado a lado (30/11/2026, proposta A aprovada pelo professor: "achei melhor esse do modelo um ao
+// lado do outro no computador"). 6 por página por padrão (professor, 30/11/2026, ao aprovar a prévia: "aparecer menos
+// episódios por página, para que a página não fique muito poluída"): duas linhas de 3 no computador. As opções são
+// múltiplos de 3 e de 2, para a grade fechar as linhas.
+var POD_POR_OPCOES=[6,12,24];
+var podPor=listaPorLido('pod_por_pagina',POD_POR_OPCOES),podPagina=0,podMaisLigado=false,podOrdem=lsGet('pod_ordem')==='antigos'?'antigos':'recentes';
 // Infere a subespecialidade de um podcast a partir do título/descrição.
 // Retorna '' quando não há correspondência clara (cai no padrão escolhido).
 function inferPodcastSub(text){
@@ -17413,7 +17475,7 @@ function podArea(p){return (p&&p.area)?p.area:'Miscelânea';}
 function podcastAbrirEpisodio(ep){
   if(!ep)return;
   podFilter=podArea(ep);
-  var lista=podcasts.filter(function(p){return podArea(p)===podFilter;});
+  var lista=podOrdenada(podcasts.filter(function(p){return podArea(p)===podFilter;}));
   // Com "Ocultar os já ouvidos" ligado, a página conta só os não ouvidos; se o próprio episódio já foi ouvido,
   // a opção desliga nesta visita para ele aparecer.
   if(podOcultaOuvidos){if(podOuvido(ep))podOcultaOuvidos=false;else lista=lista.filter(function(p){return !podOuvido(p);});}
@@ -17450,18 +17512,20 @@ function podProgHTML(){
   return '<div class="resu-prog pod-prog" id="pod-prog"><span>'+txt+'</span><span class="resu-prog-bar"><span style="width:'+pct+'%"></span></span>'
     +'<label class="pod-oculta"><input type="checkbox" id="pod-oculta"'+(podOcultaOuvidos?' checked':'')+'> Ocultar os já ouvidos</label></div>';
 }
+var POD_ICO_OUVIR='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.7"/></svg>';
+function podBotaoOuvidoInner(ok){return ok?'✓ Ouvido':POD_ICO_OUVIR+' Marcar como ouvido';}
 function podBotaoOuvidoHTML(ok){
-  return '<div class="pod-acoes"><button type="button" class="btn btn-sm '+(ok?'btn-outline':'btn-primary')+'" data-pod-ouvido aria-pressed="'+(ok?'true':'false')+'">'+(ok?'✓ Ouvido (desfazer)':'Marcar como ouvido')+'</button></div>';
+  return '<button type="button" class="pod-ouv'+(ok?' feito':'')+'" data-pod-ouvido aria-pressed="'+(ok?'true':'false')+'" title="'+(ok?'Toque para desfazer':'Marcar este episódio como ouvido')+'">'+podBotaoOuvidoInner(ok)+'</button>';
 }
 // Repinta só o cartão (selo, botão) e a linha de progresso.
 function podCardPinta(card,ok){
   if(!card)return;
   card.classList.toggle('pod-ouvido',ok);
   var meta=card.querySelector('.pod-meta'),tag=card.querySelector('.pod-ouvido-tag');
-  if(ok&&!tag&&meta){tag=document.createElement('span');tag.className='pod-ouvido-tag';tag.textContent='✓ Ouvido';meta.appendChild(tag);}
+  if(ok&&!tag&&meta){tag=document.createElement('span');tag.className='pod-ouvido-tag';tag.textContent='✓ Ouvido';meta.insertBefore(tag,meta.querySelector('.pod-data'));}
   if(!ok&&tag)tag.remove();
   var b=card.querySelector('[data-pod-ouvido]');
-  if(b){b.className='btn btn-sm '+(ok?'btn-outline':'btn-primary');b.textContent=ok?'✓ Ouvido (desfazer)':'Marcar como ouvido';b.setAttribute('aria-pressed',ok?'true':'false');}
+  if(b){b.className='pod-ouv'+(ok?' feito':'');b.innerHTML=podBotaoOuvidoInner(ok);b.setAttribute('aria-pressed',ok?'true':'false');b.title=ok?'Toque para desfazer':'Marcar este episódio como ouvido';}
   var pg=document.getElementById('pod-prog');if(pg)pg.outerHTML=podProgHTML();
 }
 function podOuvidoLigar(){
@@ -17496,30 +17560,146 @@ function podTituloHTML(t){
   return m?'<span class="pod-num">'+esc(m[1].replace(/\s+/,' ').toUpperCase())+'</span>'+esc(m[2]):esc(s);
 }
 function podDataStr(p){var t=p&&Number(p.at);if(!t)return '';var d=new Date(t);return isNaN(d.getTime())?'':d.toLocaleDateString('pt-BR');}
+// "FD 111 - Devo..." → número e título separados (o número vai no selo do topo do card).
+function podTituloPartes(t){
+  var s=String(t||''),m=s.match(/^\s*(FD\s*\d+)\s*[-–—:.]\s*(\S[\s\S]*)$/i);
+  return m?{num:m[1].replace(/\s+/,' ').toUpperCase(),tit:m[2]}:{num:'',tit:s};
+}
+// Mais recentes (padrão) ou mais antigos, pelo dia de publicação.
+function podOrdenada(list){
+  var a=list.slice(),s=podOrdem==='antigos'?1:-1;
+  a.sort(function(x,y){return s*((+x.at||0)-(+y.at||0));});
+  return a;
+}
+function podSubClasse(a){
+  var m={'Diabetes':'diabetes','Obesidade':'obesidade','Tireoide':'tireoide','Adrenal':'adrenal','Neuroendocrinologia':'neuroendocrinologia','Osteometabolismo':'osteometabolismo','Dislipidemia':'lipides','Endocrinologia Pediátrica':'pediatria','Endocrinologia Feminina':'reproducao','Endocrinologia Masculina':'reproducao'};
+  return m[a]?'tag tag-sub-'+m[a]:'tag tag-blue';
+}
+// Caixa de filtro com o rótulo dentro (a mesma do Mural de artigos): o texto visível é pequeno e o select
+// transparente por cima tem 16px (o iPhone não dá zoom). data-filtro cai no "change" geral dos filtros.
+function podSelHTML(rot,chave,opcoes,atual){
+  var lab='';opcoes.forEach(function(o){if(o.v===(atual||''))lab=o.t;});if(!lab&&opcoes.length)lab=opcoes[0].t;
+  return '<label class="mv-sel pod-sel"><small>'+esc(rot)+'</small><span class="mv-sel-v">'+esc(lab)+'</span><select data-filtro="'+chave+'" aria-label="'+esc(rot)+'">'
+    +opcoes.map(function(o){return '<option value="'+esc(o.v)+'"'+(o.v===(atual||'')?' selected':'')+'>'+esc(o.t)+'</option>';}).join('')+'</select></label>';
+}
+var POD_ICO_PLAY='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
+var POD_ICO_PAUSA='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5.5" y="4" width="4.5" height="16" rx="1.2"/><rect x="14" y="4" width="4.5" height="16" rx="1.2"/></svg>';
+// Player do card: o <audio> do próprio site fica escondido e o aluno usa o botão redondo, a barra (arrasta para
+// avançar ou voltar), o tempo e a velocidade. O áudio que já marcava "ouvido" ao passar de 80% (podAudioLigar)
+// continua o mesmo elemento.
+function podPlayerHTML(p){
+  if(p&&p.tipo==='spotify')return '<div class="pod-spotify">'+podcastPlayerHTML(p)+'</div>';
+  return '<div class="pod-player"><button type="button" class="pod-play" data-pod-play aria-label="Ouvir o episódio">'+POD_ICO_PLAY+'</button>'
+    +'<input type="range" class="pod-barra" data-pod-barra min="0" max="1000" step="1" value="0" aria-label="Posição no episódio">'
+    +'<span class="pod-tempo" data-pod-tempo>0:00</span>'
+    +'<button type="button" class="pod-vel" data-pod-vel aria-label="Velocidade do áudio">'+podVelTxt(podVel)+'</button>'
+    +'<audio preload="none" src="'+esc((p&&p.audio)||'')+'"></audio></div>';
+}
+var POD_VELS=[1,1.25,1.5,1.75,2],podVel=(function(){var v=+lsGet('pod_vel');return POD_VELS.indexOf(v)>=0?v:1;})(),podPlayerLigado=false;
+function podVelTxt(v){return String(v).replace('.',',')+'×';}
+function podTempoTxt(t){t=Math.max(0,Math.floor(t||0));var h=Math.floor(t/3600),m=Math.floor(t/60)%60,s=t%60;return (h?h+':'+(m<10?'0':''):'')+m+':'+(s<10?'0':'')+s;}
+function podPlayerPinta(a){
+  var pl=a&&a.closest('.pod-player');if(!pl)return;
+  var d=a.duration,ok=d>0&&isFinite(d),r=pl.querySelector('[data-pod-barra]'),t=pl.querySelector('[data-pod-tempo]');
+  var pct=ok?Math.min(100,100*a.currentTime/d):0;
+  if(r&&!r._arrasta){r.value=String(Math.round(pct*10));r.style.setProperty('--p',pct+'%');}
+  if(t)t.textContent=podTempoTxt(a.currentTime)+(ok?' / '+podTempoTxt(d):'');
+}
+function podPlayerLigar(){
+  if(podPlayerLigado)return;podPlayerLigado=true;
+  document.addEventListener('click',function(ev){
+    var b=ev.target&&ev.target.closest&&ev.target.closest('[data-pod-play],[data-pod-vel]');if(!b)return;
+    var pl=b.closest('.pod-player'),a=pl&&pl.querySelector('audio');if(!a)return;
+    if(b.hasAttribute('data-pod-vel')){
+      podVel=POD_VELS[(POD_VELS.indexOf(podVel)+1)%POD_VELS.length];try{lsSet('pod_vel',podVel);}catch(e){}
+      document.querySelectorAll('#pod-list [data-pod-vel]').forEach(function(x){x.textContent=podVelTxt(podVel);});
+      document.querySelectorAll('#pod-list audio').forEach(function(x){try{x.playbackRate=podVel;}catch(e){}});
+      return;
+    }
+    if(a.paused){
+      document.querySelectorAll('#pod-list audio').forEach(function(x){if(x!==a&&!x.paused)try{x.pause();}catch(e){}});
+      try{a.playbackRate=podVel;}catch(e){}
+      try{var pr=a.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}
+    }else{try{a.pause();}catch(e){}}
+  });
+  // Eventos de mídia não sobem; na captura, um ouvinte só serve para todos os cards.
+  var noCard=function(ev){var a=ev.target;return a&&a.tagName==='AUDIO'&&a.closest&&a.closest('#pod-list .pod-player')?a:null;};
+  document.addEventListener('play',function(ev){
+    var a=noCard(ev);if(!a)return;
+    var card=a.closest('.pod-card'),b=card&&card.querySelector('[data-pod-play]');
+    if(card)card.classList.add('pod-tocando','pod-iniciado');
+    if(b){b.innerHTML=POD_ICO_PAUSA;b.setAttribute('aria-label','Pausar');}
+    try{a.playbackRate=podVel;}catch(e){}
+    // Tela bloqueada (app do iPhone): título do episódio e os botões do sistema.
+    try{var ms=navigator.mediaSession,p=card&&podPorChave(card.getAttribute('data-pod-key'));
+      if(ms){if(typeof MediaMetadata==='function')ms.metadata=new MediaMetadata({title:String((p&&p.title)||'Podcast'),artist:'Endodirect · Podcasts'});
+        ms.setActionHandler('play',function(){try{a.play();}catch(e){}});ms.setActionHandler('pause',function(){try{a.pause();}catch(e){}});
+        ms.setActionHandler('seekbackward',function(){try{a.currentTime=Math.max(0,a.currentTime-15);}catch(e){}});
+        ms.setActionHandler('seekforward',function(){try{a.currentTime=a.currentTime+15;}catch(e){}});}}catch(e){}
+  },true);
+  var parou=function(ev){
+    var a=noCard(ev);if(!a)return;
+    var card=a.closest('.pod-card'),b=card&&card.querySelector('[data-pod-play]');
+    if(card)card.classList.remove('pod-tocando');
+    if(b){b.innerHTML=POD_ICO_PLAY;b.setAttribute('aria-label','Ouvir o episódio');}
+    podPlayerPinta(a);
+  };
+  document.addEventListener('pause',parou,true);document.addEventListener('ended',parou,true);
+  ['timeupdate','loadedmetadata','durationchange'].forEach(function(n){document.addEventListener(n,function(ev){var a=noCard(ev);if(a)podPlayerPinta(a);},true);});
+  // Barra: arrastar leva o áudio ao ponto; se ainda não carregou, começa a tocar dali.
+  document.addEventListener('input',function(ev){
+    var r=ev.target;if(!r||!r.matches||!r.matches('#pod-list [data-pod-barra]'))return;
+    var a=r.closest('.pod-player').querySelector('audio');r.style.setProperty('--p',(+r.value/10)+'%');
+    var d=a.duration;
+    if(d>0&&isFinite(d)){try{a.currentTime=d*(+r.value)/1000;}catch(e){}r._arrasta=false;}
+    else{r._arrasta=true;var v=+r.value;a.addEventListener('loadedmetadata',function(){try{a.currentTime=a.duration*v/1000;}catch(e){}r._arrasta=false;},{once:true});
+      if(a.paused){try{a.playbackRate=podVel;var pr=a.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}}}
+  });
+}
+function podCardHTML(p){
+  var a=podArea(p),dt=podDataStr(p),pt=podDescPartes(p.desc),tp=podTituloPartes(p.title),ok=podOuvido(p);
+  return '<article class="pod-card'+(ok?' pod-ouvido':'')+'" data-pod-at="'+(+p.at||0)+'" data-pod-key="'+esc(podKey(p))+'">'
+    +'<div class="pod-meta">'+(tp.num?'<span class="pod-num">'+esc(tp.num)+'</span>':'')+'<span class="'+podSubClasse(a)+'">'+esc(rotuloSubesp(a))+'</span>'
+    +(ok?'<span class="pod-ouvido-tag">✓ Ouvido</span>':'')+(dt?'<span class="pod-data">'+esc(dt)+'</span>':'')+'</div>'
+    +'<h3 class="pod-nome">'+esc(tp.tit).replace(/([A-Za-z])-(\d)/g,'$1&#8209;$2')+'</h3>'
+    +(pt.texto.length?'<div class="pod-desc">'+pt.texto.map(function(x){return '<p>'+esc(x)+'</p>';}).join('')+'</div>'
+      +'<button type="button" class="pod-mais" data-pod-mais aria-expanded="false">Ler mais</button>':'')
+    +podPlayerHTML(p)
+    +'<div class="pod-pe">'+(pt.refs.length?'<details class="pod-refs"><summary>📚 Referências ('+pt.refs.length+')<span class="pr-caret" aria-hidden="true">▾</span></summary><ol>'+pt.refs.map(function(r){return '<li>'+esc(r)+'</li>';}).join('')+'</ol></details>':'<span></span>')
+    +podBotaoOuvidoHTML(ok)+'</div></article>';
+}
 function renderPodcasts(){
   var frow=document.getElementById('pod-filter-row');
   var cats={};podcasts.forEach(function(p){var a=podArea(p);cats[a]=(cats[a]||0)+1;});
   var order=POD_ORDER.filter(function(c){return cats[c];});
   Object.keys(cats).forEach(function(c){if(c!=='Miscelânea'&&order.indexOf(c)<0)order.push(c);});
   if(cats['Miscelânea'])order.push('Miscelânea'); // sempre ao final
-  // Filtro em caixa (11/11/2026, pedido do professor; era fileira de botões).
-  if(frow)frow.innerHTML=filtroCaixaHTML('Subespecialidade','podfilter',[{v:'',t:'Todos ('+podcasts.length+')'}].concat(order.map(function(c){return {v:c,t:rotuloSubesp(c)+' ('+cats[c]+')'};})),podFilter);
+  var sub=document.getElementById('pod-sub');
+  if(sub){var _ult=podcasts.reduce(function(m,p){return (+p.at||0)>(+m.at||0)?p:m;},podcasts[0]||{}),_du=podDataStr(_ult);
+    sub.textContent=podcasts.length?(podcasts.length+(podcasts.length===1?' episódio':' episódios')+(_du?' · o mais recente em '+_du:'')):'';}
+  // Filtros em caixa, com o rótulo dentro (como no Mural de artigos): subespecialidade e ordem.
+  if(frow)frow.innerHTML='<div class="pod-filtros">'+podSelHTML('Subespecialidade','podfilter',[{v:'',t:'Todas ('+podcasts.length+')'}].concat(order.map(function(c){return {v:c,t:rotuloSubesp(c)+' ('+cats[c]+')'};})),podFilter)
+    +podSelHTML('Ordenar','podordem',[{v:'recentes',t:'Mais recentes'},{v:'antigos',t:'Mais antigos'}],podOrdem)+'</div>';
   var el=document.getElementById('pod-list');if(!el)return;
-  var list=podFilter?podcasts.filter(function(p){return podArea(p)===podFilter;}):podcasts;
+  var list=podOrdenada(podFilter?podcasts.filter(function(p){return podArea(p)===podFilter;}):podcasts);
   if(!list.length){el.innerHTML='<div class="empty">Nenhum podcast disponível ainda. O admin pode adicionar episódios.</div>';return;}
-  // "Ler mais" da descrição no celular (proposta 11, 17/11/2026), ligado uma vez só.
+  // "Ler mais" da descrição (3 linhas no card), ligado uma vez só.
   if(!podMaisLigado){podMaisLigado=true;document.addEventListener('click',function(ev){
     var b=ev.target&&ev.target.closest&&ev.target.closest('[data-pod-mais]');if(!b)return;
-    var c=b.closest('.pod-corpo');if(!c)return;
+    var c=b.closest('.pod-card');if(!c)return;
     var abre=!c.classList.contains('pod-aberto');c.classList.toggle('pod-aberto',abre);
     b.textContent=abre?'Mostrar menos':'Ler mais';b.setAttribute('aria-expanded',abre?'true':'false');
   });}
-  podOuvidoLigar();
+  podOuvidoLigar();podPlayerLigar();
   // "Ocultar os já ouvidos" tira da lista o que o aluno já marcou; a linha de progresso conta a subespecialidade inteira.
   var _ver=podOcultaOuvidos?list.filter(function(p){return !podOuvido(p);}):list;
   var _pg=listaPaginas(_ver.length,podPor,podPagina);podPagina=_pg.pagina;
   var _mostra=_ver.slice(podPagina*podPor,podPagina*podPor+podPor);
-  el.innerHTML=podProgHTML()+listaPorHTML('pod',podPor,_ver.length,_ver.length===1?'episódio':'episódios')+(_ver.length?'':'<div class="empty">Você já ouviu todos os episódios desta lista. Desmarque "Ocultar os já ouvidos" para vê-los de novo.</div>')+_mostra.map(function(p){var a=podArea(p);var dt=podDataStr(p);var _pt=podDescPartes(p.desc),_longo=_pt.texto.join(' ').length>180;var _ok=podOuvido(p);return'<div class="card pod-card'+(_ok?' pod-ouvido':'')+'" data-pod-at="'+(+p.at||0)+'" data-pod-key="'+esc(podKey(p))+'"><div class="pod-cab"><div class="pod-ico">🎧</div><div class="pod-tit"><div class="pod-nome">'+podTituloHTML(p.title)+'</div><div class="pod-meta"><span class="tag tag-blue" style="margin-right:5px">'+esc(rotuloSubesp(a))+'</span>'+(dt?'<span class="pod-data">'+esc(dt)+'</span>':'')+(_ok?'<span class="pod-ouvido-tag">✓ Ouvido</span>':'')+'</div></div></div><div class="pod-corpo'+(_longo?' pod-longo':'')+'"><div class="pod-texto">'+podDescCompletoHTML(p.desc)+'</div>'+(_longo?'<button type="button" class="pod-mais" data-pod-mais aria-expanded="false">Ler mais</button>':'')+podcastPlayerHTML(p)+podBotaoOuvidoHTML(_ok)+'</div></div>';}).join('')+muralPagerHTML(podPagina,_pg.paginas,'pod-pag');
+  el.innerHTML=podProgHTML()+listaPorHTML('pod',podPor,_ver.length,(_ver.length===1?'episódio':'episódios')+(_pg.paginas>1?' · página '+(podPagina+1)+' de '+_pg.paginas:''),POD_POR_OPCOES)
+    +(_ver.length?'':'<div class="empty">Você já ouviu todos os episódios desta lista. Desmarque "Ocultar os já ouvidos" para vê-los de novo.</div>')
+    +'<div class="pod-grade">'+_mostra.map(podCardHTML).join('')+'</div>'+muralPagerHTML(podPagina,_pg.paginas,'pod-pag');
+  // "Ler mais" só onde a descrição passa das 3 linhas.
+  el.querySelectorAll('.pod-card .pod-desc').forEach(function(d){var b=d.nextElementSibling;if(b&&b.hasAttribute('data-pod-mais')&&d.clientHeight>0&&d.scrollHeight<=d.clientHeight+2)b.hidden=true;});
   podAudioLigar(el);
   qotdArchLigaPaginacao(el,'pod',function(n){podPor=n;lsSet('pod_por_pagina',n);podPagina=0;renderPodcasts();},function(d){podPagina+=d;renderPodcasts();});
 }
@@ -30634,6 +30814,7 @@ document.addEventListener('change',function(e){
   else if(k==='admfctema'){admFcTema=v;admFcEditId=null;renderAdmSec('flashcards');}
   else if(k==='admmmtema'){admMMTema=v;renderAdmSec('mapas');}
   else if(k==='podfilter'){podFilter=v;podPagina=0;renderPodcasts();}
+  else if(k==='podordem'){podOrdem=v==='antigos'?'antigos':'recentes';try{lsSet('pod_ordem',podOrdem);}catch(e){}podPagina=0;renderPodcasts();}
 });
 document.addEventListener('click',function(e){
   var t=e.target;
@@ -33009,22 +33190,18 @@ function muralGradeHTML(admin){
   var sortOpts=[['novos','Mais recentes'],['relevantes','Mais relevantes'],['antigos','Mais antigos']];
   var total=admAvisos.length;
   var busca='<label class="mv-busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><input type="search" id="'+(admin?'adm-mural-busca':'mural-busca')+'" placeholder="Buscar por tema, fármaco ou estudo" value="'+esc(e.q||'')+'" aria-label="Buscar no Mural"></label>';
-  var chips='<button type="button" class="mv-chip'+(!e.f?' on':'')+'" data-mv-sub="">Todos</button>'
-    +top.map(function(s){return '<button type="button" class="mv-chip'+(e.f===s?' on':'')+'" data-mv-sub="'+esc(s)+'">'+esc(s)+'</button>';}).join('')
-    +muralChipSelHTML('Mais áreas','f',subsOpts,(top.indexOf(e.f)<0?e.f:''),!!e.f&&top.indexOf(e.f)<0)
-    +muralChipSelHTML('Tipo','t',tipoOpts,e.t,!!e.t)
-    +muralChipSelHTML('Periódico','p',perOpts,e.p,!!e.p)
-    +muralChipSelHTML('Ordenar','s',sortOpts,e.s,false);
+  // Filtros em 4 caixas no computador e no celular (professor, 30/11/2026, com print do Mural no computador:
+  // "deixa os filtros de modo semelhante como aparece no iPhone"; as pílulas Todos/Diabetes/.../Mais áreas saíram).
   var cel='<div class="mv-filtros-cel">'+muralSelCelHTML('Área','f',subsOpts,e.f)+muralSelCelHTML('Tipo','t',tipoOpts,e.t)+muralSelCelHTML('Periódico','p',perOpts,e.p)+muralSelCelHTML('Ordenar','s',sortOpts,e.s)+'</div>';
   var faixa='';
   if(destaque){
-    faixa='<div class="mv-destaque" data-mural-abrir="'+esc(avisoKeyStr(destaque))+'" role="button" tabindex="0"><div class="mv-ico" aria-hidden="true">📢</div><div><small>'+esc(muralDisplayType(destaque))+' · '+esc(muralFonteDe(destaque))+(muralDataBR(destaque.at)?' · '+muralDataBR(destaque.at):'')+'</small><b>'+esc(muralTitulo(destaque)||'Comunicado')+'</b><span>'+esc(muralResumoCurto(destaque))+'</span></div><span class="btn btn-outline btn-sm">Ler →</span></div>';
+    faixa='<div class="mv-destaque" data-mural-abrir="'+esc(avisoKeyStr(destaque))+'" role="button" tabindex="0"><div class="mv-ico" aria-hidden="true">📢</div><div><small>'+esc(muralDisplayType(destaque))+' · '+esc(muralFonteDe(destaque))+(muralDataBR(destaque.at)?' · '+muralDataBR(destaque.at):'')+'</small><b>'+esc(muralTitulo(destaque)||'Comunicado')+'</b></div><span class="btn btn-outline btn-sm">Ler →</span></div>';
   }
   var filtrosAtivos=!!(e.f||e.t||e.p||q);
   var cards=pageAvisos.map(function(a){return (admin&&muralInlineEdit!==null&&admAvisos.indexOf(a)===muralInlineEdit)?('<div class="mural-inline-edit mv-vazio">'+muralInlineEditHTML(a)+'</div>'):muralNoticeCardHTML(a,admin);}).join('');
   var html='<div class="mv mv-painel" data-mv-painel="'+(admin?'adm':'aluno')+'">'
     +'<p class="mv-sub">'+total.toLocaleString('pt-BR')+' '+(total===1?'artigo':'artigos')+' · cada cartão abre a página completa do artigo'+(filtrosAtivos?' · <b>'+avisos.length+'</b> com estes filtros':'')+'</p>'
-    +'<div class="mv-filtros">'+busca+chips+'</div>'+cel+faixa
+    +'<div class="mv-filtros">'+busca+cel+'</div>'+faixa
     +'<section class="mv-grade"'+(admin?' id="adm-av-list"':'')+'>'+(cards||'<div class="empty mural-empty mv-vazio">Nenhum artigo encontrado para estes filtros.</div>')+'</section>'
     +muralPagerHTML(pg,pages,admin?'adm-mv':'mural')
     +'</div>';

@@ -50,7 +50,7 @@ ok(/\.curso-grade\{display:flex;flex-wrap:wrap/.test(html) && /@media\(min-width
 d.window.eval(corpo('podTituloHTML'));
 ok(d.window.eval('podTituloHTML("FD 111 - Devo prescrever?")') === '<span class="pod-num">FD 111</span>Devo prescrever?', '🧨 "FD 111 - ..." vira o selo do número e o título');
 ok(d.window.eval('podTituloHTML("Episódio especial")') === 'Episódio especial', 'título sem número fica como está');
-ok(/podTituloHTML\(p\.title\)/.test(corpo('renderPodcasts')) && !/📅/.test(corpo('renderPodcasts')), 'lista do aluno usa o selo e a data sem emoji');
+ok(/podTituloPartes\(p\.title\)/.test(corpo('podCardHTML')) && /<span class="pod-num">'\+esc\(tp\.num\)/.test(corpo('podCardHTML')) && !/📅/.test(corpo('podCardHTML')), 'lista do aluno usa o selo e a data sem emoji');
 ok(/\n\.pod-card \.pod-links\{display:none\}/.test(html) && /\.pod-corpo\{display:grid;grid-template-columns:minmax\(0,1fr\) auto;/.test(html), 'sem "Acesse/Siga"; player e "Marcar como ouvido" na mesma linha no computador');
 
 if (falhas.length) {
