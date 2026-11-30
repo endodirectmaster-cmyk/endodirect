@@ -8,6 +8,20 @@ atualizado: 2026-11-30
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **🎧 PODCASTS EM CARDS LADO A LADO + 📰 MURAL COM FILTROS EM CAIXA NO COMPUTADOR (2026-11-30, v544; aguardando
+  o "pode" da prévia funcionando).** Podcasts (proposta A; professor: *"achei melhor esse do modelo um ao lado do outro no
+  computador"*): grade 3/2/1 colunas (`#pod-list .pod-grade`), card `podCardHTML` com selo "FD N", área com a cor dela,
+  data, título sem o número ("GLP-1" sem quebrar no hífen), descrição em 3 linhas com "Ler mais" (só quando passa),
+  player próprio (`podPlayerHTML`: botão, barra arrastável, tempo, velocidade 1–2× guardada em `pod_vel`; o `<audio>`
+  do site continua no card, escondido, e segue marcando "ouvido" aos 80%), pé com Referências e "Marcar como ouvido"
+  (pílula; "✓ Ouvido" verde, toque desfaz). Filtros em caixa com rótulo dentro (`podSelHTML`, a `.mv-sel` do Mural):
+  Subespecialidade e **Ordenar** (mais recentes/antigos, `pod_ordem`); 12/24/48 por página (`POD_POR_OPCOES`, fecha as
+  linhas da grade); cabeçalho "N episódios · o mais recente em". Tela bloqueada do app: título do episódio
+  (MediaSession). O painel do professor (gerenciar podcasts) ficou como estava. Mural (professor, com print do
+  computador): *"deixa os filtros de modo semelhante como aparece no iPhone"* → as pílulas Todos/Diabetes/.../Mais
+  áreas saíram; busca + as mesmas 4 caixas (Área, Tipo, Periódico, Ordenar) no computador; e a faixa do
+  Comunicado/Breaking News mostra **só o título** (*"a legenda embaixo ... só aparecer após clicar no botão"*).
+  Testes: `scripts/test-podcasts-cards.js` (novo, no CI 6d) e asserções novas em `test-mural-formato-novo.js`.
 - **📰 MURAL NO FORMATO NOVO — INTERFACE (2026-11-30, v543; professor aprovou a prévia funcionando: *"Aprovo sim,
   lembrando que essa mudança no mural de artigos serve tanto para o painel do aluno como do professor"*; *"não deixar
   muitos artigos numa página só"*).** Mesma grade nos dois painéis (`muralGradeHTML(admin)`): busca, chips das 4 áreas

@@ -27,7 +27,7 @@ const html = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
 // ---- 2. as cinco caixas existem ------------------------------------------------------------
 [["'Área',\\s*'calcarea'", 'Calculadoras'], ["'Subtópico','fctema'", 'Flashcards do aluno'], ["'Subtópico','mmtema'", 'Mapas do aluno'],
  ["'Subtópico','admfctema'", 'Flashcards do professor'], ["'Subtópico','admmmtema'", 'Mapas do professor'], ["'Subespecialidade','podfilter'", 'Podcasts do aluno']].forEach(([re, nome]) =>
-  ok('caixa de filtro em ' + nome, new RegExp('filtroCaixaHTML\\(' + re).test(html)));
+  ok('caixa de filtro em ' + nome, new RegExp('(?:filtroCaixaHTML|podSelHTML)\\(' + re).test(html)));
 
 // ---- 3. um ouvinte de 'change' trata as cinco ----------------------------------------------
 const ouv = (html.match(/document\.addEventListener\('change',function\(e\)\{[\s\S]*?\n\}\);/) || [''])[0];
