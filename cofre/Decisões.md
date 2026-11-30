@@ -8,6 +8,14 @@ atualizado: 2026-11-30
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **✨ MURAL: "GERAR TEXTO COM IA" TAMBÉM AO EDITAR O CARD (2026-11-30, v540; professor, editando um comunicado do
+  radar sobre a semaglutida sintética: *"Quando cliquei para editar, não apareceu a opção de jogar o link da url e
+  gerar texto por IA"*).** Só o "Novo aviso" tinha. O editor do card (`muralInlineEditHTML`) ganhou, logo acima do
+  texto, o campo "Refazer o texto com IA" (URL ou arquivo) com o mesmo pedido à IA; o texto vai para o corpo do
+  editor, a fonte e o título em português só se estiverem vazios, tipo e subespecialidade pela IA, e a URL lida vira
+  o link do card quando ele está vazio ou é do Google Notícias. Nada é salvo sozinho. O link do Google Notícias (o
+  radar dos comunicados guarda esse) não vem preenchido e é recusado com aviso: a página só redireciona por script e
+  a IA não acha a notícia (`muralLinkGoogleNews`). Teste `scripts/test-mural-ia-editar.js`.
 - **📊 DASHBOARD SEM "0 DE 4.000" NOS PRIMEIROS SEGUNDOS (2026-11-30, v539; professor, print do Dashboard do aluno
   Gold: *"O banco de questões está aparecendo como 0 questões e depois de uns 10 segundos ele atualiza para o
   normal"*).** O total da plataforma (`acervoTotais`) chega logo, mas as questões (~8 MB em páginas de 500) e os
