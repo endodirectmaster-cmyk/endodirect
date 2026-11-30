@@ -3547,7 +3547,28 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 .mv-card .mv-meta>span:first-child{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .mv-card .mv-meta>span+span{flex-shrink:0}
 .mv-card h3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;height:4.05em;text-wrap:pretty}
-.mv-corpo{height:18.5rem;display:flex;flex-direction:column;gap:.7rem;overflow:hidden}
+.mv-corpo{height:24rem;display:flex;flex-direction:column;gap:.7rem;overflow:hidden}
+/* Infográfico em etapas (Objetivo → Desfecho → Resultados → Conclusão), ligadas por uma linha. */
+.mv-corpo>.mv-info{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:.6rem}
+.mv-bl{position:relative;padding-left:1.3rem;flex:0 0 auto;min-height:0}
+.mv-bl::before{content:'';position:absolute;left:.2rem;top:.12rem;width:.6rem;height:.6rem;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--surface)}
+.mv-bl:not(:last-child)::after{content:'';position:absolute;left:.47rem;top:.85rem;bottom:-.6rem;width:2px;background:var(--bd2)}
+.mv-bl>small{display:block;font-size:.6rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--c);margin-bottom:.12rem}
+.mv-bl>p{margin:0;font-size:.8rem;line-height:1.4;height:2.8em;color:var(--tx);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:left}
+.mv-bl-obj{--c:#3b82f6}.mv-bl-desf{--c:#8b5cf6}.mv-bl-conc{--c:#16a34a}
+.mv-bl-res{--c:#0d9488;flex:1 1 0;display:flex;flex-direction:column}
+.mv-bl-res>.mv-vis{flex:1 1 0;min-height:0;justify-content:flex-start}
+.mv-card .mv-bl-res .mv-rot{text-transform:none;letter-spacing:0;font-size:.7rem;font-weight:600;color:var(--t2);margin-bottom:.35rem}
+.mv-card .mv-bl-res .mv-vis>.mv-nums{gap:.35rem}
+.mv-card .mv-bl-res .mv-num{padding:.35rem .7rem;grid-template-columns:5.2rem minmax(0,1fr)}
+.mv-card .mv-bl-res .mv-num b{font-size:1.1rem}
+.mv-card .mv-bl-res .mv-num span{font-size:.72rem}
+.mv-card .mv-bl-res .mv-vis>.mv-barras{gap:.45rem}
+.mv-card .mv-bl-res .mv-barra{font-size:.74rem;row-gap:.15rem}
+.mv-card .mv-bl-res .mv-barra i{height:.7rem}
+.mv-card .mv-bl-res .mv-esq ol{gap:.35rem}
+.mv-card .mv-bl-res .mv-esq li:not(:last-child)::before{bottom:-.35rem}
+.mv-card .mv-bl-res .mv-esq li div>span{-webkit-line-clamp:1}
 .mv-corpo>*{flex:0 0 auto}
 .mv-corpo>.mv-frase{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;height:calc(6em + 1.1rem)}
 .mv-corpo>.mv-cautela{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -33092,8 +33113,15 @@ muralNoticeCardHTML=function(a,admin){
     // descritiva, não ter nada de introdução descritiva, nada. Os principais resultados [...] em formato de
     // infográfico. E aí, se o aluno clicar [...] vai aparecer o artigo de forma descritiva"). Frase, desenho do
     // estudo, limitação e conclusão ficam só na página do artigo. Sem infográfico: o aviso, sem texto do artigo.
-    var vis=muralVisualHTML(c.visual,true);
-    corpo=vis?'<div class="mv-vis">'+vis+'</div>'
+    // Professor, 30/11/2026 (2ª prévia): "DMG1, 18,2%. De quê? [...] a ideia é [...] em tópicos, ou de forma
+    // infográfica: Objetivo do estudo, embaixo, desfecho primário, e aí coloca resultados [...] E aí embaixo,
+    // conclusão, tudo em formato de infográfico". Etapas curtas ligadas por uma linha; frase de no máximo 2 linhas.
+    var vis=muralVisualHTML(c.visual,true),bl=function(k,rot,html){return '<div class="mv-bl mv-bl-'+k+'"><small>'+rot+'</small>'+html+'</div>';};
+    var info=(c.objetivo?bl('obj','Objetivo','<p>'+esc(c.objetivo)+'</p>'):'')
+      +(c.desfecho?bl('desf',esc(c.desfecho_rotulo||'Desfecho primário'),'<p>'+esc(c.desfecho)+'</p>'):'')
+      +(vis?bl('res',(c.visual&&c.visual.tipo==='esquema')?'Principais pontos':'Resultados','<div class="mv-vis">'+vis+'</div>'):'')
+      +(c.conclusao?bl('conc','Conclusão','<p>'+esc(c.conclusao)+'</p>'):'');
+    corpo=info?'<div class="mv-info">'+info+'</div>'
       :'<div class="mv-prep"><span aria-hidden="true">📄</span><div><b>Página completa do artigo</b><small>Toque para abrir: introdução, metodologia, resultados e conclusão.</small></div></div>';
   }else{
     // Card ainda sem infográfico: o resumo, se houver; senão, um aviso do que vem (o card não fica vazio).
