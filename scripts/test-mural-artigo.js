@@ -199,7 +199,11 @@ function respostaIA(texto, extra) {
     const map = await M.gerarCardV2('k', linhas, { fetch: async () => ({ ok: true, json: async () => resposta }) });
     ok('cards prontos no formato novo: lote lido por id; card com número que não está na página não entra', map['pubmed:1'] && map['pubmed:1'].resultado.numeros.length === 2 && !map['pubmed:2']); }
   { const rr = require('fs').readFileSync(require('path').join(__dirname, '..', 'api', 'admin', 'refresh-radar.js'), 'utf8');
-    ok('cadeia: fila curta/vazia passa a vez aos cards prontos no formato novo, que seguem sozinhos', /payload\.action === 'artigo_card_v2'/.test(rr) && /muralArtigo\.cardV2Lote\(18\)/.test(rr) && /dispararCadeia\(\{ action: 'artigo_card_v2' \}\)/.test(rr) && /ids\.length < LOTE_ARTIGOS/.test(rr)); }
+    ok('cadeia: fila curta/vazia passa a vez aos cards prontos no formato novo, que seguem sozinhos', /payload\.action === 'artigo_card_v2'/.test(rr) && /muralArtigo\.cardV2Lote\(18\)/.test(rr) && /dispararCadeia\(\{ action: 'artigo_card_v2' \}\)/.test(rr) && /ids\.length < LOTE_ARTIGOS/.test(rr));
+    // 30/11/2026: refação pela API desligada (o professor quer o limite semanal do Claude Code, sem gasto extra).
+    ok('🧨 refação dos cards antigos pela API desligada: a ação responde "pausado" e a cadeia não a dispara',
+      /const CARD_V2_PELA_API = false;/.test(rr) && /if \(!CARD_V2_PELA_API\) return json\(res, 200, \{ ok: true, pausado: true/.test(rr)
+      && (rr.match(/dispararCadeia\(\{ action: 'artigo_card_v2' \}\)/g) || []).length === (rr.match(/CARD_V2_PELA_API\b[^\n]*dispararCadeia\(\{ action: 'artigo_card_v2' \}\)|out\.processados >= 18\) \{ try \{ continuou = await dispararCadeia\(\{ action: 'artigo_card_v2' \}\)/g) || []).length); }
   console.log(bad ? '\nFALHOU: ' + bad : '\n✓ formato novo do Mural: JSON limpo, números conferidos com o texto, linguagem do professor, porta do aluno estreita');
   process.exit(bad ? 1 : 0);
 })();

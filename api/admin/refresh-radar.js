@@ -187,6 +187,8 @@ module.exports = async function handler(req, res) {
   // { action: 'artigo_card_v2' } → refaz no formato card-infográfico até 18 cards já prontos (6 chamadas de 3 em
   // paralelo, a partir da página gravada) e passa adiante enquanto houver card no formato anterior (cardV2Lote).
   if (payload && payload.action === 'artigo_card_v2') {
+    // Pausado (professor, 30/11/2026): a refação dos cards antigos sai do limite semanal do Claude Code, não da API.
+    if (!CARD_V2_PELA_API) return json(res, 200, { ok: true, pausado: true, processados: 0 });
     try {
       const out = await muralArtigo.cardV2Lote(18);
       let continuou = false;
@@ -208,7 +210,7 @@ module.exports = async function handler(req, res) {
         if (!ids.length) {
           // Fila dos 30 dias vazia: a vez dos cards já prontos no formato card-infográfico.
           let cardV2 = false;
-          try { cardV2 = await dispararCadeia({ action: 'artigo_card_v2' }); } catch (e) { cardV2 = false; }
+          if (CARD_V2_PELA_API) { try { cardV2 = await dispararCadeia({ action: 'artigo_card_v2' }); } catch (e) { cardV2 = false; } }
           return json(res, 200, { ok: true, fim: true, geradas: 0, cardV2 });
         }
         alvo = ids[0];
@@ -217,7 +219,7 @@ module.exports = async function handler(req, res) {
         disparados = resto.length;
         // Fila curta (menos que um lote): os cards prontos são refeitos no formato card-infográfico junto. Só com a
         // fila VAZIA não bastava: um artigo preso na fila (30/11/2026) travou o preenchimento de ~420 cards.
-        if (ids.length < LOTE_ARTIGOS) { try { await dispararCadeia({ action: 'artigo_card_v2' }); } catch (e) { /* segue */ } }
+        if (CARD_V2_PELA_API && ids.length < LOTE_ARTIGOS) { try { await dispararCadeia({ action: 'artigo_card_v2' }); } catch (e) { /* segue */ } }
       }
       const out = await muralArtigo.gerarEGravar(alvo, { origem });
       // A PARTIDA (sem sourceId) dá a próxima partida ao terminar a sua geração, até a fila dos
@@ -341,6 +343,10 @@ module.exports = async function handler(req, res) {
 // Formato novo do Mural: quantos artigos uma partida põe na cadeia (cada um com a sua
 // invocação de até 120 s). 8 gerações simultâneas cabem no plano e no limite de taxa da IA.
 const LOTE_ARTIGOS = 8;
+// Refação dos cards antigos no formato card-infográfico pela API da Anthropic (cardV2Lote): DESLIGADA desde 30/11/2026.
+// Professor: "eu quero que você utilize o Claude Code do meu limite semanal. Não é para gastar mais do que isso."
+// O que falta é feito pelo Claude Code; o artigo NOVO continua saindo com o card na mesma chamada de sempre.
+const CARD_V2_PELA_API = false;
 // Teto de páginas geradas sob demanda (artigos com mais de 30 dias) por hora, para todos os
 // alunos juntos: cada uma é uma chamada de IA; sem teto, um laço no cliente viraria custo.
 const TETO_SOB_DEMANDA_HORA = 40;
