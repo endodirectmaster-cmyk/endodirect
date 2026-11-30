@@ -8,6 +8,13 @@ atualizado: 2026-11-30
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **🔧 MURAL: 10 ARTIGOS SEM INFOGRÁFICO POR "json_invalido" (2026-11-30).** Professor (print): *"Infográfico não
+  foi gerado nesse artigo aí da imunossupressão"*. O artigo (pubmed:43104865) e mais 9 tinham caído duas vezes em
+  `json_invalido`, com o começo da resposta correto: o defeito vinha no meio, com aspas sem escape dentro de um texto
+  (o "eixo" central) ou quebra de linha crua dentro de um texto. `extrairJson` (lib/mural-artigo.js) ganhou um 3º
+  reparo, `repararJson`, que percorre o JSON caractere a caractere: dentro de um texto, aspas que não fecham o texto
+  (o próximo caractere visível não é `, : } ]`) viram `\"`, e quebra de linha vira espaço. Os 10 voltaram à fila
+  (backup `endodirect_mural_artigos_bkp_20261130_json`). Teste: `test-mural-artigo.js`.
 - **📰 MURAL: BREAKING NEWS SÓ NA FAIXA DO TOPO + LISTA DOS FILTROS COM FONTE MENOR (2026-11-30, v550).**
   Professor (print do Mural): *"Os cards de Breaking News não precisam aparecer juntamente com os outros tipos [...]
   Deve aparecer, no caso o mais recente, apenas nessa parte superior [...] a não ser que o aluno filtre para buscar os
