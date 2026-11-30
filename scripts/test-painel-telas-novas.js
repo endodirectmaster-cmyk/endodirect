@@ -152,7 +152,8 @@ ok(d6.window.eval('admQuandoTxt(new Date().toISOString())') === 'hoje' && d6.win
 const cme = corpo('admCmeHTML');
 ok(/O que gravar a seguir/.test(cme) && /a\.curso===EMC_SLUG/.test(cme) && /adm-cme-n/.test(cme), '🧨 Enquete: ranking numerado e "O que gravar a seguir" (sem aula na EMC)');
 const pod = corpo('admConteudoHTML');
-ok(/id="adm-pod-busca"/.test(pod) && /data-adm-pod-semsub/.test(pod) && /data-adm-pod-abre="'\+i\+'"/.test(pod) && /POR=25/.test(pod), '🧨 Podcasts: busca, "só os sem subespecialidade", ▶ que abre na linha e 25 por página');
+// 30/11/2026 (tarde; professor: "Deixe esse layout do podcast também igual no painel do professor"): os cards do aluno.
+ok(/id="adm-pod-busca"/.test(pod) && /'Sem subespecialidade \('\+semSub\+'\)'/.test(pod) && /podCardHTML\(p,true\)/.test(pod) && /var POR=admPodPor/.test(pod), '🧨 Podcasts: busca, "Sem subespecialidade" na caixa, os cards do aluno e 6/12/24 por página');
 ok(/if\(abre&&pl&&!pl\.innerHTML&&p\)\{pl\.innerHTML=podcastPlayerHTML\(p\);/.test(html) && /pr\.catch\(function\(\)\{\}\)/.test(html), 'o player só é montado ao abrir o episódio (e a recusa de tocar sozinho não vira erro)');
 ok(/v==='Dislipidemia'\?'Lípides'/.test(corpo('rotuloSubesp')), '"Dislipidemia" aparece como Lípides');
 const cur = corpo('admCursosHTML');

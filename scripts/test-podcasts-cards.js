@@ -23,7 +23,7 @@ function corpo(nome) {
 }
 const linha = (re) => { const m = html.match(re); if (!m) falhas.push('sumiu: ' + re); return m ? m[0] : ''; };
 const vc = new VirtualConsole(); vc.on('jsdomError', function () {});
-const dom = new JSDOM('<body><div id="pod-list"></div></body>', { url: 'https://www.endodirect.com.br/', runScripts: 'outside-only', virtualConsole: vc });
+const dom = new JSDOM('<body><div id="pod-list" class="pod-area"></div><div id="adm-pod-lista" class="pod-area"></div></body>', { url: 'https://www.endodirect.com.br/', runScripts: 'outside-only', virtualConsole: vc });
 const W = dom.window;
 // O jsdom não toca mídia: play/pause viram eventos, como no navegador.
 let tocando = 0;
@@ -51,12 +51,13 @@ vm.runInContext(`
   function podDataStr(p){var t=p&&Number(p.at);if(!t)return '';return new Date(t).toLocaleDateString('pt-BR');}
   function podcastPlayerHTML(p){return '<iframe></iframe>';}
   var goPanel=function(){};
+  function admIco(n){return '<svg data-ico="'+n+'"></svg>';}
 `, ctx);
 const cab = (html.match(/\nvar POD_REF_CAB=[^\n]+\n/) || [''])[0];
 vm.runInContext(cab + linha(/\nvar POD_ICO_OUVIR=[^\n]+\n/) + linha(/\nvar POD_ICO_PLAY=[^\n]+\n/) + linha(/\nvar POD_ICO_PAUSA=[^\n]+\n/)
-  + linha(/\nvar POD_VELS=[^\n]+\n/) + "var podOrdem='recentes';", ctx);
+  + linha(/\nvar POD_VELS=[^\n]+\n/) + linha(/\nvar POD_SUBS_ADM=[^\n]+\n/) + "var podOrdem='recentes',podMaisLigado=false;", ctx);
 ['podDescParagrafos', 'podDescPartes', 'podOuvidosMapa', 'podKey', 'podOuvido', 'podPorChave', 'podBotaoOuvidoInner', 'podBotaoOuvidoHTML',
-  'podTituloPartes', 'podOrdenada', 'podSubClasse', 'podSelHTML', 'podPlayerHTML', 'podVelTxt', 'podTempoTxt', 'podPlayerPinta', 'podPlayerLigar', 'podCardHTML', 'podcastAbrirEpisodio']
+  'podTituloPartes', 'podOrdenada', 'podOrdenadaPor', 'podMaisLigar', 'podMaisAjusta', 'podCardAdmHTML', 'podSubClasse', 'podSelHTML', 'podPlayerHTML', 'podVelTxt', 'podTempoTxt', 'podPlayerPinta', 'podPlayerLigar', 'podCardHTML', 'podcastAbrirEpisodio']
   .forEach((n) => vm.runInContext(corpo(n), ctx));
 const run = (c) => vm.runInContext(c, ctx);
 const doc = W.document;
@@ -106,6 +107,29 @@ ok(v0.textContent === '1,25×' && salvo.ls.pod_vel === 1.25 && lista.querySelect
 for (let k = 0; k < 4; k++) v0.dispatchEvent(new W.MouseEvent('click', { bubbles: true }));
 ok(v0.textContent === '1×', 'velocidade volta ao 1× depois do 2×');
 
+// 3b) painel do professor (30/11/2026; "Deixe esse layout do podcast também igual no painel do professor"):
+// o mesmo card, com a subespecialidade e Excluir no lugar de "Marcar como ouvido".
+const adm = doc.getElementById('adm-pod-lista');
+run("DB.podOuvidos[podKey(podcasts[0])]=1");
+adm.innerHTML = '<div class="pod-grade">' + run("podcasts.map(function(p){return podCardHTML(p,true);}).join('')") + '</div>';
+const ca = adm.querySelector('.pod-card');
+ok(ca.querySelector('.pod-meta .pod-num').textContent === 'FD 110' && ca.querySelector('.pod-player [data-pod-play]') && ca.querySelector('.pod-refs'), 'professor: o mesmo card (selo, player, Referências)');
+ok(!ca.querySelector('[data-pod-ouvido]') && !ca.querySelector('.pod-ouvido-tag') && !ca.classList.contains('pod-ouvido'), 'professor: sem "Marcar como ouvido" nem o selo de ouvido');
+const selA = ca.querySelector('.pod-adm-linha select[data-adm-pod-cat="0"]'), delA = ca.querySelector('.pod-adm-linha [data-adm-delpod="0"]');
+ok(selA && selA.value === 'Obesidade' && selA.querySelectorAll('option').length === 13 && delA && /Excluir/.test(delA.textContent), 'professor: subespecialidade (com a atual marcada) e Excluir, com o índice do episódio');
+const vazio = adm.querySelectorAll('.pod-card')[2].querySelector('select');
+ok(vazio && /Endocrinologia do Esporte/.test(vazio.options[vazio.selectedIndex].textContent), 'professor: rótulo "do Esporte" na caixa');
+run('podMaisLigar()');
+const pa = adm.querySelector('[data-adm-delpod]').closest('.pod-card').querySelector('[data-pod-play]');
+pa.dispatchEvent(new W.MouseEvent('click', { bubbles: true }));
+ok(!adm.querySelector('audio').paused, '🧨 o player também toca na lista do professor');
+adm.querySelector('audio').pause();
+run("DB.podOuvidos={}");
+ok(JSON.stringify(run("podOrdenadaPor(podcasts,'antigos').map(function(p){return p.at;})")) === JSON.stringify([1790000000000, 1795118400000, 1795723200000]), 'professor: ordem própria (sem mexer na do aluno)');
+const adH = corpo('admConteudoHTML');
+ok(/podSelHTML\('Subespecialidade','admpodsub'/.test(adH) && /'Sem subespecialidade \('\+semSub\+'\)'/.test(adH) && /podSelHTML\('Ordenar','admpodordem'/.test(adH) && /id="adm-pod-busca"/.test(adH) && /id="btn-adm-pod-recat"/.test(adH) && /podCardHTML\(p,true\)/.test(adH) && /data-filtro="admpodpor"/.test(adH), 'professor: busca, Subespecialidade (com "Sem subespecialidade"), Ordenar, Categorizar e por página');
+ok(/k==='admpodsub'\)\{admPodSemSub=v==='__sem';admPodFiltro=admPodSemSub\?'':v;admPodPag=0;renderAdmSec\('conteudo'\);\}/.test(html), 'professor: "Sem subespecialidade" na caixa liga o filtro dos sem categoria');
+
 // 4) link do Mural respeita a ordem da tela
 run("podFilter='';podOcultaOuvidos=false;podPor=1;podOrdem='antigos'");
 run("podcastAbrirEpisodio(podcasts[1])");
@@ -114,13 +138,13 @@ run("podFilter='';podOrdem='antigos'");
 ok(/var lista=podOrdenada\(podcasts\.filter/.test(corpo('podcastAbrirEpisodio')), '🧨 a página do episódio é contada na mesma ordem da tela');
 
 // 5) estático: grade, filtros e por página
-ok(/#pod-list \.pod-grade\{display:grid;grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/.test(html) && /@media\(max-width:1180px\)\{#pod-list \.pod-grade\{grid-template-columns:repeat\(2,/.test(html) && /@media\(max-width:700px\)\{#pod-list \.pod-grade\{grid-template-columns:1fr/.test(html), 'grade 3/2/1 colunas');
+ok(/:is\(#pod-list,#adm-pod-lista\) \.pod-grade\{display:grid;grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/.test(html) && /@media\(max-width:1180px\)\{:is\(#pod-list,#adm-pod-lista\) \.pod-grade\{grid-template-columns:repeat\(2,/.test(html) && /@media\(max-width:700px\)\{:is\(#pod-list,#adm-pod-lista\) \.pod-grade\{grid-template-columns:1fr/.test(html), 'grade 3/2/1 colunas (aluno e professor)');
 const rp = corpo('renderPodcasts');
 ok(/podSelHTML\('Subespecialidade','podfilter'/.test(rp) && /podSelHTML\('Ordenar','podordem'/.test(rp), 'filtros em caixa: Subespecialidade e Ordenar');
 ok(/k==='podordem'\)\{podOrdem=v==='antigos'\?'antigos':'recentes';try\{lsSet\('pod_ordem',podOrdem\);\}catch\(e\)\{\}podPagina=0;renderPodcasts\(\);\}/.test(html), 'trocar a ordem volta à página 1 e fica guardada');
 ok(/<div class="ph"><h1>Podcasts<\/h1><p id="pod-sub"><\/p><\/div>/.test(html) && /o mais recente em /.test(rp), 'cabeçalho com "N episódios · o mais recente em"');
 ok(/\.mv-sel select\{[^}]*font-size:16px/.test(html), 'select de 16px por cima da caixa (o iPhone não dá zoom)');
-ok(/#pod-list input\.pod-barra::-webkit-slider-thumb/.test(html) && /#pod-list input\.pod-barra::-moz-range-thumb/.test(html), 'barra do player desenhada no Chrome/Safari e no Firefox');
+ok(/:is\(#pod-list,#adm-pod-lista\) input\.pod-barra::-webkit-slider-thumb/.test(html) && /:is\(#pod-list,#adm-pod-lista\) input\.pod-barra::-moz-range-thumb/.test(html), 'barra do player desenhada no Chrome/Safari e no Firefox');
 ok(/ms\.metadata=new MediaMetadata\(\{title:String\(\(p&&p\.title\)\|\|'Podcast'\)/.test(corpo('podPlayerLigar')), 'tela bloqueada (app do iPhone): título do episódio');
 
 if (falhas.length) { console.log('✗ podcasts em cards:\n  - ' + falhas.join('\n  - ')); process.exit(1); }

@@ -23,8 +23,8 @@ const pod = corpo('renderPodcasts');
 // player e o pé com Referências e "Marcar como ouvido".
 const cardH = corpo('podCardHTML');
 ok('🧨 card: topo, título, descrição, player e pé, nessa ordem', /<article class="pod-card/.test(cardH) && cardH.indexOf('class="pod-meta"') < cardH.indexOf('class="pod-nome"') && cardH.indexOf('class="pod-nome"') < cardH.indexOf('class="pod-desc"') && cardH.indexOf('class="pod-desc"') < cardH.indexOf('podPlayerHTML(p)') && cardH.indexOf('podPlayerHTML(p)') < cardH.indexOf('class="pod-pe"'));
-ok('🧨 "Ler mais" escondido quando a descrição cabe nas 3 linhas', /d\.clientHeight>0&&d\.scrollHeight<=d\.clientHeight\+2\)b\.hidden=true;/.test(pod) && /-webkit-line-clamp:3/.test(html));
-ok('🧨 "Ler mais" ligado uma vez só', /if\(!podMaisLigado\)\{podMaisLigado=true;document\.addEventListener\('click'/.test(pod));
+ok('🧨 "Ler mais" escondido quando a descrição cabe nas 3 linhas', /d\.clientHeight>0&&d\.scrollHeight<=d\.clientHeight\+2\)b\.hidden=true;/.test(corpo('podMaisAjusta')) && /podMaisAjusta\(el\);/.test(pod) && /-webkit-line-clamp:3/.test(html));
+ok('🧨 "Ler mais" ligado uma vez só (aluno e professor)', /if\(podMaisLigado\)return;podMaisLigado=true;\s*document\.addEventListener\('click'/.test(corpo('podMaisLigar')) && /podMaisLigar\(\);/.test(pod));
 const cssPod = (html.match(/\/\* PODCASTS COMPACTOS[\s\S]*?\n@media \(max-width:820px\)\{([\s\S]*?)\n\}/) || ['', ''])[1];
 ok('no computador, o texto segue recuado ao lado do ícone (desenho de antes)', /\n\.pod-corpo\{margin-left:calc\(46px \+ \.8rem\)\}/.test(html) && /\n\.pod-mais\{display:none\}/.test(html));
 ok('🧨 no celular: texto na largura toda, descrição longa recolhida, sem "Siga/Acesse"', /\.pod-corpo\{margin-left:0;/.test(cssPod) && /\.pod-longo:not\(\.pod-aberto\) \.pod-texto \.pod-desc\{max-height:4\.7em;overflow:hidden/.test(cssPod) && /\.pod-card \.pod-links\{display:none\}/.test(cssPod) && /\.pod-mais\{display:inline-flex/.test(cssPod));

@@ -98,7 +98,8 @@ ok('🧨 justificado (com hifenização), parágrafos separados', /\.pod-desc\{[
   ok('sem cabeçalho de referências: tudo é texto', r.refs.length === 0 && r.texto.length === 1);
   // 30/11/2026: a lista do painel virou tabela (formato novo); a descrição completa abre na própria linha.
   const card = corpo('admConteudoHTML');
-  ok('🧨 cartão do painel usa a mesma descrição formatada do aluno (e não a crua)', /\+podDescCompletoHTML\(p\.desc\)/.test(card) && !/esc\(p\.desc\)/.test(card));
+  // 30/11/2026 (tarde): o painel do professor passou a usar o MESMO card do aluno (podCardHTML(p,true)).
+  ok('🧨 cartão do painel usa a mesma descrição formatada do aluno (e não a crua)', /podCardHTML\(p,true\)/.test(card) && !/esc\(p\.desc\)/.test(card) && /pt=podDescPartes\(p\.desc\)/.test(corpo('podCardHTML')));
   const comp = corpo('podDescCompletoHTML');
   ok('🧨 referências recolhidas, numeradas', /<details class="pod-refs"><summary>📚 Referências \('\+pt\.refs\.length\+'\)/.test(comp) && /<ol>'\+pt\.refs\.map/.test(comp));
   // Comportamento do HTML montado (aluno e painel).
@@ -108,7 +109,7 @@ ok('🧨 justificado (com hifenização), parágrafos separados', /\.pod-desc\{[
   const h = cx2.podDescCompletoHTML(fd109);
   ok('HTML: texto em <p>, links numa linha, 2 referências na lista', /^<div class="pod-desc"><p>Neste FD discutimos a meta pressórica\.<\/p><\/div><div class="pod-links">Acesse: endodirect\.com\.br · Siga: @endodirect<\/div><details class="pod-refs">/.test(h) && (h.match(/<li>/g) || []).length === 2, h.slice(0, 200));
   ok('🧨 HTML escapa o texto, os links e as referências do feed', ['Texto <b>x</b>.', 'Texto.\nAcesse: <b>x</b>', 'Texto.\nReferências:\n• <b>x</b>'].every((t) => !/<b>x<\/b>/.test(cx2.podDescCompletoHTML(t))));
-  ok('subespecialidade e Excluir na mesma linha do episódio (o título fica com a coluna larga)', /'<td class="adm-pod-sub">'\+sel\+'<\/td>'/.test(card) && /<button type="button" class="adm-pod-del" data-adm-delpod="'\+i\+'"/.test(card));
+  ok('subespecialidade e Excluir na mesma linha, no pé do card do professor', /<div class="pod-adm-linha"><select class="pod-cat-sel/.test(corpo('podCardAdmHTML')) && /data-adm-delpod="'\+i\+'"/.test(corpo('podCardAdmHTML')));
 }
 
 if (bad) { console.log('✗ podcasts (descrição): ' + bad + ' falha(s)'); process.exit(1); }
