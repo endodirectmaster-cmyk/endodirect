@@ -2702,6 +2702,15 @@ try {
   const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
   fail('regressão do Dashboard durante a carga (index.html) falhou:\n' + out);
 }
+// MURAL: GERAR O TEXTO COM IA TAMBÉM AO EDITAR (30/11/2026). Professor: "Quando cliquei para editar, não apareceu a
+// opção de jogar o link da url e gerar texto por IA".
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-mural-ia-editar.js')], { stdio: 'pipe' });
+  ok('Mural: "Gerar texto com IA" (URL ou arquivo) também no editor do card');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão da IA ao editar o mural (index.html) falhou:\n' + out);
+}
 
 // CÓPIA ENDODIRECT DE QUESTÃO DO TEEM (28/11/2026). Professor: "Pode deixar conforme você sugeriu" (para quem tem o
 // EndoTEEM, a cópia sai do Banco quando a original TEEM está nele; nada é apagado).

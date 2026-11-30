@@ -31843,10 +31843,24 @@ function muralInlineEditHTML(a){
       +'<div class="g2" style="margin:.1rem 0 .3rem"><div class="fld2" style="margin:0"><label>Fonte / revista</label><input type="text" id="mural-inline-fonte" value="'+fonte+'" placeholder="Ex: NEJM, JCEM, SBEM…"></div><div class="fld2" style="margin:0"><label>Link</label><input type="text" id="mural-inline-link" value="'+link+'" placeholder="https://…"></div></div>'
       +'<div class="fld2" style="margin:0"><label>Imagem de capa (opcional)</label><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><input type="text" id="mural-inline-img-url" value="'+img+'" placeholder="https://… cole a URL ou anexe" style="flex:1;min-width:180px"><button type="button" class="btn btn-outline btn-sm" id="mural-inline-coverbtn">📎 Anexar</button><input type="file" id="mural-inline-coverfile" accept="image/*" style="display:none"><span id="mural-inline-coverstatus" style="font-size:.72rem;color:var(--t3)"></span></div></div>'
     +'</details>'
+    // GERAR O TEXTO COM IA TAMBÉM AO EDITAR (30/11/2026). Professor, editando um comunicado do radar: "Quando cliquei
+    // para editar, não apareceu a opção de jogar o link da url e gerar texto por IA" (só o "Novo aviso" tinha). Mesmo
+    // pedido à IA do "Novo aviso". O link do Google Notícias não serve (a página só redireciona): fica fora do campo.
+    +'<div class="mural-inline-titlewrap mural-inline-ia"><label>✨ Refazer o texto com IA (cole a URL da notícia ou do artigo, ou anexe um arquivo)</label>'
+      +'<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">'
+        +'<input type="text" id="mural-inline-aiurl" class="mural-inline-titleinput" style="flex:1;min-width:200px;font-size:.85rem;font-weight:500" value="'+(muralLinkGoogleNews((a&&a.link)||'')?'':link)+'" placeholder="https://… endereço da própria notícia ou do artigo">'
+        +'<button type="button" class="btn btn-outline btn-sm" id="mural-inline-aifilebtn">📎 Anexar arquivo</button>'
+        +'<button type="button" class="btn btn-primary btn-sm" id="mural-inline-aigen">✨ Gerar texto com IA</button>'
+        +'<span id="mural-inline-aifname" style="font-size:.72rem;color:var(--t3)"></span>'
+        +'<input type="file" id="mural-inline-aifile" accept=".pdf,.txt,image/*" style="display:none">'
+      +'</div></div>'
     +'<div class="wys-edit" id="mural-inline-body" contenteditable="true" spellcheck="true">'+bodyHTML+'</div>'
     +'<input type="file" id="mural-inline-txtimgfile" accept="image/*" style="display:none">'
   +'</div>';
 }
+// Link do Google Notícias (o radar dos comunicados guarda esse): a página só redireciona por script, e a IA não acha
+// a notícia nele.
+function muralLinkGoogleNews(u){return /^https?:\/\/news\.google\.com\//i.test(String(u||'').trim());}
 // LINK DO ARTIGO ORIGINAL NO POST AUTOMÁTICO (16/10/2026). Pedido do professor:
 // "Colocar o link para o artigo original nos posts automáticos do mural. Fica ruim
 // de ter que procurar pelo artigo manualmente." O card já linkava o NOME da revista
@@ -32369,6 +32383,39 @@ bindAdmSec=function(sec){
   // ── Editor WYSIWYG inline do aviso (edição direta NO PRÓPRIO card) ──
   if(muralInlineEdit!==null){
     var mBody=document.getElementById('mural-inline-body');
+    // IA ao editar (30/11/2026): o mesmo pedido do "Novo aviso", com o texto indo para o corpo do editor.
+    var miFile=document.getElementById('mural-inline-aifile'),miFBtn=document.getElementById('mural-inline-aifilebtn'),miFName=document.getElementById('mural-inline-aifname');
+    if(miFBtn&&miFile){
+      miFBtn.addEventListener('click',function(){miFile.click();});
+      miFile.addEventListener('change',function(){var f=miFile.files&&miFile.files[0];if(miFName)miFName.textContent=f?('📄 '+f.name):'';});
+    }
+    var miGen=document.getElementById('mural-inline-aigen');
+    if(miGen)miGen.addEventListener('click',function(){
+      var f=miFile&&miFile.files&&miFile.files[0];
+      var aiurl=((document.getElementById('mural-inline-aiurl')||{}).value||'').trim();
+      if(!f&&!aiurl){notify('Cole a URL da notícia ou do artigo, ou anexe um arquivo, para a IA resumir.','err');return;}
+      if(!f&&muralLinkGoogleNews(aiurl)){notify('O link do Google Notícias não abre a notícia para a IA. Cole o endereço da própria notícia (por exemplo, a página no site da fonte).','err');return;}
+      if(!f&&!safeHttpUrl(aiurl)){notify('Esse endereço não parece um link válido (comece com https://).','err');return;}
+      function optList(id){var sl=document.getElementById(id),o=[];if(sl){for(var i=0;i<sl.options.length;i++)o.push(sl.options[i].value||sl.options[i].text);}return o;}
+      var sys='Voce e um endocrinologista que escreve cards para o mural medico do Endodirect, em portugues do Brasil, com rigor e SEM inventar dados — resuma APENAS o material fornecido. Responda APENAS com JSON valido, sem nada fora do JSON: {"titulo":"titulo curto","fonte":"revista ou fonte (ou vazio)","tipo":"exatamente UM de: '+optList('mural-inline-tipo').join(' | ')+'","subespecialidade":"exatamente UM de: '+optList('mural-inline-sub').join(' | ')+'","texto":"resumo de 3 a 5 linhas em portugues claro, mantendo o titulo original no idioma de origem"}. Se o material for insuficiente, responda {"erro":"motivo"}.';
+      var usr='Gere o card do mural a partir deste material.';
+      miGen.disabled=true;var _o=miGen.innerHTML;miGen.innerHTML=ldHTML('Gerando...');
+      var pr=f?aiFromFile(f,sys,usr,1200):aiRequest({system:sys,prompt:usr,url:aiurl,maxTokens:1200});
+      pr.then(function(raw){
+        var d=parseJ(raw);if(!d)throw new Error('Resposta inválida da IA.');
+        if(d.erro)throw new Error(d.erro);
+        if(!d.texto)throw new Error('A IA não devolveu o texto.');
+        if(mBody)mBody.innerHTML=mdToHtml(String(d.texto))||'<p><br></p>';
+        var fo=document.getElementById('mural-inline-fonte');if(d.fonte&&fo&&!fo.value.trim())fo.value=d.fonte;
+        // A URL que a IA leu vira o link do card quando ele está vazio ou é o do Google Notícias.
+        var lk=document.getElementById('mural-inline-link');if(aiurl&&lk&&(!lk.value.trim()||muralLinkGoogleNews(lk.value)))lk.value=aiurl;
+        var tp=document.getElementById('mural-inline-titulo-pt');if(d.titulo&&tp&&!tp.value.trim())tp.value=d.titulo;
+        function setSel(id,val){if(!val)return;var sl=document.getElementById(id);if(!sl)return;for(var i=0;i<sl.options.length;i++){if(sl.options[i].value===val||sl.options[i].text===val){sl.selectedIndex=i;return;}}}
+        setSel('mural-inline-tipo',d.tipo);setSel('mural-inline-sub',d.subespecialidade);
+        notify('Texto gerado pela IA. Revise o texto, o tipo e a subespecialidade e clique em Salvar.','ok');
+      }).catch(function(e){notify('Erro: '+((e&&e.message)||e),'err');})
+      .then(function(){miGen.disabled=false;miGen.innerHTML=_o;});
+    });
     // Colar PRESERVANDO a formatação: "lava" o HTML colado pelo conversor markdown
     // (htmlToMd → mdToHtml), mapeando títulos <h1-6>, listas <ul>/<ol>, negrito/itálico
     // e tabelas para a estrutura limpa que grava certo (## , - , **). Assim, texto
