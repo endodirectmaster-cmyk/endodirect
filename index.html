@@ -3547,7 +3547,10 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 .mv-card .mv-meta>span:first-child{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .mv-card .mv-meta>span+span{flex-shrink:0}
 .mv-card h3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;height:4.05em;text-wrap:pretty}
-.mv-corpo{height:25.5rem;display:flex;flex-direction:column;gap:.6rem;overflow:hidden}
+.mv-corpo{height:21rem;display:flex;flex-direction:column;gap:.7rem;overflow:hidden}
+.mv-conc{flex:0 0 auto;background:var(--s2);border-left:3px solid var(--blue);border-radius:0 10px 10px 0;padding:.5rem .7rem}
+.mv-conc p{margin:0;font-size:.8rem;line-height:1.45;color:var(--tx);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;text-align:left}
+.mv-conc b{color:var(--blue2);font-weight:800}
 .mv-corpo>*{flex:0 0 auto}
 .mv-corpo>.mv-frase{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;height:calc(6em + 1.1rem)}
 .mv-corpo>.mv-cautela{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -3560,12 +3563,12 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 .mv-vis{flex:1 1 0!important;min-height:0;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
 .mv-vis>.mv-nums{flex:1 1 auto;grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:1fr;gap:.45rem;max-height:17rem}
 .mv-vis .mv-num{display:grid;grid-template-columns:6.2rem minmax(0,1fr);align-items:center;text-align:left;gap:.7rem;padding:.5rem .85rem}
-.mv-vis .mv-num b{font-size:1.2rem;overflow-wrap:anywhere}
-.mv-vis .mv-num span{margin:0;font-size:.74rem;line-height:1.35}
+.mv-vis .mv-num b{font-size:1.4rem;overflow-wrap:anywhere}
+.mv-vis .mv-num span{margin:0;font-size:.78rem;line-height:1.35}
 .mv-vis>.mv-barras{gap:.75rem}
-.mv-vis .mv-barra{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"r r" "i b";row-gap:.3rem;column-gap:.6rem;font-size:.75rem}
+.mv-vis .mv-barra{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"r r" "i b";row-gap:.3rem;column-gap:.6rem;font-size:.78rem}
 .mv-vis .mv-barra span{grid-area:r}
-.mv-vis .mv-barra i{grid-area:i;height:.7rem}
+.mv-vis .mv-barra i{grid-area:i;height:.85rem}
 .mv-vis .mv-barra b{grid-area:b}
 .mv-vis .mv-esq ol{gap:.45rem}
 .mv-vis .mv-esq li:not(:last-child)::before{bottom:-.45rem}
@@ -33087,14 +33090,18 @@ muralNoticeCardHTML=function(a,admin){
   var img=(a.img&&safeHttpUrl(a.img))?'<figure class="mv-img"><img src="'+esc(a.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest(\'.mv-img\').remove()"></figure>':'';
   var corpo;
   if(c){
-    var vis=muralVisualHTML(c.visual,true);
-    corpo=(c.frase?'<div class="mv-frase">'+muralMdBold(c.frase)+'</div>':'')+(vis?'<div class="mv-vis">'+vis+'</div>':'')
-      +(c.nota?'<div class="mv-cautela">'+(c.nota_tipo==='limitacao'?'<b>Limitação:</b> ':'')+esc(c.nota)+'</div>':'');
+    // Card = título + principais resultados em infográfico + conclusão breve (professor, 30/11/2026: "pouco texto e
+    // deixar mais em formato de infográfico [...] Não precisa aparecer nada de metodologia [...] Também não precisa de
+    // limitações. É no máximo o título do artigo, os principais resultados e uma conclusão bem breve"). A frase, o
+    // desenho do estudo e a limitação ficam só na página do artigo. Sem infográfico, a frase ocupa o lugar dele.
+    var vis=muralVisualHTML(c.visual,true),conc=String(c.conclusao||'').trim();
+    corpo=(vis?'<div class="mv-vis">'+vis+'</div>':(c.frase?'<div class="mv-frase">'+muralMdBold(c.frase)+'</div>':''))
+      +(conc?'<div class="mv-conc"><p><b>Conclusão:</b> '+esc(conc)+'</p></div>':'');
   }else{
     // Card ainda sem infográfico: o resumo, se houver; senão, um aviso do que vem (o card não fica vazio).
     var r=muralResumoCurto(a,900),recente=(Number(a&&a.at)||0)>=Date.now()-30*864e5;
-    // Resumo em cima e o aviso ocupando o resto (o card fica do mesmo tamanho e sem buraco).
-    corpo=(r?'<p class="mv-resumo">'+esc(r)+'</p>':'')
+    // Artigo: só o aviso, ocupando o card (pouco texto). Comunicado (sem página gerada): o texto.
+    corpo=((r&&!muralPodeGerar(a))?'<p class="mv-resumo">'+esc(r)+'</p>':'')
       +(muralPodeGerar(a)?'<div class="mv-prep"><span aria-hidden="true">📊</span><div>'+(recente?'<b>Infográfico em preparo</b><small>Aparece aqui em breve. A página completa já pode ser aberta.</small>':'<b>Página completa do artigo</b><small>Toque para abrir: introdução, metodologia, resultados e conclusão.</small>')+'</div></div>':'');
   }
   var i=admAvisos.indexOf(a);
@@ -33105,7 +33112,7 @@ muralNoticeCardHTML=function(a,admin){
     +'<div class="mv-tags"><span class="tag '+(com?'tag-red':'tag-blue')+'">'+esc(tipo)+'</span>'+(sub?'<span class="tag '+meta.tag+'">'+esc(sub)+'</span>':'')+'</div>'
     +'<div class="mv-meta"><span>'+esc(muralFonteDe(a))+'</span>'+((muralDataBR(a.at)||a.oa)?'<span>'+(muralDataBR(a.at)?'· '+muralDataBR(a.at):'')+(a.oa?' · acesso aberto':'')+'</span>':'')+'</div>'
     +'<h3 title="'+esc(muralTitulo(a)||'')+'">'+esc(muralTitulo(a)||'Aviso aos alunos')+'</h3><div class="mv-corpo">'+img+corpo+'</div>'
-    +'<div class="mv-pe"><span>'+esc((c&&c.pe)||'')+'</span><span class="mv-ler">'+(c?'Ler o artigo detalhado →':'Ler →')+'</span></div>'
+    +'<div class="mv-pe"><span></span><span class="mv-ler">'+(c?'Ler o artigo detalhado →':'Ler →')+'</span></div>'
     +acoes+'</article>';
 };
 // ---- página do artigo ----
