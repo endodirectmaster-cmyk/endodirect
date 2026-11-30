@@ -47,8 +47,8 @@ const ctx = {
 vm.createContext(ctx);
 vm.runInContext(decl + ['esc', 'filtroCaixaHTML', 'muralPagerHTML', 'renderFC'].map(corpo).join('\n'), ctx);
 vm.runInContext("for(var i=0;i<53;i++)DB.fc.push({id:'c'+i,front:'Pergunta '+(i+1),back:'R',cat:'Tireoide'});", ctx);
-const cards = () => (grade.match(/class="fc-card"/g) || []).length;
-const primeiro = () => (grade.match(/<div class="fc-front">([^<]*)</) || [, ''])[1];
+const cards = () => (grade.match(/class="fc-card[ "]/g) || []).length;
+const primeiro = () => (grade.match(/<div class="fc2-q"><i[^>]*>\?<\/i><span>([^<]*)</) || [, ''])[1];
 const rodar = (js) => { vm.runInContext(js + ';renderFC()', ctx); };
 
 rodar('fcPor=fcPor;fcPagina=0');
