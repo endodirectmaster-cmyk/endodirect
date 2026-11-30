@@ -2783,5 +2783,16 @@ try {
   fail('regressão da IA de fundo desligada (refresh-radar, lib/radar, lib/news, lib/newsletter, index.html) falhou:\n' + out);
 }
 
+// TAREFA DIÁRIA DO CLAUDE CODE (30/11/2026): as ferramentas de .claude/skills/mural-claude-code/ montam o resumo do radar,
+// as Breaking News, a página + card do Mural e as discussões com as MESMAS funções do servidor, sem rede na validação e
+// sem a API cobrada à parte; o SQL gerado faz backup por item, respeita as janelas do radar e confere por md5.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-tarefa-claude-code.js')], { stdio: 'pipe' });
+  ok('tarefa diária do Claude Code: radar, notícias, Mural e discussões como o servidor gravaria, sem API e sem rede na validação');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão da tarefa diária do Claude Code (.claude/skills/mural-claude-code, lib/mural-artigo, lib/fulltext) falhou:\n' + out);
+}
+
 if (errors) { console.error(`\n${errors} verificação(ões) falharam.`); process.exit(1); }
 console.log('\nTodas as verificações passaram.');

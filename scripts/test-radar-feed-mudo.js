@@ -120,7 +120,14 @@ function carregarNews() {
     ['tirzepatid', 'mounjaro', 'zepbound', 'semaglutid', 'orforglipron'].forEach((t) => {
       ok(fonte.indexOf("'" + t + "'") >= 0, 'o termo `' + t + '` saiu do filtro de drogas do radar');
     });
-    ok(news.NEWS_FEEDS.length >= 10, 'a lista de feeds encolheu: menos rotas, mais chance de silêncio');
+    // 30/11/2026: a lista encolheu DE PROPÓSITO (professor: só FDA, Anvisa e os sites oficiais das farmacêuticas,
+    // "nunca em sites de imprensa"; saíram as buscas genéricas "Regulatório BR" e "FDA Endócrino"). O que se prende
+    // agora é que nenhuma fonte que ficou perde rota: menos rotas, mais chance de silêncio.
+    const feeds = news.NEWS_FEEDS;
+    ok(feeds.filter((f) => f.official && /^https?:\/\/(www\.)?fda\.gov\//.test(f.url)).length >= 2, 'a FDA tem de manter os 2 feeds oficiais (comunicados e Drugs)');
+    ok(feeds.filter((f) => /anvisa/i.test(f.nome)).length >= 3, 'a ANVISA tem de manter as 3 buscas (ela não tem feed próprio)');
+    ok(feeds.some((f) => /novo nordisk/i.test(f.nome)), 'a busca da Novo Nordisk saiu da lista');
+    ok(!feeds.some((f) => /Regulat[oó]rio BR|FDA End[oó]crino/i.test(f.nome)), 'as buscas genéricas (que traziam imprensa) voltaram para a lista');
   }
 
   // ── 5. A Lilly deixou de ter rota única ───────────────────────────────────
