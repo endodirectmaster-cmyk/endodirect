@@ -90,7 +90,10 @@ ok('barra invertida inválida vira literal', M.extrairJson('{"a":"p \\< 0,05"}')
 { const j = JSON.stringify(SAIDA); ok('texto completo sem a última chave (fallback da API) → fecha', M.extrairJson(j.slice(0, -1)).card.frase === SAIDA.card.frase); }
 { const j = JSON.parse(JSON.stringify(SAIDA)); const pg = j.pagina; const conc = pg.conclusao; delete pg.conclusao; pg.resultados = Object.assign({}, pg.resultados, { conclusao: conc });
   const r = M.normalizar(j); ok('seção fora do lugar (conclusão dentro de "resultados") sobe para a página', !!r && r.pagina.conclusao === M.limpar(conc, 700)); }
-ok('diagnóstico do JSON quebrado diz onde quebrou', /len \d+ · cards 1 · fallback não · .*position/.test(M.diagnosticoJson({ texto: '{"card":{"frase":"a" b"}, x}' })));
+{ const L = require('../lib/modelos-ia');
+  const r = L.lerResposta({ stop_reason: 'end_turn', content: [{ type: 'text', text: '{"card":{"frase":"como evidên' }, { type: 'fallback', model: 'x' }, { type: 'text', text: JSON.stringify(SAIDA) }] });
+  ok('fallback: texto depois do bloco de fallback separado', r.posFallback === JSON.stringify(SAIDA) && r.texto.indexOf('evidên') > 0 && !!M.extrairJson(r.posFallback)); }
+ok('diagnóstico do JSON quebrado diz onde quebrou', /len \d+ · cards 1 · fallback não · pos 0 · .*position/.test(M.diagnosticoJson({ texto: '{"card":{"frase":"a" b"}, x}' })));
 ok('reparo não estraga aspas já escapadas', M.extrairJson('{"a":"x \\"y\\" z","b":["1","2"]}').a === 'x "y" z');
 const longo = M.limpar('palavra '.repeat(80), 40);
 ok('corta no teto, em palavra inteira, com reticências', longo.length <= 41 && /…$/.test(longo) && !/palavr…$/.test(longo), longo);
