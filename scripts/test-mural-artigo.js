@@ -83,6 +83,11 @@ ok('vírgula sobrando e aspas tipográficas → reparo', !!M.extrairJson('{"card
 // quebra de linha crua DENTRO de um texto.
 { const r = M.extrairJson('{"card":{"frase":"Modelo do "eixo" central, com **3 camadas**","nota":"linha 1\nlinha 2"}}');
   ok('aspas sem escape e quebra de linha dentro do texto → reparo', !!r && r.card.frase === 'Modelo do "eixo" central, com **3 camadas**' && r.card.nota === 'linha 1 linha 2'); }
+// 30/11/2026: 7 seguiram em json_invalido. Texto com começo cortado de uma 1ª tentativa + a resposta inteira, e
+// barra invertida fora de escape válido.
+ok('começo cortado + resposta inteira → usa o último {"card"', M.extrairJson('{"card":{"frase":"Butirato elevou PAEP em **164' + JSON.stringify(SAIDA)).card.frase === SAIDA.card.frase);
+ok('barra invertida inválida vira literal', M.extrairJson('{"a":"p \\< 0,05"}').a === 'p \\< 0,05');
+ok('diagnóstico do JSON quebrado diz onde quebrou', /len \d+ · cards 1 · fallback não · .*position/.test(M.diagnosticoJson({ texto: '{"card":{"frase":"a" b"}, x}' })));
 ok('reparo não estraga aspas já escapadas', M.extrairJson('{"a":"x \\"y\\" z","b":["1","2"]}').a === 'x "y" z');
 const longo = M.limpar('palavra '.repeat(80), 40);
 ok('corta no teto, em palavra inteira, com reticências', longo.length <= 41 && /…$/.test(longo) && !/palavr…$/.test(longo), longo);
