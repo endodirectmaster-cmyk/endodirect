@@ -2597,11 +2597,13 @@ html[data-theme="light"] .adm-toc-it.on{color:#2f5fc4}
 .mm2-thumb svg{width:100%;height:100%}
 .mm2-body{padding:.8rem .95rem .3rem;display:flex;flex-direction:column;gap:.2rem}
 .mm2-body b{font-size:.95rem;color:var(--tx);line-height:1.3}
+.mm2-body b .novo-selo{margin-left:.4rem;vertical-align:.1em}
 .mm2-body span{font-size:.72rem;color:var(--t2);font-weight:600}
 .mm2-pe{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.35rem .95rem .7rem;font-size:.66rem;color:var(--t3);margin-top:auto}
 .mm2-pe>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mm2-acoes{display:flex;align-items:center;gap:.25rem}
 @media(prefers-reduced-motion:reduce){.mm2-card{transition:none}.mm2-card:hover{transform:none}}
+@media(max-width:640px){#panel-flash .fc-card.fc2,.fc2 .fc-inner{min-height:172px}.mm2-grid{grid-template-columns:1fr 1fr;gap:10px}.mm2-thumb{height:92px}.mm2-body{padding:.65rem .7rem .2rem}.mm2-body b{font-size:.84rem}.mm2-pe{padding:.3rem .7rem .55rem}}
 /* Mesma capa no painel do professor, dentro do card de curso já existente. */
 .dir-sub-btn .curso-capa{margin-bottom:.55rem}
 .dir-back{display:inline-flex;align-items:center;gap:.35rem;background:#e8eefb;border:1px solid #c7d3ee;color:#16223f;font-weight:700;cursor:pointer;font-size:.78rem;padding:.4rem .85rem;border-radius:999px;margin-bottom:.9rem;transition:.15s;font-family:var(--font)}
@@ -17210,11 +17212,11 @@ var MM_MINI_CORES=['#3b82f6','#8b5cf6','#10b981','#f59e0b','#ef4444','#06b6d4','
 function mmMiniSVG(d){
   var W=300,H=120,cx=W/2,cy=H/2,br=(d&&d.branches||[]).slice(0,8),n=br.length||1,out='';
   br.forEach(function(b,k){
-    var ang=-Math.PI/2+(k+0.5)*(2*Math.PI/n),rx=88,ry=38,x=cx+Math.cos(ang)*rx,y=cy+Math.sin(ang)*ry,cor=MM_MINI_CORES[k%MM_MINI_CORES.length];
+    var ang=-Math.PI/2+(k+0.5)*(2*Math.PI/n),rx=84,ry=33,x=cx+Math.cos(ang)*rx,y=cy+Math.sin(ang)*ry,cor=MM_MINI_CORES[k%MM_MINI_CORES.length];
     out+='<path d="M'+cx+' '+cy+' Q'+(cx+(x-cx)*.5)+' '+(cy+(y-cy)*.1)+' '+x.toFixed(1)+' '+y.toFixed(1)+'" stroke="'+cor+'" stroke-width="2" fill="none" opacity=".75"/>';
     var lv=Math.min(5,(b.leaves||[]).length);
-    for(var q=0;q<lv;q++){var a2=ang+(q-(lv-1)/2)*.22,lx=x+Math.cos(a2)*26,ly=y+Math.sin(a2)*14;
-      out+='<line x1="'+x.toFixed(1)+'" y1="'+y.toFixed(1)+'" x2="'+lx.toFixed(1)+'" y2="'+ly.toFixed(1)+'" stroke="'+cor+'" stroke-width="1.2" opacity=".45"/><circle cx="'+lx.toFixed(1)+'" cy="'+ly.toFixed(1)+'" r="2.4" fill="'+cor+'" opacity=".7"/>';}
+    for(var q=0;q<lv;q++){var a2=ang+(q-(lv-1)/2)*.42,lx=x+Math.cos(a2)*34,ly=y+Math.sin(a2)*20;
+      out+='<line x1="'+x.toFixed(1)+'" y1="'+y.toFixed(1)+'" x2="'+lx.toFixed(1)+'" y2="'+ly.toFixed(1)+'" stroke="'+cor+'" stroke-width="1.4" opacity=".5"/><circle cx="'+lx.toFixed(1)+'" cy="'+ly.toFixed(1)+'" r="3" fill="'+cor+'" opacity=".75"/>';}
     out+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="6" fill="'+cor+'"/>';
   });
   return '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+out+'<circle cx="'+cx+'" cy="'+cy+'" r="13" fill="var(--blue)"/><circle cx="'+cx+'" cy="'+cy+'" r="18" fill="none" stroke="var(--blue)" stroke-opacity=".25" stroke-width="4"/></svg>';
