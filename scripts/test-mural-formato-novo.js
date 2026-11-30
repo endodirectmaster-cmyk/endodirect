@@ -42,9 +42,11 @@ ok(/var soNews=e\.t==='Breaking News';/.test(grade) && /return \(soNews\|\|mural
 ok(/\n@media \(hover:hover\) and \(pointer:fine\)\{\.mv-sel select\{font-size:13px\}\}/.test(html), 'lista aberta dos filtros com fonte menor no computador (13px)');
 // Professor, 30/11/2026 (print): "A ideia é que todos eles têm o mesmo formato e o mesmo tamanho" → faixas de altura fixa.
 ok(/\n\.mv-card h3\{display:-webkit-box;-webkit-line-clamp:3;[^}]*height:4\.05em/.test(html) && /\n\.mv-corpo\{height:24rem;/.test(html) && /\n\.mv-corpo>\.mv-frase\{[^}]*-webkit-line-clamp:4/.test(html) && /\n\.mv-vis\{flex:1 1 0!important/.test(html), 'card de tamanho fixo: título em 3 linhas, corpo de altura fixa, frase em 4 linhas, infográfico no espaço que sobra');
-ok(/<div class="mv-corpo">'\+img\+corpo\+'<\/div>/.test(js) && /'<div class="mv-vis">'\+vis\+'<\/div>'/.test(js), 'card com corpo e quadro do infográfico');
+ok(/<div class="mv-corpo'\+\(\(c&&\(c\.resultado\|\|c\.pratica\)\)\?' mv-corpo2':''\)\+'">'\+img\+corpo\+'<\/div>/.test(js) && /'<div class="mv-vis">'\+vis\+'<\/div>'/.test(js), 'card com corpo e quadro do infográfico');
 ok(/\n\.mv-vis \.mv-esq li div>span\{display:-webkit-box/.test(html) && !/\n\.mv-vis \.mv-esq li span\{/.test(html), 'clamp do esquema só no texto do bloco (o círculo numerado não é afetado)');
 ok(/\n\.mv-card>\.mv-acoes\{display:grid;grid-template-columns:1fr 1fr\}/.test(html), 'botões do professor em 2×2 (mesma altura em todo card)');
+// Professor, 30/11/2026: relato de caso aparecia como "Estudo Original"; "inserir filtro 'Relato de caso/Série de casos'".
+ok(/'Relato de Caso','Evento','Breaking News'\]/.test(html) && /return'Relato de Caso';/.test(html) && /t==='Relato de Caso'\?'Relato de caso\/Série de casos':t/.test(js) && /tipo='Série de Casos'/.test(js), 'tipo Relato de Caso (título/"Tipo de estudo") e filtro "Relato de caso/Série de casos"');
 ok(/MURAL_PER_PAGE=9;/.test(js), '9 artigos por página (professor: "não deixar muitos artigos numa página só")');
 ok(/admMuralSecHTML=function\(\)\{[\s\S]*?muralGradeHTML\(true\)/.test(js) && /initMural=function\(\)\{[\s\S]*?muralGradeHTML\(false\)/.test(js), 'a mesma grade no painel do aluno e no do professor');
 ok(/function muralPodeGerar\(a\)\{return !!\(a&&a\.sourceId&&!muralEhComunicado\(a\)/.test(js), 'página completa nunca é pedida para comunicado/Breaking News');
@@ -56,8 +58,13 @@ ok(/Página feita a partir do resumo publicado/.test(js) && /Página feita a par
 ok(!/<b>Limitação:<\/b>/.test(js) && !/Cautela:/.test(js) && /<h3>Limitações<\/h3>/.test(js), 'card sem limitação (ela fica na página do artigo)');
 { const cardFn = js.slice(js.indexOf('muralNoticeCardHTML=function(a,admin){'), js.indexOf('// ---- página do artigo ----'));
   ok(/bl\('obj','Objetivo'/.test(cardFn) && /bl\('desf',esc\(c\.desfecho_rotulo\|\|'Desfecho primário'\)/.test(cardFn) && /bl\('res',/.test(cardFn) && /bl\('conc','Conclusão'/.test(cardFn)
-    && !/mv-frase|mv-cautela|c\.nota|c\.pe\b|c\.frase/.test(cardFn) && /'<div class="mv-pe"><span><\/span><span class="mv-ler">'/.test(cardFn),
-    'card: infográfico em etapas (Objetivo → Desfecho primário → Resultados → Conclusão), sem frase, desenho do estudo ou limitação'); }
+    && !/mv-cautela|c\.nota|c\.frase/.test(cardFn) && /esc\(\(c&&\(c\.resultado\|\|c\.pratica\)&&c\.pe\)\|\|''\)/.test(cardFn),
+    'card: etapas (Objetivo → Desfecho → Resultados → Conclusão) sem frase nem limitação; o desenho do estudo só no rodapé do card-infográfico'); }
+// Card-infográfico (professor, 30/11/2026, com o modelo do outro chat: "Daria para fazer de forma semelhante [...] nos demais?").
+{ const v2 = js.slice(js.indexOf('function muralCardV2HTML(c){'), js.indexOf('muralNoticeCardHTML=function(a,admin){'));
+  ok(v2.length > 300 && /tit\(c\.objetivo_icone\|\|MV_ICO_ROT\[rot1\],rot1,c\.objetivo\)/.test(v2) && /tit\(c\.desfecho_icone\|\|MV_ICO_ROT\[rot2\],rot2,c\.desfecho\)/.test(v2) && /g\.tipo==='sequencia'/.test(js) && /class="mv2-res"><small>Resultado/.test(v2) && /Conclusão · na prática/.test(v2)
+    && /var MV_ICO=\{/.test(js) && /g\.tipo==='proporcao'/.test(js) && /if\(c&&\(c\.resultado\|\|c\.pratica\)\)\{\s*corpo=muralCardV2HTML\(c\);/.test(js),
+    'card-infográfico: Objetivo e Desfecho com ícone, quadro de Resultado (proporção/barras/esquema + números + fonte), Conclusão na prática com ícones'); }
 ok(/muralNoticeCardHTML=function\(a,admin\)/.test(js) && /data-adm-artigo=/.test(js), 'card do professor com Gerar/Refazer página');
 console.log(bad ? '\nFALHOU: ' + bad : '\n✓ Mural formato novo: cinco tópicos, metodologia compacta, justificado, filtros do celular, RPCs');
 process.exit(bad ? 1 : 0);

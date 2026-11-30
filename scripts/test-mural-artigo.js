@@ -114,12 +114,18 @@ ok('mg/dL convertido de mmol/L é aceito', M.conferirNumeros({ a: 'jejum ≥ 92 
 function respostaIA(texto, extra) {
   return async () => ({ ok: true, status: 200, json: async () => Object.assign({ stop_reason: 'end_turn', model: 'claude-opus-5-5', content: [{ type: 'thinking', thinking: '' }, { type: 'text', text: texto }] }, extra || {}) });
 }
-// Etapas do card (professor, 30/11/2026: Objetivo → Desfecho primário → Resultados → Conclusão, "tudo em formato de infográfico").
+// Card-infográfico (professor, 30/11/2026: modelo trazido de outro chat, "Pode").
 { const pr = M.montarPrompt({ titulo: 'x' }, { base: 'resumo', texto: 't' });
-  ok('prompt pede objetivo, desfecho (com rótulo) e conclusão curtos no card', /"objetivo":"\.\.\.","desfecho_rotulo":"Desfecho primário","desfecho":"\.\.\."/.test(pr) && /- objetivo: até 90 caracteres/.test(pr) && /- conclusao: até 100 caracteres/.test(pr) && /nunca sigla solta como 'DMG-1'/.test(pr));
-  const j = JSON.parse(JSON.stringify(SAIDA)); Object.assign(j.card, { objetivo: 'Avaliar X', desfecho_rotulo: 'Inventado', desfecho: 'Composto Y', conclusao: 'Z' });
+  ok('prompt pede o card-infográfico (título curto, Objetivo/Caso, Desfecho, Resultado, Conclusão na prática)', /"titulo_card":"\.\.\.","objetivo_rotulo":"Objetivo"/.test(pr) && /"resultado":\{"subtitulo"/.test(pr) && /"pratica":\[\{"icone"/.test(pr)
+    && /"tipo":"sequencia"/.test(pr) && /"tipo":"proporcao"/.test(pr) && /nunca \\?'DMG-1\\?'/.test(pr) && /a parte que sobra fica sem número/.test(pr));
+  const V2 = { titulo_card: 'EHH pode inaugurar Cushing?', objetivo_rotulo: 'Caso', objetivo: 'Homem de 54 anos com EHH', desfecho_rotulo: 'Desfecho', desfecho: 'Investigação',
+    resultado: { subtitulo: 'sequência diagnóstica', grafico: { tipo: 'sequencia', itens: [{ rotulo: 'EHH', texto: 'a', destaque: true }, { rotulo: 'CLU', texto: 'b' }, { rotulo: 'RM', texto: 'c' }] }, numeros: [{ valor: 'x', rotulo: 'y' }] },
+    pratica: [{ icone: 'rastrear', titulo: 'Investigar' }, { icone: 'inventado', titulo: 'Seguir' }] };
+  const j = JSON.parse(JSON.stringify(SAIDA)); Object.assign(j.card, V2);
   const n = M.normalizar(j);
-  ok('normalizar guarda as etapas; rótulo fora da lista vira "Desfecho primário"', n && n.card.objetivo === 'Avaliar X' && n.card.desfecho === 'Composto Y' && n.card.conclusao === 'Z' && n.card.desfecho_rotulo === 'Desfecho primário'); }
+  ok('normalizar guarda o card-infográfico completo (ícone fora da lista vira "check")', n && n.card.objetivo_rotulo === 'Caso' && n.card.resultado.grafico.tipo === 'sequencia' && n.card.pratica.length === 2 && n.card.pratica[1].icone === 'check' && n.card.titulo_card === V2.titulo_card);
+  const j2 = JSON.parse(JSON.stringify(SAIDA)); Object.assign(j2.card, V2, { pratica: [{ titulo: 'só uma' }] });
+  ok('card-infográfico incompleto (1 ação só) não entra', !M.normalizar(j2).card.resultado); }
 (async () => {
   const fonte = { base: 'texto_integral', texto: FONTE, meta: { pmcid: 'PMC1' } };
   const item = { titulo: 'Number of abnormal OGTT time-points', fonte: 'Front Endocrinol', tipo: 'Estudo Original', pmid: '1' };
@@ -182,16 +188,16 @@ function respostaIA(texto, extra) {
   ok('fila e item só para o servidor', /grant execute on function public\.endodirect_mural_artigos_fila\(integer, integer\) to service_role/.test(sql)
     && /revoke all on function public\.endodirect_mural_artigos_fila\(integer, integer\) from public, anon, authenticated/.test(sql));
 
-  { const linhas = [{ source_id: 'pubmed:1', card: { frase: 'OR 5,42' }, pagina: { introducao: 'Coorte com 700 gestantes.', conclusao: 'Risco maior com 3 pontos.' } },
-                    { source_id: 'pubmed:2', card: { frase: 'x' }, pagina: { introducao: 'Revisão.', conclusao: 'y' } }];
+  { const pag = { introducao: 'Coorte com 700 gestantes.', metodologia: [{ rotulo: 'Desfecho primário', texto: 'composto' }], resultados: { itens: ['41,0% com 3 pontos; OR 5,42'] }, conclusao: 'Risco maior com 3 pontos.' };
+    const linhas = [{ source_id: 'pubmed:1', card: { frase: 'x' }, pagina: pag }, { source_id: 'pubmed:2', card: { frase: 'x' }, pagina: pag }];
+    const base = { objetivo: 'Avaliar o TOTG no DMG', desfecho: 'Composto perinatal', pratica: [{ icone: 'alerta', titulo: '3 pontos', detalhe: 'concentram o risco' }, { icone: 'check', titulo: 'Estratificar' }] };
     const resposta = { stop_reason: 'end_turn', content: [{ type: 'text', text: JSON.stringify({ itens: [
-      { id: 'pubmed:1', objetivo: 'Avaliar o TOTG no DMG', desfecho_rotulo: 'Desfecho primário', desfecho: 'Composto perinatal', conclusao: 'Risco maior com 3 pontos (OR 5,42)' },
-      { id: 'pubmed:2', objetivo: 'Revisar Y', desfecho_rotulo: 'Foco', desfecho: 'Tema Z', conclusao: 'Efeito de 77%' }] }) }] };
-    const map = await M.gerarEtapas('k', linhas, { fetch: async () => ({ ok: true, json: async () => resposta }) });
-    ok('etapas dos cards prontos: lote lido por id; número que não está na página sai da etapa', map['pubmed:1'] && map['pubmed:1'].conclusao.indexOf('5,42') > 0
-      && map['pubmed:2'] && map['pubmed:2'].desfecho_rotulo === 'Foco' && map['pubmed:2'].conclusao === ''); }
+      Object.assign({ id: 'pubmed:1', resultado: { subtitulo: 'desfecho', grafico: null, numeros: [{ valor: '41,0%', rotulo: 'com 3 pontos' }, { valor: '5,42', rotulo: 'OR ajustada' }] } }, base),
+      Object.assign({ id: 'pubmed:2', resultado: { subtitulo: 'desfecho', numeros: [{ valor: '77%', rotulo: 'inventado' }] } }, base)] }) }] };
+    const map = await M.gerarCardV2('k', linhas, { fetch: async () => ({ ok: true, json: async () => resposta }) });
+    ok('cards prontos no formato novo: lote lido por id; card com número que não está na página não entra', map['pubmed:1'] && map['pubmed:1'].resultado.numeros.length === 2 && !map['pubmed:2']); }
   { const rr = require('fs').readFileSync(require('path').join(__dirname, '..', 'api', 'admin', 'refresh-radar.js'), 'utf8');
-    ok('cadeia: fila vazia passa a vez às etapas, que seguem enquanto houver card sem etapas', /payload\.action === 'artigo_etapas'/.test(rr) && /muralArtigo\.etapasLote\(18\)/.test(rr) && /dispararCadeia\(\{ action: 'artigo_etapas' \}\)/.test(rr)); }
+    ok('cadeia: fila curta/vazia passa a vez aos cards prontos no formato novo, que seguem sozinhos', /payload\.action === 'artigo_card_v2'/.test(rr) && /muralArtigo\.cardV2Lote\(9\)/.test(rr) && /dispararCadeia\(\{ action: 'artigo_card_v2' \}\)/.test(rr) && /ids\.length < LOTE_ARTIGOS/.test(rr)); }
   console.log(bad ? '\nFALHOU: ' + bad : '\n✓ formato novo do Mural: JSON limpo, números conferidos com o texto, linguagem do professor, porta do aluno estreita');
   process.exit(bad ? 1 : 0);
 })();

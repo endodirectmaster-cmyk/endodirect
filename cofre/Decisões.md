@@ -8,6 +8,24 @@ atualizado: 2026-11-30
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **🩺 MURAL: TIPO "RELATO DE CASO" + FILTRO "RELATO DE CASO/SÉRIE DE CASOS" + CARD-INFOGRÁFICO PRONTO NA TELA (2026-11-30, v553).**
+  Professor (com um card feito por outro chat para o caso de Cushing): *"no mural este artigo aparece como 'Estudo
+  Original', mas o próprio periódico o classifica como relato de caso"* e *"inserir filtro 'Relato de caso/Série de
+  casos'"*. `normalizeMuralType`: 'Estudo Original'/'Artigo'/vazio (rótulo automático do radar) vira 'Relato de Caso'
+  quando o título diz "case report"/"relato de caso"/"case series"/"série de casos" ou o resumo traz "Tipo de estudo:
+  Relato (Série) de caso". O filtro Tipo mostra "Relato de caso/Série de casos"; a etiqueta do card diz "Série de
+  Casos" quando é série. **Card-infográfico** (modelo do professor; prévias v9/v10): `muralCardV2HTML` desenha topo com
+  ícone (Objetivo/Caso + Desfecho/Foco/Proposta), quadro "Resultado · …" (gráfico `proporcao`, `barras`, `esquema` ou
+  `sequencia` + até 3 números + fonte) e "Conclusão · na prática" (até 4 ações com ícone de `MV_ICO`), título curto
+  (`titulo_card`) e o desenho do estudo no rodapé. Só entra quando o card tem `resultado`/`pratica`; o gerador desses
+  campos aguarda o "pode" do professor. Altura uniforme do card-infográfico: 36,5rem de corpo (cabe o caso com
+  sequência + 2 números).
+  **"Pode" do professor (mesmo dia, v553):** o gerador passa a montar o card-infográfico em todo artigo novo
+  (`REGRAS_CARD_V2` no prompt; `normCardV2` só aceita card completo: topo, resultado com gráfico ou números e ≥ 2 ações;
+  ícone fora da lista vira "check"). Os ~510 cards prontos são refeitos a partir da página gravada (`cardV2Lote`: 9 por
+  vez, 3 artigos por chamada, números do card conferidos com a página, guarda `card->resultado is null`, falha marca
+  `meta.v2_falhou`, andamento em `meta.v2_andamento`). A ação `artigo_card_v2` substitui `artigo_etapas` e corre com a
+  fila dos 30 dias curta ou vazia. Backup antes: `endodirect_mural_artigos_bkp_20261130_v2` (509 cards, md5 024a584d…).
 - **🧭 MURAL: CARD COMO INFOGRÁFICO EM ETAPAS (2026-11-30, v552; 3ª prévia aprovada: "pode").** Professor, em
   3 rodadas: (1) *"No card, a ideia é pouco texto [...] Não precisa aparecer nada de metodologia [...] nem limitações"*;
   (2) *"a ideia é não ter nada descritivo [...] Os principais resultados [...] em formato de infográfico"*; (3) com o
@@ -25,6 +43,11 @@ Log de decisões de produto e técnicas (mais recentes no topo).
   autoexplicativo ("DMG com 1 ponto alterado", nunca "DMG-1"; até 32 caracteres). Backup dos cards antes:
   `endodirect_mural_artigos_bkp_20261130_etapas`. Lição de CSS: `.mv-corpo>*{flex:0 0 auto}` vinha DEPOIS e
   anulava o `flex:1` do `.mv-info` (mesma especificidade); as regras do card em etapas levam `.mv-card` na frente.
+  **Mesmo dia, depois do deploy:** o professor viu os cards só com "Resultados". As etapas dos cards prontos só
+  corriam com a fila dos 30 dias VAZIA, e um artigo ficou preso nela (fila = 1): nenhum card antigo foi preenchido.
+  Agora a partida dispara `artigo_etapas` sempre que a fila é menor que um lote (8). Para duas correntes não pagarem
+  a mesma geração, `etapasLote` marca `meta.etapas_andamento` nos que pegou e pula os marcados há menos de 3 min.
+  Lição: gatilho "quando a fila esvaziar" precisa de saída para fila que nunca chega a zero.
 - **📐 MURAL: CARDS DO MESMO FORMATO E DO MESMO TAMANHO (2026-11-30, v551; prévia aprovada: "Pode").** Professor
   (print): *"o tamanho dos cards não está homogêneo. A ideia é que todos eles têm o mesmo formato e o mesmo tamanho"*.
   Cada faixa do card tem altura fixa: tags e periódico em 1 linha (o periódico encurta com "…", a data fica), título em
