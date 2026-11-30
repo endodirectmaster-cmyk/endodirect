@@ -31,16 +31,16 @@ function corpo(nome) {
 // (1) colunas
 // 30/11/2026 (professor: "Melhore o layout aqui da calculadora. Deixe ele mais organizado e mais moderno"): 4 colunas
 // no computador, 3 e 2 conforme a largura, cartão com ícone da cor da área, nome, unidade e seta.
-ok(/\.calc-area-grid\{grid-column:1\/-1;display:grid;grid-template-columns:repeat\(4,minmax\(0,1fr\)\);gap:\.75rem;align-items:stretch\}/.test(SRC) && /@media\(max-width:1280px\)\{\.calc-area-grid\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\)\}\}/.test(SRC) && /@media\(max-width:980px\)\{\.calc-area-grid\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)\}\}/.test(SRC), '(1) a sub-grade não tem 4, 3 e 2 colunas conforme a largura');
+// Mais tarde no mesmo dia: "com essas linhas separando os temas, não ficou tão bom ainda" → painéis por área
+// (cabeçalho com ícone, nome e quantidade; lista das calculadoras), encaixados em colunas.
+ok(/\.calc-areas\{grid-column:1\/-1;min-width:0;columns:3 300px;column-gap:1rem\}/.test(SRC) && /\.calc-area\{display:inline-block;width:100%;break-inside:avoid/.test(SRC), '(1) os painéis por área não se encaixam em colunas');
 ok(/\.g2,\.g3,\.g4,\.calc-area-grid\{grid-template-columns:1fr\}/.test(SRC), '(1) o colapso em uma coluna no celular sumiu');
-ok(/\.calc-area-tit::after\{content:'';flex:1 1 auto;height:1px;background:var\(--bd\)/.test(SRC), '(1) a régua ao lado do título do grupo sumiu');
-ok(/\.calc-area-grid \.calc-card\{display:grid;grid-template-columns:2\.6rem minmax\(0,1fr\) auto;/.test(SRC), '(1) o cartão não é ícone | nome e unidade | seta');
-ok(/\.calc-card-nm\{[^}]*-webkit-line-clamp:2/.test(SRC), '(1) o nome não fica em até 2 linhas');
+ok(!/\.calc-area-tit/.test(SRC), '(1) as réguas entre os temas voltaram (o professor pediu para tirar)');
+ok(/\.calc-area-grid \.calc-card\{display:grid;grid-template-columns:minmax\(0,1fr\) auto;/.test(SRC) && /\.calc-area-grid \.calc-card:first-child\{border-top:0\}/.test(SRC), '(1) a calculadora não é uma linha do painel (nome e unidade | seta)');
 
 // (2) o cartão
 const card = corpo('calcCardHTML');
-ok(/class="card calc-card" data-calc="'\+c\.id\+'" role="button" tabindex="0"/.test(card), '(2) o cartão perdeu o data-calc ou o papel de botão');
-ok(/<span class="calc-ico '\+meta\.tag\+'" aria-hidden="true">'\+\(c\.external\?CALC_ICO_EXT:CALC_ICO\)/.test(card), '(2) o ícone não leva a cor da área (meta.tag) ou não marca a ferramenta externa');
+ok(/class="calc-card" data-calc="'\+c\.id\+'" role="button" tabindex="0"/.test(card), '(2) a linha perdeu o data-calc ou o papel de botão');
 ok(/class="calc-card-nm">'\+esc\(c\.name\)/.test(card), '(2) o nome não está no cartão');
 ok(!/meta\.card/.test(card), '(2) a faixa colorida grossa à esquerda voltou (o cartão novo usa o ícone com a cor da área)');
 ok(!/calc-card-ds/.test(card) && !/esc\(c\.desc\)\+'<\/div>/.test(card), '(2) a descrição voltou ao cartão: o professor pediu para tirar os subtítulos (31/10/2026)');
@@ -64,20 +64,20 @@ const ctx = vm.createContext({});
 vm.runInContext(corpo('calcNormaliza'), ctx);
 ok(ctx.calcNormaliza('Lípides — Na⁺ Corrigido') === 'lipides — na⁺ corrigido', '(3) a normalização não tira acento e caixa: ' + ctx.calcNormaliza('Lípides — Na⁺ Corrigido'));
 const aplica = corpo('calcAplicarBusca');
-ok(/card\.classList\.toggle\('calc-oculto',!ok\)/.test(aplica) && /g\.classList\.toggle\('calc-oculto',!vis\)/.test(aplica) && /tit\.classList\.toggle\('calc-oculto',!vis\)/.test(aplica), '(3) a busca não esconde cartão, grupo e título do grupo');
+ok(/el\.querySelectorAll\('\.calc-area'\)/.test(aplica) && /card\.classList\.toggle\('calc-oculto',!ok\)/.test(aplica) && /g\.classList\.toggle\('calc-oculto',!vis\)/.test(aplica), '(3) a busca não esconde a linha e o painel que ficou vazio');
 ok(/\.calc-oculto\{display:none!important\}/.test(SRC), '(3) a classe que esconde não vence o display da grade');
 
 // (4) teclado
 ok(/if\(e\.key==='Enter'\|\|e\.key===' '\)\{e\.preventDefault\(\);openCalc\(card\.getAttribute\('data-calc'\)\);\}/.test(grid), '(4) Enter e espaço não abrem o cartão');
-ok(/\.calc-area-grid \.calc-card:focus-visible\{box-shadow:0 0 0 2px var\(--blue\)/.test(SRC), '(4) o foco por teclado não é visível');
+ok(/\.calc-area-grid \.calc-card:focus-visible\{box-shadow:inset 0 0 0 2px var\(--blue\)\}/.test(SRC), '(4) o foco por teclado não é visível');
 
 // (5) busca vazia
 ok(/<div class="calc-vazio">Nenhuma calculadora com esse nome\./.test(grid) && /vazio\.classList\.toggle\('calc-oculto',algum\)/.test(aplica), '(5) a mensagem de busca sem resultado sumiu');
 ok(/\.calc-vazio\{grid-column:1\/-1/.test(SRC), '(5) a mensagem de busca vazia não ocupa a linha inteira da grade');
 
 // (6) o que já valia
-ok(!/\.calc-card\{border-left:3px solid/.test(SRC) && /\.calc-area-grid \.calc-card\{[^}]*border:1px solid var\(--bd\);border-radius:14px/.test(SRC), '(6) o cartão perdeu a borda fina uniforme (ou a faixa grossa voltou)');
-ok(/var meta=muralSubMeta\(a\);/.test(grid) && /calcCardHTML\(c,meta\)/.test(grid), '(6) o cartão deixou de receber a cor da subespecialidade');
+ok(!/\.calc-card\{border-left:3px solid/.test(SRC) && /\.calc-area\{[^}]*border:1px solid var\(--bd\);border-radius:16px/.test(SRC), '(6) o painel perdeu a borda fina (ou a faixa grossa voltou)');
+ok(/var meta=muralSubMeta\(a\),n=ix\.porArea\[a\]\.length;/.test(grid) && /<span class="calc-area-ico '\+meta\.tag\+'"/.test(grid), '(6) o painel deixou de receber a cor da subespecialidade');
 ok(/\.calc-pills-wrap\{grid-column:1\/-1;min-width:0\}/.test(SRC) && /\.calc-pills-wrap\{display:flex;flex-wrap:wrap/.test(SRC) && /\.filtro-caixa\{[^}]*min-width:12rem;max-width:100%\}/.test(SRC), '(6) a faixa do filtro perdeu o min-width:0 (estourava a página no iPhone) ou deixou de ser linha flex com a busca');
 
 if (falhas.length) { console.error('test-calc-grade: ' + falhas.length + ' falha(s)'); falhas.forEach((f) => console.error('  ✗ ' + f)); process.exit(1); }
