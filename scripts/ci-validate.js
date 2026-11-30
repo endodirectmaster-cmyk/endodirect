@@ -2693,6 +2693,15 @@ try {
   const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
   fail('regressão do topo do capítulo (index.html) falhou:\n' + out);
 }
+// DASHBOARD SEM "0 DE 4.000" DURANTE A CARGA (30/11/2026). Professor: "O banco de questões está aparecendo como 0
+// questões e depois de uns 10 segundos ele atualiza para o normal".
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-dashboard-carregando.js')], { stdio: 'pipe' });
+  ok('Dashboard: enquanto as questões e os Resumos chegam, o card mostra só o total');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão do Dashboard durante a carga (index.html) falhou:\n' + out);
+}
 
 // CÓPIA ENDODIRECT DE QUESTÃO DO TEEM (28/11/2026). Professor: "Pode deixar conforme você sugeriu" (para quem tem o
 // EndoTEEM, a cópia sai do Banco quando a original TEEM está nele; nada é apagado).

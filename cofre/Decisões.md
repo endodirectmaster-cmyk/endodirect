@@ -8,6 +8,14 @@ atualizado: 2026-11-30
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **📊 DASHBOARD SEM "0 DE 4.000" NOS PRIMEIROS SEGUNDOS (2026-11-30, v539; professor, print do Dashboard do aluno
+  Gold: *"O banco de questões está aparecendo como 0 questões e depois de uns 10 segundos ele atualiza para o
+  normal"*).** O total da plataforma (`acervoTotais`) chega logo, mas as questões (~8 MB em páginas de 500) e os
+  Resumos levam alguns segundos para chegar ao aparelho; nesse meio-tempo o "que você tem" contava 0 e o card dizia
+  "0 de 4.000" (e "0 de 119" nos Resumos). Agora `acervoCarregando()` (conta logada, servidor e carga ainda sem
+  `remoteStateLoaded`) faz o card mostrar só o total; a fração da degustação volta quando tudo chega
+  (`refreshAfterRemoteState` → `refreshDash`). Carga que falhou (`remoteStateWarned`) ou visitante: conta local, como
+  antes. Teste `scripts/test-dashboard-carregando.js`.
 - **🎬 HLS NATIVO SÓ NA APPLE + TOPO DO CAPÍTULO DESAFOGADO E TEMPO DE LEITURA (2026-11-30, v538).** (1) Aula da EMC
   "Não foi possível carregar a videoaula" no Chrome do professor. Causa: o Chrome passou a responder "maybe" a
   `canPlayType('application/vnd.apple.mpegurl')` (medido no Chromium 153) e o código mandava o .m3u8 para o player nativo

@@ -191,7 +191,7 @@ const ACERVO_PRE = 'var DB={acervoVisto:0};function lsSet(){}function queueRemot
     + 'var refPrivadoMode=false, refTipoSel="capitulo";'
     + bloco('function dirTipoOf(') + bloco('function dirIsRascunho(')
     + bloco('function dirSoNosResumos(') + bloco('function dirIsVisible(')
-    + bloco('function acervoContagem(') + bloco('function nBR('), ctx);
+    + bloco('function acervoCarregando(') + bloco('function acervoContagem(') + bloco('function nBR('), ctx);
   const c = vm.runInContext('acervoContagem()', ctx);
   const visiveis = (privado, tipo) => vm.runInContext(
     'refPrivadoMode=' + privado + ';refTipoSel=' + JSON.stringify(tipo) + ';'
@@ -233,7 +233,7 @@ const ACERVO_PRE = 'var DB={acervoVisto:0};function lsSet(){}function queueRemot
       + 'var sharedMM=new Array(' + (0) + ');'
       + 'var diretrizes=' + JSON.stringify(locais.diretrizes || []) + ';'
       + bloco('function dirTipoOf(') + bloco('function dirIsRascunho(')
-      + bloco('function dirSoNosResumos(') + bloco('function acervoContagem('), ctx);
+      + bloco('function dirSoNosResumos(') + bloco('function acervoCarregando(') + bloco('function acervoContagem('), ctx);
     return vm.runInContext('acervoContagem()', ctx);
   }
   const emMaos = { provas: 50, podcasts: 0, diretrizes: [{ titulo: 'só uma pública' }] };

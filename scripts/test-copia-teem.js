@@ -33,7 +33,7 @@ ok(/return semCopiaTeem\(provasDB\);/.test(corpo('provasPool')), '🧨 o Banco d
 // Dashboard = Banco (professor, 28/11/2026: "discordância entre o número de questões mostrado no dashboard e, de fato,
 // o número de questões no banco" — 3.793 no Dashboard × 3.548 no Banco). As cópias escondidas saem dos dois lados.
 vm.runInContext('var diretrizes=[],sharedMM=[],fcShared=[],podcasts=[],acervoTotais={provas:4};function dirIsRascunho(){return false;}function dirTipoOf(){return "capitulo";}function dirSoNosResumos(){return false;}', ctx);
-vm.runInContext(corpo('acervoContagem'), ctx);
+vm.runInContext(corpo('acervoCarregando') + corpo('acervoContagem'), ctx);
 run('provasDB=[teem,copia,corrigida,propria]');
 const comTeem = run('JSON.stringify(acervoContagem().questoes)');
 ok(comTeem === '{"tem":3,"total":3}', '🧨 com o EndoTEEM, o Dashboard tem de contar o mesmo que o Banco (3 de 3, sem a cópia escondida): ' + comTeem);
