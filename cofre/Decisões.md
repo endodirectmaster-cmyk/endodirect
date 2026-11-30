@@ -20,6 +20,12 @@ Log de decisões de produto e técnicas (mais recentes no topo).
   (`titulo_card`) e o desenho do estudo no rodapé. Só entra quando o card tem `resultado`/`pratica`; o gerador desses
   campos aguarda o "pode" do professor. Altura uniforme do card-infográfico: 36,5rem de corpo (cabe o caso com
   sequência + 2 números).
+  **"Pode" do professor (mesmo dia, v553):** o gerador passa a montar o card-infográfico em todo artigo novo
+  (`REGRAS_CARD_V2` no prompt; `normCardV2` só aceita card completo: topo, resultado com gráfico ou números e ≥ 2 ações;
+  ícone fora da lista vira "check"). Os ~510 cards prontos são refeitos a partir da página gravada (`cardV2Lote`: 9 por
+  vez, 3 artigos por chamada, números do card conferidos com a página, guarda `card->resultado is null`, falha marca
+  `meta.v2_falhou`, andamento em `meta.v2_andamento`). A ação `artigo_card_v2` substitui `artigo_etapas` e corre com a
+  fila dos 30 dias curta ou vazia. Backup antes: `endodirect_mural_artigos_bkp_20261130_v2` (509 cards, md5 024a584d…).
 - **🧭 MURAL: CARD COMO INFOGRÁFICO EM ETAPAS (2026-11-30, v552; 3ª prévia aprovada: "pode").** Professor, em
   3 rodadas: (1) *"No card, a ideia é pouco texto [...] Não precisa aparecer nada de metodologia [...] nem limitações"*;
   (2) *"a ideia é não ter nada descritivo [...] Os principais resultados [...] em formato de infográfico"*; (3) com o

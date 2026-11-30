@@ -184,17 +184,17 @@ module.exports = async function handler(req, res) {
   // ---- FORMATO NOVO DO MURAL (card + página do artigo, 30/11/2026; lib/mural-artigo.js) ----
   // { action: 'artigo_cadeia' } → partida: pega até LOTE_ARTIGOS da fila dos 30 dias, dispara as
   // folhas de uma vez (leque, como as discussões) e gera a sua. Com `sourceId`, é uma folha.
-  // { action: 'artigo_etapas' } → preenche as etapas (objetivo, desfecho, conclusão) de até 18 cards já prontos,
-  // 3 chamadas de 6 em paralelo, e passa adiante enquanto houver card sem etapas (lib/mural-artigo.js, etapasLote).
-  if (payload && payload.action === 'artigo_etapas') {
+  // { action: 'artigo_card_v2' } → refaz no formato card-infográfico até 9 cards já prontos (3 chamadas de 3 em
+  // paralelo, a partir da página gravada) e passa adiante enquanto houver card no formato anterior (cardV2Lote).
+  if (payload && payload.action === 'artigo_card_v2') {
     try {
-      const out = await muralArtigo.etapasLote(18);
+      const out = await muralArtigo.cardV2Lote(9);
       let continuou = false;
-      if (out.processados >= 18) { try { continuou = await dispararCadeia({ action: 'artigo_etapas' }); } catch (e) { continuou = false; } }
+      if (out.processados >= 9) { try { continuou = await dispararCadeia({ action: 'artigo_card_v2' }); } catch (e) { continuou = false; } }
       return json(res, 200, Object.assign({ ok: true, continuou }, out));
     } catch (error) {
-      console.error('[refresh-radar:artigo_etapas] erro:', (error && error.stack) || error);
-      return json(res, 500, { ok: false, error: (error && error.message) || 'Falha nas etapas.' });
+      console.error('[refresh-radar:artigo_card_v2] erro:', (error && error.stack) || error);
+      return json(res, 500, { ok: false, error: (error && error.message) || 'Falha no card-infográfico.' });
     }
   }
   if (payload && payload.action === 'artigo_cadeia') {
@@ -206,18 +206,18 @@ module.exports = async function handler(req, res) {
       if (!folha) {
         const ids = (await muralArtigo.filaDeArtigos(LOTE_ARTIGOS, 30)).slice(0, LOTE_ARTIGOS);
         if (!ids.length) {
-          // Fila dos 30 dias vazia: a vez das etapas dos cards já prontos (objetivo, desfecho, conclusão).
-          let etapas = false;
-          try { etapas = await dispararCadeia({ action: 'artigo_etapas' }); } catch (e) { etapas = false; }
-          return json(res, 200, { ok: true, fim: true, geradas: 0, etapas });
+          // Fila dos 30 dias vazia: a vez dos cards já prontos no formato card-infográfico.
+          let cardV2 = false;
+          try { cardV2 = await dispararCadeia({ action: 'artigo_card_v2' }); } catch (e) { cardV2 = false; }
+          return json(res, 200, { ok: true, fim: true, geradas: 0, cardV2 });
         }
         alvo = ids[0];
         const resto = ids.slice(1);
         if (resto.length) await Promise.all(resto.map((id) => dispararArtigos({ sourceId: id })));
         disparados = resto.length;
-        // Fila curta (menos que um lote): as etapas dos cards prontos correm junto. Antes só corriam com a fila
-        // VAZIA, e um artigo preso na fila (30/11/2026) deixou ~420 cards sem objetivo/desfecho/conclusão.
-        if (ids.length < LOTE_ARTIGOS) { try { await dispararCadeia({ action: 'artigo_etapas' }); } catch (e) { /* segue */ } }
+        // Fila curta (menos que um lote): os cards prontos são refeitos no formato card-infográfico junto. Só com a
+        // fila VAZIA não bastava: um artigo preso na fila (30/11/2026) travou o preenchimento de ~420 cards.
+        if (ids.length < LOTE_ARTIGOS) { try { await dispararCadeia({ action: 'artigo_card_v2' }); } catch (e) { /* segue */ } }
       }
       const out = await muralArtigo.gerarEGravar(alvo, { origem });
       // A PARTIDA (sem sourceId) dá a próxima partida ao terminar a sua geração, até a fila dos
