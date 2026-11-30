@@ -10159,6 +10159,9 @@ function conteudoEmVooDesta(){return !!(conteudoEmVoo&&conteudoEmVoo.uid===conta
 function erroDeRede(e){
   var c=String((e&&e.code)||'');
   if(!c)return true;
+  // 57014 = o banco cancelou a consulta pelo tempo-limite (8 s). É passageiro como a rede: no F5 do professor
+  // (30/11/2026), 8 páginas das questões caíram assim e o Dashboard mostrou "0 de 4.001".
+  if(c==='57014')return true;
   return /^5\d\d$/.test(c);
 }
 // `uid` é a conta que PEDIU: se o aluno trocar de conta com a resposta em voo,
@@ -10213,6 +10216,7 @@ function recarregarConteudo(){
 // de novo". Nada parcial é aplicado — o Banco diria "seu banco tem 500" a quem
 // tem 2.135.
 var provasErro=false;   // as questões esgotaram as tentativas nesta sessão
+var PROVAS_PARALELO=3;  // páginas das questões pedidas ao mesmo tempo (ver carregarProvas)
 var provasEmVoo=null;   // {uid,p}: carga em andamento — uma por CONTA
 function provasEmVooDesta(){return !!(provasEmVoo&&provasEmVoo.uid===contaAtual());}
 // Uma página, com 3 tentativas só quando a REDE falhou (mesma regra do conteúdo).
@@ -10242,9 +10246,17 @@ function carregarProvas(client,uid,volta){
     if(!mesmaContaQue(uid))return null;
     // Teto de 100 páginas (50 mil questões): uma resposta malformada não vira
     // uma rajada de pedidos — passando disso, a conferência do total reprova.
-    var pedidos=[p0],n=Math.min(Number(p0.paginas)||1,100);
-    for(var i=1;i<n;i++)pedidos.push(carregarPaginaProvas(client,i,uid));
-    return Promise.all(pedidos);
+    // ⚠️ NO MÁXIMO 3 PÁGINAS AO MESMO TEMPO (30/11/2026). Cada página refaz no banco a lista inteira do aluno
+    // (~4 mil questões) para tirar a fatia e conferir a versão; as 8 de uma vez disputavam o processador e
+    // passavam dos 8 s (erro 500, "statement timeout"): o Dashboard ficava em "0 de 4.001" até o 4º F5.
+    var n=Math.min(Number(p0.paginas)||1,100),pags=[p0],prox=1;
+    function proxima(){
+      if(prox>=n||!mesmaContaQue(uid))return Promise.resolve();
+      var i=prox++;
+      return carregarPaginaProvas(client,i,uid).then(function(pg){pags[i]=pg;return proxima();});
+    }
+    var fila=[];for(var k=0;k<Math.min(PROVAS_PARALELO,n-1);k++)fila.push(proxima());
+    return Promise.all(fila).then(function(){return pags.length===n?pags:null;});
   }).then(function(pags){
     if(!pags||!mesmaContaQue(uid))return;
     var itens=[],mesma=true;
@@ -15632,6 +15644,13 @@ function acervoContagem(){
   var qDB=(typeof provasDB!=='undefined'&&Array.isArray(provasDB))?provasDB:[];
   var qPool=qDB.length;try{if(qDB.length)qPool=provasPool().length;}catch(e){}
   var qCopias=0;try{if(qDB.length)qCopias=qDB.length-semCopiaTeem(qDB).length;}catch(e){}
+  // Antes de as questões chegarem (ou se a carga falhar), o total do servidor ainda conta as cópias do TEEM:
+  // o card mostrava 4.001 e, depois, 3.756. A última conta deste aluno fica no aparelho e vale até a nova.
+  try{
+    var _uidQ=String((currentUser&&currentUser.id)||''),_cq=lsGet('acv_copias_teem');
+    if(qDB.length){if(_uidQ&&!(_cq&&_cq.uid===_uidQ&&_cq.n===qCopias))lsSet('acv_copias_teem',{uid:_uidQ,n:qCopias});}
+    else if(_cq&&_cq.uid===_uidQ&&_cq.n>=0)qCopias=+_cq.n||0;
+  }catch(e){}
   var local={
     questoes:qPool,
     diretrizes:pub.filter(function(d){return !(d&&d.privado)&&!dirSoNosResumos(d);}).length,
@@ -15668,6 +15687,9 @@ function acervoContagem(){
     // conteúdo em mãos, a conta daria "120 de 118" — número impossível na tela.
     out[k]={tem:Math.min(local[k],totais[k]),total:totais[k]};
   });
+  // ⚠️ Sem as questões em mãos, "0" não é o que o aluno tem: é o que ainda não chegou. Nada de "0 de 4.001"
+  // (print do professor, 30/11/2026): o card mostra só o total até a lista chegar.
+  if(!qDB.length)out.questoes.tem=out.questoes.total;
   out.carregando=acervoCarregando();
   return out;
 }
