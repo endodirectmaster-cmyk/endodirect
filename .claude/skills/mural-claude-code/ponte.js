@@ -167,6 +167,112 @@ function vetadaEm(o) {
   const t = textos(o).find((s) => temVetada(s) || /\bF\s?T[34]\b/.test(s));
   return t ? t.slice(0, 100) : '';
 }
+// ---------------------------------------------------------------------------------------------------------------------
+// REGRA DO PROFESSOR (30/11/2026): carta, resposta a carta ("Reply to", "Letter", "Comment on", "Correspondence"),
+// editorial, comentário, Perspective e errata → ocultar SEMPRE (radar_hidden), mesmo com resumo; nunca página nem card.
+// `tipoOculto` olha, nesta ordem: o tipo de publicação do PubMed/Europe PMC, o DOI do NEJM (NEJMp/pv = Perspective,
+// NEJMe = editorial, NEJMc = correspondência, NEJMx = errata) e a página "L" da Oxford (carta), o título e o "tipo de
+// estudo" que o radar escreveu (só a 1ª palavra: "Carta…", "Errata…", "Perspectiva…"). Devolve {categoria, por} ou null.
+// Na dúvida, não oculta: quem escreve decide ("ocultar" na resposta).
+// ---------------------------------------------------------------------------------------------------------------------
+const CATEGORIAS_OCULTAS = ['carta', 'resposta a carta', 'editorial', 'comentário', 'perspectiva', 'errata'];
+const PUBTYPE_OCULTO = [
+  ['carta', /^(?:letter|correspondence)$/],
+  ['resposta a carta', /^(?:reply|response|author'?s? reply)$/],
+  ['comentário', /^(?:comment|commentary|article-commentary)$/],
+  ['editorial', /^editorial$/],
+  ['perspectiva', /^perspective$/],
+  ['errata', /^(?:published erratum|erratum|correction|corrected and republished article|retraction of publication|retraction|retraction notice|expression of concern)$/]
+];
+const LINK_OCULTO = [
+  ['perspectiva', /10\.1056\/NEJMpv?\d/i, 'DOI do NEJM (Perspective)'],
+  ['editorial', /10\.1056\/NEJMe\d/i, 'DOI do NEJM (Editorial)'],
+  ['carta', /10\.1056\/NEJMc\d/i, 'DOI do NEJM (Correspondence)'],
+  ['errata', /10\.1056\/NEJMx\d/i, 'DOI do NEJM (correção)'],
+  ['carta', /academic\.oup\.com\/[^/?#]+\/article\/\d+\/\d+\/L\d+\//i, 'página "L" da Oxford (carta)']
+];
+const TITULO_OCULTO = [
+  ['resposta a carta', /^(?:in\s+)?reply\b|^(?:the\s+)?authors?['’]?s?\s+(?:reply|response)\b|^response\s+to\s*:|^response\s+to\s+(?:the\s+)?(?:letter|comment|commentary|correspondence|editorial)\b|\b(?:reply|response)\s+to\s*:|^resposta\s+(?:dos\s+autores|[àa]\s+carta)/i],
+  ['resposta a carta', /^Response\s+to\s+[A-Z][\w'’.-]+(?:\s+(?:and|&)\s+[A-Z][\w'’.-]+|\s+et\s+al\.?)?\s*:/],
+  ['carta', /^(?:research\s+)?letters?\b|\bletter\s+to\s+the\s+editor\b|^re\s*:|^correspondence\b|^carta\s+(?:ao|aos)\s+editor/i],
+  ['comentário', /^comment(?:ary)?\s*(?:on\b|:|–|—|-\s)|^(?:invited|expert|editorial)\s+comment(?:ary)?\b|\bcomment(?:ary)?\s+on\s*:|^coment[aá]rio\b/i],
+  ['editorial', /^(?:guest\s+|invited\s+)?editorial\b|^(?:editor['’]s\s+note|from\s+the\s+editors?|note\s+from\s+the\s+editors?)\b/i],
+  ['perspectiva', /^perspectives?\s*(?::|–|—|-\s)/i],
+  ['errata', /^(?:erratum|errata|corrigend(?:um|a))\b|^corrections?\s*(?::|–|—|-\s|to\b|$)|^(?:notice\s+of\s+)?retraction(?:\s+(?:note|notice|statement))?\s*(?::|–|—|-\s|to\b|$)|^expression\s+of\s+concern\b|\b(?:erratum|corrigendum)\b/i]
+];
+const ESTUDO_OCULTO = { carta: 'carta', resposta: 'resposta a carta', errata: 'errata', editorial: 'editorial', comentario: 'comentário',
+  perspectiva: 'perspectiva', correspondencia: 'carta', correcao: 'errata' };
+const semAcento = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '');
+function tipoOculto(d) {
+  const o = d || {};
+  for (const pt of [].concat(o.pubTypes || [])) {
+    const n = String(pt || '').trim().toLowerCase();
+    const hit = PUBTYPE_OCULTO.find((x) => x[1].test(n));
+    if (hit) return { categoria: hit[0], por: 'tipo de publicação: ' + pt };
+  }
+  const link = String(o.link || '');
+  for (const [cat, re, por] of LINK_OCULTO) if (re.test(link)) return { categoria: cat, por };
+  const tit = String(o.titulo || '').replace(/\s+/g, ' ').trim();
+  for (const [cat, re] of TITULO_OCULTO) if (re.test(tit)) return { categoria: cat, por: 'título' };
+  const m = semAcento(o.studyType).trim().toLowerCase().match(/^([a-z]+)/);
+  if (m && ESTUDO_OCULTO[m[1]]) return { categoria: ESTUDO_OCULTO[m[1]], por: 'tipo de estudo: ' + String(o.studyType).slice(0, 60) };
+  return null;
+}
+// "ocultar" escrito na resposta por quem escreve: só as categorias da regra (e "comunicado", no radar, para o comunicado
+// de sociedade fora do critério). Devolve a categoria canônica ou ''.
+function categoriaOcultar(v, extras) {
+  const n = semAcento(v).trim().toLowerCase();
+  if (!n) return '';
+  const todas = CATEGORIAS_OCULTAS.concat(extras || []);
+  return todas.find((c) => semAcento(c) === n || n.indexOf(semAcento(c)) === 0) || (n === 'resposta' ? 'resposta a carta' : '');
+}
+
+// Ocultar no radar_hidden (o mesmo caminho do "🗑 Excluir" do professor): backup do item em endodirect_tarefa_cc_bkp
+// ('radar_oculto', com o motivo) e a chave = sourceId (avisoKeyStr do site). `regra: true` oculta mesmo com
+// aiSummary:true (carta/editorial/errata/comunicado fora do critério); sem ela, só item ainda pendente (semAbstract).
+// Trecho de PL/pgSQL para dentro de um DO que já tem `p` (o payload travado), `n` e `r`.
+function sqlOcultarBloco(ocultar) {
+  const lista = (ocultar || []).map((o) => ({ sid: o.sid, chave: o.chave || o.sid, motivo: o.motivo || 'oculto pelo Claude Code', regra: !!o.regra }));
+  return `  for r in select * from jsonb_to_recordset(${jb(lista)}) as x(sid text, chave text, motivo text, regra boolean) loop
+    continue when coalesce(p->'radar_hidden', '[]'::jsonb) ? r.chave;
+    continue when not exists (select 1 from jsonb_array_elements(p->'radar_avisos') v
+      where v->>'sourceId' = r.sid and (coalesce(r.regra, false) or v->>'aiSummary' = 'false'));
+    insert into public.endodirect_tarefa_cc_bkp (etapa, chave, antes, md5_antes, motivo)
+      select 'radar_oculto', r.sid, v, md5(v::text), r.motivo
+      from jsonb_array_elements(p->'radar_avisos') v where v->>'sourceId' = r.sid limit 1;
+    p := jsonb_set(p, '{radar_hidden}', coalesce(p->'radar_hidden', '[]'::jsonb) || to_jsonb(r.chave));
+    n := n + 1;
+  end loop;
+`;
+}
+function sqlOcultarConf(ocultar) {
+  return `select h.sid, 'oculto' as situacao, coalesce((select payload->'radar_hidden' ? h.sid from public.endodirect_global_state where id = 'main'), false) as confere
+from (values ${(ocultar || []).length ? ocultar.map((o) => '(' + q(o.chave || o.sid) + ')').join(', ') : '(null::text)'}) h(sid) where h.sid is not null`;
+}
+// SQL inteiro só para ocultar (etapa do Mural: carta/editorial/errata achados na fila ou nos journalrss). Mexe no
+// payload: trava (FOR UPDATE) e recusa nas janelas do radar, como o do radar.
+function sqlOcultar(ocultar, origem) {
+  if (!(ocultar || []).length) return '';
+  if (JSON.stringify(ocultar).indexOf('$oculta_cc$') >= 0) throw new Error('o texto contém a etiqueta $oculta_cc$ do bloco SQL');
+  return `-- ${origem || 'Claude Code'}: ${ocultar.length} item(ns) para o radar_hidden pela regra do professor (30/11/2026: carta, resposta a carta,
+-- editorial, comentário, Perspective e errata nunca vão ao Mural) (${new Date().toISOString()}). Uma transação: payload
+-- travado, backup de cada item ('radar_oculto') e a chave no radar_hidden. Recusa nas janelas do radar (10:30/20:00 UTC).
+do $oculta_cc$
+declare p jsonb; n int := 0; r record;
+begin
+  if ${JANELA_RADAR_SQL} then
+    raise exception 'janela do radar (10:20-10:50 e 19:50-20:20 UTC): rode de novo fora dela';
+  end if;
+  select payload into p from public.endodirect_global_state where id = 'main' for update;
+${sqlOcultarBloco(ocultar.map((o) => Object.assign({ regra: true }, o)))}  if n > 0 then
+    update public.endodirect_global_state set payload = p where id = 'main';
+  end if;
+end $oculta_cc$;
+-- Conferência: cada um está no radar_hidden.
+${sqlOcultarConf(ocultar)};
+`;
+}
+
 // Bloco JSON de uma resposta escrita à mão (aceita cercas ```json).
 function jsonDaResposta(txt) {
   const { extrairJson } = lib('mural-artigo.js');
@@ -179,5 +285,6 @@ function jsonDaResposta(txt) {
 
 module.exports = {
   RAIZ, lib, garantirProxy, dormir, comIA, capturarPedido, lerJsonSql, lerJson, lerRespostas, arquivosFonte, gravar, gravarSql, slug, entidades,
-  q, jb, jsonbTexto, md5, JANELA_RADAR_SQL, textos, vetadaEm, jsonDaResposta
+  q, jb, jsonbTexto, md5, JANELA_RADAR_SQL, textos, vetadaEm, jsonDaResposta,
+  CATEGORIAS_OCULTAS, tipoOculto, categoriaOcultar, sqlOcultarBloco, sqlOcultarConf, sqlOcultar
 };
