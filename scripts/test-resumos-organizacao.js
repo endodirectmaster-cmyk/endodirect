@@ -113,7 +113,7 @@ ok('capítulo curto (cabe na tela) também conta', /setTimeout\(function\(\)\{tr
 const v = corpo('diretrizesViewHTML');
 ok('🧨 aluno: cartões novos só nos CAPÍTULOS dos Resumos (artigos e Diretrizes como antes)', /var _resuCaps=refPrivadoMode&&!_isArt;/.test(v) && /if\(_resuCaps\)return resuCapCardHTML\(t,ti\+1,_infos\[ti\],lk,!_deg1\);/.test(v));
 ok('🧨 degustação não vê a faixa de progresso nem o progresso das áreas', /\(_resuCaps\?resuResumoHTML\(_infos\)\+\(_deg1\?'':resuProgressoHTML\(temas\)\):''\)/.test(v) && /\(\(refPrivadoMode&&!_deg1\)\?resuSubProgressoHTML\(s\.sub\):''\)/.test(v));
-ok('4 colunas só nos Resumos (resu-grade), no aluno e no professor', /'<div class="dir-sub-grid'\+\(refPrivadoMode\?' resu-grade':''\)\+'">'/.test(v)
+ok('4 colunas nos Resumos e, desde 30/11/2026, também nas Diretrizes do aluno (resu-grade); no professor, só nos Resumos', /'<div class="dir-sub-grid resu-grade">'/.test(v)
   && (html.match(/\(admRefMode==='res'\?' resu-grade':''\)/g) || []).length === 2 && /\.dir-sub-grid\.resu-grade\{grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/.test(html));
 ok('topo da grade de subespecialidades: subespecialidades, capítulos e artigos', /'<div class="resu-resumo"><span><b>'\+subs\.length\+'<\/b> '/.test(v));
 ok('professor: capítulos numerados com minutos e videoaulas, alça de arrastar e rascunho mantidos',

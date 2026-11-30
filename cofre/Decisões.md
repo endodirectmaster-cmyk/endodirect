@@ -1,6 +1,6 @@
 ---
 tags: [cofre, decisoes]
-atualizado: 2026-11-29
+atualizado: 2026-11-30
 ---
 
 # Decisões
@@ -8,6 +8,24 @@ atualizado: 2026-11-29
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **🧑‍🎓 TELAS DO ALUNO NO FORMATO NOVO: DIRETRIZES, CURSOS, FLASHCARDS, MAPAS MENTAIS E PODCASTS (2026-11-30, v536;
+  professor, com prints: *"Melhorar o layout dessas duas ferramentas no painel do aluno"*, *"Melhorar o layout também
+  desses dois"* e *"Layout dos podcasts também"*).** Diretrizes, Flashcards e Mapas mentais na grade dos Resumos
+  (`resu-grade`/`resu-subbtn`: resumo "N subespecialidades · N itens" no topo, 4 colunas, ícone em quadrado, sem a faixa
+  azul). Flashcards: "Estudar" (principal) e "Novo card" no cabeçalho (`.fc-ph`), título da subespecialidade aberta
+  (`.fc-sub-tit`), cartões com filete colorido no topo no lugar da faixa grossa à esquerda (`--fc-cor`). Cursos: resumo
+  "N cursos · N aulas · N concluídas", cards com módulos e barra de progresso (`cursoAulaDone`), curso sem aula vira
+  "Em breve" sem clique e vai para o fim; no curso aberto, `cursoProgHTML` ("Você concluiu X de Y" + "Continuar: próxima
+  aula não concluída", na ordem dos módulos) e módulos na grade nova com o progresso de cada um. No celular, dois cursos
+  por linha (flex); no computador, grade de colunas iguais. Podcasts: número do episódio em selo (`podTituloHTML`: "FD 111 -
+  ..." → selo + título), data sem 📅, descrição mais legível, sem a linha "Acesse/Siga" também no computador, player e
+  "Marcar como ouvido" na mesma linha (no celular, um embaixo do outro). Teste: `test-telas-aluno-novas.js`.
+- **🧭 MENU DO ALUNO: OSCE E PRESCRIÇÃO SIMULADA EM PRATICAR; ANALYTICS SEM LINHAS REPETIDAS (2026-11-30, v535;
+  professor: *"Coloque OSCE e Prescrição simulada, em \"Praticar\""*).** Os dois itens saíram de Clínica e entraram em
+  Praticar logo depois do Simulado; Clínica ficou com Calculadoras, Consultório e Resumidor. No Analytics, o desempenho
+  por subespecialidade mostrava "Básica" (53%) e "Endocrinologia Básica" (73%) em duas linhas: o `perf` de cada aluno guarda
+  o rótulo da época da resposta. `admPerfCanon` soma no nome atual (`AREA_CANON` + `canonSub`); rótulo fora das 14
+  subespecialidades ("Endocrinologia", 16 respostas de 2 contas) sai das barras e vira nota.
 - **📚 DIRETRIZES E RESUMOS (PAINEL) NO FORMATO NOVO (2026-11-29, v534; prévia aprovada: *"Aprovo todas as pendencias"*).**
   No capítulo aberto: caminho no topo (Resumos › Obesidade › 02 · capítulo), com `data-admref-back`/`data-admref-tback`
   (o "← voltar" antigo saiu: o bind usa `querySelector`, só pode haver um de cada); título com o número do capítulo;
