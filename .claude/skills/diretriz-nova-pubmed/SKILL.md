@@ -1,0 +1,139 @@
+---
+name: diretriz-nova-pubmed
+description: Varredura mensal de diretrizes novas de endocrinologia no PubMed. Acha diretriz, consenso ou posicionamento novo de sociedade reconhecida, confere se a plataforma já tem, escreve o item completo da aba Diretrizes (resumo, pontos-chave, flashcards, mapa e fluxogramas) a partir do texto completo, com redator e revisor independente, e grava com backup e guarda. Use na tarefa agendada mensal, ou quando o professor pedir para procurar ou inserir uma diretriz nova.
+---
+
+# Diretrizes novas do PubMed (varredura mensal)
+
+Pedido do professor (30/11/2026): *"Deixe programado uma automação para fazer uma varredura se há alguma
+diretriz nova uma vez por mês no PubMed. E, por exemplo, se tiver uma diretriz nova, vamos dar um exemplo de
+hiperaldosteronismo primário. Automaticamente já fazer a inserção da nova na nossa plataforma."*
+
+A inserção é automática: a diretriz entra na aba **Diretrizes** (pública, `privado` falso) sem esperar o
+"pode". O que exige o "pode" do professor continua exigindo: o núcleo `CLINICAL_GUIDELINES` da IA, as questões
+do Banco, os Resumos (capítulos) e o Mural.
+
+## 0. Janela e registro
+
+O registro fica em `cofre/Diretrizes novas (varredura mensal).md`: data da última varredura e os PMIDs já
+vistos (inseridos, descartados com o motivo, à espera do PDF, na fila). Leia antes de buscar.
+
+- Janela: da data da última varredura menos 5 dias até hoje, por **data de entrada no PubMed** (`datetype`
+  "edat"). Sem registro, 35 dias.
+- PMID que já está no registro não é visto de novo, salvo "à espera do PDF" (tente o texto de novo) e "na fila".
+
+## 1. Buscar (PubMed `search_articles`, `datetype` "edat", `sort` "pub_date", até 100 por busca)
+
+Rode as três e junte sem repetir:
+
+a) Título de documento de recomendação nas revistas da área:
+`(guideline[ti] OR guidelines[ti] OR consensus[ti] OR "position statement"[ti] OR "position paper"[ti] OR recommendations[ti] OR "standards of care"[ti] OR statement[ti]) AND ("J Clin Endocrinol Metab"[ta] OR "Eur J Endocrinol"[ta] OR "Endocr Rev"[ta] OR "Thyroid"[ta] OR "Eur Thyroid J"[ta] OR "Diabetes Care"[ta] OR "Diabetologia"[ta] OR "Lancet Diabetes Endocrinol"[ta] OR "Endocr Pract"[ta] OR "Arch Endocrinol Metab"[ta] OR "Diabetol Metab Syndr"[ta] OR "Pituitary"[ta] OR "Nat Rev Endocrinol"[ta] OR "Clin Endocrinol (Oxf)"[ta] OR "J Bone Miner Res"[ta] OR "Osteoporos Int"[ta] OR "J Clin Lipidol"[ta] OR "Atherosclerosis"[ta] OR "Obes Rev"[ta] OR "Obesity (Silver Spring)"[ta] OR "Pediatr Diabetes"[ta] OR "Horm Res Paediatr"[ta] OR "Hum Reprod"[ta] OR "Menopause"[ta] OR "Andrology"[ta] OR "Endocrine"[ta] OR "J Endocrinol Invest"[ta])`
+b) Tipo de publicação, nos temas da área:
+`(Practice Guideline[pt] OR Guideline[pt] OR Consensus[pt]) AND (endocrine OR diabetes OR thyroid OR adrenal OR pituitary OR obesity OR osteoporosis OR dyslipidemia OR hypogonadism OR parathyroid)`
+c) Nome da sociedade no título:
+`("Endocrine Society"[ti] OR "American Diabetes Association"[ti] OR "European Society of Endocrinology"[ti] OR "American Thyroid Association"[ti] OR "European Thyroid Association"[ti] OR "Pituitary Society"[ti] OR "AACE"[ti] OR "KDIGO"[ti] OR "ISPAD"[ti] OR "EASD"[ti] OR "Sociedade Brasileira"[ti] OR "Brazilian Society"[ti])`
+
+Os metadados vêm grandes: busque `get_article_metadata` em lotes de até 10 PMIDs e leia título, revista,
+tipo e resumo pelo `jq`/`python` no arquivo salvo.
+
+## 2. Triagem (precisa de tudo)
+
+- **É documento de recomendação** (diretriz, consenso, posicionamento, standards) de sociedade reconhecida:
+  Endocrine Society, ADA, EASD, AACE, ESE, ATA, ETA, LATS, Pituitary Society, ENSAT, IOF, ASBMR, NAMS (The
+  Menopause Society), ESHRE, ISPAD, ESPE, KDIGO, ESC/EAS, NLA, EASO, ASMBS/IFSO, IWGDF, SBEM, SBD, ABESO, SBC
+  (lípides), ou consenso internacional multissociedade.
+- **Tema de uma das 14 subespecialidades** da plataforma (`DIR_SUBS`) e com valor para a formação e a prova
+  do endocrinologista.
+- **Não é:** revisão narrativa, protocolo de diretriz, comentário ou editorial sobre diretriz, errata, tradução
+  ou resumo de diretriz que a plataforma já tem, documento de atenção primária de outro país, nem tema fora da
+  endocrinologia (tuberculose, cardiologia aeronáutica…).
+- Na dúvida, **não insere**: entra no relato como "possível", com uma linha do porquê.
+
+## 3. A plataforma já tem?
+
+Liste as diretrizes públicas (`privado` falso) com `sub`, `tema`, `fonte`, `ano` e `url`:
+
+- mesma sociedade, mesmo tema e ano igual ou mais novo, ou o mesmo DOI na `url`: **já temos** (descarta);
+- mesmo tema com versão mais antiga (de qualquer sociedade, se a nova a substitui na prática): **atualização**
+  do item daquele tema;
+- tema que não existe: **nova**.
+
+## 4. Texto completo (nunca escrever pelo resumo)
+
+1. `get_full_text_article` do PubMed (PMC).
+2. Sem PMC: a página ou o PDF de acesso aberto da editora pelo DOI (agente `web-fetch`).
+3. O Drive do professor (pastas de diretrizes e `livros/`), pelo conector do Google Drive.
+4. Sem texto completo: **não escreve**. Registra "à espera do PDF" e pede no relato ("se o senhor subir o PDF
+   no Drive, eu insiro").
+
+**Até 3 diretrizes por mês**, as de maior impacto primeiro (sociedade internacional grande, tema de prova,
+atualização de item antigo). As outras ficam "na fila" no registro e vão primeiro no mês seguinte.
+
+## 5. Escrever (redator) e conferir (revisor independente)
+
+Siga o formato e a profundidade do piloto aprovado em 24/10/2026 (ver `cofre/Pendências.md`, "Piloto"), e as
+diretrizes completas atuais (ex.: "Tireoide e gestação", ATA 2026). Máximo de 3 agentes ao mesmo tempo.
+
+**Redator** (subagente; recebe o caminho do texto completo salvo no scratchpad):
+- `resumo` em markdown, ~25–35 mil caracteres, seguindo as seções do documento: abre com "## Como ler este
+  resumo" (como a sociedade gradua força e evidência), traz **todas** as recomendações com força e qualidade da
+  evidência, tabelas refeitas em palavras próprias e, na atualização, a seção "## O que mudou" em relação à
+  versão anterior.
+- **Nunca o caractere "|" em notação de evidência** (a Endocrine Society escreve "1|⊕⊕⊕◯"): o `mdToHtml`
+  vira tabela qualquer linha com "|". Use "∣" (U+2223).
+- **Palavras próprias**: nada de tradução literal das recomendações (o revisor procura).
+- `pts`: 25 pontos-chave (string; força e evidência entre parênteses quando houver).
+- `flashcards`: 25 `{q, a}`.
+- `mapa`: `{nodes:[{label, children:[texto | {label, children}]}]}`, como nos itens atuais.
+- `fluxogramas`: só dos algoritmos que existem no documento, `[{nos:[{tipo:"inicio"|"acao"|"decisao"|"fim",
+  texto, ramos:[{tipo, texto, rotulo}]}]}]`. O redator vê a figura em imagem (`pdftoppm` da página), porque o
+  texto extraído perde as setas.
+- Linguagem: português do Brasil; fármacos pela DCB; nunca "diabético(a)" ou "obeso(a)" para a pessoa; evitar
+  "freio", "desmame/desmamar" e "justamente".
+
+**Revisor** (outro subagente, sem ver o raciocínio do redator): confere cada recomendação e cada número
+(dose, corte, prazo, força, evidência) contra o texto completo, e as figuras em imagem. Classifica cada achado
+em grave ou menor. Aplique todos. Com algum grave sem solução clara, a diretriz não entra: vai ao professor.
+
+**Prévia**: renderize o `resumo` com o `mdToHtml` do app (prévia local do Playwright), no celular e no
+computador, e confira que não sobra marcação crua nem tabela quebrada.
+
+## 6. Gravar
+
+Campos do item novo: `sub` (exatamente um de `DIR_SUBS`), `tema` (curto; na atualização, o **mesmo** tema do
+item antigo), `titulo` "", `fonte` ("Sociedade (Revista)"), `ano`, `url` ("https://doi.org/…"), `resumo`, `pts`,
+`flashcards`, `mapa`, `fluxogramas`, `at` (agora, em ms). Na atualização: o `at` do item antigo fica, e `atEdit`
+recebe agora.
+
+1. **Backup** antes: `insert into endodirect_global_state_backup (id, payload, backed_up_at, motivo) select
+   'main-antes-diretriz-nova-<data>', payload, now(), '<motivo>' from endodirect_global_state where id='main';`
+   (insert simples: a tabela não tem chave única).
+2. O item tem ~55 KB: grave pela função **`gravar-diretriz`** (ver `cofre/Dados e Supabase.md`). Token e prazo
+   **novos, gerados no minuto do deploy**; ensaio com o md5 "de hoje" zerado; gravação; a função volta ao 410 e
+   o token é apagado.
+   - **Nova:** acrescentar ao fim de `diretrizes`. Se a função não tiver o modo, acrescente à fonte dela no
+     mesmo padrão de guarda (md5 do array atual e do item novo, lidos pelo Postgres).
+   - **Atualização:** substituir o item da posição, com o tema como guarda (se a lista andou, nada é gravado).
+3. **Conferir**: o item gravado tem o md5 esperado e o resto do payload ficou igual.
+4. Nenhum item é apagado: a versão anterior fica no backup. Nunca a palavra DELETE no SQL (o conector recusa).
+5. Se o professor estiver com o painel aberto, peça F5 antes de ele editar o mesmo tema.
+
+## 7. O que NÃO se faz sozinho
+
+- Núcleo `CLINICAL_GUIDELINES` da IA (há diretrizes dentro dele, como hiperaldosteronismo ES 2025 e incidentaloma
+  adrenal ESE 2023): **não mexer**. Liste ao professor o que mudaria e peça o "pode".
+- Questões do Banco, capítulos dos Resumos e flashcards da ferramenta ligados ao tema: **não mexer**; liste o que
+  ficou divergente.
+- Mural e avisos: não publicar; ofereça o texto se ele quiser.
+
+## 8. Registrar e avisar
+
+- Atualize o registro do cofre (data, PMIDs e o destino de cada um) e uma linha no `cofre/Decisões.md` quando
+  algo foi inserido ou atualizado.
+- Relato ao professor, em português, tratando-o por "o senhor", em poucas linhas:
+  - inseridas (novas) e atualizadas: sociedade, ano, tema e link;
+  - à espera do PDF;
+  - possíveis que ficaram de fora, e por quê;
+  - na fila para o mês seguinte;
+  - o que mudaria no núcleo da IA, no Banco ou nos Resumos (pedindo o "pode").
+- Nada novo: uma linha só ("Diretrizes: nada novo em <mês>").

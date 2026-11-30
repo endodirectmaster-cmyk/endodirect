@@ -26,8 +26,9 @@ const cel = (html.match(/\/\* CONTADORES NUMA LINHA[\s\S]*?@media \(max-width:82
 ok('no celular: 3 numa linha, 4 em 2×2', /\.g3\.contadores\{grid-template-columns:repeat\(3,1fr\)/.test(cel) && /\.g4\.contadores\{grid-template-columns:repeat\(2,1fr\)/.test(cel));
 ok('"Dominados" sem o "(≥7d)"', !/Dominados \(≥7d\)/.test(html));
 // 15
-ok('🧨 Calculadoras no celular: nome e unidade numa linha, sem "Abrir →"', /\.calc-area-grid \.calc-card\{flex-direction:row;/.test(cel) && /\.calc-area-grid \.calc-card \.calc-go\{display:none\}/.test(cel) && /\.calc-area-grid \.calc-card\{flex-wrap:nowrap\}/.test(cel));
-ok('🧨 a unidade tem até 46% da linha (não vira "CATEGO…")', /\.calc-card-ft\{margin-top:0;padding-top:0;flex:0 1 auto;min-width:0;max-width:46%/.test(cel) && /\.calc-card-nm\{flex:1 1 0;min-width:0\}/.test(cel));
+// 30/11/2026: cartão novo (ícone, nome e unidade um embaixo do outro, seta); no celular, ícone menor e sem altura mínima.
+ok('🧨 Calculadoras no celular: uma linha compacta por calculadora', /\.calc-area-grid \.calc-card\{grid-template-columns:2\.2rem minmax\(0,1fr\) auto;column-gap:\.7rem;padding:\.65rem \.75rem;min-height:0/.test(cel) && /\.calc-area-grid \.calc-card \.calc-ico\{width:2\.2rem;height:2\.2rem/.test(cel));
+ok('🧨 a unidade usa a largura toda embaixo do nome (não vira "CATEGO…")', /\.calc-unit\{[^}]*max-width:100%\}/.test(html) && /\.calc-txt\{display:flex;flex-direction:column/.test(html));
 // 6
 const ctx = { Math, Date, esc: (x) => String(x), qotdCardHTML: (q) => '[cartão ' + q.id + ']', QOTD_POR_OPCOES: [10, 30, 50] };
 vm.createContext(ctx);

@@ -121,13 +121,14 @@ const semComentarios = SRC.replace(/^\s*\/\/.*$/gm, '');
        // Cor hexadecimal literal — `'#calc-grid'` é seletor, não cor.
        return !/#[0-9a-f]{3}\b|#[0-9a-f]{6}\b/i.test(b) && b.indexOf('CORES') < 0;
      })());
-  ok('o card recebe a classe de cor', /class="card calc-card'\+meta\.card\+'"/.test(semComentarios));
+  // 30/11/2026: a cor da área foi para o ícone do cartão (meta.tag), no lugar da faixa grossa à esquerda.
+  ok('o card recebe a cor da área no ícone', /<span class="calc-ico '\+meta\.tag\+'"/.test(semComentarios));
   // A caixa de área (11/11/2026) não leva ponto: <option> não aceita marcação. O ponto
   // colorido segue no título de cada grupo.
   ok('o título do grupo tem o ponto colorido', /<i class="calc-dot '\+meta\.tag\+'"><\/i>/.test(semComentarios));
   // A borda existe SEMPRE, mesmo sem cor mapeada: sem ela os grupos ficariam
   // com alinhamento diferente entre si.
-  ok('a borda do card é declarada com fallback neutro', /\.calc-card\{border-left:3px solid var\(--bd2\)\}/.test(SRC));
+  ok('o card tem borda fina uniforme (sem a faixa colorida)', /\.calc-area-grid \.calc-card\{[^}]*border:1px solid var\(--bd\)/.test(SRC));
   ok('o ponto herda a cor da classe de subespecialidade', /\.calc-dot\{display:inline-block/.test(SRC));
 
   // ---- ⚠️ AS ÁREAS SÃO AS SUBESPECIALIDADES, não rótulos de disciplina -------
