@@ -139,6 +139,27 @@ const pj = d5.window.eval('JSON.stringify(admPerfCanon([{area:"Básica",total:17
 ok(pj === JSON.stringify({ lista: [{ area: 'Endocrinologia Básica', total: 32, correct: 20 }, { area: 'Endocrinologia do Esporte', total: 4, correct: 2 }, { area: 'Diabetes', total: 10, correct: 7 }], fora: 16 }), '🧨 desempenho: "Básica" soma em Endocrinologia Básica e "Endocrinologia" (sem subespecialidade) sai das barras: ' + pj);
 ok(/var perfJunto=admPerfCanon\(/.test(corpo('admAnalyticsHTML')) && /perfJunto\.fora\?/.test(corpo('admAnalyticsHTML')), 'o Analytics usa a soma canonizada e avisa das respostas fora das barras');
 
+// 2ª leva (30/11/2026; professor: "Melhorar layout, deixar mais bonito, moderno e funcional"): Estudantes, Enquete,
+// Podcasts, Cursos, Mapas mentais e Mural no formato novo.
+const est = corpo('admEstudantesHTML') + corpo('admEstRowsHTML') + corpo('admAcompanharHTML') + corpo('admEstCardHTML');
+ok(/admCabHTML\('Gestão','Estudantes'/.test(est) && /data-adm-est-f="'\+a\[0\]\+'"/.test(est) && /ADM_EST_POR/.test(est) && /data-adm-est-pag="1"/.test(est), '🧨 Estudantes: cabeçalho novo, abas que filtram e 25 por página');
+ok(/'<div class="adm-pc" id="adm-acomp">'\+admAcompanharHTML\(\)\+'<\/div>'/.test(html) && /data-adm-est-ver="'\+k\+'"/.test(est) && /admContaRevisaoHTML\(\)/.test(est), '🧨 alertas no FIM da tela (pedido de 24/08), em três cartões com "Ver nomes", e a conta de revisão recolhida');
+const d6 = new JSDOM('<!doctype html><body></body>', { runScripts: 'outside-only', virtualConsole: vc });
+d6.window.eval(corpo('admEstGrupos') + corpo('admQuandoTxt'));
+const gr = d6.window.eval('JSON.stringify((function(g){return [g.todos.length,g.assin.length,g.deg.length,g.sem.length,g.cort.length];})(admEstGrupos([{plano:"Gold",last_sign_in_at:"x"},{plano:"Standard"},{plano:"Cortesia",last_sign_in_at:"x"},{plano:"Degustação",last_sign_in_at:"x"}])))');
+ok(gr === '[4,2,1,1,1]', 'abas: assinantes = Gold e Standard; cortesia à parte; sem 1º acesso = sem login: ' + gr);
+ok(d6.window.eval('admQuandoTxt(new Date().toISOString())') === 'hoje' && d6.window.eval('admQuandoTxt(new Date(Date.now()-864e5).toISOString())') === 'ontem', 'último acesso em palavras');
+const cme = corpo('admCmeHTML');
+ok(/O que gravar a seguir/.test(cme) && /a\.curso===EMC_SLUG/.test(cme) && /adm-cme-n/.test(cme), '🧨 Enquete: ranking numerado e "O que gravar a seguir" (sem aula na EMC)');
+const pod = corpo('admConteudoHTML');
+ok(/id="adm-pod-busca"/.test(pod) && /data-adm-pod-semsub/.test(pod) && /data-adm-pod-abre="'\+i\+'"/.test(pod) && /POR=25/.test(pod), '🧨 Podcasts: busca, "só os sem subespecialidade", ▶ que abre na linha e 25 por página');
+ok(/if\(abre&&pl&&!pl\.innerHTML&&p\)\{pl\.innerHTML=podcastPlayerHTML\(p\);/.test(html) && /pr\.catch\(function\(\)\{\}\)/.test(html), 'o player só é montado ao abrir o episódio (e a recusa de tocar sozinho não vira erro)');
+ok(/v==='Dislipidemia'\?'Lípides'/.test(corpo('rotuloSubesp')), '"Dislipidemia" aparece como Lípides');
+const cur = corpo('admCursosHTML');
+ok(/class="card adm-curso-card"/.test(cur) && /data-adm-curso-add="'\+esc\(cc\.slug\)\+'"/.test(cur) && /Sem aulas ainda/.test(cur) && /verHTML=_cursosNums\+verHTML;/.test(cur), '🧨 Cursos: cartões com pacote, ativo, capítulos e resumo; "+ Aula"; "Sem aulas ainda"');
+ok(/'<div class="dir-sub-grid resu-grade">'\+_ms\.map/.test(corpo('admMapasHTML')), 'Mapas mentais do professor na grade dos Resumos');
+ok((html.match(/admCabHTML\('Comunicação','Mural de artigos'/g) || []).length === 2, 'Mural: cabeçalho novo nas duas definições');
+
 if (falhas.length) {
   console.error('test-painel-telas-novas: ' + falhas.length + ' falha(s)');
   falhas.forEach((f) => console.error(' - ' + f));

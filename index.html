@@ -2096,6 +2096,117 @@ html[data-theme="light"] .adm-toc-it.on{color:#2f5fc4}
 .adm-ref-nav{display:flex;flex-direction:column;gap:.5rem}
 .adm-ref-nav .btn{justify-content:flex-start;white-space:normal;text-align:left;line-height:1.3;height:auto;padding:.5rem .7rem}
 @media(max-width:1100px){.adm-ref-g{grid-template-columns:1fr}.adm-ref-rail{position:static}}
+/* PAINEL DO PROFESSOR, 2ª LEVA NO FORMATO NOVO (30/11/2026; professor: "Melhorar layout, deixar mais bonito, moderno
+   e funcional"): Estudantes, Enquete da EMC, Podcasts, Cursos, Mapas mentais e Mural de artigos. */
+.adm-busca{display:inline-flex;align-items:center;gap:.45rem;height:34px;padding:0 .7rem;border:1px solid var(--bd2);border-radius:9px;background:var(--surface);color:var(--t3);min-width:240px}
+.adm-busca .adm-ic{width:15px;height:15px;flex:none}
+.adm-busca input{border:0!important;background:transparent!important;padding:0!important;height:100%;min-width:0;flex:1;font-size:.8rem;color:var(--tx);box-shadow:none!important;outline:none}
+.adm-busca:focus-within{border-color:var(--blue)}
+.adm-busca-larga{flex:1 1 260px}
+.adm-est-tab,#adm-pod-list{padding:0;overflow:hidden;margin-bottom:1.1rem}
+.adm-est-barra{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;padding:.7rem .9rem;border-bottom:1px solid var(--bd)}
+.adm-est-tbl tbody tr{cursor:default}
+.adm-est-tbl td{vertical-align:middle}
+.adm-est-quem{display:flex;align-items:center;gap:.65rem;min-width:0}
+.adm-est-quem .tb-avatar{border-radius:50%}
+.adm-est-quem b{display:block;font-size:.82rem;font-weight:600;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adm-est-quem small{display:block;font-size:.72rem;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adm-est-plano,.adm-est-data{white-space:nowrap}
+.adm-est-data{color:var(--t2)!important;font-variant-numeric:tabular-nums}
+.adm-est-rev{margin-bottom:1rem}
+.adm-est-rev-h{display:flex;align-items:center;gap:12px}
+.adm-est-rev-h .adm-kpi-ic{width:34px;height:34px;flex:none}
+.adm-est-rev-c{margin-top:.8rem}
+.adm-est-rev-c .adm-pc{padding:0}
+.adm-est-rev-c .card{margin:0!important;border:0;padding:0;background:none;box-shadow:none}
+.adm-kpi-de{font-size:.9rem;color:var(--t3);font-weight:700}
+.adm-kpi-txt{font-size:1.02rem;line-height:1.25;display:block}
+.adm-cme-ades{display:block;height:5px;border-radius:5px;background:var(--bd);overflow:hidden;margin:.35rem 0 .3rem}
+.adm-cme-ades>span{display:block;height:100%;background:var(--gold);border-radius:5px}
+.adm-cme-rk{display:grid;grid-template-columns:28px minmax(0,1fr) 52px;gap:12px;align-items:start;padding:.75rem 0;border-top:1px solid var(--bd)}
+.adm-cme-rk:first-of-type{border-top:0;padding-top:.2rem}
+.adm-cme-n{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:.74rem;font-weight:700;color:var(--t2);background:var(--s2);border:1px solid var(--bd)}
+.adm-cme-rk.lead .adm-cme-n{background:rgba(245,158,11,.14);border-color:rgba(245,158,11,.35);color:var(--gold)}
+.adm-cme-t{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;font-size:.84rem;font-weight:600;color:var(--tx);margin-bottom:.4rem}
+.adm-cme-v{text-align:right;line-height:1.1}
+.adm-cme-v b{display:block;font-size:1rem;color:var(--tx);font-variant-numeric:tabular-nums}
+.adm-cme-v small{display:block;font-size:.62rem;color:var(--t3)}
+.adm-cme-prox{padding:.6rem 0;border-top:1px solid var(--bd);font-size:.82rem;color:var(--tx)}
+.adm-cme-prox:first-of-type{border-top:0;padding-top:0}
+.adm-cme-prox>div{font-size:.75rem;color:var(--t2);margin-top:.2rem}
+.adm-pod-filtros{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;padding:.7rem .8rem;margin-bottom:.9rem}
+.adm-pod-filtros select{width:auto;min-width:220px;height:34px;padding:0 .6rem;font-size:.8rem}
+.adm-pod-semsub{cursor:pointer;font-family:inherit}
+.adm-pod-semsub.on{box-shadow:0 0 0 2px rgba(245,158,11,.45)}
+.adm-pod-tbl tbody tr{cursor:default}
+.adm-pod-tbl td{vertical-align:middle}
+.adm-pod-tbl tr.aberto td{background:rgba(85,133,232,.06);vertical-align:top}
+.adm-pod-play{width:52px}
+.adm-pod-btn{width:32px;height:32px;border-radius:50%;border:0;background:var(--navy);color:#fff;display:grid;place-items:center;cursor:pointer}
+.adm-pod-btn .adm-ic{width:13px;height:13px}
+.adm-pod-tbl tr.aberto .adm-pod-btn{background:var(--blue)}
+.adm-pod-tit{font-size:.84rem;font-weight:600;color:var(--tx);line-height:1.35;display:flex;align-items:baseline;gap:.4rem;flex-wrap:wrap}
+.adm-pod-res{font-size:.74rem;color:var(--t3);margin-top:.15rem;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;max-width:720px}
+.adm-pod-tbl tr.aberto .adm-pod-res{display:none}
+.adm-pod-det{margin-top:.55rem;max-width:820px}
+.adm-pod-det .pod-desc{font-size:.8rem;color:var(--t2);line-height:1.6}
+.adm-pod-player{margin-top:.5rem}
+.adm-pod-data{white-space:nowrap;color:var(--t2)!important;font-variant-numeric:tabular-nums;width:100px}
+.adm-pod-sub{width:230px}
+.adm-pod-sub .pod-cat-sel{width:100%;height:32px;padding:0 .5rem;font-size:.76rem;border:1px solid var(--bd2);border-radius:8px;background:var(--surface);color:var(--tx)}
+.adm-pod-sub .pod-cat-sel.vazio{border-style:dashed;border-color:var(--gold);color:var(--gold);background:rgba(245,158,11,.08)}
+.adm-pod-acao{width:44px;text-align:right}
+.adm-pod-del{width:30px;height:30px;border-radius:8px;border:0;background:none;color:var(--t3);display:grid;place-items:center;cursor:pointer}
+.adm-pod-del:hover{background:rgba(239,68,68,.12);color:var(--red)}
+.adm-pod-del .adm-ic{width:16px;height:16px}
+.adm-curso-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.adm-curso-card{padding:0;overflow:hidden;display:flex;flex-direction:column;margin:0!important}
+.adm-curso-capa{display:block;border:0;padding:0;background:none;cursor:pointer;width:100%}
+.adm-curso-capa .curso-capa{border-radius:0}
+.adm-curso-corpo{padding:.85rem 1rem 1rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.adm-curso-tit{display:flex;align-items:flex-start;justify-content:space-between;gap:.5rem}
+.adm-curso-tit h3{margin:0;font-size:.95rem;color:var(--tx);line-height:1.3}
+.adm-curso-meta{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.adm-curso-mini{display:grid;grid-template-columns:70px minmax(0,1fr) 48px;align-items:center;gap:8px;font-size:.72rem;color:var(--t2)}
+.adm-curso-mini .adm-barra-t{height:6px}
+.adm-curso-mini b{text-align:right;color:var(--tx);font-weight:600;font-variant-numeric:tabular-nums}
+.adm-curso-acoes{display:flex;gap:.45rem;margin-top:auto;padding-top:.3rem}
+.adm-curso-card.vazio{border-style:dashed;background:var(--s2)}
+@media(max-width:760px){
+  .adm-busca{min-width:0;width:100%}
+  .adm-est-tbl thead{display:none}
+  .adm-est-tbl tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;border-bottom:1px solid var(--bd)}
+  .adm-est-tbl td{border-bottom:0;padding:.5rem .8rem .1rem}
+  .adm-est-tbl td.adm-est-data{display:none}
+  .adm-est-tbl td.adm-est-plano{grid-column:1/-1;padding:.1rem .8rem .6rem 3.2rem}
+  .adm-est-tbl td:last-child{grid-column:2;grid-row:1;align-self:center}
+  .adm-est-barra .adm-seg{max-width:100%;overflow-x:auto}
+  .adm-pod-tbl thead,.adm-pod-data{display:none}
+  .adm-pod-tbl tbody tr{display:grid;grid-template-columns:44px minmax(0,1fr) 40px;border-bottom:1px solid var(--bd)}
+  .adm-pod-tbl td{border-bottom:0;padding:.55rem .5rem .2rem}
+  .adm-pod-tbl td.adm-pod-sub{grid-column:2/-1;width:auto;padding:.1rem .5rem .6rem}
+  .adm-pod-tbl td.adm-pod-ep{grid-column:2}
+  .adm-pod-tbl td.adm-pod-acao{grid-column:3;grid-row:1}
+  .adm-pod-filtros select{min-width:0;flex:1 1 100%}
+  .adm-cme-rk{grid-template-columns:26px minmax(0,1fr) 40px}
+  /* Capas dos cursos em 2 colunas no celular (pedido antigo, Bloco D); as barras ficam para o computador. */
+  .adm-curso-grade{grid-template-columns:1fr 1fr;gap:10px}
+  .adm-curso-mini{display:none}
+  .adm-curso-corpo{padding:.6rem .7rem .7rem}
+  .adm-curso-tit{flex-direction:column;gap:.3rem}
+  .adm-curso-tit h3{font-size:.84rem}
+  .adm-curso-acoes{flex-direction:column}
+}
+.adm-ph-acts .btn{white-space:nowrap}
+/* Mural do professor: filtros numa linha que quebra com folga; contagem e tema como etiquetas, sem esticar. */
+#adm-main .mural-filter-card{padding:.85rem 1rem;align-items:center}
+#adm-main .mural-filter-main{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.6rem .7rem}
+#adm-main .mural-filter-main .mural-filter-field{flex:1 1 170px}
+#adm-main .mural-filter-main>.mural-switch-wrap,#adm-main .mural-filter-main>.mural-count-pill,#adm-main .mural-filter-main>.mural-theme-pill{flex:0 0 auto;align-self:center}
+#adm-main .mural-filter-main>.mural-switch-wrap{order:10}
+#adm-main .mural-filter-main>.mural-count-pill{order:11}
+#adm-main .mural-filter-main>.mural-theme-pill{display:none}
+.mural-admin-grid .mural-card{border-left-width:3px}
 /* MENU DO PROFESSOR NO FORMATO NOVO (29/11/2026; professor: "A mudança do layout não entrou no painel do professor.
    Modifique aqui também."). Mesmo desenho do menu do aluno (ícones de traço, grupos que recolhem, item aceso azul-claro com
    filete, recolher a faixa só de ícones, rodapé Perfil/Suporte/Sair), preso a #panel-adm. No computador (≥ 761 px, o corte
@@ -9627,7 +9738,8 @@ function maybeTrialModal(){
 // Um nome só na tela para a área (proposta 10, 17/11/2026): as Diretrizes, Resumos, Flashcards e Mapas dizem
 // "Endocrinologia do Esporte"; as questões, os podcasts e o Cronograma guardam "Endocrinologia Esportiva". O valor
 // guardado não muda (filtros e dados antigos seguem casando); só o rótulo.
-function rotuloSubesp(v){return v==='Endocrinologia Esportiva'?'Endocrinologia do Esporte':v;}
+// "Dislipidemia" é o rótulo antigo dos podcasts de Lípides (8 episódios); na tela vale o nome atual (30/11/2026).
+function rotuloSubesp(v){return v==='Endocrinologia Esportiva'?'Endocrinologia do Esporte':(v==='Dislipidemia'?'Lípides':v);}
 function painelNaTela(id){var el=document.getElementById('panel-'+id);return !!(el&&el.classList.contains('on'));}
 function refreshAfterRemoteState(){
   try{
@@ -23552,10 +23664,13 @@ function admMapasHTML(){
   }
   // Nível 1 — grade de subespecialidades (igual às Diretrizes).
   if(!admMMSub){
-    var grid='<div class="dir-sub-grid">'+admMMSubList().map(function(s){
-      return '<button class="dir-sub-btn" data-admmm-sub="'+esc(s.sub)+'"><div class="dsb-ico">'+dirSubIcon(s.sub)+'</div><h3>'+esc(s.sub)+'</h3><div class="dsb-cnt">'+s.count+' mapa'+(s.count===1?'':'s')+'</div></button>';
+    // Formato dos Resumos (30/11/2026; professor: "Melhorar layout, deixar mais bonito, moderno e funcional").
+    var _ms=admMMSubList(),_mt=0;_ms.forEach(function(s){_mt+=s.count;});
+    var grid='<div class="resu-resumo"><span><b>'+_ms.length+'</b> subespecialidades</span><span><b>'+_mt+'</b> '+(_mt===1?'mapa publicado':'mapas publicados')+'</span></div>'
+      +'<div class="dir-sub-grid resu-grade">'+_ms.map(function(s){
+      return '<button class="dir-sub-btn resu-subbtn" data-admmm-sub="'+esc(s.sub)+'"><div class="dsb-ico">'+dirSubIcon(s.sub)+'</div><h3>'+esc(s.sub)+'</h3><div class="dsb-cnt">'+s.count+' mapa'+(s.count===1?'':'s')+'</div></button>';
     }).join('')+'</div>';
-    return '<div class="adm-ph"><h1>Mapas Mentais</h1></div>'
+    return admCabHTML('Conteúdo','Mapas Mentais','')
       +'<div class="adm-pc">'+grid+'</div>';
   }
   // Nível 2 — mapas da subespecialidade + criação contextual.
@@ -25714,6 +25829,7 @@ function admAparelhosHTML(){
 }
 function admAparelhosRedesenha(){
   if(admCurrentSec!=='estudantes')return;
+  var ac=document.getElementById('adm-acomp');if(ac){ac.innerHTML=admAcompanharHTML();return;}
   var box=document.getElementById('adm-aparelhos');if(box)box.innerHTML=admAparelhosHTML();
 }
 document.addEventListener('click',function(ev){
@@ -25795,6 +25911,9 @@ function renderAdmCme(){
   }).catch(function(e){admCmeLoading=false;admCmeErr=String(e&&e.message||e);if(admCurrentSec==='cme')renderAdmCme();});
 }
 function admCmeHTML(d){
+  // ENQUETE NO FORMATO NOVO (30/11/2026; professor: "Melhorar layout, deixar mais bonito, moderno e funcional").
+  // Números com ícone; ranking numerado (o voto GOLD decide a ordem) com os temas pedidos de cada subespecialidade;
+  // ao lado, "O que gravar a seguir" (os mais pedidos que ainda não têm aula na EMC) e as sugestões livres.
   var rank=Array.isArray(d.ranking)?d.ranking:[];
   var sug=Array.isArray(d.sugestoes_livres)?d.sugestoes_livres:[];
   // Temas pedidos dentro de cada subespecialidade (04/11/2026), na ordem da RPC.
@@ -25806,37 +25925,55 @@ function admCmeHTML(d){
   var totalG=Number(d.votantes_gold||0),eleg=Number(d.gold_elegiveis||0);
   var adesao=eleg?Math.round(totalG/eleg*100):0;
   var topo=Math.max.apply(null,[1].concat(rank.map(function(r){return Number(r.votos_gold||0);})));
-  var cab='<div class="g4 contadores" style="margin-bottom:1rem">'
-    +'<div class="card" style="text-align:center"><div style="font-size:1.45rem;font-weight:700;color:var(--gold)">'+totalG+'</div><div style="font-size:.66rem;color:var(--t3)">Gold que responderam</div></div>'
-    +'<div class="card" style="text-align:center"><div style="font-size:1.45rem;font-weight:700;color:var(--blue)">'+eleg+'</div><div style="font-size:.66rem;color:var(--t3)">Gold elegíveis</div></div>'
-    +'<div class="card" style="text-align:center"><div style="font-size:1.45rem;font-weight:700;color:var(--grn)">'+adesao+'%</div><div style="font-size:.66rem;color:var(--t3)">Adesão</div></div>'
-    +'<div class="card" style="text-align:center"><div style="font-size:1.45rem;font-weight:700;color:var(--pur)">'+Number(d.total_votantes||0)+'</div><div style="font-size:.66rem;color:var(--t3)">Respostas no total</div></div>'
+  // Aulas já gravadas na EMC, por subespecialidade (módulo da aula).
+  var emc={},nEmc=0;
+  (Array.isArray(admCursos)?admCursos:[]).forEach(function(a){if(a&&a.curso===EMC_SLUG){nEmc++;var m=canonSub((a.modulo||'').trim());if(m)emc[m]=(emc[m]||0)+1;}});
+  var emcTxt=Object.keys(emc).map(function(m){return m+' '+emc[m];}).join(' · ');
+  var ord=rank.slice();
+  var top=ord[0];
+  var cab='<div class="adm-kpis">'
+    +admKpiHTML(totalG+' <span class="adm-kpi-de">de '+eleg+'</span>','Gold que responderam','var(--gold)','<span class="adm-cme-ades"><span style="width:'+Math.min(100,adesao)+'%"></span></span>'+adesao+'% de adesão','users')
+    +admKpiHTML(Number(d.total_votantes||0),'Respostas no total','var(--blue)','conta também quem não é mais Gold','doc')
+    +admKpiHTML(top?'<span class="adm-kpi-txt">'+esc(top.tema)+'</span>':'—','Tema mais pedido','var(--pur)',top?(Number(top.votos_gold||0)+' votos'):'','target')
+    +admKpiHTML(nEmc,'Aulas da EMC gravadas','var(--grn)',emcTxt,'play')
     +'</div>';
   if(!rank.length&&!sug.length){
     return cab+'<div class="empty">Ninguém respondeu ainda. A enquete aparece no Dashboard dos assinantes Gold.</div>';
   }
-  // ⚠️ A ordem é pelo voto GOLD, não pelo total: o programa é exclusivo do Gold,
-  // então quem não é mais Gold aparece na contagem mas não decide o calendário.
-  var barras=rank.map(function(r){
+  // ⚠️ A ordem é pelo voto GOLD, não pelo total: o programa é exclusivo do Gold, então quem não é mais Gold aparece
+  // na contagem mas não decide o calendário.
+  var barras=ord.map(function(r,k){
     var g=Number(r.votos_gold||0),t=Number(r.votos||0);
-    var pct=Math.round(g/topo*100);
-    return '<div style="margin-bottom:.55rem">'
-      +'<div style="display:flex;justify-content:space-between;font-size:.76rem;margin-bottom:.2rem">'
-      +'<span style="font-weight:600;color:var(--tx)">'+esc(r.tema)+'</span>'
-      +'<span style="color:var(--t3)"><b style="color:var(--gold)">'+g+'</b>'+(t>g?' <span title="inclui quem não é mais Gold">(+'+(t-g)+')</span>':'')+'</span></div>'
-      +'<div style="height:8px;border-radius:5px;background:var(--s2);overflow:hidden"><div style="height:100%;width:'+pct+'%;background:var(--gold)"></div></div>'
+    var pct=Math.round(g/topo*100),gv=emc[canonSub(r.tema)]||0;
+    return '<div class="adm-cme-rk'+(k<3?' lead':'')+'"><span class="adm-cme-n">'+(k+1)+'</span><div style="min-width:0">'
+      +'<div class="adm-cme-t">'+esc(r.tema)+(gv?' <span class="adm-chip adm-chip-grn">'+gv+' aula'+(gv>1?'s':'')+' gravada'+(gv>1?'s':'')+'</span>':'')+'</div>'
+      +'<div class="adm-barra-t"><span style="width:'+pct+'%;background:var(--gold)"></span></div>'
       +((subPor[r.tema]||[]).length?'<div class="adm-cme-subs">'+subPor[r.tema].map(function(x){var xg=Number(x.votos_gold||0),xt=Number(x.votos||0);return '<span class="adm-cme-sub">'+esc(x.subtema)+' <b>'+xg+'</b>'+(xt>xg?' <i title="inclui quem não é mais Gold">(+'+(xt-xg)+')</i>':'')+'</span>';}).join('')+'</div>':'')
       +((outPor[r.tema]||[]).length?'<div class="adm-cme-outros"><b>Outros ('+outPor[r.tema].length+'):</b> '+outPor[r.tema].map(function(x){return '<span title="'+esc(x.email||'')+'">'+esc(x.texto)+'</span>';}).join(' · ')+'</div>':'')
-      +'</div>';
+      +'</div><div class="adm-cme-v"><b>'+g+'</b>'+(t>g?'<small title="inclui quem não é mais Gold">+'+(t-g)+'</small>':'')+'<small>votos</small></div></div>';
   }).join('');
-  var livres=sug.length?'<div class="card" style="margin-top:1rem"><div class="card-head"><span class="card-title">💬 Sugestões livres ('+sug.length+')</span></div>'
-    +sug.map(function(s){return '<div style="padding:.45rem 0;border-bottom:1px solid var(--bd);font-size:.79rem;color:var(--tx)">'
+  var prox=ord.filter(function(r){return !emc[canonSub(r.tema)];}).slice(0,3);
+  var proxHTML=prox.length?('<div class="card"><div class="card-head"><span class="card-title">O que gravar a seguir</span><span class="adm-mini">mais pedidos sem aula</span></div>'
+    +prox.map(function(r,k){var s=(subPor[r.tema]||[]).slice(0,3).map(function(x){return esc(x.subtema);}).join(' · ');return '<div class="adm-cme-prox"><b>'+(k+1)+'. '+esc(r.tema)+'</b> <span class="adm-mini">'+Number(r.votos_gold||0)+' votos</span>'+(s?'<div>'+s+'</div>':'')+'</div>';}).join('')
+    +(emcTxt?'<div class="adm-mini" style="margin-top:.6rem">Já têm aula na EMC: '+esc(emcTxt)+'.</div>':'')+'</div>'):'';
+  var livres=sug.length?'<div class="card"><div class="card-head"><span class="card-title">Sugestões livres</span><span class="adm-chip">'+sug.length+'</span></div>'
+    +sug.map(function(s){return '<div style="padding:.5rem 0;border-top:1px solid var(--bd);font-size:.79rem;color:var(--tx)">'
       +esc(s.texto)+'<div style="font-size:.68rem;color:var(--t3);margin-top:.15rem">'+esc(s.email||'')+'</div></div>';}).join('')
     +'</div>':'';
   return cab
-    +'<div class="card"><div class="card-head"><span class="card-title">Temas mais pedidos</span>'
-    +'<span style="font-size:.68rem;color:var(--t3)">barra = votos de quem é Gold hoje</span></div>'+barras+'</div>'
-    +livres;
+    +'<div class="adm-g2w">'
+    +'<div class="card"><div class="card-head"><span class="card-title">Temas mais pedidos</span><span class="adm-mini">votos de quem é Gold hoje</span></div>'+barras+'</div>'
+    +'<div class="adm-col">'+proxHTML+livres+'</div>'
+    +'</div>';
+}
+if(!window.__admCmeIniciado){
+  window.__admCmeIniciado=true;
+  document.addEventListener('click',function(e){
+    var b=e.target&&e.target.closest&&e.target.closest('#adm-cme-atualizar');if(!b)return;
+    admCmeData=null;admCmeErr='';admCmeLoading=false;
+    var el=document.getElementById('adm-cme-body');if(el)el.innerHTML='<div class="empty">Apurando…</div>';
+    renderAdmCme();
+  });
 }
 function renderAdmSec(sec){
   if(sec==='stories'&&!isQotdOwner())sec='pendencias'; // o gerador da Questão do Dia é só do dono; os demais caem nas Pendências
@@ -25858,7 +25995,7 @@ function renderAdmSec(sec){
   if(sec==='avisos'){admCongrAbriu();m.innerHTML=admAvisosAlunosHTML();bindAdmAvisosAlunos();bindAdmCongr();bindAdmSec(sec);if(!admCongr.carregando&&(Date.now()-admCongr.at)>60000)carregaCongressosAdmin();return;}
   if(sec==='parcerias'){m.innerHTML=admParceriasHTML();bindAdmParcerias();if(!admParc.dados&&!admParc.carregando)carregaParcerias();bindAdmSec(sec);return;}
   if(sec==='cme'){
-    m.innerHTML='<div class="adm-ph"><h1>🎓 Enquete — Educação Médica Continuada</h1></div>'
+    m.innerHTML=admCabHTML('Gestão','Enquete da Educação Médica Continuada','<span class="adm-chip">Aparece no Dashboard dos assinantes Gold</span><button type="button" class="btn btn-outline btn-sm adm-btn-ic" id="adm-cme-atualizar">'+admIco('refresh')+'Atualizar</button>')
       +'<div class="adm-pc" id="adm-cme-body"><div class="empty">Apurando…</div></div>';
     renderAdmCme();bindAdmSec(sec);return;
   }
@@ -25884,7 +26021,7 @@ function renderAdmSec(sec){
     // abre esta tela para ver a LISTA; dois blocos de alerta antes do titulo
     // empurravam a lista para baixo da dobra. Embrulhados em `.adm-pc` para
     // alinhar com a tabela — soltos, ficavam encostados na borda.
-    var riscoAoFim=function(){return '<div class="adm-pc">'+admRiscoHTML()+'<div id="adm-aparelhos">'+admAparelhosHTML()+'</div></div>'+admContaRevisaoHTML();};
+    var riscoAoFim=function(){return '<div class="adm-pc" id="adm-acomp">'+admAcompanharHTML()+'</div>';};
     m.innerHTML=admEstudantesHTML()+riscoAoFim();loadAdmEstudantes();
     carregaAdmAparelhos(admAparelhosRedesenha,true); // possível conta compartilhada (18/11/2026)
     carregaAdmRisco(function(){
@@ -26054,8 +26191,21 @@ function admEstCicloTag(c){
   if(c==='mensal')return '<span class="tag" style="background:var(--s2);color:var(--t2);margin-left:.3rem;font-size:.62rem">mensal</span>';
   return '';
 }
+var admEstFiltro='todos',admEstPag=0,admEstVer='',admRevisaoAberta=false,admEstUltBusca='';
+var ADM_EST_POR=25;
+// ESTUDANTES NO FORMATO NOVO (30/11/2026). Busca e "Atualizar" no topo; números com ícone; abas que filtram a
+// lista (todos, assinantes, degustação, sem 1º acesso, cortesia), 25 por página, nome e e-mail na mesma coluna,
+// "último acesso" em palavras. Os alertas (pagantes sem uso, sumidos, conta compartilhada) seguem NO FIM, como o
+// professor pediu em 24/08 ("ele abre esta tela para ver a LISTA"), agora em três cartões lado a lado.
+function admEstGrupos(list){
+  var g={todos:list,assin:[],deg:[],sem:[],cort:[]};
+  list.forEach(function(e){var p=e&&e.plano;if(p==='Gold'||p==='Standard')g.assin.push(e);else if(p==='Cortesia')g.cort.push(e);else g.deg.push(e);if(!(e&&e.last_sign_in_at))g.sem.push(e);});
+  return g;
+}
 function admEstudantesHTML(){
-  var head='<div class="adm-ph" style="display:flex;align-items:flex-start;justify-content:space-between;gap:.6rem;flex-wrap:wrap"><div><h1>Estudantes</h1></div><div style="display:flex;gap:.5rem;align-items:center"><input type="search" id="adm-est-search" placeholder="Buscar por nome ou e-mail…" style="width:220px" value="'+esc(admEstSearch)+'"><button class="btn btn-outline" id="adm-est-reload" style="padding:.5rem .75rem" title="Atualizar lista">↻</button></div></div><div class="adm-pc">';
+  var acoes='<label class="adm-busca">'+admIco('search')+'<input type="search" id="adm-est-search" placeholder="Buscar por nome ou e-mail" aria-label="Buscar aluno por nome ou e-mail" value="'+esc(admEstSearch)+'"></label>'
+    +'<button class="btn btn-outline btn-sm adm-btn-ic" id="adm-est-reload" title="Atualizar lista">'+admIco('refresh')+'Atualizar</button>';
+  var head=admCabHTML('Gestão','Estudantes',acoes)+'<div class="adm-pc">';
   if(admEstErr){
     return head+'<div class="card" style="text-align:center;padding:1.6rem"><div style="font-size:1.6rem">⚠️</div><div style="font-weight:700;color:var(--tx);margin:.3rem 0">Não foi possível carregar os alunos</div><p style="font-size:.82rem;color:var(--t2)">'+esc(admEstErr)+'</p><button class="btn btn-outline" id="adm-est-retry" style="margin-top:.6rem">Tentar de novo</button></div></div>';
   }
@@ -26063,44 +26213,98 @@ function admEstudantesHTML(){
     return head+'<div class="card" style="padding:1.6rem;text-align:center">'+ldHTML('Carregando alunos cadastrados…')+'</div></div>';
   }
   var d=admEstData,n=function(v){return Number(v||0);};
+  var semAc=Math.max(0,n(d.total)-n(d.ativos));
+  // "Assinantes" = quem PAGOU; cortesia (provider='manual') aparece à parte. Ciclo (anual x mensal) vem do `tipo`
+  // gravado pelo checkout — ver a RPC.
+  var subAss=[];
+  if(n(d.anuais)||n(d.mensais))subAss.push(n(d.anuais)+' anual'+(n(d.anuais)===1?'':'s')+' · '+n(d.mensais)+' mensal'+(n(d.mensais)===1?'':'is'));
+  if(n(d.cortesias))subAss.push('+'+n(d.cortesias)+' cortesia'+(n(d.cortesias)>1?'s':''));
   return head
-    +'<div style="display:flex;align-items:center;gap:.5rem;margin-bottom:1rem;flex-wrap:wrap"><span class="tag tag-blue">Dados reais</span><span style="font-size:.7rem;color:var(--t3)">Alunos cadastrados na plataforma — exclui professores e contas de teste</span></div>'
-    +'<div class="g2" style="grid-template-columns:repeat(4,1fr);margin-bottom:1rem">'
-      +'<div class="adm-bigstat"><div class="adm-bigstat-n" style="color:var(--tx)">'+n(d.total)+'</div><div class="adm-bigstat-l">Total</div></div>'
-      +'<div class="adm-bigstat"><div class="adm-bigstat-n" style="color:var(--grn)">'+n(d.ativos)+'</div><div class="adm-bigstat-l">Ativos</div></div>'
-      // "Assinantes" = quem PAGOU. Cortesia liberada à mão pelo professor
-      // (provider='manual') aparece separada — contá-la aqui inflaria o número
-      // e poluiria qualquer métrica de retenção construída em cima dele.
-      +'<div class="adm-bigstat"><div class="adm-bigstat-n" style="color:var(--gold)">'+n(d.pagos)+'</div><div class="adm-bigstat-l">Assinantes'
-        // Ciclo de cobrança (anual x mensal) vem do `tipo` gravado pelo checkout — ver a RPC.
-        +((n(d.anuais)||n(d.mensais))?'<div style="font-size:.63rem;color:var(--t3);margin-top:.15rem">'+n(d.anuais)+' anual'+(n(d.anuais)===1?'':'s')+' · '+n(d.mensais)+' mensal'+(n(d.mensais)===1?'':'is')+'</div>':'')
-        +(n(d.cortesias)?'<div style="font-size:.63rem;color:var(--t3);margin-top:.15rem">+'+n(d.cortesias)+' cortesia'+(n(d.cortesias)>1?'s':'')+'</div>':'')
-      +'</div></div>'
-      +'<div class="adm-bigstat"><div class="adm-bigstat-n" style="color:var(--blue)">'+n(d.este_mes)+'</div><div class="adm-bigstat-l">Este mês</div></div>'
+    +'<div class="adm-kpis">'
+      +admKpiHTML(n(d.total),'Alunos cadastrados','var(--blue)','sem professores e contas de teste','users')
+      +admKpiHTML(n(d.ativos),'Já entraram','var(--grn)',semAc?(semAc+' ainda sem o 1º acesso'):'','check')
+      +admKpiHTML(n(d.pagos),'Assinantes','var(--gold)',subAss.join(' · '),'card')
+      +admKpiHTML(n(d.este_mes),'Novos este mês','var(--pur)','','up')
     +'</div>'
-    +'<div class="adm-table adm-table-scroll">'
-      +'<div class="adm-table-head"><span style="flex:2.2">Estudante</span><span style="flex:2.5">E-mail</span><span style="flex:1.2">Plano</span><span style="flex:1.1">Cadastro</span><span style="flex:1.2">Último acesso</span><span style="flex:1.1">Status</span></div>'
-      +'<div id="adm-est-rows">'+admEstRowsHTML(admEstSearch)+'</div>'
-    +'</div>'
+    +'<div class="card adm-est-tab" id="adm-est-rows">'+admEstRowsHTML(admEstSearch)+'</div>'
   +'</div>';
 }
 function admEstRowsHTML(filtro){
-  var list=(admEstData&&Array.isArray(admEstData.students))?admEstData.students:[];
+  var all=(admEstData&&Array.isArray(admEstData.students))?admEstData.students:[];
   filtro=(filtro||'').trim().toLowerCase();
-  if(filtro)list=list.filter(function(e){return((e.name||'')+' '+(e.email||'')).toLowerCase().indexOf(filtro)>=0;});
-  if(!list.length)return '<div class="empty">Nenhum estudante encontrado.</div>';
-  return list.map(function(e){
+  if(filtro!==admEstUltBusca){admEstUltBusca=filtro;admEstPag=0;}
+  var base=filtro?all.filter(function(e){return((e.name||'')+' '+(e.email||'')).toLowerCase().indexOf(filtro)>=0;}):all;
+  var g=admEstGrupos(base);
+  if(!g[admEstFiltro])admEstFiltro='todos';
+  var abas=[['todos','Todos'],['assin','Assinantes'],['deg','Degustação'],['sem','Sem 1º acesso'],['cort','Cortesia']].filter(function(a){return a[0]==='todos'||a[0]===admEstFiltro||g[a[0]].length;});
+  var seg='<div class="adm-seg" role="tablist" aria-label="Filtrar alunos">'+abas.map(function(a){return '<button type="button" class="adm-seg-it'+(admEstFiltro===a[0]?' on':'')+'" data-adm-est-f="'+a[0]+'" role="tab" aria-selected="'+(admEstFiltro===a[0]?'true':'false')+'">'+a[1]+' <i>'+g[a[0]].length+'</i></button>';}).join('')+'</div>';
+  var list=g[admEstFiltro];
+  var pags=Math.max(1,Math.ceil(list.length/ADM_EST_POR));
+  if(admEstPag>=pags)admEstPag=pags-1;if(admEstPag<0)admEstPag=0;
+  var ini=admEstPag*ADM_EST_POR,pg=list.slice(ini,ini+ADM_EST_POR);
+  var linhas=pg.map(function(e){
     var nome=e.name||((e.email||'?').split('@')[0]);
     var ativo=!!e.last_sign_in_at;
-    return '<div class="adm-table-row">'
-      +'<span style="flex:2.2;display:flex;align-items:center;gap:.6rem"><span class="tb-avatar" style="background:var(--navy)">'+esc(nome.charAt(0).toUpperCase())+'</span><span style="font-size:.82rem;font-weight:600">'+esc(nome)+'</span></span>'
-      +'<span style="flex:2.5;font-size:.78rem;color:var(--t2)">'+esc(e.email||'')+'</span>'
-      +'<span style="flex:1.2">'+admEstPlanoTag(e.plano)+admEstCicloTag(e.ciclo)+'</span>'
-      +'<span style="flex:1.1;font-size:.76rem;color:var(--t2)">'+admEstFmtDate(e.created_at)+'</span>'
-      +'<span style="flex:1.2;font-size:.76rem;color:var(--t2)">'+(ativo?admEstFmtDate(e.last_sign_in_at):'Nunca')+'</span>'
-      +'<span style="flex:1.1"><span class="tag '+(ativo?'tag-grn':'tag-red')+'">'+(ativo?'Ativo':'Sem 1º acesso')+'</span></span>'
-    +'</div>';
+    return '<tr>'
+      +'<td><div class="adm-est-quem"><span class="tb-avatar" style="background:var(--navy)">'+esc(nome.charAt(0).toUpperCase())+'</span><div style="min-width:0"><b>'+esc(nome)+'</b><small>'+esc(e.email||'')+'</small></div></div></td>'
+      +'<td class="adm-est-plano">'+admEstPlanoTag(e.plano)+admEstCicloTag(e.ciclo)+'</td>'
+      +'<td class="adm-est-data">'+admEstFmtDate(e.created_at)+'</td>'
+      +'<td class="adm-est-data">'+(ativo?esc(admQuandoTxt(e.last_sign_in_at)||admEstFmtDate(e.last_sign_in_at)):'Nunca')+'</td>'
+      +'<td><span class="adm-chip '+(ativo?'adm-chip-grn':'adm-chip-red')+'">'+(ativo?'Ativo':'Sem 1º acesso')+'</span></td>'
+    +'</tr>';
   }).join('');
+  return '<div class="adm-est-barra">'+seg+'<span class="adm-mini">'+(filtro?list.length+' encontrado'+(list.length===1?'':'s')+' para “'+esc(filtro)+'”':'')+'</span></div>'
+    +(pg.length?('<div class="adm-bq-rolo"><table class="adm-tbl adm-est-tbl"><thead><tr><th>Estudante</th><th>Plano</th><th>Cadastro</th><th>Último acesso</th><th>Situação</th></tr></thead><tbody>'+linhas+'</tbody></table></div>')
+      :'<div class="empty" style="padding:1.2rem">Nenhum estudante encontrado.</div>')
+    +(pags>1?'<div class="adm-bq-pag"><span class="adm-mini">'+(ini+1)+'–'+(ini+pg.length)+' de '+list.length+' · '+ADM_EST_POR+' por página</span><div style="display:flex;gap:.4rem"><button type="button" class="btn btn-outline btn-sm adm-btn-ic" data-adm-est-pag="-1"'+(admEstPag?'':' disabled')+' aria-label="Página anterior">'+admIco('chevl')+'</button><button type="button" class="btn btn-outline btn-sm adm-btn-ic" data-adm-est-pag="1"'+(admEstPag<pags-1?'':' disabled')+' aria-label="Próxima página">'+admIco('chev')+'</button></div></div>':'');
+}
+// "Para acompanhar": os três alertas lado a lado; "Ver nomes" abre a lista completa logo abaixo (o mesmo bloco
+// de antes: pagantes sem uso e sumidos com nome e e-mail; aparelhos com "Liberar trocas" e "Desconectar").
+function admEstCardHTML(k,ico,cor,tit,sub,grande,linhas,botao){
+  var on=admEstVer===k;
+  return '<div class="card adm-agir-card'+(on?' on':'')+'" style="--kc:'+cor+'">'
+    +'<div class="adm-agir-h"><span class="adm-kpi-ic">'+admIco(ico)+'</span><div class="adm-agir-tt"><div class="adm-agir-t">'+tit+'</div><div class="adm-agir-s">'+sub+'</div></div><span class="adm-agir-n">'+grande+'</span></div>'
+    +linhas.map(function(l){return '<div class="adm-agir-l"><span>'+l[0]+'</span><b>'+l[1]+'</b></div>';}).join('')
+    +'<span class="adm-agir-esp"></span><button type="button" class="btn btn-outline btn-sm adm-agir-btn" data-adm-est-ver="'+k+'" aria-expanded="'+(on?'true':'false')+'">'+(on?'Fechar':botao)+'</button></div>';
+}
+function admAcompanharHTML(){
+  var r=admRiscoData||{},carR=!admRiscoData&&!admRiscoErr,carA=!admAparData&&!admAparErr;
+  var sem=Array.isArray(r.sem_uso_nenhum)?r.sem_uso_nenhum:[],cedo=Array.isArray(r.parou_cedo)?r.parou_cedo:[];
+  var v=function(x,car,err){return err?'—':(car?'…':x);};
+  var nunca=sem.filter(function(p){return p&&p.nunca_logou;}).length;
+  var um=cedo.filter(function(p){return Number(p&&p.dias_estudados||0)<=1;}).length;
+  var ap=Array.isArray(admAparData)?admAparData:[];
+  var tela=ap.filter(function(c){return (+c.prints_30d||0)+(+c.gravacoes_30d||0)>0;}).length;
+  var det='';
+  if(admEstVer==='sem'||admEstVer==='cedo'){admRiscoAberto[admEstVer]=true;det=admRiscoHTML();}
+  else if(admEstVer==='apar')det='<div id="adm-aparelhos">'+admAparelhosHTML()+'</div>';
+  return '<div class="adm-sect">Para acompanhar</div>'
+    +'<div class="adm-agir">'
+      +admEstCardHTML('sem','ux','var(--red)','Pagantes que nunca estudaram',admRiscoData?('de '+Number(r.total_pagantes||0)+' pagantes'):'pagantes',v(sem.length,carR,admRiscoErr),[['Nunca entraram',v(nunca,carR,admRiscoErr)],['Entraram e não estudaram',v(sem.length-nunca,carR,admRiscoErr)]],'Ver nomes')
+      +admEstCardHTML('cedo','clock','var(--gold)','Estudaram uma vez e sumiram','pagantes',v(cedo.length,carR,admRiscoErr),[['1 dia de estudo',v(um,carR,admRiscoErr)],['2 dias ou mais',v(cedo.length-um,carR,admRiscoErr)]],'Ver nomes')
+      +admEstCardHTML('apar','shield','var(--blue)','Possível conta compartilhada','últimos 30 dias',v(ap.length,carA,admAparErr),[['Contas com sinal',v(ap.length,carA,admAparErr)],['Com print ou gravação de tela',v(tela,carA,admAparErr)]],'Ver contas')
+    +'</div>'
+    +(det?'<div class="adm-agir-det">'+det+'</div>':'')
+    +'<div class="card adm-est-rev"><div class="adm-est-rev-h"><span class="adm-kpi-ic" style="--kc:var(--t2)">'+admIco('phone')+'</span><div style="flex:1;min-width:0"><div class="adm-agir-t">Conta de revisão das lojas</div><div class="adm-agir-s">Google Play e App Store · senha nova e teste da chave da Apple</div></div>'
+      +'<button type="button" class="btn btn-outline btn-sm" data-adm-est-rev aria-expanded="'+(admRevisaoAberta?'true':'false')+'">'+(admRevisaoAberta?'Fechar':'Abrir')+'</button></div>'
+      +(admRevisaoAberta?'<div class="adm-est-rev-c">'+admContaRevisaoHTML()+'</div>':'')+'</div>';
+}
+function admEstAcompRedesenha(){
+  if(admCurrentSec!=='estudantes')return;
+  var box=document.getElementById('adm-acomp');if(box)box.innerHTML=admAcompanharHTML();
+}
+if(!window.__admEstIniciado){
+  window.__admEstIniciado=true;
+  document.addEventListener('click',function(e){
+    var t=e.target&&e.target.closest?e.target:null;if(!t)return;
+    var f=t.closest('[data-adm-est-f]');
+    if(f){admEstFiltro=f.getAttribute('data-adm-est-f');admEstPag=0;var w=document.getElementById('adm-est-rows');if(w)w.innerHTML=admEstRowsHTML(admEstSearch);return;}
+    var pg=t.closest('[data-adm-est-pag]');
+    if(pg){admEstPag+=Number(pg.getAttribute('data-adm-est-pag'))||0;var w2=document.getElementById('adm-est-rows');if(w2){w2.innerHTML=admEstRowsHTML(admEstSearch);try{w2.scrollIntoView({block:'start',behavior:'smooth'});}catch(er){}}return;}
+    var ver=t.closest('[data-adm-est-ver]');
+    if(ver){var k=ver.getAttribute('data-adm-est-ver');admEstVer=admEstVer===k?'':k;admEstAcompRedesenha();return;}
+    if(t.closest('[data-adm-est-rev]')){admRevisaoAberta=!admRevisaoAberta;admEstAcompRedesenha();}
+  });
 }
 
 // ---------- PERFIL (editável) ----------
@@ -27557,7 +27761,7 @@ function admMuralSecHTML(){
     +'<div style="display:flex;gap:6px"><button class="btn btn-primary" id="btn-adm-addav">'+(admMuralEdit!==null?'💾 Salvar alterações':'+ Publicar no mural')+'</button><button class="btn btn-outline" id="btn-adm-av-cancel">Cancelar</button></div></div>'
   ):'';
 
-  return '<div class="adm-ph" style="display:flex;align-items:flex-start;justify-content:space-between;gap:.6rem;flex-wrap:wrap"><div><h1>Mural de artigos</h1></div><div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-outline" id="btn-adm-radar" style="padding:.55rem 1rem">🔄 Atualizar radar agora</button><button class="btn btn-primary" id="btn-adm-newav" style="padding:.55rem 1.1rem">+ Novo aviso</button></div></div>'
+  return admCabHTML('Comunicação','Mural de artigos','<button class="btn btn-outline btn-sm adm-btn-ic" id="btn-adm-radar">'+admIco('refresh')+'Atualizar radar agora</button><button class="btn btn-primary btn-sm adm-btn-ic" id="btn-adm-newav">'+admIco('plus')+'Novo aviso</button>')
   +'<div class="adm-pc">'
   +formHTML
   // cards em grade
@@ -28075,7 +28279,7 @@ function bindAdmAvisosAlunos(){
   });});
 }
 function admConteudoHTML(){
-  var SUB=['Diabetes','Obesidade','Tireoide','Adrenal','Neuroendocrinologia','Osteometabolismo','Endocrinologia Pediátrica','Endocrinologia Esportiva','Endocrinologia Masculina','Endocrinologia Feminina','Transgeneridade'];
+  var SUB=['Diabetes','Obesidade','Tireoide','Adrenal','Neuroendocrinologia','Osteometabolismo','Dislipidemia','Endocrinologia Pediátrica','Endocrinologia Esportiva','Endocrinologia Masculina','Endocrinologia Feminina','Transgeneridade'];
   var cont={};podcasts.forEach(function(p){if(p.area)cont[p.area]=(cont[p.area]||0)+1;});
   var lista=admPodFiltro?podcasts.filter(function(p){return p.area===admPodFiltro;}):podcasts;
 
@@ -28091,34 +28295,86 @@ function admConteudoHTML(){
     +'<div class="upload-status" id="adm-pod-rss-status"></div>'
     +'<button class="btn btn-primary" id="btn-adm-rss-import">🔄 Atualizar episódios (RSS)</button></div>';
 
-  var ouvirHTML='<div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.9rem">'
-    +'<span style="font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--t3)">Filtrar por subespecialidade:</span>'
-    +'<select id="adm-pod-filtersel" style="width:auto;min-width:230px"><option value="">Todas as subespecialidades ('+podcasts.length+')</option>'+SUB.map(function(s){return '<option value="'+esc(s)+'"'+(admPodFiltro===s?' selected':'')+'>'+esc(s)+' ('+(cont[s]||0)+')</option>';}).join('')+'</select>'
-    +(admPodFiltro?'<button class="btn btn-ghost btn-sm" id="adm-pod-clearfilter">✕ Limpar</button>':'')
-    +'<button class="btn btn-outline btn-sm" id="btn-adm-pod-recat" style="margin-left:auto">🏷️ Categorizar automaticamente</button>'
-  +'</div>'
-  +'<div id="adm-pod-list">'+(lista.length?lista.map(function(p){
-    var i=podcasts.indexOf(p),dt=podDataStr(p);
-    var meta=p.asset?'<div class="asset-meta">Supabase Storage: '+esc(p.asset.name||'audio')+' · '+formatBytes(p.asset.size)+'</div>':'';
-    var sel='<select class="pod-cat-sel" data-adm-pod-cat="'+i+'" title="Editar subespecialidade" aria-label="Subespecialidade"><option value="">— sem categoria —</option>'+SUB.map(function(s){return '<option value="'+esc(s)+'"'+(p.area===s?' selected':'')+'>'+esc(s)+'</option>';}).join('')+((p.area&&SUB.indexOf(p.area)<0)?'<option value="'+esc(p.area)+'" selected>'+esc(p.area)+'</option>':'')+'</select>';
-    return '<div class="card pod-adm">'
-      +'<div class="pod-adm-topo"><span class="pod-adm-ico" aria-hidden="true">🎧</span><div><div class="pod-adm-tit">'+esc(p.title)+'</div>'+(dt?'<div class="pod-adm-data">📅 '+esc(dt)+'</div>':'')+'</div></div>'
-      +podDescCompletoHTML(p.desc)
-      +meta+podcastPlayerHTML(p)
-      +'<div class="pod-adm-rodape">'+sel+'<button class="btn btn-outline btn-sm pod-adm-del" data-adm-delpod="'+i+'">🗑 Excluir</button></div>'
+  // PODCASTS NO FORMATO NOVO (30/11/2026; professor: "Melhorar layout, deixar mais bonito, moderno e funcional").
+  // Números no topo; busca por título ou número, subespecialidade, "só os sem subespecialidade" e "Categorizar
+  // automaticamente" numa linha; lista enxuta de 25 por página: ▶ abre o episódio na própria linha (descrição,
+  // referências e player, que só é montado nessa hora), a subespecialidade muda ali mesmo e a lixeira exclui.
+  var semSub=podcasts.filter(function(p){return !p.area;}).length;
+  var maisArea='',maisN=0;Object.keys(cont).forEach(function(k){if(cont[k]>maisN){maisN=cont[k];maisArea=k;}});
+  var ult=podcasts.reduce(function(m,p){return (+p.at||0)>(+m.at||0)?p:m;},podcasts[0]||{});
+  var ultNum=(String(ult.title||'').match(/^\s*(FD\s*\d+)/i)||[])[1];
+  var busca=String(admPodBusca||'').trim().toLowerCase();
+  if(admPodSemSub)lista=lista.filter(function(p){return !p.area;});
+  if(busca)lista=lista.filter(function(p){return String(p.title||'').toLowerCase().replace(/\s+/g,' ').indexOf(busca.replace(/\s+/g,' '))>=0;});
+  var POR=25,pags=Math.max(1,Math.ceil(lista.length/POR));
+  if(admPodPag>=pags)admPodPag=pags-1;if(admPodPag<0)admPodPag=0;
+  var ini=admPodPag*POR,pg=lista.slice(ini,ini+POR);
+  var nums='<div class="adm-kpis">'
+    +admKpiHTML(podcasts.length,'Episódios','var(--blue)','','head')
+    +admKpiHTML(semSub,'Sem subespecialidade','var(--gold)',semSub?'o aluno não os acha pelo filtro':'todos classificados','tag')
+    +admKpiHTML(ultNum?ultNum.toUpperCase():(podDataStr(ult)||'—'),'Último episódio','var(--grn)',podDataStr(ult),'play')
+    +admKpiHTML(maisN,maisArea?('em '+esc(rotuloSubesp(maisArea))+', a que mais tem'):'por subespecialidade','var(--pur)','','target')
     +'</div>';
-  }).join(''):'<div class="empty">Nenhum podcast '+(admPodFiltro?'nesta subespecialidade':'cadastrado ainda')+'.</div>')+'</div>';
-
-  return '<div class="adm-ph"><h1>Podcasts</h1></div>'
-  +'<div class="adm-pc">'
-  +'<div class="pill-tab-row">'
-    +'<button class="pill-tab'+(admPodSubtab==='ouvir'?' on':'')+'" data-podsub="ouvir">🎧 Ouvir podcasts</button>'
-    +'<button class="pill-tab'+(admPodSubtab==='adicionar'?' on':'')+'" data-podsub="adicionar">⬆️ Adicionar podcast</button>'
-  +'</div>'
-  +(admPodSubtab==='adicionar'?formHTML:ouvirHTML)
-  +'</div>';
+  var barra='<div class="card adm-pod-filtros">'
+    +'<label class="adm-busca adm-busca-larga">'+admIco('search')+'<input type="search" id="adm-pod-busca" placeholder="Buscar por título ou número (ex.: FD 111)" aria-label="Buscar episódio" value="'+esc(admPodBusca||'')+'"></label>'
+    +'<select id="adm-pod-filtersel" aria-label="Subespecialidade"><option value="">Subespecialidade: todas ('+podcasts.length+')</option>'+SUB.map(function(s){return '<option value="'+esc(s)+'"'+(admPodFiltro===s?' selected':'')+'>'+esc(rotuloSubesp(s))+' ('+(cont[s]||0)+')</option>';}).join('')+'</select>'
+    +(semSub?'<button type="button" class="adm-chip adm-chip-gold adm-pod-semsub'+(admPodSemSub?' on':'')+'" data-adm-pod-semsub aria-pressed="'+(admPodSemSub?'true':'false')+'">Só os sem subespecialidade · '+semSub+'</button>':'')
+    +(admPodFiltro?'<button class="btn btn-ghost btn-sm" id="adm-pod-clearfilter">Limpar</button>':'')
+    +'<button class="btn btn-outline btn-sm adm-btn-ic" id="btn-adm-pod-recat" style="margin-left:auto">'+admIco('tag')+'Categorizar automaticamente</button>'
+    +'</div>';
+  var linhas=pg.map(function(p){
+    var i=podcasts.indexOf(p),dt=podDataStr(p),pt=podDescPartes(p.desc);
+    var sel='<select class="pod-cat-sel'+(p.area?'':' vazio')+'" data-adm-pod-cat="'+i+'" title="Editar subespecialidade" aria-label="Subespecialidade"><option value="">Sem subespecialidade</option>'+SUB.map(function(s){return '<option value="'+esc(s)+'"'+(p.area===s?' selected':'')+'>'+esc(rotuloSubesp(s))+'</option>';}).join('')+((p.area&&SUB.indexOf(p.area)<0)?'<option value="'+esc(p.area)+'" selected>'+esc(rotuloSubesp(p.area))+'</option>':'')+'</select>';
+    var meta=p.asset?'<div class="asset-meta">Supabase Storage: '+esc(p.asset.name||'audio')+' · '+formatBytes(p.asset.size)+'</div>':'';
+    return '<tr class="adm-pod-tr" data-adm-pod-i="'+i+'">'
+      +'<td class="adm-pod-play"><button type="button" class="adm-pod-btn" data-adm-pod-abre="'+i+'" aria-expanded="false" aria-label="Abrir o episódio">'+admIco('tri')+'</button></td>'
+      +'<td class="adm-pod-ep"><div class="adm-pod-tit">'+podTituloHTML(p.title)+'</div>'
+        +(pt.texto.length?'<div class="adm-pod-res">'+esc(pt.texto[0])+'</div>':'')
+        +'<div class="adm-pod-det" hidden>'+podDescCompletoHTML(p.desc)+meta+'<div class="adm-pod-player"></div></div></td>'
+      +'<td class="adm-pod-data">'+esc(dt)+'</td>'
+      +'<td class="adm-pod-sub">'+sel+'</td>'
+      +'<td class="adm-pod-acao"><button type="button" class="adm-pod-del" data-adm-delpod="'+i+'" title="Excluir episódio" aria-label="Excluir episódio">'+admIco('trash')+'</button></td>'
+    +'</tr>';
+  }).join('');
+  var tabela='<div class="card adm-bq-tab" id="adm-pod-list">'
+    +(pg.length?('<div class="adm-bq-rolo"><table class="adm-tbl adm-pod-tbl"><thead><tr><th></th><th>Episódio</th><th>Data</th><th>Subespecialidade</th><th></th></tr></thead><tbody>'+linhas+'</tbody></table></div>')
+      :'<div class="empty" style="padding:1.2rem">Nenhum podcast '+(busca?'com “'+esc(admPodBusca)+'”':(admPodSemSub?'sem subespecialidade':(admPodFiltro?'nesta subespecialidade':'cadastrado ainda')))+'.</div>')
+    +'<div class="adm-bq-pag"><span class="adm-mini">'+(lista.length?(ini+1)+'–'+(ini+pg.length)+' de '+lista.length:'0')+' · '+POR+' por página · ▶ abre o episódio aqui mesmo</span>'
+      +(pags>1?'<div style="display:flex;gap:.4rem"><button type="button" class="btn btn-outline btn-sm adm-btn-ic" data-adm-pod-pag="-1"'+(admPodPag?'':' disabled')+' aria-label="Página anterior">'+admIco('chevl')+'</button><button type="button" class="btn btn-outline btn-sm adm-btn-ic" data-adm-pod-pag="1"'+(admPodPag<pags-1?'':' disabled')+' aria-label="Próxima página">'+admIco('chev')+'</button></div>':'')
+    +'</div></div>';
+  var noLista=admPodSubtab!=='adicionar';
+  var cab=noLista
+    ?admCabHTML('Conteúdo','Podcasts','<button type="button" class="btn btn-outline btn-sm adm-btn-ic" data-podsub="adicionar">'+admIco('rss')+'Buscar episódios novos (RSS)</button><button type="button" class="btn btn-primary btn-sm adm-btn-ic" data-podsub="adicionar">'+admIco('plus')+'Adicionar podcast</button>')
+    :admCabHTML('<button type="button" data-podsub="ouvir">Podcasts</button>'+admIco('chev')+'<b>Adicionar</b>','Adicionar podcast','<button type="button" class="btn btn-outline btn-sm adm-btn-ic" data-podsub="ouvir">'+admIco('chevl')+'Voltar à lista</button>');
+  return cab+'<div class="adm-pc">'+(noLista?(nums+barra+tabela):formHTML)+'</div>';
 }
-
+// Lista de podcasts do professor: busca, "só os sem subespecialidade", páginas e ▶ que abre o episódio na linha.
+var admPodBusca='',admPodSemSub=false,admPodPag=0;
+if(!window.__admPodIniciado){
+  window.__admPodIniciado=true;
+  document.addEventListener('click',function(e){
+    var t=e.target&&e.target.closest?e.target:null;if(!t||admCurrentSec!=='conteudo')return;
+    var ab=t.closest('[data-adm-pod-abre]');
+    if(ab){
+      var tr=ab.closest('tr'),det=tr&&tr.querySelector('.adm-pod-det');if(!det)return;
+      var abre=det.hidden;det.hidden=!abre;tr.classList.toggle('aberto',abre);ab.setAttribute('aria-expanded',abre?'true':'false');
+      ab.innerHTML=admIco(abre?'pause':'tri');
+      var pl=det.querySelector('.adm-pod-player'),p=podcasts[parseInt(ab.getAttribute('data-adm-pod-abre'))];
+      if(abre&&pl&&!pl.innerHTML&&p){pl.innerHTML=podcastPlayerHTML(p);var au=pl.querySelector('audio');if(au)try{var pr=au.play();if(pr&&pr.catch)pr.catch(function(){});}catch(er){}}
+      if(!abre&&pl){var au2=pl.querySelector('audio');if(au2)try{au2.pause();}catch(er){}}
+      return;
+    }
+    var pg=t.closest('[data-adm-pod-pag]');
+    if(pg){admPodPag+=Number(pg.getAttribute('data-adm-pod-pag'))||0;renderAdmSec('conteudo');try{document.getElementById('adm-pod-list').scrollIntoView({block:'start',behavior:'smooth'});}catch(er){}return;}
+    if(t.closest('[data-adm-pod-semsub]')){admPodSemSub=!admPodSemSub;admPodPag=0;renderAdmSec('conteudo');}
+  });
+  document.addEventListener('input',function(e){
+    if(!e.target||e.target.id!=='adm-pod-busca')return;
+    admPodBusca=e.target.value;admPodPag=0;
+    var pos=e.target.selectionStart;renderAdmSec('conteudo');
+    var b=document.getElementById('adm-pod-busca');if(b){b.focus();try{b.setSelectionRange(pos,pos);}catch(er){}}
+  });
+}
 // ---------- CHAT ----------
 // Favoritos no painel do professor (pedido de 29/07). Reaproveita renderFavoritos
 // e favToggle inteiros: a estrela já é um listener em CAPTURA no document, então
@@ -28390,6 +28646,17 @@ function admSumidosCardHTML(){
 }
 // Ícones de traço do painel do professor (mesmo desenho do menu). admIco('nome') devolve o <svg>.
 var ADM_ICONES={
+  tag:'<path d="M3.5 12.5V4.5h8l9 9-8 8z"/><circle cx="8" cy="9" r="1.4"/>',
+  rss:'<path d="M5 19a1 1 0 1 0 0-.01M5 12a7 7 0 0 1 7 7M5 5a14 14 0 0 1 14 14"/>',
+  grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+  shield:'<path d="M12 3l7.5 3v5.5c0 4.5-3.2 8.2-7.5 9.5-4.3-1.3-7.5-5-7.5-9.5V6z"/><path d="M9 12l2 2 4-4"/>',
+  phone:'<rect x="7" y="3" width="10" height="18" rx="2.2"/><path d="M11 17.5h2"/>',
+  ux:'<circle cx="10" cy="8" r="3.3"/><path d="M4 20c.5-3.4 3-5.2 6-5.2 1.4 0 2.6.4 3.6 1.1M16 15l5 5M21 15l-5 5"/>',
+  tri:'<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>',
+  pause:'<path d="M9 6v12M15 6v12"/>',
+  head:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4" height="6" rx="1.5"/><rect x="16.5" y="14" width="4" height="6" rx="1.5"/>',
+  grad:'<path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4.5c3 2.2 8 2.2 11 0v-4.5M21.5 9.5v5"/>',
+  up:'<path d="M12 19V6M7 10.5L12 5.5l4.5 5"/>',
   users:'<circle cx="9" cy="8" r="3.3"/><path d="M3 20c.5-3.4 3-5.2 6-5.2s5.5 1.8 6 5.2"/><path d="M16 4.8a3.2 3.2 0 0 1 0 6.4M18 14.9c1.7.6 2.8 2.2 3 5.1"/>',
   book:'<path d="M12 6.8C10 5.3 7 4.8 3.8 5.2v13c3.2-.4 6.2.1 8.2 1.6 2-1.5 5-2 8.2-1.6v-13C17 4.8 14 5.3 12 6.8zM12 6.8v13"/>',
   timer:'<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9.5 3h5"/>',
@@ -28415,6 +28682,22 @@ var ADM_ICONES={
   map:'<circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="6" r="1.9"/><circle cx="19" cy="6" r="1.9"/><circle cx="5" cy="18" r="1.9"/><circle cx="19" cy="18" r="1.9"/><path d="M6.5 7.3l3.4 3M17.5 7.3l-3.4 3M6.5 16.7l3.4-3M17.5 16.7l-3.4-3"/>',
   play:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.2 9.2v5.6l4.6-2.8z"/>'
 };
+// Cabeçalho e número com ícone no formato novo, para as telas que ainda montavam os seus (30/11/2026; professor:
+// "Melhorar layout, deixar mais bonito, moderno e funcional", com prints de Estudantes, Enquete, Mural, Podcasts e
+// Mapas mentais).
+function admCabHTML(crumb,tit,acoes){return '<div class="adm-ph adm-ph2"><div><div class="adm-crumb">'+crumb+'</div><h1>'+tit+'</h1></div><div class="adm-ph-acts">'+(acoes||'')+'</div></div>';}
+function admKpiHTML(val,lbl,cor,sub,ico){
+  return '<div class="adm-bigstat adm-kpi" style="--kc:'+cor+'">'+(ico?'<span class="adm-kpi-ic">'+admIco(ico)+'</span>':'')
+    +'<div class="adm-bigstat-n">'+(typeof val==='number'?val.toLocaleString('pt-BR'):val)+'</div><div class="adm-bigstat-l">'+lbl
+    +(sub?'<div style="font-size:.63rem;color:var(--t3);margin-top:.15rem">'+sub+'</div>':'')+'</div></div>';
+}
+// "hoje", "ontem", "há 4 dias"; acima de 30 dias, a data.
+function admQuandoTxt(iso){
+  var t=Date.parse(iso||'');if(!isFinite(t))return '';
+  var a=new Date(),b=new Date(t);a.setHours(0,0,0,0);b.setHours(0,0,0,0);
+  var d=Math.round((a-b)/864e5);
+  return d<=0?'hoje':(d===1?'ontem':(d<=30?'há '+d+' dias':new Date(t).toLocaleDateString('pt-BR')));
+}
 function admIco(nome){var d=ADM_ICONES[nome];return d?'<svg class="adm-ic" viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>':'';}
 // "PARA AGIR HOJE" (29/11/2026): os três cartões que geram ação lado a lado, compactos. "Ver nomes" abre o cartão
 // completo (admVencidasCardHTML, admSumidosCardHTML, admConversionCardHTML) logo abaixo, em largura cheia, já com a
@@ -28816,8 +29099,45 @@ function admCursosHTML(){
   var verHTML;
   if(!admCursoFiltro){
     // Nível 0 — grade de cursos (somente os cursos).
+    var _cursosNums='';
     verHTML='<div style="font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);margin-bottom:.6rem">Escolha um curso para abrir</div>'
-      +'<div class="dir-sub-grid adm-cursos-grade">'+(Array.isArray(catalogoCursos)?catalogoCursos:[]).map(function(cc){var n=cont[cc.slug]||0;var nm=cc.nome||cursoNomeBySlug(cc.slug);return '<button class="dir-sub-btn" data-curso-btn="'+esc(cc.slug)+'">'+cursoCapaHTML(nm,cc.slug,cc.capa,0,false)+'<h3>'+esc(nm)+'</h3><div class="dsb-cnt">'+n+' aula'+(n===1?'':'s')+'</div></button>';}).join('')+'</div>';
+      // CURSOS NO FORMATO NOVO (30/11/2026; professor: "Melhorar layout, deixar mais bonito, moderno e funcional").
+      // Cada curso mostra pacote, se está ativo, aulas e módulos, e quantas aulas têm capítulos ("Nesta aula") e
+      // resumo; "Abrir aulas" entra no curso e "+ Aula" já abre o formulário com o curso escolhido. Curso sem aula
+      // vai para "Sem aulas ainda", com "Adicionar a 1ª aula".
+      +(function(){
+        var cat=Array.isArray(catalogoCursos)?catalogoCursos:[];
+        var info={};admCursos.forEach(function(c){if(!c||!c.curso)return;var o=info[c.curso]=info[c.curso]||{n:0,mods:{},caps:0,res:0};o.n++;o.mods[(c.modulo||'Geral').trim()||'Geral']=1;if(Array.isArray(c.caps)&&c.caps.length)o.caps++;if(String(c.resumo||'').trim())o.res++;});
+        var tierTxt=function(t){return t==='gold'?'<span class="adm-chip adm-chip-gold">Gold</span>':(t==='standard'?'<span class="adm-chip adm-chip-blue">Standard</span>':'<span class="adm-chip">À parte</span>');};
+        var barra=function(rot,x,n){var pc=n?Math.round(100*x/n):0,cor=x===n?'var(--grn)':(x?'var(--gold)':'var(--t3)');return '<div class="adm-curso-mini"><span>'+rot+'</span><span class="adm-barra-t"><span style="width:'+Math.max(pc,2)+'%;background:'+cor+'"></span></span><b>'+x+'/'+n+'</b></div>';};
+        var com=cat.filter(function(cc){return (cont[cc.slug]||0)>0;}),sem=cat.filter(function(cc){return !(cont[cc.slug]||0);});
+        var tot=0,tc=0,tr=0;Object.keys(info).forEach(function(k){tot+=info[k].n;tc+=info[k].caps;tr+=info[k].res;});
+        var nums='<div class="adm-kpis">'
+          +admKpiHTML(cat.length,'Cursos no catálogo','var(--blue)',com.length+' com aulas'+(sem.length?' · '+sem.length+' ainda sem aula':''),'grid')
+          +admKpiHTML(tot,'Videoaulas','var(--pur)','','play')
+          +admKpiHTML(tc,'Com capítulos “Nesta aula”','var(--grn)',com.map(function(cc){var o=info[cc.slug];return o&&o.caps?esc(cc.nome||cursoNomeBySlug(cc.slug))+' '+o.caps+'/'+o.n:'';}).filter(Boolean).join(' · '),'doc')
+          +admKpiHTML(tr,'Com resumo','var(--gold)','','book')
+          +'</div>';
+        var card=function(cc){
+          var nm=cc.nome||cursoNomeBySlug(cc.slug),o=info[cc.slug]||{n:0,mods:{},caps:0,res:0},nm2=Object.keys(o.mods).length;
+          return '<div class="card adm-curso-card">'
+            +'<button type="button" class="adm-curso-capa" data-curso-btn="'+esc(cc.slug)+'" aria-label="Abrir as aulas de '+esc(nm)+'">'+cursoCapaHTML(nm,cc.slug,cc.capa,0,false)+'</button>'
+            +'<div class="adm-curso-corpo"><div class="adm-curso-tit"><h3>'+esc(nm)+'</h3>'+(cc.ativo===false?'<span class="adm-chip adm-chip-red">Inativo</span>':'<span class="adm-chip adm-chip-grn">Ativo</span>')+'</div>'
+            +'<div class="adm-curso-meta">'+tierTxt(cc.tier)+'<span class="adm-mini">'+o.n+' aula'+(o.n===1?'':'s')+(nm2?' · '+nm2+' módulo'+(nm2===1?'':'s'):'')+'</span></div>'
+            +barra('Capítulos',o.caps,o.n)+barra('Resumo',o.res,o.n)
+            +'<div class="adm-curso-acoes"><button type="button" class="btn btn-outline btn-sm" data-curso-btn="'+esc(cc.slug)+'">Abrir aulas</button><button type="button" class="btn btn-outline btn-sm adm-btn-ic" data-adm-curso-add="'+esc(cc.slug)+'">'+admIco('plus')+'Aula</button></div>'
+            +'</div></div>';
+        };
+        var vazio=function(cc){
+          var nm=cc.nome||cursoNomeBySlug(cc.slug);
+          return '<div class="card adm-curso-card vazio"><div class="adm-curso-corpo"><div class="adm-curso-tit"><h3>'+esc(nm)+'</h3>'+tierTxt(cc.tier)+'</div><div class="adm-mini">Ainda sem aulas'+(cc.ativo===false?' · inativo':'')+'</div>'
+            +'<div class="adm-curso-acoes"><button type="button" class="btn btn-primary btn-sm adm-btn-ic" data-adm-curso-add="'+esc(cc.slug)+'">'+admIco('plus')+'Adicionar a 1ª aula</button></div></div></div>';
+        };
+        _cursosNums=nums;
+        return '<div class="adm-curso-grade">'+com.map(card).join('')+'</div>'
+          +(sem.length?'<div class="adm-sect" style="margin-top:1rem">Sem aulas ainda</div><div class="adm-curso-grade">'+sem.map(vazio).join('')+'</div>':'');
+      })();
+    verHTML=_cursosNums+verHTML; // números no topo, depois o rótulo e os cursos
   }else if(!admCursoMod){
     // Nível 1 — subespecialidades do curso (+ adicionar subespecialidade).
     var cnome=cursoNomeBySlug(admCursoFiltro);
@@ -28838,14 +29158,13 @@ function admCursosHTML(){
       +'<div class="g2" style="align-items:start">'+(cles.length?cles.map(admLessonCard).join(''):'<div class="empty" style="grid-column:1/-1">Nenhuma aula nesta subespecialidade. Clique em “+ Adicionar aula”.</div>')+'</div>';
   }
 
-  return '<div class="adm-ph"><h1>Cursos</h1></div>'
+  var _noVer=admCursoSubtab==='ver',_titC=_noVer?'Cursos':(admCursoSubtab==='importar'?(ed?'Editar aula':'Importar videoaula'):'Catálogo');
+  return admCabHTML(_noVer?'Conteúdo':('<button type="button" data-csub="ver">Cursos</button>'+admIco('chev')+'<b>'+_titC+'</b>'),_titC,
+      (_noVer?'':'<button type="button" class="btn btn-outline btn-sm adm-btn-ic" data-csub="ver">'+admIco('chevl')+'Ver cursos</button>')
+      +(admCursoSubtab!=='catalogo'?'<button type="button" class="btn btn-outline btn-sm adm-btn-ic" data-csub="catalogo">'+admIco('grid')+'Catálogo</button>':'')
+      +(admCursoSubtab!=='importar'?'<button type="button" class="btn btn-primary btn-sm adm-btn-ic" data-csub="importar">'+admIco('upload')+'Importar videoaula</button>':''))
     +'<div class="adm-pc" style="padding-bottom:0">'+admAoVivoHTML()+'</div>'
   +'<div class="adm-pc">'
-  +'<div class="pill-tab-row adm-curso-tabs">'
-    +'<button class="pill-tab'+(admCursoSubtab==='ver'?' on':'')+'" data-csub="ver">📺 Ver cursos</button>'
-    +'<button class="pill-tab'+(admCursoSubtab==='importar'?' on':'')+'" data-csub="importar">⬆️ Importar videoaula</button>'
-    +'<button class="pill-tab'+(admCursoSubtab==='catalogo'?' on':'')+'" data-csub="catalogo">🗂️ Catálogo</button>'
-  +'</div>'
   +(admCursoSubtab==='catalogo'?admCatalogoHTML():(admCursoSubtab==='importar'?formHTML:verHTML))
   +'<div style="font-size:.7rem;color:var(--t3);margin-top:.7rem">ℹ️ As videoaulas entram por link (o padrão é o <b>.m3u8 do Bunny</b>; YouTube e Vimeo também) e tocam direto da fonte — sem ocupar armazenamento. Em <b>Catálogo</b> ficam nome, capa, pacote e o interruptor <b>Ativo</b> de cada curso.</div>'
   +'</div>';
@@ -29221,6 +29540,7 @@ function bindAdmSec(sec){
     } // fim aba importar
     main.querySelectorAll('[data-adm-editcurso]').forEach(function(b){b.addEventListener('click',function(){admCursoEditIdx=parseInt(b.dataset.admEditcurso);admCursoSubtab='importar';renderAdmSec('cursos');});});
     main.querySelectorAll('[data-curso-btn]').forEach(function(b){b.addEventListener('click',function(){admCursoFiltro=b.dataset.cursoBtn||'';admCursoMod='';admCursoModAdd=false;renderAdmSec('cursos');});});
+    main.querySelectorAll('[data-adm-curso-add]').forEach(function(b){b.addEventListener('click',function(){admCursoFiltro=b.getAttribute('data-adm-curso-add')||'';admCursoMod='';admCursoModAdd=false;admCursoEditIdx=null;admCursoAddMod='';admCursoSubtab='importar';renderAdmSec('cursos');});});
     var acuBack=main.querySelector('[data-acurso-back]');if(acuBack)acuBack.addEventListener('click',function(){admCursoFiltro='';admCursoMod='';admCursoModAdd=false;renderAdmSec('cursos');});
     main.querySelectorAll('[data-acursomod]').forEach(function(b){b.addEventListener('click',function(){admCursoMod=b.dataset.acursomod;renderAdmSec('cursos');});});
     var acmBack=main.querySelector('[data-acursomod-back]');if(acmBack)acmBack.addEventListener('click',function(){admCursoMod='';renderAdmSec('cursos');});
@@ -29301,7 +29621,7 @@ function bindAdmSec(sec){
       notify(n?(n+' podcast(s) categorizado(s) automaticamente.'):'Nenhum podcast sem categoria para classificar.',n?'ok':'info');
     });
     var pFsel=document.getElementById('adm-pod-filtersel');
-    if(pFsel)pFsel.addEventListener('change',function(){admPodFiltro=pFsel.value;renderAdmSec('conteudo');});
+    if(pFsel)pFsel.addEventListener('change',function(){admPodFiltro=pFsel.value;admPodPag=0;renderAdmSec('conteudo');});
     var pClear=document.getElementById('adm-pod-clearfilter');
     if(pClear)pClear.addEventListener('click',function(){admPodFiltro='';renderAdmSec('conteudo');});
     main.querySelectorAll('[data-adm-delpod]').forEach(function(b){b.addEventListener('click',function(){var p=podcasts[parseInt(b.dataset.admDelpod)];if(!confirm('Excluir o podcast "'+((p&&p.title)||'')+'"? Esta ação não pode ser desfeita.'))return;podcasts.splice(parseInt(b.dataset.admDelpod),1);persistPodcasts();renderAdmSec('conteudo');});});
@@ -29846,7 +30166,7 @@ function bindAdmSec(sec){
             renderAdmSec('mural');
           });
         });
-      }).catch(function(e){notify('Erro: '+(e&&e.message||e),'err');var b=document.getElementById('btn-adm-radar');if(b){b.disabled=false;b.textContent='🔄 Atualizar radar agora';}});
+      }).catch(function(e){notify('Erro: '+(e&&e.message||e),'err');var b=document.getElementById('btn-adm-radar');if(b){b.disabled=false;b.innerHTML=admIco('refresh')+'Atualizar radar agora';}});
     });
     var bCancel=document.getElementById('btn-adm-av-cancel');
     if(bCancel)bCancel.addEventListener('click',function(){admMuralShowForm=false;admMuralEdit=null;renderAdmSec('mural');});
@@ -31813,7 +32133,7 @@ admMuralSecHTML=function(){
     +'<label class="adm-push-opt" style="display:flex;align-items:center;gap:.5rem;margin:.1rem 0 .8rem;font-size:.83rem;color:var(--t2);cursor:pointer"><input type="checkbox" id="adm-av-push"'+(admMuralEdit===null?' checked':'')+' style="width:16px;height:16px;flex-shrink:0"><span>📲 Notificar os alunos no celular (push)'+(admMuralEdit!==null?' — reenviar este aviso ao salvar':' ao publicar')+'. Breaking News notifica sozinha.</span></label>'
     +'<div style="display:flex;gap:6px"><button class="btn btn-primary" id="btn-adm-addav">'+(admMuralEdit!==null?'💾 Salvar alterações':'+ Publicar no mural')+'</button><button class="btn btn-outline" id="btn-adm-av-cancel">Cancelar</button></div></div>'
   ):'';
-  return '<div class="adm-ph" style="display:flex;align-items:flex-start;justify-content:space-between;gap:.6rem;flex-wrap:wrap"><div><h1>Mural de artigos</h1></div><div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-outline" id="btn-adm-radar" style="padding:.55rem 1rem">🔄 Atualizar radar agora</button><button class="btn btn-primary" id="btn-adm-newav" style="padding:.55rem 1.1rem">+ Novo aviso</button></div></div>'
+  return admCabHTML('Comunicação','Mural de artigos','<button class="btn btn-outline btn-sm adm-btn-ic" id="btn-adm-radar">'+admIco('refresh')+'Atualizar radar agora</button><button class="btn btn-primary btn-sm adm-btn-ic" id="btn-adm-newav">'+admIco('plus')+'Novo aviso</button>')
   +'<div class="adm-pc">'
   +(admMuralEdit===null?formHTML:'') // "Novo aviso" abre no topo; edição abre INLINE no próprio card (ver grid abaixo)
   // (16/11/2026) Saiu o quadro "Gestão do mural dos alunos / Edite avisos, notícias e comunicados
