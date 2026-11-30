@@ -76,7 +76,8 @@ const semDelete = (sql) => !/\bdelete\b/i.test(sql);
       { id: 'pubmed:111', tipo: 'pubmed', pmid: '111', titulo: 'Semaglutide in adolescents: a randomized trial', fonte: 'Diabetes Care', link: 'https://doi.org/10.1/x', publicationDate: '2026 Nov 3', studyType: 'Ensaio clinico randomizado', subespecialidade: 'Obesidade', abstract: 'Background. '.repeat(30) },
       { id: 'journalrss:DOM:https://dom-pubs.onlinelibrary.wiley.com/doi/10.1111/dom.1?af=R', tipo: 'journalrss', sigla: 'DOM', titulo: 'Orforglipron and blood pressure', fonte: 'Diabetes, Obesity and Metabolism', link: 'https://dom-pubs.onlinelibrary.wiley.com/doi/10.1111/dom.1?af=R', publicationDate: '11/11/2026', abstract: 'Aims. '.repeat(60) },
       { id: 'society:SBD:https://diabetes.org.br/x/', tipo: 'society', sigla: 'SBD', titulo: 'Outubro Rosa', fonte: 'SBD', link: 'https://diabetes.org.br/x/', publicationDate: '28/10/2026', cabecalho: 'Publicado em: 28/10/2026\nFonte: SBD (Sociedade Brasileira de Diabetes)', abstract: 'Texto do comunicado.' },
-      { id: 'pubmed:222', tipo: 'pubmed', pmid: '222', titulo: 'Erratum', fonte: 'JAMA', link: 'https://pubmed.ncbi.nlm.nih.gov/222/', publicationDate: '', studyType: 'Artigo cientifico', subespecialidade: '', abstract: '' },
+      { id: 'pubmed:222', tipo: 'pubmed', pmid: '222', titulo: 'Erratum', fonte: 'JAMA', link: 'https://pubmed.ncbi.nlm.nih.gov/222/', publicationDate: '', studyType: 'Artigo cientifico', subespecialidade: '', abstract: 'This article is protected by copyright. All rights reserved.' },
+      { id: 'pubmed:444', tipo: 'pubmed', pmid: '444', titulo: 'Lido sem resumo', fonte: 'JAMA', link: 'https://pubmed.ncbi.nlm.nih.gov/444/', publicationDate: '', studyType: '', subespecialidade: '', abstract: '' },
       { id: 'pubmed:333', tipo: 'pubmed', pmid: '333', titulo: 'Weaning of insulin', fonte: 'Diabetes', link: 'https://pubmed.ncbi.nlm.nih.gov/333/', publicationDate: '', studyType: '', subespecialidade: 'Diabetes', abstract: 'x'.repeat(300) }
     ];
     const respostas = { itens: [
@@ -84,15 +85,18 @@ const semDelete = (sql) => !/\bdelete\b/i.test(sql);
       { id: 'journalrss:DOM:https://dom-pubs.onlinelibrary.wiley.com/doi/10.1111/dom.1?af=R', semAbstract: false, tituloPt: 'Orforglipron e pressão arterial', tipo: 'Análise post hoc de ensaios', subespecialidade: 'Obesidade', tipoMural: 'Ensaio Clínico', resumo: 'Análise dos ensaios ATTAIN.', porque: 'Efeito na pressão.', cautela: 'Post hoc.' },
       { id: 'society:SBD:https://diabetes.org.br/x/', tituloPt: 'Outubro Rosa', resumo: 'A SBD discute alimentação e risco de câncer de mama.' },
       { id: 'pubmed:222', semAbstract: true, tituloPt: 'Errata', tipo: '', subespecialidade: '', tipoMural: '', resumo: '', porque: '', cautela: '' },
+      { id: 'pubmed:444', semAbstract: true, tituloPt: '', tipo: '', subespecialidade: '', tipoMural: '', resumo: '', porque: '', cautela: '' },
       { id: 'pubmed:333', semAbstract: false, tituloPt: 'Retirada da insulina', tipo: 'Coorte', subespecialidade: 'Diabetes', tipoMural: 'Estudo Original', resumo: 'O desmame da insulina foi avaliado.', porque: 'x', cautela: 'y' }
     ] };
     grava(path.join(d, 'itens.json'), itens);
     grava(path.join(d, 'respostas.json'), respostas);
     const r = await radar.validar(d);
     const sql = fs.readFileSync(path.join(d, 'gravar.sql'), 'utf8');
-    ok('radar: 3 resumos, 1 ocultado, 1 recusado', r.resumos === 3 && r.ocultar.length === 1 && r.recusas.length === 1, JSON.stringify(r));
+    ok('radar: 3 resumos, 1 ocultado, 2 recusados', r.resumos === 3 && r.ocultar.length === 1 && r.recusas.length === 2, JSON.stringify(r));
     ok('radar: semAbstract vai para o radar_hidden', r.ocultar[0] === 'pubmed:222');
-    ok('radar: palavra vetada (desmame) recusa o item', r.recusas[0] && r.recusas[0][0] === 'pubmed:333' && /vetada/.test(r.recusas[0][1]));
+    const recR = Object.fromEntries(r.recusas);
+    ok('radar: palavra vetada (desmame) recusa o item', /vetada/.test(recR['pubmed:333'] || ''));
+    ok('radar: semAbstract sem resumo lido (falha de rede) não oculta o artigo', /não ocultar/.test(recR['pubmed:444'] || ''));
     const patches = JSON.parse(sql.match(/jsonb_to_recordset\('(\[[\s\S]*?\])'::jsonb\) as x\(sid text, patch jsonb\)/)[1].replace(/''/g, "'"));
     const pm = patches.find((x) => x.sid === 'pubmed:111').patch;
     ok('radar/PubMed: aiSummary:true', pm.aiSummary === true);

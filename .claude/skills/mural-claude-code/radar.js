@@ -79,7 +79,7 @@ async function ler(pendentes, pasta) {
     const arts = await fetchArticles(pmids.slice(i, i + 50)).catch(() => []);
     arts.forEach((a) => { abstracts[a.pmid] = P.entidades(a.abstract || ''); });
   }
-  const itens = [];
+  let itens = [];
   for (const it of lista) {
     const tipo = it.sourceId.split(':')[0];
     const base = { id: it.sourceId, tipo, titulo: it.titulo || '', fonte: it.fonte || '', link: it.link || '', publicationDate: it.publicationDate || '' };
@@ -96,6 +96,10 @@ async function ler(pendentes, pasta) {
       itens.push(Object.assign(base, { sigla: it.sourceId.split(':')[1] || '', cabecalho: corte > 0 ? texto.slice(0, corte) : '', abstract: corte > 0 ? texto.slice(corte + 2) : texto, origem: 'texto gravado' }));
     }
   }
+  // Artigo do PubMed sem resumo lido é falha de rede (o radar só aceita artigo com resumo de 200+ caracteres): fica fora
+  // do lote e tenta de novo amanhã, em vez de virar semAbstract e sumir do Mural.
+  const semLeitura = itens.filter((x) => x.tipo === 'pubmed' && !x.abstract).map((x) => x.id);
+  itens = itens.filter((x) => semLeitura.indexOf(x.id) < 0);
   // Lotes de até LOTE_ITENS: com um lote só, tudo na própria pasta; com mais, uma subpasta lote-N/ por lote (um subagente
   // escreve, valida e grava o seu lote; o SQL grande não passa pela conversa principal).
   const lotes = [];
@@ -106,7 +110,7 @@ async function ler(pendentes, pasta) {
     await escreverLote(dir, lotes[k], k + 1, lotes.length);
     pastas.push(dir);
   }
-  return { itens: itens.length, lotes: pastas, sem_texto: itens.filter((x) => !x.abstract).map((x) => x.id), origem: itens.map((x) => x.id + ' ← ' + x.origem) };
+  return { itens: itens.length, lotes: pastas, sem_leitura_fica_para_amanha: semLeitura, sem_texto: itens.filter((x) => !x.abstract).map((x) => x.id), origem: itens.map((x) => x.id + ' ← ' + x.origem) };
 }
 
 // O pedido de cada item, exatamente como o lib o mandaria à API: sistema e instruções uma vez, os dados de cada item.
@@ -156,6 +160,7 @@ async function montar(it, resp) {
   const sem = resp && resp.semAbstract === true;
   if (!resp || typeof resp !== 'object' || !resp.resumo && !sem) return { recusa: 'resposta sem "resumo"' };
   if (it.tipo === 'pubmed') {
+    if (sem && !it.abstract) return { recusa: 'semAbstract sem resumo lido (falha de leitura, não de conteúdo): não ocultar' };
     const b = await P.comIA(() => txt, () => radar.buildMuralItem(artigoDe(it), 'claude-code'));
     if (!b) return sem ? { ocultar: true } : { recusa: 'o radar descartou a resposta' };
     return { patch: escolher(b, CAMPOS_ARTIGO) };

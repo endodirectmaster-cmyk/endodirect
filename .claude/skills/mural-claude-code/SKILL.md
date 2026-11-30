@@ -75,6 +75,7 @@ Os de PubMed/RSS ficam OCULTOS para o aluno até ganharem o resumo (`muralResumo
    pelo DOI no Europe PMC, senão o resumo do RSS gravado; sociedade: o texto gravado) e escreve `itens.json` e
    `lote.md` (o sistema e as instruções do `summarizeWithAI` de lib/radar.js uma vez e os dados de cada item,
    exatamente como a API os receberia). Até 15 itens, na própria `$T/radar`; com mais, uma subpasta `lote-N/` por 15.
+   Artigo do PubMed cujo resumo não veio (falha de rede) fica fora do lote e volta amanhã, nunca como `semAbstract`.
 3. Escreva, para cada item, o JSON pedido no `lote.md` e grave em `respostas.json` na pasta do lote:
    `{"itens":[{"id":"<sourceId>","semAbstract":false,"tituloPt":"…","tipo":"…","subespecialidade":"…","tipoMural":"…","resumo":"…","porque":"…","cautela":"…"}]}`
    (comunicado de sociedade: só `tituloPt` e `resumo`, prosa formal de 4 a 8 linhas, sem tópicos nem emojis).
