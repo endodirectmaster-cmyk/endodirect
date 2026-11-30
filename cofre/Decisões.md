@@ -8,6 +8,15 @@ atualizado: 2026-11-30
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **📐 MURAL: CARDS DO MESMO FORMATO E DO MESMO TAMANHO (2026-11-30, v551; prévia aprovada: "Pode").** Professor
+  (print): *"o tamanho dos cards não está homogêneo. A ideia é que todos eles têm o mesmo formato e o mesmo tamanho"*.
+  Cada faixa do card tem altura fixa: tags e periódico em 1 linha (o periódico encurta com "…", a data fica), título em
+  3 linhas (`height:4.05em`, inteiro no `title` e na página), `.mv-corpo` de 25,5rem com frase em 4 linhas, o quadro
+  `.mv-vis` (infográfico no espaço que sobra, centralizado) e limitação em 2 linhas; rodapé em 1 linha. Números viram
+  lista que ocupa o quadro; barras com o rótulo em cima e a legenda do gráfico; esquema com 2 linhas por bloco (1 se
+  tiver 5 blocos). Card sem infográfico: resumo em cima + "Infográfico em preparo" ocupando o resto; comunicado: texto
+  até 900 caracteres. Professor: botões em 2×2. Cuidado: `li span` do esquema pega também o círculo numerado
+  (`.mv-esq-n`); o clamp é em `li div>span`. Teste: `test-mural-formato-novo.js`.
 - **🔧 MURAL: 10 ARTIGOS SEM INFOGRÁFICO POR "json_invalido" (2026-11-30).** Professor (print): *"Infográfico não
   foi gerado nesse artigo aí da imunossupressão"*. O artigo (pubmed:43104865) e mais 9 tinham caído duas vezes em
   `json_invalido`, com o começo da resposta correto: o defeito vinha no meio, com aspas sem escape dentro de um texto
