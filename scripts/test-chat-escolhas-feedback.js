@@ -23,7 +23,12 @@ ok('🧨 no celular a caixa fica presa embaixo e a conversa ocupa a tela', /#pan
 ok('no celular, sugestões somem depois da 1ª pergunta e voltam ao limpar', /#panel-chat \.chat-em-conversa \.chat-sugg\{display:none\}/.test(html) && /classList\.toggle\('chat-em-conversa'/.test(corpo('appendMsg')) && /_cw\.classList\.remove\('chat-em-conversa'\)/.test(html));
 ok('🧨 rolar até o fim rola também a página no celular', /window\.scrollTo\(0,document\.documentElement\.scrollHeight\)/.test(corpo('chatRolarFim')) && /chatRolarFim\(\);/.test(corpo('appendMsg')) && /chatRolarFim\(\);\n  \}\)\.catch\(/.test(corpo('sendChat')));
 // 14. Escolhas
-['Preferência de horário', 'Modo de resposta', 'Fonte das questões'].forEach((r) => ok('🧨 grupo "' + r + '" em botões grandes', html.indexOf('<div class="seg" role="radiogroup" aria-label="' + r + '">') > 0));
+// 30/11/2026 (professor, com print: "Botões de simulado cronometrado e OSCE, caso clínico, ainda muito grandes"):
+// Simulado e OSCE com a versão compacta (seg-comp), do tamanho do texto; o Plano de estudo segue com os grandes.
+ok('🧨 grupo "Preferência de horário" em botões grandes', html.indexOf('<div class="seg" role="radiogroup" aria-label="Preferência de horário">') > 0);
+['Modo de resposta', 'Fonte das questões'].forEach((r) => ok('🧨 grupo "' + r + '" em botões compactos', html.indexOf('<div class="seg seg-comp" role="radiogroup" aria-label="' + r + '">') > 0));
+ok('botões compactos: altura 32 px e largura do texto', /\.seg\.seg-comp>label\{flex:0 0 auto;min-height:32px/.test(html));
+ok('Simulado sem "Cronometrado" no título', /<h1>Simulado<\/h1>/.test(html) && !/<h1>Simulado Cronometrado<\/h1>/.test(html));
 ['crono-sess', 'sim-mode', 'sf-fonte'].forEach((n) => ok('rádios de ' + n + ' seguem no HTML (o JS lê :checked)', (html.match(new RegExp('<input type="radio" name="' + n + '"', 'g')) || []).length >= 2));
 ok('🧨 botão de 44 px, rádio escondido mas presente, marcado em azul, travado sem cursor', /\.seg>label\{[^}]*min-height:44px/.test(html) && /\.seg>label input\[type=radio\]\{position:absolute;opacity:0;/.test(html) && /\.seg>label:has\(input:checked\)\{background:var\(--blue\)/.test(html) && /\.seg>label:has\(input:disabled\)\{cursor:not-allowed\}/.test(html));
 ok('trava da degustação continua mexendo no label (closest)', /var lab=r\.closest\('label'\);/.test(corpo('applyDegLocks')));
