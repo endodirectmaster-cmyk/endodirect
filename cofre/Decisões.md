@@ -38,6 +38,21 @@ Log de decisões de produto e técnicas (mais recentes no topo).
   `sem_texto`/`meta.pular`/falha do próprio Claude Code; 23 em 30/11), que a RPC pula e o aluno veria "em preparo" para
   sempre; falha do Claude Code grava `meta.por='claude-code'` e `meta.pular`. Teste real: ATTAIN-J (pubmed:42962687),
   esgotado por "8·7" da Lancet, gravado ok. Modo só notícias às 09h43 e 16h43 (seção 8 da skill).
+- **📣 MURAL: FAIXA DE COMUNICADOS, SÓ INFOGRÁFICO PRONTO E CARD RECOLHIDO (2026-11-30, v556).** Três pedidos do
+  professor. (1) Escolhida entre opções: *"Faixa própria acima dos artigos — os comunicados saem da grade dos artigos e
+  ficam numa faixa estreita, com os 3 mais recentes lado a lado e um link para ver todos"*: só no painel do aluno; tipo
+  `Comunicado` sai da grade e vai para `.mv-coms` (abaixo do destaque do topo, sem repetir o comunicado do destaque;
+  respeita área/periódico/busca); "Ver todos os comunicados (N)" aplica Tipo = Comunicado, e aí a faixa some. Professor
+  e Breaking News sem mudança. (2) *"só permite subir para o site aqueles que já estão prontos"* + *"No painel do
+  professor também"*: artigo do radar (`pubmed:`/`journalrss:`) com `at` ≥ 31/10/2026 (`MURAL_CARD_OBRIGATORIO_DESDE`)
+  só entra na grade, nos dois painéis, com card que tenha `resultado` (`muralCardSituacao`); some o "Infográfico em
+  preparo". A rpc `_cards` é chamada em lotes de 60 para todos os sem resposta; até responder, "Carregando os artigos…".
+  ⚠️ RSS de revista sem PMID/PMC nunca entra na fila do gerador: em 30/11 eram 99 nos últimos 30 dias, e eles deixam de
+  aparecer até alguém fazer o card (mais 23 PubMed `falhou`, que a tarefa refaz como "esgotados"). (3) *"deixar apenas
+  uma parte do card aparecendo? E aí, se o aluno clicar, aparece todo o card"*: card com `resultado` nasce `.mv-fechado`
+  (etiquetas, revista · data, título e só o quadro do Resultado com o gráfico; 14,5rem de corpo, todos iguais); o 1º
+  clique (ou "Ver card completo ▾", botão com aria-expanded) abre no lugar; aberto, o clique vai à página do artigo e
+  "Recolher ▴" fecha; estado em `muralCardsAbertos`. Teste: `scripts/test-mural-faixa-e-card-pronto.js` (jsdom).
 - **🔌 MURAL, DISCUSSÕES, RADAR E NOTÍCIAS SEM A API (2026-11-30, v555).** Escolha do professor: essas quatro passam para a
   tarefa diária do Claude Code; Chat IA/Resumidor (api/ai.js) ficam na API. Constantes `ARTIGO_PELA_API`,
   `DISCUSSAO_PELA_API` (api/admin/refresh-radar.js), `RADAR_PELA_API` (lib/radar.js: chave vazia só para buildMuralItem,
