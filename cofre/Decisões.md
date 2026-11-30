@@ -8,6 +8,21 @@ atualizado: 2026-11-30
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **📰 MURAL NO FORMATO NOVO — PARTE DO SERVIDOR (2026-11-30, sem versão de cliente; professor aprovou as prévias
+  v2–v4 do card-infográfico e da página do artigo e escolheu a opção A: *"o formato novo deve ser apenas da opção A,
+  dos últimos 30 dias"*).** Tabela `endodirect_mural_artigos` (card + página por `source_id`, `status` ok/falhou,
+  `tentativas`), fora do payload (o payload já tem ~9,7 MB; dentro, seriam ~1,2 MB a mais para todo aluno). RPCs:
+  `endodirect_mural_artigos_cards(ids)` e `endodirect_mural_artigo(id)` para o aluno (exigem sessão);
+  `_fila(dias, limite)`, `_item(id)` e `_sob_demanda_hora()` só para o servidor. Gerador `lib/mural-artigo.js`
+  (Opus 5.5, esforço baixo): texto integral do PMC quando aberto, senão o resumo do PubMed (a página diz qual); JSON
+  com card (frase, barras ou números, nota, pé) e página (Introdução; Metodologia em linhas objetivas — amostra,
+  inclusão, exclusão, desfechos, destaque —, sem modelo estatístico; Resultados com até 2 tabelas; Discussão;
+  Limitações; Conclusão). **Conferência dos números**: todo número da saída tem de existir no texto enviado
+  (aceita "4.000"/"4000", "1,95"/"1.95" e mg/dL convertido de mmol/L); mais de 2 de fora = recusa e nova tentativa;
+  2 falhas = card simples. "imitar" → "mimetizar" e fármaco em DCB também no pós-processamento. Cadeia `artigo_cadeia`
+  em leque (8 por partida, janela de 4 min) pelos mesmos gatilhos das discussões (crons e carona no
+  `/api/checkout/config`). Artigo com mais de 30 dias: `artigo_sob_demanda`, a ÚNICA ação do endpoint aberta ao
+  aluno, com teto de 40 por hora. A fila começou com ~535 artigos. A interface vem depois, com prévia funcionando.
 - **🧮 CALCULADORAS EM PAINÉIS POR ÁREA (2026-11-30, v542; professor, sobre a v541: *"com essas linhas separando os
   temas, não ficou tão bom ainda. Minha ideia era deixar um pouco mais organizada essa página"*; pediu prévia antes
   de subir e aprovou: *"ficou melhor"*, *"pode subir"*).** Cada área vira um painel: cabeçalho com o ícone da

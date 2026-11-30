@@ -25,7 +25,7 @@ const { sendStreakReminders } = require('../../lib/push');
 
 // Dá a partida na cadeia de discussões do Mural (uma invocação por artigo).
 // Não espera a resposta: o que importa é a primeira invocação ter começado.
-const { dispararCadeia } = require('../../lib/discussao-kick');
+const { dispararCadeia, dispararArtigos } = require('../../lib/discussao-kick');
 
 function json(res, status, body) {
   res.statusCode = status;
@@ -73,7 +73,11 @@ module.exports = async function handler(req, res) {
   let discussoes = { partida: false };
   try { discussoes = { partida: await dispararCadeia() }; }
   catch (e) { console.error('[cron-health] cadeia discussoes erro:', (e && e.stack) || e); }
-  return json(res, status, { ...result, radar: { ok: radar.ok, novos: radar.added || radar.novos || 0 }, qotd, streak, discussoes });
+  // Formato novo do Mural (card + página do artigo, 30/11/2026): mesma partida, outra cadeia.
+  let artigos = { partida: false };
+  try { artigos = { partida: await dispararArtigos() }; }
+  catch (e) { console.error('[cron-health] cadeia artigos erro:', (e && e.stack) || e); }
+  return json(res, status, { ...result, radar: { ok: radar.ok, novos: radar.added || radar.novos || 0 }, qotd, streak, discussoes, artigos });
 };
 
 // ⚠️ 300 é o TETO DECLARADO, não o garantido: a Vercel corta pelo limite do plano
