@@ -27,7 +27,7 @@ ok('no celular: 3 numa linha, 4 em 2×2', /\.g3\.contadores\{grid-template-colum
 ok('"Dominados" sem o "(≥7d)"', !/Dominados \(≥7d\)/.test(html));
 // 15
 // 30/11/2026: cartão novo (ícone, nome e unidade um embaixo do outro, seta); no celular, ícone menor e sem altura mínima.
-ok('🧨 Calculadoras no celular: uma linha compacta por calculadora', /\.calc-area-grid \.calc-card\{grid-template-columns:2\.2rem minmax\(0,1fr\) auto;column-gap:\.7rem;padding:\.65rem \.75rem;min-height:0/.test(cel) && /\.calc-area-grid \.calc-card \.calc-ico\{width:2\.2rem;height:2\.2rem/.test(cel));
+ok('🧨 Calculadoras no celular: um painel por linha, mais justo', /\.calc-areas\{columns:1\}/.test(cel) && /\.calc-area-grid \.calc-card\{padding:\.65rem \.85rem\}/.test(cel));
 ok('🧨 a unidade usa a largura toda embaixo do nome (não vira "CATEGO…")', /\.calc-unit\{[^}]*max-width:100%\}/.test(html) && /\.calc-txt\{display:flex;flex-direction:column/.test(html));
 // 6
 const ctx = { Math, Date, esc: (x) => String(x), qotdCardHTML: (q) => '[cartão ' + q.id + ']', QOTD_POR_OPCOES: [10, 30, 50] };

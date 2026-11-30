@@ -44,10 +44,11 @@ const semComentarios = SRC.replace(/^\s*\/\/.*$/gm, '');
      semComentarios.indexOf('areas.sort(') < 0 && /areas\.push\(a\)/.test(semComentarios));
   ok('o card não repete mais a área (já é o título do grupo)',
      semComentarios.indexOf("esc(c.area)+'</div><div style=\"font-size:.71rem") < 0);
-  ok('o título do grupo ocupa a linha inteira', /\.calc-area-tit\{grid-column:1\/-1/.test(SRC));
-  ok('a sub-grade ocupa a linha inteira', /\.calc-area-grid\{grid-column:1\/-1/.test(SRC));
+  // 30/11/2026: cada área é um painel; os painéis se encaixam em colunas (sem as réguas entre os temas).
+  ok('os painéis ocupam a linha inteira da grade, em colunas', /\.calc-areas\{grid-column:1\/-1;min-width:0;columns:3 300px;column-gap:1rem\}/.test(SRC));
+  ok('o painel da área não se parte entre colunas', /\.calc-area\{display:inline-block;width:100%;break-inside:avoid/.test(SRC));
   ok('a sub-grade colapsa em 1 coluna no celular', /\.g2,\.g3,\.g4,\.calc-area-grid\{grid-template-columns:1fr\}/.test(SRC));
-  ok('o grupo mostra a contagem', /porArea\[a\]\.length\+'<\/span>/.test(semComentarios));
+  ok('o grupo mostra a contagem', /n=ix\.porArea\[a\]\.length;/.test(semComentarios) && /<span class="calc-area-n">'\+n\+'<\/span>/.test(semComentarios));
 
   // ---- filtro de área em CAIXA acima da lista (11/11/2026: era fileira de abas) ----
   ok('caixa de área com "Todas" e uma opção por área, com contagem',
@@ -93,7 +94,7 @@ const semComentarios = SRC.replace(/^\s*\/\/.*$/gm, '');
      (semComentarios.match(/det\.innerHTML=closeBtn\+'<div class="card">/g) || []).length === 3, 'esperava 3 (comum, external e tela própria)');
   // Voltar recoloca a rolagem no CARTÃO que estava aberto, não no topo da lista.
   ok('voltar volta para o cartão de origem', /querySelector\('\[data-calc="'\+anterior\+'"\]'\)/.test(semComentarios));
-  ok('com uma área filtrada o título do grupo não repete a aba', /calcAreaFiltro\?'':'<div class="calc-area-tit">/.test(semComentarios));
+  ok('com uma área filtrada, o painel dela ocupa uma coluna só', /calc-areas'\+\(calcAreaFiltro\?' um':''\)/.test(semComentarios) && /\.calc-areas\.um\{columns:1/.test(SRC));
   ok('área inexistente cai em "Todas"', /ix\.areas\.indexOf\(calcAreaFiltro\)<0\)calcAreaFiltro=''/.test(semComentarios));
   // ⚠️ `min-width:0` na faixa de abas. Em tela estreita o .pill-tab-row vira
   // nowrap + overflow-x:auto; como item de grade, o padrão `min-width:auto` faz
@@ -112,7 +113,7 @@ const semComentarios = SRC.replace(/^\s*\/\/.*$/gm, '');
   // ser vermelho no Mural e outra coisa nas Calculadoras. `muralSubMeta` é a
   // fonte única — se alguém trocar por um mapa local, a leitura de cor deixa de
   // valer entre as telas e nada quebra visivelmente para avisar.
-  ok('o card usa muralSubMeta', /var meta=muralSubMeta\(a\);/.test(semComentarios));
+  ok('o painel usa muralSubMeta', /var meta=muralSubMeta\(a\),n=ix\.porArea\[a\]\.length;/.test(semComentarios));
   ok('não há paleta local nas calculadoras',
      (function(){
        const i = semComentarios.indexOf('function renderCalcGrid()');
@@ -122,13 +123,13 @@ const semComentarios = SRC.replace(/^\s*\/\/.*$/gm, '');
        return !/#[0-9a-f]{3}\b|#[0-9a-f]{6}\b/i.test(b) && b.indexOf('CORES') < 0;
      })());
   // 30/11/2026: a cor da área foi para o ícone do cartão (meta.tag), no lugar da faixa grossa à esquerda.
-  ok('o card recebe a cor da área no ícone', /<span class="calc-ico '\+meta\.tag\+'"/.test(semComentarios));
+  ok('o painel recebe a cor da área no ícone do cabeçalho', /<span class="calc-area-ico '\+meta\.tag\+'" aria-hidden="true">'\+calcAreaIcone\(a\)/.test(semComentarios));
   // A caixa de área (11/11/2026) não leva ponto: <option> não aceita marcação. O ponto
   // colorido segue no título de cada grupo.
-  ok('o título do grupo tem o ponto colorido', /<i class="calc-dot '\+meta\.tag\+'"><\/i>/.test(semComentarios));
+  ok('o ícone do painel é o da subespecialidade (dirSubIcon), com os das áreas que só existem aqui', /function calcAreaIcone\(a\)\{/.test(semComentarios) && /return dirSubIcon\(a\);/.test(semComentarios));
   // A borda existe SEMPRE, mesmo sem cor mapeada: sem ela os grupos ficariam
   // com alinhamento diferente entre si.
-  ok('o card tem borda fina uniforme (sem a faixa colorida)', /\.calc-area-grid \.calc-card\{[^}]*border:1px solid var\(--bd\)/.test(SRC));
+  ok('o painel tem borda fina e cantos arredondados (sem a faixa colorida)', /\.calc-area\{[^}]*border:1px solid var\(--bd\);border-radius:16px/.test(SRC) && !/\.calc-card\{border-left:3px/.test(SRC));
   ok('o ponto herda a cor da classe de subespecialidade', /\.calc-dot\{display:inline-block/.test(SRC));
 
   // ---- ⚠️ AS ÁREAS SÃO AS SUBESPECIALIDADES, não rótulos de disciplina -------

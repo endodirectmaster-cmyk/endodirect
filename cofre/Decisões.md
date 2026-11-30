@@ -8,6 +8,14 @@ atualizado: 2026-11-30
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **🧮 CALCULADORAS EM PAINÉIS POR ÁREA (2026-11-30, v542; professor, sobre a v541: *"com essas linhas separando os
+  temas, não ficou tão bom ainda. Minha ideia era deixar um pouco mais organizada essa página"*; pediu prévia antes
+  de subir e aprovou: *"ficou melhor"*, *"pode subir"*).** Cada área vira um painel: cabeçalho com o ícone da
+  subespecialidade (`calcAreaIcone`, que usa o `dirSubIcon` dos Resumos/Diretrizes; 💧 hidroeletrolíticos, 🧮
+  miscelânea) num quadrado com a cor da área (`tag-sub-*` de `muralSubMeta`), nome e quantidade; embaixo, a lista das
+  calculadoras (nome, unidade do resultado e seta), uma por linha. Os painéis se encaixam em colunas (`columns:3
+  300px`, sem buracos); área filtrada em uma coluna só; celular, um painel embaixo do outro. Sem as réguas entre os
+  temas (`.calc-area-tit` saiu). Resumo "N calculadoras · N áreas" no topo. A busca esconde a linha e o painel vazio.
 - **🧮 CALCULADORAS COM CARTÃO NOVO (2026-11-30, v541; professor, print da grade: *"Melhore o layout aqui da
   calculadora. Deixe ele mais organizado e mais moderno"*).** No formato das grades novas (Resumos, Diretrizes):
   ícone num quadrado com a cor da área (classe `tag-sub-*` de `muralSubMeta`, a mesma do Mural), nome em até 2 linhas,

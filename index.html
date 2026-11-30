@@ -430,33 +430,27 @@ html[data-theme="light"] #login-screen{box-shadow:inset 0 env(safe-area-inset-to
 .adm-lista[open]>summary{margin-bottom:.7rem}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-/* Calculadoras agrupadas por área. Título e sub-grade ocupam a LINHA INTEIRA da
-   grade externa (grid-column:1/-1) — sem isso cada título cairia numa célula de
-   um terço e a lista sairia intercalada com os cards. */
-.calc-area-tit{grid-column:1/-1;display:flex;align-items:center;gap:.5rem;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--t2);margin:1.05rem 0 .05rem}
-/* A régua à direita do título separa um grupo do outro sem ocupar linha própria. */
-.calc-area-tit::after{content:'';flex:1 1 auto;height:1px;background:var(--bd);margin-left:.3rem}
-.calc-area-tit span{font-size:.62rem;font-weight:600;letter-spacing:0;color:var(--t3);background:var(--s3,rgba(127,127,127,.12));border-radius:999px;padding:.05rem .4rem}
-.calc-area-tit:first-child{margin-top:0}
-/* Layout da grade (pedido do professor, 14/10/2026: "deixa mais bonito e
-   organizado"). As colunas seguem a largura da tela (auto-fill): num monitor
-   largo cabem 4 ou 5 cartões por linha, em vez de 3 cartões esticados com uma
-   linha de texto cada; a altura é igual na linha (stretch) e o rodapé do cartão
-   fica alinhado embaixo (margin-top:auto). */
-/* CARTÃO NOVO (30/11/2026; professor, print da grade: "Melhore o layout aqui da calculadora. Deixe ele mais
-   organizado e mais moderno"). No formato das grades de Resumos e Diretrizes: ícone num quadrado com a cor da
-   área (classe tag-sub-* de muralSubMeta, a mesma do Mural), nome em até 2 linhas, unidade do resultado embaixo
-   e uma seta; sem a faixa colorida grossa à esquerda. 4 colunas no computador, 3, 2 e 1 conforme a largura. */
-.calc-area-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem;align-items:stretch}
-@media(max-width:1280px){.calc-area-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:980px){.calc-area-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.calc-area-grid .calc-card{display:grid;grid-template-columns:2.6rem minmax(0,1fr) auto;align-items:center;column-gap:.8rem;margin:0;padding:.85rem .85rem .85rem .9rem;min-height:4.7rem;border:1px solid var(--bd);border-radius:14px;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
-.calc-area-grid .calc-card:hover,.calc-area-grid .calc-card:focus-visible{transform:translateY(-2px);border-color:var(--blue);box-shadow:0 10px 26px rgba(0,0,0,.18);outline:none}
-.calc-area-grid .calc-card:focus-visible{box-shadow:0 0 0 2px var(--blue),0 10px 26px rgba(0,0,0,.18)}
-.calc-ico{width:2.6rem;height:2.6rem;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;flex:none}
-.calc-ico svg{width:1.3rem;height:1.3rem}
-.calc-txt{display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;min-width:0}
-.calc-card-nm{font-size:.86rem;font-weight:700;color:var(--tx);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-wrap:balance}
+/* CALCULADORAS EM PAINÉIS POR ÁREA (30/11/2026; professor, sobre o cartão novo da v541: "com essas linhas
+   separando os temas, não ficou tão bom ainda. Minha ideia era deixar um pouco mais organizada essa página").
+   Cada área vira um painel: cabeçalho com o ícone da subespecialidade num quadrado com a cor dela (tag-sub-* de
+   muralSubMeta, a mesma do Mural), o nome e a quantidade; embaixo, a lista das calculadoras (nome, unidade do
+   resultado e seta), uma por linha. Os painéis se encaixam em colunas (3 no computador largo, 2 e 1), sem as
+   réguas entre os temas. */
+.calc-resumo{grid-column:1/-1;margin:.1rem 0 .2rem}
+.calc-areas{grid-column:1/-1;min-width:0;columns:3 300px;column-gap:1rem}
+.calc-areas.um{columns:1;max-width:680px}
+.calc-area{display:inline-block;width:100%;break-inside:avoid;margin:0 0 1rem;background:var(--surface);border:1px solid var(--bd);border-radius:16px;overflow:hidden;vertical-align:top}
+.calc-area-cab{display:flex;align-items:center;gap:.7rem;padding:.85rem 1rem;border-bottom:1px solid var(--bd)}
+.calc-area-ico{width:2.3rem;height:2.3rem;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;font-size:1.15rem;flex:none}
+.calc-area-cab h3{margin:0;flex:1 1 auto;min-width:0;font-size:.95rem;font-weight:700;color:var(--tx);line-height:1.25}
+.calc-area-n{font-size:.68rem;font-weight:700;color:var(--t2);background:var(--s2);border-radius:999px;padding:.15rem .55rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.calc-area-grid{display:flex;flex-direction:column;min-width:0}
+.calc-area-grid .calc-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:.6rem;padding:.7rem 1rem;border-top:1px solid var(--bd);cursor:pointer;background:transparent;transition:background .15s ease}
+.calc-area-grid .calc-card:first-child{border-top:0}
+.calc-area-grid .calc-card:hover,.calc-area-grid .calc-card:focus-visible{background:var(--s2);outline:none}
+.calc-area-grid .calc-card:focus-visible{box-shadow:inset 0 0 0 2px var(--blue)}
+.calc-txt{display:flex;flex-direction:column;align-items:flex-start;gap:.3rem;min-width:0}
+.calc-card-nm{font-size:.86rem;font-weight:600;color:var(--tx);line-height:1.3}
 .calc-card-ft{display:flex;align-items:center;min-width:0;max-width:100%}
 .calc-unit{font-size:.6rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--t3);background:var(--s3,rgba(127,127,127,.12));border-radius:999px;padding:.12rem .5rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .calc-unit.calc-ext{color:var(--blue2)}
@@ -2343,13 +2337,11 @@ html[data-theme="light"] .adm-toc-it.on{color:#2f5fc4}
   .g3.contadores{grid-template-columns:repeat(3,1fr);gap:8px}
   .g4.contadores{grid-template-columns:repeat(2,1fr);gap:8px}
   .contadores .card{padding:.7rem .35rem}
-  /* CALCULADORAS COMPACTAS (proposta 15; cartão novo de 30/11/2026): uma linha por calculadora, com ícone
-     menor, nome e unidade um embaixo do outro e a seta; o cartão inteiro abre. */
-  .calc-area-grid{gap:8px}
-  .calc-area-grid .calc-card{grid-template-columns:2.2rem minmax(0,1fr) auto;column-gap:.7rem;padding:.65rem .75rem;min-height:0;border-radius:12px}
-  .calc-area-grid .calc-card .calc-ico{width:2.2rem;height:2.2rem;border-radius:10px}
-  .calc-area-grid .calc-card .calc-ico svg{width:1.1rem;height:1.1rem}
-  .calc-area-grid .calc-card .calc-txt{gap:.25rem}
+  /* CALCULADORAS (painéis por área, 30/11/2026): no celular, um painel por linha, mais justo. */
+  .calc-areas{columns:1}
+  .calc-area{margin-bottom:.75rem;border-radius:14px}
+  .calc-area-cab{padding:.7rem .85rem}
+  .calc-area-grid .calc-card{padding:.65rem .85rem}
 }
 /* ESCOLHAS COMO BOTÕES GRANDES (proposta 14 da revisão de formatação, 17/11/2026): Fonte do Simulado, Modo de
    resposta do OSCE e Horário do Cronograma eram bolinhas de rádio pequenas, difíceis de tocar. Viram botões lado a
@@ -18403,14 +18395,14 @@ var calcBusca='';
 function calcNormaliza(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
 function calcAplicarBusca(el){
   var q=calcNormaliza(calcBusca).trim(),algum=false;
-  el.querySelectorAll('.calc-area-grid').forEach(function(g){
+  // Painéis por área (30/11/2026): esconde a linha que não casa e o painel que ficou sem nenhuma.
+  el.querySelectorAll('.calc-area').forEach(function(g){
     var vis=0;
     g.querySelectorAll('[data-calc]').forEach(function(card){
       var ok=!q||(card.getAttribute('data-busca')||'').indexOf(q)>=0;
       card.classList.toggle('calc-oculto',!ok);if(ok)vis++;
     });
-    var tit=g.previousElementSibling,ehTit=!!(tit&&tit.classList&&tit.classList.contains('calc-area-tit'));
-    g.classList.toggle('calc-oculto',!vis);if(ehTit)tit.classList.toggle('calc-oculto',!vis);
+    g.classList.toggle('calc-oculto',!vis);
     if(vis)algum=true;
   });
   var vazio=el.querySelector('.calc-vazio');if(vazio)vazio.classList.toggle('calc-oculto',algum);
@@ -18420,19 +18412,25 @@ function calcAplicarBusca(el){
 // Sem a linha de descrição desde 31/10/2026, a pedido do professor ("Retirar
 // esses subtítulos de cada calculadora"): o cartão fica com nome, unidade e
 // "Abrir". A descrição continua no texto de busca ("fibrose" ainda acha o FIB-4).
-// Cartão novo (30/11/2026): ícone com a cor da área, nome, unidade e seta (ver o CSS "CARTÃO NOVO").
-var CALC_ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15v2.5M8.5 18.5h.01M12 18.5h.01"/></svg>';
-var CALC_ICO_EXT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg>';
+// Linha da calculadora dentro do painel da área (30/11/2026): nome, unidade do resultado (ou a marca de
+// ferramenta externa) e seta. A cor e o ícone ficam no cabeçalho do painel.
 var CALC_ICO_SETA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
-function calcCardHTML(c,meta){
+function calcCardHTML(c){
   var rodape=c.external?'<span class="calc-unit calc-ext">'+esc(c.rotuloExt||'Ferramenta oficial')+' ↗</span>'
     :(c.unit?'<span class="calc-unit" title="Resultado em '+esc(c.unit)+'">'+esc(c.unit)+'</span>':'');
-  return '<div class="card calc-card" data-calc="'+c.id+'" role="button" tabindex="0" data-busca="'+esc(calcNormaliza(c.name+' '+c.desc+' '+(c.area||'')))+'">'
-    +'<span class="calc-ico '+meta.tag+'" aria-hidden="true">'+(c.external?CALC_ICO_EXT:CALC_ICO)+'</span>'
+  return '<div class="calc-card" data-calc="'+c.id+'" role="button" tabindex="0" data-busca="'+esc(calcNormaliza(c.name+' '+c.desc+' '+(c.area||'')))+'">'
     +'<span class="calc-txt"><span class="calc-card-nm">'+esc(c.name)+'</span>'
       +(c.soProfessor?'<span class="calc-piloto">Piloto · só professores</span>':'')
       +(rodape?'<span class="calc-card-ft">'+rodape+'</span>':'')+'</span>'
     +'<span class="calc-go" aria-hidden="true">'+CALC_ICO_SETA+'</span></div>';
+}
+// Ícone do painel: o mesmo da subespecialidade nos Resumos e Diretrizes (dirSubIcon); as duas áreas que só
+// existem aqui ganham o seu.
+function calcAreaIcone(a){
+  var k=calcNormaliza(a);
+  if(k.indexOf('hidroeletrol')>=0)return '💧';
+  if(k.indexOf('miscel')>=0)return '🧮';
+  return dirSubIcon(a);
 }
 function renderCalcGrid(){
   var el=calcEl('#calc-grid');if(!el)return;
@@ -18449,14 +18447,16 @@ function renderCalcGrid(){
     // subespecialidades, inventar uma paleta aqui faria Lípides ser vermelho no
     // Mural e outra coisa nas Calculadoras. Reusar é o que mantém a leitura de
     // cor válida em toda a plataforma.
-    var meta=muralSubMeta(a);
-    // Com uma área só na tela, o título do grupo repetiria a aba selecionada.
-    return (calcAreaFiltro?'':'<div class="calc-area-tit"><i class="calc-dot '+meta.tag+'"></i>'+esc(a)+' <span>'+ix.porArea[a].length+'</span></div>')
-      +'<div class="calc-area-grid">'+ix.porArea[a].map(function(c){return calcCardHTML(c,meta);}).join('')+'</div>';
+    var meta=muralSubMeta(a),n=ix.porArea[a].length;
+    return '<section class="calc-area" data-calc-area="'+esc(a)+'">'
+      +'<header class="calc-area-cab"><span class="calc-area-ico '+meta.tag+'" aria-hidden="true">'+calcAreaIcone(a)+'</span><h3>'+esc(a)+'</h3><span class="calc-area-n">'+n+'</span></header>'
+      +'<div class="calc-area-grid">'+ix.porArea[a].map(function(c){return calcCardHTML(c);}).join('')+'</div></section>';
   }).join('');
+  var totVis=CALCS.filter(calcVisivel).length;
+  var resumo='<div class="resu-resumo calc-resumo"><span><b>'+totVis+'</b> calculadoras</span><span><b>'+ix.areas.length+'</b> áreas</span></div>';
   var busca='<label class="calc-busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>'
     +'<input type="search" id="calc-busca" placeholder="Buscar calculadora" autocomplete="off" aria-label="Buscar calculadora" value="'+esc(calcBusca)+'"></label>';
-  el.innerHTML='<div class="calc-pills-wrap">'+pills+busca+'</div>'+grupos+'<div class="calc-vazio">Nenhuma calculadora com esse nome. Procure por outra palavra ou limpe a busca.</div>';
+  el.innerHTML='<div class="calc-pills-wrap">'+pills+busca+'</div>'+resumo+'<div class="calc-areas'+(calcAreaFiltro?' um':'')+'">'+grupos+'</div><div class="calc-vazio">Nenhuma calculadora com esse nome. Procure por outra palavra ou limpe a busca.</div>';
   // ⚠️ A grade é ESCONDIDA por `openCalc`, e quem redesenha tem de devolvê-la.
   // Sem esta linha, sair da aba com uma calculadora aberta e voltar depois de o
   // `activeCalc` ter sido zerado (o painel do professor zera em `bindAdmSec`)
