@@ -38,7 +38,7 @@ for (let p = 0; p < 94; p++) vistos = vistos.concat(itens.slice(p * 10, p * 10 +
 ok('🧨 a fatia por página cobre todos os itens, sem repetir', vistos.length === 933 && new Set(vistos).size === 933);
 
 const pod = corpo('renderPodcasts');
-ok('🧨 Podcasts mostram só a fatia da página', /var _mostra=(?:list|_ver)\.slice\(podPagina\*podPor,podPagina\*podPor\+podPor\);/.test(pod) && /listaPorHTML\('pod',podPor,(?:list|_ver)\.length,/.test(pod) && /_mostra\.map\((?:function\(p\)|podCardHTML\))/.test(pod) && !/el\.innerHTML=list\.map/.test(pod));
+ok('🧨 Podcasts mostram só a fatia da página', /var _mostra=(?:list|_ver)\.slice\(podPagina\*podPor,podPagina\*podPor\+podPor\);/.test(pod) && /listaPorHTML\('pod',podPor,(?:list|_ver)\.length,/.test(pod) && /_mostra\.map\(function\(p\)/.test(pod) && !/el\.innerHTML=list\.map/.test(pod));
 ok('Podcasts: navegação e caixa ligadas, escolha guardada', /muralPagerHTML\(podPagina,_pg\.paginas,'pod-pag'\)/.test(pod) && /qotdArchLigaPaginacao\(el,'pod',function\(n\)\{podPor=n;lsSet\('pod_por_pagina',n\);podPagina=0;renderPodcasts\(\);\}/.test(pod));
 ok('🧨 trocar o filtro dos Podcasts volta à página 1', /k==='podfilter'\)\{podFilter=v;podPagina=0;renderPodcasts\(\);\}/.test(html));
 ok('estado dos Podcasts lido do aparelho (6/12/24, padrão 6: "menos episódios por página"; a grade de 3 ou 2 colunas fecha as linhas)', /\nvar podPor=listaPorLido\('pod_por_pagina',POD_POR_OPCOES\),podPagina=0,podMaisLigado=false,/.test(html) && /\nvar POD_POR_OPCOES=\[6,12,24\];/.test(html) && /listaPorHTML\('pod',podPor,_ver\.length,[^\n]*POD_POR_OPCOES\)/.test(html));

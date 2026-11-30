@@ -8,6 +8,14 @@ atualizado: 2026-11-30
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **🐞 PODCASTS DO ALUNO COM "EXCLUIR" (v546 → corrigido no v548) + CALCULADORAS SEM A UNIDADE (2026-11-30).** Professor,
+  com print da tela do aluno: *"Esse botão excluir não é para existir no painel do aluno."* Causa: `_mostra.map(podCardHTML)`
+  — o map passa o ÍNDICE como 2º argumento, e `podCardHTML(p,adm)` tratava índice 1, 2... como "professor": o 2º e o 3º
+  card de cada página saíam com a subespecialidade e "Excluir" (sem efeito: o clique só é ligado no painel do
+  professor, e o aluno não grava podcasts). Conserto: `podCardHTML(p)` explícito, `adm=adm===true` dentro da função e
+  teste que passa índices. ⚠️ LIÇÃO: função com 2º parâmetro opcional nunca vai direto ao `.map()`. Calculadoras
+  (professor: *"retirar essa legenda em cada uma dessas calculadoras. Por exemplo, do sódio corrigido, mEq/L"*): a
+  unidade saiu da lista nos dois painéis (`calcCardHTML`); fica só a marca "Ferramenta oficial ↗" das externas.
 - **🧩 BANCO, SIMULADO E OSCE ENXUTOS + CARDS DO MURAL DO MESMO TAMANHO (2026-11-30, v547).** Professor, com prints das
   telas no ar: *"Banco de questões ainda aparecendo o número de questões após a palavra estudar no botão azul. Botões de
   simulado cronometrado e OSCE, caso clínico, ainda muito grandes. ... não foi omitido o nome cronometrado ... No mural
