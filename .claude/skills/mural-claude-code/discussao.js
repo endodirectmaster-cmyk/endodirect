@@ -44,8 +44,11 @@ async function texto(cands, pasta, limite) {
     const ft = await fetchFullText(it.link).catch(() => null);
     const s = P.slug(it.sourceId);
     if (!ft) { falhas.push(it.sourceId); P.gravar(path.join(pasta, s + '.fonte.json'), { item: it, ft: null }); continue; }
-    P.gravar(path.join(pasta, s + '.fonte.json'), { item: it, ft });
-    P.gravar(path.join(pasta, s + '.pedido.md'), '# Discussão: ' + it.sourceId + ' → grave o markdown em ' + path.join(pasta, s + '.md')
+    // Uma subpasta por artigo: um subagente escreve, valida e grava a sua discussão sem tocar nas outras.
+    const dir = path.join(pasta, s);
+    P.gravar(path.join(dir, s + '.fonte.json'), { item: it, ft });
+    P.gravar(path.join(dir, s + '.pedido.md'), '# Discussão: ' + it.sourceId + ' → grave só o markdown em ' + path.join(dir, s + '.md')
+      + '\nDepois: node .claude/skills/mural-claude-code/discussao.js validar ' + dir + ' e rode o gravar.sql dessa pasta.'
       + '\n\n## Sistema\n' + D.SISTEMA + '\n\n## Pedido\n' + D.montarPrompt(it, ft) + '\n');
     prontos.push(s + ' (' + ft.palavras + ' palavras, ' + ft.tabelas.length + ' tabela(s), licença ' + (ft.licenca.cc || 'não declarada') + ')');
     await P.dormir(400);
@@ -58,12 +61,12 @@ async function validar(pasta, opts) {
   const M = P.lib('mural-artigo.js');
   const { fullTextForPrompt } = P.lib('fulltext.js');
   const refazer = !!(opts && opts.refazer);
-  const arqs = fs.readdirSync(pasta).filter((f) => f.endsWith('.fonte.json')).sort();
+  const arqs = P.arquivosFonte(pasta);
   const ok = [], falhas = [], recusas = [], semResposta = [];
   for (const f of arqs) {
-    const { item, ft } = P.lerJson(path.join(pasta, f));
+    const { item, ft } = P.lerJson(f);
     if (!ft) { falhas.push({ sid: item.sourceId, motivo: 'sem_texto_integral' }); continue; }
-    const arqMd = path.join(pasta, f.replace(/\.fonte\.json$/, '.md'));
+    const arqMd = f.replace(/\.fonte\.json$/, '.md');
     if (!fs.existsSync(arqMd)) { semResposta.push(item.sourceId); continue; }
     const md = fs.readFileSync(arqMd, 'utf8').replace(/^\s*```(?:markdown|md)?\s*\n/i, '').replace(/\n```\s*$/, '');
     const out = await P.comIA(() => md, () => D.gerarDiscussao('claude-code', item, { fullText: ft }));

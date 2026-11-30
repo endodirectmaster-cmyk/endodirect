@@ -100,6 +100,15 @@ function entidades(t) {
   return String(t || '').replace(/&#x([0-9a-f]{1,6});/gi, (m, h) => cp(m, parseInt(h, 16)))
     .replace(/&#(\d{1,7});/g, (m, d) => cp(m, Number(d))).replace(/&middot;/gi, '\u00b7').replace(/&nbsp;/gi, ' ');
 }
+// Os <slug>.fonte.json de uma pasta e das subpastas dela (um nível: lote-N/ do Mural, <slug>/ das discussões).
+function arquivosFonte(pasta) {
+  const out = [];
+  fs.readdirSync(pasta, { withFileTypes: true }).forEach((e) => {
+    if (e.isFile() && e.name.endsWith('.fonte.json')) out.push(path.join(pasta, e.name));
+    else if (e.isDirectory()) fs.readdirSync(path.join(pasta, e.name)).filter((f) => f.endsWith('.fonte.json')).forEach((f) => out.push(path.join(pasta, e.name, f)));
+  });
+  return out.sort();
+}
 // Nome de arquivo a partir do sourceId (pubmed:123 → pubmed_123).
 function slug(id) { return String(id || '').replace(/^https?:\/\//, '').replace(/[^A-Za-z0-9.-]+/g, '_').slice(0, 90); }
 
@@ -169,6 +178,6 @@ function jsonDaResposta(txt) {
 }
 
 module.exports = {
-  RAIZ, lib, garantirProxy, dormir, comIA, capturarPedido, lerJsonSql, lerJson, lerRespostas, gravar, gravarSql, slug, entidades,
+  RAIZ, lib, garantirProxy, dormir, comIA, capturarPedido, lerJsonSql, lerJson, lerRespostas, arquivosFonte, gravar, gravarSql, slug, entidades,
   q, jb, jsonbTexto, md5, JANELA_RADAR_SQL, textos, vetadaEm, jsonDaResposta
 };

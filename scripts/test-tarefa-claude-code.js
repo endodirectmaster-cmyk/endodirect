@@ -111,6 +111,15 @@ const semDelete = (sql) => !/\bdelete\b/i.test(sql);
     ok('radar/SQL: backup de cada item antes', /insert into public\.endodirect_tarefa_cc_bkp[\s\S]*'radar', r\.sid, p->'radar_avisos'->pos, md5/.test(sql));
     ok('radar/SQL: conferência por md5 dos campos gravados', sql.indexOf(P.md5(P.jsonbTexto(pm))) > 0);
     ok('radar/SQL: sem a palavra DELETE', semDelete(sql));
+    // Lotes em subpastas (subagentes): validar na pasta de cima junta todos num SQL só.
+    const cima = tmp('radar-lotes');
+    [[0, 1], [1, 2]].forEach(([a, b], k) => {
+      const dl = path.join(cima, 'lote-' + (k + 1)); fs.mkdirSync(dl);
+      grava(path.join(dl, 'itens.json'), itens.slice(a, b));
+      grava(path.join(dl, 'respostas.json'), { itens: respostas.itens.slice(a, b) });
+    });
+    const rl = await radar.validar(cima);
+    ok('radar: validar na pasta de cima junta os lote-N/', rl.resumos === 2 && rl.recusas.length === 0, JSON.stringify(rl));
   }
 
   // ---- 3. notícias -------------------------------------------------------------------------------------------------

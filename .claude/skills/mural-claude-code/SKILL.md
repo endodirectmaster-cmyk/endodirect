@@ -72,10 +72,10 @@ Os de PubMed/RSS ficam OCULTOS para o aluno até ganharem o resumo (`muralResumo
    ```
    `[]` → pule a etapa. Senão, salve em `$T/radar/pendentes.json`.
 2. `node $F/radar.js ler $T/radar/pendentes.json $T/radar` → busca o resumo de cada artigo (PubMed; RSS de revista
-   pelo DOI no Europe PMC, senão o resumo do RSS gravado; sociedade: o texto gravado) e escreve `$T/radar/itens.json` e
-   `$T/radar/lote.md`, que tem o sistema e as instruções do `summarizeWithAI` (lib/radar.js) uma vez e os dados de cada
-   item, exatamente como a API os receberia.
-3. Escreva, para cada item, o JSON pedido no `lote.md` e grave em `$T/radar/respostas.json`:
+   pelo DOI no Europe PMC, senão o resumo do RSS gravado; sociedade: o texto gravado) e escreve `itens.json` e
+   `lote.md` (o sistema e as instruções do `summarizeWithAI` de lib/radar.js uma vez e os dados de cada item,
+   exatamente como a API os receberia). Até 15 itens, na própria `$T/radar`; com mais, uma subpasta `lote-N/` por 15.
+3. Escreva, para cada item, o JSON pedido no `lote.md` e grave em `respostas.json` na pasta do lote:
    `{"itens":[{"id":"<sourceId>","semAbstract":false,"tituloPt":"…","tipo":"…","subespecialidade":"…","tipoMural":"…","resumo":"…","porque":"…","cautela":"…"}]}`
    (comunicado de sociedade: só `tituloPt` e `resumo`, prosa formal de 4 a 8 linhas, sem tópicos nem emojis).
    - `subespecialidade`: exatamente um de Diabetes, Obesidade, Tireoide, Adrenal, Neuroendocrinologia, Osteometabolismo,
@@ -86,8 +86,8 @@ Os de PubMed/RSS ficam OCULTOS para o aluno até ganharem o resumo (`muralResumo
    - `semAbstract: true` só quando não há conteúdo científico (só título, errata, aviso de copyright). O item vai para o
      `radar_hidden` (some do Mural e não volta), como o servidor fazia ao descartá-lo. No RSS de revista com resumo de
      mais de 200 caracteres, o servidor não descartava, e a ferramenta também não.
-   - Com mais de ~20 itens, divida entre até 3 subagentes; cada um grava `respostas-N.json` na mesma pasta.
-4. `node $F/radar.js validar $T/radar` → monta cada item com `buildMuralItem`/`buildJournalRssItem`/
+   - Com 2 ou mais lotes, um subagente por lote (no máximo 3 ao mesmo tempo), pelo protocolo da seção 7.
+4. `node $F/radar.js validar <pasta do lote>` (ou `$T/radar`, que junta os lotes num SQL só) → monta cada item com `buildMuralItem`/`buildJournalRssItem`/
    `summarizeSocietyWithAI` (texto no formato `📅 Data de publicação / 🔬 Tipo de estudo / 📝 Resumo: / 💡 Na prática: /
    ⚠️ Cautela/limitação:`), preenche `titulo_pt`, `tipo`, `studyType`, `subespecialidade`, `texto`, `resumo`, `porque`
    e `aiSummary:true`, e escreve `$T/radar/gravar.sql`. Recusa (palavra vetada, resposta sem resumo) → corrija e valide de novo.
@@ -145,15 +145,16 @@ O `runNews` do servidor só junta as candidatas e devolve `[]`. Aqui se decide q
    Fila vazia → pule (ou, com folga no limite, até 5 esgotados pelo servidor: `node $F/artigo.js sql-esgotados 5`).
    Salve a linha inteira em `$T/mural/fila.json`.
 2. `node $F/artigo.js texto $T/mural/fila.json $T/mural` → `obterTexto` (texto integral do PMC; senão o resumo do
-   PubMed) → `<slug>.fonte.json` de cada artigo e os lotes `lote-N.md` (até 5 artigos da mesma base): o sistema e o
-   pedido do `montarPrompt` (com as `REGRAS_CARD_V2` do card-infográfico) uma vez e o ARTIGO de cada um.
-3. Escrever: um subagente por lote, no máximo 3 ao mesmo tempo (com 1 ou 2 lotes, escreva você). Cada um lê o seu
-   `lote-N.md` e grava, para cada artigo, `$T/mural/<slug>.resposta.json` = exatamente `{"card":{…},"pagina":{…}}`.
+   PubMed) → uma subpasta `lote-N/` por lote (até 5 artigos da mesma base), com `lote.md` (o sistema e o pedido do
+   `montarPrompt`, com as `REGRAS_CARD_V2` do card-infográfico, uma vez e o ARTIGO de cada um) e os `<slug>.fonte.json`.
+   Artigo sem texto fica em `$T/mural/<slug>.fonte.json` (vira falha `sem_texto`, como no servidor).
+3. Escrever: um subagente por lote, no máximo 3 ao mesmo tempo, pelo protocolo da seção 7 (com 1 ou 2 lotes, faça
+   você). Para cada artigo, `<pasta do lote>/<slug>.resposta.json` = exatamente `{"card":{…},"pagina":{…}}`.
    - O card-infográfico é obrigatório: `titulo_card`, `objetivo`, `desfecho`, `resultado` com `grafico` ou `numeros`,
      e 2 a 4 `pratica`. Sem ele a ferramenta recusa (o site espera `card.resultado`).
    - Todo número tem de estar no texto, escrito com vírgula decimal ("8·7%" da Lancet = "8,7%"). Nada de calcular.
    - Dentro dos textos, nunca aspas duplas (use simples).
-4. `node $F/artigo.js validar $T/mural` → `gerarArtigo` do lib (normalizar, `conferirNumeros` até `MAX_NUMEROS_FORA`,
+4. `node $F/artigo.js validar <pasta do lote>` (ou `$T/mural`, que junta tudo, inclusive os sem texto) → `gerarArtigo` do lib (normalizar, `conferirNumeros` até `MAX_NUMEROS_FORA`,
    `normCardV2`) + palavras vetadas em todo o texto. Recusado → corrija a resposta e valide de novo. Depois de 2
    tentativas sem passar, `node $F/artigo.js validar $T/mural --falhas` grava a falha como o servidor (status `falhou`,
    `meta.motivo`; sem texto = tentativas 2). Escreve `gravar.sql`: linha como o `gravar` do lib (status ok, card, pagina,
@@ -183,14 +184,15 @@ Refazer cards antigos no formato card-infográfico é outra ferramenta (`card-v2
    Salve em `$T/disc/candidatos.json`.
 2. `node $F/discussao.js texto $T/disc/candidatos.json $T/disc 5` → `selecionar` do servidor (até 5 por rodada),
    `fetchFullText` (PMC) e, para cada um, `<slug>.pedido.md` (o `SISTEMA` + `montarPrompt` de lib/discussao.js, com o
-   texto integral e as tabelas) e `<slug>.fonte.json`. Sem texto integral → registrado na validação (não volta por 14 dias).
-3. Escrever: um subagente por artigo, no máximo 3 ao mesmo tempo. Lê o `<slug>.pedido.md` e grava só o markdown em
-   `$T/disc/<slug>.md`, com as seções do pedido.
+   texto integral e as tabelas) e `<slug>.fonte.json`, numa subpasta `$T/disc/<slug>/` por artigo. Sem texto integral →
+   `$T/disc/<slug>.fonte.json`, registrado na validação (o artigo não volta à fila por 14 dias).
+3. Escrever: um subagente por artigo, no máximo 3 ao mesmo tempo, pelo protocolo da seção 7. Lê o `<slug>.pedido.md` e
+   grava só o markdown em `$T/disc/<slug>/<slug>.md`, com as seções do pedido.
    - Tabela: marcador `[[TABELA:n]]` sozinho na linha, só quando a licença permite (o pedido diz) E o cabeçalho da
      tabela casa com as colunas. O leitor do JATS às vezes desloca o cabeçalho de tabela com grupos (ex.: "16:8 ·
      LSM (SE)" sobre a coluna do total); tabela desalinhada não entra: cite os números no texto.
    - Figura só por referência ("A Figura 2 mostra…"); nenhum número que não esteja no texto.
-4. `node $F/discussao.js validar $T/disc` → `gerarDiscussao` do lib (DCB, mínimo de 800 caracteres antes das tabelas,
+4. `node $F/discussao.js validar $T/disc/<slug>` (ou `$T/disc`, que junta tudo e registra as falhas) → `gerarDiscussao` do lib (DCB, mínimo de 800 caracteres antes das tabelas,
    `inserirTabelas`) + palavras vetadas; "números a conferir" = números do texto que não aparecem no artigo: confira
    cada um. Escreve `gravar.sql` (upsert em `endodirect_mural_discussoes` com o meta do servidor: pmcid, licenca,
    palavras, figuras, tabelas, tabelas_inseridas, `modelo: 'claude-code'`, em). Discussão que já existe não é tocada
@@ -210,8 +212,14 @@ Refazer cards antigos no formato card-infográfico é outra ferramenta (`card-v2
 
 - Ordem: radar → notícias → Mural → discussões (o essencial primeiro; o modo essencial para depois da etapa 3).
 - Tetos por rodada: radar 60, notícias 6 (o do servidor), Mural 25, discussões 5.
-- Lotes: o pedido comum vai uma vez por lote; subagentes no máximo 3 por vez, cada um com o caminho do seu lote e de onde
-  gravar (não com o texto colado no prompt).
+- Lotes: o pedido comum vai uma vez por lote. Subagentes no máximo 3 por vez. **Protocolo do subagente:** recebe só o
+  caminho da pasta do seu lote (nunca o texto colado no prompt) e esta instrução: "Leia o lote.md (ou <slug>.pedido.md)
+  desta pasta, escreva as respostas nos arquivos que ele indica, rode `node .claude/skills/mural-claude-code/<ferramenta>
+  validar <pasta>`, corrija as recusas e valide de novo, rode o `gravar.sql` da pasta inteiro numa chamada do
+  `mcp__Supabase__execute_sql` (projeto eutizblmrcypzyqzczgq) e devolva uma linha: quantos gravados, quantos recusados e
+  a conferência." Assim o SQL grande (o texto vai inteiro nele) não passa pela conversa principal. Sem o conector no
+  subagente, ele devolve o caminho do `gravar.sql` e você roda.
+- Pouco trabalho (até ~10 itens do radar, 1–2 lotes do Mural, 1 discussão): faça você mesmo; subagente custa a partida.
 - Nunca leia o payload inteiro (~9,7 MB): use só os SQL acima. Não releia o que a ferramenta já conferiu.
 
 ## 8. Relatório (curto)

@@ -15,6 +15,7 @@ const path = require('path');
 const P = require('./ponte');
 
 const LIMITE_PADRAO = 60;
+const LOTE_ITENS = 15;
 const CAMPOS_ARTIGO = ['titulo_pt', 'tipo', 'studyType', 'subespecialidade', 'texto', 'resumo', 'porque', 'aiSummary'];
 
 function sqlPendentes(limite) {
@@ -70,7 +71,6 @@ async function resumoDoRss(it) {
 }
 
 async function ler(pendentes, pasta) {
-  const radar = P.lib('radar.js');
   const { fetchArticles } = P.lib('pubmed.js');
   const lista = (Array.isArray(pendentes) ? pendentes : []).filter((x) => x && x.sourceId);
   const pmids = lista.filter((x) => /^pubmed:\d+$/.test(x.sourceId)).map((x) => x.sourceId.split(':')[1]);
@@ -96,7 +96,22 @@ async function ler(pendentes, pasta) {
       itens.push(Object.assign(base, { sigla: it.sourceId.split(':')[1] || '', cabecalho: corte > 0 ? texto.slice(0, corte) : '', abstract: corte > 0 ? texto.slice(corte + 2) : texto, origem: 'texto gravado' }));
     }
   }
-  // O pedido de cada item, exatamente como o lib o mandaria à API.
+  // Lotes de até LOTE_ITENS: com um lote só, tudo na própria pasta; com mais, uma subpasta lote-N/ por lote (um subagente
+  // escreve, valida e grava o seu lote; o SQL grande não passa pela conversa principal).
+  const lotes = [];
+  for (let i = 0; i < itens.length; i += LOTE_ITENS) lotes.push(itens.slice(i, i + LOTE_ITENS));
+  const pastas = [];
+  for (let k = 0; k < lotes.length; k++) {
+    const dir = lotes.length === 1 ? pasta : path.join(pasta, 'lote-' + (k + 1));
+    await escreverLote(dir, lotes[k], k + 1, lotes.length);
+    pastas.push(dir);
+  }
+  return { itens: itens.length, lotes: pastas, sem_texto: itens.filter((x) => !x.abstract).map((x) => x.id), origem: itens.map((x) => x.id + ' ← ' + x.origem) };
+}
+
+// O pedido de cada item, exatamente como o lib o mandaria à API: sistema e instruções uma vez, os dados de cada item.
+async function escreverLote(dir, itens, k, total) {
+  const radar = P.lib('radar.js');
   const grupos = {};
   for (const it of itens) {
     let ped;
@@ -107,19 +122,18 @@ async function ler(pendentes, pasta) {
     grupos[g] = grupos[g] || { sistema: ped.sistema, instrucoes: corte > 0 ? ped.mensagem.slice(corte + 2) : '', itens: [] };
     grupos[g].itens.push({ id: it.id, dados: corte > 0 ? ped.mensagem.slice(0, corte) : ped.mensagem });
   }
-  P.gravar(path.join(pasta, 'itens.json'), itens);
-  const partes = ['# Radar: resumo de ' + itens.length + ' item(ns) para o Mural', '',
+  P.gravar(path.join(dir, 'itens.json'), itens);
+  const partes = ['# Radar: lote ' + k + ' de ' + total + ' (' + itens.length + ' item(ns)) para o Mural', '',
     'Para CADA item, escreva o JSON pedido nas instruções do grupo dele, usando SÓ o texto do item. Grave tudo em',
-    '`' + path.join(pasta, 'respostas.json') + '` (com subagentes, cada um em respostas-N.json) assim:',
-    '{"itens":[{"id":"<id exato>", ...campos do JSON pedido...}]}.',
+    '`' + path.join(dir, 'respostas.json') + '` assim: {"itens":[{"id":"<id exato>", ...campos do JSON pedido...}]}.',
+    'Depois: node .claude/skills/mural-claude-code/radar.js validar ' + dir + ' e rode o gravar.sql dessa pasta (fora das janelas do radar).',
     'Português do Brasil; fármacos pela DCB; nunca "diabético(a)"/"obeso(a)" para a pessoa; sem "freio", "desmame/desmamar", "justamente".', ''];
   Object.keys(grupos).forEach((g) => {
     const G = grupos[g];
     partes.push('## Grupo: ' + g, '', '### Sistema', G.sistema, '', '### Instruções', G.instrucoes, '', '### Itens', '');
     G.itens.forEach((x) => partes.push('#### id: ' + x.id, x.dados, ''));
   });
-  P.gravar(path.join(pasta, 'lote.md'), partes.join('\n'));
-  return { itens: itens.length, sem_texto: itens.filter((x) => !x.abstract).map((x) => x.id), origem: itens.map((x) => x.id + ' ← ' + x.origem) };
+  P.gravar(path.join(dir, 'lote.md'), partes.join('\n'));
 }
 
 // O "article" que o radar tinha nas mãos quando chamou summarizeWithAI/buildMuralItem.
@@ -165,11 +179,14 @@ async function montar(it, resp) {
 }
 
 async function validar(pasta) {
-  const itens = P.lerJson(path.join(pasta, 'itens.json'));
-  const porId = P.lerRespostas(pasta);
+  // A pasta de um lote (itens.json) ou a pasta de cima, com as subpastas lote-N/: tudo num SQL só.
+  const fs = require('fs');
+  const dirs = fs.existsSync(path.join(pasta, 'itens.json')) ? [pasta]
+    : fs.readdirSync(pasta).filter((d) => /^lote-\d+$/.test(d) && fs.existsSync(path.join(pasta, d, 'itens.json'))).map((d) => path.join(pasta, d));
+  const pares = [];
+  dirs.forEach((d) => { const porId = P.lerRespostas(d); P.lerJson(path.join(d, 'itens.json')).forEach((it) => pares.push([it, porId[it.id]])); });
   const patches = [], ocultar = [], recusas = [], semResposta = [];
-  for (const it of itens) {
-    const r = porId[it.id];
+  for (const [it, r] of pares) {
     if (!r) { semResposta.push(it.id); continue; }
     const m = await montar(it, r);
     if (m.recusa) { recusas.push([it.id, m.recusa]); continue; }

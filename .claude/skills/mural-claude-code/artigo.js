@@ -61,7 +61,6 @@ async function texto(fila, pasta) {
     if (fonte) fonte.texto = P.entidades(fonte.texto);
     const s = P.slug(it.source_id);
     if (!fonte) { semTexto.push(it.source_id); P.gravar(path.join(pasta, s + '.fonte.json'), { item: it, fonte: null }); continue; }
-    P.gravar(path.join(pasta, s + '.fonte.json'), { item: it, fonte });
     prontos.push({ it, fonte, s });
     await P.dormir(350);
   }
@@ -79,28 +78,36 @@ async function texto(fila, pasta) {
       atual.chars += artigo.length;
     });
   });
+  // Cada lote numa subpasta própria (lote-N/: lote.md + <slug>.fonte.json): um subagente escreve, valida e grava o seu
+  // lote sem tocar nos outros, e o SQL grande não passa pela conversa principal.
   lotes.forEach((l, i) => {
+    const dir = path.join(pasta, 'lote-' + (i + 1));
     const md = ['# Mural: lote ' + (i + 1) + ' de ' + lotes.length + ' (' + l.itens.length + ' artigo(s); base: ' + l.base + ')', '',
       'Para CADA artigo abaixo, monte o JSON pedido ({"card":…,"pagina":…}) só com o texto dele e grave em',
-      '`' + pasta + '/<arquivo>.resposta.json` (o nome está no título de cada artigo). Depois: node artigo.js validar ' + pasta, '',
+      '`' + dir + '/<arquivo>.resposta.json` (o nome está no título de cada artigo).',
+      'Depois: node .claude/skills/mural-claude-code/artigo.js validar ' + dir + ' e rode o gravar.sql dessa pasta.', '',
       '## Sistema', M.SISTEMA, '', '## Pedido (vale para todos os artigos deste lote)', l.regras, ''];
-    l.itens.forEach((x) => md.push('## Artigo ' + x.id + ' → ' + x.s + '.resposta.json', x.artigo, ''));
-    P.gravar(path.join(pasta, 'lote-' + (i + 1) + '.md'), md.join('\n'));
+    l.itens.forEach((x) => {
+      md.push('## Artigo ' + x.id + ' → ' + x.s + '.resposta.json', x.artigo, '');
+      const pr = prontos.find((y) => y.s === x.s);
+      P.gravar(path.join(dir, x.s + '.fonte.json'), { item: pr.it, fonte: pr.fonte });
+    });
+    P.gravar(path.join(dir, 'lote.md'), md.join('\n'));
   });
   return { artigos: lista.length, com_texto: prontos.length, integral: prontos.filter((x) => x.fonte.base === 'texto_integral').length,
-    sem_texto: semTexto, lotes: lotes.map((l, i) => 'lote-' + (i + 1) + '.md: ' + l.itens.map((x) => x.s).join(', ')) };
+    sem_texto: semTexto, lotes: lotes.map((l, i) => 'lote-' + (i + 1) + '/lote.md: ' + l.itens.map((x) => x.s).join(', ')) };
 }
 
 async function validar(pasta, opts) {
   const M = P.lib('mural-artigo.js');
   const comFalhas = !!(opts && opts.falhas);
-  const arqs = fs.readdirSync(pasta).filter((f) => f.endsWith('.fonte.json')).sort();
+  const arqs = P.arquivosFonte(pasta);
   const ok = [], falhas = [], recusas = [], semResposta = [];
   for (const f of arqs) {
-    const { item, fonte } = P.lerJson(path.join(pasta, f));
+    const { item, fonte } = P.lerJson(f);
     const sid = item.source_id;
     if (!fonte) { falhas.push({ sid, meta: { motivo: 'sem_texto', detalhe: '', numeros_fora: [], origem: 'fila', em: Date.now(), por: 'claude-code' } }); continue; }
-    const arqR = path.join(pasta, f.replace(/\.fonte\.json$/, '.resposta.json'));
+    const arqR = f.replace(/\.fonte\.json$/, '.resposta.json');
     if (!fs.existsSync(arqR)) { semResposta.push(sid); continue; }
     const txt = fs.readFileSync(arqR, 'utf8');
     const out = await P.comIA(() => txt, () => M.gerarArtigo('claude-code', item, { fonte, fetch: global.fetch }));
