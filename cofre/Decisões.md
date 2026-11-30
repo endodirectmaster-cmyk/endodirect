@@ -25,6 +25,11 @@ Log de decisões de produto e técnicas (mais recentes no topo).
   autoexplicativo ("DMG com 1 ponto alterado", nunca "DMG-1"; até 32 caracteres). Backup dos cards antes:
   `endodirect_mural_artigos_bkp_20261130_etapas`. Lição de CSS: `.mv-corpo>*{flex:0 0 auto}` vinha DEPOIS e
   anulava o `flex:1` do `.mv-info` (mesma especificidade); as regras do card em etapas levam `.mv-card` na frente.
+  **Mesmo dia, depois do deploy:** o professor viu os cards só com "Resultados". As etapas dos cards prontos só
+  corriam com a fila dos 30 dias VAZIA, e um artigo ficou preso nela (fila = 1): nenhum card antigo foi preenchido.
+  Agora a partida dispara `artigo_etapas` sempre que a fila é menor que um lote (8). Para duas correntes não pagarem
+  a mesma geração, `etapasLote` marca `meta.etapas_andamento` nos que pegou e pula os marcados há menos de 3 min.
+  Lição: gatilho "quando a fila esvaziar" precisa de saída para fila que nunca chega a zero.
 - **📐 MURAL: CARDS DO MESMO FORMATO E DO MESMO TAMANHO (2026-11-30, v551; prévia aprovada: "Pode").** Professor
   (print): *"o tamanho dos cards não está homogêneo. A ideia é que todos eles têm o mesmo formato e o mesmo tamanho"*.
   Cada faixa do card tem altura fixa: tags e periódico em 1 linha (o periódico encurta com "…", a data fica), título em

@@ -215,6 +215,9 @@ module.exports = async function handler(req, res) {
         const resto = ids.slice(1);
         if (resto.length) await Promise.all(resto.map((id) => dispararArtigos({ sourceId: id })));
         disparados = resto.length;
+        // Fila curta (menos que um lote): as etapas dos cards prontos correm junto. Antes só corriam com a fila
+        // VAZIA, e um artigo preso na fila (30/11/2026) deixou ~420 cards sem objetivo/desfecho/conclusão.
+        if (ids.length < LOTE_ARTIGOS) { try { await dispararCadeia({ action: 'artigo_etapas' }); } catch (e) { /* segue */ } }
       }
       const out = await muralArtigo.gerarEGravar(alvo, { origem });
       // A PARTIDA (sem sourceId) dá a próxima partida ao terminar a sua geração, até a fila dos
