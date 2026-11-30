@@ -40,6 +40,11 @@ ok(/<div class="mv-prep">/.test(js) && /Infográfico em preparo/.test(js) && /\n
 ok(/var soNews=e\.t==='Breaking News';/.test(grade) && /return \(soNews\|\|muralDisplayType\(a\)!=='Breaking News'\)&&\(admin\|\|e\.t\|\|a!==destaque\)&&/.test(grade), 'Breaking News fora da grade (só a mais recente na faixa); com o filtro Tipo = Breaking News, todas em cards');
 // Professor, 30/11/2026 (prints das listas abertas): "Reduza um pouco mais a fonte" → 13px no computador; o celular segue com 16px.
 ok(/\n@media \(hover:hover\) and \(pointer:fine\)\{\.mv-sel select\{font-size:13px\}\}/.test(html), 'lista aberta dos filtros com fonte menor no computador (13px)');
+// Professor, 30/11/2026 (print): "A ideia é que todos eles têm o mesmo formato e o mesmo tamanho" → faixas de altura fixa.
+ok(/\n\.mv-card h3\{display:-webkit-box;-webkit-line-clamp:3;[^}]*height:4\.05em/.test(html) && /\n\.mv-corpo\{height:25\.5rem;/.test(html) && /\n\.mv-corpo>\.mv-frase\{[^}]*-webkit-line-clamp:4/.test(html) && /\n\.mv-vis\{flex:1 1 0!important/.test(html), 'card de tamanho fixo: título em 3 linhas, corpo de altura fixa, frase em 4 linhas, infográfico no espaço que sobra');
+ok(/<div class="mv-corpo">'\+img\+corpo\+'<\/div>/.test(js) && /'<div class="mv-vis">'\+vis\+'<\/div>'/.test(js), 'card com corpo e quadro do infográfico');
+ok(/\n\.mv-vis \.mv-esq li div>span\{display:-webkit-box/.test(html) && !/\n\.mv-vis \.mv-esq li span\{/.test(html), 'clamp do esquema só no texto do bloco (o círculo numerado não é afetado)');
+ok(/\n\.mv-card>\.mv-acoes\{display:grid;grid-template-columns:1fr 1fr\}/.test(html), 'botões do professor em 2×2 (mesma altura em todo card)');
 ok(/MURAL_PER_PAGE=9;/.test(js), '9 artigos por página (professor: "não deixar muitos artigos numa página só")');
 ok(/admMuralSecHTML=function\(\)\{[\s\S]*?muralGradeHTML\(true\)/.test(js) && /initMural=function\(\)\{[\s\S]*?muralGradeHTML\(false\)/.test(js), 'a mesma grade no painel do aluno e no do professor');
 ok(/function muralPodeGerar\(a\)\{return !!\(a&&a\.sourceId&&!muralEhComunicado\(a\)/.test(js), 'página completa nunca é pedida para comunicado/Breaking News');
