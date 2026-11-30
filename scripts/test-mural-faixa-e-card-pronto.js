@@ -1,0 +1,279 @@
+#!/usr/bin/env node
+// MURAL: FAIXA DE COMUNICADOS, INFOGRÁFICO PRONTO ANTES DE SUBIR E CARD RECOLHIDO (30/11/2026).
+//
+// Três pedidos do professor no mesmo dia, rodando o código de verdade do index.html (jsdom):
+//  1. "Faixa própria acima dos artigos — os comunicados saem da grade dos artigos e ficam numa faixa estreita, com os
+//     3 mais recentes lado a lado e um link para ver todos. A grade fica só com artigos." (painel do aluno)
+//  2. "antes de subir para o site, já produz os infográficos e só permite subir para o site aqueles que já estão
+//     prontos" + "No painel do professor também, só aparecer quando o infográfico estiver pronto."
+//  3. "para despoluir um pouco cada página, tem como deixar apenas uma parte do card aparecendo? E aí, se o aluno
+//     clicar, aparece todo o card."
+//
+// 🧨 Os modos de quebrar isto em silêncio:
+//  - comunicado voltar para a grade (ou a faixa sumir) sem ninguém pedir o filtro Tipo = Comunicado;
+//  - o número do "Ver todos os comunicados (N)" não bater com o que a grade mostra depois do clique;
+//  - a faixa aparecer no painel do professor, ou a Breaking News mudar de lugar;
+//  - artigo do formato novo sem card aparecer (vazio ou com "Infográfico em preparo") em qualquer dos painéis, ou
+//    contar no "N com estes filtros", na paginação ou nas opções de filtro;
+//  - a grade desenhar antes de a rpc dos cards responder e depois pular (ou ficar carregando para sempre se a rpc falha);
+//  - a rpc ser chamada com mais de 60 ids (o teto dela) e os excedentes nunca chegarem;
+//  - o card recolhido abrir a página do artigo no 1º clique, perder o estado aberto no redesenho, ou o artigo antigo
+//    e o comunicado ganharem o botão de recolher.
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+const { JSDOM, VirtualConsole } = require('jsdom');
+
+const raiz = path.join(__dirname, '..');
+const html = fs.readFileSync(path.join(raiz, 'index.html'), 'utf8');
+let bad = 0;
+const ok = (n, c, extra) => { if (!c) { bad++; console.log('  ✗ ' + n + (extra ? ' — ' + extra : '')); } };
+function corpo(nome) {
+  const i = html.indexOf('\nfunction ' + nome + '(');
+  if (i < 0) throw new Error('função ' + nome + ' não encontrada');
+  let d = 0;
+  for (let j = html.indexOf('{', i); j < html.length; j++) {
+    if (html[j] === '{') d++;
+    else if (html[j] === '}') { d--; if (!d) return html.slice(i, j + 1); }
+  }
+  throw new Error('não fechou ' + nome);
+}
+function linhaVar(nome) { const i = html.indexOf('\nvar ' + nome + '='); if (i < 0) throw new Error('var ' + nome); return html.slice(i, html.indexOf(';\n', i) + 1); }
+function blocoVar(nome) { const i = html.indexOf('\nvar ' + nome + '=['); if (i < 0) throw new Error('var ' + nome); return html.slice(i, html.indexOf('];', i) + 2); }
+
+const vc = new VirtualConsole(); vc.on('jsdomError', function () {});
+const dom = new JSDOM('<body><div id="mural-pc"></div><span id="mural-updated"></span><div id="adm-pc"></div></body>', { url: 'https://www.endodirect.com.br/', runScripts: 'outside-only', virtualConsole: vc, pretendToBeVisual: true });
+const ctx = vm.createContext(dom.getInternalVMContext());
+const run = (c) => vm.runInContext(c, ctx);
+const doc = dom.window.document;
+const D = 86400000, HOJE = Date.UTC(2026, 10, 30, 15);
+
+// Ambiente mínimo do app (o que o bloco do Mural usa de fora).
+run(`
+  var admAvisos=[],muralFilter='',muralTipoFilter='',muralPeriodicoFilter='',muralSort='novos',muralPage=0;
+  var admMuralFilter='',admMuralTipoFilter='',admMuralPeriodicoFilter='',admMuralSort='novos',admMuralPage=0;
+  var MURAL_PER_PAGE=10,muralInlineEdit=null,acervoTotais=null,currentUser={id:'u1'},admCurrentSec='mural',muralHasMore=false,muralLoadingMore=false,MURAL_RADAR_WINDOW=200;
+  var muralDiscIds={},muralDiscPrev={},rpcLog=[],rpcModo='ok',BANCO={},rpcPend=[];
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function safeHttpUrl(u){return /^https?:/.test(String(u||''))?u:'';}
+  function isAdminUser(){return false;}
+  function muralBodyText(a){return (a&&a.texto)||'';}
+  function muralTextHTML(t){return '<p>'+esc(t)+'</p>';}
+  function muralDiscussaoHTML(){return '';}
+  function muralInlineEditHTML(){return '';}
+  function ldHTML(t){return t;}
+  function notify(){}
+  function ensureLightbox(){}
+  function dedupeMuralList(l){return l;}
+  function normalizeMuralAviso(a){return a;}
+  function defaultMuralMap(){return {};}
+  function muralPushCtaHTML(){return '';}
+  function bindMuralPushCta(){}
+  function admMuralSecHTML(){return '<div class="adm-pc"><section class="mural-filter-card"></section></div>';}
+  function admCabHTML(){return '';}
+  function renderAdmSec(){}
+  function bindAdmSec(){}
+  // rpc dos cards simulada: devolve só os ids que têm card no "banco"; 'falha' = erro de rede; 'segura' = só responde
+  // quando o teste mandar (para ver a grade esperando).
+  function getSupabaseClient(){return {rpc:function(nome,args){
+    rpcLog.push({nome:nome,ids:(args&&args.p_ids)||[]});
+    if(nome!=='endodirect_mural_artigos_cards')return Promise.resolve({data:null});
+    if(rpcModo==='falha')return Promise.reject(new Error('rede'));
+    var d={};(args.p_ids||[]).forEach(function(id){if(BANCO[id])d[id]=BANCO[id];});
+    if(rpcModo==='segura')return new Promise(function(res){rpcPend.push(function(){res({data:d});});});
+    return Promise.resolve({data:d});
+  }};}
+`);
+run(['muralPlain', 'normalizeMuralSource', 'normalizeMuralType', 'inferMuralSubspecialty', 'muralSubspecialty', 'muralDisplayType',
+  'muralTypeRank', 'muralDayKey', 'muralSortList', 'muralSubMeta', 'avisoKeyStr', 'isRadarAuto', 'muralResumoPendente', 'muralVisivelAoAluno',
+  'muralTitulo', 'muralFilterOptions', 'muralPeriodicoDisplay', 'muralPeriodicoFp', 'muralPeriodicoKey', 'muralPeriodicoOptions',
+  'muralPagerHTML'].map(corpo).join('\n') + '\n' + blocoVar('MURAL_TYPES') + '\n' + blocoVar('MURAL_SUBSPECIALTY_FILTERS') + '\n'
+  + blocoVar('MURAL_PERIODICO_FILTERS') + '\n' + linhaVar('MURAL_RESUMO_PENDENTE_DESDE'));
+// O bloco inteiro do Mural novo (cards, card recolhido, grade, faixa, cliques), como está no index.html.
+const i0 = html.indexOf('var muralCards={},muralCardsTs={},muralPaginas={};'), i1 = html.indexOf('var __bindAdmSecMuralNovo=bindAdmSec;');
+ok('bloco do Mural novo encontrado', i0 > 0 && i1 > i0);
+run(html.slice(i0, i1));
+run('MURAL_PER_PAGE=50;'); // tudo numa página nos testes de conteúdo; a paginação (9) é conferida à parte
+
+// ---- dados (formato dos itens reais de radar_avisos / adm_avisos) ----
+const card = (titulo, grafico) => ({ titulo_card: titulo, objetivo: 'Objetivo do estudo', desfecho: 'Desfecho do estudo', pe: 'Coorte · 100 pacientes',
+  resultado: { subtitulo: 'achado', grafico: grafico === null ? undefined : (grafico || { tipo: 'barras', itens: [{ rotulo: 'A', valor: 40, texto: '40%' }, { rotulo: 'B', valor: 20, texto: '20%' }] }), numeros: [{ valor: '40%', rotulo: 'no grupo A' }], fonte: 'Fonte' },
+  pratica: [{ icone: 'check', titulo: 'Ação', detalhe: 'curta' }, { icone: 'alerta', titulo: 'Cuidado', detalhe: 'curto' }] });
+const art = (id, dias, extra) => Object.assign({ sourceId: 'pubmed:' + id, pmid: String(id), auto: true, aiSummary: true, tipo: 'Estudo Original', fonte: 'Diabetes', titulo: 'Article ' + id, titulo_pt: 'Artigo ' + id, texto: '📝 Resumo: resumo do artigo ' + id + '.', subespecialidade: 'Diabetes', at: HOJE - dias * D, link: 'https://doi.org/10/' + id }, extra || {});
+const com = (n, dias, extra) => Object.assign({ sourceId: 'society:SBD:https://diabetes.org.br/c' + n, society: 'SBD', tipo: 'Comunicado', fonte: 'SBD', titulo: 'Comunicado número ' + n + ' da SBD', texto: 'Publicado em: 27/11/2026\nFonte: SBD (Sociedade Brasileira de Diabetes)\n\nTexto do comunicado ' + n + ' sobre enfermagem e diabetes.', at: HOJE - dias * D }, extra || {});
+const bn = { tipo: 'Breaking News', fonte: 'Anvisa (gov.br)', titulo: 'Anvisa aprova semaglutida sintética', texto: 'Anvisa aprova semaglutida sintética. Em 30/11/2026...', at: HOJE - 0.2 * D, link: 'https://www.gov.br/anvisa/x' };
+const BASE = [bn,
+  com(1, 3), com(2, 3.01), com(3, 3.02), com(4, 14), com(5, 24),
+  { tipo: 'Evento', fonte: 'SBEM', titulo: 'Congresso de endocrinologia', texto: 'Evento.', at: HOJE - 5 * D },
+  art(101, 0.5, { subespecialidade: 'Obesidade', fonte: 'Obesity' }), art(102, 0.6, { subespecialidade: 'Tireoide', fonte: 'Thyroid' }),
+  art(103, 0.7, { subespecialidade: 'Adrenal', tipo: 'Metanálise' }),           // formato novo SEM card
+  art(104, 1, { subespecialidade: 'Osteometabolismo', fonte: 'Bone' }),
+  Object.assign(art(105, 1.2, { subespecialidade: 'Neuroendocrinologia' }), { sourceId: 'journalrss:NEJM:x105', pmid: '' }), // RSS sem card
+  art(106, 2, { subespecialidade: 'Endocrinologia Pediátrica' }),
+  art(107, 2.5, { subespecialidade: 'Lípides', tipo: 'Discussão Clínica' }),    // discussão: fora da regra do card
+  art(201, 45, { subespecialidade: 'Endocrinologia Feminina' }),                 // antes do formato novo, sem card
+  art(202, 50, { subespecialidade: 'Endocrinologia Masculina', sourceId: 'pubmed:202', pmid: '' }) // antigo, sem PMID
+];
+function carregar(lista, banco) {
+  ctx.__lista = lista; ctx.__banco = banco;
+  run(`admAvisos=__lista.map(function(a){return Object.assign({},a);});BANCO=__banco;muralCards={};muralCardsTs={};muralCardsResp={};muralCardsAbertos={};
+    muralFilter='';muralTipoFilter='';muralPeriodicoFilter='';muralSort='novos';muralPage=0;muralBusca='';muralDetalhe=null;
+    admMuralFilter='';admMuralTipoFilter='';admMuralPeriodicoFilter='';admMuralPage=0;muralBuscaAdm='';rpcLog=[];rpcModo='ok';rpcPend=[];`);
+}
+const BANCO = { 'pubmed:101': card('Card 101'), 'pubmed:102': card('Card 102', { tipo: 'proporcao', itens: [{ rotulo: 'X', peso: 30, texto: '30%' }, { rotulo: 'Y', peso: 70 }] }),
+  'pubmed:104': card('Card 104', { tipo: 'sequencia', itens: [{ rotulo: '1' }, { rotulo: '2', destaque: true }] }), 'pubmed:106': card('Card 106', null),
+  'pubmed:107': card('Card 107') };
+// Responde a rpc de todos os ids do recorte (como depois da 1ª chamada), sem passar pela rede.
+function responderTudo() { run(`admAvisos.forEach(function(a){if(a.sourceId){if(BANCO[a.sourceId])muralCards[a.sourceId]=BANCO[a.sourceId];muralCardsResp[a.sourceId]=true;muralCardsTs[a.sourceId]=Date.now();}});`); }
+const grade = (admin) => { const g = run('muralGradeHTML(' + (admin ? 'true' : 'false') + ')'); const d = doc.createElement('div'); d.innerHTML = g.html; d.__g = g; return d; };
+const chaves = (el, sel) => [].map.call(el.querySelectorAll(sel), (x) => x.getAttribute('data-mural-abrir'));
+const keyCom = (n) => 'society:SBD:https://diabetes.org.br/c' + n;
+const flush = () => new Promise((r) => setTimeout(r, 0));
+
+(async () => {
+  // ── 1. Faixa de Comunicados (aluno) ──────────────────────────────────────────────────────────────────────────
+  carregar(BASE, BANCO); responderTudo();
+  let g = grade(false);
+  const faixa = g.querySelector('section.mv-coms');
+  ok('🧨 aluno: a faixa "Comunicados" aparece acima da grade', !!faixa && g.innerHTML.indexOf('mv-coms') < g.innerHTML.indexOf('mv-grade'));
+  ok('faixa abaixo do destaque (Breaking News) do topo', g.innerHTML.indexOf('mv-destaque') >= 0 && g.innerHTML.indexOf('mv-destaque') < g.innerHTML.indexOf('mv-coms'));
+  ok('🧨 os 3 mais recentes, do mais novo para o mais antigo', JSON.stringify(chaves(g, '.mv-com')) === JSON.stringify([keyCom(1), keyCom(2), keyCom(3)]), JSON.stringify(chaves(g, '.mv-com')));
+  ok('🧨 link "Ver todos os comunicados (5)"', /Ver todos os comunicados \(5\)/.test((g.querySelector('[data-mv-coms-todos]') || {}).textContent || ''));
+  const c1 = g.querySelector('.mv-com');
+  ok('card compacto: fonte · data, título e resumo (sem repetir "Publicado em"/"Fonte")', c1 && /SBD/.test(c1.querySelector('.mv-com-meta').textContent) && /27\/11\/2026/.test(c1.querySelector('.mv-com-meta').textContent)
+    && /Comunicado número 1/.test(c1.querySelector('h3').textContent) && /Texto do comunicado 1/.test((c1.querySelector('p') || {}).textContent || '') && !/Publicado em|Fonte:/.test(c1.textContent));
+  ok('card da faixa abre pelo mesmo caminho (data-mural-abrir, role=button, tabindex)', c1 && c1.getAttribute('role') === 'button' && c1.getAttribute('tabindex') === '0');
+  let naGrade = chaves(g, '.mv-grade [data-mural-abrir]');
+  ok('🧨 grade sem nenhum Comunicado', !naGrade.some((k) => /society:SBD/.test(k)), JSON.stringify(naGrade));
+  ok('Breaking News continua fora da grade (só no destaque)', !naGrade.some((k) => /Anvisa aprova/.test(k)));
+  ok('Evento continua na grade (só o tipo Comunicado vai para a faixa)', naGrade.indexOf('Congresso de endocrinologia') >= 0);
+  // Tipo = Comunicado: a faixa some e todos voltam à grade.
+  run("muralTipoFilter='Comunicado';"); g = grade(false); naGrade = chaves(g, '.mv-grade [data-mural-abrir]');
+  ok('🧨 Tipo = Comunicado: sem faixa e os 5 comunicados na grade (o número do link bate)', !g.querySelector('.mv-coms') && naGrade.filter((k) => /society:SBD/.test(k)).length === 5 && naGrade.length === 5, JSON.stringify(naGrade));
+  // Outro tipo: a grade só com ele; a faixa segue (respeita área/periódico/busca, não o tipo).
+  run("muralTipoFilter='Estudo Original';"); g = grade(false);
+  ok('Tipo = Estudo Original: grade só com ele, faixa continua', !!g.querySelector('.mv-coms') && chaves(g, '.mv-grade [data-mural-abrir]').every((k) => /pubmed:/.test(k)));
+  run("muralTipoFilter='';muralBusca='comunicado número 4';"); g = grade(false);
+  ok('busca: a faixa só com o comunicado que casa, e "(1)"', JSON.stringify(chaves(g, '.mv-com')) === JSON.stringify([keyCom(4)]) && /\(1\)/.test(g.querySelector('[data-mv-coms-todos]').textContent));
+  run("muralBusca='';muralFilter='Diabetes';"); g = grade(false);
+  ok('filtro de área: comunicado não tem área, a faixa some', !g.querySelector('.mv-coms'));
+  run("muralFilter='';");
+  // Comunicado como destaque do topo (sem Breaking News): não se repete na faixa, mas conta no "Ver todos".
+  carregar(BASE.filter((a) => a !== bn), BANCO); responderTudo(); g = grade(false);
+  ok('comunicado do destaque não se repete na faixa; "(5)" conta com ele', g.querySelector('.mv-destaque') && g.querySelector('.mv-destaque').getAttribute('data-mural-abrir') === keyCom(1)
+    && JSON.stringify(chaves(g, '.mv-com')) === JSON.stringify([keyCom(2), keyCom(3), keyCom(4)]) && /\(5\)/.test(g.querySelector('[data-mv-coms-todos]').textContent));
+  carregar(BASE.filter((a) => a.tipo !== 'Comunicado'), BANCO); responderTudo(); g = grade(false);
+  ok('sem comunicado no recorte: sem faixa', !g.querySelector('.mv-coms'));
+  // Professor: nada muda (comunicados na grade, sem faixa).
+  carregar(BASE, BANCO); responderTudo(); g = grade(true);
+  ok('🧨 painel do professor: sem faixa e com os comunicados na grade', !g.querySelector('.mv-coms') && chaves(g, '.mv-grade [data-mural-abrir]').filter((k) => /society:SBD/.test(k)).length === 5);
+  ok('painel do professor: Breaking News segue fora da grade', !chaves(g, '.mv-grade [data-mural-abrir]').some((k) => /Anvisa aprova/.test(k)));
+
+  // ── 2. Na tela: "Ver todos" aplica o filtro; o card da faixa abre o detalhe ─────────────────────────────────
+  carregar(BASE, BANCO); responderTudo(); run('initMural();');
+  const pc = doc.getElementById('mural-pc');
+  ok('initMural desenha a faixa', !!pc.querySelector('.mv-coms .mv-com'));
+  pc.querySelector('[data-mv-coms-todos]').click();
+  ok('🧨 "Ver todos os comunicados" aplica Tipo = Comunicado e a grade mostra os 5', run('muralTipoFilter') === 'Comunicado' && !pc.querySelector('.mv-coms')
+    && pc.querySelectorAll('.mv-grade .mv-card-com').length === 5 && /Comunicado/.test(pc.querySelector('select[data-mv-f="t"]').value));
+  run("muralTipoFilter='';initMural();");
+  pc.querySelector('.mv-com').dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true }));
+  ok('🧨 clicar no card da faixa abre o detalhe do comunicado', run('muralDetalhe') === keyCom(1) && !!pc.querySelector('.mv-det'));
+  run('muralDetalhe=null;');
+
+  // ── 3. Infográfico pronto antes de subir ─────────────────────────────────────────────────────────────────────
+  carregar(BASE, BANCO); responderTudo();
+  for (const admin of [false, true]) {
+    const p = admin ? 'professor' : 'aluno';
+    g = grade(admin);
+    const k = chaves(g, '.mv-grade [data-mural-abrir]');
+    ok('🧨 ' + p + ': artigo do formato novo sem card fica de fora (PubMed e RSS de revista)', k.indexOf('pubmed:103') < 0 && k.indexOf('journalrss:NEJM:x105') < 0, JSON.stringify(k));
+    ok(p + ': artigos com card entram', ['pubmed:101', 'pubmed:102', 'pubmed:104', 'pubmed:106'].every((x) => k.indexOf(x) >= 0));
+    ok(p + ': discussão clínica e artigos de antes do formato novo seguem como antes', k.indexOf('pubmed:107') >= 0 && k.indexOf('pubmed:201') >= 0 && k.indexOf('pubmed:202') >= 0);
+    ok('🧨 ' + p + ': nenhum "Infográfico em preparo" nem "Infográfico pendente"', !/Infográfico em preparo|Infográfico pendente/i.test(g.innerHTML));
+    ok(p + ': Tipo "Metanálise" (só o artigo sem card) não vira opção de filtro', ![].some.call(g.querySelectorAll('select[data-mv-f="t"] option'), (o) => o.value === 'Metanálise'));
+    ok(p + ': devolve os ids sem card para a rpc', JSON.stringify(g.__g.semCard.slice().sort()) === JSON.stringify(['journalrss:NEJM:x105', 'pubmed:103']));
+  }
+  ok('antigo sem card: o aviso que ocupa o espaço (página completa / resumo), nunca "em preparo"', /Página completa do artigo/.test(g.querySelector('[data-mural-abrir="pubmed:201"]').innerHTML) && /Resumo do artigo/.test(g.querySelector('[data-mural-abrir="pubmed:202"]').innerHTML));
+  // Contagem e paginação só com o que aparece: 9 por página.
+  const muitos = BASE.slice(); const bancoMuitos = Object.assign({}, BANCO);
+  for (let i = 0; i < 12; i++) { muitos.push(art(300 + i, 3 + i * 0.1, { subespecialidade: 'Obesidade', fonte: 'Obesity' })); if (i < 5) bancoMuitos['pubmed:' + (300 + i)] = card('C' + i); }
+  carregar(muitos, bancoMuitos); responderTudo(); run("MURAL_PER_PAGE=9;muralBusca='artigo 30';"); g = grade(false);
+  ok('9 por página no Mural (a regra do professor continua)', /\nMURAL_PER_PAGE=9;/.test(html));
+  ok('🧨 "N com estes filtros" conta só os 5 que têm card (dos 12)', /<b>5<\/b> com estes filtros/.test(g.innerHTML) && g.querySelectorAll('.mv-grade .mv-card').length === 5);
+  run("muralBusca='';muralFilter='Obesidade';"); g = grade(false);
+  ok('🧨 paginação conta só o que aparece (Obesidade: 6 com card → 1 página, sem paginador)', g.__g.pages === 1 && !g.querySelector('.mural-pager') && g.querySelectorAll('.mv-grade .mv-card').length === 6);
+  run("acervoTotais={mural:2000};muralFilter='';"); g = grade(false);
+  // 2.000 no servidor − 9 sem card no aparelho (103, o RSS 105 e 7 dos 12 novos).
+  ok('total do servidor sem os artigos do aparelho que ainda não têm card', /^1\.991 artigos/.test(g.querySelector('.mv-sub').textContent), g.querySelector('.mv-sub').textContent);
+  run('acervoTotais=null;MURAL_PER_PAGE=50;');
+  // Enquanto a rpc não respondeu: carregando, sem card nenhum e sem paginador.
+  carregar(BASE, BANCO); g = grade(false);
+  ok('🧨 rpc ainda sem resposta: "Carregando os artigos…" no lugar da grade, sem cards e sem paginador', !!g.querySelector('.mv-grade .mv-carregando') && !g.querySelector('.mv-grade .mv-card') && !g.querySelector('.mural-pager') && g.__g.pageAvisos.length === 0);
+  ok('faixa e destaque não esperam a rpc', !!g.querySelector('.mv-coms') && !!g.querySelector('.mv-destaque'));
+  // De ponta a ponta: initMural pede, a rpc responde depois, a grade aparece já sem os itens sem card.
+  carregar(BASE, BANCO); run("rpcModo='segura';initMural();");
+  ok('initMural: 1º desenho é o carregando', !!pc.querySelector('.mv-carregando') && !pc.querySelector('.mv-grade .mv-card'));
+  run('rpcPend.forEach(function(f){f();});'); await flush(); await flush();
+  ok('🧨 initMural: quando a rpc responde, a grade sai pronta e só com card', !pc.querySelector('.mv-carregando') && !!pc.querySelector('[data-mural-abrir="pubmed:101"]') && !pc.querySelector('[data-mural-abrir="pubmed:103"]'));
+  // rpc fora do ar: não fica carregando para sempre (e o artigo sem card não aparece).
+  carregar(BASE, BANCO); run("rpcModo='falha';initMural();"); await flush(); await flush();
+  ok('🧨 rpc com erro: a grade sai (sem os artigos que dependem do card), nada de carregar para sempre', !pc.querySelector('.mv-carregando') && !!pc.querySelector('[data-mural-abrir="pubmed:201"]') && !pc.querySelector('[data-mural-abrir="pubmed:101"]'));
+  // Lotes de 60 e o intervalo de 5 min.
+  carregar([], {}); ctx.__ids = Array.from({ length: 130 }, (_, i) => 'pubmed:' + (9000 + i)); run('BANCO={"pubmed:9000":{resultado:{}}};var __n=0;muralCarregarCardsIds(__ids,function(){__n++;});');
+  await flush(); await flush();
+  const lotes = run('rpcLog').map((x) => x.ids.length);
+  ok('🧨 rpc em lotes de no máximo 60 ids (130 → 60+60+10)', JSON.stringify(lotes) === '[60,60,10]', JSON.stringify(lotes));
+  ok('todos os ids marcados como respondidos; o card que veio fica guardado', run('__ids.every(function(id){return muralCardsResp[id];})') && run('!!muralCards["pubmed:9000"]'));
+  run('rpcLog=[];muralCarregarCardsIds(__ids,null);');
+  ok('id pedido há menos de 5 min não é pedido de novo', run('rpcLog.length') === 0);
+  run('muralCardsTs["pubmed:9000"]=0;rpcLog=[];muralCarregarCardsIds(__ids,null);');
+  ok('card refeito pelo professor (Ts = 0) é pedido de novo, mesmo já existindo', run('rpcLog.length') === 1 && run('rpcLog[0].ids.join()') === 'pubmed:9000');
+  ok('Refazer página não apaga o card antigo da tela (pede de novo com Ts = 0)', /\.then\(function\(\)\{muralCardsTs\[sid\]=0;muralPaginas\[sid\]=null;muralRender\(true\);/.test(html) && !/delete muralCards\[sid\]/.test(html));
+  ok('painel do professor pede os cards dos sem resposta também', /admMuralUltSemCard=g\.semCard;/.test(html) && /\.concat\(admMuralUltSemCard\)/.test(html));
+
+  // ── 4. Card-infográfico recolhido ────────────────────────────────────────────────────────────────────────────
+  carregar(BASE, BANCO); responderTudo(); run('initMural();');
+  const cardEl = () => pc.querySelector('[data-mural-abrir="pubmed:101"]');
+  let c = cardEl(), b = c && c.querySelector('[data-mv-expandir]');
+  ok('🧨 card-infográfico nasce recolhido, com "Ver card completo ▾" (aria-expanded=false, aria-controls do corpo)', c && c.classList.contains('mv-fechado') && b && b.getAttribute('aria-expanded') === 'false'
+    && /Ver card completo/.test(b.textContent) && !!pc.querySelector('#' + b.getAttribute('aria-controls')));
+  ok('o card recolhido já traz o card inteiro no HTML (Objetivo, Desfecho, números, prática, "Ler a análise completa")', c && c.querySelector('.mv2-et') && c.querySelector('.mv2-nums') && c.querySelector('.mv2-pra') && /Ler a análise completa/.test(c.textContent));
+  c.querySelector('h3').dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true }));
+  c = cardEl(); b = c.querySelector('[data-mv-expandir]');
+  ok('🧨 1º clique no card recolhido abre o card inteiro no lugar (não vai para a página do artigo)', run('muralDetalhe') === null && c.classList.contains('mv-aberto') && !c.classList.contains('mv-fechado') && b.getAttribute('aria-expanded') === 'true' && /Recolher/.test(b.textContent));
+  run('initMural();'); c = cardEl();
+  ok('o card aberto continua aberto depois de redesenhar a grade', c.classList.contains('mv-aberto') && c.querySelector('[data-mv-expandir]').getAttribute('aria-expanded') === 'true');
+  c.querySelector('[data-mv-expandir]').click(); c = cardEl();
+  ok('"Recolher ▴" fecha', c.classList.contains('mv-fechado') && !run('muralCardsAbertos["pubmed:101"]'));
+  c.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); c = cardEl();
+  ok('Enter no card recolhido abre o card inteiro', c.classList.contains('mv-aberto') && run('muralDetalhe') === null);
+  c.querySelector('.mv-ler').dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true }));
+  ok('🧨 com o card aberto, "Ler a análise completa →" abre a página do artigo', run('muralDetalhe') === 'pubmed:101' && !!pc.querySelector('.mv-det'));
+  run('muralDetalhe=null;initMural();');
+  ok('card sem gráfico marca "mv-sem-graf" (os números ficam no recolhido para o card não sair vazio)', pc.querySelector('[data-mural-abrir="pubmed:106"]').classList.contains('mv-sem-graf'));
+  ok('artigo antigo (sem card-infográfico) e comunicado não ganham o botão de recolher', !pc.querySelector('[data-mural-abrir="pubmed:201"] [data-mv-expandir]') && !pc.querySelector('[data-mural-abrir="Congresso de endocrinologia"] [data-mv-expandir]')
+    && !pc.querySelector('[data-mural-abrir="pubmed:201"]').classList.contains('mv-fechado'));
+  ctx.__vis = { tipo: 'numeros', itens: [{ valor: '1', rotulo: 'x' }] };
+  run('BANCO["pubmed:201"]={titulo_card:"v1",objetivo:"o",visual:__vis};muralCards["pubmed:201"]=BANCO["pubmed:201"];initMural();');
+  ok('card do formato anterior (etapas, sem resultado) fica como está, sem recolher', !pc.querySelector('[data-mural-abrir="pubmed:201"]').classList.contains('mv-rec') && !!pc.querySelector('[data-mural-abrir="pubmed:201"] .mv-info'));
+  carregar(BASE, BANCO); responderTudo(); g = grade(true);
+  ok('painel do professor: o mesmo card recolhido, com os botões do professor', !!g.querySelector('[data-mural-abrir="pubmed:101"].mv-fechado [data-mv-expandir]') && !!g.querySelector('[data-mural-abrir="pubmed:101"] [data-adm-editav]'));
+
+  // ── 5. CSS (tema por variáveis, mesma altura recolhido, celular sem rolagem lateral da página) ─────────────────
+  ok('recolhido: corpo de altura fixa e só o quadro do Resultado', /\n\.mv-card\.mv-fechado \.mv-corpo\.mv-corpo2\{height:14\.5rem\}/.test(html)
+    && /\n\.mv-card\.mv-fechado \.mv2-et,\.mv-card\.mv-fechado \.mv2-pra,\.mv-card\.mv-fechado>\.mv-pe,\.mv-card\.mv-fechado \.mv-img,\.mv-card\.mv-fechado \.mv2-res>em\{display:none\}/.test(html)
+    && /\n\.mv-card\.mv-fechado:not\(\.mv-sem-graf\) \.mv2-nums\{display:none\}/.test(html));
+  ok('card recolhido não estica com o vizinho aberto', /\n\.mv-card\.mv-fechado\{align-self:start\}/.test(html));
+  ok('faixa: 3 lado a lado no computador; no celular rola só dentro da faixa', /\n\.mv-coms-lista\{display:grid;grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/.test(html)
+    && /@media\(max-width:700px\)\{\n  \.mv-coms-lista\{display:flex;overflow-x:auto;/.test(html) && /\n\.mv-coms\{margin:0 0 1\.1rem;min-width:0\}/.test(html));
+  const css = html.slice(html.indexOf('/* COMUNICADOS NUMA FAIXA PRÓPRIA'), html.indexOf('</style>', html.indexOf('/* COMUNICADOS NUMA FAIXA PRÓPRIA')));
+  ok('cores pelas variáveis do tema (claro e escuro), sem cor fixa', css.length > 500 && !/#[0-9a-f]{3,6}\b|rgba?\(/i.test(css.replace(/\/\*[\s\S]*?\*\//g, '')));
+  const cache = Number((fs.readFileSync(path.join(raiz, 'sw.js'), 'utf8').match(/var CACHE = 'endodirect-v(\d+)';/) || [])[1]);
+  ok('sw.js com o cache novo (index.html mudou)', cache >= 556, String(cache));
+  ok('index.html sem "Clarity"', html.indexOf('Clarity') < 0);
+
+  console.log(bad ? '\nFALHOU: ' + bad : '✓ Mural: faixa de Comunicados no aluno, só artigo com infográfico pronto (aluno e professor) e card recolhido');
+  process.exit(bad ? 1 : 0);
+})().catch((e) => { console.log('  ✗ erro: ' + ((e && e.stack) || e)); process.exit(1); });

@@ -122,6 +122,16 @@ try {
   fail('regressão da interface do Mural novo falhou (index.html, bloco MURAL NO FORMATO NOVO):\n' + out);
 }
 
+// 6d. Mural (30/11/2026): faixa de Comunicados no painel do aluno, artigo do formato novo só com o infográfico pronto
+//     (aluno e professor) e card-infográfico recolhido que abre no lugar. Roda o código do index.html no jsdom.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-mural-faixa-e-card-pronto.js')], { stdio: 'pipe' });
+  ok('regressão Mural: faixa de Comunicados, só artigo com infográfico pronto e card recolhido');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão da faixa de Comunicados / infográfico pronto / card recolhido falhou (index.html):\n' + out);
+}
+
 // 7. Renderização do corpo do card do Mural: régua horizontal (`---`, usada pela
 //    discussão completa entre seções) sem quebrar tabela nem lista.
 try {

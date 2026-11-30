@@ -30,19 +30,21 @@ const faixa = grade.slice(grade.indexOf("faixa='<div class=\"mv-destaque\""), gr
 ok(faixa.length > 50 && /<b>'\+esc\(muralTitulo\(destaque\)/.test(faixa) && !/muralResumoCurto/.test(faixa) && /data-mural-abrir=/.test(faixa), 'faixa do Comunicado/Breaking News só com o título; o texto abre no clique');
 // Total igual nos dois painéis (professor, 30/11/2026: "2.129 artigos" no dele × "247" no do aluno): o aluno usa o total
 // do servidor (acervo_totais.mural, mesma conta do painel do professor), nunca só o que já chegou ao aparelho.
-ok(/if\(!admin\)\{try\{var _mt=Number\(acervoTotais&&acervoTotais\.mural\);if\(isFinite\(_mt\)&&_mt>total\)total=_mt;\}catch\(e\)\{\}\}/.test(grade), 'aluno: total do Mural vem do servidor (o mesmo do painel do professor)');
+ok(/if\(!admin\)\{try\{var _mt=Number\(acervoTotais&&acervoTotais\.mural\)-semCard\.length;if\(isFinite\(_mt\)&&_mt>total\)total=_mt;\}catch\(e\)\{\}\}/.test(grade), 'aluno: total do Mural vem do servidor (o mesmo do painel do professor), sem os artigos ainda sem infográfico');
 const sqlMural = require('fs').readFileSync(require('path').join(__dirname, '..', 'supabase', 'mural-total-no-acervo.sql'), 'utf8');
 ok(/'mural',\s+coalesce\(\(select n from mural\), 0\)/.test(sqlMural) && /ocultos as materialized/.test(sqlMural) && !/where not \(coalesce\(g\.p->'radar_hidden'/.test(sqlMural), 'SQL: total do Mural com os ocultos lidos uma vez (a 1ª versão relia o payload por item e passou de 60 s)');
 ok(/\n\.mv-grade\{align-items:stretch\}/.test(html) && /\n\.mv-card>\.mv-pe\{margin-top:auto\}/.test(html), 'cards da mesma linha com a mesma altura e o rodapé embaixo (professor: "Uniformizar")');
 ok(/if\(v\.tipo==='esquema'\)return '<div class="mv-esq">'/.test(js) && /v\.tipo==='barras'\|\|v\.tipo==='esquema'/.test(js), 'esquema desenhado no card e no topo da página do artigo');
-ok(/<div class="mv-prep">/.test(js) && /Infográfico em preparo/.test(js) && /\n\.mv-prep\{flex:1 1 auto/.test(html), 'card ainda sem infográfico não fica vazio (resumo ou aviso que ocupa o espaço)');
+// Professor, 30/11/2026: "só permite subir para o site aqueles que já estão prontos" → sem o aviso "Infográfico em preparo";
+// o aviso que ocupa o espaço fica só no artigo de antes do formato novo (ver test-mural-faixa-e-card-pronto.js).
+ok(/<div class="mv-prep">/.test(js) && !/Infográfico em preparo/.test(js) && /\n\.mv-prep\{flex:1 1 auto/.test(html), 'card antigo sem infográfico não fica vazio (aviso que ocupa o espaço); nenhum "Infográfico em preparo"');
 // Professor, 30/11/2026 (print): Breaking News só na faixa do topo; na grade, só com o filtro Tipo = Breaking News.
-ok(/var soNews=e\.t==='Breaking News';/.test(grade) && /return \(soNews\|\|muralDisplayType\(a\)!=='Breaking News'\)&&\(admin\|\|e\.t\|\|a!==destaque\)&&/.test(grade), 'Breaking News fora da grade (só a mais recente na faixa); com o filtro Tipo = Breaking News, todas em cards');
+ok(/var soNews=e\.t==='Breaking News';/.test(grade) && /var tp=muralDisplayType\(a\);\s*return \(soNews\|\|tp!=='Breaking News'\)&&\(!comFaixa\|\|tp!=='Comunicado'\)&&\(admin\|\|e\.t\|\|a!==destaque\)&&/.test(grade), 'Breaking News fora da grade (só a mais recente na faixa); com o filtro Tipo = Breaking News, todas em cards');
 // Professor, 30/11/2026 (prints das listas abertas): "Reduza um pouco mais a fonte" → 13px no computador; o celular segue com 16px.
 ok(/\n@media \(hover:hover\) and \(pointer:fine\)\{\.mv-sel select\{font-size:13px\}\}/.test(html), 'lista aberta dos filtros com fonte menor no computador (13px)');
 // Professor, 30/11/2026 (print): "A ideia é que todos eles têm o mesmo formato e o mesmo tamanho" → faixas de altura fixa.
 ok(/\n\.mv-card h3\{display:-webkit-box;-webkit-line-clamp:3;[^}]*height:4\.05em/.test(html) && /\n\.mv-corpo\{height:24rem;/.test(html) && /\n\.mv-corpo>\.mv-frase\{[^}]*-webkit-line-clamp:4/.test(html) && /\n\.mv-vis\{flex:1 1 0!important/.test(html), 'card de tamanho fixo: título em 3 linhas, corpo de altura fixa, frase em 4 linhas, infográfico no espaço que sobra');
-ok(/<div class="mv-corpo'\+\(\(c&&\(c\.resultado\|\|c\.pratica\)\)\?' mv-corpo2':''\)\+'">'\+img\+corpo\+'<\/div>/.test(js) && /'<div class="mv-vis">'\+vis\+'<\/div>'/.test(js), 'card com corpo e quadro do infográfico');
+ok(/<div class="mv-corpo'\+\(\(c&&\(c\.resultado\|\|c\.pratica\)\)\?' mv-corpo2':''\)\+'"'\+\(idc\?' id="'\+esc\(idc\)\+'"':''\)\+'>'\+img\+corpo\+'<\/div>/.test(js) && /'<div class="mv-vis">'\+vis\+'<\/div>'/.test(js), 'card com corpo e quadro do infográfico');
 ok(/\n\.mv-vis \.mv-esq li div>span\{display:-webkit-box/.test(html) && !/\n\.mv-vis \.mv-esq li span\{/.test(html), 'clamp do esquema só no texto do bloco (o círculo numerado não é afetado)');
 ok(/\n\.mv-card>\.mv-acoes\{display:grid;grid-template-columns:1fr 1fr\}/.test(html), 'botões do professor em 2×2 (mesma altura em todo card)');
 // Professor, 30/11/2026: relato de caso aparecia como "Estudo Original"; "inserir filtro 'Relato de caso/Série de casos'".
