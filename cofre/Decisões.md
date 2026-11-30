@@ -8,6 +8,16 @@ atualizado: 2026-11-30
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **📰 MURAL: BREAKING NEWS SÓ NA FAIXA DO TOPO + LISTA DOS FILTROS COM FONTE MENOR (2026-11-30, v550).**
+  Professor (print do Mural): *"Os cards de Breaking News não precisam aparecer juntamente com os outros tipos [...]
+  Deve aparecer, no caso o mais recente, apenas nessa parte superior [...] a não ser que o aluno filtre para buscar os
+  Breaking News. Aí sim eles aparecem nos cards um do lado do outro."* Em `muralGradeHTML` (os dois painéis): item com
+  `muralDisplayType==='Breaking News'` sai da grade, a não ser com Tipo = Breaking News (aí entram todas, inclusive a da
+  faixa). A faixa continua mostrando o comunicado/Breaking News mais recente (21 dias). No painel do professor a
+  Breaking News se edita pelo filtro Tipo. Item com `breaking:true` mas tipado "Comunicado" continua na grade (o filtro
+  Tipo não o acharia). Na mesma conversa, com prints das listas Área/Tipo/Periódico abertas: *"Reduza um pouco mais a
+  fonte"* → a lista nativa segue a fonte do `<select>` (16px para o iPhone não dar zoom); no computador
+  (`hover:hover and pointer:fine`) passa a 13px. Teste: `test-mural-formato-novo.js`.
 - **📊 MURAL: TODO CARD COM INFOGRÁFICO + FILA DA GERAÇÃO CONSERTADA + CALCULADORAS SEM LEGENDA (2026-11-30, v549).**
   Professor (print): *"alguns estão preenchendo mais, outros menos. A ideia é que todo o card fique preenchido, de
   preferência com algum esquema, algum infográfico"*. (1) A geração tinha PARADO às 13h44 UTC: `endodirect_mural_artigos_fila`
