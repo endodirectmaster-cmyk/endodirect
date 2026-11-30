@@ -16,18 +16,21 @@ const path = require('path');
 const P = require('./ponte');
 
 function sqlChaves() {
-  return `-- Notícias: chaves do Mural que a busca de Breaking News precisa evitar (o mesmo que existingMuralKeys faz, só com o
--- que pode repetir notícia: itens breaking/Comunicado/news do radar, todos os avisos do professor e o radar_hidden).
-with g as materialized (select payload from public.endodirect_global_state where id = 'main')
-select coalesce(jsonb_agg(distinct k) filter (where k is not null and k <> ''), '[]'::jsonb) as chaves from (
-  select unnest(array[x->>'sourceId', x->>'link', x->>'titulo']) as k
+  return `-- Notícias: chaves do Mural que a busca de Breaking News precisa evitar. É o existingMuralKeys do radar, só com o que
+-- pode repetir notícia (o resto não casa com item de feed): sourceId e título dos itens breaking/Comunicado/news do radar,
+-- sourceId e título de todos os avisos do professor (link só dos que são notícia) e os news: do radar_hidden.
+with g as materialized (select payload from public.endodirect_global_state where id = 'main'),
+k as (
+  select unnest(array[x->>'sourceId', x->>'titulo']) as k
     from g, jsonb_array_elements(g.payload->'radar_avisos') x
    where x->>'breaking' = 'true' or x->>'tipo' in ('Comunicado', 'Breaking News') or x->>'sourceId' like 'news:%'
   union all
-  select unnest(array[x->>'sourceId', x->>'link', x->>'titulo']) from g, jsonb_array_elements(coalesce(g.payload->'adm_avisos', '[]'::jsonb)) x
+  select unnest(array[x->>'sourceId', x->>'titulo', case when x->>'tipo' in ('Comunicado', 'Breaking News') or x->>'breaking' = 'true' then x->>'link' end])
+    from g, jsonb_array_elements(coalesce(g.payload->'adm_avisos', '[]'::jsonb)) x
   union all
-  select h #>> '{}' from g, jsonb_array_elements(coalesce(g.payload->'radar_hidden', '[]'::jsonb)) h
-) s;
+  select h #>> '{}' from g, jsonb_array_elements(coalesce(g.payload->'radar_hidden', '[]'::jsonb)) h where h #>> '{}' like 'news:%'
+)
+select coalesce(jsonb_agg(distinct k) filter (where k is not null and k <> ''), '[]'::jsonb) as chaves from k;
 `;
 }
 

@@ -133,7 +133,7 @@ function sqlGravar(ok, falhas) {
 with v as (select * from jsonb_to_recordset(${P.jb(linhas)}) as x(sid text, status text, card jsonb, pagina jsonb, base text, meta jsonb)),
 bkp as (
   insert into public.endodirect_tarefa_cc_bkp (etapa, chave, antes, md5_antes, motivo)
-  select 'mural', v.sid, case when a.source_id is null then null else to_jsonb(a) end, case when a.source_id is null then null else md5(to_jsonb(a)::text) end, 'antes da página do Claude Code (' || v.status || ')'
+  select 'mural', v.sid, case when a.source_id is null then null else to_jsonb(a) end, case when a.source_id is null then null else md5(to_jsonb(a)::text) end, 'antes da gravação do Claude Code (linha nova: ' || v.status || ')'
   from v left join public.endodirect_mural_artigos a on a.source_id = v.sid
   where a.source_id is null or a.status <> 'ok'
   returning 1
