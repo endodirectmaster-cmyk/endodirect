@@ -26,6 +26,9 @@ Log de decisões de produto e técnicas (mais recentes no topo).
   vez, 3 artigos por chamada, números do card conferidos com a página, guarda `card->resultado is null`, falha marca
   `meta.v2_falhou`, andamento em `meta.v2_andamento`). A ação `artigo_card_v2` substitui `artigo_etapas` e corre com a
   fila dos 30 dias curta ou vazia. Backup antes: `endodirect_mural_artigos_bkp_20261130_v2` (509 cards, md5 024a584d…).
+  Na 1ª leva, um card saiu com "pós-desmame" (palavra vetada, apesar da regra no sistema): `normCardV2` agora barra card
+  com `temVetada` (desmame, freio, justamente e "diabético(a)/obeso(a)" como PESSOA; "retinopatia/cetoacidose/doença
+  renal diabética" seguem valendo). O card afetado foi corrigido à mão ("após a separação da ninhada").
 - **🧭 MURAL: CARD COMO INFOGRÁFICO EM ETAPAS (2026-11-30, v552; 3ª prévia aprovada: "pode").** Professor, em
   3 rodadas: (1) *"No card, a ideia é pouco texto [...] Não precisa aparecer nada de metodologia [...] nem limitações"*;
   (2) *"a ideia é não ter nada descritivo [...] Os principais resultados [...] em formato de infográfico"*; (3) com o
