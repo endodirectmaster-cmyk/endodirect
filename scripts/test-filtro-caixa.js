@@ -61,7 +61,8 @@ ok('🧨 o "×" do mapa é tratado antes de abrir, e a estrela não abre o mapa'
 ok('Enter e espaço abrem a linha do mapa', /if\(!t\|\|!t\.classList\|\|!t\.classList\.contains\('mm-abre'\)\)return;\s*e\.preventDefault\(\);t\.click\(\);/.test(html));
 ok('🧨 Mural de artigos: sem o quadro "Avisos para alunos / Calendário, notícias e leituras essenciais"',
   !/class="mural-hero"/.test(html) && !/Avisos para alunos/.test(html) && !/Calendário, notícias e leituras essenciais/.test(html));
-ok('Mural de artigos: os filtros continuam', (html.match(/el\.innerHTML='<div class="mural-shell">'/g) || []).length === 2 && /<section class="mural-filter-card">/.test(html));
+// ≥ 2 desde 30/11/2026: o formato novo do Mural (busca + chips + 4 caixas no celular) redefine o initMural.
+ok('Mural de artigos: os filtros continuam', (html.match(/el\.innerHTML='<div class="mural-shell">'/g) || []).length >= 2 && /<section class="mural-filter-card">/.test(html) && /muralSelCelHTML\('Área','f'/.test(html));
 ok('Banco de questões: sem "Sortear 5"; a caixa "só as que ainda não respondi" fica', !/btn-sortear-5/.test(html) && /id="q-naofeitas"/.test(html));
 ok('🧨 Resumidor: sem "Gerar flashcards" (não pede, não salva e não mostra flashcards)',
   !/id="art-gen-fc"/.test(html) && !/genFCck/.test(html) && !/Gere 5 flashcards/.test(html) && !/data-afcflip/.test(html)

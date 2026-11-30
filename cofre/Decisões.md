@@ -8,6 +8,19 @@ atualizado: 2026-11-30
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **📰 MURAL NO FORMATO NOVO — INTERFACE (2026-11-30, v543; professor aprovou a prévia funcionando: *"Aprovo sim,
+  lembrando que essa mudança no mural de artigos serve tanto para o painel do aluno como do professor"*; *"não deixar
+  muitos artigos numa página só"*).** Mesma grade nos dois painéis (`muralGradeHTML(admin)`): busca, chips das 4 áreas
+  com mais artigos + "Mais áreas", Tipo, Periódico e Ordenar (no celular, 4 caixas com o select de 16px invisível por
+  cima), faixa do comunicado mais recente (21 dias), cards-infográfico em 3 colunas e **9 por página**
+  (`MURAL_PER_PAGE=9`). Card: frase técnica, barras ou números, "Limitação:"/desfecho e pé; sem card gerado, card
+  simples com o resumo. Clique abre a página do artigo (`muralDetalheHTML`): Introdução, Metodologia (tabela; no
+  celular compacta + "Ver a metodologia completa" em tela cheia), Resultados, Discussão (+ Limitações), Conclusão,
+  "Leitura aprofundada" quando havia discussão completa, e a nota de base (texto completo × resumo). Artigo sem
+  página: abre com o resumo e pede `artigo_sob_demanda` (consulta a cada 8 s, até ~3 min). Professor: Notificar,
+  Editar (no lugar do card), Gerar/Refazer página (ação `artigo`) e Excluir; do HTML antigo fica só o cabeçalho e o
+  formulário de "Novo aviso". Texto justificado. Teste `test-mural-formato-novo.js`. Marca "em andamento" na
+  geração para a cadeia não repetir artigo.
 - **📰 MURAL NO FORMATO NOVO — PARTE DO SERVIDOR (2026-11-30, sem versão de cliente; professor aprovou as prévias
   v2–v4 do card-infográfico e da página do artigo e escolheu a opção A: *"o formato novo deve ser apenas da opção A,
   dos últimos 30 dias"*).** Tabela `endodirect_mural_artigos` (card + página por `source_id`, `status` ok/falhou,
