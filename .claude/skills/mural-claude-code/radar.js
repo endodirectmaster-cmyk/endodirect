@@ -110,7 +110,8 @@ async function ler(pendentes, pasta) {
   P.gravar(path.join(pasta, 'itens.json'), itens);
   const partes = ['# Radar: resumo de ' + itens.length + ' item(ns) para o Mural', '',
     'Para CADA item, escreva o JSON pedido nas instruções do grupo dele, usando SÓ o texto do item. Grave tudo em',
-    '`' + path.join(pasta, 'respostas.json') + '` assim: {"itens":[{"id":"<id exato>", ...campos do JSON pedido...}]}.',
+    '`' + path.join(pasta, 'respostas.json') + '` (com subagentes, cada um em respostas-N.json) assim:',
+    '{"itens":[{"id":"<id exato>", ...campos do JSON pedido...}]}.',
     'Português do Brasil; fármacos pela DCB; nunca "diabético(a)"/"obeso(a)" para a pessoa; sem "freio", "desmame/desmamar", "justamente".', ''];
   Object.keys(grupos).forEach((g) => {
     const G = grupos[g];
@@ -165,9 +166,7 @@ async function montar(it, resp) {
 
 async function validar(pasta) {
   const itens = P.lerJson(path.join(pasta, 'itens.json'));
-  const resp = P.lerJson(path.join(pasta, 'respostas.json'));
-  const porId = {};
-  ((resp && resp.itens) || []).forEach((r) => { if (r && r.id) porId[String(r.id).trim()] = r; });
+  const porId = P.lerRespostas(pasta);
   const patches = [], ocultar = [], recusas = [], semResposta = [];
   for (const it of itens) {
     const r = porId[it.id];

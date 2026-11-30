@@ -66,9 +66,7 @@ async function candidatas(chaves, pasta) {
 async function validar(pasta) {
   const news = P.lib('news.js');
   const cands = P.lerJson(path.join(pasta, 'candidatas.json'));
-  const resp = P.lerJson(path.join(pasta, 'respostas.json'));
-  const porId = {};
-  ((resp && resp.itens) || []).forEach((r) => { if (r && r.id) porId[String(r.id).trim()] = r; });
+  const porId = P.lerRespostas(pasta);
   const itens = [], recusas = [], descartadas = [], semResposta = [];
   for (const c of cands) {
     const r = porId[c.id];

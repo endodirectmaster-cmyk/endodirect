@@ -80,6 +80,16 @@ function lerJsonSql(arq) {
   return v;
 }
 function lerJson(arq) { return JSON.parse(fs.readFileSync(arq, 'utf8')); }
+// Respostas de quem escreveu: <pasta>/respostas.json e, com subagentes, respostas-1.json, respostas-2.json…
+// ({"itens":[{"id":…}]}); juntas por id (a última vence).
+function lerRespostas(pasta) {
+  const porId = {};
+  fs.readdirSync(pasta).filter((f) => /^respostas.*\.json$/.test(f)).sort().forEach((f) => {
+    const r = jsonDaResposta(fs.readFileSync(path.join(pasta, f), 'utf8'));
+    ((r && r.itens) || []).forEach((x) => { if (x && x.id) porId[String(x.id).trim()] = x; });
+  });
+  return porId;
+}
 function gravar(arq, conteudo) {
   fs.mkdirSync(path.dirname(arq), { recursive: true });
   fs.writeFileSync(arq, typeof conteudo === 'string' ? conteudo : JSON.stringify(conteudo, null, 1));
@@ -142,6 +152,6 @@ function jsonDaResposta(txt) {
 }
 
 module.exports = {
-  RAIZ, lib, garantirProxy, dormir, comIA, capturarPedido, lerJsonSql, lerJson, gravar, slug, entidades,
+  RAIZ, lib, garantirProxy, dormir, comIA, capturarPedido, lerJsonSql, lerJson, lerRespostas, gravar, slug, entidades,
   q, jb, jsonbTexto, md5, JANELA_RADAR_SQL, textos, vetadaEm, jsonDaResposta
 };
