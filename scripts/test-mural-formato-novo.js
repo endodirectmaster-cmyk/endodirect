@@ -41,7 +41,7 @@ ok(/var soNews=e\.t==='Breaking News';/.test(grade) && /return \(soNews\|\|mural
 // Professor, 30/11/2026 (prints das listas abertas): "Reduza um pouco mais a fonte" → 13px no computador; o celular segue com 16px.
 ok(/\n@media \(hover:hover\) and \(pointer:fine\)\{\.mv-sel select\{font-size:13px\}\}/.test(html), 'lista aberta dos filtros com fonte menor no computador (13px)');
 // Professor, 30/11/2026 (print): "A ideia é que todos eles têm o mesmo formato e o mesmo tamanho" → faixas de altura fixa.
-ok(/\n\.mv-card h3\{display:-webkit-box;-webkit-line-clamp:3;[^}]*height:4\.05em/.test(html) && /\n\.mv-corpo\{height:18\.5rem;/.test(html) && /\n\.mv-corpo>\.mv-frase\{[^}]*-webkit-line-clamp:4/.test(html) && /\n\.mv-vis\{flex:1 1 0!important/.test(html), 'card de tamanho fixo: título em 3 linhas, corpo de altura fixa, frase em 4 linhas, infográfico no espaço que sobra');
+ok(/\n\.mv-card h3\{display:-webkit-box;-webkit-line-clamp:3;[^}]*height:4\.05em/.test(html) && /\n\.mv-corpo\{height:24rem;/.test(html) && /\n\.mv-corpo>\.mv-frase\{[^}]*-webkit-line-clamp:4/.test(html) && /\n\.mv-vis\{flex:1 1 0!important/.test(html), 'card de tamanho fixo: título em 3 linhas, corpo de altura fixa, frase em 4 linhas, infográfico no espaço que sobra');
 ok(/<div class="mv-corpo">'\+img\+corpo\+'<\/div>/.test(js) && /'<div class="mv-vis">'\+vis\+'<\/div>'/.test(js), 'card com corpo e quadro do infográfico');
 ok(/\n\.mv-vis \.mv-esq li div>span\{display:-webkit-box/.test(html) && !/\n\.mv-vis \.mv-esq li span\{/.test(html), 'clamp do esquema só no texto do bloco (o círculo numerado não é afetado)');
 ok(/\n\.mv-card>\.mv-acoes\{display:grid;grid-template-columns:1fr 1fr\}/.test(html), 'botões do professor em 2×2 (mesma altura em todo card)');
@@ -55,7 +55,9 @@ ok(/Página feita a partir do resumo publicado/.test(js) && /Página feita a par
 // formato de infográfico" — no card não entram frase, desenho do estudo, limitação nem conclusão; ficam na página.
 ok(!/<b>Limitação:<\/b>/.test(js) && !/Cautela:/.test(js) && /<h3>Limitações<\/h3>/.test(js), 'card sem limitação (ela fica na página do artigo)');
 { const cardFn = js.slice(js.indexOf('muralNoticeCardHTML=function(a,admin){'), js.indexOf('// ---- página do artigo ----'));
-  ok(/corpo=vis\?'<div class="mv-vis">'\+vis\+'<\/div>'/.test(cardFn) && !/mv-frase|mv-cautela|mv-conc|c\.nota|c\.pe\b/.test(cardFn) && /'<div class="mv-pe"><span><\/span><span class="mv-ler">'/.test(cardFn), 'card: só título e infográfico (nada descritivo: sem frase, desenho do estudo, limitação ou conclusão)'); }
+  ok(/bl\('obj','Objetivo'/.test(cardFn) && /bl\('desf',esc\(c\.desfecho_rotulo\|\|'Desfecho primário'\)/.test(cardFn) && /bl\('res',/.test(cardFn) && /bl\('conc','Conclusão'/.test(cardFn)
+    && !/mv-frase|mv-cautela|c\.nota|c\.pe\b|c\.frase/.test(cardFn) && /'<div class="mv-pe"><span><\/span><span class="mv-ler">'/.test(cardFn),
+    'card: infográfico em etapas (Objetivo → Desfecho primário → Resultados → Conclusão), sem frase, desenho do estudo ou limitação'); }
 ok(/muralNoticeCardHTML=function\(a,admin\)/.test(js) && /data-adm-artigo=/.test(js), 'card do professor com Gerar/Refazer página');
 console.log(bad ? '\nFALHOU: ' + bad : '\n✓ Mural formato novo: cinco tópicos, metodologia compacta, justificado, filtros do celular, RPCs');
 process.exit(bad ? 1 : 0);
