@@ -8,6 +8,12 @@ atualizado: 2026-11-30
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **🃏 FLASHCARDS E MAPAS MENTAIS COM VISUAL NOVO (2026-11-30, v554).** Professor: *"deixá-lo mais moderno, mais bonito"*.
+  Flashcard (`.fc2`): faixa e fundo na cor da subespecialidade, subtópico em etiqueta, selo "?" na frente e "✓ Resposta" no
+  verso, "Toque para ver a resposta". Mapas (`.mm2-grid`/`.mm2-card`): grade de cards com título, ramos e tópicos,
+  subtópico, estrela e "×" no mapa do próprio aluno; o card inteiro abre o mapa. A miniatura do desenho do mapa saiu na
+  prévia (*"essa imagem ficou muito esquisita. Não precisa aparecer"*). Selo "Novo" só no mapa publicado (parâmetro
+  `selo` do `card()` em renderMMList). Celular: cards de flashcard mais baixos, mapas em 2 colunas.
 - **💸 NADA PELA API COBRADA À PARTE: O TRABALHO SAI DO LIMITE SEMANAL DO CLAUDE CODE (2026-11-30).** Professor: *"nunca
   utilizar execução de API sendo cobrada à parte aqui no Claude Code. Todos os comandos que forem dados é para usar única e
   exclusivamente os limites semanais."* Ele não sabia que o Mural novo (página + card de cada artigo, refações em etapas e
