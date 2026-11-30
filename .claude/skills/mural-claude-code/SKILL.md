@@ -224,12 +224,14 @@ Refazer cards antigos no formato card-infográfico é outra ferramenta (`card-v2
 - Pouco trabalho (até ~10 itens do radar, 1–2 lotes do Mural, 1 discussão): faça você mesmo; subagente custa a partida.
 - Nunca leia o payload inteiro (~9,7 MB): use só os SQL acima. Não releia o que a ferramenta já conferiu.
 
-## 8. Modo só notícias (checagem das 11h17 e das 15h17 de Brasília)
+## 8. Modo só notícias (checagem das 09h43 e das 16h43 de Brasília)
 
 Pedido do professor (30/11/2026): além da rodada diária completa (madrugada), duas checagens por dia SÓ de Breaking
 News regulatórias: aprovação de medicamento de endocrinologia pela Anvisa ou pela FDA. Nesse modo **não** se faz radar,
 páginas do Mural nem discussões, e não se gasta mais que o necessário (sem `get_session`, sem subagente, sem ler a
-SKILL inteira de novo: só esta seção e a etapa 3). 14h17 e 18h17 UTC ficam fora das janelas do radar.
+SKILL inteira de novo: só esta seção e a etapa 3). 09h43 de Brasília = 12h43 UTC; 16h43 = 19h43 UTC, a 7 minutos da
+janela do radar (19:50–20:20 UTC): se o SQL recusar por "janela do radar", espere até 20h21 UTC (17h21 de Brasília) e
+rode o mesmo `gravar.sql` de novo.
 
 1. `node $F/noticias.js candidatas - $T/news` (sem SQL: só os feeds). Zero candidatas → **termine em silêncio**, sem
    relatório ao professor. É o caso comum.
@@ -240,7 +242,8 @@ SKILL inteira de novo: só esta seção e a etapa 3). 14h17 e 18h17 UTC ficam fo
    Anvisa ou pela FDA, com o evento nos últimos 30 dias (a data no texto, não a do feed). Lançamento comercial, ensaio,
    congresso, alerta de segurança, recolhimento e notícia de outra área = `false`. Grave `$T/news/respostas.json`.
 4. `node $F/noticias.js validar $T/news` → `gravar.sql` (o item sai com `pushPendente: true` quando a fonte é oficial;
-   o push vai na próxima rodada do radar, 17h ou 7h30 de Brasília, um por dia). Nada a inserir → silêncio.
+   o push vai na próxima rodada do radar: 17h de Brasília; gravado depois disso, 7h30 do dia seguinte; um por dia).
+   Nada a inserir → silêncio.
 5. Rode `gravar.sql` e confira `gravada`/`confere`. Relatório: uma linha só ("Breaking News: <título> (FDA), push na
    próxima rodada do radar").
 

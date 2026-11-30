@@ -244,6 +244,11 @@ const semDelete = (sql) => !/\bdelete\b/i.test(sql);
       'pushPendente', 'radar_hidden', 'DELETE', 'freio', 'desmame', 'justamente', 'DCB', 'subagentes', 'endodirect_mural_artigos_fila', 'aiSummary']
       .forEach((t) => ok('SKILL.md menciona ' + t, sk.indexOf(t) >= 0));
     ok('SKILL.md: nunca a API cobrada à parte', /api\.anthropic\.com/.test(sk) && /cobrada à parte/.test(sk));
+    // Pedido do professor (30/11): checagem só de Breaking News regulatórias às 09h43 e 16h43, em silêncio quando não há nada.
+    const modo = sk.slice(sk.indexOf('## 8. Modo só notícias'), sk.indexOf('## 9.')).replace(/\s+/g, ' ');
+    ok('SKILL.md: modo só notícias às 09h43 e 16h43, sem radar/páginas/discussões, em silêncio sem nada',
+      /09h43/.test(modo) && /16h43/.test(modo) && /não\*\* se faz radar, páginas do Mural nem discussões/.test(modo)
+      && /termine em silêncio/.test(modo) && /candidatas - \$T\/news/.test(modo) && /pushPendente: true/.test(modo) && /radar_hidden/.test(modo));
     // Os SQL "prontos" da SKILL são os mesmos que as ferramentas imprimem (sem os comentários): nada de deriva.
     const so = (t) => t.split('\n').filter((l) => !/^\s*--/.test(l)).join(' ').replace(/\s+/g, ' ').trim();
     const skN = sk.replace(/\s+/g, ' ');

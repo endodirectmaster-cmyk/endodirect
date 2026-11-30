@@ -21,12 +21,19 @@ cobrada à parte. O texto sai da tarefa diária do Claude Code, pela skill `.cla
 - **Achados ao montar a rotina:** o leitor do JATS ignorava `<body id="…">` (Wiley: Obesity, DOM), e 11 artigos abertos da
   fila de discussões nunca tinham texto; e `conferirNumeros` recusava a Lancet ("8·7") e o resumo do PubMed com entidade
   crua ("5&#xb7;9"), causa de 10 dos 24 artigos esgotados do Mural. Os dois corrigidos no lib.
-- **Prompt da tarefa agendada** (sessão nova por dia, com o repositório e o conector Supabase; sugestão ~20h40 UTC):
+- **Prompt da rodada completa** (madrugada; sessão nova por dia, com o repositório e o conector Supabase):
   > Rotina diária do Endodirect: radar, notícias, Mural e discussões sem a API cobrada à parte. Siga a skill
   > mural-claude-code (.claude/skills/mural-claude-code/SKILL.md), na ordem: limite (get_session), radar, notícias, Mural
   > (até 25) e discussões (até 5). Banco só pelo conector Supabase (execute_sql, projeto eutizblmrcypzyqzczgq). Nunca
   > chame api.anthropic.com. Arquivos de trabalho fora do repositório; nada desta rotina vai para commit. Relatório curto
   > no fim; silêncio se não havia nada pendente.
+- **Prompt da checagem só de notícias** (09h43 e 16h43 de Brasília; pedido do professor em 30/11):
+  > Checagem de Breaking News regulatórias do Endodirect. Siga só a seção "Modo só notícias" da skill mural-claude-code:
+  > aprovação, registro ou indicação nova de medicamento de endocrinologia pela Anvisa ou FDA, sem duplicar o que já está
+  > no Mural. Não faça radar, páginas nem discussões. Banco só pelo conector Supabase. Nunca chame api.anthropic.com.
+  > Sem nada novo, termine em silêncio.
+- A checagem das 16h43 (19h43 UTC) fica a 7 minutos da janela do radar: o SQL recusa entre 19:50 e 20:20 UTC, e aí se
+  roda de novo às 20h21 UTC. Sem `news.google.com` liberado, a Anvisa não chega (só a FDA).
 
 ## 📄 REDEFINE 9: DISCUSSÃO A PARTIR DO PDF DE ARTIGO FECHADO (2026-11-16)
 O professor mandou o PDF do REDEFINE 9 (Lancet Diabetes & Endocrinology, © Elsevier, todos os direitos reservados),
