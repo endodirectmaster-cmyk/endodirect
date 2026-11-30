@@ -34,6 +34,9 @@ Log de decisões de produto e técnicas (mais recentes no topo).
   **O diagnóstico novo achou a causa na 1ª rodada:** os 6 que falharam de novo tinham `fallback sim`, um só `{"card"`
   e o erro na ÚLTIMA posição ("Expected ',' or '}'" com o texto terminando em `.\"}}`): a resposta vinha inteira, só
   sem a chave final do objeto. `repararJson` agora conta o que ficou aberto (fora dos textos) e fecha na ordem certa.
+  Na rodada seguinte, 2 passaram a ler mas deram `campos_faltando: conclusao`: a chave esquecida era de um objeto do
+  MEIO (ex.: `resultados`), e as seções seguintes ficaram dentro dele. `normalizar` agora sobe (`icarSecoes`) cada
+  seção da página que faltar e estiver um nível abaixo (e aceita `pagina` dentro de `card`).
 - **📰 MURAL: BREAKING NEWS SÓ NA FAIXA DO TOPO + LISTA DOS FILTROS COM FONTE MENOR (2026-11-30, v550).**
   Professor (print do Mural): *"Os cards de Breaking News não precisam aparecer juntamente com os outros tipos [...]
   Deve aparecer, no caso o mais recente, apenas nessa parte superior [...] a não ser que o aluno filtre para buscar os
