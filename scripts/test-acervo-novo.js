@@ -114,7 +114,9 @@ vm.runInContext([
     '🧨 a grade de subespecialidades das Diretrizes perdeu o "N novas" — é a primeira tela que o aluno vê');
 
   // Mapas e flashcards: selo + contagem na grade.
-  ok(/esc\(m\.topic\)\+novoSeloHTML\(m\)/.test(html), '🧨 o mapa mental perdeu o selo');
+  // Desde 30/11/2026 o mapa é um card com miniatura: o selo entra pelo parâmetro "selo" do card(), só no mapa publicado.
+  ok(/esc\(m\.topic\)\+selo\+/.test(html) && /canonSub\(m\.sub\),novoSeloHTML\(m\)\);/.test(html), '🧨 o mapa mental perdeu o selo');
+  ok(/toLocaleDateString\('pt-BR'\),''\);/.test(html), '⚠️ o mapa do próprio aluno ganhou o selo "Novo" (só o publicado pelo professor é novo no acervo)');
   ok(/novosDeTotalHTML\(s\.novos,s\.count,false\)/.test(html), '⚠️ a grade dos mapas perdeu a contagem de novos');
   ok(/pubAt:Number\(card\.at\)\|\|null/.test(html),
     '🧨 a semeadura dos flashcards não guarda a data de PUBLICAÇÃO — o selo usaria a data de semeadura, que é a de hoje');

@@ -54,7 +54,8 @@ ok('🧨 Flashcards do aluno: sem botão de excluir', !/class="fc-del"/.test(htm
 ok('🧨 Mapas do aluno: sem "Gerar com IA"', !/id="btn-mmgen"/.test(html) && !/function genMM\(/.test(html) && !/genMM=function/.test(html));
 ok('Mapas do aluno: o "Manual" continua', /id="btn-mmblank"/.test(html));
 ok('🧨 Mapas do aluno: a linha inteira abre, sem "Ver" e sem selo "Professor"',
-  /class="mm-item mm-abre" data-mmviewshared="'\+j\+'" role="button" tabindex="0"/.test(html) && /class="mm-item mm-abre" data-mmview="'\+i\+'" role="button" tabindex="0"/.test(html)
+  // Desde 30/11/2026 cada mapa é um card (mm2-card) com miniatura; o card inteiro continua abrindo o mapa.
+  /class="mm2-card mm-abre" '\+attr\+' role="button" tabindex="0"/.test(html) && /card\(m,'data-mmviewshared="'\+j\+'"'/.test(html) && /card\(m,'data-mmview="'\+i\+'"'/.test(html)
   && !/data-mmviewshared="'\+j\+'">Ver<\/button>/.test(html) && !/tag tag-pur" style="font-size:\.55rem">Professor<\/span>/.test(html));
 ok('🧨 o "×" do mapa é tratado antes de abrir, e a estrela não abre o mapa',
   html.indexOf("var mmd=c('[data-mmdel]')") > 0 && html.indexOf("var mmd=c('[data-mmdel]')") < html.indexOf("var mmvs=c('[data-mmviewshared]');if(mmvs&&!c('[data-fav-t]'))"));
