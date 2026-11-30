@@ -36,6 +36,10 @@ ok(/'mural',\s+coalesce\(\(select n from mural\), 0\)/.test(sqlMural) && /oculto
 ok(/\n\.mv-grade\{align-items:stretch\}/.test(html) && /\n\.mv-card>\.mv-pe\{margin-top:auto\}/.test(html), 'cards da mesma linha com a mesma altura e o rodapé embaixo (professor: "Uniformizar")');
 ok(/if\(v\.tipo==='esquema'\)return '<div class="mv-esq">'/.test(js) && /v\.tipo==='barras'\|\|v\.tipo==='esquema'/.test(js), 'esquema desenhado no card e no topo da página do artigo');
 ok(/<div class="mv-prep">/.test(js) && /Infográfico em preparo/.test(js) && /\n\.mv-prep\{flex:1 1 auto/.test(html), 'card ainda sem infográfico não fica vazio (resumo ou aviso que ocupa o espaço)');
+// Professor, 30/11/2026 (print): Breaking News só na faixa do topo; na grade, só com o filtro Tipo = Breaking News.
+ok(/var soNews=e\.t==='Breaking News';/.test(grade) && /return \(soNews\|\|muralDisplayType\(a\)!=='Breaking News'\)&&\(admin\|\|e\.t\|\|a!==destaque\)&&/.test(grade), 'Breaking News fora da grade (só a mais recente na faixa); com o filtro Tipo = Breaking News, todas em cards');
+// Professor, 30/11/2026 (prints das listas abertas): "Reduza um pouco mais a fonte" → 13px no computador; o celular segue com 16px.
+ok(/\n@media \(hover:hover\) and \(pointer:fine\)\{\.mv-sel select\{font-size:13px\}\}/.test(html), 'lista aberta dos filtros com fonte menor no computador (13px)');
 ok(/MURAL_PER_PAGE=9;/.test(js), '9 artigos por página (professor: "não deixar muitos artigos numa página só")');
 ok(/admMuralSecHTML=function\(\)\{[\s\S]*?muralGradeHTML\(true\)/.test(js) && /initMural=function\(\)\{[\s\S]*?muralGradeHTML\(false\)/.test(js), 'a mesma grade no painel do aluno e no do professor');
 ok(/function muralPodeGerar\(a\)\{return !!\(a&&a\.sourceId&&!muralEhComunicado\(a\)/.test(js), 'página completa nunca é pedida para comunicado/Breaking News');

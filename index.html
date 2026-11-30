@@ -3327,6 +3327,9 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 .mv-sel small{font-size:.52rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--t3)}
 .mv-sel-v{display:block;font-size:.8rem;font-weight:600;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:1rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238a94a8' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right center}
 .mv-sel select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0;cursor:pointer}
+/* No computador a lista aberta dos filtros segue a fonte do select: 16px (que evita o zoom do iPhone) ficava grande
+   demais (professor, 30/11/2026, com prints das listas Área/Tipo/Periódico: "Reduza um pouco mais a fonte"). */
+@media (hover:hover) and (pointer:fine){.mv-sel select{font-size:13px}}
 .mv-destaque{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:1rem;align-items:center;padding:1rem 1.2rem;border-radius:var(--mv-r);border:1px solid rgba(239,68,68,.35);background:linear-gradient(90deg,rgba(239,68,68,.12),rgba(239,68,68,.03));margin-bottom:1.1rem;cursor:pointer}
 .mv-destaque .mv-ico{width:2.6rem;height:2.6rem;border-radius:12px;display:grid;place-items:center;background:rgba(239,68,68,.16);font-size:1.3rem}
 .mv-destaque small{display:block;font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#f87171}
@@ -33239,7 +33242,7 @@ function muralMudar(admin,k,v){
 // A grade do Mural (busca, filtros, faixa de destaque, cards e paginação), a MESMA nos dois
 // painéis (professor, 30/11/2026: "serve tanto para o painel do aluno como do professor").
 // No professor: todos os artigos (sem o teto de 2 por área), o comunicado também fica na grade
-// (para Editar/Excluir) e a edição abre no lugar do card, como antes.
+// (para Editar/Excluir; a Breaking News, pelo filtro Tipo) e a edição abre no lugar do card, como antes.
 function muralGradeHTML(admin){
   var e=muralEstado(admin);
   var opt=muralFilterOptions(admAvisos,e.f);if(opt.current!==e.f){muralMudar(admin,'f',opt.current);e.f=opt.current;}
@@ -33249,8 +33252,13 @@ function muralGradeHTML(admin){
   var perOpt=muralPeriodicoOptions(admAvisos,e.p);if(perOpt.current!==e.p){muralMudar(admin,'p',perOpt.current);e.p=perOpt.current;}
   var destaque=muralDestaqueItem(admAvisos);
   var q=muralNorm(String(e.q||'').trim());
+  // Breaking News fora da grade (professor, 30/11/2026, com print do Mural: "Os cards de Breaking News não precisam
+  // aparecer juntamente com os outros tipos [...] Deve aparecer, no caso o mais recente, apenas nessa parte superior
+  // [...] a não ser que o aluno filtre para buscar os Breaking News. Aí sim eles aparecem nos cards um do lado do
+  // outro"). Vale nos dois painéis; com Tipo = Breaking News entram todas, inclusive a da faixa do topo.
+  var soNews=e.t==='Breaking News';
   var avisos=muralSortList(admAvisos,e.s).filter(function(a){
-    return (admin||a!==destaque)&&(!e.f||muralSubspecialty(a)===e.f)&&(!e.t||muralDisplayType(a)===e.t)&&(!e.p||muralPeriodicoKey(a)===e.p)&&(!q||muralCasaBusca(a,q));
+    return (soNews||muralDisplayType(a)!=='Breaking News')&&(admin||e.t||a!==destaque)&&(!e.f||muralSubspecialty(a)===e.f)&&(!e.t||muralDisplayType(a)===e.t)&&(!e.p||muralPeriodicoKey(a)===e.p)&&(!q||muralCasaBusca(a,q));
   });
   if(!admin&&!e.f&&!q){
     var per={},capped=[];
