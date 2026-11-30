@@ -74,8 +74,11 @@ language sql
 stable security definer
 set search_path to 'public'
 as $function$
-  with st as (select payload from public.endodirect_global_state where id = 'main'),
-  oc as (select coalesce(jsonb_agg(h), '[]'::jsonb) as hs
+  with st as materialized (select payload from public.endodirect_global_state where id = 'main'),
+  -- ⚠️ materializada (migração mural_artigos_fila_ocultos_uma_vez): sem isso o planejador refazia esta leitura do
+  -- payload (~9,7 MB) para cada artigo da fila (462 × 47 ms = 22 s), a chamada passava dos 8 s (HTTP 500) e a
+  -- geração parou das 13h44 às 15h39 UTC de 30/11/2026.
+  oc as materialized (select coalesce(jsonb_agg(h), '[]'::jsonb) as hs
          from st, jsonb_array_elements(coalesce(st.payload->'radar_hidden', '[]'::jsonb)) h),
   it as (
     select x, coalesce(nullif(x->>'sourceId',''), nullif(x->>'link',''), x->>'titulo') as chave,

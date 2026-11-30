@@ -75,7 +75,9 @@ ok(/CALCS\.find\(function\(x\)\{return x\.id===id&&calcVisivel\(x\);\}\)/.test(h
 
 // ── 4. cartão ────────────────────────────────────────────────────────────────
 ok(/\(c\.soProfessor\?'<span class="calc-piloto">Piloto · só professores<\/span>':''\)/.test(html), 'o cartão tem de mostrar "Piloto · só professores"');
-ok(/esc\(c\.rotuloExt\|\|'Ferramenta oficial'\)/.test(html), 'o rodapé do cartão externo tem de aceitar rotuloExt');
+// 30/11/2026 (professor: "Não precisa dessa legenda abaixo do nome da calculadora"): a lista não tem mais rodapé,
+// nem o "Ferramenta oficial ↗"; a marca da ferramenta externa continua dentro da calculadora.
+ok(/var rodape='';/.test(html) && !/esc\(c\.rotuloExt\|\|'Ferramenta oficial'\)\+' ↗<\/span>'/.test(html), 'a lista de calculadoras não tem legenda embaixo do nome');
 ok(/\.calc-piloto\{/.test(html), 'falta o CSS da marca de piloto');
 
 // ── 5. dentro do painel ──────────────────────────────────────────────────────

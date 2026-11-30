@@ -3520,6 +3520,19 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 .mv-grade{align-items:stretch}
 .mv-card>.mv-pe{margin-top:auto}
 .mv-card>.mv-acoes:not(.mv-pe ~ .mv-acoes){margin-top:auto}
+/* Mural: esquema (artigos sem números) e aviso do card ainda sem infográfico (30/11/2026). */
+.mv-esq ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.55rem;position:relative}
+.mv-esq li{display:grid;grid-template-columns:1.6rem minmax(0,1fr);gap:.55rem;align-items:start;position:relative}
+.mv-esq li:not(:last-child)::before{content:'';position:absolute;left:.78rem;top:1.6rem;bottom:-.55rem;width:2px;background:var(--bd2)}
+.mv-esq-n{width:1.6rem;height:1.6rem;border-radius:50%;background:var(--blue-l);color:var(--blue2);display:grid;place-items:center;font-size:.72rem;font-weight:800;position:relative;z-index:1}
+.mv-esq li div{display:flex;flex-direction:column;gap:.1rem;min-width:0}
+.mv-esq li b{font-size:.8rem;color:var(--tx);line-height:1.3}
+.mv-esq li span{font-size:.74rem;color:var(--t2);line-height:1.45;text-align:justify;text-align-last:left;-webkit-hyphens:auto;hyphens:auto}
+.mv-esq .mv-rot{display:block;margin-bottom:.45rem}
+.mv-prep{flex:1 1 auto;display:flex;align-items:center;gap:.7rem;padding:.9rem 1rem;border:1px dashed var(--bd2);border-radius:12px;background:var(--s2);color:var(--t2)}
+.mv-prep>span{font-size:1.4rem}
+.mv-prep b{display:block;font-size:.82rem;color:var(--tx)}
+.mv-prep small{display:block;font-size:.72rem;color:var(--t3);line-height:1.4;margin-top:.15rem}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/tus-js-client@4/dist/tus.min.js"></script>
@@ -18796,10 +18809,10 @@ function calcAplicarBusca(el){
 // ferramenta externa) e seta. A cor e o ícone ficam no cabeçalho do painel.
 var CALC_ICO_SETA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
 function calcCardHTML(c){
-  // Sem a unidade do resultado embaixo do nome (professor, 30/11/2026, com print: "retirar essa legenda em cada uma
-  // dessas calculadoras. Por exemplo, do sódio corrigido, mEq/L"). Fica só a marca da ferramenta externa (sai da
-  // plataforma). A unidade continua no resultado, dentro da calculadora.
-  var rodape=c.external?'<span class="calc-unit calc-ext">'+esc(c.rotuloExt||'Ferramenta oficial')+' ↗</span>':'';
+  // Sem legenda embaixo do nome (professor, 30/11/2026, com prints: "retirar essa legenda em cada uma dessas
+  // calculadoras. Por exemplo, do sódio corrigido, mEq/L" e "não só a unidade ... mas essa legenda em si"): nem a
+  // unidade nem "Ferramenta oficial ↗". A unidade continua no resultado, dentro da calculadora.
+  var rodape='';
   return '<div class="calc-card" data-calc="'+c.id+'" role="button" tabindex="0" data-busca="'+esc(calcNormaliza(c.name+' '+c.desc+' '+(c.area||'')))+'">'
     +'<span class="calc-txt"><span class="calc-card-nm">'+esc(c.name)+'</span>'
       +(c.soProfessor?'<span class="calc-piloto">Piloto · só professores</span>':'')
@@ -33002,6 +33015,11 @@ function muralVisualHTML(v,comRotulo){
       return '<div class="mv-barra"><span title="'+esc(it.rotulo)+'">'+esc(it.rotulo)+'</span><i'+(cls?' class="'+cls+'"':'')+' style="width:'+w+'%"></i><b>'+esc(it.texto)+'</b></div>';
     }).join('')+'</div>';
   }
+  // Esquema (30/11/2026; professor: "todo card fique preenchido, de preferência com algum esquema, algum
+  // infográfico"): artigos sem números (revisão, perspectiva, diretriz) ganham os blocos do raciocínio, numerados.
+  if(v.tipo==='esquema')return '<div class="mv-esq">'+(v.titulo?'<small class="mv-rot">'+esc(v.titulo)+'</small>':'')+'<ol>'+v.itens.map(function(it,ix){
+      return '<li><span class="mv-esq-n">'+(ix+1)+'</span><div><b>'+esc(it.rotulo)+'</b>'+(it.texto?'<span>'+esc(it.texto)+'</span>':'')+'</div></li>';
+    }).join('')+'</ol></div>';
   if(v.tipo==='numeros')return '<div class="mv-nums" style="grid-template-columns:repeat('+v.itens.length+',minmax(0,1fr))">'+v.itens.map(function(i){return '<div class="mv-num"><b>'+esc(i.valor)+'</b><span>'+esc(i.rotulo)+'</span></div>';}).join('')+'</div>';
   return '';
 }
@@ -33027,7 +33045,12 @@ muralNoticeCardHTML=function(a,admin){
   if(c){
     corpo=(c.frase?'<div class="mv-frase">'+muralMdBold(c.frase)+'</div>':'')+muralVisualHTML(c.visual,false)
       +(c.nota?'<div class="mv-cautela">'+(c.nota_tipo==='limitacao'?'<b>Limitação:</b> ':'')+esc(c.nota)+'</div>':'');
-  }else{var r=muralResumoCurto(a);corpo=r?'<p class="mv-resumo">'+esc(r)+'</p>':'';}
+  }else{
+    // Card ainda sem infográfico: o resumo, se houver; senão, um aviso do que vem (o card não fica vazio).
+    var r=muralResumoCurto(a),recente=(Number(a&&a.at)||0)>=Date.now()-30*864e5;
+    corpo=r?'<p class="mv-resumo">'+esc(r)+'</p>'
+      :(muralPodeGerar(a)?'<div class="mv-prep"><span aria-hidden="true">📊</span><div>'+(recente?'<b>Infográfico em preparo</b><small>Aparece aqui em breve. A página completa já pode ser aberta.</small>':'<b>Página completa do artigo</b><small>Toque para abrir: introdução, metodologia, resultados e conclusão.</small>')+'</div></div>':'');
+  }
   var i=admAvisos.indexOf(a);
   var acoes=admin?('<div class="mv-acoes"><button class="btn btn-outline btn-sm" data-adm-pushav="'+esc(avisoKeyStr(a))+'">📲 Notificar</button><button class="btn btn-outline btn-sm" data-adm-editav="'+i+'">✏️ Editar</button>'
     +(muralPodeGerar(a)?'<button class="btn btn-outline btn-sm" data-adm-artigo="'+esc(sid)+'">'+(c?'🔁 Refazer página':'📄 Gerar página')+'</button>':'')
@@ -33048,7 +33071,7 @@ function muralPaginaHTML(a,d){
   var falta='<p>'+(base?'Não informado no artigo.':'Não informado no resumo.')+'</p>';
   var dest=(pg.destaques||[]),v=c.visual,hero='';
   var nums=dest.length?'<div class="mv-nums mv-nums-v">'+dest.map(function(x){return '<div class="mv-num"><b>'+esc(x.valor)+'</b><span>'+esc(x.rotulo)+'</span></div>';}).join('')+'</div>':'';
-  if(v&&v.tipo==='barras')hero='<div class="mv-hero'+(nums?' mv-hero2':'')+'"><div>'+muralVisualHTML(v,true)+'</div>'+nums+'</div>';
+  if(v&&(v.tipo==='barras'||v.tipo==='esquema'))hero='<div class="mv-hero'+(nums?' mv-hero2':'')+'"><div>'+muralVisualHTML(v,true)+'</div>'+nums+'</div>';
   else if(dest.length)hero='<div class="mv-hero"><div class="mv-nums" style="grid-template-columns:repeat('+dest.length+',minmax(0,1fr))">'+dest.map(function(x){return '<div class="mv-num"><b>'+esc(x.valor)+'</b><span>'+esc(x.rotulo)+'</span></div>';}).join('')+'</div></div>';
   var met=(pg.metodologia||[]).map(function(m){return '<dt>'+esc(m.rotulo)+'</dt><dd>'+(m.itens&&m.itens.length?muralLista(m.itens):muralMdBold(m.texto))+'</dd>';}).join('');
   var r=pg.resultados||{},tabs=(r.tabelas||[]).map(function(t){
