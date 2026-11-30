@@ -199,7 +199,13 @@ module.exports = async function handler(req, res) {
         disparados = resto.length;
       }
       const out = await muralArtigo.gerarEGravar(alvo, { origem });
-      return json(res, 200, Object.assign({ disparados }, out));
+      // A PARTIDA (sem sourceId) dá a próxima partida ao terminar a sua geração, até a fila dos
+      // 30 dias esvaziar (a próxima responde `fim`). Só acelera: se um elo cair, os gatilhos de
+      // sempre (crons e a carona no /api/checkout/config) retomam. As folhas do lote já estão
+      // terminando juntas, então ficam ~8 gerações por vez, não 16.
+      let continuou = false;
+      if (!folha && disparados > 0) { try { continuou = await dispararArtigos(); } catch (e) { continuou = false; } }
+      return json(res, 200, Object.assign({ disparados, continuou }, out));
     } catch (error) {
       console.error('[refresh-radar:artigo_cadeia] erro:', (error && error.stack) || error);
       return json(res, 500, { ok: false, error: (error && error.message) || 'Falha na cadeia de artigos.' });
@@ -329,6 +335,9 @@ async function artigoSobDemanda(res, corpo) {
     if (!temTexto || ['Comunicado', 'Breaking News', 'Discussão Clínica'].indexOf(String(item.tipo || '')) >= 0) {
       return json(res, 200, { ok: false, motivo: 'sem_texto' });
     }
+    const linha = await muralArtigo.linhaAtual(sourceId);
+    if (linha && linha.status === 'ok') return json(res, 200, { ok: true, pronto: true });
+    if (linha && linha.status === 'falhou' && (linha.tentativas || 0) >= 2) return json(res, 200, { ok: false, motivo: 'indisponivel' });
     if ((await muralArtigo.sobDemandaNaHora()) >= TETO_SOB_DEMANDA_HORA) return json(res, 200, { ok: false, motivo: 'limite' });
     const disparou = await dispararArtigos({ sourceId, origem: 'sob_demanda' });
     return json(res, 200, { ok: !!disparou, iniciado: !!disparou });
