@@ -8,6 +8,23 @@ atualizado: 2026-11-30
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **🧭 MURAL: CARD COMO INFOGRÁFICO EM ETAPAS (2026-11-30, v552; 3ª prévia aprovada: "pode").** Professor, em
+  3 rodadas: (1) *"No card, a ideia é pouco texto [...] Não precisa aparecer nada de metodologia [...] nem limitações"*;
+  (2) *"a ideia é não ter nada descritivo [...] Os principais resultados [...] em formato de infográfico"*; (3) com o
+  card só de barras: *"DMG1, 18,2%. De quê? [...] Objetivo do estudo, embaixo, desfecho primário, e aí coloca
+  resultados [...] E aí embaixo, conclusão, tudo em formato de infográfico"*. O card agora: tags, periódico, título e
+  `.mv-info` com 4 etapas ligadas por uma linha (`.mv-bl`): **Objetivo** (azul), **Desfecho primário** (roxo; "Foco" em
+  revisão/diretriz, "Proposta" em perspectiva, "Caso" em relato), **Resultados** (o visual; "Principais pontos" no
+  esquema) e **Conclusão** (verde). Frases de até 2 linhas. Saíram do card: frase de destaque, desenho do estudo no
+  rodapé (`c.pe`) e limitação/desfecho (`c.nota`); ficam na página. Card de artigo sem infográfico: só o aviso, sem
+  texto. Comunicado/evento continua com o texto. Dados: `card.objetivo`, `card.desfecho_rotulo`, `card.desfecho`,
+  `card.conclusao`, pedidos no prompt (`REGRAS_ETAPAS`, lib/mural-artigo.js) e, para os ~400 cards já prontos,
+  gerados só eles a partir da página gravada (`etapasLote`: 6 artigos por chamada, 3 em paralelo, números conferidos
+  com a página; guarda `card->>objetivo is null`; falha marca `meta.etapas_falhou`). A ação `artigo_etapas`
+  (refresh-radar) roda quando a fila dos 30 dias está vazia e passa adiante sozinha. Barras com rótulo
+  autoexplicativo ("DMG com 1 ponto alterado", nunca "DMG-1"; até 32 caracteres). Backup dos cards antes:
+  `endodirect_mural_artigos_bkp_20261130_etapas`. Lição de CSS: `.mv-corpo>*{flex:0 0 auto}` vinha DEPOIS e
+  anulava o `flex:1` do `.mv-info` (mesma especificidade); as regras do card em etapas levam `.mv-card` na frente.
 - **📐 MURAL: CARDS DO MESMO FORMATO E DO MESMO TAMANHO (2026-11-30, v551; prévia aprovada: "Pode").** Professor
   (print): *"o tamanho dos cards não está homogêneo. A ideia é que todos eles têm o mesmo formato e o mesmo tamanho"*.
   Cada faixa do card tem altura fixa: tags e periódico em 1 linha (o periódico encurta com "…", a data fica), título em
