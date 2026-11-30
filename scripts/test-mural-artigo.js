@@ -125,7 +125,9 @@ function respostaIA(texto, extra) {
   const n = M.normalizar(j);
   ok('normalizar guarda o card-infográfico completo (ícone fora da lista vira "check")', n && n.card.objetivo_rotulo === 'Caso' && n.card.resultado.grafico.tipo === 'sequencia' && n.card.pratica.length === 2 && n.card.pratica[1].icone === 'check' && n.card.titulo_card === V2.titulo_card);
   const j2 = JSON.parse(JSON.stringify(SAIDA)); Object.assign(j2.card, V2, { pratica: [{ titulo: 'só uma' }] });
-  ok('card-infográfico incompleto (1 ação só) não entra', !M.normalizar(j2).card.resultado); }
+  ok('card-infográfico incompleto (1 ação só) não entra', !M.normalizar(j2).card.resultado);
+  const j3 = JSON.parse(JSON.stringify(SAIDA)); Object.assign(j3.card, V2, { objetivo: 'Avaliar probiótico pós-desmame' });
+  ok('card-infográfico com palavra vetada ("desmame", "diabético"...) não entra', !M.normalizar(j3).card.resultado && M.temVetada('pessoa diabética') && M.temVetada('os obesos') && !M.temVetada('pessoa com diabetes') && !M.temVetada('retinopatia diabética e cetoacidose diabética')); }
 (async () => {
   const fonte = { base: 'texto_integral', texto: FONTE, meta: { pmcid: 'PMC1' } };
   const item = { titulo: 'Number of abnormal OGTT time-points', fonte: 'Front Endocrinol', tipo: 'Estudo Original', pmid: '1' };
