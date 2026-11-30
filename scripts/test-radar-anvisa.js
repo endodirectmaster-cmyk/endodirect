@@ -34,6 +34,9 @@ const itemGN = (titulo, fonteUrl, fonteNome, link) => `<item>
   <source url="${fonteUrl}">${fonteNome}</source>
 </item>`;
 const rss = (itens) => '<rss><channel>' + itens + '</channel></rss>';
+// O pipeline do runNews SEM a trava da API (NEWS_PELA_API desligado desde 30/11/2026, runNews devolve []): filtros e
+// montagem do item são os mesmos; sem chave, classifyNews aceita pelo filtro de palavras, como antes.
+const pipeline = async (n, exclude) => n.classificarNews(await n.candidatasNews(exclude), '');
 function comFeeds(mapa) {
   global.fetch = async (url) => {
     const corpo = mapa[String(url)];
@@ -61,7 +64,7 @@ function comFeeds(mapa) {
     urlsAnvisa.forEach((u, i) => { mapa[u] = itemGN(TITULO, 'https://www.gov.br', PUBLISHER, 'https://news.google.com/rss/articles/abc' + i); });
     comFeeds(mapa);
     const n = carregarNews();
-    const itens = await n.runNews(new Set(), '');
+    const itens = await pipeline(n, new Set());
     const glp = itens.filter((i) => /GLP-1 oral/i.test(i.titulo));
     ok(glp.length === 1, 'a aprovação do GLP-1 oral pela ANVISA tem de entrar UMA vez (entraram ' + glp.length + ')');
     if (glp[0]) {
@@ -78,7 +81,7 @@ function comFeeds(mapa) {
     const n = carregarNews();
     // Como o `existingMuralKeys` do radar monta: o card manual entra com título e link.
     const exclude = new Set([TITULO, LINK_GOV]);
-    const itens = await n.runNews(exclude, '');
+    const itens = await pipeline(n, exclude);
     ok(!itens.some((i) => /GLP-1 oral/i.test(i.titulo)), 'a notícia lançada à mão pelo professor voltou como card repetido (o título da busca tem o sufixo do veículo)');
   }
 
@@ -88,7 +91,7 @@ function comFeeds(mapa) {
     urlsAnvisa.forEach((u) => { mapa[u] = itemGN(TITULO, 'https://www.metropoles.com', 'Metrópoles', 'https://news.google.com/rss/articles/m'); });
     comFeeds(mapa);
     const n = carregarNews();
-    const itens = await n.runNews(new Set(), '');
+    const itens = await pipeline(n, new Set());
     ok(itens.length === 0, 'item de veículo fora da allowlist entrou pelas buscas da ANVISA');
   }
 

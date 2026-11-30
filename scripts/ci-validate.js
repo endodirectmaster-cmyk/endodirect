@@ -2772,5 +2772,16 @@ try {
   fail('regressão do filtro de tema do Banco (index.html) falhou:\n' + out);
 }
 
+// IA DE FUNDO SEM API COBRADA À PARTE (30/11/2026). Professor: "nunca utilizar execução de API sendo cobrada à parte";
+// página/card do Mural, discussões, resumo do radar e Breaking News passam para a tarefa diária do Claude Code. As
+// ferramentas do aluno (api/ai.js) seguem na API.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-ia-fundo-desligada.js')], { stdio: 'pipe' });
+  ok('IA de fundo desligada: Mural, discussões, radar e notícias sem API; newsletter só com resumo pronto e sem o próprio domínio');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão da IA de fundo desligada (refresh-radar, lib/radar, lib/news, lib/newsletter, index.html) falhou:\n' + out);
+}
+
 if (errors) { console.error(`\n${errors} verificação(ões) falharam.`); process.exit(1); }
 console.log('\nTodas as verificações passaram.');

@@ -89,7 +89,9 @@ const artigo = (extra) => Object.assign({ titulo: 'Ensaio clínico sobre W', bre
     ok(/const \{ pushBreakingOficial \} = require\('\.\/push-breaking'\);/.test(radar) && /const push = require\('\.\/push'\);/.test(radar), 'radar.js importa o módulo e o push');
     const iCall = radar.indexOf('pushAuto = await pushBreakingOficial({'), iSave = radar.indexOf('await saveGlobalPayload(serviceKey, merged.payload);');
     ok(iCall > 0 && iSave > iCall, '🧨 o push roda ANTES do save do payload (a marca vai no mesmo write)');
-    ok(/fresh: merged\.fresh, avisos: merged\.payload\.radar_avisos/.test(radar), 'candidatos = o que entrou neste run; lista = a mesclada que vai ao banco');
+    // 30/11/2026: além do `fresh`, os itens que a tarefa do Claude Code gravou com `pushPendente: true` (a notícia não
+    // entra mais pelo runNews); o flag sai no mesmo write (ver test-ia-fundo-desligada.js).
+    ok(/fresh: merged\.fresh\.concat\(pendentesPush\), avisos: merged\.payload\.radar_avisos/.test(radar), 'candidatos = o que entrou neste run (+ os pushPendente); lista = a mesclada que vai ao banco');
     ok(/enviar: \(m\) => push\.sendToAll\(m\), configurado: \(\) => push\.isConfigured\(\)/.test(radar), 'envia pelo sendToAll real, respeitando a configuração do VAPID');
     ok(/if \(pushAuto\.sent\) \{\s*merged\.payload = \{ \.\.\.merged\.payload, radar_avisos: pushAuto\.avisos \};/.test(radar), 'enviado → a lista marcada substitui a que vai ao banco');
     ok(/pushAuto: \{ sent: !!pushAuto\.sent, motivo: pushAuto\.motivo \|\| '', titulo: pushAuto\.item \? pushAuto\.item\.titulo : '' \}/.test(radar), 'o resultado do run expõe o que saiu (painel e log do cron)');

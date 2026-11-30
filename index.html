@@ -9948,6 +9948,20 @@ function isRadarAuto(a){
   return sid.indexOf('pubmed:')===0||sid.indexOf('journalrss:')===0||sid.indexOf('news:')===0||a.breaking===true||String(a.tipo||'').toLowerCase().indexOf('breaking')>=0;
 }
 function avisoKeyStr(a){return String((a&&(a.sourceId||a.link||a.titulo))||'');}
+// ARTIGO COM O RESUMO PENDENTE (30/11/2026). Com a IA paga do radar desligada (lib/radar.js, RADAR_PELA_API), o artigo
+// novo entra com o texto de reserva ("Artigo recente sobre…"), sem título em português e com aiSummary:false, até a
+// tarefa diária do Claude Code preenchê-lo (aiSummary:true). O ALUNO só o vê preenchido; o professor vê tudo.
+// Critério estreito de propósito: só PubMed e RSS de revista, e só os que entraram a partir de 30/11/2026. Os itens
+// antigos com aiSummary:false (3 de revista com o resumo do feed e 1 da SBEM, medidos no banco em 30/11) continuam
+// visíveis, e comunicado de sociedade e Breaking News nunca somem por isto.
+var MURAL_RESUMO_PENDENTE_DESDE=Date.UTC(2026,10,30);
+function muralResumoPendente(a){
+  if(!a||a.aiSummary!==false)return false;
+  var sid=String(a.sourceId||'');
+  if(sid.indexOf('pubmed:')!==0&&sid.indexOf('journalrss:')!==0)return false;
+  return (Number(a.at)||0)>=MURAL_RESUMO_PENDENTE_DESDE;
+}
+function muralVisivelAoAluno(a){return !muralResumoPendente(a)||(typeof isAdminUser==='function'&&isAdminUser());}
 // Título que o card EXIBE: a tradução gerada pelo radar (`titulo_pt`), quando existe;
 // senão, o título original. Pedido do professor em 11/10/2026 ("vamos deixar os
 // títulos dos artigos em português"). O original continua sendo a CHAVE (dedup
@@ -14906,7 +14920,7 @@ function destaquesRevista(a){
 function destaquesLista(){
   var vistos={},out=[];
   (Array.isArray(admAvisos)?admAvisos:[]).forEach(function(a){
-    if(!a||muralJournalRank(a)>2||!muralPeriodicoDisplay(a))return;
+    if(!a||!muralVisivelAoAluno(a)||muralJournalRank(a)>2||!muralPeriodicoDisplay(a))return;
     var k=muralNoticeKey(a);if(!k||vistos[k])return;
     vistos[k]=1;out.push(a);
   });
@@ -33465,19 +33479,21 @@ function muralMudar(admin,k,v){
 // (para Editar/Excluir; a Breaking News, pelo filtro Tipo) e a edição abre no lugar do card, como antes.
 function muralGradeHTML(admin){
   var e=muralEstado(admin);
-  var opt=muralFilterOptions(admAvisos,e.f);if(opt.current!==e.f){muralMudar(admin,'f',opt.current);e.f=opt.current;}
-  var tiposSet={};admAvisos.forEach(function(a){tiposSet[muralDisplayType(a)]=1;});
+  // No painel do aluno, artigo com o resumo pendente fica de fora (muralResumoPendente); no do professor, tudo.
+  var lista=admin?admAvisos:admAvisos.filter(muralVisivelAoAluno);
+  var opt=muralFilterOptions(lista,e.f);if(opt.current!==e.f){muralMudar(admin,'f',opt.current);e.f=opt.current;}
+  var tiposSet={};lista.forEach(function(a){tiposSet[muralDisplayType(a)]=1;});
   var tipoList=Object.keys(tiposSet).sort(function(a,b){return a.localeCompare(b,'pt-BR');});
   if(e.t&&tipoList.indexOf(e.t)<0){muralMudar(admin,'t','');e.t='';}
-  var perOpt=muralPeriodicoOptions(admAvisos,e.p);if(perOpt.current!==e.p){muralMudar(admin,'p',perOpt.current);e.p=perOpt.current;}
-  var destaque=muralDestaqueItem(admAvisos);
+  var perOpt=muralPeriodicoOptions(lista,e.p);if(perOpt.current!==e.p){muralMudar(admin,'p',perOpt.current);e.p=perOpt.current;}
+  var destaque=muralDestaqueItem(lista);
   var q=muralNorm(String(e.q||'').trim());
   // Breaking News fora da grade (professor, 30/11/2026, com print do Mural: "Os cards de Breaking News não precisam
   // aparecer juntamente com os outros tipos [...] Deve aparecer, no caso o mais recente, apenas nessa parte superior
   // [...] a não ser que o aluno filtre para buscar os Breaking News. Aí sim eles aparecem nos cards um do lado do
   // outro"). Vale nos dois painéis; com Tipo = Breaking News entram todas, inclusive a da faixa do topo.
   var soNews=e.t==='Breaking News';
-  var avisos=muralSortList(admAvisos,e.s).filter(function(a){
+  var avisos=muralSortList(lista,e.s).filter(function(a){
     return (soNews||muralDisplayType(a)!=='Breaking News')&&(admin||e.t||a!==destaque)&&(!e.f||muralSubspecialty(a)===e.f)&&(!e.t||muralDisplayType(a)===e.t)&&(!e.p||muralPeriodicoKey(a)===e.p)&&(!q||muralCasaBusca(a,q));
   });
   if(!admin&&!e.f&&!q){
@@ -33488,7 +33504,7 @@ function muralGradeHTML(admin){
   var pp=MURAL_PER_PAGE,pages=Math.max(1,Math.ceil(avisos.length/pp)),pg=e.pg;
   if(pg>=pages)pg=pages-1;if(pg<0)pg=0;if(pg!==e.pg)muralMudar(admin,'pg',pg);
   var pageAvisos=avisos.slice(pg*pp,pg*pp+pp);
-  var cont={};admAvisos.forEach(function(a){var s=muralSubspecialty(a);if(s)cont[s]=(cont[s]||0)+1;});
+  var cont={};lista.forEach(function(a){var s=muralSubspecialty(a);if(s)cont[s]=(cont[s]||0)+1;});
   var top=Object.keys(cont).sort(function(x,y){return cont[y]-cont[x];}).slice(0,4);
   var subsOpts=[['','Todas as áreas']].concat(Object.keys(cont).sort(function(x,y){return x.localeCompare(y,'pt-BR');}).map(function(s){return [s,s];}));
   // Professor, 30/11/2026: "inserir filtro 'Relato de caso/Série de casos'" (o tipo interno é 'Relato de Caso').
@@ -33498,7 +33514,7 @@ function muralGradeHTML(admin){
   // Total do Mural igual nos dois painéis (professor, 30/11/2026, com prints: "2.129 artigos" no dele × "247" no do
   // aluno). O aluno recebe só os ~200 mais recentes (o resto vem por "Carregar artigos mais antigos"); o número da
   // plataforma vem do servidor (acervo_totais.mural, a mesma conta do painel do professor).
-  var total=admAvisos.length;
+  var total=lista.length;
   if(!admin){try{var _mt=Number(acervoTotais&&acervoTotais.mural);if(isFinite(_mt)&&_mt>total)total=_mt;}catch(e){}}
   var busca='<label class="mv-busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><input type="search" id="'+(admin?'adm-mural-busca':'mural-busca')+'" placeholder="Buscar por tema, fármaco ou estudo" value="'+esc(e.q||'')+'" aria-label="Buscar no Mural"></label>';
   // Filtros em 4 caixas no computador e no celular (professor, 30/11/2026, com print do Mural no computador:

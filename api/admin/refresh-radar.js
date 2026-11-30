@@ -200,6 +200,9 @@ module.exports = async function handler(req, res) {
     }
   }
   if (payload && payload.action === 'artigo_cadeia') {
+    // Pausada (professor, 30/11/2026; ver ARTIGO_PELA_API): sai ANTES da fila e do gerarEGravar, que marcaria o artigo
+    // como "em andamento"/"falhou" (e o tiraria da fila); a partida também não se redispara.
+    if (!ARTIGO_PELA_API) return json(res, 200, { ok: true, pausado: true });
     try {
       const folha = String(payload.sourceId || '').trim();
       const origem = payload.origem === 'sob_demanda' ? 'sob_demanda' : 'fila';
@@ -239,6 +242,10 @@ module.exports = async function handler(req, res) {
   if (payload && payload.action === 'artigo') {
     const sourceId = String(payload.sourceId || '').trim();
     if (!sourceId) return json(res, 400, { ok: false, error: 'sourceId ausente.' });
+    // Pausado (ver ARTIGO_PELA_API). A tela do professor mostra "Não foi possível gerar a página: " + este texto.
+    if (!ARTIGO_PELA_API) {
+      return json(res, 200, { ok: false, pausado: true, error: 'a geração pela API está desligada desde 30/11/2026. As páginas que faltam saem na rotina diária do Claude Code; para gerar ou refazer esta agora, peça ao Claude Code.' });
+    }
     try {
       const out = await muralArtigo.gerarEGravar(sourceId, { origem: 'professor', refazer: !!payload.refazer });
       return json(res, out.ok ? 200 : 422, out);
@@ -283,6 +290,8 @@ module.exports = async function handler(req, res) {
   // PARTIDA dispara todos os outros de uma vez e depois gera o seu: um único
   // ponto de falha, e o que não subir volta na próxima partida.
   if (payload && payload.action === 'discussao_cadeia') {
+    // Pausada (professor, 30/11/2026; ver DISCUSSAO_PELA_API): sai antes da fila, sem disparar folha nenhuma.
+    if (!DISCUSSAO_PELA_API) return json(res, 200, { ok: true, pausado: true });
     try {
       // Com `sourceId` no corpo, esta invocação é uma folha do leque: gera o que
       // mandaram e não dispara nada.
@@ -347,6 +356,14 @@ const LOTE_ARTIGOS = 8;
 // Professor: "eu quero que você utilize o Claude Code do meu limite semanal. Não é para gastar mais do que isso."
 // O que falta é feito pelo Claude Code; o artigo NOVO continua saindo com o card na mesma chamada de sempre.
 const CARD_V2_PELA_API = false;
+// Página + card dos artigos do Mural (gerarEGravar) pela API da Anthropic: DESLIGADA. Professor:
+// "nunca utilizar execução de API sendo cobrada à parte" (30/11/2026); o trabalho é da tarefa diária do Claude Code,
+// que acha os pendentes na RPC endodirect_mural_artigos_fila(30, 500). Vale para a cadeia, o botão e o sob demanda.
+const ARTIGO_PELA_API = false;
+// Discussão completa do Mural (gerarDiscussao) pela API da Anthropic: DESLIGADA. Professor:
+// "nunca utilizar execução de API sendo cobrada à parte" (30/11/2026); o trabalho é da tarefa diária do Claude Code,
+// que acha os pendentes pela action 'discussao_fila' (qualifica + ainda sem linha em endodirect_mural_discussoes).
+const DISCUSSAO_PELA_API = false;
 // Teto de páginas geradas sob demanda (artigos com mais de 30 dias) por hora, para todos os
 // alunos juntos: cada uma é uma chamada de IA; sem teto, um laço no cliente viraria custo.
 const TETO_SOB_DEMANDA_HORA = 40;
@@ -367,6 +384,9 @@ async function artigoSobDemanda(res, corpo) {
     const linha = await muralArtigo.linhaAtual(sourceId);
     if (linha && linha.status === 'ok') return json(res, 200, { ok: true, pronto: true });
     if (linha && linha.status === 'falhou' && (linha.tentativas || 0) >= 2) return json(res, 200, { ok: false, motivo: 'indisponivel' });
+    // Geração pela API desligada (ver ARTIGO_PELA_API): a tela já mostra "A página completa deste artigo será preparada
+    // mais tarde" para o motivo 'limite'.
+    if (!ARTIGO_PELA_API) return json(res, 200, { ok: false, motivo: 'limite', pausado: true });
     const andamento = Number(linha && linha.meta && linha.meta.andamento) || 0;
     if (andamento && Date.now() - andamento < 4 * 60 * 1000) return json(res, 200, { ok: true, iniciado: true, ja_em_andamento: true });
     if ((await muralArtigo.sobDemandaNaHora()) >= TETO_SOB_DEMANDA_HORA) return json(res, 200, { ok: false, motivo: 'limite' });
@@ -418,6 +438,10 @@ async function jaTemDiscussao(sourceId) {
 //  2. CLOBBER — reescrever o payload aqui atropelaria a aba aberta do professor,
 //     como documentado em cofre/Dados e Supabase.
 async function gerarDiscussaoDoMural(sourceId) {
+  // Pausada (ver DISCUSSAO_PELA_API). O botão do professor mostra "Erro: " + este texto.
+  if (!DISCUSSAO_PELA_API) {
+    return { ok: false, pausado: true, error: 'A geração de discussões pela API está desligada desde 30/11/2026. As da fila automática saem na rotina diária do Claude Code; para gerar ou refazer esta agora, peça ao Claude Code.' };
+  }
   const base = { apikey: SERVICE_ROLE, Authorization: 'Bearer ' + SERVICE_ROLE };
   const r = await fetch(`${SUPABASE_URL}/rest/v1/endodirect_global_state?id=eq.main&select=payload`, { headers: base });
   if (!r.ok) return { ok: false, error: 'Nao consegui ler o estado global.' };
