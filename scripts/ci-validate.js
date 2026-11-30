@@ -2675,6 +2675,24 @@ try {
   const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
   fail('regressão das telas novas do aluno (index.html) falhou:\n' + out);
 }
+// HLS NATIVO SÓ NA APPLE (30/11/2026). Aula da EMC "Não foi possível carregar a videoaula" no Chrome: o Chrome passou a
+// dizer "maybe" para .m3u8 e o player nativo dele não abre as aulas da EndoTEEM. Fora da Apple, hls.js.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-hls-nativo-apple.js')], { stdio: 'pipe' });
+  ok('Vídeo: HLS nativo só no Safari/iPhone; Chrome e os demais pelo hls.js');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão do HLS nativo (index.html) falhou:\n' + out);
+}
+// TOPO DO CAPÍTULO (30/11/2026): só caminho e título no topo, o mesmo formato no aluno e tempo de leitura em todo
+// capítulo e diretriz.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-cabecalho-capitulo.js')], { stdio: 'pipe' });
+  ok('Capítulo: topo desafogado, aluno no formato do professor e tempo de leitura');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão do topo do capítulo (index.html) falhou:\n' + out);
+}
 
 // CÓPIA ENDODIRECT DE QUESTÃO DO TEEM (28/11/2026). Professor: "Pode deixar conforme você sugeriu" (para quem tem o
 // EndoTEEM, a cópia sai do Banco quando a original TEEM está nele; nada é apagado).

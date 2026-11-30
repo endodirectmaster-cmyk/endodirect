@@ -32,7 +32,7 @@ vm.runInContext(`
   function queueRemoteStateSave(){salvos++;return null;}
   function aulaSoltarHls(){aulaHls=null;}
 `, ctx);
-vm.runInContext('var salvarFalhas=0,salvarRetryTimer=null;\n' + ['salvarFalhou', 'salvarFalhouOk', 'videoHlsLigar', 'videoFalhaMostrar', 'videoRecarregar', 'montarVideosHls'].map(corpo).join('\n'), ctx);
+vm.runInContext('var salvarFalhas=0,salvarRetryTimer=null;\n' + ['salvarFalhou', 'salvarFalhouOk', 'hlsNativo', 'videoHlsLigar', 'videoFalhaMostrar', 'videoRecarregar', 'montarVideosHls'].map(corpo).join('\n'), ctx);
 const run = (c) => vm.runInContext(c, ctx);
 const doc = dom.window.document;
 

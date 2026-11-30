@@ -74,7 +74,7 @@ const { playerEmbed, capsParse, capsFmt, capsTexto, aulaCapsHTML } = caixa;
   const mh = corpo('montarAulaHls');
   ok(/window\.Hls\s*&&\s*window\.Hls\.isSupported\(\)/.test(mh),
     '🧨 `montarAulaHls` não consulta mais o hls.js — o player volta a depender de suporte nativo que só o Safari tem');
-  ok(/canPlayType\('application\/vnd\.apple\.mpegurl'\)/.test(mh),
+  ok(/hlsNativo\(v,false\)/.test(mh),
     '⚠️ sumiu o atalho nativo do Safari/iOS: lá o hls.js é desnecessário e pior');
 
   ok(/Não consegui carregar o reprodutor/.test(mh),
