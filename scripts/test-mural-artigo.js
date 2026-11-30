@@ -79,6 +79,11 @@ ok('sem conclusão → inválido', M.normalizar(semConclusao) === null);
 const semDiscussao = JSON.parse(JSON.stringify(SAIDA)); semDiscussao.pagina.discussao = []; semDiscussao.pagina.resultados = { tabelas: [], itens: [] };
 ok('sem discussão e sem resultados (resumo, revisão narrativa) → aceito', !!M.normalizar(semDiscussao));
 ok('vírgula sobrando e aspas tipográficas → reparo', !!M.extrairJson('{"card":{"frase":“x”,},"pagina":{}}'));
+// 30/11/2026: 10 artigos em 'json_invalido' (ex.: "Imunossupressão como hipotético eixo..."): aspas sem escape e
+// quebra de linha crua DENTRO de um texto.
+{ const r = M.extrairJson('{"card":{"frase":"Modelo do "eixo" central, com **3 camadas**","nota":"linha 1\nlinha 2"}}');
+  ok('aspas sem escape e quebra de linha dentro do texto → reparo', !!r && r.card.frase === 'Modelo do "eixo" central, com **3 camadas**' && r.card.nota === 'linha 1 linha 2'); }
+ok('reparo não estraga aspas já escapadas', M.extrairJson('{"a":"x \\"y\\" z","b":["1","2"]}').a === 'x "y" z');
 const longo = M.limpar('palavra '.repeat(80), 40);
 ok('corta no teto, em palavra inteira, com reticências', longo.length <= 41 && /…$/.test(longo) && !/palavr…$/.test(longo), longo);
 ok('"limitação" não vira nada', M.limpar('limitação e limitado') === 'limitação e limitado');
