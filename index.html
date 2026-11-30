@@ -17430,8 +17430,10 @@ function listaPorHTML(pre,por,total,rotulo,opcoes){
     +'</select></div>';
 }
 // Podcasts em cards lado a lado (30/11/2026, proposta A aprovada pelo professor: "achei melhor esse do modelo um ao
-// lado do outro no computador"): 12/24/48 por página, múltiplos de 3 e de 2, para a grade fechar as linhas.
-var POD_POR_OPCOES=[12,24,48];
+// lado do outro no computador"). 6 por página por padrão (professor, 30/11/2026, ao aprovar a prévia: "aparecer menos
+// episódios por página, para que a página não fique muito poluída"): duas linhas de 3 no computador. As opções são
+// múltiplos de 3 e de 2, para a grade fechar as linhas.
+var POD_POR_OPCOES=[6,12,24];
 var podPor=listaPorLido('pod_por_pagina',POD_POR_OPCOES),podPagina=0,podMaisLigado=false,podOrdem=lsGet('pod_ordem')==='antigos'?'antigos':'recentes';
 // Infere a subespecialidade de um podcast a partir do título/descrição.
 // Retorna '' quando não há correspondência clara (cai no padrão escolhido).

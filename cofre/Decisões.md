@@ -8,14 +8,15 @@ atualizado: 2026-11-30
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
-- **🎧 PODCASTS EM CARDS LADO A LADO + 📰 MURAL COM FILTROS EM CAIXA NO COMPUTADOR (2026-11-30, v544; aguardando
-  o "pode" da prévia funcionando).** Podcasts (proposta A; professor: *"achei melhor esse do modelo um ao lado do outro no
+- **🎧 PODCASTS EM CARDS LADO A LADO + 📰 MURAL COM FILTROS EM CAIXA NO COMPUTADOR (2026-11-30, v544; professor
+  aprovou a prévia: *"Ficou ótimo, apenas com relação aos podcasts na tela do computador, aparecer menos episódios por
+  página, para que a página não fique muito poluída"* → 6 por página).** Podcasts (proposta A; professor: *"achei melhor esse do modelo um ao lado do outro no
   computador"*): grade 3/2/1 colunas (`#pod-list .pod-grade`), card `podCardHTML` com selo "FD N", área com a cor dela,
   data, título sem o número ("GLP-1" sem quebrar no hífen), descrição em 3 linhas com "Ler mais" (só quando passa),
   player próprio (`podPlayerHTML`: botão, barra arrastável, tempo, velocidade 1–2× guardada em `pod_vel`; o `<audio>`
   do site continua no card, escondido, e segue marcando "ouvido" aos 80%), pé com Referências e "Marcar como ouvido"
   (pílula; "✓ Ouvido" verde, toque desfaz). Filtros em caixa com rótulo dentro (`podSelHTML`, a `.mv-sel` do Mural):
-  Subespecialidade e **Ordenar** (mais recentes/antigos, `pod_ordem`); 12/24/48 por página (`POD_POR_OPCOES`, fecha as
+  Subespecialidade e **Ordenar** (mais recentes/antigos, `pod_ordem`); 6/12/24 por página, padrão 6 (`POD_POR_OPCOES`, fecha as
   linhas da grade); cabeçalho "N episódios · o mais recente em". Tela bloqueada do app: título do episódio
   (MediaSession). O painel do professor (gerenciar podcasts) ficou como estava. Mural (professor, com print do
   computador): *"deixa os filtros de modo semelhante como aparece no iPhone"* → as pílulas Todos/Diabetes/.../Mais
