@@ -14380,7 +14380,7 @@ function renderDashAcervo(){
     // ⚠️ FRAÇÃO SÓ ONDE O ACESSO É PARCIAL. Quem tem tudo vê "2.965"; quem tem
     // parte vê "50 de 2.965". "71 de 71" não informa nada e ainda insinua um
     // limite que não existe — na degustação as Diretrizes são TODAS liberadas.
-    var parcial=c.v.tem<c.v.total;
+    var parcial=c.v.tem<c.v.total&&!ac.carregando;
     var numero=parcial
       ? nBR(c.v.tem)+'<span class="acv-de"> de '+nBR(c.v.total)+'</span>'
       : nBR(c.v.total);
@@ -15418,6 +15418,20 @@ function progressoDoAluno(){
 // fora; `privado` separa Resumos de Diretrizes; `dirTipoOf` separa capítulo de
 // artigo). Contar por outro critério faria o trilho anunciar um número que a
 // aba correspondente não mostra — e quem clicasse veria menos do que o prometido.
+// "0 DE 4.000" NOS PRIMEIROS SEGUNDOS (30/11/2026). Professor, print do Dashboard: "O banco de questões está
+// aparecendo como 0 questões e depois de uns 10 segundos ele atualiza para o normal". O total da plataforma chega
+// logo (acervoTotais), mas as questões (~8 MB, em páginas) e os Resumos levam alguns segundos para chegar ao
+// aparelho; nesse meio-tempo o "que você tem" contava 0. Enquanto a carga da conta não termina, o card mostra só o
+// total, sem fração; a fração ("50 de 4.000", degustação) volta quando tudo chega (refreshAfterRemoteState).
+// Falhou a carga (remoteStateWarned) ou sem conta/servidor: vale a conta local, como antes.
+function acervoCarregando(){
+  try{
+    if(typeof remoteStateLoaded==='undefined'||remoteStateLoaded)return false;
+    if(typeof remoteStateWarned!=='undefined'&&remoteStateWarned)return false;
+    if(!(typeof currentUser!=='undefined'&&currentUser&&currentUser.id))return false;
+    return typeof getSupabaseClient==='function'&&!!getSupabaseClient();
+  }catch(e){return false;}
+}
 function acervoContagem(){
   var dir=(typeof diretrizes!=='undefined'&&Array.isArray(diretrizes))?diretrizes:[];
   var pub=dir.filter(function(d){return !dirIsRascunho(d);});
@@ -15471,6 +15485,7 @@ function acervoContagem(){
     // conteúdo em mãos, a conta daria "120 de 118" — número impossível na tela.
     out[k]={tem:Math.min(local[k],totais[k]),total:totais[k]};
   });
+  out.carregando=acervoCarregando();
   return out;
 }
 // Um formatador só (17/11/2026): toLocaleString montava um novo a cada número, e no iPhone isso pesava na carga do Dashboard.
