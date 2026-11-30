@@ -45,6 +45,8 @@ ok(/\n\.mv-card h3\{display:-webkit-box;-webkit-line-clamp:3;[^}]*height:4\.05em
 ok(/<div class="mv-corpo'\+\(\(c&&\(c\.resultado\|\|c\.pratica\)\)\?' mv-corpo2':''\)\+'">'\+img\+corpo\+'<\/div>/.test(js) && /'<div class="mv-vis">'\+vis\+'<\/div>'/.test(js), 'card com corpo e quadro do infográfico');
 ok(/\n\.mv-vis \.mv-esq li div>span\{display:-webkit-box/.test(html) && !/\n\.mv-vis \.mv-esq li span\{/.test(html), 'clamp do esquema só no texto do bloco (o círculo numerado não é afetado)');
 ok(/\n\.mv-card>\.mv-acoes\{display:grid;grid-template-columns:1fr 1fr\}/.test(html), 'botões do professor em 2×2 (mesma altura em todo card)');
+// Professor, 30/11/2026: relato de caso aparecia como "Estudo Original"; "inserir filtro 'Relato de caso/Série de casos'".
+ok(/'Relato de Caso','Evento','Breaking News'\]/.test(html) && /return'Relato de Caso';/.test(html) && /t==='Relato de Caso'\?'Relato de caso\/Série de casos':t/.test(js) && /tipo='Série de Casos'/.test(js), 'tipo Relato de Caso (título/"Tipo de estudo") e filtro "Relato de caso/Série de casos"');
 ok(/MURAL_PER_PAGE=9;/.test(js), '9 artigos por página (professor: "não deixar muitos artigos numa página só")');
 ok(/admMuralSecHTML=function\(\)\{[\s\S]*?muralGradeHTML\(true\)/.test(js) && /initMural=function\(\)\{[\s\S]*?muralGradeHTML\(false\)/.test(js), 'a mesma grade no painel do aluno e no do professor');
 ok(/function muralPodeGerar\(a\)\{return !!\(a&&a\.sourceId&&!muralEhComunicado\(a\)/.test(js), 'página completa nunca é pedida para comunicado/Breaking News');
@@ -60,7 +62,7 @@ ok(!/<b>Limitação:<\/b>/.test(js) && !/Cautela:/.test(js) && /<h3>Limitações
     'card: etapas (Objetivo → Desfecho → Resultados → Conclusão) sem frase nem limitação; o desenho do estudo só no rodapé do card-infográfico'); }
 // Card-infográfico (professor, 30/11/2026, com o modelo do outro chat: "Daria para fazer de forma semelhante [...] nos demais?").
 { const v2 = js.slice(js.indexOf('function muralCardV2HTML(c){'), js.indexOf('muralNoticeCardHTML=function(a,admin){'));
-  ok(v2.length > 300 && /tit\('objetivo','Objetivo'/.test(v2) && /tit\('desfecho'/.test(v2) && /class="mv2-res"><small>Resultado/.test(v2) && /Conclusão · na prática/.test(v2)
+  ok(v2.length > 300 && /tit\(c\.objetivo_icone\|\|MV_ICO_ROT\[rot1\],rot1,c\.objetivo\)/.test(v2) && /tit\(c\.desfecho_icone\|\|MV_ICO_ROT\[rot2\],rot2,c\.desfecho\)/.test(v2) && /g\.tipo==='sequencia'/.test(js) && /class="mv2-res"><small>Resultado/.test(v2) && /Conclusão · na prática/.test(v2)
     && /var MV_ICO=\{/.test(js) && /g\.tipo==='proporcao'/.test(js) && /if\(c&&\(c\.resultado\|\|c\.pratica\)\)\{\s*corpo=muralCardV2HTML\(c\);/.test(js),
     'card-infográfico: Objetivo e Desfecho com ícone, quadro de Resultado (proporção/barras/esquema + números + fonte), Conclusão na prática com ícones'); }
 ok(/muralNoticeCardHTML=function\(a,admin\)/.test(js) && /data-adm-artigo=/.test(js), 'card do professor com Gerar/Refazer página');

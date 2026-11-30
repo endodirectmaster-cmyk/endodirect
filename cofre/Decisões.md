@@ -8,6 +8,18 @@ atualizado: 2026-11-30
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **🩺 MURAL: TIPO "RELATO DE CASO" + FILTRO "RELATO DE CASO/SÉRIE DE CASOS" + CARD-INFOGRÁFICO PRONTO NA TELA (2026-11-30, v553).**
+  Professor (com um card feito por outro chat para o caso de Cushing): *"no mural este artigo aparece como 'Estudo
+  Original', mas o próprio periódico o classifica como relato de caso"* e *"inserir filtro 'Relato de caso/Série de
+  casos'"*. `normalizeMuralType`: 'Estudo Original'/'Artigo'/vazio (rótulo automático do radar) vira 'Relato de Caso'
+  quando o título diz "case report"/"relato de caso"/"case series"/"série de casos" ou o resumo traz "Tipo de estudo:
+  Relato (Série) de caso". O filtro Tipo mostra "Relato de caso/Série de casos"; a etiqueta do card diz "Série de
+  Casos" quando é série. **Card-infográfico** (modelo do professor; prévias v9/v10): `muralCardV2HTML` desenha topo com
+  ícone (Objetivo/Caso + Desfecho/Foco/Proposta), quadro "Resultado · …" (gráfico `proporcao`, `barras`, `esquema` ou
+  `sequencia` + até 3 números + fonte) e "Conclusão · na prática" (até 4 ações com ícone de `MV_ICO`), título curto
+  (`titulo_card`) e o desenho do estudo no rodapé. Só entra quando o card tem `resultado`/`pratica`; o gerador desses
+  campos aguarda o "pode" do professor. Altura uniforme do card-infográfico: 36,5rem de corpo (cabe o caso com
+  sequência + 2 números).
 - **🧭 MURAL: CARD COMO INFOGRÁFICO EM ETAPAS (2026-11-30, v552; 3ª prévia aprovada: "pode").** Professor, em
   3 rodadas: (1) *"No card, a ideia é pouco texto [...] Não precisa aparecer nada de metodologia [...] nem limitações"*;
   (2) *"a ideia é não ter nada descritivo [...] Os principais resultados [...] em formato de infográfico"*; (3) com o

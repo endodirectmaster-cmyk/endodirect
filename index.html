@@ -3549,7 +3549,7 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 .mv-card h3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;height:4.05em;text-wrap:pretty}
 .mv-corpo{height:24rem;display:flex;flex-direction:column;gap:.7rem;overflow:hidden}
 /* Card-infográfico (modelo aprovado pelo professor em 30/11/2026). */
-.mv-corpo.mv-corpo2{height:30.5rem}
+.mv-corpo.mv-corpo2{height:36.5rem}
 .mv-corpo>.mv2{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:.7rem}
 .mv2-et{display:grid;grid-template-columns:2.3rem minmax(0,1fr);gap:.7rem;align-items:start}
 .mv2-ico{width:2.3rem;height:2.3rem;border-radius:10px;background:var(--blue-l);color:var(--blue2);display:grid;place-items:center}
@@ -3559,7 +3559,7 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 .mv2-res{flex:1 1 0;min-height:0;overflow:hidden;background:var(--s2);border:1px solid var(--bd);border-radius:14px;padding:.7rem .75rem .6rem;display:flex;flex-direction:column;gap:.55rem}
 .mv2-res>small{margin:0}
 .mv2-res>em{font-style:normal;font-size:.68rem;color:var(--t3);text-align:center}
-.mv2-res-c{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:.55rem}
+.mv2-res-c{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:safe center;gap:.55rem}
 .mv2-res .mv-rot{display:none}
 .mv2-prop{display:flex;height:2.1rem;border-radius:9px;overflow:hidden;font-size:.74rem;font-weight:700}
 .mv2-prop>span{display:flex;align-items:center;justify-content:center;gap:.25rem;padding:0 .45rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -3576,6 +3576,13 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 .mv2-res .mv-esq ol{gap:.3rem}
 .mv2-res .mv-esq li:not(:last-child)::before{bottom:-.3rem}
 .mv-card .mv2-res .mv-esq li div>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden}
+.mv2-seq{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.35rem}
+.mv2-seq li{display:grid;grid-template-columns:1.45rem minmax(0,.9fr) minmax(0,1.1fr);gap:.5rem;align-items:center;background:var(--surface);border:1px solid var(--bd);border-radius:10px;padding:.4rem .55rem}
+.mv2-seq li>span{width:1.45rem;height:1.45rem;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:.72rem;font-weight:800}
+.mv2-seq li>b{font-size:.8rem;color:var(--tx);line-height:1.25;overflow:hidden;text-overflow:ellipsis}
+.mv2-seq li>em{font-style:normal;font-size:.7rem;color:var(--t2);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mv2-seq li.mv2-seq-d{background:var(--red-l);border-color:rgba(239,68,68,.35)}
+.mv2-seq li.mv2-seq-d>span{background:#c0392b}
 .mv2-pra{flex:0 0 auto}
 .mv2-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}
 .mv2-chips.mv2-um{grid-template-columns:1fr}
@@ -3583,7 +3590,7 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 .mv2-chips i{flex:0 0 auto;color:var(--grn);display:grid;place-items:center;padding-top:.05rem}
 .mv2-chips i svg{width:.95rem;height:.95rem}
 .mv2-chips span{font-size:.74rem;line-height:1.3;color:var(--tx);min-width:0}
-.mv2-chips b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700}
+.mv2-chips b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-weight:700}
 .mv2-chips em{display:block;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mv2-chips b:has(+em){-webkit-line-clamp:1;display:block;white-space:nowrap;text-overflow:ellipsis}
 /* Infográfico em etapas (Objetivo → Desfecho → Resultados → Conclusão), ligadas por uma linha. */
@@ -9356,12 +9363,16 @@ function normalizeMuralSource(source){
 function muralPlain(v){
   return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 }
-var MURAL_TYPES=['Comunicado','Diretriz','Consenso','Artigo de Revisão','Ensaio Clínico','Metanálise','Perspectiva Clínica','Discussão Clínica','Estudo Genético','Estudo Original','Evento','Breaking News'];
+var MURAL_TYPES=['Comunicado','Diretriz','Consenso','Artigo de Revisão','Ensaio Clínico','Metanálise','Perspectiva Clínica','Discussão Clínica','Estudo Genético','Estudo Original','Relato de Caso','Evento','Breaking News'];
 var MURAL_EMOJIS=['🧬','💊','🩺','🔬','🧪','🧠','🫀','🩸','🦴','📊','📈','📉','⚖️','💡','⚠️','✅','❌','📌','👉','➡️','⭐','🔥','🚨','📣','📝','✨','🎯','❓','❤️','🍬'];
 function normalizeMuralType(tipo,titulo,texto,fonte){
   var raw=String(tipo||'').trim();
   if(/breaking/i.test(raw)||raw==='Urgente')return'Breaking News'; // 'Urgente' (legado) virou Breaking News
   if(raw==='Aviso')return'Comunicado'; // 'Aviso' (legado) foi fundido em Comunicado
+  // Relato de caso (professor, 30/11/2026: "no mural este artigo aparece como 'Estudo Original', mas o próprio periódico
+  // o classifica como relato de caso"). O radar marca 'Estudo Original' por padrão; o título ("case report") ou o tipo
+  // de estudo do resumo ("Tipo de estudo: Relato de caso") corrigem. Escolha manual de outro tipo é respeitada.
+  if((raw===''||raw==='Artigo'||raw==='Estudo Original')&&(/case report|relato de caso|case series|serie de casos/.test(muralPlain(titulo))||/tipo de estudo:\s*(relato|serie) de caso/.test(muralPlain(texto))))return'Relato de Caso';
   // Tipo escolhido EXPLICITAMENTE pelo professor (rótulo conhecido) é respeitado
   // verbatim — NÃO re-deriva pelo título/texto. Sem isto, a edição manual era
   // sobrescrita (ex.: marcar "Artigo de Revisão" voltava a "Diretriz" porque o
@@ -33155,8 +33166,13 @@ var MV_ICO={
   medicamento:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M10 8l5 7"/></svg>',
   exame:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/></svg>',
   acompanhar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
-  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>'
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
+  caso:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/></svg>',
+  ideia:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0012 3z"/></svg>',
+  seta:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 };
+// Ícone de cada etapa do topo pelo rótulo (o gerador pode mandar outro em objetivo_icone/desfecho_icone).
+var MV_ICO_ROT={'Objetivo':'objetivo','Pergunta':'objetivo','Caso':'caso','Desfecho primário':'desfecho','Desfecho':'desfecho','Foco':'rastrear','Proposta':'ideia','Investigação':'rastrear'};
 function muralGraficoV2HTML(g){
   if(!g||!g.itens||!g.itens.length)return '';
   if(g.tipo==='proporcao'){
@@ -33164,11 +33180,16 @@ function muralGraficoV2HTML(g){
     return '<div class="mv2-prop">'+g.itens.map(function(it,ix){var w=Math.max(18,Math.round((Math.max(0,Number(it.peso)||0)/tot)*100));
       return '<span class="mv2-prop-'+(ix%3)+'" style="flex:'+w+' 1 0">'+esc(it.rotulo)+(it.texto?' <b>'+esc(it.texto)+'</b>':'')+'</span>';}).join('')+'</div>';
   }
+  // Sequência (diagnóstica, terapêutica, de eventos): passos numerados com o rótulo em negrito e o detalhe ao lado;
+  // o passo em destaque (o achado-chave) sai em vermelho.
+  if(g.tipo==='sequencia')return '<ol class="mv2-seq">'+g.itens.slice(0,5).map(function(it,ix){
+      return '<li'+(it.destaque?' class="mv2-seq-d"':'')+'><span>'+(ix+1)+'</span><b>'+esc(it.rotulo)+'</b>'+(it.texto?'<em>'+esc(it.texto)+'</em>':'')+'</li>';}).join('')+'</ol>';
   if(g.tipo==='barras'||g.tipo==='esquema')return muralVisualHTML(g,false);
   return '';
 }
 function muralCardV2HTML(c){
-  var r=c.resultado||{},tit=function(k,rot,txt){return '<div class="mv2-et"><i class="mv2-ico">'+MV_ICO[k]+'</i><div><small>'+rot+'</small><p>'+esc(txt)+'</p></div></div>';};
+  var r=c.resultado||{},tit=function(k,rot,txt){return '<div class="mv2-et"><i class="mv2-ico">'+(MV_ICO[k]||MV_ICO.objetivo)+'</i><div><small>'+esc(rot)+'</small><p>'+esc(txt)+'</p></div></div>';};
+  var rot1=c.objetivo_rotulo||'Objetivo',rot2=c.desfecho_rotulo||'Desfecho';
   var nums=(r.numeros||[]).slice(0,3);
   var res='<div class="mv2-res"><small>Resultado'+(r.subtitulo?' · '+esc(r.subtitulo):'')+'</small><div class="mv2-res-c">'
     +muralGraficoV2HTML(r.grafico)
@@ -33178,10 +33199,11 @@ function muralCardV2HTML(c){
   var pra=pr.length?('<div class="mv2-pra"><small>Conclusão · na prática</small><div class="mv2-chips'+(pr.length===1?' mv2-um':'')+'">'+pr.map(function(x){
       return '<div><i>'+(MV_ICO[x.icone]||MV_ICO.check)+'</i><span><b>'+esc(x.titulo)+'</b>'+(x.detalhe?'<em>'+esc(x.detalhe)+'</em>':'')+'</span></div>';}).join('')+'</div></div>')
     :(c.conclusao?'<div class="mv2-pra"><small>Conclusão · na prática</small><div class="mv2-chips mv2-um"><div><i>'+MV_ICO.check+'</i><span>'+esc(c.conclusao)+'</span></div></div></div>':'');
-  return '<div class="mv2">'+(c.objetivo?tit('objetivo','Objetivo',c.objetivo):'')+(c.desfecho?tit('desfecho',esc(c.desfecho_rotulo||'Desfecho'),c.desfecho):'')+res+pra+'</div>';
+  return '<div class="mv2">'+(c.objetivo?tit(c.objetivo_icone||MV_ICO_ROT[rot1],rot1,c.objetivo):'')+(c.desfecho?tit(c.desfecho_icone||MV_ICO_ROT[rot2],rot2,c.desfecho):'')+res+pra+'</div>';
 }
 muralNoticeCardHTML=function(a,admin){
   var sub=muralSubspecialty(a),meta=muralSubMeta(sub),tipo=muralDisplayType(a),key=avisoKeyStr(a),sid=String((a&&a.sourceId)||'');
+  if(tipo==='Relato de Caso'&&/case series|serie de casos/.test(muralPlain([a.titulo,a.titulo_pt,a.texto].join(' '))))tipo='Série de Casos';
   var com=muralEhComunicado(a),c=sid?muralCards[sid]:null;
   var img=(a.img&&safeHttpUrl(a.img))?'<figure class="mv-img"><img src="'+esc(a.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest(\'.mv-img\').remove()"></figure>':'';
   var corpo;
@@ -33220,7 +33242,7 @@ muralNoticeCardHTML=function(a,admin){
     +'<div class="mv-tags"><span class="tag '+(com?'tag-red':'tag-blue')+'">'+esc(tipo)+'</span>'+(sub?'<span class="tag '+meta.tag+'">'+esc(sub)+'</span>':'')+'</div>'
     +'<div class="mv-meta"><span>'+esc(muralFonteDe(a))+'</span>'+((muralDataBR(a.at)||a.oa)?'<span>'+(muralDataBR(a.at)?'· '+muralDataBR(a.at):'')+(a.oa?' · acesso aberto':'')+'</span>':'')+'</div>'
     +'<h3 title="'+esc(muralTitulo(a)||'')+'">'+esc((c&&c.titulo_card)||muralTitulo(a)||'Aviso aos alunos')+'</h3><div class="mv-corpo'+((c&&(c.resultado||c.pratica))?' mv-corpo2':'')+'">'+img+corpo+'</div>'
-    +'<div class="mv-pe"><span>'+esc((c&&(c.resultado||c.pratica)&&c.pe)||'')+'</span><span class="mv-ler">'+(c?'Ler a análise completa →':'Ler →')+'</span></div>'
+    +'<div class="mv-pe"><span>'+esc((c&&(c.resultado||c.pratica)&&c.pe)||'')+'</span><span class="mv-ler">'+(c?((c.resultado||c.pratica)?'Ler a análise completa →':'Ler o artigo detalhado →'):'Ler →')+'</span></div>'
     +acoes+'</article>';
 };
 // ---- página do artigo ----
@@ -33429,7 +33451,8 @@ function muralGradeHTML(admin){
   var cont={};admAvisos.forEach(function(a){var s=muralSubspecialty(a);if(s)cont[s]=(cont[s]||0)+1;});
   var top=Object.keys(cont).sort(function(x,y){return cont[y]-cont[x];}).slice(0,4);
   var subsOpts=[['','Todas as áreas']].concat(Object.keys(cont).sort(function(x,y){return x.localeCompare(y,'pt-BR');}).map(function(s){return [s,s];}));
-  var tipoOpts=[['','Todos os tipos']].concat(tipoList.map(function(t){return [t,t];}));
+  // Professor, 30/11/2026: "inserir filtro 'Relato de caso/Série de casos'" (o tipo interno é 'Relato de Caso').
+  var tipoOpts=[['','Todos os tipos']].concat(tipoList.map(function(t){return [t,t==='Relato de Caso'?'Relato de caso/Série de casos':t];}));
   var perOpts=[['','Todos os periódicos']].concat((perOpt.items||[]).map(function(it){return [it.k,it.label];}));
   var sortOpts=[['novos','Mais recentes'],['relevantes','Mais relevantes'],['antigos','Mais antigos']];
   // Total do Mural igual nos dois painéis (professor, 30/11/2026, com prints: "2.129 artigos" no dele × "247" no do
