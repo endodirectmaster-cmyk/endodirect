@@ -8,6 +8,16 @@ atualizado: 2026-11-30
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **💸 NADA PELA API COBRADA À PARTE: O TRABALHO SAI DO LIMITE SEMANAL DO CLAUDE CODE (2026-11-30).** Professor: *"nunca
+  utilizar execução de API sendo cobrada à parte aqui no Claude Code. Todos os comandos que forem dados é para usar única e
+  exclusivamente os limites semanais."* Ele não sabia que o Mural novo (página + card de cada artigo, refações em etapas e
+  em card-infográfico) rodava pela API da Anthropic no servidor: ~US$ 70–105 só em 30/11 (estimativa por tamanho de texto;
+  o valor exato fica no painel da API). Feito: (1) refação dos cards antigos pela API desligada (`CARD_V2_PELA_API = false`,
+  api/admin/refresh-radar.js, #1254); (2) os 291 cards restantes refeitos pelo Claude Code com
+  `.claude/skills/mural-claude-code/card-v2.js` (mesmas regras do gerador; números conferidos no banco; backup
+  `endodirect_mural_artigos_bkp_20261130_v2cc`, 291 linhas, md5 cf712372…). Escolhas dele: Mural, discussões automáticas,
+  radar e notícias passam para tarefa diária do Claude Code; Chat IA, Resumidor e demais ferramentas do aluno FICAM na API.
+  Regra para o futuro: nenhuma automação nova pode chamar a API cobrada à parte sem ele pedir; avisar antes.
 - **🩺 MURAL: TIPO "RELATO DE CASO" + FILTRO "RELATO DE CASO/SÉRIE DE CASOS" + CARD-INFOGRÁFICO PRONTO NA TELA (2026-11-30, v553).**
   Professor (com um card feito por outro chat para o caso de Cushing): *"no mural este artigo aparece como 'Estudo
   Original', mas o próprio periódico o classifica como relato de caso"* e *"inserir filtro 'Relato de caso/Série de

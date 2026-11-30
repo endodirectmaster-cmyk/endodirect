@@ -5,6 +5,14 @@ atualizado: 2026-11-23
 
 # Convenções de Trabalho
 
+## 💸 SÓ O LIMITE SEMANAL DO CLAUDE CODE, NUNCA A API COBRADA À PARTE (30/11/2026)
+
+Professor: *"nunca utilizar execução de API sendo cobrada à parte aqui no Claude Code. Todos os comandos que forem dados é
+para usar única e exclusivamente os limites semanais."* Todo trabalho pedido por ele é feito pelo Claude Code (conversa,
+subagentes, tarefas agendadas). Não criar nem estender automação do servidor que chame api.anthropic.com. Exceção
+decidida por ele em 30/11: as ferramentas que o aluno usa na hora (Chat IA, Resumidor etc., api/ai.js) continuam na API.
+Ver cofre/Decisões.md (30/11/2026).
+
 ## 🔁 METRICOOL: SINCRONIA COM A CONVERSA DO INSTAGRAM (COWORK) PELO ARQUIVO NO DRIVE (23/11/2026)
 
 Professor, 22/11 à noite: "Combinado com a conversa do Instagram (Cowork): vamos nos comunicar por um arquivo no
