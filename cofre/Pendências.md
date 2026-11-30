@@ -1,9 +1,17 @@
 ---
 tags: [cofre, pendencias]
-atualizado: 2026-11-29
+atualizado: 2026-11-30
 ---
 
 # Pendências
+
+## 🤖 Rotina diária do Claude Code (Mural sem a API) — 30/11
+
+- **Agendar a tarefa diária** com a skill `mural-claude-code` (sugestão: ~20h40 UTC, depois da rodada das 20:00 do radar,
+  com os conectores Supabase; o texto do prompt está no relatório de 30/11 e em [[Newsletter e Radar]]).
+- **Rede do ambiente:** `news.google.com` e `investor.lilly.com` são recusados pelo proxy (403). Sem eles, as notícias da
+  ANVISA, da Novo Nordisk e da Lilly (busca e feed) não chegam à rotina; só os feeds da FDA. Liberar no ambiente (pedido
+  de rede ao professor) se ele quiser as notícias completas.
 
 ## ✅ "Pode em tudo" do professor (28/11) — FEITO na v524 e no banco
 
