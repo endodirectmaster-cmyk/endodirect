@@ -92,7 +92,9 @@ as $function$
       and not (oc.hs ? it.chave)
       and not exists (select 1 from public.endodirect_mural_artigos a
                       where a.source_id = it.x->>'sourceId'
-                        and (a.status = 'ok' or a.tentativas >= 2))
+                        and (a.status = 'ok' or a.tentativas >= 2
+                             -- em andamento noutra invocação (marca de até 4 min; ver gerarEGravar)
+                             or (a.meta ? 'andamento' and (a.meta->>'andamento')::numeric > extract(epoch from now()) * 1000 - 240000)))
     order by it.quando desc
     limit greatest(least(coalesce(p_limite, 50), 500), 1)
   ) s;

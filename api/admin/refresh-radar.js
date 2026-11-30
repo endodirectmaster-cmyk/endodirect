@@ -340,6 +340,8 @@ async function artigoSobDemanda(res, corpo) {
     const linha = await muralArtigo.linhaAtual(sourceId);
     if (linha && linha.status === 'ok') return json(res, 200, { ok: true, pronto: true });
     if (linha && linha.status === 'falhou' && (linha.tentativas || 0) >= 2) return json(res, 200, { ok: false, motivo: 'indisponivel' });
+    const andamento = Number(linha && linha.meta && linha.meta.andamento) || 0;
+    if (andamento && Date.now() - andamento < 4 * 60 * 1000) return json(res, 200, { ok: true, iniciado: true, ja_em_andamento: true });
     if ((await muralArtigo.sobDemandaNaHora()) >= TETO_SOB_DEMANDA_HORA) return json(res, 200, { ok: false, motivo: 'limite' });
     const disparou = await dispararArtigos({ sourceId, origem: 'sob_demanda' });
     return json(res, 200, { ok: !!disparou, iniciado: !!disparou });
