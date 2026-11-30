@@ -184,6 +184,19 @@ module.exports = async function handler(req, res) {
   // ---- FORMATO NOVO DO MURAL (card + página do artigo, 30/11/2026; lib/mural-artigo.js) ----
   // { action: 'artigo_cadeia' } → partida: pega até LOTE_ARTIGOS da fila dos 30 dias, dispara as
   // folhas de uma vez (leque, como as discussões) e gera a sua. Com `sourceId`, é uma folha.
+  // { action: 'artigo_etapas' } → preenche as etapas (objetivo, desfecho, conclusão) de até 18 cards já prontos,
+  // 3 chamadas de 6 em paralelo, e passa adiante enquanto houver card sem etapas (lib/mural-artigo.js, etapasLote).
+  if (payload && payload.action === 'artigo_etapas') {
+    try {
+      const out = await muralArtigo.etapasLote(18);
+      let continuou = false;
+      if (out.processados >= 18) { try { continuou = await dispararCadeia({ action: 'artigo_etapas' }); } catch (e) { continuou = false; } }
+      return json(res, 200, Object.assign({ ok: true, continuou }, out));
+    } catch (error) {
+      console.error('[refresh-radar:artigo_etapas] erro:', (error && error.stack) || error);
+      return json(res, 500, { ok: false, error: (error && error.message) || 'Falha nas etapas.' });
+    }
+  }
   if (payload && payload.action === 'artigo_cadeia') {
     try {
       const folha = String(payload.sourceId || '').trim();
@@ -192,7 +205,12 @@ module.exports = async function handler(req, res) {
       let disparados = 0;
       if (!folha) {
         const ids = (await muralArtigo.filaDeArtigos(LOTE_ARTIGOS, 30)).slice(0, LOTE_ARTIGOS);
-        if (!ids.length) return json(res, 200, { ok: true, fim: true, geradas: 0 });
+        if (!ids.length) {
+          // Fila dos 30 dias vazia: a vez das etapas dos cards já prontos (objetivo, desfecho, conclusão).
+          let etapas = false;
+          try { etapas = await dispararCadeia({ action: 'artigo_etapas' }); } catch (e) { etapas = false; }
+          return json(res, 200, { ok: true, fim: true, geradas: 0, etapas });
+        }
         alvo = ids[0];
         const resto = ids.slice(1);
         if (resto.length) await Promise.all(resto.map((id) => dispararArtigos({ sourceId: id })));
