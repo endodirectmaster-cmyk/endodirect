@@ -87,6 +87,7 @@ ok('vírgula sobrando e aspas tipográficas → reparo', !!M.extrairJson('{"card
 // barra invertida fora de escape válido.
 ok('começo cortado + resposta inteira → usa o último {"card"', M.extrairJson('{"card":{"frase":"Butirato elevou PAEP em **164' + JSON.stringify(SAIDA)).card.frase === SAIDA.card.frase);
 ok('barra invertida inválida vira literal', M.extrairJson('{"a":"p \\< 0,05"}').a === 'p \\< 0,05');
+{ const j = JSON.stringify(SAIDA); ok('texto completo sem a última chave (fallback da API) → fecha', M.extrairJson(j.slice(0, -1)).card.frase === SAIDA.card.frase); }
 ok('diagnóstico do JSON quebrado diz onde quebrou', /len \d+ · cards 1 · fallback não · .*position/.test(M.diagnosticoJson({ texto: '{"card":{"frase":"a" b"}, x}' })));
 ok('reparo não estraga aspas já escapadas', M.extrairJson('{"a":"x \\"y\\" z","b":["1","2"]}').a === 'x "y" z');
 const longo = M.limpar('palavra '.repeat(80), 40);

@@ -31,6 +31,9 @@ Log de decisões de produto e técnicas (mais recentes no topo).
   última para a primeira; barra invertida fora de escape válido vira literal; e `detalhe` passa a dizer ONDE quebrou
   (`diagnosticoJson`: tamanho, nº de `{"card"`, se houve fallback, erro do parser e o trecho em volta). Lição: o
   diagnóstico de JSON inválido tem de mostrar o ponto da quebra, não o começo da resposta.
+  **O diagnóstico novo achou a causa na 1ª rodada:** os 6 que falharam de novo tinham `fallback sim`, um só `{"card"`
+  e o erro na ÚLTIMA posição ("Expected ',' or '}'" com o texto terminando em `.\"}}`): a resposta vinha inteira, só
+  sem a chave final do objeto. `repararJson` agora conta o que ficou aberto (fora dos textos) e fecha na ordem certa.
 - **📰 MURAL: BREAKING NEWS SÓ NA FAIXA DO TOPO + LISTA DOS FILTROS COM FONTE MENOR (2026-11-30, v550).**
   Professor (print do Mural): *"Os cards de Breaking News não precisam aparecer juntamente com os outros tipos [...]
   Deve aparecer, no caso o mais recente, apenas nessa parte superior [...] a não ser que o aluno filtre para buscar os
