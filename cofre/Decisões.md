@@ -24,6 +24,13 @@ Log de decisões de produto e técnicas (mais recentes no topo).
   reparo, `repararJson`, que percorre o JSON caractere a caractere: dentro de um texto, aspas que não fecham o texto
   (o próximo caractere visível não é `, : } ]`) viram `\"`, e quebra de linha vira espaço. Os 10 voltaram à fila
   (backup `endodirect_mural_artigos_bkp_20261130_json`). Teste: `test-mural-artigo.js`.
+  **Depois do reparo, 7 dos 10 caíram de novo em `json_invalido`** (2 deram certo, 1 caiu em números fora do texto).
+  Todos de ciência básica (genes, linhagens celulares). Suspeita: a API refaz o pedido em outro modelo
+  (`fallbacks: 'default'`) e o texto chega com o começo cortado da 1ª tentativa seguido da resposta inteira (o
+  `detalhe` gravado mostrava só o começo, que estava certo). `extrairJson` agora tenta a partir de cada `{"card"`, da
+  última para a primeira; barra invertida fora de escape válido vira literal; e `detalhe` passa a dizer ONDE quebrou
+  (`diagnosticoJson`: tamanho, nº de `{"card"`, se houve fallback, erro do parser e o trecho em volta). Lição: o
+  diagnóstico de JSON inválido tem de mostrar o ponto da quebra, não o começo da resposta.
 - **📰 MURAL: BREAKING NEWS SÓ NA FAIXA DO TOPO + LISTA DOS FILTROS COM FONTE MENOR (2026-11-30, v550).**
   Professor (print do Mural): *"Os cards de Breaking News não precisam aparecer juntamente com os outros tipos [...]
   Deve aparecer, no caso o mais recente, apenas nessa parte superior [...] a não ser que o aluno filtre para buscar os
