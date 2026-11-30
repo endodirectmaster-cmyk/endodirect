@@ -8,6 +8,14 @@ atualizado: 2026-11-30
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **🧩 BANCO, SIMULADO E OSCE ENXUTOS + CARDS DO MURAL DO MESMO TAMANHO (2026-11-30, v547).** Professor, com prints das
+  telas no ar: *"Banco de questões ainda aparecendo o número de questões após a palavra estudar no botão azul. Botões de
+  simulado cronometrado e OSCE, caso clínico, ainda muito grandes. ... não foi omitido o nome cronometrado ... No mural
+  dos artigos, os cards estão com tamanhos diferentes. Uniformizar."* (as prévias v2/OSCE tinham ficado só nas prévias).
+  Banco: botão só "▶ Estudar" (a quantidade na linha ao lado, `.bq-rodape`, e no aria-label), 38 px. Simulado: título
+  "Simulado". Simulado e OSCE: escolhas IA/Provas/Misto e Múltipla escolha/Resposta aberta em `.seg.seg-comp` (32 px,
+  largura do texto; o Plano de estudo segue com os botões grandes). Mural: `.mv-grade{align-items:stretch}` e rodapé
+  dos cards com `margin-top:auto` — os cards da mesma linha ficam com a mesma altura.
 - **🎧 PODCASTS DO PROFESSOR NO LAYOUT DO ALUNO (2026-11-30, v546; professor: *"Deixe esse layout do podcast também
   igual no painel do professor"*, depois *"pode"*).** `admConteudoHTML` (lista) usa os mesmos cards (`podCardHTML(p,true)`)
   em grade 3/2/1, 6/12/24 por página, caixas Subespecialidade (com "Sem subespecialidade (N)") e Ordenar

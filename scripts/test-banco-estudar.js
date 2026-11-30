@@ -36,8 +36,11 @@ ok('🧨 sem "Buscar questões"; o botão é "▶ Estudar"', !/Buscar questões<
 ok('🧨 a lista de 3 por página saiu (renderGenQ, GEN_PER_PAGE, Salvar todas)', !/function renderGenQ\(|GEN_PER_PAGE|btn-save-all-q|function saveAllQ\(/.test(html));
 const upi = corpo('updateProvaInfo');
 ok('a contagem muda a cada filtro (change → updateProvaInfo)', /\['q-inst','q-ano','q-parea','q-ptype','q-ptema'\]\.forEach\(function\(id\)\{var e=document\.getElementById\(id\);if\(e\)e\.addEventListener\('change',updateProvaInfo\);\}\);/.test(html));
-ok('🧨 o botão diz quantas questões entram e fica desligado com zero ou carregando',
-  /var podeN=\(!estado&&n>0\)\?n:0;bt\.disabled=!podeN;bt\.textContent=podeN\?\('▶ Estudar '\+nBR\(podeN\)\+\(podeN===1\?' questão':' questões'\)\):'▶ Estudar';/.test(upi));
+// 30/11/2026 (professor, com print: "como já aparece o número da questão com o filtro ... apenas o botão estudar"):
+// o botão diz só "▶ Estudar"; a quantidade fica na linha ao lado (e no aria-label, para leitor de tela).
+ok('🧨 o botão diz só "Estudar" (o número fica na linha ao lado) e fica desligado com zero ou carregando',
+  /var podeN=\(!estado&&n>0\)\?n:0;bt\.disabled=!podeN;bt\.textContent='▶ Estudar';bt\.setAttribute\('aria-label',podeN\?\('Estudar '\+nBR\(podeN\)/.test(upi)
+  && /<div class="bq-rodape"><div class="bq-info" id="q-prova-info">/.test(html));
 ok('🧨 Estudar abre a tela cheia (renderProvaResults → qzAbrir)', /qzAbrir\(\);/.test(corpo('renderProvaResults')) && /bancoEstadoHTML\(_est\)/.test(corpo('renderProvaResults')));
 
 ok('🧨 tela de estudo: Voltar, Anterior, Próxima e o card num palco de deslize',

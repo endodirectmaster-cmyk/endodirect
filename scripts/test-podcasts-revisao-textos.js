@@ -42,7 +42,7 @@ ok('🧨 Caderno de erros sem "intervalo/Devido", com o "quando" na linha da ár
 // 17. Textos
 const upi = corpo('updateProvaInfo');
 ok('🧨 sem "questão(ões)" no Banco', !/questão\(ões\)/.test(upi));
-ok('Banco: milhar e sem "Mostrando X de X" quando nada está filtrado', /n===total\?nBR\(total\)\+' '\+\(total===1\?'questão':'questões'\)\+' no seu banco':'Mostrando '\+nBR\(n\)\+' de '\+nBR\(total\)/.test(upi) && /'▶ Estudar '\+nBR\(podeN\)/.test(upi));
+ok('Banco: milhar e sem "Mostrando X de X" quando nada está filtrado', /n===total\?nBR\(total\)\+' '\+\(total===1\?'questão':'questões'\)\+' no seu banco':'Mostrando '\+nBR\(n\)\+' de '\+nBR\(total\)/.test(upi) && /bt\.textContent='▶ Estudar';/.test(upi));
 const n = { esc: String };
 vm.createContext(n);
 vm.runInContext(corpo('novosSufixoHTML') + corpo('novosDeTotalHTML'), n);

@@ -3505,6 +3505,21 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 #adm-pod-lista .pod-adm-del{flex:0 0 auto;border:1px solid var(--red);color:var(--red);background:transparent;border-radius:8px;padding:.3rem .6rem;font:600 .72rem var(--font);cursor:pointer;display:inline-flex;align-items:center;gap:.3rem}
 #adm-pod-lista .pod-adm-del svg{width:13px;height:13px}
 .pod-sub-adm{margin:-.35rem 0 .9rem;font-size:.82rem;color:var(--t2)}
+/* BANCO, SIMULADO E OSCE MAIS ENXUTOS (30/11/2026; professor, com prints: "Banco de questões ainda aparecendo o número
+   de questões após a palavra estudar no botão azul. Botões de simulado cronometrado e OSCE, caso clínico, ainda muito
+   grandes"). Banco: resumo e "▶ Estudar" (sem o número) na mesma linha. Simulado e OSCE: escolhas em botões compactos,
+   do tamanho do texto. */
+.bq-rodape{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:.2rem}
+.bq-rodape .bq-info{flex:1 1 16rem;min-width:0;background:var(--blue-l);border-radius:var(--rs);padding:.55rem .8rem;font-size:.74rem;color:var(--blue)}
+.bq-rodape .qz-estudar{min-height:38px;padding:.45rem 1.25rem;font-size:.84rem;flex:0 0 auto}
+.seg.seg-comp{display:inline-flex;width:auto;max-width:100%;border-radius:9px}
+.seg.seg-comp>label{flex:0 0 auto;min-height:32px;padding:.3rem .9rem;font-size:.76rem!important}
+@media(max-width:700px){.bq-rodape .qz-estudar{flex:1 1 100%}}
+/* Mural: cards da mesma linha com a mesma altura, rodapé ("Ler →") alinhado embaixo (professor, 30/11/2026: "os cards
+   estão com tamanhos diferentes. Uniformizar"). */
+.mv-grade{align-items:stretch}
+.mv-card>.mv-pe{margin-top:auto}
+.mv-card>.mv-acoes:not(.mv-pe ~ .mv-acoes){margin-top:auto}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/tus-js-client@4/dist/tus.min.js"></script>
@@ -4519,8 +4534,8 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
           </div>
           <div class="fld2" id="q-ptema-field" style="margin:0 0 .65rem;display:none"><label>Tema</label><select id="q-ptema"><option value="">Todos os temas</option></select></div>
           <label style="display:flex;align-items:center;gap:.45rem;font-size:.78rem;color:var(--t2);margin:0 0 .6rem;cursor:pointer;font-weight:400;text-transform:none;letter-spacing:0"><input type="checkbox" id="q-naofeitas" style="width:16px;height:16px;flex-shrink:0"> Mostrar só as que ainda não respondi</label>
-          <div style="background:var(--blue-l);border-radius:var(--rs);padding:.55rem .8rem;font-size:.74rem;color:var(--blue);margin-bottom:.7rem" id="q-prova-info">Selecione filtros para ver questões.</div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-primary qz-estudar" id="btn-filter-provas" disabled>▶ Estudar</button></div>
+          <div class="bq-rodape"><div class="bq-info" id="q-prova-info">Selecione filtros para ver questões.</div><button class="btn btn-primary qz-estudar" id="btn-filter-provas" disabled>▶ Estudar</button></div>
+          
         </div>
         <div id="q-gen-results"></div>
         <div id="q-panel-salvo" style="display:none">
@@ -4721,7 +4736,7 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
           </div>
           <div class="fld2">
             <label>Modo de resposta</label>
-            <div class="seg" role="radiogroup" aria-label="Modo de resposta">
+            <div class="seg seg-comp" role="radiogroup" aria-label="Modo de resposta">
               <label style="display:flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.77rem;font-weight:400;text-transform:none;letter-spacing:0;color:var(--tx)"><input type="radio" name="sim-mode" value="mc" checked style="width:auto;accent-color:var(--blue)"> Múltipla escolha</label>
               <label style="display:flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.77rem;font-weight:400;text-transform:none;letter-spacing:0;color:var(--tx)"><input type="radio" name="sim-mode" value="open" style="width:auto;accent-color:var(--pur)"> Resposta aberta</label>
             </div>
@@ -4735,7 +4750,7 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 
     <div class="panel" id="panel-simfull" style="overflow:hidden;padding:0">
       <div id="sf-setup" style="flex:1;overflow-y:auto;padding:1rem 1.5rem">
-        <div class="ph" style="padding:0 0 .35rem"><h1>Simulado Cronometrado</h1></div>
+        <div class="ph" style="padding:0 0 .35rem"><h1>Simulado</h1></div>
         <div class="gen-box" style="margin-top:.85rem">
           <div class="g3" style="margin-bottom:.65rem">
             <div class="fld2" style="margin:0"><label>Subespecialidade</label><select id="sf-area"><option value="">Todas</option><option>Diabetes</option><option>Obesidade</option><option>Tireoide</option><option>Adrenal</option><option>Neuroendocrinologia</option><option>Osteometabolismo</option><option>Endocrinologia Pediátrica</option><option value="Endocrinologia Esportiva">Endocrinologia do Esporte</option><option>Endocrinologia Masculina</option><option>Endocrinologia Feminina</option><option>Transgeneridade</option></select></div>
@@ -4743,7 +4758,7 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
             <div class="fld2" style="margin:0"><label>Tempo</label><select id="sf-time"><option value="60">60 min</option><option value="90">90 min</option><option value="120" selected>120 min</option><option value="180">180 min</option></select></div>
           </div>
           <div class="fld2"><label>Fonte</label>
-            <div class="seg" role="radiogroup" aria-label="Fonte das questões">
+            <div class="seg seg-comp" role="radiogroup" aria-label="Fonte das questões">
               <label style="display:flex;align-items:center;gap:.35rem;cursor:pointer;font-size:.77rem;font-weight:400;text-transform:none;letter-spacing:0;color:var(--tx)"><input type="radio" name="sf-fonte" value="ia" checked style="width:auto;accent-color:var(--blue)"> 🤖 IA</label>
               <label style="display:flex;align-items:center;gap:.35rem;cursor:pointer;font-size:.77rem;font-weight:400;text-transform:none;letter-spacing:0;color:var(--tx)"><input type="radio" name="sf-fonte" value="provas" style="width:auto;accent-color:var(--pur)"> 🏛️ Provas</label>
               <label style="display:flex;align-items:center;gap:.35rem;cursor:pointer;font-size:.77rem;font-weight:400;text-transform:none;letter-spacing:0;color:var(--tx)"><input type="radio" name="sf-fonte" value="misto" style="width:auto;accent-color:var(--grn)"> 🔀 Misto</label>
@@ -16428,7 +16443,7 @@ function updateProvaInfo(){
   if(rs){if(estado)rs.innerHTML=bancoEstadoHTML(estado);else if(rs.querySelector('[data-banco-estado]'))rs.innerHTML='';}
   // O botão "Estudar" diz quantas questões entram (pedido do professor, 13/11/2026).
   var bt=document.getElementById('btn-filter-provas');
-  if(bt){var podeN=(!estado&&n>0)?n:0;bt.disabled=!podeN;bt.textContent=podeN?('▶ Estudar '+nBR(podeN)+(podeN===1?' questão':' questões')):'▶ Estudar';}
+  if(bt){var podeN=(!estado&&n>0)?n:0;bt.disabled=!podeN;bt.textContent='▶ Estudar';bt.setAttribute('aria-label',podeN?('Estudar '+nBR(podeN)+(podeN===1?' questão':' questões')):'Estudar');}
 }
 // ⚠️ TELA VAZIA NUNCA (24/09/2026). O banco do aluno só existe no aparelho
 // depois de UM carregamento completo (applyStatePayload guarda as chaves de
