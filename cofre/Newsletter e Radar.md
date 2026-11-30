@@ -9,9 +9,10 @@ atualizado: 2026-11-30
 Desde a v555 o radar, as Breaking News, a página + card do Mural e as discussões automáticas não chamam mais a API
 cobrada à parte. O texto sai da tarefa diária do Claude Code, pela skill `.claude/skills/mural-claude-code/SKILL.md`:
 - **Ordem:** limite (`get_session`) → radar (`aiSummary:false` → resumo, `aiSummary:true`; `semAbstract` → `radar_hidden`)
-  → notícias (`candidatasNews` + decisão; `pushPendente:true` em fonte oficial, o radar manda o push na rodada seguinte)
-  → Mural (fila `endodirect_mural_artigos_fila(30, 25)`) → discussões (`selecionar`, até 5). Semana perto do fim: só
-  radar e notícias.
+  → notícias (`candidatasNews` só com fonte oficial: FDA, Anvisa e sites das farmacêuticas; aprovação → Breaking News
+  com `pushPendente:true`, o radar manda o push na rodada seguinte; lançamento comercial da empresa → Comunicado)
+  → Mural (fila `endodirect_mural_artigos_fila(30, 25)` e, depois, os esgotados do servidor: `falhou` 2x nos 30 dias)
+  → discussões (`selecionar`, até 5). Semana perto do fim: só radar e notícias.
 - **Ferramentas** `radar.js`, `noticias.js`, `artigo.js`, `discussao.js` (+ `ponte.js`): o Claude Code escreve; a
   ferramenta entrega o texto às funções do servidor com um fetch simulado (sem rede) e gera o SQL com backup por item em
   `endodirect_tarefa_cc_bkp`, guarda e conferência por md5. O radar_avisos é alterado item a item dentro do banco, com o
@@ -28,12 +29,14 @@ cobrada à parte. O texto sai da tarefa diária do Claude Code, pela skill `.cla
   > chame api.anthropic.com. Arquivos de trabalho fora do repositório; nada desta rotina vai para commit. Relatório curto
   > no fim; silêncio se não havia nada pendente.
 - **Prompt da checagem só de notícias** (09h43 e 16h43 de Brasília; pedido do professor em 30/11):
-  > Checagem de Breaking News regulatórias do Endodirect. Siga só a seção "Modo só notícias" da skill mural-claude-code:
-  > aprovação, registro ou indicação nova de medicamento de endocrinologia pela Anvisa ou FDA, sem duplicar o que já está
-  > no Mural. Não faça radar, páginas nem discussões. Banco só pelo conector Supabase. Nunca chame api.anthropic.com.
-  > Sem nada novo, termine em silêncio.
+  > Checagem de notícias regulatórias do Endodirect. Siga só a seção "Modo só notícias" da skill mural-claude-code:
+  > aprovação, registro ou indicação nova de medicamento de endocrinologia pela Anvisa ou FDA vira Breaking News;
+  > lançamento comercial no site oficial da empresa vira Comunicado; só fontes oficiais (FDA, Anvisa, sites das
+  > farmacêuticas), nunca imprensa; sem duplicar o que já está no Mural. Não faça radar, páginas nem discussões. Banco só
+  > pelo conector Supabase. Nunca chame api.anthropic.com. Sem nada novo, termine em silêncio.
 - A checagem das 16h43 (19h43 UTC) fica a 7 minutos da janela do radar: o SQL recusa entre 19:50 e 20:20 UTC, e aí se
-  roda de novo às 20h21 UTC. Sem `news.google.com` liberado, a Anvisa não chega (só a FDA).
+  roda de novo às 20h21 UTC. Sem `news.google.com` e `investor.lilly.com` liberados, a Anvisa e as empresas não chegam
+  (só a FDA).
 
 ## 📄 REDEFINE 9: DISCUSSÃO A PARTIR DO PDF DE ARTIGO FECHADO (2026-11-16)
 O professor mandou o PDF do REDEFINE 9 (Lancet Diabetes & Endocrinology, © Elsevier, todos os direitos reservados),

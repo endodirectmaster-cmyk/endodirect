@@ -1,15 +1,18 @@
 #!/usr/bin/env node
 // NOTÍCIAS (Breaking News): o runNews do servidor só junta as candidatas e devolve [] desde 30/11/2026 (NEWS_PELA_API
-// desligado). Aqui o Claude Code decide quais são Breaking News de verdade e o item é montado pelas próprias funções de
-// lib/news.js (classifyNews com a "API" simulada + buildBreakingItem), com `pushPendente:true` quando a fonte é oficial
-// ou confiável (o radar manda o push na rodada seguinte, pela regra de sempre: 1 por dia, evento de até 7 dias).
+// desligado). Aqui o Claude Code decide e o item é montado pelas próprias funções de lib/news.js (classifyNews com a
+// "API" simulada + buildBreakingItem). Fontes: só FDA, Anvisa e sites oficiais das farmacêuticas (lib/news.js,
+// fonteOficial). Aprovação/registro/indicação nova pela FDA ou Anvisa → Breaking News, com `pushPendente:true` (o radar
+// manda o push na rodada seguinte: 1 por dia, evento de até 7 dias). Lançamento comercial no site da empresa →
+// Comunicado comum, sem destaque e sem push. Professor, 30/11/2026: "Breaking News mesmo, apenas aprovação das
+// medicações. Esses outros temas como lançamento comercial entram como um comunicado."
 //
 //   node noticias.js sql-chaves                  → SQL das chaves que já estão no Mural (salve o JSON em chaves.json)
 //   node noticias.js candidatas <chaves.json | -> <pasta>   ("-" = sem as chaves do banco: só para ver se há candidata)
 //        → lê os feeds (rede), aplica os filtros do servidor (fonte confiável, palavras, data, duplicata) e escreve
 //          <pasta>/candidatas.json, <pasta>/lote.md (o pedido de cada uma) e <pasta>/saude.json (feeds que falharam)
 //   node noticias.js validar <pasta>
-//        → lê <pasta>/respostas.json ({"itens":[{"id":"news:…","breaking":true|false,"droga":"…","data_evento":"AAAA-MM-DD",
+//        → lê <pasta>/respostas.json ({"itens":[{"id":"news:…","categoria":"aprovacao|lancamento|fora","droga":"…","data_evento":"AAAA-MM-DD",
 //          "resumo":"…","orgao":"…"}]}) e escreve <pasta>/gravar.sql (insere no topo do radar_avisos, item a item)
 'use strict';
 const path = require('path');
@@ -53,11 +56,15 @@ async function candidatas(chaves, pasta) {
   }
   P.gravar(path.join(pasta, 'candidatas.json'), cands);
   P.gravar(path.join(pasta, 'saude.json'), saude);
-  const md = ['# Notícias: ' + cands.length + ' candidata(s) a Breaking News', '',
-    'Para CADA candidata, decida pelas instruções (aprovação ou lançamento de MEDICAMENTO endócrino-metabólico, evento',
-    'recente, fonte oficial) e grave tudo em `' + path.join(pasta, 'respostas.json') + '` assim:',
-    '{"itens":[{"id":"<id exato>","breaking":true|false,"droga":"…","data_evento":"AAAA-MM-DD ou vazio","resumo":"…","orgao":"…"}]}.',
-    'Na dúvida, breaking:false. Com breaking:false basta {"id":"…","breaking":false}.', '',
+  const md = ['# Notícias: ' + cands.length + ' candidata(s)', '',
+    'Para CADA candidata, decida a categoria e grave tudo em `' + path.join(pasta, 'respostas.json') + '` assim:',
+    '{"itens":[{"id":"<id exato>","categoria":"aprovacao|lancamento|fora","droga":"…","data_evento":"AAAA-MM-DD ou vazio","resumo":"…","orgao":"…"}]}.',
+    '- "aprovacao" (vira Breaking News): APROVAÇÃO, REGISTRO ou INDICAÇÃO NOVA de medicamento de endocrinologia/metabolismo',
+    '  pela FDA ou pela Anvisa, no site da agência ou no comunicado oficial da empresa, com o evento nos últimos 30 dias.',
+    '- "lancamento" (vira Comunicado, sem destaque nem push): LANÇAMENTO COMERCIAL de medicamento de endocrinologia (chegada',
+    '  ao mercado no Brasil ou nos EUA), só no site oficial da empresa.',
+    '- "fora": todo o resto (resultado financeiro, estudo, parceria, evento, outra área, notícia velha). Na dúvida, "fora";',
+    '  com "fora" basta {"id":"…","categoria":"fora"}.', '',
     '## Sistema', sistema, '', '## Instruções', instr, '', '## Candidatas', ''].concat(blocos).join('\n');
   P.gravar(path.join(pasta, 'lote.md'), md);
   return { candidatas: cands.length, feeds_com_falha: saude.filter((f) => !f.ok).map((f) => f.nome + (f.erro ? ' (' + f.erro + ')' : ' (HTTP ' + f.status + ')')) };
@@ -72,20 +79,29 @@ async function validar(pasta) {
     const r = porId[c.id];
     if (!r) { semResposta.push(c.id); continue; }
     if (itens.length >= news.MAX_NEWS_PER_RUN) { recusas.push([c.id, 'teto de ' + news.MAX_NEWS_PER_RUN + ' por rodada']); continue; }
-    const txt = JSON.stringify(Object.assign({}, r, { id: undefined }));
-    // A mesma classifyNews do servidor: aplica a segunda trava de data (data_evento velha → breaking:false) e o DCB.
+    // Professor, 30/11/2026: "Breaking News mesmo, apenas aprovação das medicações. Esses outros temas como lançamento
+    // comercial entram como um comunicado." categoria: aprovacao → Breaking News; lancamento → Comunicado; fora → nada.
+    const categoria = ['aprovacao', 'lancamento', 'fora'].indexOf(r.categoria) >= 0 ? r.categoria : (r.breaking === true ? 'aprovacao' : 'fora');
+    if (categoria === 'fora') { descartadas.push(c.id); continue; }
+    if (categoria === 'lancamento' && news.fonteOficial(c) !== 'empresa') { recusas.push([c.id, 'lançamento comercial só entra do site oficial da empresa']); continue; }
+    const txt = JSON.stringify(Object.assign({}, r, { id: undefined, categoria: undefined, breaking: true }));
+    // A mesma classifyNews do servidor: aplica a segunda trava de data (data_evento velha → descarta) e o DCB.
     const ai = await P.comIA(() => txt, () => news.classifyNews('claude-code', c));
     if (!ai || !ai.breaking) { descartadas.push(c.id); continue; }
-    if (!ai.resumo) { recusas.push([c.id, 'breaking sem "resumo"']); continue; }
+    if (!ai.resumo) { recusas.push([c.id, 'sem "resumo"']); continue; }
     const item = news.buildBreakingItem(c, ai);
     const vet = P.vetadaEm({ resumo: ai.resumo, texto: item.texto });
     if (vet) { recusas.push([c.id, 'palavra vetada em: ' + vet]); continue; }
-    if (news.isBreakingTrusted(item)) item.pushPendente = true;
+    if (categoria === 'lancamento') {
+      // Comunicado comum do Mural: sem a flag breaking (não vai para o topo nem para o banner) e sem push.
+      delete item.breaking;
+      item.texto = item.texto.replace(/^🏷️ Tipo: [^\n]*/, '🏷️ Tipo: Lançamento comercial de medicamento');
+    } else if (news.isBreakingTrusted(item)) item.pushPendente = true;
     itens.push(item);
   }
   const sql = itens.length ? sqlGravar(itens) : '';
   P.gravarSql(pasta, sql);
-  return { inserir: itens.map((x) => x.sourceId + (x.pushPendente ? ' (push pendente)' : '')), descartadas, recusas, sem_resposta: semResposta, sql: sql ? path.join(pasta, 'gravar.sql') : '' };
+  return { inserir: itens.map((x) => x.sourceId + (x.breaking ? ' (Breaking News' + (x.pushPendente ? ', push pendente)' : ')') : ' (Comunicado)')), descartadas, recusas, sem_resposta: semResposta, sql: sql ? path.join(pasta, 'gravar.sql') : '' };
 }
 
 function sqlGravar(itens) {

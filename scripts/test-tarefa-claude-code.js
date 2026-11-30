@@ -133,16 +133,30 @@ const semDelete = (sql) => !/\bdelete\b/i.test(sql);
     const agora = Date.now();
     const c1 = { fonte: 'FDA', title: 'FDA approves new oral GLP-1 for obesity', link: 'https://www.fda.gov/news/x', desc: 'The FDA approved...', at: agora - 86400000, sourceUrl: '', sourceName: '', official: true };
     const c2 = { fonte: 'FDA', title: 'FDA approves selpercatinib for thyroid cancer', link: 'https://www.fda.gov/news/y', desc: 'On June 12, 2024...', at: agora - 86400000, sourceUrl: '', sourceName: '', official: true };
-    const cands = [c1, c2].map((c) => Object.assign({ id: news.newsKey(c) }, c));
+    // Lançamento comercial no site oficial da empresa (vira Comunicado) e "lançamento" vindo da agência (não vale).
+    const c3 = { fonte: 'Novo Nordisk', title: 'Novo Nordisk lança semaglutida oral no Brasil', link: 'https://news.google.com/rss/articles/x', desc: 'Chega às farmácias...', at: agora - 86400000, sourceUrl: 'https://www.novonordisk.com.br', sourceName: 'Novo Nordisk', official: false };
+    const c4 = { fonte: 'FDA', title: 'FDA launches new drug portal', link: 'https://www.fda.gov/z', desc: '', at: agora - 86400000, sourceUrl: '', sourceName: '', official: true };
+    const c5 = { fonte: 'Eli Lilly', title: 'Lilly reports third-quarter 2026 financial results', link: 'https://investor.lilly.com/q3', desc: '', at: agora - 86400000, sourceUrl: '', sourceName: '', official: true };
+    const cands = [c1, c2, c3, c4, c5].map((c) => Object.assign({ id: news.newsKey(c) }, c));
     grava(path.join(d, 'candidatas.json'), cands);
     grava(path.join(d, 'respostas.json'), { itens: [
-      { id: cands[0].id, breaking: true, droga: 'orforglipron', data_evento: new Date(agora - 86400000).toISOString().slice(0, 10), resumo: 'A FDA aprovou o orforglipron (orforglipron) para obesidade.', orgao: 'FDA' },
-      { id: cands[1].id, breaking: true, droga: 'selpercatinibe', data_evento: '2024-06-12', resumo: 'Aprovação antiga republicada.', orgao: 'FDA' }
+      { id: cands[0].id, categoria: 'aprovacao', droga: 'orforglipron', data_evento: new Date(agora - 86400000).toISOString().slice(0, 10), resumo: 'A FDA aprovou o orforglipron (orforglipron) para obesidade.', orgao: 'FDA' },
+      { id: cands[1].id, categoria: 'aprovacao', droga: 'selpercatinibe', data_evento: '2024-06-12', resumo: 'Aprovação antiga republicada.', orgao: 'FDA' },
+      { id: cands[2].id, categoria: 'lancamento', droga: 'semaglutida oral', data_evento: '', resumo: 'A Novo Nordisk iniciou a venda da semaglutide oral no Brasil.', orgao: 'Novo Nordisk' },
+      { id: cands[3].id, categoria: 'lancamento', droga: '', data_evento: '', resumo: 'Portal.', orgao: 'FDA' },
+      { id: cands[4].id, categoria: 'fora' }
     ] });
     const r = await noticias.validar(d);
     const sql = fs.readFileSync(path.join(d, 'gravar.sql'), 'utf8');
-    ok('notícias: a de evento antigo é descartada pela trava de data do classifyNews', r.inserir.length === 1 && r.descartadas.indexOf(cands[1].id) >= 0, JSON.stringify(r));
-    const it = JSON.parse(sql.match(/jsonb_array_elements\('(\[[\s\S]*?\])'::jsonb\)/)[1].replace(/''/g, "'"))[0];
+    ok('notícias: a de evento antigo é descartada pela trava de data do classifyNews', r.descartadas.indexOf(cands[1].id) >= 0, JSON.stringify(r));
+    ok('notícias: resultado financeiro de empresa ("fora") não entra', r.descartadas.indexOf(cands[4].id) >= 0);
+    ok('notícias: "lançamento" que não vem do site oficial da empresa é recusado', r.recusas.some((x) => x[0] === cands[3].id && /site oficial da empresa/.test(x[1])), JSON.stringify(r.recusas));
+    ok('notícias: entram 2 (a aprovação e o lançamento)', r.inserir.length === 2, JSON.stringify(r.inserir));
+    const todos = JSON.parse(sql.match(/jsonb_array_elements\('(\[[\s\S]*?\])'::jsonb\)/)[1].replace(/''/g, "'"));
+    const lanc = todos.find((x) => x.sourceId === cands[2].id);
+    ok('notícias: lançamento comercial vira Comunicado comum (sem breaking, sem push, texto próprio, DCB)', lanc && lanc.tipo === 'Comunicado' && !('breaking' in lanc) && !('pushPendente' in lanc)
+      && /^🏷️ Tipo: Lançamento comercial de medicamento\n📝 Resumo: A Novo Nordisk iniciou a venda da semaglutida oral/.test(lanc.texto), JSON.stringify(lanc));
+    const it = todos.find((x) => x.sourceId === cands[0].id);
     ok('notícias: item do buildBreakingItem (breaking, Comunicado, texto "🏷️ Tipo")', it.breaking === true && it.tipo === 'Comunicado' && /^🏷️ Tipo: Lancamento\/Aprovacao de medicamento\n📝 Resumo: A FDA aprovou/.test(it.texto) && it.aiSummary === true, it.texto);
     ok('notícias: fonte oficial → pushPendente:true (o radar manda o push na rodada seguinte)', it.pushPendente === true && it.official === true);
     ok('notícias/SQL: guarda de duplicata, jsonb_insert no topo, backup e janela', /jsonb_insert\(p, '\{radar_avisos,0\}', r\.it\)/.test(sql) && /v->>'sourceId' = r\.it->>'sourceId'/.test(sql) && /'noticia'/.test(sql) && sql.indexOf(P.JANELA_RADAR_SQL) > 0);
@@ -187,7 +201,13 @@ const semDelete = (sql) => !/\bdelete\b/i.test(sql);
     ok('Mural/SQL: conferência por md5 do card e da página', sql.indexOf(P.md5(P.jsonbTexto(l1.card))) > 0 && sql.indexOf(P.md5(P.jsonbTexto(l1.pagina))) > 0);
     ok('Mural/SQL: sem a palavra DELETE', semDelete(sql));
     const r2 = await artigo.validar(d, { falhas: true });
-    ok('Mural --falhas: recusa vira linha "falhou" com o motivo e a marca do Claude Code', r2.falhas.some((x) => /^pubmed:2: numeros_fora_do_texto/.test(x)) && /"por":"claude-code"/.test(fs.readFileSync(path.join(d, 'gravar.sql'), 'utf8')), JSON.stringify(r2.falhas));
+    ok('Mural --falhas: recusa vira linha "falhou" com o motivo e a marca do Claude Code', r2.falhas.some((x) => /^pubmed:2: numeros_fora_do_texto/.test(x)) && /"por":"claude-code","pular":true/.test(fs.readFileSync(path.join(d, 'gravar.sql'), 'utf8')), JSON.stringify(r2.falhas));
+    // Esgotados (23 em 30/11/2026): falhou 2x pelo servidor, 30 dias, sem "sem_texto", sem meta.pular, sem falha do próprio
+    // Claude Code e fora do radar_hidden. Gravados por cima com a mesma guarda.
+    const esg = artigo.sqlEsgotados(25);
+    ok('Mural/esgotados: SQL pega falhou com tentativas ≥ 2 dos últimos 30 dias, menos sem texto, pular, Claude Code e ocultos',
+      /a\.status = 'falhou' and a\.tentativas >= 2/.test(esg) && /<> 'sem_texto'/.test(esg) && /not \(a\.meta \? 'pular'\)/.test(esg)
+      && /is distinct from 'claude-code'/.test(esg) && /not \(oc\.hs \? a\.source_id\)/.test(esg) && /30 \* 86400/.test(esg) && /limit 25\)/.test(esg));
   }
 
   // ---- 5. discussões -----------------------------------------------------------------------------------------------
@@ -241,7 +261,7 @@ const semDelete = (sql) => !/\bdelete\b/i.test(sql);
     const sk = fs.readFileSync(path.join(PASTA, 'SKILL.md'), 'utf8');
     ok('SKILL.md: cabeçalho com name e description', /^---\nname: mural-claude-code\ndescription: .+\n---\n/.test(sk));
     ['get_session', 'rate_limit_info', 'radar.js', 'noticias.js', 'artigo.js', 'discussao.js', 'card-v2.js', 'endodirect_tarefa_cc_bkp',
-      'pushPendente', 'radar_hidden', 'DELETE', 'freio', 'desmame', 'justamente', 'DCB', 'subagentes', 'endodirect_mural_artigos_fila', 'aiSummary']
+      'pushPendente', 'radar_hidden', 'DELETE', 'fonteOficial', 'lancamento', 'nunca em sites de imprensa', 'freio', 'desmame', 'justamente', 'DCB', 'subagentes', 'endodirect_mural_artigos_fila', 'aiSummary']
       .forEach((t) => ok('SKILL.md menciona ' + t, sk.indexOf(t) >= 0));
     ok('SKILL.md: nunca a API cobrada à parte', /api\.anthropic\.com/.test(sk) && /cobrada à parte/.test(sk));
     // Pedido do professor (30/11): checagem só de Breaking News regulatórias às 09h43 e 16h43, em silêncio quando não há nada.
@@ -253,7 +273,7 @@ const semDelete = (sql) => !/\bdelete\b/i.test(sql);
     const so = (t) => t.split('\n').filter((l) => !/^\s*--/.test(l)).join(' ').replace(/\s+/g, ' ').trim();
     const skN = sk.replace(/\s+/g, ' ');
     [['radar.js sql-pendentes 60', radar.sqlPendentes(60)], ['noticias.js sql-chaves', noticias.sqlChaves()],
-      ['artigo.js sql-fila 25', artigo.sqlFila(25)], ['discussao.js sql-candidatos', discussao.sqlCandidatos()]]
+      ['artigo.js sql-fila 25', artigo.sqlFila(25)], ['artigo.js sql-esgotados 25', artigo.sqlEsgotados(25)], ['discussao.js sql-candidatos', discussao.sqlCandidatos()]]
       .forEach(([n, sql]) => ok('SKILL.md traz o SQL de ' + n + ' igual ao da ferramenta', skN.indexOf(so(sql)) >= 0));
   }
 

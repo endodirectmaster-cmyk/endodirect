@@ -96,7 +96,23 @@ Os de PubMed/RSS ficam OCULTOS para o aluno até ganharem o resumo (`muralResumo
 
 ## 3. Notícias (Breaking News)
 
-O `runNews` do servidor só junta as candidatas e devolve `[]`. Aqui se decide quais são Breaking News de verdade.
+O `runNews` do servidor só junta as candidatas e devolve `[]`. Aqui se decide o que entra.
+
+**Fontes (professor, 30/11/2026):** *"Deixa somente a FDA e a Anvisa, das agências regulatórias. Lembrando de evitar
+sites não oficiais"* e *"Pode incluir também a busca nesses sites das empresas, Novo Nordisk, Lilly, por exemplo. Mas
+nunca em sites de imprensa, fofocas, etc."* Só passa candidata cujo link (ou a origem que o Google News informa) é de
+fda.gov, anvisa.gov.br / gov.br/anvisa ou do site oficial de uma farmacêutica (novonordisk.com e .com.br, lilly.com,
+astrazeneca.com, boehringer-ingelheim.com, sanofi.com): `fonteOficial` em lib/news.js. Imprensa, agregador, blog,
+EMA/OMS e Google News com outra origem não chegam à lista.
+
+**O que entra (professor: *"Breaking News mesmo, apenas aprovação das medicações. Esses outros temas como lançamento
+comercial entram como um comunicado"*):**
+- `aprovacao` → **Breaking News** (`breaking: true`, `pushPendente: true`): APROVAÇÃO, REGISTRO ou INDICAÇÃO NOVA de
+  medicamento de endocrinologia/metabolismo pela FDA ou pela Anvisa, no site da agência ou no comunicado oficial da
+  empresa, com o evento nos últimos 30 dias (a data no texto, não a do feed).
+- `lancamento` → **Comunicado** comum do Mural (sem `breaking`, sem push, fora do banner do topo): LANÇAMENTO COMERCIAL
+  de medicamento de endocrinologia (chegada ao mercado no Brasil ou nos EUA), só do site oficial da empresa.
+- `fora` → nada: resultado financeiro, estudo, parceria, evento, outra área, página antiga republicada. Na dúvida, `fora`.
 
 1. SQL das chaves que já estão no Mural (`node $F/noticias.js sql-chaves` imprime o mesmo):
 
@@ -115,19 +131,18 @@ O `runNews` do servidor só junta as candidatas e devolve `[]`. Aqui se decide q
    select coalesce(jsonb_agg(distinct k) filter (where k is not null and k <> ''), '[]'::jsonb) as chaves from k;
    ```
    Salve em `$T/news/chaves.json`.
-2. `node $F/noticias.js candidatas $T/news/chaves.json $T/news` → `candidatasNews` (feeds da FDA, Lilly, Google News
-   ANVISA/Novo Nordisk; fonte confiável, palavras de aprovação, data, duplicata) e escreve `candidatas.json`, `lote.md`
-   (o pedido do `classifyNews`) e `saude.json`. Zero candidatas → pule.
-3. Para cada candidata, decida pelos critérios de lib/news.js (~:281-331) e grave `$T/news/respostas.json`:
-   `{"itens":[{"id":"news:…","breaking":true,"droga":"…","data_evento":"AAAA-MM-DD","resumo":"2-3 linhas: o que foi aprovado/lançado, por qual órgão, para qual indicação","orgao":"…"}]}`.
-   - `breaking: true` só para APROVAÇÃO ou LANÇAMENTO de MEDICAMENTO de endocrinologia/metabolismo (diabetes, obesidade,
-     tireoide, adrenal, hipófise, osso, lípides, reprodução), com o EVENTO nos últimos 30 dias (a data do evento no
-     texto, não a do feed: página antiga republicada, aniversário e retrospectiva = false) e fonte oficial (agência ou
-     fabricante). Na dúvida, `false`. Com `false` basta `{"id":"…","breaking":false}`.
-4. `node $F/noticias.js validar $T/news` → `classifyNews` (com a 2ª trava de data) + `buildBreakingItem`, e
-   `pushPendente: true` quando a fonte é oficial/confiável (`isBreakingTrusted`): o radar manda o push na rodada seguinte
-   (10:30 ou 20:00 UTC), pela regra de sempre (um por dia, evento de até 7 dias). Escreve `gravar.sql`: guarda de
-   duplicata e `jsonb_insert` no topo do `radar_avisos`, item a item.
+2. `node $F/noticias.js candidatas $T/news/chaves.json $T/news` → `candidatasNews` (feeds da FDA e da Lilly, buscas da
+   ANVISA, da Novo Nordisk e da Lilly; fonte oficial, palavras de aprovação/lançamento, data, duplicata; comunicado de
+   empresa só se fala de FDA/Anvisa ou de lançamento) e escreve `candidatas.json`, `lote.md` (o pedido do
+   `classifyNews`, de lib/news.js ~:281-331) e `saude.json`. Zero candidatas → pule.
+3. Para cada candidata, decida a categoria (acima) e grave `$T/news/respostas.json`:
+   `{"itens":[{"id":"news:…","categoria":"aprovacao","droga":"…","data_evento":"AAAA-MM-DD","resumo":"2-3 linhas: o que foi aprovado (ou lançado), por qual órgão, para qual indicação","orgao":"…"}]}`.
+   Com `fora` basta `{"id":"…","categoria":"fora"}`.
+4. `node $F/noticias.js validar $T/news` → `classifyNews` (com a 2ª trava de data) + `buildBreakingItem`. Aprovação:
+   `pushPendente: true` quando a fonte é oficial (`isBreakingTrusted`), e o radar manda o push na rodada seguinte
+   (10:30 ou 20:00 UTC; um por dia, evento de até 7 dias). Lançamento: Comunicado sem `breaking` nem push, com
+   "🏷️ Tipo: Lançamento comercial de medicamento"; "lançamento" que não vem do site da empresa é recusado. Escreve
+   `gravar.sql`: guarda de duplicata e `jsonb_insert` no topo do `radar_avisos`, item a item.
 5. Rode `gravar.sql` (fora das janelas). Confira `gravada` e `confere` true.
 
 ## 4. Mural: página + card-infográfico dos artigos novos
@@ -143,9 +158,30 @@ O `runNews` do servidor só junta as candidatas e devolve `[]`. Aqui se decide q
        'link', x->>'link', 'pmid', x->>'pmid') order by f.o), '[]'::jsonb) as fila
    from f join lateral (select x from st, jsonb_array_elements(st.payload->'radar_avisos') x where x->>'sourceId' = f.sid limit 1) y on true;
    ```
-   Fila vazia → pule (ou, com folga no limite, até 5 esgotados pelo servidor: `node $F/artigo.js sql-esgotados 5`).
    Salve a linha inteira em `$T/mural/fila.json`.
-2. `node $F/artigo.js texto $T/mural/fila.json $T/mural` → `obterTexto` (texto integral do PMC; senão o resumo do
+   **Esgotados (sempre, depois da fila):** artigo dos últimos 30 dias que o servidor marcou `falhou` duas vezes (números
+   fora do texto, JSON inválido…; 23 em 30/11/2026). A RPC da fila os pula (tentativas ≥ 2) e o aluno veria
+   "Infográfico em preparo" para sempre. Pegue até completar 25 na rodada (`node $F/artigo.js sql-esgotados <25 − fila>`;
+   o SQL com 25 está abaixo) e salve em `$T/mural/esgotados.json`. Ficam de fora: sem texto, `meta.pular`, falha do
+   próprio Claude Code (`meta.por = 'claude-code'`) e item oculto pelo professor. São refeitos como os da fila e
+   gravados por cima com a mesma guarda (`status <> 'ok'`).
+
+   ```sql
+   with oc as materialized (select coalesce(payload->'radar_hidden', '[]'::jsonb) as hs from public.endodirect_global_state where id = 'main')
+   select coalesce(jsonb_agg(jsonb_build_object('source_id', e.source_id, 'titulo', e.x->>'titulo', 'titulo_pt', e.x->>'titulo_pt',
+       'fonte', e.x->>'fonte', 'publicationDate', e.x->>'publicationDate', 'tipo', e.x->>'tipo', 'studyType', e.x->>'studyType',
+       'link', e.x->>'link', 'pmid', e.x->>'pmid') order by e.updated_at desc), '[]'::jsonb) as fila
+   from (select a.source_id, a.updated_at, i.x
+         from public.endodirect_mural_artigos a
+         cross join lateral (select public.endodirect_mural_artigo_item(a.source_id) as x) i, oc
+         where a.status = 'falhou' and a.tentativas >= 2 and coalesce(a.meta->>'motivo', '') <> 'sem_texto'
+           and not (a.meta ? 'pular') and a.meta->>'por' is distinct from 'claude-code'
+           and jsonb_typeof(i.x) = 'object' and not (oc.hs ? a.source_id)
+           and (i.x->>'at') ~ '^[0-9]+$' and (i.x->>'at')::numeric >= (extract(epoch from now()) - 30 * 86400) * 1000
+         order by a.updated_at desc limit 25) e;
+   ```
+   Fila e esgotados vazios → pule.
+2. `node $F/artigo.js texto $T/mural/fila.json $T/mural/esgotados.json $T/mural` (as duas listas juntas, sem repetir) → `obterTexto` (texto integral do PMC; senão o resumo do
    PubMed) → uma subpasta `lote-N/` por lote (até 5 artigos da mesma base), com `lote.md` (o sistema e o pedido do
    `montarPrompt`, com as `REGRAS_CARD_V2` do card-infográfico, uma vez e o ARTIGO de cada um) e os `<slug>.fonte.json`.
    Artigo sem texto fica em `$T/mural/<slug>.fonte.json` (vira falha `sem_texto`, como no servidor).
@@ -158,7 +194,7 @@ O `runNews` do servidor só junta as candidatas e devolve `[]`. Aqui se decide q
 4. `node $F/artigo.js validar <pasta do lote>` (ou `$T/mural`, que junta tudo, inclusive os sem texto) → `gerarArtigo` do lib (normalizar, `conferirNumeros` até `MAX_NUMEROS_FORA`,
    `normCardV2`) + palavras vetadas em todo o texto. Recusado → corrija a resposta e valide de novo. Depois de 2
    tentativas sem passar, `node $F/artigo.js validar $T/mural --falhas` grava a falha como o servidor (status `falhou`,
-   `meta.motivo`; sem texto = tentativas 2). Escreve `gravar.sql`: linha como o `gravar` do lib (status ok, card, pagina,
+   `meta.motivo`; sem texto = tentativas 2; com `meta.pular`, para não voltar todo dia). Escreve `gravar.sql`: linha como o `gravar` do lib (status ok, card, pagina,
    base, meta com `modelo: 'claude-code'`, `em`, `palavras`/`pmid`, `numeros_fora`, origem), sem sobrescrever página pronta.
 5. Rode `gravar.sql`. Confira `status ok`, `card_confere`, `pagina_confere` e `card_infografico` true.
 
@@ -226,8 +262,9 @@ Refazer cards antigos no formato card-infográfico é outra ferramenta (`card-v2
 
 ## 8. Modo só notícias (checagem das 09h43 e das 16h43 de Brasília)
 
-Pedido do professor (30/11/2026): além da rodada diária completa (madrugada), duas checagens por dia SÓ de Breaking
-News regulatórias: aprovação de medicamento de endocrinologia pela Anvisa ou pela FDA. Nesse modo **não** se faz radar,
+Pedido do professor (30/11/2026): além da rodada diária completa (madrugada), duas checagens por dia SÓ de notícias
+regulatórias: aprovação de medicamento de endocrinologia pela Anvisa ou pela FDA (Breaking News) e, do site oficial da
+empresa, lançamento comercial (Comunicado). Mesmas fontes e categorias da etapa 3. Nesse modo **não** se faz radar,
 páginas do Mural nem discussões, e não se gasta mais que o necessário (sem `get_session`, sem subagente, sem ler a
 SKILL inteira de novo: só esta seção e a etapa 3). 09h43 de Brasília = 12h43 UTC; 16h43 = 19h43 UTC, a 7 minutos da
 janela do radar (19:50–20:20 UTC): se o SQL recusar por "janela do radar", espere até 20h21 UTC (17h21 de Brasília) e
@@ -238,18 +275,20 @@ rode o mesmo `gravar.sql` de novo.
 2. Com candidata: rode o SQL das chaves (etapa 3, passo 1), salve em `$T/news/chaves.json` e rode de novo
    `node $F/noticias.js candidatas $T/news/chaves.json $T/news` (tira o que já está em `radar_avisos`, nos avisos do
    professor ou no `radar_hidden`). Zero → silêncio.
-3. `breaking: true` só para APROVAÇÃO, REGISTRO ou INDICAÇÃO NOVA de medicamento de endocrinologia/metabolismo pela
-   Anvisa ou pela FDA, com o evento nos últimos 30 dias (a data no texto, não a do feed). Lançamento comercial, ensaio,
-   congresso, alerta de segurança, recolhimento e notícia de outra área = `false`. Grave `$T/news/respostas.json`.
-4. `node $F/noticias.js validar $T/news` → `gravar.sql` (o item sai com `pushPendente: true` quando a fonte é oficial;
-   o push vai na próxima rodada do radar: 17h de Brasília; gravado depois disso, 7h30 do dia seguinte; um por dia).
-   Nada a inserir → silêncio.
-5. Rode `gravar.sql` e confira `gravada`/`confere`. Relatório: uma linha só ("Breaking News: <título> (FDA), push na
-   próxima rodada do radar").
+3. Categoria de cada candidata: `aprovacao` só para APROVAÇÃO, REGISTRO ou INDICAÇÃO NOVA de medicamento de
+   endocrinologia/metabolismo pela Anvisa ou pela FDA (site da agência ou comunicado oficial da empresa), com o evento
+   nos últimos 30 dias (a data no texto, não a do feed); `lancamento` só para lançamento comercial no site oficial da
+   empresa; ensaio, congresso, alerta de segurança, recolhimento, resultado financeiro e outra área = `fora`. Grave
+   `$T/news/respostas.json`.
+4. `node $F/noticias.js validar $T/news` → `gravar.sql` (aprovação sai como Breaking News com `pushPendente: true`
+   quando a fonte é oficial: o push vai na próxima rodada do radar, 17h de Brasília; gravado depois disso, 7h30 do dia
+   seguinte; um por dia. Lançamento sai como Comunicado, sem push). Nada a inserir → silêncio.
+5. Rode `gravar.sql` e confira `gravada`/`confere`. Relatório: uma linha por item ("Breaking News: <título> (FDA),
+   push na próxima rodada do radar" ou "Comunicado: <título> (Novo Nordisk)").
 
-⚠️ A Anvisa chega pelo Google News (`news.google.com`; o gov.br não tem feed). Se o proxy recusar esse host (403, como
-neste ambiente em 30/11), só a FDA é vista: diga isso numa linha só na primeira checagem do dia em que acontecer, não em
-toda checagem.
+⚠️ A Anvisa e as buscas das empresas chegam pelo Google News (`news.google.com`; o gov.br não tem feed), e o feed da
+Lilly por `investor.lilly.com`. Se o proxy recusar esses hosts (403, como neste ambiente em 30/11), só a FDA é vista:
+diga isso numa linha só na primeira checagem do dia em que acontecer, não em toda checagem.
 
 ## 9. Relatório (curto)
 

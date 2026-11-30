@@ -5,8 +5,8 @@
 // enviado e o teto MAX_NUMEROS_FORA. A linha gravada é a do `gravar` do lib (status, card, pagina, base, meta, tentativas).
 //
 //   node artigo.js sql-fila [limite]          → SQL da fila com os campos do item (salve o JSON em fila.json)
-//   node artigo.js sql-esgotados [limite]     → (opcional) esgotados pelo servidor que valem nova tentativa
-//   node artigo.js texto <fila.json> <pasta>  → texto de cada artigo (PMC integral ou resumo do PubMed; rede) e os lotes
+//   node artigo.js sql-esgotados [limite]     → esgotados pelo servidor (falhou 2x, 30 dias) que o Claude Code refaz
+//   node artigo.js texto <fila.json> [<esgotados.json>] <pasta>  → texto de cada artigo (PMC integral ou resumo do PubMed; rede) e os lotes
 //        de pedido <pasta>/lote-N.md; cada artigo tem <pasta>/<slug>.fonte.json. Quem escreve grava <slug>.resposta.json
 //   node artigo.js validar <pasta> [--falhas] → confere cada resposta e escreve <pasta>/gravar.sql. Com --falhas, a
 //        resposta recusada vira linha 'falhou' (como o servidor marcava); sem, fica de fora para ser corrigida.
@@ -32,20 +32,25 @@ from f join lateral (select x from st, jsonb_array_elements(st.payload->'radar_a
 `;
 }
 
-// Repescagem (opcional, só com a fila vazia e folga no limite): artigo que o SERVIDOR esgotou (2 falhas: números fora do
-// texto, JSON inválido, campos faltando). Falha do próprio Claude Code (meta.por = 'claude-code') não volta.
+// Esgotados: artigo dos últimos 30 dias que o SERVIDOR marcou 'falhou' duas vezes (números fora do texto, JSON
+// inválido…; 23 em 30/11/2026). A fila da RPC os pula (tentativas >= 2) e o aluno veria "Infográfico em preparo" para
+// sempre: a etapa do Mural os refaz, depois da fila, até completar o teto da rodada. Fica de fora: sem texto (não há o que
+// refazer), meta.pular, falha do próprio Claude Code (meta.por = 'claude-code') e item oculto pelo professor.
 function sqlEsgotados(limite) {
-  const n = Math.max(1, Math.min(25, Number(limite) || 5));
-  return `-- Mural: esgotados pelo servidor que o Claude Code pode refazer (mais novos primeiro). Salve o JSON da coluna "fila".
-select coalesce(jsonb_agg(jsonb_build_object('source_id', a.source_id, 'titulo', x->>'titulo', 'titulo_pt', x->>'titulo_pt',
-    'fonte', x->>'fonte', 'publicationDate', x->>'publicationDate', 'tipo', x->>'tipo', 'studyType', x->>'studyType',
-    'link', x->>'link', 'pmid', x->>'pmid') order by a.updated_at desc), '[]'::jsonb) as fila
-from (select * from public.endodirect_mural_artigos
-      where status = 'falhou' and tentativas >= 2 and meta->>'por' is distinct from 'claude-code'
-        and meta->>'motivo' in ('numeros_fora_do_texto', 'json_invalido', 'campos_faltando', 'resposta_truncada')
-      order by updated_at desc limit ${n}) a
-cross join lateral (select public.endodirect_mural_artigo_item(a.source_id) as x) i
-where jsonb_typeof(i.x) = 'object';
+  const n = Math.max(1, Math.min(50, Number(limite) || LIMITE_PADRAO));
+  return `-- Mural: esgotados pelo servidor nos últimos 30 dias, mais novos primeiro. Salve o JSON da coluna "fila".
+with oc as materialized (select coalesce(payload->'radar_hidden', '[]'::jsonb) as hs from public.endodirect_global_state where id = 'main')
+select coalesce(jsonb_agg(jsonb_build_object('source_id', e.source_id, 'titulo', e.x->>'titulo', 'titulo_pt', e.x->>'titulo_pt',
+    'fonte', e.x->>'fonte', 'publicationDate', e.x->>'publicationDate', 'tipo', e.x->>'tipo', 'studyType', e.x->>'studyType',
+    'link', e.x->>'link', 'pmid', e.x->>'pmid') order by e.updated_at desc), '[]'::jsonb) as fila
+from (select a.source_id, a.updated_at, i.x
+      from public.endodirect_mural_artigos a
+      cross join lateral (select public.endodirect_mural_artigo_item(a.source_id) as x) i, oc
+      where a.status = 'falhou' and a.tentativas >= 2 and coalesce(a.meta->>'motivo', '') <> 'sem_texto'
+        and not (a.meta ? 'pular') and a.meta->>'por' is distinct from 'claude-code'
+        and jsonb_typeof(i.x) = 'object' and not (oc.hs ? a.source_id)
+        and (i.x->>'at') ~ '^[0-9]+$' and (i.x->>'at')::numeric >= (extract(epoch from now()) - 30 * 86400) * 1000
+      order by a.updated_at desc limit ${n}) e;
 `;
 }
 
@@ -117,7 +122,7 @@ async function validar(pasta, opts) {
     else { const v = P.vetadaEm({ card: out.card, pagina: out.pagina }); if (v) motivo = 'palavra_vetada: ' + v; }
     if (motivo) {
       recusas.push([sid, motivo]);
-      if (comFalhas) falhas.push({ sid, meta: { motivo: out.ok ? motivo.split(' ')[0].replace(/:$/, '') : out.motivo, detalhe: out.detalhe || '', numeros_fora: out.numeros_fora || [], origem: 'fila', em: Date.now(), por: 'claude-code' } });
+      if (comFalhas) falhas.push({ sid, meta: { motivo: out.ok ? motivo.split(' ')[0].replace(/:$/, '') : out.motivo, detalhe: out.detalhe || '', numeros_fora: out.numeros_fora || [], origem: 'fila', em: Date.now(), por: 'claude-code', pular: true } });
       continue;
     }
     const meta = Object.assign({}, out.meta, { modelo: 'claude-code', origem: 'fila' });
@@ -166,9 +171,19 @@ if (require.main === module) {
   (async () => {
     if (cmd === 'sql-fila') return console.log(sqlFila(a));
     if (cmd === 'sql-esgotados') return console.log(sqlEsgotados(a));
-    if (cmd === 'texto' && a && b) { P.garantirProxy(); return console.log(JSON.stringify(await texto(P.lerJsonSql(a), b), null, 1)); }
+    // texto <fila.json> [<esgotados.json> …] <pasta>: as listas são juntadas (sem repetir) num conjunto de lotes só.
+    if (cmd === 'texto' && a && b) {
+      P.garantirProxy();
+      const args = process.argv.slice(3), pasta = args.pop(), vistos = new Set(), juntos = [];
+      args.forEach((arq) => {
+        const v = P.lerJsonSql(arq);
+        const l = Array.isArray(v) && v.length === 1 && v[0] && Array.isArray(v[0].fila) ? v[0].fila : Array.isArray(v) ? v : (v && v.fila) || [];
+        l.forEach((x) => { if (x && x.source_id && !vistos.has(x.source_id)) { vistos.add(x.source_id); juntos.push(x); } });
+      });
+      return console.log(JSON.stringify(await texto(juntos, pasta), null, 1));
+    }
     if (cmd === 'validar' && a) return console.log(JSON.stringify(await validar(a, { falhas: process.argv.includes('--falhas') }), null, 1));
-    console.error('uso: artigo.js sql-fila [limite] | sql-esgotados [limite] | texto <fila.json> <pasta> | validar <pasta> [--falhas]');
+    console.error('uso: artigo.js sql-fila [limite] | sql-esgotados [limite] | texto <fila.json> [<esgotados.json>] <pasta> | validar <pasta> [--falhas]');
     process.exit(2);
   })().catch((e) => { console.error(e && e.stack || e); process.exit(1); });
 }

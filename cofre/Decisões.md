@@ -8,6 +8,21 @@ atualizado: 2026-11-30
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **📰 NOTÍCIAS SÓ DE FONTE OFICIAL: FDA, ANVISA E SITE DAS FARMACÊUTICAS (2026-11-30).** Professor: *"Deixa somente a FDA
+  e a Anvisa, das agências regulatórias. Lembrando de evitar sites não oficiais"*; depois *"Pode incluir também a busca
+  nesses sites das empresas, Novo Nordisk, Lilly, por exemplo. Mas nunca em sites de imprensa, fofocas, etc."* e
+  *"Breaking News mesmo, apenas aprovação das medicações. Esses outros temas como lançamento comercial entram como um
+  comunicado."* Em lib/news.js: `fonteOficial` (link do item ou origem do Google News por hostname: fda.gov;
+  anvisa.gov.br ou gov.br com caminho /anvisa, ou origem gov.br com veículo/título da Anvisa; novonordisk.com/.com.br/.us,
+  lilly.com/.com.br, astrazeneca.com/.com.br, boehringer-ingelheim.com, sanofi.com/.com.br) decide quem vira candidata;
+  comunicado de empresa só se fala de FDA/Anvisa ou de lançamento (resultado financeiro, estudo e evento ficam fora).
+  Saíram as buscas genéricas "Regulatório BR" e "FDA Endócrino" (traziam imprensa); ficaram FDA (2 feeds), ANVISA
+  (3 buscas), Novo Nordisk (busca) e Lilly (feed + busca). `isBreakingTrusted` (push e purga do radar) usa a mesma regra;
+  nome de veículo sozinho não abre mais a porta. Na tarefa do Claude Code: `aprovacao` (aprovação/registro/indicação nova
+  pela FDA ou Anvisa) → Breaking News com `pushPendente`; `lancamento` (só do site da empresa) → Comunicado comum, sem
+  `breaking` e sem push. Checagem só de notícias às 09h43 e 16h43 (Brasília), em silêncio quando não há nada. Os 6
+  Breaking News que estavam no Mural em 30/11 já eram de fda.gov ou da Anvisa (nada purgado). Testes:
+  test-news-fonte-confiavel (empresa passa, imprensa não), test-radar-feed-mudo, test-tarefa-claude-code.
 - **🤖 ROTINA DIÁRIA DO CLAUDE CODE PARA RADAR, NOTÍCIAS, MURAL E DISCUSSÕES (2026-11-30).** Skill
   `.claude/skills/mural-claude-code/SKILL.md` com as ferramentas `radar.js`, `noticias.js`, `artigo.js`, `discussao.js`
   (+ `ponte.js`): o Claude Code escreve o texto e a ferramenta o entrega às próprias funções do servidor (`buildMuralItem`,
@@ -19,6 +34,10 @@ Log de decisões de produto e técnicas (mais recentes no topo).
   caminho: `parseSecoes` só lia `<body>` sem atributo (JATS da Wiley → 11 discussões da fila sem texto desde outubro) e
   `conferirNumeros` lia "8·7" (Lancet) e "5&#xb7;9" (entidade crua do PubMed) como outros números (10 dos 24 esgotados
   do Mural). Rede: `news.google.com` e `investor.lilly.com` recusados pelo proxy deste ambiente (as notícias só veem a FDA).
+  A etapa do Mural também refaz, depois da fila, os ESGOTADOS do servidor (status `falhou`, tentativas ≥ 2, 30 dias, sem
+  `sem_texto`/`meta.pular`/falha do próprio Claude Code; 23 em 30/11), que a RPC pula e o aluno veria "em preparo" para
+  sempre; falha do Claude Code grava `meta.por='claude-code'` e `meta.pular`. Teste real: ATTAIN-J (pubmed:42962687),
+  esgotado por "8·7" da Lancet, gravado ok. Modo só notícias às 09h43 e 16h43 (seção 8 da skill).
 - **🔌 MURAL, DISCUSSÕES, RADAR E NOTÍCIAS SEM A API (2026-11-30, v555).** Escolha do professor: essas quatro passam para a
   tarefa diária do Claude Code; Chat IA/Resumidor (api/ai.js) ficam na API. Constantes `ARTIGO_PELA_API`,
   `DISCUSSAO_PELA_API` (api/admin/refresh-radar.js), `RADAR_PELA_API` (lib/radar.js: chave vazia só para buildMuralItem,
