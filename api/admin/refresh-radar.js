@@ -224,6 +224,8 @@ module.exports = async function handler(req, res) {
       return json(res, 500, { ok: false, error: (error && error.message) || 'Falha ao gerar a pagina do artigo.' });
     }
   }
+  // O professor abrindo um artigo antigo no painel cai aqui (o aluno cai no ramo dele, lá em cima).
+  if (payload && payload.action === 'artigo_sob_demanda') return artigoSobDemanda(res, payload);
   // { action: 'artigo_fila' } → quantos faltam nos 30 dias (barato, sem IA).
   if (payload && payload.action === 'artigo_fila') {
     try {

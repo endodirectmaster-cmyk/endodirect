@@ -104,6 +104,15 @@ try {
   fail('regressão do formato novo do Mural falhou (verifique lib/mural-artigo.js + api/admin/refresh-radar.js):\n' + out);
 }
 
+// 6c. Interface do formato novo do Mural (index.html, 30/11/2026).
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-mural-formato-novo.js')], { stdio: 'pipe' });
+  ok('regressão interface do Mural novo: cinco tópicos, metodologia compacta, justificado, filtros do celular');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão da interface do Mural novo falhou (index.html, bloco MURAL NO FORMATO NOVO):\n' + out);
+}
+
 // 7. Renderização do corpo do card do Mural: régua horizontal (`---`, usada pela
 //    discussão completa entre seções) sem quebrar tabela nem lista.
 try {

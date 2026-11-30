@@ -1,0 +1,31 @@
+// Interface do formato novo do Mural (30/11/2026; prévias v2–v4 aprovadas pelo professor).
+// Confere no index.html o que o professor pediu e que é fácil perder numa refatoração:
+// os cinco tópicos técnicos na ordem, a metodologia compacta com "ver completa" no celular,
+// texto justificado, as 4 caixas de filtro no celular com select de 16px (sem zoom no iPhone),
+// a página que nunca é pedida para comunicado e a leitura dos cards fora do payload.
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+let bad = 0;
+const ok = (c, n) => { if (!c) { bad++; console.log('  ✗ ' + n); } };
+const i = html.indexOf('MURAL NO FORMATO NOVO (30/11/2026)');
+const js = html.slice(html.indexOf('var muralCards={}'), html.indexOf("var __bindAdmSecMuralNovo=bindAdmSec;"));
+ok(i > 0 && js.length > 2000, 'bloco do formato novo presente');
+const pos = ['Introdução', 'Metodologia', 'Resultados', 'Discussão', 'Conclusão'].map((t, k) => js.indexOf("muralSecHTML(" + (k + 1) + ",'" + t + "'"));
+ok(pos.every((p) => p > 0) && pos.every((p, k) => k === 0 || p > pos[k - 1]), 'cinco tópicos técnicos, numerados e na ordem (Introdução → Conclusão)');
+ok(!/Por que este estudo|Como foi feito|O que encontraram/.test(js), 'sem os tópicos antigos ("Por que este estudo"...)');
+ok(/class="mv-met-box" data-mural-met/.test(js) && /Ver a metodologia completa/.test(js) && /function muralMetAbrir/.test(js), 'metodologia compacta + tela cheia no celular');
+ok(/\.mv-met-box\{position:relative;max-height:17rem/.test(html), 'metodologia recolhida no celular');
+ok(/\.mv-sec p,\.mv-sec li,\.mv-met dd,\.mv-frase,[^{]*\{text-align:justify/.test(html), 'texto justificado (computador e celular)');
+ok(/\.mv-sel select\{[^}]*font-size:16px/.test(html) && /\.mv-chip-sel select\{[^}]*font-size:16px/.test(html), 'selects de filtro com 16px (iPhone não dá zoom)');
+ok(/\.mv-busca input\{font-size:16px\}/.test(html), 'busca com 16px no celular');
+ok(/muralSelCelHTML\('Área','sub'/.test(js) && /muralSelCelHTML\('Tipo','tipo'/.test(js) && /muralSelCelHTML\('Periódico','per'/.test(js) && /muralSelCelHTML\('Ordenar','sort'/.test(js), 'celular: 4 caixas (Área, Tipo, Periódico, Ordenar)');
+ok(/function muralPodeGerar\(a\)\{return !!\(a&&a\.sourceId&&!muralEhComunicado\(a\)/.test(js), 'página completa nunca é pedida para comunicado/Breaking News');
+ok(/rpc\('endodirect_mural_artigos_cards'/.test(js) && /rpc\('endodirect_mural_artigo'/.test(js), 'card e página vêm das RPCs (fora do payload)');
+ok(/action:'artigo_sob_demanda'/.test(js) && /n>22/.test(js), 'artigo antigo: pedido sob demanda com espera limitada');
+ok(/Página feita a partir do resumo publicado/.test(js) && /Página feita a partir do texto completo/.test(js), 'a página diz se veio do texto completo ou do resumo');
+ok(/<b>Limitação:<\/b>/.test(js) && !/Cautela:/.test(js), 'rótulo "Limitação:" (não "Cautela")');
+ok(/muralNoticeCardHTML=function\(a,admin\)/.test(js) && /data-adm-artigo=/.test(js), 'card do professor com Gerar/Refazer página');
+console.log(bad ? '\nFALHOU: ' + bad : '\n✓ Mural formato novo: cinco tópicos, metodologia compacta, justificado, filtros do celular, RPCs');
+process.exit(bad ? 1 : 0);
