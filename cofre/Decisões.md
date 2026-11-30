@@ -8,6 +8,17 @@ atualizado: 2026-11-30
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-11
+- **🔌 MURAL, DISCUSSÕES, RADAR E NOTÍCIAS SEM A API (2026-11-30, v555).** Escolha do professor: essas quatro passam para a
+  tarefa diária do Claude Code; Chat IA/Resumidor (api/ai.js) ficam na API. Constantes `ARTIGO_PELA_API`,
+  `DISCUSSAO_PELA_API` (api/admin/refresh-radar.js), `RADAR_PELA_API` (lib/radar.js: chave vazia só para buildMuralItem,
+  fetchSocietyItems, fetchJournalRssItems; item entra com `aiSummary:false`) e `NEWS_PELA_API` (lib/news.js: runNews =
+  candidatasNews + `[]`; saúde dos feeds segue). Push de Breaking News: item com `pushPendente:true` (marcado pelo
+  Claude Code) sai na rodada seguinte do radar, mesma regra de hoje. Newsletter: só itens com `aiSummary !== false` e
+  nunca para @endodirect.com.br (pedido dele: "pode retirar de todos"). Aluno não vê item PubMed/RSS de revista com
+  `aiSummary:false` desde 30/11 (`muralResumoPendente`); admin vê. Teste: `scripts/test-ia-fundo-desligada.js`.
+  Pendências para a tarefa: radar `aiSummary:false` (preencher texto/resumo/porque/titulo_pt/tipo/subespecialidade e
+  gravar `aiSummary:true`); páginas pela RPC `endodirect_mural_artigos_fila(30,500)`; discussões pela `discussao_fila`;
+  notícias por `candidatasNews`. Pedido sob demanda de artigo com mais de 30 dias não fica registrado.
 - **🃏 FLASHCARDS E MAPAS MENTAIS COM VISUAL NOVO (2026-11-30, v554).** Professor: *"deixá-lo mais moderno, mais bonito"*.
   Flashcard (`.fc2`): faixa e fundo na cor da subespecialidade, subtópico em etiqueta, selo "?" na frente e "✓ Resposta" no
   verso, "Toque para ver a resposta". Mapas (`.mm2-grid`/`.mm2-card`): grade de cards com título, ramos e tópicos,

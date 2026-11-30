@@ -45,10 +45,13 @@ vm.runInContext(`
     {fonte:'The New England Journal of Medicine',titulo:'Tirzepatide trial',titulo_pt:'Ensaio da tirzepatida <b>',at:${base - 1 * dia},sourceId:'a1'},
     {fonte:'NEJM',titulo:'Old 1',at:${base - 10 * dia},sourceId:'a6'},
     {fonte:'NEJM',titulo:'Old 2',at:${base - 11 * dia},sourceId:'a7'},
-    {fonte:'NEJM',titulo:'Old 3',at:${base - 12 * dia},sourceId:'a8'}
+    {fonte:'NEJM',titulo:'Old 3',at:${base - 12 * dia},sourceId:'a8'},
+    // Resumo pendente (radar sem a IA paga, 30/11/2026): o aluno não vê até a tarefa do Claude Code preencher.
+    {fonte:'The New England Journal of Medicine',titulo:'Pending',at:${Date.UTC(2026, 10, 30, 12)},sourceId:'pubmed:p1',aiSummary:false}
   ];
 `, ctx);
 ['muralJournalRank', 'muralPeriodicoDisplay', 'muralNoticeKey', 'muralTitulo'].forEach((n) => vm.runInContext(corpo(n), ctx));
+{ const iP = html.indexOf('var MURAL_RESUMO_PENDENTE_DESDE='); vm.runInContext(html.slice(iP, html.indexOf('\n', html.indexOf('function muralVisivelAoAluno(', iP))), ctx); }
 const i0 = html.indexOf('// ── DESTAQUES NEJM E LANCET NO DASHBOARD'), i1 = html.indexOf('function renderDashAvisos(){');
 vm.runInContext(html.slice(i0, i1), ctx);
 const run = (c) => vm.runInContext(c, ctx);
@@ -56,7 +59,7 @@ const doc = dom.window.document;
 
 (async () => {
   const lista = JSON.parse(run('JSON.stringify(destaquesLista().map(function(a){return a.sourceId;}))'));
-  ok(JSON.stringify(lista) === '["a1","a2","a3","a6","a7"]', 'os 5 mais recentes do NEJM e do Lancet, sem repetir, sem JAMA e sem comunicado: ' + JSON.stringify(lista));
+  ok(JSON.stringify(lista) === '["a1","a2","a3","a6","a7"]', 'os 5 mais recentes do NEJM e do Lancet, sem repetir, sem JAMA, sem comunicado e sem resumo pendente: ' + JSON.stringify(lista));
   ok(run("destaquesRevista({fonte:'The New England Journal of Medicine'})") === 'NEJM' && run("destaquesRevista({fonte:'The lancet. Diabetes & endocrinology'})") === 'Lancet Diabetes & Endocrinology'
     && run("destaquesRevista({fonte:'Lancet (London, England)'})") === 'The Lancet', 'nome curto da revista');
 

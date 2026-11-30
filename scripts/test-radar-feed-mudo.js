@@ -52,7 +52,9 @@ function carregarNews() {
   {
     comFeeds({ [LILLY]: { status: 200, body: feedCom(ITEM_REAL) } });
     const news = carregarNews();
-    const itens = await news.runNews(new Set(), '');
+    // Pipeline do runNews sem a trava da API (NEWS_PELA_API desligado desde 30/11/2026: runNews devolve []).
+    const itens = await news.classificarNews(await news.candidatasNews(new Set()), '');
+    ok((await news.runNews(new Set(), '')).length === 0, 'com a API desligada, runNews não devolve Breaking News (a tarefa do Claude Code é que insere)');
     const mounjaro = itens.filter((i) => /Mounjaro/i.test(i.titulo));
     ok(mounjaro.length === 1,
       '⚠️ a aprovação cardiovascular do Mounjaro NÃO atravessou o radar — é exatamente a notícia que o professor viu antes do mural em 28/08/2026');
