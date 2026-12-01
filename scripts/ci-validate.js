@@ -1149,6 +1149,21 @@ try {
   fail('regressão das videoaulas na degustação falhou:\n' + out);
 }
 
+// 17c-undecies-p2. LAYOUT DA ABA VIDEOAULAS NO PAINEL (01/12/2026). Pedido do professor, com o
+//      print da aba aberta: "Deixar esse layout mais moderno, bonito. E eficaz." O redesenho de
+//      admRefVideoHTML é só marcação e CSS — e é aí que mora o defeito silencioso: o botão
+//      continua na tela e para de funcionar porque o atributo que bindAdmSec lê mudou de nome,
+//      de formato de índice ou saiu do elemento certo. Esta guarda prende cada data-advid-*,
+//      cada id, a barra do envio no formato que o JS espera, os dois estados (vazio e com
+//      vídeos) e cor só por variável do tema (tem de servir ao tema claro e ao escuro).
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-videoaulas-painel.js')], { stdio: 'pipe' });
+  ok('aba Videoaulas do painel: data-advid-* e ids intactos, barra do envio no formato do JS, estado vazio como área de envio, cartão compacto e cor só por variável do tema');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão do layout da aba Videoaulas no painel falhou:\n' + out);
+}
+
 // 17c-undecies-q. AULA NOVA DA EDUCAÇÃO MÉDICA CONTINUADA → CELULAR (07/11/2026). Pedido do
 //      professor: "Quando tiver uma aula nova de educação médica continuada, avisar os alunos
 //      como post de notificação no celular." Mesmo canal dos avisos do mural, depois do save.
