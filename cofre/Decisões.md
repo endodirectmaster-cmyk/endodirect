@@ -39,6 +39,19 @@ Log de decisões de produto e técnicas (mais recentes no topo).
   diretrizes/resumos, mapas e flashcards (e, entre diretrizes e resumos, só os da última aba aberta: `acervoNovosDesde`
   usa `dirIsVisibleAnyTipo`, que depende de `refPrivadoMode`), por isso pode dizer "nenhum" com o sino mostrando artigos,
   podcasts e videoaulas. Não mexido nesta prévia.
+- **🗂️ REVISÃO NO FORMATO NOVO (2026-12-01, v559; branch `revisao-layout`, prévia aguardando o OK do professor).**
+  Professor: *"vamos melhorar também o layout aqui das revisões, deixá-lo mais moderno, e mais funcional e bonito"*.
+  Só apresentação e navegação; a agenda (srUpdate, srBuildQueue, 20 novos/dia, DB.fc, DB.srNew) é a mesma e tem
+  impressão fixa em `scripts/test-revisao-layout.js`. Topo "Sessão de hoje": anel com o feito hoje (cards com
+  `lastRev` de hoje) sobre o total do dia, "X revisões + Y novos", tempo estimado (~10 s por card), "Iniciar" ou
+  "Continuar revisão"; sem nada para agora, "Tudo em dia!" com a próxima revisão (data e quantidade). Ofensiva só
+  com o `DB.act` que já existia. Quatro números (Para hoje, Aprendendo, Dominados, Total) que levam ao filtro.
+  Previsão de 7 dias pelas datas de vencimento (`c.due`), só revisões; os novos aparecem na nota (até 20/dia).
+  Lista: busca (sem acento), subespecialidade (cor do card .fc2), estado (Hoje, Novos, Aprendendo, Dominados,
+  Todos), linha com faixa na cor da área, chip de estado e próxima data em palavras, toque abre a resposta,
+  paginação 10/30/50 mantida. "Todos os cards" virou o filtro Todos + "Revisar estes N" (sessão com a lista
+  filtrada). "Resetar" foi para o menu ⋯ com confirmação (o reset é o mesmo de antes). De carona: `fcCatColor` sem
+  acento ("Endocrinologia Pediátrica" e "Lípides" saíam cinza também nos Flashcards).
 - **🌍 PAGAMENTO SEM CPF (ESTRANGEIRO) E VAGA RESERVADA DE SÓCIO-FUNDADOR NO CHECKOUT (2026-12-01, v558; branch
   `passaporte`, prévia aguardando o OK do professor).** Fecha as duas pendências da entrada de 30/11 abaixo. Ação
   financeira autorizada pelo professor para esta implementação; nenhuma cobrança real nem teste com cartão real.

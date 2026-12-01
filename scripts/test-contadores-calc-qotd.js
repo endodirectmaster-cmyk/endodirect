@@ -18,7 +18,8 @@ function corpo(nome) {
 }
 const painel = (id) => (html.match(new RegExp('<div class="panel" id="' + id + '">[\\s\\S]*?<div class="pc">\\s*<div class="g3 contadores"')) || [''])[0];
 // 8
-ok('🧨 Revisão: contadores com a classe da linha única', !!painel('panel-sr'));
+// 01/12/2026: a Revisão passou ao formato novo (test-revisao-layout.js): 4 números com ícone, 2×2 no celular.
+ok('🧨 Revisão: números no formato novo, 2×2 no celular', /<div class="rv-kpis" id="sr-kpis">/.test(html) && /@media \(max-width:820px\)\{[\s\S]*?\.rv-kpis\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\);gap:8px\}/.test(html));
 ok('🧨 Caderno de erros: contadores com a classe da linha única', !!painel('panel-erros'));
 // 30/11/2026: a Enquete usa os números do formato novo (.adm-kpis), que ficam em 2×2 abaixo de 1100 px.
 ok('🧨 Enquete EMC: 4 contadores em 2×2', /var cab='<div class="adm-kpis">'/.test(html) && /@media\(max-width:1100px\)\{\.adm-agir\{grid-template-columns:1fr\}\.adm-kpis\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)\}/.test(html));

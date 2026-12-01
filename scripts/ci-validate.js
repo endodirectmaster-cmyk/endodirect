@@ -2837,5 +2837,17 @@ try {
   fail('regressão das regras da tarefa do Claude Code (.claude/skills/mural-claude-code, lib/mural-artigo RE_VETADAS) falhou:\n' + out);
 }
 
+// REVISÃO NO FORMATO NOVO (01/12/2026; professor: "vamos melhorar também o layout aqui das revisões, deixá-lo mais
+// moderno, e mais funcional e bonito"): sessão de hoje com anel, números como atalhos, previsão de 7 dias pelas datas
+// de vencimento, lista com busca e filtros, reset no menu ⋯ com confirmação. A agenda (srUpdate, fila, 20 novos/dia)
+// tem impressão fixa no teste: a tela nova não pode mexer nela.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-revisao-layout.js')], { stdio: 'pipe' });
+  ok('Revisão no formato novo: agenda intacta, sessão de hoje igual à fila, previsão pelas datas, filtros, reset com confirmação');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão da Revisão no formato novo (index.html, painel panel-sr) falhou:\n' + out);
+}
+
 if (errors) { console.error(`\n${errors} verificação(ões) falharam.`); process.exit(1); }
 console.log('\nTodas as verificações passaram.');
