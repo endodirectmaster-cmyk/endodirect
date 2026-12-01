@@ -8,6 +8,13 @@ atualizado: 2026-12-01
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🎓 ENDOTEEM FICA FECHADO POR ORA; ENTRARÁ COMO PRODUTO À PARTE (2026-12-01).** Professor: *"Com relação às aulas
+  do Endoteam, a gente vai decidir qual a melhor estratégia, mas a priori entrará como um produto à parte. Quem já é
+  aluno do Gold terá um desconto em cima do novo plano, mas ainda estamos decidindo. Então, por hora, fica fechado
+  mesmo para os alunos."* **Nada muda no código:** o curso segue em `SHOWCASE_ONLY_CURSOS` (index.html, junto com
+  hiperglicemia e lipides) e com `tier=null` em `endodirect_cursos`; as 68 aulas continuam prontas e invisíveis ao
+  aluno. **Isto deixa de ser pendência de decisão** nas verificações do feedback: é escolha feita, à espera só do preço
+  do produto novo e da regra do desconto para o Gold. Só mexer quando ele definir plano e preço.
 - **🔕 DASHBOARD SEM A FRASE DE "NADA NOVO" (2026-12-01, v561; "pode").** Com o sininho do topo (v559) mostrando o
   que entrou desde a última visita, a linha do Dashboard (`acervoNovosHTML`) passou a repetir a informação quando não
   havia novidade. Agora, sem novidade, a linha não é desenhada (`if(!partes.length)return ''`); com novidade, segue
