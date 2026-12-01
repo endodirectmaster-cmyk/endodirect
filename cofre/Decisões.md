@@ -8,6 +8,25 @@ atualizado: 2026-12-01
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🎟️ DUAS EXCEÇÕES DE SÓCIO-FUNDADOR DEPOIS DO ENCERRAMENTO (2026-12-01).** A oferta fechou em 30/11 23h59, mas o
+  professor abriu duas exceções, cada uma com uma linha em `endodirect_fundador_reservas` (o checkout trata o e-mail
+  reservado como renovação e aplica o FOUNDER_AMOUNT; ver `fundadorReservado` em lib/founder.js). **Sem nome nem
+  e-mail aqui: o repositório é público.**
+  - **Médico que pediu pelo Instagram**, tentou o cupom depois da virada e não conseguiu: vaga até **02/12 23h59 BRT**
+    (o professor primeiro autorizou 48 h, depois encurtou para o dia 2). E-mail enviado em 01/12 com o passo a passo.
+    ⚠️ **O cupom FUNDADOR tem de ser DIGITADO** — a reserva sozinha não baixa o preço; sem o cupom sai R$ 828. Por isso
+    o e-mail traz o cupom como passo numerado.
+  - **Aluna estrangeira sem CPF** (a de 30/11, v558): vaga estendida para **08/12 23h59 BRT**.
+- **🛡️ O ANTIFRAUDE DO PAGAR.ME BARRA CARTÃO ESTRANGEIRO (2026-12-01).** As 3 tentativas da aluna estrangeira (cartão
+  Visa da Bélgica, R$ 540, cupom aplicado, dados corretos) voltaram como `status=failed`. O painel do pagar.me diz:
+  *"Esta cobrança foi avaliada como suspeita e, por segurança, não foi aprovada pelo Antifraude."* **Não foi o emissor,
+  não foi o nosso código e não foi o cupom.** Nada foi cobrado: o que ela viu foi a reserva de valor do banco, que se
+  solta sozinha. Tentar de novo cai na mesma regra. Caminhos: (a) chamado ao pagar.me pedindo revisão manual da
+  transação; (b) transferência internacional (Wise/Revolut) e liberação do acesso à mão. ⚠️ Pela via (b) **não há
+  renovação automática em 12 meses**: marcar a validade do acesso e avisar o professor antes de vencer.
+  **Lição minha:** inferi o valor das cobranças dividindo o total do dia (R$ 5.184 ÷ 8) e concluí errado que ela pagava
+  R$ 828 sem o cupom. O painel mostrou R$ 540 com `coupon: FUNDADOR` nos metadados. Aritmética sobre um total agregado
+  não é evidência: ler o registro da cobrança, ou dizer que não se sabe.
 - **🎓 ENDOTEEM FICA FECHADO POR ORA; ENTRARÁ COMO PRODUTO À PARTE (2026-12-01).** Professor: *"Com relação às aulas
   do Endoteam, a gente vai decidir qual a melhor estratégia, mas a priori entrará como um produto à parte. Quem já é
   aluno do Gold terá um desconto em cima do novo plano, mas ainda estamos decidindo. Então, por hora, fica fechado
