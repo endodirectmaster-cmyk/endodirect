@@ -22,7 +22,9 @@ Log de decisões de produto e técnicas (mais recentes no topo).
   MedCof Semiextensivo TEEM 2027 R$ 5.570 (12× R$ 557), R&R Revisão R$ 2.200 (4× R$ 550); o lançamento de 2024 saiu por
   R$ 3.500, que corrigido dá ~R$ 4.000. O produto hoje: 68 aulas em 14 módulos (carregadas em 25/06/2026, ainda SEM
   resumo e sem questões próprias por aula, ao contrário das da EMC) e 880 questões do TEEM de 2019 a 2026 (800
-  objetivas, 80 discursivas).
+  objetivas, 80 discursivas). **A trilha das 68 aulas (tópicos, resumo e 8 questões por aula, como na EMC) fica para
+  depois**, a pedido dele em 01/12: *"não para agora. Vamos primeiro amadurecer"* — registrada como pendência
+  adormecida em [[Pendências]], para não começar sem o "pode".
 - **🔕 DASHBOARD SEM A FRASE DE "NADA NOVO" (2026-12-01, v561; "pode").** Com o sininho do topo (v559) mostrando o
   que entrou desde a última visita, a linha do Dashboard (`acervoNovosHTML`) passou a repetir a informação quando não
   havia novidade. Agora, sem novidade, a linha não é desenhada (`if(!partes.length)return ''`); com novidade, segue

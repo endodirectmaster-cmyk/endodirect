@@ -5,6 +5,23 @@ atualizado: 2026-11-30
 
 # Pendências
 
+## 💤 ADORMECIDA — Trilha das 68 aulas do EndoTEEM (01/12/2026, "não para agora")
+
+Professor, 01/12: *"A ideia seria essa, mas não para agora. Vamos primeiro amadurecer. Se realmente prosseguirmos com
+essa ideia, a gente pode avançar para essa ideia. Mas já deixe no seu radar e na sua programação isso daí
+futuramente."* **NÃO COMEÇAR sem o "pode" dele.**
+
+- **O quê:** dar às 68 aulas do EndoTEEM a mesma trilha das aulas da EMC — tópicos "Nesta aula" (capítulos),
+  resumo fiel aos slides e 8 questões próprias por aula. Hoje as 68 têm só o vídeo (`caps`, `resumo` e `aulaQ` vazios).
+- **Como:** skills `capitulos-videoaula` (slides.sh + OCR) e `trilha-aula-emc` (redator e revisor independentes),
+  as mesmas já usadas nas aulas 105–107 da EMC. Pelo Claude Code, dentro do limite semanal; nunca pela API à parte.
+- **Tamanho:** 68 aulas × (ler slides + resumo + 8 questões revisadas) = vários dias de trabalho e uma fatia grande do
+  limite semanal. Fazer em lotes, no máximo 3 subagentes por vez, e medir o limite antes de cada lote.
+- **Por que importa:** é o que dá conforto para cobrar na faixa de R$ 3.000 a R$ 4.700 pelo curso (ver [[Decisões]],
+  01/12/2026). Sem isso, o EndoTEEM é vídeo + banco de questões.
+- **A checagem diária das videoaulas NÃO faz isso sozinha:** ela cobre capítulos dos Resumos, da EMC e do
+  Endocrinologia Essencial, e resumo/questões só da EMC; o EndoTEEM está fora de propósito. Confirmado em 01/12.
+
 ## 🤖 Rotina diária do Claude Code (Mural sem a API) — 30/11
 
 - **Agendar as tarefas** com a skill `mural-claude-code` (conector Supabase): a rodada completa de madrugada e a
