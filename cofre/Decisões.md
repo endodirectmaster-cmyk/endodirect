@@ -15,6 +15,14 @@ Log de decisões de produto e técnicas (mais recentes no topo).
   hiperglicemia e lipides) e com `tier=null` em `endodirect_cursos`; as 68 aulas continuam prontas e invisíveis ao
   aluno. **Isto deixa de ser pendência de decisão** nas verificações do feedback: é escolha feita, à espera só do preço
   do produto novo e da regra do desconto para o Gold. Só mexer quando ele definir plano e preço.
+  **Tempo de acesso JÁ DECIDIDO (01/12, "isso"):** 12 meses, ou até a prova do TEEM 2027 mais duas semanas — o que for
+  mais longo. **Preço: proposta minha de 01/12, ainda sem decisão dele** — avulso R$ 3.960 (12× R$ 330) e metade para
+  quem é Gold, R$ 1.980 (12× R$ 165), com 40% (12× R$ 199) como alternativa conservadora e um combo Gold + EndoTEEM por
+  12× R$ 234. Base da proposta: R&R TEEM 2027 R$ 10.710 (12× R$ 935), Afya Mentoria TEEM 2027 R$ 9.859 (12× R$ 822),
+  MedCof Semiextensivo TEEM 2027 R$ 5.570 (12× R$ 557), R&R Revisão R$ 2.200 (4× R$ 550); o lançamento de 2024 saiu por
+  R$ 3.500, que corrigido dá ~R$ 4.000. O produto hoje: 68 aulas em 14 módulos (carregadas em 25/06/2026, ainda SEM
+  resumo e sem questões próprias por aula, ao contrário das da EMC) e 880 questões do TEEM de 2019 a 2026 (800
+  objetivas, 80 discursivas).
 - **🔕 DASHBOARD SEM A FRASE DE "NADA NOVO" (2026-12-01, v561; "pode").** Com o sininho do topo (v559) mostrando o
   que entrou desde a última visita, a linha do Dashboard (`acervoNovosHTML`) passou a repetir a informação quando não
   havia novidade. Agora, sem novidade, a linha não é desenhada (`if(!partes.length)return ''`); com novidade, segue
