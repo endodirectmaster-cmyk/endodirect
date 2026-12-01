@@ -10013,7 +10013,11 @@ function muralResumoPendente(a){
   if(sid.indexOf('pubmed:')!==0&&sid.indexOf('journalrss:')!==0)return false;
   return (Number(a.at)||0)>=MURAL_RESUMO_PENDENTE_DESDE;
 }
-function muralVisivelAoAluno(a){return !muralResumoPendente(a)||(typeof isAdminUser==='function'&&isAdminUser());}
+// Tipos RETIRADOS do Mural (professor, 01/12/2026: "retirar os artigos de perspectiva clínica, este relato e série de
+// casos, tanto do filtro como também do nosso radar diário"): somem da grade, do filtro e dos destaques, para todos.
+var MURAL_TIPOS_RETIRADOS={'Perspectiva Clínica':1,'Relato de Caso':1};
+function muralTipoRetirado(a){return !!(a&&typeof muralDisplayType==='function'&&typeof MURAL_TIPOS_RETIRADOS==='object'&&MURAL_TIPOS_RETIRADOS[muralDisplayType(a)]);}
+function muralVisivelAoAluno(a){if(typeof muralTipoRetirado==='function'&&muralTipoRetirado(a))return false;return !muralResumoPendente(a)||(typeof isAdminUser==='function'&&isAdminUser());}
 // Título que o card EXIBE: a tradução gerada pelo radar (`titulo_pt`), quando existe;
 // senão, o título original. Pedido do professor em 11/10/2026 ("vamos deixar os
 // títulos dos artigos em português"). O original continua sendo a CHAVE (dedup
@@ -33580,7 +33584,7 @@ function muralMudar(admin,k,v){
 function muralGradeHTML(admin){
   var e=muralEstado(admin);
   // No painel do aluno, artigo com o resumo pendente fica de fora (muralResumoPendente); no do professor, tudo.
-  var lista=admin?admAvisos:admAvisos.filter(muralVisivelAoAluno);
+  var lista=(admin?admAvisos:admAvisos.filter(muralVisivelAoAluno)).filter(function(a){return !(typeof muralTipoRetirado==='function'&&muralTipoRetirado(a));});
   // Artigo do formato novo só com o infográfico pronto, nos dois painéis (muralCardSituacao). Fica de fora ANTES de
   // tudo, para filtros, contagens e páginas contarem só o que aparece. Enquanto a rpc dos cards não responde ('pend'),
   // a grade mostra um "carregando" discreto em vez de desenhar e depois pular.

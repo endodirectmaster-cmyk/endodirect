@@ -273,6 +273,10 @@ const flush = () => new Promise((r) => setTimeout(r, 0));
   const cache = Number((fs.readFileSync(path.join(raiz, 'sw.js'), 'utf8').match(/var CACHE = 'endodirect-v(\d+)';/) || [])[1]);
   ok('sw.js com o cache novo (index.html mudou)', cache >= 556, String(cache));
   ok('index.html sem "Clarity"', html.indexOf('Clarity') < 0);
+  // 01/12/2026: Perspectiva Clínica e Relato de caso/Série de casos saem do Mural (grade, filtro e destaques), para todos.
+  ok('🧨 tipos retirados: Perspectiva Clínica e Relato de Caso', /var MURAL_TIPOS_RETIRADOS=\{'Perspectiva Clínica':1,'Relato de Caso':1\};/.test(html)
+    && /function muralVisivelAoAluno\(a\)\{if\(typeof muralTipoRetirado==='function'&&muralTipoRetirado\(a\)\)return false;/.test(html)
+    && /var lista=\(admin\?admAvisos:admAvisos\.filter\(muralVisivelAoAluno\)\)\.filter\(function\(a\)\{return !\(typeof muralTipoRetirado==='function'&&muralTipoRetirado\(a\)\);\}\);/.test(html));
 
   console.log(bad ? '\nFALHOU: ' + bad : '✓ Mural: faixa de Comunicados no aluno, só artigo com infográfico pronto (aluno e professor) e card recolhido');
   process.exit(bad ? 1 : 0);
