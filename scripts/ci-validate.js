@@ -2762,6 +2762,16 @@ try {
   const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
   fail('regressão da IA ao editar o mural (index.html) falhou:\n' + out);
 }
+// CANTO DO TOPO NOVO (01/12/2026; o professor aprovou montar a prévia): perfil num bloco (avatar redondo com as iniciais
+// e o anel do plano, "Gold · Médico(a) Residente" e o menu da conta), Chat IA discreto e o sininho de novidades com as
+// mesmas fontes do Dashboard. O painel do professor tem o mesmo bloco, sem plano.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-cabecalho-perfil.js')], { stdio: 'pipe' });
+  ok('Canto do topo: perfil com anel do plano e menu (Esc, clique fora), Chat IA discreto e sininho com as novidades do Dashboard');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão do canto do topo (index.html) falhou:\n' + out);
+}
 
 // CÓPIA ENDODIRECT DE QUESTÃO DO TEEM (28/11/2026). Professor: "Pode deixar conforme você sugeriu" (para quem tem o
 // EndoTEEM, a cópia sai do Banco quando a original TEEM está nele; nada é apagado).

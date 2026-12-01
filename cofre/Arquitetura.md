@@ -1,6 +1,6 @@
 ---
 tags: [cofre, arquitetura]
-atualizado: 2026-11-27
+atualizado: 2026-12-01
 ---
 
 # Arquitetura
@@ -38,6 +38,13 @@ atualizado: 2026-11-27
 - **Aluno** (`renderCursosAluno`): tiles de pacote (`curso-filter-row`, nome via `cursoNomeBySlug`/catálogo `catalogoCursos`); ao escolher o pacote (`cursoFilter`), o `#curso-list` mostra **grade de subespecialidades** agrupando as aulas por `c.modulo` (`dirSubIcon`), e clicar (`data-cursomod`→`cursoMod`) abre as aulas daquela subespecialidade (voltar `data-cursoback`; back/header usam `grid-column:1/-1` no grid `.g2`).
 - **Professor** (`admCursosHTML`/`bindAdmSec`): navegação **igual às Diretrizes** em 3 níveis — (0) grade de cursos; (1) clica no curso → some os outros, mostra subespecialidades do curso + "← Voltar aos cursos" + "➕ Adicionar subespecialidade" (inline, persiste em `admCursoModsExtra`/`curso_mods_extra`); (2) clica na subespecialidade → aulas (Assistir/Editar/Excluir) + "+ Adicionar aula" (abre o form de importar com curso+módulo pré-preenchidos via `admCursoAddMod`). Estado: `admCursoFiltro`, `admCursoMod`, `admCursoModAdd`. `cursoModList(curso)` = módulos das aulas + extras vazios. `curso_mods_extra` só é usado pelo admin (vai no `globalStatePayload`/`applyStatePayload`; alunos não precisam).
 - Catálogo de nomes: `member_content` já devolve `cursos`; a RPC `endodirect_public_content` passou a devolver `cursos` também (2026-06-15) para o **demo/preview** não exibir o slug ("endo_essencial" → "Endocrinologia Essencial"). `applyStatePayload` aplica `payload.cursos`→`catalogoCursos`.
+
+### Canto do topo do aluno (2026-12-01, v559)
+- Chat IA discreto (`#btn-chat-cta.tb-chat`), sininho de novidades (`#tb-sino`, `sinoLista`/`sinoAtualizar`, mesma marca
+  `acervoRefVisita` e mesmas fontes do Dashboard) e o perfil num bloco (`#tb-user-btn` + `#user-menu`: Meu perfil, Meu
+  plano, Suporte, Tema, Sair). Anel do plano em `#tb-av[data-plano]` (pintado por `updatePlanBadge`). Menus suspensos por
+  `tbPopLigar`/`tbPopFechar` (um aberto por vez, Esc e clique fora). O professor tem o mesmo bloco (`#adm-user-btn`), sem
+  plano. Ver [[Decisões]] (01/12/2026) e `scripts/test-cabecalho-perfil.js`.
 
 ### Menu lateral do aluno (ordem)
 - **Mapa mental do capítulo (Resumos) = visualizador da ferramenta** (14/11/2026). A aba 🧠 Mapas mentais do capítulo mostra um cartão (`dirMapaCardHTML`) e abre o MESMO `#mm-live` da ferramenta em tela cheia (`abrirMapaDoCapitulo`: converte `{central,nodes}` com `dirMapaParaMM`, leva o `#mm-live` para o `<body>`; `fecharMapaDoCapitulo` devolve com `restoreMMLive`). × / ← Voltar, `goPanel` e logout fecham. O desenhista antigo (`dirMapaHTML`) saiu; `.dmap`/`drawDmap` seguem só no editor do professor. `test-mapa-capitulo.js`.

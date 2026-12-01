@@ -8,6 +8,37 @@ atualizado: 2026-12-01
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🔔 CANTO DO TOPO NOVO NO PAINEL DO ALUNO (2026-12-01, v559; branch `cabecalho-perfil`, prévia aguardando o OK do
+  professor).** Pedido: modernizar o canto superior direito (botão azul "🤖 Chat IA", selo amarelo "Gold" solto, nome
+  e um quadrado escuro com a inicial). **Perfil num bloco só** (`#tb-user-btn`, agora um `<button>` com
+  `aria-haspopup="menu"`/`aria-expanded`): avatar REDONDO com as iniciais (`iniciaisDe`: primeiro e último nome, sem
+  "da/de/do") e um ANEL na cor do plano (`#tb-av[data-plano]`: dourado no Gold, prateado no Standard, neutro na
+  degustação e enquanto os acessos não chegam), nome e "Gold · Médico(a) Residente" embaixo (`#tb-uplano` antes do
+  `#tb-usub`, que segue sendo escrito pelos mesmos lugares de antes). O selo `#tb-plan` saiu; `updatePlanBadge` agora
+  pinta o anel, o nome do plano e a pílula do "Meu plano". **Menu da conta** (Meu perfil, Meu plano, Suporte, Tema, Sair)
+  ligado às MESMAS ações: `goPanel('perfil'|'support')`, `showAssineScreen(...,{upgrade:!isDegustacao()})` (o "Fazer
+  upgrade" do Perfil; `so-site`, some no app das lojas), `setTheme` (interruptor `menuitemcheckbox`, o menu fica aberto)
+  e `confirmLogout`. Um menu aberto por vez (`tbPopLigar`/`tbPopFechar`), Esc (devolve o foco) e clique fora fecham,
+  setas/Home/End andam pelos itens, foco visível. No celular só o avatar; o cabeçalho do menu repete o plano e o perfil.
+  **Chat IA discreto** (`.tb-chat`: borda azul, faísca em SVG; no celular só o ícone), mesmo `goPanel('chat')`; o botão
+  grande do menu lateral continua. A lupa do topo (só no celular) virou SVG no mesmo desenho do sino. **Sininho**
+  (`sinoLista`/`sinoAtualizar`): o que entrou desde a última visita com a MESMA marca do Dashboard (`acervoRefVisita`;
+  na primeira visita, 30 dias) e as mesmas fontes: artigos do Mural que o aluno vê (`muralVisivelAoAluno`, sem card
+  `falta`), o Mural de avisos (`avisosDoMural`: avisos do professor, congressos, videoaulas e podcasts um a um, aula da
+  EMC), Resumos e Diretrizes novos (`acervoEhNovo`, sem rascunho) e mapas/flashcards numa linha cada. Painel com tipo,
+  data, título e link (o artigo abre a página dele no Mural; o resto usa `avisoAbrir` e o caminho do "Continuar de onde
+  parou"); até 5 artigos um a um e "Mais N artigos novos" (o radar traz dezenas por dia e empurraria o resto). O número
+  some quando o aluno fecha o painel; sem novidades, sino sem número e "Nada novo desde a sua última visita". O sino só
+  fixa a marca da visita depois que o estado pessoal chegou (`remoteStateLoaded`), para não gravar por cima da do
+  servidor. Atualiza por `sinoAgendar` no `refreshDash`, `renderDashAvisos`, `renderDashDestaques` e `updatePlanBadge`.
+  **Professor:** o mesmo bloco (`#adm-user-btn`), sem plano, com Meu perfil, Suporte, Tema e Sair; sem sino e sem Chat IA
+  (não existiam no topo dele). CSS num `<style>` próprio logo depois do principal (o teste dos Comunicados fatia o CSS até
+  o primeiro `</style>` e reprova cor fixa). Teste: `scripts/test-cabecalho-perfil.js` (jsdom; 14 mutações conferidas,
+  todas mortas). Prévia com prints (claro, escuro, menu, sino, iPhone 13, professor); harness A/B em Chromium OK.
+  Observação deixada para o professor: a linha "Nenhum conteúdo novo desde a sua última visita" do Dashboard conta só
+  diretrizes/resumos, mapas e flashcards (e, entre diretrizes e resumos, só os da última aba aberta: `acervoNovosDesde`
+  usa `dirIsVisibleAnyTipo`, que depende de `refPrivadoMode`), por isso pode dizer "nenhum" com o sino mostrando artigos,
+  podcasts e videoaulas. Não mexido nesta prévia.
 - **🌍 PAGAMENTO SEM CPF (ESTRANGEIRO) E VAGA RESERVADA DE SÓCIO-FUNDADOR NO CHECKOUT (2026-12-01, v558; branch
   `passaporte`, prévia aguardando o OK do professor).** Fecha as duas pendências da entrada de 30/11 abaixo. Ação
   financeira autorizada pelo professor para esta implementação; nenhuma cobrança real nem teste com cartão real.
