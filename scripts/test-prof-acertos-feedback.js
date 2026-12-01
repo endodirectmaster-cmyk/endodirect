@@ -29,7 +29,9 @@ ok('🧨 capas dos cursos do professor em 2 colunas no celular', /<div class="ad
 ok('🧨 título dentro do .pc sem recuo duplo (Diretrizes/Resumos)', /\n\.pc>\.ph:first-child\{padding-left:0;padding-right:0;padding-top:0\}/.test(html));
 ok('Simulado (montagem e relatório) com o recuo das outras telas no celular', /#sf-setup,#sf-report\{padding:\.85rem \.9rem!important\}/.test(cel));
 ok('🧨 nenhuma opção mostra "Endocrinologia Esportiva"', !/>Endocrinologia Esportiva</.test(html));
-ok('🧨 o valor guardado segue "Endocrinologia Esportiva" (filtros e dados antigos)', (html.match(/<option value="Endocrinologia Esportiva">Endocrinologia do Esporte<\/option>/g) || []).length >= 5);
+// 01/12/2026: a caixa de Subespecialidade do Simulado passou a sair das questões do banco (populateArea, como no Banco),
+// e deixou de ser uma das listas fixas.
+ok('🧨 o valor guardado segue "Endocrinologia Esportiva" (filtros e dados antigos)', (html.match(/<option value="Endocrinologia Esportiva">Endocrinologia do Esporte<\/option>/g) || []).length >= 4);
 const c = {};
 vm.createContext(c);
 vm.runInContext(corpo('rotuloSubesp'), c);

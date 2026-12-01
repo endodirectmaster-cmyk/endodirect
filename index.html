@@ -311,6 +311,7 @@ html[data-theme="light"] .qo.correct{color:#16a34a!important}
 html[data-theme="light"] .q-fb.annul{background:#fffbeb;color:#b45309;border-color:#fde68a}
 html[data-theme="light"] .q-fb.ok{color:#16a34a;border-color:#bbf7d0}
 html[data-theme="light"] .q-fb.er{border-color:#fecaca}
+html[data-theme="light"] .sf-bloco.esperada>b{color:#15803d}
 html[data-theme="light"] .sr-easy{background:#dcfce7;color:#16a34a}
 html[data-theme="light"] .sr-good{background:#dbeafe;color:#2563eb}
 html[data-theme="light"] .tag-sub-diabetes{background:#dbeafe;color:#1d4ed8}
@@ -1031,6 +1032,41 @@ textarea{resize:vertical;line-height:1.6}
 .q-revisa{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .45rem;text-align:left;margin:.1rem 0 .4rem;white-space:normal;line-height:1.35}
 .q-revisa-cap{font-weight:400;color:var(--t2);font-size:.92em}
 .sf-revisa:not(:empty){margin-top:.5rem}
+/* SIMULADO SÓ DO BANCO (01/12/2026): Instituição e Ano numa linha discreta, a contagem do que há com os filtros, a
+   caixa da resposta discursiva e, no relatório, a resposta do aluno, a esperada e a autoavaliação. */
+#sf-setup .seg>label{text-transform:none;letter-spacing:0} /* dentro do .fld2, o rótulo do campo viraria MAIÚSCULAS */
+.sf-filtros{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;margin:.1rem 0 .5rem}
+.sf-filtros label{display:flex;align-items:center;gap:.4rem;min-width:0;max-width:100%;margin:0;font-size:.72rem;font-weight:500;color:var(--t2)}
+.sf-filtros select{width:auto;min-width:0;max-width:200px;font-size:.74rem;padding:.22rem .5rem;color:var(--t2)}
+.sf-disp{font-size:.74rem;color:var(--t2);line-height:1.5;margin:0 0 .7rem}
+.sf-disp:empty{display:none}
+.sf-disp.vazio{color:var(--red)}
+.sf-disc{min-height:10rem;font-size:.84rem;line-height:1.6}
+.sf-disc-dica{font-size:.68rem;color:var(--t3);margin-top:.3rem;line-height:1.45}
+.sf-placar-linhas{display:grid;gap:.2rem;max-width:22rem;margin:.6rem auto 0;font-size:.78rem;color:var(--t2);text-align:left}
+.sf-placar-linhas div{display:flex;justify-content:space-between;gap:.8rem;border-top:1px solid var(--bd);padding-top:.2rem}
+.sf-placar-linhas b{color:var(--tx);white-space:nowrap}
+.sf-placar-nota{font-size:.7rem;color:var(--t3);margin-top:.4rem}
+.sf-pend{max-width:30rem;margin:.55rem auto 0;font-size:.76rem;line-height:1.5;color:var(--gold-tx);background:var(--gold-l);border:1px solid var(--gold);border-radius:10px;padding:.4rem .8rem}
+.sf-rev-tipo{font-size:.62rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--t3);margin-bottom:.25rem}
+.sf-bloco{white-space:pre-wrap;overflow-wrap:break-word;font-size:.76rem;line-height:1.6;border-radius:var(--rs);padding:.5rem .7rem;margin-top:.45rem}
+.sf-bloco>b{display:block;font-size:.62rem;letter-spacing:.07em;text-transform:uppercase;margin-bottom:.15rem}
+.sf-bloco.aluno{background:var(--s2);border:1px solid var(--bd);color:var(--tx)}
+.sf-bloco.aluno>b{color:var(--t3)}
+.sf-bloco.esperada{background:var(--grn-l);border:1px solid rgba(34,197,94,.35);color:var(--t2)}
+.sf-bloco.esperada>b{color:var(--grn)}
+.sf-bloco img{max-width:100%;display:block;border-radius:8px;margin-top:.45rem;border:1px solid var(--bd)}
+.sf-autoav{margin-top:.6rem}
+.sf-autoav-tit{font-size:.74rem;font-weight:600;color:var(--tx);margin-bottom:.35rem}
+.sf-autoav-bts{display:flex;flex-wrap:wrap;gap:.4rem}
+.sf-autoav-bt{min-height:36px;padding:.35rem .8rem;border-radius:9px;border:1px solid var(--bd2);background:var(--surface);color:var(--t2);font:600 .76rem var(--font);cursor:pointer}
+.sf-autoav-bt:hover{border-color:var(--blue);color:var(--tx)}
+.sf-autoav-bt[aria-pressed="true"]{color:#0b1325}
+.sf-autoav-bt.certo[aria-pressed="true"]{background:var(--grn);border-color:var(--grn)}
+.sf-autoav-bt.parcial[aria-pressed="true"]{background:var(--gold);border-color:var(--gold)}
+.sf-autoav-bt.errado[aria-pressed="true"]{background:var(--red);border-color:var(--red)}
+.sf-autoav-nota{font-size:.72rem;color:var(--t3);margin-top:.5rem}
+@media (hover:none) and (pointer:coarse){.sf-disc{font-size:16px}}
 .sf-comparar{margin:.65rem auto 0;max-width:30rem;font-size:.86rem;line-height:1.5;color:var(--tx);background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:.45rem 1rem}
 .sf-comparar b{color:var(--gold)}
 .pf-lb-liga{display:flex;align-items:center;gap:.45rem;font-size:.84rem;font-weight:600;margin-bottom:.6rem;cursor:pointer}
@@ -2317,6 +2353,16 @@ html[data-theme="light"] .adm-toc-it.on{color:#2f5fc4}
 .fbp-ok{font-size:.82rem;color:var(--grn);font-weight:600}
 @media (max-width:820px){
   #sf-setup,#sf-report{padding:.85rem .9rem!important}
+  /* Prova do Simulado (01/12/2026): a coluna de navegação (195 px) deixava a questão com metade da tela. Os números
+     viram uma faixa no alto, que rola de lado dentro dela; a questão fica com a largura toda. */
+  #sf-exam .sf-corpo{flex-direction:column}
+  #sf-exam .sf-navcol{width:auto!important;border-right:0!important;border-bottom:1px solid var(--bd);padding:.45rem .9rem!important;overflow:visible!important}
+  #sf-exam .sf-navtit{display:none}
+  #sf-nav{flex-wrap:nowrap!important;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:thin}
+  #sf-nav .sf-nav-btn{flex:0 0 auto;width:32px;height:32px}
+  #sf-exam .sf-qcol{padding:.9rem .9rem 1.1rem!important}
+  #sf-exam .sf-header{padding:.5rem .9rem;gap:.6rem}
+  #sf-exam-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   /* PAINEL DO PROFESSOR (proposta 9): abas de Provas em três colunas iguais (a 3ª saía cortada); abas de Cursos
      sem quebrar o texto; capas dos cursos em 2 colunas, como no painel do aluno. */
   .adm-subtabs{gap:0;overflow-x:visible}
@@ -5254,25 +5300,27 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
     <div class="panel" id="panel-simfull" style="overflow:hidden;padding:0">
       <div id="sf-setup" style="flex:1;overflow-y:auto;padding:1rem 1.5rem">
         <div class="ph" style="padding:0 0 .35rem"><h1>Simulado</h1></div>
+        <!-- SÓ O BANCO DE QUESTÕES DA PLATAFORMA (01/12/2026). Professor: "vamos retirar esses botões de fonte de IA,
+             provas e misto, porque o simulado agora vai ser só baseado no banco de questões da plataforma. E aí vamos
+             inserir um novo filtro, que é de questões objetivas, discursivas ou ambos." -->
         <div class="gen-box" style="margin-top:.85rem">
           <div class="g3" style="margin-bottom:.65rem">
-            <div class="fld2" style="margin:0"><label>Subespecialidade</label><select id="sf-area"><option value="">Todas</option><option>Diabetes</option><option>Obesidade</option><option>Tireoide</option><option>Adrenal</option><option>Neuroendocrinologia</option><option>Osteometabolismo</option><option>Endocrinologia Pediátrica</option><option value="Endocrinologia Esportiva">Endocrinologia do Esporte</option><option>Endocrinologia Masculina</option><option>Endocrinologia Feminina</option><option>Transgeneridade</option></select></div>
-            <div class="fld2" style="margin:0"><label>Questões</label><select id="sf-qty"><option value="20">20</option><option value="40">40</option><option value="60" selected>60</option><option value="100">100</option></select></div>
-            <div class="fld2" style="margin:0"><label>Tempo</label><select id="sf-time"><option value="60">60 min</option><option value="90">90 min</option><option value="120" selected>120 min</option><option value="180">180 min</option></select></div>
+            <div class="fld2" style="margin:0"><label for="sf-area">Subespecialidade</label><select id="sf-area"><option value="">Todas</option></select></div>
+            <div class="fld2" style="margin:0"><label for="sf-qty">Questões</label><select id="sf-qty"><option value="20">20</option><option value="40">40</option><option value="60" selected>60</option><option value="100">100</option></select></div>
+            <div class="fld2" style="margin:0"><label for="sf-time">Tempo</label><select id="sf-time"><option value="60">60 min</option><option value="90">90 min</option><option value="120" selected>120 min</option><option value="180">180 min</option></select></div>
           </div>
-          <div class="fld2"><label>Fonte</label>
-            <div class="seg seg-comp" role="radiogroup" aria-label="Fonte das questões">
-              <label style="display:flex;align-items:center;gap:.35rem;cursor:pointer;font-size:.77rem;font-weight:400;text-transform:none;letter-spacing:0;color:var(--tx)"><input type="radio" name="sf-fonte" value="ia" checked style="width:auto;accent-color:var(--blue)"> 🤖 IA</label>
-              <label style="display:flex;align-items:center;gap:.35rem;cursor:pointer;font-size:.77rem;font-weight:400;text-transform:none;letter-spacing:0;color:var(--tx)"><input type="radio" name="sf-fonte" value="provas" style="width:auto;accent-color:var(--pur)"> 🏛️ Provas</label>
-              <label style="display:flex;align-items:center;gap:.35rem;cursor:pointer;font-size:.77rem;font-weight:400;text-transform:none;letter-spacing:0;color:var(--tx)"><input type="radio" name="sf-fonte" value="misto" style="width:auto;accent-color:var(--grn)"> 🔀 Misto</label>
+          <div class="fld2"><label>Tipo de questão</label>
+            <div class="seg seg-comp" role="radiogroup" aria-label="Tipo de questão">
+              <label><input type="radio" name="sf-tipo" value="mc" checked> Objetivas</label>
+              <label><input type="radio" name="sf-tipo" value="disc"> Discursivas</label>
+              <label><input type="radio" name="sf-tipo" value="ambas"> Ambas</label>
             </div>
           </div>
-          <div id="sf-prova-filters" style="display:none;background:var(--s2);border:1px solid var(--bd);border-radius:var(--rs);padding:.7rem .85rem;margin-bottom:.65rem">
-            <div class="g2" style="gap:8px">
-              <div class="fld2" style="margin:0"><label>Instituição</label><select id="sf-inst"><option value="">Todas</option></select></div>
-              <div class="fld2" style="margin:0"><label>Ano</label><select id="sf-ano-prova"><option value="">Todos</option></select></div>
-            </div>
+          <div class="sf-filtros" id="sf-prova-filters">
+            <label>Instituição <select id="sf-inst"><option value="">Todas</option></select></label>
+            <label>Ano <select id="sf-ano-prova"><option value="">Todos</option></select></label>
           </div>
+          <div class="sf-disp" id="sf-disp" aria-live="polite"></div>
           <button class="btn btn-primary" id="btn-sf-start">▶ Iniciar simulado</button>
         </div>
         <div id="sf-prev-results"></div>
@@ -5286,15 +5334,16 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
             <button class="btn btn-sm" style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3)" id="btn-sf-submit">Entregar</button>
           </div>
         </div>
-        <div style="display:flex;flex:1;overflow:hidden">
-          <div style="width:195px;border-right:1px solid var(--bd);background:var(--s2);padding:.7rem;overflow-y:auto;flex-shrink:0">
-            <div style="font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--t3);margin-bottom:.5rem">Navegação</div>
+        <div class="sf-corpo" style="display:flex;flex:1;overflow:hidden">
+          <div class="sf-navcol" style="width:195px;border-right:1px solid var(--bd);background:var(--s2);padding:.7rem;overflow-y:auto;flex-shrink:0">
+            <div class="sf-navtit" style="font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--t3);margin-bottom:.5rem">Navegação</div>
             <div style="display:flex;flex-wrap:wrap;gap:4px" id="sf-nav"></div>
           </div>
-          <div style="flex:1;overflow-y:auto;padding:1.1rem 1.5rem">
+          <div class="sf-qcol" style="flex:1;min-width:0;overflow-y:auto;padding:1.1rem 1.5rem">
             <div class="desl-palco"><div id="sf-q-corpo">
             <div style="font-size:.68rem;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.5rem" id="sf-q-counter"></div>
-            <div style="font-size:.86rem;line-height:1.72;color:var(--tx);margin-bottom:.85rem;font-weight:500" id="sf-q-stem"></div>
+            <div style="font-size:.86rem;line-height:1.72;color:var(--tx);margin-bottom:.85rem;font-weight:500;white-space:pre-line;overflow-wrap:break-word" id="sf-q-stem"></div>
+            <div id="sf-q-img"></div>
             <div id="sf-q-opts"></div>
             </div></div>
             <div style="display:flex;gap:.5rem;margin-top:.8rem">
@@ -10553,6 +10602,7 @@ function refreshAfterRemoteState(){
   try{var _rp=document.getElementById('panel-ref');if(_rp&&_rp.classList.contains('on')){var _rb=document.getElementById('ref-body');if(_rb&&DIRETRIZES_PUBLICADO){refPrivadoMode=false;renderDiretrizesInto(_rb);}}}catch(e){}
   try{var _rsp=document.getElementById('panel-resu');if(_rsp&&_rsp.classList.contains('on')){var _rsb=document.getElementById('resu-body');if(_rsb){refPrivadoMode=true;renderDiretrizesInto(_rsb);}}}catch(e){}
   try{if(painelNaTela('mural'))initMural();}catch(e){}
+  try{if(painelNaTela('simfull'))sfSetupAtualiza();}catch(e){} // Simulado: listas e contagem com as questões que chegaram
   try{populateInst('q-inst');}catch(e){}
   try{updateProvaInfo();}catch(e){}
   try{popularTemasFerramentas();}catch(e){} // temas do OSCE/Prescrição: chegaram os Resumos
@@ -14907,27 +14957,9 @@ function markLockedNavItems(){
     if(locked&&!has){var s=document.createElement('span');s.className='sb-lock';s.textContent='🔒';s.style.marginLeft='auto';s.style.opacity='.65';s.style.fontSize='.68rem';b.appendChild(s);}
     else if(!locked&&has){has.remove();}
   });
-  try{applyDegLocks();}catch(e){}
 }
-// Bloqueios visuais da DEGUSTAÇÃO: as fontes IA/Misto do Simulado ficam travadas (só
-// conteúdo pré-salvo/banco é liberado). O "Gerar com IA" de flashcards e de mapas do
-// aluno saiu em 11/11/2026 (pedido do professor), e com ele a trava deles.
-function applyDegLocks(){
-  var deg=isDegustacao()&&!acessosPendentes(); // pendente não tranca nem força a fonte do Simulado
-  ['ia','misto'].forEach(function(v){
-    var r=document.querySelector('input[name="sf-fonte"][value="'+v+'"]');if(!r)return;
-    var lab=r.closest('label');
-    if(deg){r.disabled=true;if(lab){lab.style.opacity='.5';lab.style.cursor='not-allowed';lab.title='Disponível nos pacotes';}}
-    else{r.disabled=false;if(lab){lab.style.opacity='';lab.style.cursor='pointer';lab.title='';}}
-  });
-  if(deg){
-    var checked=document.querySelector('input[name="sf-fonte"]:checked');
-    if(!checked||checked.disabled){
-      var pr=document.querySelector('input[name="sf-fonte"][value="provas"]');
-      if(pr){pr.checked=true;try{pr.dispatchEvent(new Event('change'));}catch(e){}}
-    }
-  }
-}
+// As travas da DEGUSTAÇÃO nas fontes IA/Misto do Simulado (applyDegLocks) saíram em 01/12/2026 com as próprias fontes:
+// o Simulado passou a sortear só do banco de questões, e provasPool() já entrega à degustação a amostra dela.
 function showBancoLock(show){
   var el=document.getElementById('q-banco-lock');
   if(!el){
@@ -15154,7 +15186,7 @@ function goPanel(id){
   if(id==='ref')renderRef();
   if(id==='resu')renderResu();
   if(id==='presc')initPresc();
-  if(id==='simfull'){renderSFPrev();populateInst('sf-inst');}
+  if(id==='simfull'){renderSFPrev();sfSetupAtualiza();}
   if(id==='art')initArtUpload();
   if(id==='perfil')renderPerfil();
   if(id==='support')initSupportForm();
@@ -24552,61 +24584,106 @@ function finishSim(){
   });
 }
 
-// ── SIMULADO CRONOMETRADO ──
+// ── SIMULADO ──
+// SÓ O BANCO DE QUESTÕES DA PLATAFORMA (01/12/2026). Professor: "vamos retirar esses botões de fonte de IA, provas e
+// misto, porque o simulado agora vai ser só baseado no banco de questões da plataforma. E aí vamos inserir um novo
+// filtro, que é de questões objetivas, discursivas ou ambos."
+//  - As questões saem de filterProvas → provasPool(): as MESMAS regras de visibilidade do Banco (amostra da
+//    degustação, cópia ENDODIRECT de questão do TEEM, o que chega a cada plano). A geração por IA (genSFQuestions)
+//    saiu daqui; o api/ai.js e as outras ferramentas de IA seguem como estavam.
+//  - SORTEIO de verdade: o caminho "Provas" antigo pegava pool.slice(0,qty), sempre as mesmas, na mesma ordem.
+//  - Tipo: Objetivas (padrão), Discursivas ou Ambas (metade de cada; o que faltar num tipo vem do outro).
+//  - Discursiva: caixa de texto na prova; no relatório, a resposta do aluno, a esperada (expected/explanation +
+//    expImg, como no Banco) e a autoavaliação: Acertei 1 · Acertei em parte 0,5 · Errei 0. Em branco não pontua.
+//    Objetivas: correção automática. O placar diz o que é automático e o que é autoavaliado.
+// ⚠️ sf_results[].correct CONTINUA INTEIRO: o endodirect_admin_overview do painel do professor faz
+// (r->>'correct')::int, e um "12.5" derrubaria o painel inteiro. A nota com meio ponto vai em `pts`.
 var sfState=null,sfTimer=null;
+var SF_TIPOS={mc:'Objetivas',disc:'Discursivas',ambas:'Objetivas e discursivas'};
+var SF_AUTOAV={certo:1,parcial:0.5,errado:0};
+function sfEhDisc(q){return !!q&&q.type==='disc';}
+function sfPtsTxt(n){return String(Math.round((Number(n)||0)*2)/2).replace('.',',');}
+function sfRespondida(i){var a=sfState&&sfState.answers[i];return a!=null&&String(a).trim()!=='';}
+function sfQtd(n,tipo){return nBR(n)+(n===1?' questão ':' questões ')+(tipo==='disc'?'discursiva':'objetiva')+(n===1?'':'s');}
+function sfTipoEscolhido(){var r=document.querySelector('input[name="sf-tipo"]:checked');var v=r&&r.value;return (v==='disc'||v==='ambas')?v:'mc';}
+function sfFiltros(){
+  var v=function(id){return (document.getElementById(id)||{}).value||'';};
+  return {area:v('sf-area'),inst:v('sf-inst'),ano:v('sf-ano-prova'),tipo:sfTipoEscolhido()};
+}
+// O que cada tipo tem com os filtros. filterProvas: type 'disc' = discursiva; qualquer outro valor = objetiva.
+function sfPools(f){
+  return {mc:f.tipo==='disc'?[]:filterProvas(f.inst,f.ano,f.area,'mc'),disc:f.tipo==='mc'?[]:filterProvas(f.inst,f.ano,f.area,'disc')};
+}
+function sfEmbaralha(lista){
+  var a=lista.slice();
+  for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}
+  return a;
+}
+// "Ambas": objetivas primeiro e discursivas depois, como na prova do TEEM.
+function sfSorteia(pools,qty,tipo){
+  var mc=sfEmbaralha(pools.mc),disc=sfEmbaralha(pools.disc);
+  if(tipo==='mc')return mc.slice(0,qty);
+  if(tipo==='disc')return disc.slice(0,qty);
+  var nd=Math.min(disc.length,Math.floor(qty/2));
+  var nm=Math.min(mc.length,qty-nd);
+  nd=Math.min(disc.length,qty-nm);
+  return mc.slice(0,nm).concat(disc.slice(0,nd));
+}
+function sfMsgVazia(f,est){
+  if(est==='carregando')return 'O banco de questões ainda está carregando. Tente de novo em alguns segundos.';
+  if(est==='erro')return 'Não foi possível carregar o banco de questões. Abra o Banco de questões e toque em "Tentar de novo".';
+  var um=f.tipo==='disc'?' discursiva':(f.tipo==='mc'?' objetiva':''),varias=um?um+'s':'';
+  if(!f.area&&!f.inst&&!f.ano)return 'Ainda não há questões'+varias+' no seu banco de questões.';
+  return 'Nenhuma questão'+um+' com esses filtros. Troque a subespecialidade, a instituição ou o ano.';
+}
+function sfDispAtualiza(){
+  var el=document.getElementById('sf-disp');if(!el)return;
+  var f=sfFiltros(),p=sfPools(f),nm=p.mc.length,nd=p.disc.length,txt,vazio=false;
+  var est=(typeof bancoEstado==='function')?bancoEstado():'';
+  if(!(nm+nd)){txt=sfMsgVazia(f,est);vazio=est!=='carregando';}
+  else if(f.tipo==='ambas'){
+    var tm=nm?nBR(nm)+(nm===1?' objetiva':' objetivas'):'Nenhuma objetiva';
+    var td=nd?nBR(nd)+(nd===1?' discursiva':' discursivas'):'nenhuma discursiva';
+    txt=tm+' e '+td+' com esses filtros. '+(!nd?'O simulado sai só com objetivas.':(!nm?'O simulado sai só com discursivas.':'O simulado divide as questões entre os dois tipos.'));
+  }
+  else txt=sfQtd(f.tipo==='disc'?nd:nm,f.tipo)+' com esses filtros.';
+  el.textContent=txt;el.classList.toggle('vazio',vazio);
+}
+// Ao abrir a tela e quando as questões chegam (refreshAfterRemoteState): listas e contagem do que o aluno tem.
+function sfSetupAtualiza(){
+  try{populateInst('sf-inst');}catch(e){}
+  var inst=(document.getElementById('sf-inst')||{}).value||'';
+  try{populateAno('sf-ano-prova',inst);}catch(e){}
+  try{populateArea('sf-area',inst);}catch(e){}
+  sfDispAtualiza();
+}
 function renderSFPrev(){
   var el=document.getElementById('sf-prev-results');if(!el)return;
   if(!DB.sf_results.length){el.innerHTML='';return;}
-  el.innerHTML='<div class="divider"></div><div class="sec-title" style="margin-bottom:.5rem">Simulados anteriores</div>'+DB.sf_results.slice().reverse().slice(0,5).map(function(r){return'<div class="adm-row"><div class="adm-row-info"><div class="adm-row-title">'+r.correct+'/'+r.total+' acertos ('+Math.round(r.correct/r.total*100)+'%)</div><div class="adm-row-sub">'+esc(r.area||'Todas')+' • '+new Date(r.at).toLocaleDateString('pt-BR')+'</div></div><span class="tag '+(r.correct/r.total>=0.7?'tag-grn':'tag-gold')+'">'+Math.round(r.correct/r.total*100)+'%</span></div>';}).join('');
+  el.innerHTML='<div class="divider"></div><div class="sec-title" style="margin-bottom:.5rem">Simulados anteriores</div>'+DB.sf_results.slice().reverse().slice(0,5).map(function(r){
+    var total=Number(r.total)||0,temPts=typeof r.pts==='number',pts=temPts?r.pts:(Number(r.correct)||0);
+    var pct=total?Math.round(pts/total*100):0;
+    var sub=esc(r.area||'Todas')+(SF_TIPOS[r.tipo]?' • '+SF_TIPOS[r.tipo]:'')+' • '+new Date(r.at).toLocaleDateString('pt-BR');
+    if(r.disc&&r.disc.pend>0)sub+=' • <span style="color:var(--gold-tx)">'+r.disc.pend+(r.disc.pend===1?' discursiva sem autoavaliação':' discursivas sem autoavaliação')+'</span>';
+    return'<div class="adm-row"><div class="adm-row-info"><div class="adm-row-title">'+sfPtsTxt(pts)+'/'+total+(temPts?' pontos':' acertos')+' ('+pct+'%)</div><div class="adm-row-sub">'+sub+'</div></div><span class="tag '+(pct>=70?'tag-grn':'tag-gold')+'">'+pct+'%</span></div>';
+  }).join('');
 }
 function startSimFull(){
-  if(!consumeTrial('simfull'))return;
-  var area=document.getElementById('sf-area').value;
-  var qty=parseInt(document.getElementById('sf-qty').value)||60;
-  var time=parseInt(document.getElementById('sf-time').value)||120;
-  var fonte=(document.querySelector('input[name="sf-fonte"]:checked')||{}).value||'ia';
-  var btn=document.getElementById('btn-sf-start');
-  if(fonte==='provas'||fonte==='misto'){
-    var inst=(document.getElementById('sf-inst')||{}).value||'';
-    var ano=(document.getElementById('sf-ano-prova')||{}).value||'';
-    var pool=filterProvas(inst,ano,area);
-    if(fonte==='provas'){
-      if(!pool.length){notify('Sem questões de provas com esses filtros.','err');return;}
-      var qs=pool.slice(0,qty);
-      launchSF(qs,time,area);return;
-    }
-    // misto: metade provas, metade IA
-    var half=Math.min(pool.length,Math.floor(qty/2));
-    var provasPart=pool.slice(0,half);
-    var need=qty-half;
-    btn.disabled=true;btn.innerHTML=ldHTML();
-    genSFQuestions(area,need).then(function(iaqs){
-      launchSF(provasPart.concat(iaqs),time,area);
-    }).catch(function(e){notify('Erro: '+e.message,'err');}).then(function(){btn.disabled=false;btn.innerHTML='▶ Iniciar simulado';});
-    return;
+  var f=sfFiltros();
+  var qty=parseInt(document.getElementById('sf-qty').value,10)||60;
+  var time=parseInt(document.getElementById('sf-time').value,10)||120;
+  var pools=sfPools(f);
+  if(!(pools.mc.length+pools.disc.length)){
+    notify(sfMsgVazia(f,(typeof bancoEstado==='function')?bancoEstado():''),'err');
+    sfDispAtualiza();return;
   }
-  btn.disabled=true;btn.innerHTML=ldHTML();
-  genSFQuestions(area,qty).then(function(qs){
-    launchSF(qs,time,area);
-  }).catch(function(e){notify('Erro: '+e.message,'err');}).then(function(){btn.disabled=false;btn.innerHTML='▶ Iniciar simulado';});
+  if(!consumeTrial('simfull'))return; // a cota da degustação só é gasta quando o simulado de fato começa
+  var qs=sfSorteia(pools,qty,f.tipo);
+  if(qs.length<qty)notify('Com esses filtros só há '+(f.tipo==='ambas'?nBR(qs.length)+(qs.length===1?' questão':' questões'):sfQtd(qs.length,f.tipo))+': o simulado terá '+qs.length+', e não '+qty+'.','info');
+  launchSF(qs,time,f.area,f.tipo);
 }
-function genSFQuestions(area,qty){
-  // gera em lotes de até 10 para caber no limite de tokens
-  var batches=[],remaining=qty;
-  while(remaining>0){batches.push(Math.min(10,remaining));remaining-=10;}
-  var all=[];
-  return batches.reduce(function(prom,n){
-    return prom.then(function(){
-      return callAI(groundSys('Examinador de endocrinologia BR. JSON APENAS: {"questions":[{"stem":"vinheta","options":{"A":"","B":"","C":"","D":""},"answer":"A","explanation":"","area":"')+(area||'Endocrinologia')+'","dificuldade":"intermediario"}]}','Gere '+n+' questões de '+(area||'endocrinologia geral')+', variadas.',2600)
-      .then(function(raw){var d=parseJ(raw);if(d&&d.questions)all=all.concat(d.questions);});
-    });
-  },Promise.resolve()).then(function(){
-    if(!all.length)throw new Error('Não foi possível gerar questões.');
-    return all.slice(0,qty);
-  });
-}
-function launchSF(qs,time,area){
-  sfState={qs:qs,answers:{},flags:{},idx:0,total:qs.length,area:area,timeLeft:time*60,startedAt:Date.now()};
+function launchSF(qs,time,area,tipo){
+  sfState={qs:qs,answers:{},flags:{},autoav:{},idx:0,total:qs.length,area:area,tipo:tipo||'mc',timeLeft:time*60,startedAt:Date.now()};
   document.getElementById('sf-setup').style.display='none';
   document.getElementById('sf-report').style.display='none';
   document.getElementById('sf-exam').style.display='flex';
@@ -24615,17 +24692,40 @@ function launchSF(qs,time,area){
 }
 function buildSFNav(){
   var nav=document.getElementById('sf-nav');
-  nav.innerHTML=sfState.qs.map(function(q,i){return'<button class="sf-nav-btn'+(sfState.answers[i]?' ans':'')+(sfState.flags[i]?' flag':'')+(i===sfState.idx?'" style="outline:2px solid #fff;outline-offset:1px':'')+'" data-sfnav="'+i+'">'+(i+1)+'</button>';}).join('');
+  nav.innerHTML=sfState.qs.map(function(q,i){return'<button class="sf-nav-btn'+(sfRespondida(i)?' ans':'')+(sfState.flags[i]?' flag':'')+(i===sfState.idx?'" style="outline:2px solid #fff;outline-offset:1px':'')+'" data-sfnav="'+i+'"'+(sfEhDisc(q)?' title="Discursiva"':'')+'>'+(i+1)+'</button>';}).join('');
+  // No celular a navegação é uma faixa que rola de lado: o número da questão aberta fica à vista.
+  var cur=nav.querySelector&&nav.querySelector('[data-sfnav="'+sfState.idx+'"]');
+  if(cur&&nav.scrollWidth>nav.clientWidth+1)nav.scrollLeft=Math.max(0,cur.offsetLeft-nav.offsetLeft-nav.clientWidth/2+cur.offsetWidth/2);
 }
+function sfContaRespondidas(){var n=0;for(var i=0;i<sfState.total;i++)if(sfRespondida(i))n++;setText('sf-answered',n+'/'+sfState.total);}
 function sfPegaCorpo(){return document.getElementById('sf-q-corpo');}
 function renderSFQuestion(){
   var q=sfState.qs[sfState.idx];if(!q)return;
-  setText('sf-q-counter','Questão '+(sfState.idx+1)+' de '+sfState.total);
+  var disc=sfEhDisc(q),idx=sfState.idx;
+  setText('sf-q-counter','Questão '+(idx+1)+' de '+sfState.total+(disc?' · Discursiva':''));
   setText('sf-q-stem',q.stem);
-  var sel=sfState.answers[sfState.idx];
-  document.getElementById('sf-q-opts').innerHTML=Object.keys(q.options||{}).map(function(k){return'<button class="sim-opt'+(sel===k?' sel':'')+'" data-sfopt="'+k+'"><span style="font-weight:700">'+k+'</span>'+esc(q.options[k])+'</button>';}).join('');
-  setText('sf-answered',Object.keys(sfState.answers).length+'/'+sfState.total);
+  var im=document.getElementById('sf-q-img');
+  if(im)im.innerHTML=q.img?'<img src="'+esc(q.img)+'" alt="Figura da questão" style="max-width:100%;display:block;border-radius:8px;margin:-.2rem 0 .85rem;border:1px solid var(--bd)">'
+    +(q.imgRef?'<div style="font-size:.66rem;color:var(--t3);line-height:1.4;margin:-.5rem 0 .8rem;font-style:italic">'+esc(igShortRef(q.imgRef))+'</div>':''):'';
+  var box=document.getElementById('sf-q-opts');
+  if(disc){
+    box.innerHTML='<div class="fld2" style="margin:0"><label for="sf-disc">Sua resposta</label><textarea id="sf-disc" class="sf-disc" rows="8" placeholder="Escreva sua resposta…"></textarea></div><div class="sf-disc-dica">Discursiva: ao entregar, você compara a sua resposta com a esperada e faz a autoavaliação.</div>';
+    var ta=document.getElementById('sf-disc');
+    ta.value=sfState.answers[idx]||'';
+    ta.addEventListener('input',function(){sfDiscDigita(idx,ta.value);});
+  }else{
+    var sel=sfState.answers[idx];
+    box.innerHTML=Object.keys(q.options||{}).map(function(k){return'<button class="sim-opt'+(sel===k?' sel':'')+'" data-sfopt="'+k+'"><span style="font-weight:700">'+k+'</span>'+esc(q.options[k])+'</button>';}).join('');
+  }
+  sfContaRespondidas();
   buildSFNav();
+}
+// A resposta discursiva fica no estado a cada tecla (como a letra da objetiva), sem redesenhar a questão.
+function sfDiscDigita(i,txt){
+  if(!sfState||sfState.entregue)return;
+  if(String(txt||'').trim())sfState.answers[i]=String(txt);else delete sfState.answers[i];
+  sfContaRespondidas();
+  var b=document.querySelector('#sf-nav [data-sfnav="'+i+'"]');if(b)b.classList.toggle('ans',sfRespondida(i));
 }
 function sfSelectOpt(k){
   sfState.answers[sfState.idx]=k;
@@ -24636,7 +24736,7 @@ function startSFTimer(){
   var upd=function(){
     var m=Math.floor(sfState.timeLeft/60),s=sfState.timeLeft%60;
     var el=document.getElementById('sf-timer');
-    el.textContent=('0'+m).slice(-2)+':'+('0'+s).slice(-2);
+    el.textContent=(m<10?'0'+m:String(m))+':'+('0'+s).slice(-2); // 120 min aparecia "20:00"
     el.className='sf-timer'+(sfState.timeLeft<60?' crit':sfState.timeLeft<300?' warn':'');
     if(sfState.timeLeft<=0){clearInterval(sfTimer);submitSF();return;}
     sfState.timeLeft--;
@@ -24646,8 +24746,9 @@ function startSFTimer(){
 // "VOCÊ FOI MELHOR QUE X% DOS ALUNOS" (27/11/2026). Professor, da lista de sugestões: "Faz a 1, 5,
 // 6 e 10" (a 6). A RPC compara a nota deste simulado com o aproveitamento geral em questões de cada
 // outro aluno (anônimo; só a porcentagem volta; com menos de 15 alunos, nada). Simulado de menos de
-// 10 questões não compara: a nota oscila demais para dizer algo.
-function simuladoComparar(pct,total){
+// 10 questões não compara: a nota oscila demais para dizer algo. Desde 01/12/2026 a nota comparada é a
+// das OBJETIVAS (a correção automática): a discursiva é autoavaliada e não entra.
+function simuladoComparar(pct,total,soObjetivas){
   var el=document.getElementById('sf-comparar');if(!el)return;
   if(!(total>=10)||!currentUser)return;
   var client=getSupabaseClient();if(!client)return;
@@ -24658,53 +24759,157 @@ function simuladoComparar(pct,total){
       el.innerHTML=x>0
         ?'📊 Você foi melhor que <b>'+x+'%</b> dos alunos'
         :'📊 Abaixo do aproveitamento dos demais alunos desta vez: os erros abaixo são o melhor guia de estudo.';
-      el.innerHTML+='<span>Comparação anônima com o aproveitamento de cada aluno da plataforma em questões.</span>';
+      el.innerHTML+='<span>Comparação anônima com o aproveitamento de cada aluno da plataforma em questões'+(soObjetivas?' (só as objetivas deste simulado)':'')+'.</span>';
       el.hidden=false;
     },function(){});
   }catch(e){}
 }
+// Placar, refeito a cada autoavaliação. Objetiva: automática (a anulada pela banca é creditada a todos, como
+// sempre foi). Discursiva: pela autoavaliação; em branco vale 0; respondida e ainda sem avaliação vale 0 e é "pendente".
+function sfPlacar(){
+  var r={pts:0,obj:{c:0,t:0},disc:{pts:0,t:0,pend:0},byArea:{},byTema:{}};
+  sfState.qs.forEach(function(q,i){
+    var a=q.area||'Geral',p;
+    if(sfEhDisc(q)){
+      r.disc.t++;
+      var av=sfState.autoav[i];
+      if(!sfRespondida(i))p=0;
+      else if(SF_AUTOAV.hasOwnProperty(av))p=SF_AUTOAV[av];
+      else{p=0;r.disc.pend++;}
+      r.disc.pts+=p;
+    }else{
+      p=(!q.answer||sfState.answers[i]===q.answer)?1:0;
+      r.obj.t++;r.obj.c+=p;
+    }
+    r.pts+=p;
+    if(!r.byArea[a])r.byArea[a]={c:0,t:0};
+    r.byArea[a].t++;r.byArea[a].c+=p;
+    var tk=sfState.temas&&sfState.temas[i];
+    if(tk){if(!r.byTema[tk])r.byTema[tk]={c:0,t:0};r.byTema[tk].t++;r.byTema[tk].c+=p;}
+  });
+  return r;
+}
+function sfRegistro(pl){
+  var r={correct:Math.floor(pl.pts),total:sfState.total,area:sfState.area,tipo:sfState.tipo,at:sfState.at};
+  if(pl.disc.t){r.pts=pl.pts;r.obj={c:pl.obj.c,t:pl.obj.t};r.disc={pts:pl.disc.pts,t:pl.disc.t,pend:pl.disc.pend};}
+  return r;
+}
+function sfPlacarHTML(pl){
+  var pct=sfState.total?Math.round(pl.pts/sfState.total*100):0;
+  var h='<div style="font-size:2.2rem">'+(pct>=70?'🎉':'📚')+'</div><div style="font-size:1.4rem;font-weight:700;margin:.3rem 0">'+sfPtsTxt(pl.pts)+'/'+sfState.total+' ('+pct+'%)</div><div style="font-size:.78rem;color:var(--t2)">Tempo usado: '+Math.round((sfState.at-sfState.startedAt)/60000)+' min</div>';
+  if(!pl.disc.t)return h;
+  h+='<div class="sf-placar-linhas">'
+    +(pl.obj.t?'<div><span>Objetivas · correção automática</span><b>'+pl.obj.c+'/'+pl.obj.t+'</b></div>':'')
+    +'<div><span>Discursivas · sua autoavaliação</span><b>'+sfPtsTxt(pl.disc.pts)+'/'+pl.disc.t+'</b></div></div>';
+  h+=pl.disc.pend
+    ?'<div class="sf-pend">✍️ '+(pl.disc.pend===1?'1 discursiva espera':pl.disc.pend+' discursivas esperam')+' a sua autoavaliação na revisão abaixo; até lá, '+(pl.disc.pend===1?'conta':'contam')+' zero.</div>'
+    :'';
+  h+='<div class="sf-placar-nota">Discursiva: Acertei = 1 ponto · Acertei em parte = 0,5 · Errei ou em branco = 0.</div>';
+  return h;
+}
+function sfBarrasHTML(titulo,mapa,chaves){
+  return '<div class="card" style="margin-bottom:.85rem"><div class="card-head"><span class="card-title">'+titulo+'</span></div>'+chaves.map(function(a){var d=mapa[a];var p=Math.round(d.c/d.t*100);var col=p>=70?'var(--grn)':p>=50?'var(--gold)':'var(--red)';return'<div class="rep-area-row"><div class="rep-area-name">'+esc(a)+'</div><div class="rep-area-track"><div class="rep-area-fill" style="width:'+p+'%;background:'+col+'"></div></div><div class="rep-area-pct">'+sfPtsTxt(d.c)+'/'+d.t+'</div></div>';}).join('')+'</div>';
+}
+function sfAreasHTML(pl){
+  var h=sfBarrasHTML('Desempenho por área',pl.byArea,Object.keys(pl.byArea));
+  var temaKeys=Object.keys(pl.byTema);
+  if(temaKeys.length>1){
+    temaKeys.sort(function(a,b){return (pl.byTema[a].c/pl.byTema[a].t)-(pl.byTema[b].c/pl.byTema[b].t);});
+    h+=sfBarrasHTML('Desempenho por tema (foque os mais fracos)',pl.byTema,temaKeys);
+  }
+  return h;
+}
+function sfDiscTagHTML(i){
+  var av=sfState.autoav[i],cls,txt;
+  if(!sfRespondida(i)){cls='tag-red';txt=' ✗';}
+  else if(av==='certo'){cls='tag-grn';txt=' ✓';}
+  else if(av==='parcial'){cls='tag-gold';txt=' ½';}
+  else if(av==='errado'){cls='tag-red';txt=' ✗';}
+  else{cls='tag-pur';txt=' ✍';}
+  return '<span class="tag '+cls+'" id="sf-rev-tag-'+i+'">'+(i+1)+txt+'</span>';
+}
+function sfAutoavBtsHTML(i){
+  var av=sfState.autoav[i];
+  return [['certo','✓ Acertei'],['parcial','½ Acertei em parte'],['errado','✗ Errei']].map(function(o){
+    return '<button type="button" class="sf-autoav-bt '+o[0]+'" data-sf-autoav="'+i+'" data-av="'+o[0]+'" aria-pressed="'+(av===o[0])+'">'+o[1]+'</button>';
+  }).join('');
+}
+function sfDiscCardHTML(q,i){
+  var branco=!sfRespondida(i);
+  var img=q.img?'<img src="'+esc(q.img)+'" alt="Figura da questão" style="max-width:100%;max-height:260px;width:auto;display:block;border-radius:8px;margin:.1rem 0 .4rem;border:1px solid var(--bd)">':''; // menor que na prova: a resposta e a esperada ficam à vista
+  var expImg=q.expImg?'<img src="'+esc(q.expImg)+'" alt="Figura da resposta esperada">':'';
+  var aval=branco
+    ?'<div class="sf-autoav-nota">Em branco: não pontua.</div>'
+    :'<div class="sf-autoav" role="group" aria-label="Autoavaliação da questão '+(i+1)+'"><div class="sf-autoav-tit">Compare com a resposta esperada e avalie a sua:</div><div class="sf-autoav-bts">'+sfAutoavBtsHTML(i)+'</div></div>';
+  return '<div class="card" style="margin-bottom:.5rem"><div style="display:flex;gap:.5rem;align-items:flex-start">'+sfDiscTagHTML(i)+'<div style="flex:1;min-width:0">'
+    +'<div class="sf-rev-tipo">Discursiva · autoavaliação</div>'
+    +'<div style="font-size:.79rem;line-height:1.6;margin-bottom:.4rem;white-space:pre-line;overflow-wrap:break-word">'+esc(q.stem)+'</div>'+img
+    +'<div class="sf-bloco aluno"><b>Sua resposta</b>'+(branco?'<i>(em branco)</i>':esc(sfState.answers[i]))+'</div>'
+    +'<div class="sf-bloco esperada"><b>Resposta esperada</b>'+esc(q.expected||q.explanation||'')+expImg+'</div>'
+    +aval+'<div class="sf-revisa" data-sf-revisa-disc="'+i+'"></div></div></div></div>';
+}
+// "📖 Revisar no Resumo" da discursiva: em branco, "Errei" ou "Acertei em parte".
+function sfDiscRevisa(i){
+  var el=document.querySelector('#sf-report-content [data-sf-revisa-disc="'+i+'"]');if(!el||!sfState)return;
+  var av=sfState.autoav[i];
+  el.innerHTML=(!sfRespondida(i)||av==='errado'||av==='parcial')?revisaBotaoHTML('sfd:'+i,sfState.qs[i]):'';
+}
+function sfAutoav(i,av){
+  if(!sfState||!sfState.entregue||!SF_AUTOAV.hasOwnProperty(av))return;
+  if(!sfEhDisc(sfState.qs[i])||!sfRespondida(i))return;
+  sfState.autoav[i]=av;
+  var pl=sfPlacar();
+  // O simulado já está em "Simulados anteriores": a nota de lá acompanha a autoavaliação.
+  var reg=(DB.sf_results||[]).filter(function(r){return r&&r.at===sfState.at;})[0];
+  if(reg){var novo=sfRegistro(pl);Object.keys(novo).forEach(function(k){reg[k]=novo[k];});persist();}
+  var tag=document.getElementById('sf-rev-tag-'+i);if(tag)tag.outerHTML=sfDiscTagHTML(i);
+  document.querySelectorAll('#sf-report-content [data-sf-autoav="'+i+'"]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-av')===av));});
+  var pc=document.getElementById('sf-placar');if(pc)pc.innerHTML=sfPlacarHTML(pl);
+  var ar=document.getElementById('sf-areas');if(ar)ar.innerHTML=sfAreasHTML(pl);
+  sfDiscRevisa(i);
+}
 function submitSF(){
   if(sfTimer)clearInterval(sfTimer);
-  var correct=0,byArea={},byTema={};
-  sfState.qs.forEach(function(q,i){
-    var anulada=!q.answer; // anulada pela banca: creditada a todos, fora do perf
-    var ok=anulada||(sfState.answers[i]===q.answer);
-    if(ok)correct++;
-    var a=q.area||'Geral';
-    if(!byArea[a])byArea[a]={c:0,t:0};
-    byArea[a].t++;if(ok)byArea[a].c++;
-    if(!anulada){var tm=q.tema||(typeof classifyTema==='function'?classifyTema(((q.stem||'')+' '+(q.explanation||'')),a):'Geral')||'Geral';var tk=a+' › '+tm;if(!byTema[tk])byTema[tk]={c:0,t:0};byTema[tk].t++;if(ok)byTema[tk].c++;}
-    if(!anulada&&q.area){if(!DB.perf[q.area])DB.perf[q.area]={correct:0,total:0};DB.perf[q.area].total++;if(ok)DB.perf[q.area].correct++;}
-    if(!anulada&&sfState.answers[i]!=null){try{studyEvent(q,ok);}catch(e){}} // alimenta perfTema/atividade/caderno de erros (só respondidas)
+  if(!sfState||sfState.entregue)return;
+  sfState.entregue=true;sfState.at=Date.now();
+  var errouObj=false;
+  sfState.temas=sfState.qs.map(function(q,i){
+    var a=q.area||'Geral',disc=sfEhDisc(q);
+    if(!disc&&!q.answer)return ''; // anulada pela banca: creditada a todos, fora do perf e dos temas
+    if(!disc){
+      var ok=sfState.answers[i]===q.answer;
+      if(q.area){if(!DB.perf[q.area])DB.perf[q.area]={correct:0,total:0};DB.perf[q.area].total++;if(ok)DB.perf[q.area].correct++;}
+      if(sfState.answers[i]!=null){if(!ok)errouObj=true;try{studyEvent(q,ok);}catch(e){}} // perfTema/atividade/caderno de erros (só respondidas)
+    }
+    // Discursiva fica fora do aproveitamento (perf) e do caderno de erros, como no Banco; entra no placar e nos temas.
+    var tm=q.tema||(typeof classifyTema==='function'?classifyTema(((q.stem||'')+' '+(q.explanation||q.expected||'')),a):'Geral')||'Geral';
+    return a+' › '+tm;
   });
-  DB.sf_results.push({correct:correct,total:sfState.total,area:sfState.area,at:Date.now()});
+  var pl=sfPlacar();
+  DB.sf_results.push(sfRegistro(pl));
   persist();
   document.getElementById('sf-exam').style.display='none';
   document.getElementById('sf-report').style.display='block';
-  var pct=Math.round(correct/sfState.total*100);
-  var html='<div class="card" style="text-align:center;margin-bottom:.85rem"><div style="font-size:2.2rem">'+(pct>=70?'🎉':'📚')+'</div><div style="font-size:1.4rem;font-weight:700;margin:.3rem 0">'+correct+'/'+sfState.total+' ('+pct+'%)</div><div style="font-size:.78rem;color:var(--t2)">Tempo usado: '+Math.round((Date.now()-sfState.startedAt)/60000)+' min</div><div id="sf-comparar" class="sf-comparar" hidden></div></div>';
-  html+='<div class="card" style="margin-bottom:.85rem"><div class="card-head"><span class="card-title">Desempenho por área</span></div>'+Object.keys(byArea).map(function(a){var d=byArea[a];var p=Math.round(d.c/d.t*100);var col=p>=70?'var(--grn)':p>=50?'var(--gold)':'var(--red)';return'<div class="rep-area-row"><div class="rep-area-name">'+esc(a)+'</div><div class="rep-area-track"><div class="rep-area-fill" style="width:'+p+'%;background:'+col+'"></div></div><div class="rep-area-pct">'+d.c+'/'+d.t+'</div></div>';}).join('')+'</div>';
-  var temaKeys=Object.keys(byTema);
-  if(temaKeys.length>1){
-    temaKeys.sort(function(a,b){return (byTema[a].c/byTema[a].t)-(byTema[b].c/byTema[b].t);});
-    html+='<div class="card" style="margin-bottom:.85rem"><div class="card-head"><span class="card-title">Desempenho por tema (foque os mais fracos)</span></div>'+temaKeys.map(function(a){var d=byTema[a];var p=Math.round(d.c/d.t*100);var col=p>=70?'var(--grn)':p>=50?'var(--gold)':'var(--red)';return'<div class="rep-area-row"><div class="rep-area-name">'+esc(a)+'</div><div class="rep-area-track"><div class="rep-area-fill" style="width:'+p+'%;background:'+col+'"></div></div><div class="rep-area-pct">'+d.c+'/'+d.t+'</div></div>';}).join('')+'</div>';
-  }
-  if(sfState.total-correct>0)html+='<div class="card" style="margin-bottom:.85rem;display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap"><span style="font-size:.78rem;color:var(--t2)">📕 As questões que você errou entraram no seu <b>Caderno de erros</b> para revisão espaçada.</span><button class="btn btn-primary btn-sm" id="sf-go-erros">Revisar erros →</button></div>';
+  var html='<div class="card" style="text-align:center;margin-bottom:.85rem"><div id="sf-placar">'+sfPlacarHTML(pl)+'</div><div id="sf-comparar" class="sf-comparar" hidden></div></div>';
+  html+='<div id="sf-areas">'+sfAreasHTML(pl)+'</div>';
+  if(errouObj)html+='<div class="card" style="margin-bottom:.85rem;display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap"><span style="font-size:.78rem;color:var(--t2)">📕 As questões que você errou entraram no seu <b>Caderno de erros</b> para revisão espaçada.</span><button class="btn btn-primary btn-sm" id="sf-go-erros">Revisar erros →</button></div>';
   html+='<div class="sec-title" style="margin-bottom:.5rem">Revisão das questões</div>';
   html+=sfState.qs.map(function(q,i){
+    if(sfEhDisc(q))return sfDiscCardHTML(q,i);
     var ua=sfState.answers[i];var anulada=!q.answer;var ok=anulada||(ua===q.answer);
     var gabHtml=anulada?'<strong style="color:#fbbf24">Anulada (sem gabarito)</strong>':'Gabarito: <strong>'+esc(q.answer)+'</strong>';
     var expImg=q.expImg?'<img src="'+esc(q.expImg)+'" alt="Figura do comentário" style="max-width:100%;display:block;border-radius:8px;margin-top:.4rem;border:1px solid var(--bd)">':'';
-    return'<div class="card" style="margin-bottom:.5rem"><div style="display:flex;gap:.5rem;align-items:flex-start"><span class="tag '+(anulada?'tag-gold':(ok?'tag-grn':'tag-red'))+'">'+(i+1)+(anulada?' ⚠':(ok?' ✓':' ✗'))+'</span><div style="flex:1"><div style="font-size:.79rem;line-height:1.6;margin-bottom:.4rem">'+esc(q.stem)+'</div><div style="font-size:.74rem;color:var(--t2)">Sua resposta: <strong>'+(ua||'—')+'</strong> • '+gabHtml+'</div>'+(q.explanation?'<div style="font-size:.73rem;color:var(--t2);margin-top:.3rem;background:var(--s2);padding:.4rem .6rem;border-radius:var(--rs)">'+esc(q.explanation)+expImg+'</div>':expImg)+(!ok?'<div class="sf-revisa" data-sf-revisa="'+i+'"></div>':'')+'</div></div></div>';
+    return'<div class="card" style="margin-bottom:.5rem"><div style="display:flex;gap:.5rem;align-items:flex-start"><span class="tag '+(anulada?'tag-gold':(ok?'tag-grn':'tag-red'))+'">'+(i+1)+(anulada?' ⚠':(ok?' ✓':' ✗'))+'</span><div style="flex:1;min-width:0"><div style="font-size:.79rem;line-height:1.6;margin-bottom:.4rem;white-space:pre-line;overflow-wrap:break-word">'+esc(q.stem)+'</div><div style="font-size:.74rem;color:var(--t2)">Sua resposta: <strong>'+(ua||'—')+'</strong> • '+gabHtml+'</div>'+(q.explanation?'<div style="font-size:.73rem;color:var(--t2);margin-top:.3rem;background:var(--s2);padding:.4rem .6rem;border-radius:var(--rs);white-space:pre-line">'+esc(q.explanation)+expImg+'</div>':expImg)+(!ok?'<div class="sf-revisa" data-sf-revisa="'+i+'"></div>':'')+'</div></div></div>';
   }).join('');
   document.getElementById('sf-report-content').innerHTML=fbPontualHTML()+html;
   fbPontualLigar();
-  simuladoComparar(pct,sfState.total);
+  simuladoComparar(pl.obj.t?Math.round(pl.obj.c/pl.obj.t*100):0,pl.obj.t,pl.disc.t>0);
   var sfQs=sfState.qs;
   setTimeout(function(){
     document.querySelectorAll('#sf-report-content [data-sf-revisa]').forEach(function(el){
       var i=+el.getAttribute('data-sf-revisa');el.innerHTML=revisaBotaoHTML('sf:'+i,sfQs[i]);
     });
+    document.querySelectorAll('#sf-report-content [data-sf-revisa-disc]').forEach(function(el){sfDiscRevisa(+el.getAttribute('data-sf-revisa-disc'));});
   },0);
   var ge=document.getElementById('sf-go-erros');if(ge)ge.addEventListener('click',function(){goPanel('erros');});
   refreshDash();
@@ -32038,6 +32243,7 @@ document.addEventListener('click',function(e){
   if(c('#btn-sim-submit-open')){submitSimOpen();return;}
   // simfull
   var sfo=c('[data-sfopt]');if(sfo){sfSelectOpt(sfo.dataset.sfopt);return;}
+  var sfav=c('[data-sf-autoav]');if(sfav){sfAutoav(parseInt(sfav.getAttribute('data-sf-autoav'),10),sfav.getAttribute('data-av'));return;}
   var sfn=c('[data-sfnav]');if(sfn){var _ni=parseInt(sfn.dataset.sfnav,10);deslizar(sfPegaCorpo,_ni>sfState.idx?1:(_ni<sfState.idx?-1:0),function(){sfState.idx=_ni;renderSFQuestion();});return;}
   // notas
   if(c('[data-note-grifos]')){grifosNotasAbre();return;}
@@ -34986,16 +35192,10 @@ document.addEventListener('DOMContentLoaded',function(){
 
   // SIMULADO
   document.getElementById('btn-sf-start').addEventListener('click',startSimFull);
-  document.querySelectorAll('input[name="sf-fonte"]').forEach(function(r){r.addEventListener('change',function(){
-    if((r.value==='provas'||r.value==='misto')&&!canAccessBanco()){
-      var ia=document.querySelector('input[name="sf-fonte"][value="ia"]');if(ia)ia.checked=true;
-      document.getElementById('sf-prova-filters').style.display='none';
-      notify('O banco de provas é liberado em qualquer pacote (Standard ou Gold) ou no EndoTEEM. Usando fonte IA.','err');
-      return;
-    }
-    document.getElementById('sf-prova-filters').style.display=(r.value==='provas'||r.value==='misto')?'block':'none';if(r.value!=='ia')populateInst('sf-inst');
-  });});
-  var sfInst=document.getElementById('sf-inst');if(sfInst)sfInst.addEventListener('change',function(){populateAno('sf-ano-prova',sfInst.value);});
+  // Tipo de questão, Instituição, Ano e Subespecialidade: a contagem do que há acompanha a escolha.
+  document.querySelectorAll('input[name="sf-tipo"]').forEach(function(r){r.addEventListener('change',sfDispAtualiza);});
+  var sfInst=document.getElementById('sf-inst');if(sfInst)sfInst.addEventListener('change',function(){populateAno('sf-ano-prova',sfInst.value);try{populateArea('sf-area',sfInst.value);}catch(e){}sfDispAtualiza();});
+  ['sf-ano-prova','sf-area'].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener('change',sfDispAtualiza);});
   document.getElementById('btn-sf-prev').addEventListener('click',function(){if(sfState.idx>0)deslizar(sfPegaCorpo,-1,function(){sfState.idx--;renderSFQuestion();});});
   document.getElementById('btn-sf-next').addEventListener('click',function(){if(sfState.idx<sfState.total-1)deslizar(sfPegaCorpo,1,function(){sfState.idx++;renderSFQuestion();});});
   document.getElementById('btn-sf-flag').addEventListener('click',function(){sfState.flags[sfState.idx]=!sfState.flags[sfState.idx];buildSFNav();});

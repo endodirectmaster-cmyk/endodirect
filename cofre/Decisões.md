@@ -52,6 +52,27 @@ Log de decisões de produto e técnicas (mais recentes no topo).
   paginação 10/30/50 mantida. "Todos os cards" virou o filtro Todos + "Revisar estes N" (sessão com a lista
   filtrada). "Resetar" foi para o menu ⋯ com confirmação (o reset é o mesmo de antes). De carona: `fcCatColor` sem
   acento ("Endocrinologia Pediátrica" e "Lípides" saíam cinza também nos Flashcards).
+- **🧪 SIMULADO SÓ DO BANCO DE QUESTÕES, COM OBJETIVAS, DISCURSIVAS OU AMBAS (2026-12-01, v559; branch `simulado-banco`,
+  prévia aguardando o OK do professor).** Professor: *"vamos retirar esses botões de fonte de IA, provas e misto, porque o
+  simulado agora vai ser só baseado no banco de questões da plataforma. E aí vamos inserir um novo filtro, que é de
+  questões objetivas, discursivas ou ambos."* Saíram o grupo "Fonte", o `genSFQuestions` (IA) e a trava da degustação
+  nessas fontes (`applyDegLocks`); `api/ai.js` e as outras ferramentas de IA ficaram como estavam. O simulado sorteia
+  (Fisher-Yates) de `filterProvas` → `provasPool()`, as mesmas regras do Banco (amostra da degustação, cópia ENDODIRECT
+  de questão do TEEM, TEEM só com o EndoTEEM); antes, "Provas" pegava `pool.slice(0,qty)`, sempre as mesmas. Filtro
+  **Tipo de questão** (Objetivas padrão / Discursivas / Ambas = metade de cada, objetivas primeiro; o que faltar num tipo
+  vem do outro); Instituição e Ano sempre visíveis numa linha discreta; Subespecialidade sai das questões do aluno
+  (`populateArea`, como no Banco); uma linha conta o que há com os filtros. Menos questões que o pedido: aviso e usa o que
+  há; nenhuma: mensagem clara, sem gastar a cota da degustação. **Discursiva:** caixa de texto na prova (fica em
+  `sfState.answers`, marca na navegação); no relatório, a resposta do aluno, a esperada (`expected`/`explanation` +
+  `expImg`) e a autoavaliação *Acertei* (1) / *Acertei em parte* (0,5) / *Errei* (0); em branco não pontua; o placar
+  separa "Objetivas · correção automática" de "Discursivas · sua autoavaliação" e avisa as pendentes. Discursiva fica fora
+  do `perf` e do caderno de erros (como no Banco); a comparação "melhor que X%" usa só as objetivas. **⚠️ `sf_results[].correct`
+  continua INTEIRO** (`Math.floor` dos pontos): o `endodirect_admin_overview` faz `(r->>'correct')::int`, e "12.5"
+  derrubaria o painel do professor. O registro ganhou `tipo` e, com discursiva, `pts`/`obj`/`disc` (atualizados a cada
+  autoavaliação). De quebra: prova no celular com a navegação em faixa no alto (a coluna de 195 px deixava meia tela),
+  figura do enunciado na prova, cronômetro de 120 min mostrando "120:00" (cortava para "20:00"). Banco hoje: 3.921
+  objetivas e 80 discursivas, **todas as 80 do TEEM** — só chegam a quem tem o EndoTEEM (`endodirect_member_provas`); o
+  Gold sem EndoTEEM vê "Ainda não há questões discursivas no seu banco de questões." Guarda: `scripts/test-simulado-banco.js`.
 - **🌍 PAGAMENTO SEM CPF (ESTRANGEIRO) E VAGA RESERVADA DE SÓCIO-FUNDADOR NO CHECKOUT (2026-12-01, v558; branch
   `passaporte`, prévia aguardando o OK do professor).** Fecha as duas pendências da entrada de 30/11 abaixo. Ação
   financeira autorizada pelo professor para esta implementação; nenhuma cobrança real nem teste com cartão real.

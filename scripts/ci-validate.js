@@ -2849,5 +2849,16 @@ try {
   fail('regressão da Revisão no formato novo (index.html, painel panel-sr) falhou:\n' + out);
 }
 
+// SIMULADO SÓ DO BANCO DE QUESTÕES (01/12/2026). Professor: "vamos retirar esses botões de fonte de IA, provas e misto,
+// porque o simulado agora vai ser só baseado no banco de questões da plataforma. E aí vamos inserir um novo filtro, que é
+// de questões objetivas, discursivas ou ambos." Sorteio do provasPool, discursiva com caixa de texto e autoavaliação.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-simulado-banco.js')], { stdio: 'pipe' });
+  ok('simulado só do banco: sem Fonte/IA, filtro de tipo, sorteio, discursiva com caixa de texto e autoavaliação, correct inteiro');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão do Simulado só do banco (index.html) falhou:\n' + out);
+}
+
 if (errors) { console.error(`\n${errors} verificação(ões) falharam.`); process.exit(1); }
 console.log('\nTodas as verificações passaram.');
