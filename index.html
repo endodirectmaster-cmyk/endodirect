@@ -5315,7 +5315,7 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
           <!-- Sem o campo Tempo (01/12/2026): o tempo da prova sai das questões (SF_MIN). Instituição e Ano na mesma linha. -->
           <div class="g4 sf-campos">
             <div class="fld2" style="margin:0"><label for="sf-area">Subespecialidade</label><select id="sf-area"><option value="">Todas</option></select></div>
-            <div class="fld2" style="margin:0"><label for="sf-qty">Questões</label><select id="sf-qty"><option value="20">20</option><option value="40">40</option><option value="60" selected>60</option><option value="100">100</option></select></div>
+            <div class="fld2" style="margin:0"><label for="sf-qty">Questões</label><select id="sf-qty"><option value="20">20</option><option value="40">40</option><option value="60" selected>60</option><option value="80">80</option></select></div>
             <div class="fld2" style="margin:0"><label for="sf-inst">Instituição</label><select id="sf-inst"><option value="">Todas</option></select></div>
             <div class="fld2" style="margin:0"><label for="sf-ano-prova">Ano</label><select id="sf-ano-prova"><option value="">Todos</option></select></div>
           </div>
@@ -5323,7 +5323,6 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
             <div class="seg seg-comp" role="radiogroup" aria-label="Tipo de questão">
               <label><input type="radio" name="sf-tipo" value="mc" checked> Objetivas</label>
               <label><input type="radio" name="sf-tipo" value="disc"> Discursivas</label>
-              <label><input type="radio" name="sf-tipo" value="ambas"> Ambas</label>
             </div>
           </div>
           <div class="sf-disp" id="sf-disp" aria-live="polite"></div>
@@ -24599,7 +24598,8 @@ function finishSim(){
 //    degustação, cópia ENDODIRECT de questão do TEEM, o que chega a cada plano). A geração por IA (genSFQuestions)
 //    saiu daqui; o api/ai.js e as outras ferramentas de IA seguem como estavam.
 //  - SORTEIO de verdade: o caminho "Provas" antigo pegava pool.slice(0,qty), sempre as mesmas, na mesma ordem.
-//  - Tipo: Objetivas (padrão), Discursivas ou Ambas (metade de cada; o que faltar num tipo vem do outro).
+//  - Tipo: Objetivas (padrão) ou Discursivas. "Ambas" saiu em 01/12/2026 (professor: "Tira 'ambas'. Deixa apenas
+//    objetiva ou discursiva"); os simulados antigos feitos com "Ambas" seguem com o rótulo no histórico (SF_TIPOS).
 //  - Discursiva: caixa de texto na prova; no relatório, a resposta do aluno, a esperada (expected/explanation +
 //    expImg, como no Banco) e a autoavaliação: Acertei 1 · Acertei em parte 0,5 · Errei 0. Em branco não pontua.
 //    Objetivas: correção automática. O placar diz o que é automático e o que é autoavaliado.
@@ -24612,13 +24612,12 @@ var SF_AUTOAV={certo:1,parcial:0.5,errado:0};
 // alternativas, eles deixam 5 horas de prova. E no dia que são as questões discursivas, que são 10 questões
 // discursivas, e cada questão contém 3 ou 4 perguntas, eles deixam 4 horas de prova." Logo 3 min por objetiva e 24 por
 // discursiva. Cada discursiva tem em geral 3 ou 4 itens (a, b, c, d): "é como se fossem 30 ou 40 perguntas discursivas
-// para serem respondidas em 4 horas", ou seja, de 6 a 8 min por item. Em "Ambas", a proporção do TEEM: 1 discursiva
-// para cada 10 objetivas (110 = 100 + 10).
+// para serem respondidas em 4 horas", ou seja, de 6 a 8 min por item.
 var SF_MIN={mc:3,disc:24};
-var SF_DISC_A_CADA=11;
-// As quantidades de cada tipo. Ambas: 22 = 20 + 2, 44 = 40 + 4, 66 = 60 + 6, 110 = 100 + 10 (as duas provas do TEEM).
-var SF_QTDS={mc:[20,40,60,100],disc:[5,10,15,20],ambas:[22,44,66,110]};
-var SF_QTD_PADRAO={mc:60,disc:10,ambas:44};
+// As quantidades: "deixa a quantidade que daria no máximo 4 horas de prova". Nos dois tipos, 1h, 2h, 3h e 4h:
+// objetivas 20/40/60/80; discursivas 2/5/7/10 (48 min → 1h; 2h; 2h48 → 3h; 4h).
+var SF_QTDS={mc:[20,40,60,80],disc:[2,5,7,10]};
+var SF_QTD_PADRAO={mc:60,disc:10};
 // "não vale deixar tempo de prova quebrado [...] 57 minutos [...] 1 hora e 37 minutos [...] Sempre arredondar para mais":
 // o total sobe para a meia hora cheia (57 min → 1h; 1h37 → 2h).
 var SF_ARREDONDA=30;
@@ -24626,7 +24625,7 @@ function sfEhDisc(q){return !!q&&q.type==='disc';}
 function sfPtsTxt(n){return String(Math.round((Number(n)||0)*2)/2).replace('.',',');}
 function sfRespondida(i){var a=sfState&&sfState.answers[i];return a!=null&&String(a).trim()!=='';}
 function sfQtd(n,tipo){return nBR(n)+(n===1?' questão ':' questões ')+(tipo==='disc'?'discursiva':'objetiva')+(n===1?'':'s');}
-function sfTipoEscolhido(){var r=document.querySelector('input[name="sf-tipo"]:checked');var v=r&&r.value;return (v==='disc'||v==='ambas')?v:'mc';}
+function sfTipoEscolhido(){var r=document.querySelector('input[name="sf-tipo"]:checked');return r&&r.value==='disc'?'disc':'mc';}
 function sfFiltros(){
   var v=function(id){return (document.getElementById(id)||{}).value||'';};
   return {area:v('sf-area'),inst:v('sf-inst'),ano:v('sf-ano-prova'),tipo:sfTipoEscolhido()};
@@ -24640,16 +24639,10 @@ function sfEmbaralha(lista){
   for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}
   return a;
 }
-// Quantas de cada tipo entram, dado o que há. "Ambas": 1 discursiva para cada 10 objetivas; faltando um tipo, o outro completa.
+// Quantas entram, dado o que há: só do tipo escolhido, até a quantidade pedida.
 function sfComposicao(nMc,nDisc,qty,tipo){
-  if(tipo==='mc')return {mc:Math.min(nMc,qty),disc:0};
-  if(tipo==='disc')return {mc:0,disc:Math.min(nDisc,qty)};
-  var nd=Math.min(nDisc,Math.round(qty/SF_DISC_A_CADA));
-  var nm=Math.min(nMc,qty-nd);
-  nd=Math.min(nDisc,qty-nm);
-  return {mc:nm,disc:nd};
+  return tipo==='disc'?{mc:0,disc:Math.min(nDisc,qty)}:{mc:Math.min(nMc,qty),disc:0};
 }
-// "Ambas": objetivas primeiro e discursivas depois, como na prova do TEEM.
 function sfSorteia(pools,qty,tipo){
   var mc=sfEmbaralha(pools.mc),disc=sfEmbaralha(pools.disc);
   var c=sfComposicao(mc.length,disc.length,qty,tipo);
@@ -24689,7 +24682,7 @@ function sfQtdOpcoes(){
 function sfMsgVazia(f,est){
   if(est==='carregando')return 'O banco de questões ainda está carregando. Tente de novo em alguns segundos.';
   if(est==='erro')return 'Não foi possível carregar o banco de questões. Abra o Banco de questões e toque em "Tentar de novo".';
-  var um=f.tipo==='disc'?' discursiva':(f.tipo==='mc'?' objetiva':''),varias=um?um+'s':'';
+  var um=f.tipo==='disc'?' discursiva':' objetiva',varias=um+'s';
   if(!f.area&&!f.inst&&!f.ano)return 'Ainda não há questões'+varias+' no seu banco de questões.';
   return 'Nenhuma questão'+um+' com esses filtros. Troque a subespecialidade, a instituição ou o ano.';
 }
@@ -24698,11 +24691,6 @@ function sfDispAtualiza(){
   var f=sfFiltros(),p=sfPools(f),nm=p.mc.length,nd=p.disc.length,txt,vazio=false;
   var est=(typeof bancoEstado==='function')?bancoEstado():'';
   if(!(nm+nd)){txt=sfMsgVazia(f,est);vazio=est!=='carregando';}
-  else if(f.tipo==='ambas'){
-    var tm=nm?nBR(nm)+(nm===1?' objetiva':' objetivas'):'Nenhuma objetiva';
-    var td=nd?nBR(nd)+(nd===1?' discursiva':' discursivas'):'nenhuma discursiva';
-    txt=tm+' e '+td+' com esses filtros. '+(!nd?'O simulado sai só com objetivas.':(!nm?'O simulado sai só com discursivas.':'O simulado tem 1 discursiva para cada 10 objetivas, como no TEEM.'));
-  }
   else txt=sfQtd(f.tipo==='disc'?nd:nm,f.tipo)+' com esses filtros.';
   el.textContent=txt;el.classList.toggle('vazio',vazio);
   var tp=document.getElementById('sf-tempo');
@@ -24738,7 +24726,7 @@ function startSimFull(){
   }
   if(!consumeTrial('simfull'))return; // a cota da degustação só é gasta quando o simulado de fato começa
   var qs=sfSorteia(pools,qty,f.tipo);
-  if(qs.length<qty)notify('Com esses filtros só há '+(f.tipo==='ambas'?nBR(qs.length)+(qs.length===1?' questão':' questões'):sfQtd(qs.length,f.tipo))+': o simulado terá '+qs.length+', e não '+qty+'.','info');
+  if(qs.length<qty)notify('Com esses filtros só há '+sfQtd(qs.length,f.tipo)+': o simulado terá '+qs.length+', e não '+qty+'.','info');
   var nDisc=qs.filter(sfEhDisc).length;
   launchSF(qs,sfTempoProva(qs.length-nDisc,nDisc),f.area,f.tipo);
 }

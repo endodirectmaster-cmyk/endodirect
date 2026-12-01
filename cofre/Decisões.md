@@ -8,14 +8,16 @@ atualizado: 2026-12-01
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
-- **⏱ SIMULADO SEM O CAMPO TEMPO, COM O TEMPO DE PROVA AUTOMÁTICO NO RITMO DO TEEM (2026-12-01; prévia aguardando o OK
-  do professor).** Pedidos: tirar o campo Tempo, pôr Instituição e Ano ao lado de Subespecialidade e Questões e
+- **⏱ SIMULADO SEM O CAMPO TEMPO, SÓ OBJETIVAS OU DISCURSIVAS, TEMPO AUTOMÁTICO NO RITMO DO TEEM, ATÉ 4 HORAS
+  (2026-12-01; prévia aguardando o OK do professor).** Pedidos: tirar o campo Tempo, pôr Instituição e Ano ao lado de Subespecialidade e Questões e
   calcular o tempo pelas questões. Ele informou o ritmo do TEEM: 100 objetivas em 5 horas e 10 discursivas (cada uma
   com 3 ou 4 itens, "como se fossem 30 ou 40 perguntas") em 4 horas; e "não vale deixar tempo de prova quebrado [...]
   Sempre arredondar para mais". **Regra:** `SF_MIN={mc:3,disc:24}`, total arredondado para cima até a meia hora
   (`SF_ARREDONDA=30`, `sfTempoProva`), calculado das questões de fato sorteadas (banco menor que o pedido dá menos
-  tempo). Quantidades por tipo (`SF_QTDS`): Objetivas 20/40/60/100; Discursivas 5/10/15/20 (padrão 10 = 4h); Ambas
-  22/44/66/110, na proporção do TEEM (1 discursiva para cada 10 objetivas, `SF_DISC_A_CADA=11`; 110 = 100 + 10 = 9h).
+  tempo). Depois ele pediu: "Tira 'ambas'. Deixa apenas objetiva ou discursiva. Da quantidade, deixa a quantidade que
+  daria no máximo 4 horas de prova." **Só Objetivas ou Discursivas**; quantidades (`SF_QTDS`) que dão 1h, 2h, 3h e 4h:
+  Objetivas 20/40/60/80 (padrão 60), Discursivas 2/5/7/10 (padrão 10). Um "ambas" que sobre vira Objetivas; os simulados
+  antigos feitos com "Ambas" seguem com o rótulo no histórico.
   A tela mostra "Tempo de prova: 4h" com a conta embaixo; o cronômetro mostra h:mm:ss de 1 hora para cima. A caixa da
   discursiva pede "item por item: a) … b) … c) …". Os 4 campos ficam em 2 colunas no celular. Teste:
   `scripts/test-simulado-banco.js` (seção 6b).

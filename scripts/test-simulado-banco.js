@@ -9,7 +9,8 @@
 // para cada questão objetiva e programar um tempo também de resolução da questão discursiva." E, em seguida: "na prova do
 // TEEM, 100 questões de múltipla escolha [...] 5 horas de prova. E no dia que são as questões discursivas, que são 10
 // questões discursivas [...] 4 horas de prova." Daí 3 min por objetiva e 24 por discursiva. E: "não vale deixar tempo
-// de prova quebrado [...] Sempre arredondar para mais": o total sobe para a meia hora cheia.
+// de prova quebrado [...] Sempre arredondar para mais": o total sobe para a meia hora cheia. Por fim: "Tira 'ambas'.
+// Deixa apenas objetiva ou discursiva. Da quantidade, deixa a quantidade que daria no máximo 4 horas de prova".
 //
 // 🧨 Os modos de quebrar isto em silêncio:
 //  - a Fonte (IA/Provas/Misto) ou a geração por IA voltarem ao Simulado (genSFQuestions, callAI);
@@ -18,7 +19,7 @@
 //  - voltar o pool.slice(0,qty): sempre as mesmas questões, na mesma ordem;
 //  - o campo Tempo voltar, ou o tempo da prova deixar de sair das questões sorteadas (3 min por objetiva, 24 por
 //    discursiva, o ritmo do TEEM), ou o cronômetro de 4 horas aparecer como "240:00";
-//  - "Objetivas" trazer discursiva (ou o contrário), "Ambas" sair só de um tipo havendo os dois;
+//  - "Objetivas" trazer discursiva (ou o contrário), ou "Ambas" voltar; uma quantidade passar de 4 horas de prova;
 //  - pedido maior que o banco virar erro, ou banco vazio abrir uma prova vazia (e gastar a cota da degustação);
 //  - a discursiva aparecer na prova sem caixa de texto, ou a resposta digitada se perder ao navegar;
 //  - no relatório, a discursiva sem a resposta do aluno, sem a esperada ou sem a autoavaliação;
@@ -45,7 +46,8 @@ function linha(re) { const m = html.match(re); if (!m) ok('achei ' + re, false);
 const painel = (html.match(/<div class="panel" id="panel-simfull"[\s\S]*?<div id="sf-exam"/) || [''])[0];
 ok('achei a tela do Simulado', painel.length > 200);
 ok('🧨 sem o grupo "Fonte" (IA/Provas/Misto)', !/name="sf-fonte"/.test(html) && !/aria-label="Fonte das questões"/.test(html) && !/>Fonte</.test(painel) && !/🤖 IA|🔀 Misto|🏛️ Provas/.test(painel));
-ok('🧨 "Tipo de questão": Objetivas (padrão), Discursivas e Ambas', /<label>Tipo de questão<\/label>\s*<div class="seg seg-comp" role="radiogroup" aria-label="Tipo de questão">\s*<label><input type="radio" name="sf-tipo" value="mc" checked> Objetivas<\/label>\s*<label><input type="radio" name="sf-tipo" value="disc"> Discursivas<\/label>\s*<label><input type="radio" name="sf-tipo" value="ambas"> Ambas<\/label>/.test(painel));
+ok('🧨 "Tipo de questão": só Objetivas (padrão) e Discursivas, sem "Ambas"', /<label>Tipo de questão<\/label>\s*<div class="seg seg-comp" role="radiogroup" aria-label="Tipo de questão">\s*<label><input type="radio" name="sf-tipo" value="mc" checked> Objetivas<\/label>\s*<label><input type="radio" name="sf-tipo" value="disc"> Discursivas<\/label>\s*<\/div>/.test(painel) && !/value="ambas"|> Ambas</.test(html));
+ok('a lista inicial de Questões é a das objetivas (até 80 = 4h)', /<select id="sf-qty"><option value="20">20<\/option><option value="40">40<\/option><option value="60" selected>60<\/option><option value="80">80<\/option><\/select>/.test(painel));
 ok('🧨 sem o campo Tempo', !/id="sf-time"/.test(html) && !/sf-time'/.test(html) && !/>Tempo<\/label>/.test(painel));
 ok('🧨 Subespecialidade, Questões, Instituição e Ano numa linha só, nessa ordem', /<div class="g4 sf-campos">\s*<div class="fld2" style="margin:0"><label for="sf-area">Subespecialidade<\/label><select id="sf-area">[\s\S]*?<label for="sf-qty">Questões<\/label><select id="sf-qty">[\s\S]*?<label for="sf-inst">Instituição<\/label><select id="sf-inst">[\s\S]*?<label for="sf-ano-prova">Ano<\/label><select id="sf-ano-prova">/.test(painel) && !/sf-prova-filters|sf-filtros/.test(html));
 ok('linha do tempo de prova, antes do botão de iniciar', /<div class="sf-tempo" id="sf-tempo" aria-live="polite"><\/div>\s*<button class="btn btn-primary" id="btn-sf-start">/.test(painel));
@@ -104,7 +106,7 @@ function ambiente(provas, valores) {
     'sfDiscDigita', 'sfSelectOpt', 'sfPlacar', 'sfRegistro', 'sfPlacarHTML', 'sfBarrasHTML', 'sfAreasHTML', 'sfDiscTagHTML',
     'sfAutoavBtsHTML', 'sfDiscCardHTML', 'sfDiscRevisa', 'sfAutoav', 'submitSF'];
   vm.runInContext([
-    linha(/var teemCopiaCache=\{[^\n]*/), linha(/var SF_TIPOS=\{[^\n]*/), linha(/var SF_AUTOAV=\{[^\n]*/), linha(/var SF_MIN=\{[^\n]*/), linha(/var SF_DISC_A_CADA=[^\n]*/), linha(/var SF_QTDS=\{[^\n]*/), linha(/var SF_QTD_PADRAO=\{[^\n]*/), linha(/var SF_ARREDONDA=[^\n]*/), 'var sfState=null,sfTimer=null;',
+    linha(/var teemCopiaCache=\{[^\n]*/), linha(/var SF_TIPOS=\{[^\n]*/), linha(/var SF_AUTOAV=\{[^\n]*/), linha(/var SF_MIN=\{[^\n]*/), linha(/var SF_QTDS=\{[^\n]*/), linha(/var SF_QTD_PADRAO=\{[^\n]*/), linha(/var SF_ARREDONDA=[^\n]*/), 'var sfState=null,sfTimer=null;',
     'function launchSF(qs,time,area,tipo){__lancados.push({qs:qs,time:time,area:area,tipo:tipo});}',
     'function simuladoComparar(p,t,s){comparou=[p,t,s];}',
   ].concat(fontes.map(corpo)).join('\n'), Object.assign(ctx, { __lancados: lancados }));
@@ -121,11 +123,12 @@ for (let i = 0; i < 6; i++) banco.push(D(i, i % 2 ? 'Adrenal' : 'Tireoide'));
   const { ctx } = ambiente(banco, { tipo: 'mc' });
   const mc = ctx.sfPools({ tipo: 'mc', area: '', inst: '', ano: '' });
   const disc = ctx.sfPools({ tipo: 'disc', area: '', inst: '', ano: '' });
-  const amb = ctx.sfPools({ tipo: 'ambas', area: 'Adrenal', inst: '', ano: '' });
+  const so = ctx.sfPools({ tipo: 'disc', area: 'Adrenal', inst: '', ano: '' });
   ok('🧨 Objetivas: só objetivas (type "mc" ou sem type), nenhuma discursiva', mc.mc.length === 60 && mc.disc.length === 0 && mc.mc.every((q) => q.type !== 'disc'));
   ok('🧨 Discursivas: só as de type "disc"', disc.disc.length === 6 && disc.mc.length === 0 && disc.disc.every((q) => q.type === 'disc'));
-  ok('Ambas respeita a subespecialidade nos dois tipos', amb.mc.length === 30 && amb.disc.length === 3 && amb.mc.concat(amb.disc).every((q) => q.area === 'Adrenal'));
+  ok('o filtro de subespecialidade vale para as discursivas', so.disc.length === 3 && so.mc.length === 0 && so.disc.every((q) => q.area === 'Adrenal'));
   ok('o tipo padrão (nada marcado) é Objetivas', ambiente(banco, { tipo: undefined }).ctx.sfTipoEscolhido() === 'mc');
+  ok('🧨 um "ambas" que sobre (botão em cache antigo) vira Objetivas', ambiente(banco, { tipo: 'ambas' }).ctx.sfTipoEscolhido() === 'mc');
 }
 
 // ── 5. Sorteio ──────────────────────────────────────────────────────────────────────────
@@ -143,14 +146,7 @@ for (let i = 0; i < 6; i++) banco.push(D(i, i % 2 ? 'Adrenal' : 'Tireoide'));
   ok('🧨 sorteio de verdade: não são sempre as 20 primeiras do banco', iguaisAoComeco === 0 && vistas.size > 40);
   const pouco = ctx.sfSorteia({ mc: pools.mc.slice(0, 7), disc: [] }, 20, 'mc');
   ok('pedido maior que o banco: usa o que houver', pouco.length === 7);
-  const amb = ctx.sfSorteia(pools, 44, 'ambas');
-  ok('🧨 Ambas: 1 discursiva para cada 10 objetivas (44 = 40 + 4), objetivas primeiro', amb.length === 44 && amb.filter((q) => q.type === 'disc').length === 4 && amb.slice(0, 40).every((q) => q.type !== 'disc') && amb.slice(40).every((q) => q.type === 'disc'));
-  const teem = ctx.sfComposicao(500, 80, 110, 'ambas');
-  ok('🧨 Ambas com 110: 100 objetivas + 10 discursivas, como as duas provas do TEEM', teem.mc === 100 && teem.disc === 10);
-  const poucasDisc = ctx.sfSorteia({ mc: pools.mc, disc: pools.disc.slice(0, 1) }, 22, 'ambas');
-  ok('Ambas com poucas discursivas: entram as que há e as objetivas completam', poucasDisc.length === 22 && poucasDisc.filter((q) => q.type === 'disc').length === 1);
-  const poucasObj = ctx.sfSorteia({ mc: pools.mc.slice(0, 3), disc: pools.mc.slice(0, 30).map((q, i) => D(100 + i, q.area)) }, 22, 'ambas');
-  ok('Ambas com poucas objetivas: as discursivas completam', poucasObj.length === 22 && poucasObj.filter((q) => q.type === 'disc').length === 19);
+  ok('composição: só do tipo escolhido, até o pedido', JSON.stringify(ctx.sfComposicao(500, 80, 80, 'mc')) === JSON.stringify({ mc: 80, disc: 0 }) && JSON.stringify(ctx.sfComposicao(500, 80, 10, 'disc')) === JSON.stringify({ mc: 0, disc: 10 }) && JSON.stringify(ctx.sfComposicao(500, 4, 10, 'disc')) === JSON.stringify({ mc: 0, disc: 4 }));
   ok('Discursivas: só discursivas', ctx.sfSorteia(pools, 20, 'disc').every((q) => q.type === 'disc'));
   // Pela tela: banco menor que o pedido avisa e usa o que houver.
   const t = ambiente(banco, { tipo: 'disc', 'sf-qty': '20' });
@@ -171,9 +167,9 @@ for (let i = 0; i < 6; i++) banco.push(D(i, i % 2 ? 'Adrenal' : 'Tireoide'));
   c.ctx.bancoEstado = () => 'carregando';
   c.ctx.sfDispAtualiza();
   ok('banco ainda chegando: "carregando", sem vermelho', /ainda está carregando/.test(c.els['sf-disp'].textContent) && !c.els['sf-disp'].classList.contains('vazio'));
-  const a = ambiente(banco, { tipo: 'ambas' });
+  const a = ambiente(banco, { tipo: 'disc' });
   a.ctx.sfDispAtualiza();
-  ok('contagem de Ambas diz quantas de cada', a.els['sf-disp'].textContent === '60 objetivas e 6 discursivas com esses filtros. O simulado tem 1 discursiva para cada 10 objetivas, como no TEEM.');
+  ok('contagem das discursivas', a.els['sf-disp'].textContent === '6 questões discursivas com esses filtros.');
 }
 
 // ── 6b. Tempo da prova: sai das questões, no ritmo do TEEM (3 min por objetiva, 24 por discursiva) ──
@@ -183,14 +179,14 @@ for (let i = 0; i < 6; i++) banco.push(D(i, i % 2 ? 'Adrenal' : 'Tireoide'));
   ok('🧨 tempo nunca quebrado: arredonda para cima até a meia hora (57 min → 1h; 1h37 → 2h)', ctx.sfTempoProva(19, 0) === 60 && ctx.sfTempoMin(19, 0) === 57 && ctx.sfTempoProva(15, 2) === 120 && ctx.sfTempoMin(15, 2) === 93 && ctx.sfTempoProva(100, 0) === 300 && ctx.sfTempoProva(0, 10) === 240 && ctx.sfTempoProva(0, 0) === 0 && ctx.sfTempoProva(41, 0) === 150);
   ok('duração por extenso: 4h, 2h30, 1h04, 45 min', ctx.sfDuracaoTxt(240) === '4h' && ctx.sfDuracaoTxt(150) === '2h30' && ctx.sfDuracaoTxt(64) === '1h04' && ctx.sfDuracaoTxt(45) === '45 min');
   const lanca = (tipo, qty) => { const a = ambiente(banco, { tipo, 'sf-qty': String(qty) }); a.ctx.startSimFull(); return a.lancados[0]; };
-  const o = lanca('mc', 40), d = lanca('disc', 5), m = lanca('ambas', 22), falta = lanca('disc', 20);
-  ok('🧨 o cronômetro recebe o tempo das questões sorteadas, arredondado para a meia hora', o.time === 120 && d.time === 120 && m.time === 120 && falta.time === 150);
+  const o = lanca('mc', 40), d = lanca('disc', 5), d2 = lanca('disc', 2), falta = lanca('disc', 10);
+  ok('🧨 o cronômetro recebe o tempo das questões sorteadas, arredondado para a meia hora', o.time === 120 && d.time === 120 && d2.time === 60 && falta.time === 150);
   const tela = (tipo, qty) => { const a = ambiente(banco, { tipo, 'sf-qty': qty == null ? '' : String(qty) }); a.ctx.sfDispAtualiza(); return a.els['sf-tempo'].innerHTML; };
   ok('a tela mostra o tempo antes de começar (conta exata: sem "arredondado")', /Tempo de prova: <b>3h<\/b>/.test(tela('mc', 60)) && /60 objetivas × 3 min<\/span>$/.test(tela('mc', 60)) && !/arredondado/.test(tela('mc', 60)));
-  ok('Ambas mostra a conta dos dois tipos e o arredondamento', /Tempo de prova: <b>2h<\/b>[\s\S]*20 objetivas × 3 min \+ 2 discursivas × 24 min = 1h48, arredondado para a meia hora/.test(tela('ambas', 22)));
+  ok('o arredondamento aparece na conta', /Tempo de prova: <b>1h<\/b>[\s\S]*2 discursivas × 24 min = 48 min, arredondado para a meia hora/.test(tela('disc', 2)));
   ok('sem número escolhido, vale o padrão do tipo (Discursivas: 10; aqui há 6)', /Tempo de prova: <b>2h30<\/b>/.test(tela('disc', null)));
   ok('banco vazio: sem linha de tempo', ambiente([], { tipo: 'mc' }).ctx.sfDispAtualiza() === undefined && (() => { const a = ambiente([], { tipo: 'mc' }); a.ctx.sfDispAtualiza(); return a.els['sf-tempo'].innerHTML === ''; })());
-  ok('quantidades de cada tipo (Ambas: 22 = 20 + 2 ... 110 = 100 + 10)', JSON.stringify(ctx.SF_QTDS) === JSON.stringify({ mc: [20, 40, 60, 100], disc: [5, 10, 15, 20], ambas: [22, 44, 66, 110] }));
+  ok('🧨 quantidades: no máximo 4 horas de prova (objetivas 20/40/60/80; discursivas 2/5/7/10 = 1h/2h/3h/4h)', JSON.stringify(ctx.SF_QTDS) === JSON.stringify({ mc: [20, 40, 60, 80], disc: [2, 5, 7, 10] }) && ['mc', 'disc'].every((t) => ctx.SF_QTDS[t].every((n) => ctx.sfTempoProva(t === 'mc' ? n : 0, t === 'disc' ? n : 0) <= 240)) && JSON.stringify(ctx.SF_QTDS.disc.map((n) => ctx.sfTempoProva(0, n))) === '[60,120,180,240]' && JSON.stringify(ctx.SF_QTDS.mc.map((n) => ctx.sfTempoProva(n, 0))) === '[60,120,180,240]' && ctx.SF_QTDS[ctx.sfTipoEscolhido()].indexOf(ctx.SF_QTD_PADRAO.mc) >= 0 && ctx.SF_QTDS.disc.indexOf(ctx.SF_QTD_PADRAO.disc) >= 0);
   // Cronômetro: de 1 hora para cima, h:mm:ss.
   const relogio = (seg) => { const a = ambiente(banco, { tipo: 'mc' }); a.ctx.sfState = { timeLeft: seg }; a.ctx.startSFTimer(); return a.els['sf-timer'].textContent; };
   ok('🧨 cronômetro: 4h → "4:00:00", 2h30 → "2:30:00", 45 min → "45:00", 59 s → "00:59"', relogio(14400) === '4:00:00' && relogio(9000) === '2:30:00' && relogio(2700) === '45:00' && relogio(59) === '00:59');
@@ -274,4 +270,4 @@ ok('🧨 prova no celular: navegação em faixa no alto e a questão com a largu
 ok('index.html sem "Clarity"', html.indexOf('Clarity') < 0);
 
 if (bad) { console.log(`\n${bad} verificação(ões) do Simulado só do banco falharam.`); process.exit(1); }
-console.log('Simulado só do banco (objetivas, discursivas ou ambas, sorteio, autoavaliação): ok');
+console.log('Simulado só do banco (objetivas ou discursivas, até 4 horas, sorteio, autoavaliação): ok');
