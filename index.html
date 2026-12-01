@@ -5315,7 +5315,7 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
           <!-- Sem o campo Tempo (01/12/2026): o tempo da prova sai das questões (SF_MIN). Instituição e Ano na mesma linha. -->
           <div class="g4 sf-campos">
             <div class="fld2" style="margin:0"><label for="sf-area">Subespecialidade</label><select id="sf-area"><option value="">Todas</option></select></div>
-            <div class="fld2" style="margin:0"><label for="sf-qty">Questões</label><select id="sf-qty"><option value="20">20</option><option value="40">40</option><option value="60" selected>60</option><option value="80">80</option></select></div>
+            <div class="fld2" style="margin:0"><label for="sf-qty">Questões</label><select id="sf-qty"><option value="20">20</option><option value="40">40</option><option value="60" selected>60</option><option value="80">80</option><option value="100">100</option></select></div>
             <div class="fld2" style="margin:0"><label for="sf-inst">Instituição</label><select id="sf-inst"><option value="">Todas</option></select></div>
             <div class="fld2" style="margin:0"><label for="sf-ano-prova">Ano</label><select id="sf-ano-prova"><option value="">Todos</option></select></div>
           </div>
@@ -24615,8 +24615,10 @@ var SF_AUTOAV={certo:1,parcial:0.5,errado:0};
 // para serem respondidas em 4 horas", ou seja, de 6 a 8 min por item.
 var SF_MIN={mc:3,disc:24};
 // As quantidades: "deixa a quantidade que daria no máximo 4 horas de prova". Nos dois tipos, 1h, 2h, 3h e 4h:
-// objetivas 20/40/60/80; discursivas 2/5/7/10 (48 min → 1h; 2h; 2h48 → 3h; 4h).
-var SF_QTDS={mc:[20,40,60,80],disc:[2,5,7,10]};
+// objetivas 20/40/60/80; discursivas 2/5/7/10 (48 min → 1h; 2h; 2h48 → 3h; 4h). Mais as 100 objetivas da prova do
+// TEEM, com as 5 horas dela (professor: "se o aluno resolver fazer 100 questões objetivas, muitos deles podem querer
+// fazer para simular o TEEM, colocar 5 horas de prova").
+var SF_QTDS={mc:[20,40,60,80,100],disc:[2,5,7,10]};
 var SF_QTD_PADRAO={mc:60,disc:10};
 // "não vale deixar tempo de prova quebrado [...] 57 minutos [...] 1 hora e 37 minutos [...] Sempre arredondar para mais":
 // o total sobe para a meia hora cheia (57 min → 1h; 1h37 → 2h).
