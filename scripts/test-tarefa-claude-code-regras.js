@@ -98,7 +98,7 @@ const news = require(path.join(RAIZ, 'lib', 'news.js'));
       [{ titulo: 'ANGPTL4 Inhibition', link: 'https://www.nejm.org/doi/full/10.1056/NEJMoa2612463' }, ''],
       [{ titulo: 'Sleep', link: 'https://academic.oup.com/ejendo/advance-article/doi/10.1093/ejendo/lvag226/9121354?rss=1' }, ''],
       [{ titulo: 'x', studyType: 'Não determinado (possivelmente artigo de perspectiva ou revisão)' }, ''],
-      [{ titulo: 'x', studyType: 'Relato de caso clínico' }, ''],
+      [{ titulo: 'x', studyType: 'Relato de caso clínico' }, 'relato de caso'], // desde 01/12/2026 o relato sai do Mural
       [{ titulo: 'x', pubTypes: ['Journal Article', 'Review'] }, '']
     ];
     casos.forEach(([o, esp]) => ok('tipoOculto ' + JSON.stringify(o).slice(0, 90) + ' → ' + (esp || 'fica'), cat(o) === esp, cat(o)));

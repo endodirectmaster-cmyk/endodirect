@@ -180,13 +180,16 @@ function vetadaEm(o) {
 // estudo" que o radar escreveu (só a 1ª palavra: "Carta…", "Errata…", "Perspectiva…"). Devolve {categoria, por} ou null.
 // Na dúvida, não oculta: quem escreve decide ("ocultar" na resposta).
 // ---------------------------------------------------------------------------------------------------------------------
-const CATEGORIAS_OCULTAS = ['carta', 'resposta a carta', 'editorial', 'comentário', 'perspectiva', 'errata'];
+// Perspectiva clínica e relato/série de casos entram na regra em 01/12/2026 (professor: "retirar os artigos de
+// perspectiva clínica, este relato e série de casos, tanto do filtro como também do nosso radar diário").
+const CATEGORIAS_OCULTAS = ['carta', 'resposta a carta', 'editorial', 'comentário', 'perspectiva', 'errata', 'relato de caso', 'série de casos'];
 const PUBTYPE_OCULTO = [
   ['carta', /^(?:letter|correspondence)$/],
   ['resposta a carta', /^(?:reply|response|author'?s? reply)$/],
   ['comentário', /^(?:comment|commentary|article-commentary)$/],
   ['editorial', /^editorial$/],
   ['perspectiva', /^perspective$/],
+  ['relato de caso', /^case reports?$/],
   ['errata', /^(?:published erratum|erratum|correction|corrected and republished article|retraction of publication|retraction|retraction notice|expression of concern)$/]
 ];
 const LINK_OCULTO = [
@@ -203,10 +206,12 @@ const TITULO_OCULTO = [
   ['comentário', /^comment(?:ary)?\s*(?:on\b|:|–|—|-\s)|^(?:invited|expert|editorial)\s+comment(?:ary)?\b|\bcomment(?:ary)?\s+on\s*:|^coment[aá]rio\b/i],
   ['editorial', /^(?:guest\s+|invited\s+)?editorial\b|^(?:editor['’]s\s+note|from\s+the\s+editors?|note\s+from\s+the\s+editors?)\b/i],
   ['perspectiva', /^perspectives?\s*(?::|–|—|-\s)/i],
+  ['relato de caso', /\bcase\s+report\b|\brelato\s+de\s+caso\b/i],
+  ['série de casos', /\bcase\s+series\b|\bs[ée]rie\s+de\s+casos\b/i],
   ['errata', /^(?:erratum|errata|corrigend(?:um|a))\b|^corrections?\s*(?::|–|—|-\s|to\b|$)|^(?:notice\s+of\s+)?retraction(?:\s+(?:note|notice|statement))?\s*(?::|–|—|-\s|to\b|$)|^expression\s+of\s+concern\b|\b(?:erratum|corrigendum)\b/i]
 ];
 const ESTUDO_OCULTO = { carta: 'carta', resposta: 'resposta a carta', errata: 'errata', editorial: 'editorial', comentario: 'comentário',
-  perspectiva: 'perspectiva', correspondencia: 'carta', correcao: 'errata' };
+  perspectiva: 'perspectiva', correspondencia: 'carta', correcao: 'errata', relato: 'relato de caso', serie: 'série de casos' };
 const semAcento = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '');
 function tipoOculto(d) {
   const o = d || {};
