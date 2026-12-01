@@ -80,7 +80,8 @@ ok(depois.status.enabled === false && depois.status.encerrada === true, 'depois 
 const renova = roda(new Date(Date.now() - 60000).toISOString(), 'fundador');
 ok(renova.http === 200 && renova.corpo.ok === true && renova.pedidos.length === 1 && renova.pedidos[0] === 54000, 'depois do prazo, quem JÁ é fundador renova a R$ 540 (veio ' + renova.http + ' ' + JSON.stringify(renova.corpo) + ' ' + JSON.stringify(renova.pedidos) + ')');
 const src0 = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
-ok(/client\.rpc\('endodirect_sou_fundador'\)/.test(src0) && /function ckFounderAberto\(\)\{var f=ckFounder\(\);return !!\(f&&\(f\.enabled\|\|_ckSouFundador===true\)\);\}/.test(src0), 'checkout: o fundador vê o campo e o preço de R$ 540 na renovação');
+// (a reserva de vaga, 01/12/2026, abre o mesmo caminho: _ckReservado; ver test-estrangeiro-sem-cpf.js)
+ok(/client\.rpc\('endodirect_sou_fundador'\)/.test(src0) && /function ckFounderAberto\(\)\{var f=ckFounder\(\);return !!\(f&&\(f\.enabled\|\|_ckSouFundador===true\|\|_ckReservado===true\)\);\}/.test(src0), 'checkout: o fundador vê o campo e o preço de R$ 540 na renovação');
 
 // (3) prazo padrão
 const src = fs.readFileSync(path.join(RAIZ, 'lib', 'founder.js'), 'utf8');
@@ -91,7 +92,7 @@ const html = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
 ok(/🔥 BLACK FRIDAY<\/span><b>Últimas vagas de Sócio-fundador:<\/b>[^<]*<b>12× R\$ 45,00<\/b>, com preço travado para sempre\. <b data-founder-prazo>A oferta encerra na segunda, 30\/11, às 23h59<\/b>/.test(html), 'landing: faixa da Black Friday com o prazo');
 ok(/<div id="lp-bf"( data-founder-some)? style="display:none;/.test(html) && /if\(bf\)bf\.style\.display=founderOn\?'':'none';/.test(html), 'landing: barra do topo da Black Friday, só com a oferta aberta');
 ok(!/Válido para os primeiros 100 assinantes/.test(html), 'o texto antigo ("primeiros 100") saiu das faixas');
-ok(/assineAnnual&&t\.key==='gold'&&!!\(ckFounder\(\)&&ckFounder\(\)\.enabled\)/.test(html), 'selo "Sócio-fundador" no cartão Gold só com a oferta aberta');
+ok(/assineAnnual&&t\.key==='gold'&&!!\(ckFounder\(\)&&\(ckFounder\(\)\.enabled\|\|_ckReservado===true\)\)/.test(html), 'selo "Sócio-fundador" no cartão Gold só com a oferta aberta (ou com vaga reservada para a conta)');
 ok(/function fundadorPrazoTxt\(iso\)/.test(html) && /A oferta encerra hoje, às /.test(html), 'tela de planos: prazo com "hoje" no último dia');
 
 if (falhas.length) { console.error('test-fundador-prazo: ' + falhas.length + ' falha(s):\n- ' + falhas.join('\n- ')); process.exit(1); }

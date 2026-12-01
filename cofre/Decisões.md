@@ -1,6 +1,6 @@
 ---
 tags: [cofre, decisoes]
-atualizado: 2026-11-30
+atualizado: 2026-12-01
 ---
 
 # Decisões
@@ -8,6 +8,34 @@ atualizado: 2026-11-30
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🌍 PAGAMENTO SEM CPF (ESTRANGEIRO) E VAGA RESERVADA DE SÓCIO-FUNDADOR NO CHECKOUT (2026-12-01, v558; branch
+  `passaporte`, prévia aguardando o OK do professor).** Fecha as duas pendências da entrada de 30/11 abaixo. Ação
+  financeira autorizada pelo professor para esta implementação; nenhuma cobrança real nem teste com cartão real.
+  **Checkout (index.html):** opção *"Sou estrangeiro(a) / não tenho CPF"* logo acima do CPF. Marcada: passaporte (5–20
+  letras/números) no lugar do CPF; País (lista ISO-2 com o código telefônico, nome em português pelo `Intl.DisplayNames`)
+  no lugar de CEP/UF; endereço livre (rua, número, cidade, código postal livre, estado/região opcional); telefone com o
+  código do país (preenchido ao escolher o país); Pix e boleto desabilitados com o aviso *"Pix e boleto exigem CPF. Sem
+  CPF, o pagamento é no cartão de crédito."* Envia `estrangeiro:true, passaporte, pais, phone_country, phone` e
+  `address{zip,line1,city,state,country}`. Desmarcada: o corpo enviado é byte a byte o de antes. O `ck_billing` ganha
+  `estr/pass/pais/ddi/iphone/czip/reg` só para quem já usou o modo (o do brasileiro fica com as mesmas chaves).
+  **Servidor:** `lib/estrangeiro.js` (`lerEstrangeiro`), usado por `order.js` e `subscribe.js` só com `estrangeiro===true`:
+  cliente pagar.me v5 com `document` = passaporte, `document_type: 'PASSPORT'`, `type: 'individual'`; endereço com
+  `country` ISO-2; `state` = a sigla de até 2 caracteres que o aluno informar, senão a sigla do país (o nome da região vai
+  em `line_2`); telefone com o `country_code` do país e o número nacional dividido em 2 + resto (o pagar.me pede DDD);
+  pedido anual com `metadata.estrangeiro='1'` e `metadata.pais`. Pix/boleto com `estrangeiro` → 400
+  `estrangeiro_so_cartao` antes de qualquer consulta ao banco ou ao pagar.me. Nomes dos campos conferidos no SDK oficial
+  (`@pagarme/sdk` 5.8.1); `PASSPORT` e o limite de 50 caracteres são da referência "Criar cliente" (docs.pagar.me fica
+  fora da rede deste ambiente). **Reserva:** `lib/founder.js fundadorReservado(email)` (REST com service role,
+  `valida_ate > now()`, conferência exata do e-mail em JS porque o `_` é curinga do ilike; banco fora = sem reserva);
+  `order.js` trata reservado como `renova` (passa por cima do prazo, das vagas e do desligamento). `/api/checkout/config`
+  responde `founderReservado` só quando o navegador manda a sessão (Bearer) e só sobre o e-mail dela; sem sessão, a
+  resposta é a de sempre. Na tela, `ckChecaReserva` abre o cupom FUNDADOR, a faixa "VAGA RESERVADA" na tela de planos e
+  o selo do Gold para a conta reservada. Estrutura da tabela versionada em `supabase/fundador-reservas.sql` (sem dados).
+  Teste `scripts/test-estrangeiro-sem-cpf.js` no CI (gabarito dos pedidos brasileiros e do corpo do navegador capturado
+  do código de 30/11; as asserções novas falham no código antigo e 8 mutações são pegas). ⚠️ Riscos: o pagar.me pode
+  recusar cartão emitido fora do Brasil (conta sem venda internacional ou antifraude); o formato do endereço estrangeiro
+  (`state`, `zip_code`) não é documentado. País sem código postal: o formulário pede "0000". ⚠️ Relógio: a oferta
+  pública vai até 30/11 23h59 de Brasília (02h59 UTC de 01/12); a reserva vale depois disso, até o `valida_ate`.
 - **🚫 PERSPECTIVA CLÍNICA E RELATO/SÉRIE DE CASOS FORA DO MURAL (2026-12-01, v557).** Professor: *"retirar os artigos de
   perspectiva clínica, este relato e série de casos, tanto do filtro como também do nosso radar diário"*. Front:
   `MURAL_TIPOS_RETIRADOS` + `muralTipoRetirado` (grade, filtro e destaques, aluno e professor). Rotina: categorias
@@ -17,7 +45,8 @@ Log de decisões de produto e técnicas (mais recentes no topo).
   e-mail dela e `valida_ate` 15/12/2026; rascunho de e-mail a ela no Gmail. PENDENTE: (1) checkout (api/checkout/order.js,
   lib/founder.js) aplicar o preço de fundador a quem está em `endodirect_fundador_reservas` dentro do prazo; (2) pagamento
   de estrangeiro no cartão com passaporte (pagar.me v5: `document_type: 'PASSPORT'`, endereço e telefone de outro país;
-  Pix exige CPF). Dados da aluna só no banco e no rascunho, nunca aqui.
+  Pix exige CPF). Dados da aluna só no banco e no rascunho, nunca aqui. → (1) e (2) feitos em 01/12 (entrada acima),
+  na branch `passaporte`, aguardando a aprovação da prévia.
 
 ## 2026-11
 - **🧹 TAREFA DO CLAUDE CODE: CARTAS/EDITORIAIS FORA, SÓ COMUNICADO IMPORTANTE, RSS DE REVISTA COM CARD (2026-11-30).**

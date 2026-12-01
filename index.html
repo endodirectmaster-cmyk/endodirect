@@ -4128,6 +4128,10 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 #checkout-modal .ck-fld select{width:100%;background:#0e1830;border:1px solid #2a3a5c;border-radius:9px;padding:.6rem .7rem;color:#e6e9ef;font-size:.9rem;font-family:var(--font);outline:none}
 #checkout-modal .ck-seg{flex:1;background:#0e1830;border:1px solid #2a3a5c;color:#9aa3b2;border-radius:9px;padding:.5rem;font-weight:700;font-size:.82rem;cursor:pointer;font-family:var(--font)}
 #checkout-modal .ck-seg.on{background:#3b6fd4;border-color:#3b6fd4;color:#fff}
+#checkout-modal .ck-seg:disabled{opacity:.38;cursor:not-allowed}
+#checkout-modal .ck-estr{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:#cbd2dd;margin:.1rem 0 .75rem;cursor:pointer;line-height:1.35}
+#checkout-modal .ck-estr input{width:1.05rem;height:1.05rem;margin:0;flex:0 0 auto;accent-color:#3b6fd4;cursor:pointer}
+#checkout-modal .ck-estr-nota{font-size:.72rem;color:#c9b77a;background:rgba(245,179,44,.08);border:1px solid #5a4a22;border-radius:9px;padding:.45rem .6rem;margin:-.35rem 0 .8rem;line-height:1.45}
 #checkout-modal .ck-pixqr{width:190px;height:190px;background:var(--surface);border-radius:10px;display:block;margin:.6rem auto;padding:6px}
 #checkout-modal .ck-copy{width:100%;background:#18243f;border:1px solid #2a3a5c;color:#cbd2dd;border-radius:9px;padding:.55rem .7rem;font-size:.72rem;word-break:break-all;cursor:pointer;font-family:var(--font)}
 </style>
@@ -4546,6 +4550,7 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
       <button type="button" class="ck-seg" data-method="pix">PIX</button>
       <button type="button" class="ck-seg" data-method="boleto">Boleto</button>
     </div>
+    <div id="ck-estr-nota" class="ck-estr-nota" style="display:none">Pix e boleto exigem CPF. Sem CPF, o pagamento é no cartão de crédito.</div>
     <div id="ck-err" style="display:none;background:rgba(224,106,106,.12);border:1px solid #7a3a3a;color:#f0a0a0;border-radius:9px;padding:.5rem .7rem;font-size:.78rem;margin-bottom:.8rem"></div>
     <div class="ck-fld"><label>E-mail da conta</label><input id="ck-email" type="email" readonly></div>
     <div id="ck-card-fields">
@@ -4557,18 +4562,28 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
       </div>
       <div class="ck-fld" id="ck-inst-fld" style="display:none"><label>Parcelas</label><select id="ck-inst"></select></div>
     </div>
-    <div class="ck-fld"><label>CPF</label><input id="ck-doc" type="text" inputmode="numeric" placeholder="000.000.000-00" maxlength="14"></div>
-    <div class="ck-fld"><label>Celular (com DDD)</label><input id="ck-phone" type="text" inputmode="numeric" autocomplete="tel" placeholder="(00) 00000-0000" maxlength="16"></div>
+    <!-- Aluno estrangeiro, sem CPF (01/12/2026): marcado, troca CPF por passaporte, CEP/UF por país,
+         o celular pelo telefone internacional e deixa só o cartão. Desmarcado, o formulário é o de sempre. -->
+    <label class="ck-estr" for="ck-estr"><input type="checkbox" id="ck-estr"> Sou estrangeiro(a) / não tenho CPF</label>
+    <div class="ck-fld" id="ck-doc-fld"><label>CPF</label><input id="ck-doc" type="text" inputmode="numeric" placeholder="000.000.000-00" maxlength="14"></div>
+    <div class="ck-fld" id="ck-pass-fld" style="display:none"><label>Passaporte</label><input id="ck-pass" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Número do passaporte" maxlength="20" style="text-transform:uppercase"></div>
+    <div class="ck-fld" id="ck-phone-fld"><label>Celular (com DDD)</label><input id="ck-phone" type="text" inputmode="numeric" autocomplete="tel" placeholder="(00) 00000-0000" maxlength="16"></div>
+    <div class="ck-fld" id="ck-iphone-fld" style="display:none"><label>Telefone (código do país e número)</label><div style="display:flex;gap:.6rem"><input id="ck-ddi" type="text" inputmode="tel" autocomplete="tel-country-code" placeholder="+351" maxlength="5" style="flex:0 0 5.2rem"><input id="ck-iphone" type="text" inputmode="tel" autocomplete="tel-national" placeholder="Número" maxlength="20" style="flex:1"></div></div>
     <div id="ck-addr-fields">
       <div style="font-size:.62rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#9aa6ba;margin:.3rem 0 .55rem;border-top:1px solid #2a3a5c;padding-top:.7rem">Endereço de cobrança</div>
-      <div style="display:flex;gap:.6rem">
+      <div id="ck-addr-br" style="display:flex;gap:.6rem">
         <div class="ck-fld" style="flex:1.2"><label>CEP</label><input id="ck-cep" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9"></div>
         <div class="ck-fld" style="flex:.8"><label>UF</label><input id="ck-uf" type="text" autocomplete="address-level1" placeholder="SP" maxlength="2"></div>
       </div>
+      <div class="ck-fld" id="ck-pais-fld" style="display:none"><label>País</label><select id="ck-pais" autocomplete="country"><option value="">Selecione o país</option></select></div>
       <div class="ck-fld"><label>Endereço</label><input id="ck-addr" type="text" autocomplete="street-address" placeholder="Rua / Avenida e bairro"></div>
       <div style="display:flex;gap:.6rem">
         <div class="ck-fld" style="flex:.6"><label>Número</label><input id="ck-numero" type="text" inputmode="numeric" placeholder="123" maxlength="10"></div>
         <div class="ck-fld" style="flex:1.4"><label>Cidade</label><input id="ck-city" type="text" autocomplete="address-level2" placeholder="Cidade"></div>
+      </div>
+      <div id="ck-addr-int" style="display:none;gap:.6rem">
+        <div class="ck-fld" style="flex:1"><label>Código postal</label><input id="ck-czip" type="text" autocomplete="postal-code" placeholder="Ex.: 1000-001" maxlength="16"></div>
+        <div class="ck-fld" style="flex:1"><label>Estado/região (opcional)</label><input id="ck-reg" type="text" autocomplete="address-level1" placeholder="Ex.: Lisboa" maxlength="60"></div>
       </div>
     </div>
     <button id="ck-pay" type="button" class="btn" style="width:100%;justify-content:center;background:#3b6fd4;color:#fff;border:0;font-weight:700;margin-top:.4rem">Assinar agora</button>
@@ -13101,6 +13116,20 @@ function renderAssineFounder(){
   if(currentPlanKey()==='gold'){hide();return;}
   loadPmConfig(function(cfg){
     var f=cfg&&cfg.founder;
+    // Vaga reservada (01/12/2026): com a oferta encerrada, só a conta com reserva vê a faixa (ckChecaReserva).
+    if(f&&!f.enabled&&_ckReservado===true){
+      box.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;background:linear-gradient(90deg,#1a1430,#241a3d);border:1px solid #5b3aa6;border-radius:14px;padding:.85rem 1.2rem">'
+        +'<div style="color:#e8e3f5;font-size:.9rem;line-height:1.55;flex:1 1 300px">'
+          +'<span style="display:inline-block;background:#7c3aed;color:#fff;font-size:.64rem;font-weight:800;padding:.15rem .5rem;border-radius:999px;margin-right:.5rem;letter-spacing:.02em">🎟️ VAGA RESERVADA</span>'
+          +'<b>Sua vaga de Sócio-fundador está garantida:</b> Gold pelo preço do Standard — <b>12× R$ 45,00</b>, preço travado para sempre.</div>'
+        +'<button type="button" class="btn" id="assine-founder-btn" style="background:#7c3aed;color:#fff;border:0;font-weight:800;width:auto;border-radius:999px;padding:.62rem 1.1rem;white-space:nowrap">Usar minha vaga</button>'
+      +'</div>';
+      box.style.display='block';
+      var br=document.getElementById('assine-founder-btn');
+      if(br)br.addEventListener('click',function(){window.__lpCycle='anual';window.__lpCoupon=String(f.coupon||'FUNDADOR');openCheckout('gold');});
+      try{renderAssinePlans();}catch(e){}
+      return;
+    }
     if(!f||!f.enabled){hide();return;}
     box.innerHTML='<div data-founder-some style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;background:linear-gradient(90deg,#1a1430,#241a3d);border:1px solid #5b3aa6;border-radius:14px;padding:.85rem 1.2rem">'
       +'<div style="color:#e8e3f5;font-size:.9rem;line-height:1.55;flex:1 1 300px">'
@@ -13157,7 +13186,7 @@ function renderAssinePlans(){
           +'<div style="font-size:.7rem;color:#8a93a3;margin-top:-.1rem">R$ '+(ANUAL_TOTAL[t.key]||(t.preco*12))+'/ano · ou R$ '+t.preco+'/mês no mensal</div>'
         : '<div><span style="font-size:1.6rem;font-weight:800;color:'+acc+'">R$ '+t.preco+'</span><span style="font-size:.72rem;color:#8a93a3">/mês</span></div>'
           +'<div style="font-size:.7rem;color:#8a93a3;margin-top:-.1rem">no plano mensal · ou 12× R$ '+(ANUAL_MES[t.key]||t.preco)+'/mês no anual</div>')
-      +((assineAnnual&&t.key==='gold'&&!!(ckFounder()&&ckFounder().enabled))?'<div style="font-size:.66rem;font-weight:700;color:#c4b5fd;background:rgba(124,58,237,.16);border:1px solid #5b3aa6;border-radius:8px;padding:.32rem .5rem;text-align:center;line-height:1.4;margin-top:.1rem">🎟️ <b style="color:#ddd6fe">Sócio-fundador</b> · 12× R$ 45,00<span style="display:block;font-size:.6rem;font-weight:800;color:#a78bfa">cupom FUNDADOR</span></div>':'')
+      +((assineAnnual&&t.key==='gold'&&!!(ckFounder()&&(ckFounder().enabled||_ckReservado===true)))?'<div style="font-size:.66rem;font-weight:700;color:#c4b5fd;background:rgba(124,58,237,.16);border:1px solid #5b3aa6;border-radius:8px;padding:.32rem .5rem;text-align:center;line-height:1.4;margin-top:.1rem">🎟️ <b style="color:#ddd6fe">Sócio-fundador</b> · 12× R$ 45,00<span style="display:block;font-size:.6rem;font-weight:800;color:#a78bfa">cupom FUNDADOR</span></div>':'')
       +'<div style="font-size:.58rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#9aa6ba;border-top:1px solid #2a3a5c;padding-top:.6rem">Inclui</div>'
       +'<div style="display:flex;flex-direction:column;gap:.32rem">'+bens+excl+'</div>'
       +cta
@@ -13212,6 +13241,7 @@ function showAssineScreen(email,opts){
   }
   setText('assine-email',email||'');
   assineAnnual=true;
+  try{ckChecaReserva();}catch(e){}
   renderAssineCycle();
   renderAssineFounder();
   renderAssinePlans();
@@ -13242,6 +13272,63 @@ function loadPmConfig(cb){
   fetch('/api/checkout/config').then(function(r){return r.json();}).then(function(d){_pmCfg=d||{};cb(_pmCfg);}).catch(function(){_pmCfg={enabled:false};cb(_pmCfg);});
 }
 function ckBrl(c){return 'R$ '+(Number(c||0)/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});}
+// ── ALUNO ESTRANGEIRO, SEM CPF (01/12/2026) ── Em 30/11 uma aluna estrangeira não conseguiu pagar o Sócio-fundador:
+// o checkout exigia CPF. Com "Sou estrangeiro(a) / não tenho CPF" marcado: passaporte no lugar do CPF, país (ISO-2) no
+// lugar de CEP/UF, endereço e código postal livres, telefone com o código do país, e só cartão (Pix e boleto exigem
+// CPF). O servidor faz o resto (lib/estrangeiro.js). Desmarcado, nada muda. Lista: ISO-2 + código telefônico; o nome
+// sai do Intl.DisplayNames em português (sem ele, fica a sigla).
+var CK_PAISES='AD376 AE971 AF93 AG1 AL355 AM374 AO244 AR54 AT43 AU61 AW297 AZ994 BA387 BB1 BD880 BE32 BF226 BG359 BH973 BI257 BJ229 BM1 BN673 BO591 BR55 BS1 BT975 BW267 BY375 BZ501 CA1 CD243 CF236 CG242 CH41 CI225 CL56 CM237 CN86 CO57 CR506 CU53 CV238 CW599 CY357 CZ420 DE49 DJ253 DK45 DM1 DO1 DZ213 EC593 EE372 EG20 ER291 ES34 ET251 FI358 FJ679 FM691 FO298 FR33 GA241 GB44 GD1 GE995 GF594 GH233 GI350 GL299 GM220 GN224 GP590 GQ240 GR30 GT502 GW245 GY592 HK852 HN504 HR385 HT509 HU36 ID62 IE353 IL972 IN91 IQ964 IR98 IS354 IT39 JM1 JO962 JP81 KE254 KG996 KH855 KI686 KM269 KN1 KR82 KW965 KY1 KZ7 LA856 LB961 LC1 LI423 LK94 LR231 LS266 LT370 LU352 LV371 LY218 MA212 MC377 MD373 ME382 MG261 MH692 MK389 ML223 MM95 MN976 MO853 MQ596 MR222 MT356 MU230 MV960 MW265 MX52 MY60 MZ258 NA264 NC687 NE227 NG234 NI505 NL31 NO47 NP977 NR674 NZ64 OM968 PA507 PE51 PF689 PG675 PH63 PK92 PL48 PR1 PS970 PT351 PW680 PY595 QA974 RE262 RO40 RS381 RU7 RW250 SA966 SB677 SC248 SD249 SE46 SG65 SI386 SK421 SL232 SM378 SN221 SO252 SR597 SS211 ST239 SV503 SY963 SZ268 TD235 TG228 TH66 TJ992 TL670 TM993 TN216 TO676 TR90 TT1 TV688 TW886 TZ255 UA380 UG256 US1 UY598 UZ998 VA39 VC1 VE58 VN84 VU678 WS685 YE967 ZA27 ZM260 ZW263';
+var _ckPaisLista=null;
+function ckPaisLista(){
+  if(_ckPaisLista)return _ckPaisLista;
+  var dn=null;try{dn=new Intl.DisplayNames(['pt-BR'],{type:'region'});}catch(e){}
+  _ckPaisLista=CK_PAISES.split(' ').map(function(x){var c=x.slice(0,2),n=c;try{if(dn)n=dn.of(c)||c;}catch(e){}return {c:c,d:x.slice(2),n:n};});
+  try{_ckPaisLista.sort(function(a,b){return a.n.localeCompare(b.n,'pt-BR');});}catch(e){}
+  return _ckPaisLista;
+}
+function ckPaisDdi(c){var l=ckPaisLista();for(var i=0;i<l.length;i++)if(l[i].c===c)return l[i].d;return '';}
+function ckPaisesPreenche(){
+  var sel=document.getElementById('ck-pais');if(!sel||sel.options.length>1)return;
+  sel.innerHTML='<option value="">Selecione o país</option>'+ckPaisLista().map(function(p){return '<option value="'+p.c+'">'+esc(p.n)+(p.n!==p.c?' ('+p.c+')':'')+'</option>';}).join('');
+}
+function ckEstr(){var e=document.getElementById('ck-estr');return !!(e&&e.checked);}
+// Mostra/esconde os campos do modo estrangeiro. Desmarcado, devolve o formulário exatamente ao de sempre.
+function ckAplicaEstr(){
+  var on=ckEstr();
+  function mostra(id,disp){var e=document.getElementById(id);if(e)e.style.display=disp;}
+  mostra('ck-doc-fld',on?'none':'');mostra('ck-pass-fld',on?'':'none');
+  mostra('ck-phone-fld',on?'none':'');mostra('ck-iphone-fld',on?'':'none');
+  mostra('ck-addr-br',on?'none':'flex');mostra('ck-pais-fld',on?'':'none');mostra('ck-addr-int',on?'flex':'none');
+  mostra('ck-estr-nota',(on&&_ckCycle==='anual')?'':'none');
+  var mr=document.getElementById('ck-method-row');
+  if(mr)mr.querySelectorAll('[data-method]').forEach(function(b){b.disabled=on&&b.getAttribute('data-method')!=='credit_card';});
+  var ad=document.getElementById('ck-addr');if(ad)ad.placeholder=on?'Rua / avenida':'Rua / Avenida e bairro';
+  var nu=document.getElementById('ck-numero');if(nu){if(on)nu.setAttribute('inputmode','text');else nu.setAttribute('inputmode','numeric');}
+  if(on)ckPaisesPreenche();
+}
+// Lê e confere os dados do modo estrangeiro; devolve {erro} ou o que vai ao servidor.
+function ckLeEstr(){
+  function v(id){return String((document.getElementById(id)||{}).value||'').trim();}
+  var pass=v('ck-pass').toUpperCase().replace(/[^A-Z0-9]+/g,'');
+  if(pass.length<5||pass.length>20)return {erro:'Informe o número do passaporte (5 a 20 letras e números).'};
+  var ddi=v('ck-ddi').replace(/\D+/g,''),tel=v('ck-iphone').replace(/\D+/g,'');
+  if(ddi.length<1||ddi.length>4)return {erro:'Informe o código do país do telefone (ex.: +351).'};
+  if(tel.length<6||tel.length>15)return {erro:'Informe o número de telefone.'};
+  var pais=v('ck-pais');
+  if(!/^[A-Z]{2}$/.test(pais))return {erro:'Selecione o país.'};
+  var addr=v('ck-addr'),numero=v('ck-numero'),city=v('ck-city'),czip=v('ck-czip'),reg=v('ck-reg');
+  if(!addr)return {erro:'Informe o endereço.'};
+  if(!numero)return {erro:'Informe o número.'};
+  if(!city)return {erro:'Informe a cidade.'};
+  if(czip.replace(/[^A-Za-z0-9]+/g,'').length<2)return {erro:'Informe o código postal (se o seu país não usa, escreva 0000).'};
+  return {passaporte:pass,pais:pais,ddi:ddi,tel:tel,address:{zip:czip,line1:addr+', '+numero,city:city,state:reg,country:pais}};
+}
+// Corpo do pedido: brasileiro sai igual ao de sempre; estrangeiro troca CPF/telefone/endereço.
+function ckCorpoEstr(o,ext){
+  if(!ext)return o;
+  o.estrangeiro=true;o.passaporte=ext.passaporte;o.pais=ext.pais;o.phone_country=ext.ddi;o.phone=ext.tel;o.document='';o.address=ext.address;
+  return o;
+}
 function ckTier(){return (ENDO_TIERS||[]).filter(function(x){return x&&x.key===_ckPlan;})[0]||null;}
 function ckMonthlyCents(){var a=_pmCfg&&_pmCfg.amounts;if(a&&a[_ckPlan])return a[_ckPlan];var t=ckTier();return t?Math.round(t.preco*100):0;}
 function ckFounder(){return (_pmCfg&&_pmCfg.founder)||null;}
@@ -13249,7 +13336,32 @@ function ckCouponVal(){var e=document.getElementById('ck-coupon');return e?(e.va
 // Quem JÁ É fundador renova a R$ 540 para sempre, mesmo com a oferta encerrada (30/11/2026): o servidor
 // confere (lib/founder.js ehFundador) e a tela pergunta à RPC endodirect_sou_fundador (só da própria conta).
 var _ckSouFundador=null,_ckSouFundadorDe='';
-function ckFounderAberto(){var f=ckFounder();return !!(f&&(f.enabled||_ckSouFundador===true));}
+// RESERVA DE VAGA (01/12/2026): e-mail com vaga de Sócio-fundador guardada (endodirect_fundador_reservas, dentro do
+// prazo da reserva) vê a oferta e paga o preço de fundador depois do encerramento. A tela pergunta a
+// /api/checkout/config com a sessão; a resposta fala só da própria conta (founderReservado).
+var _ckReservado=null,_ckReservadoDe='',_ckReservaEmVoo=false;
+function ckFounderAberto(){var f=ckFounder();return !!(f&&(f.enabled||_ckSouFundador===true||_ckReservado===true));}
+function ckChecaReserva(){
+  var client=getSupabaseClient();if(!client||!client.auth||!currentUser||!currentUser.email)return;
+  var em=String(currentUser.email).toLowerCase();
+  if(_ckReservadoDe!==em){_ckReservado=null;_ckReservadoDe=em;_ckReservaEmVoo=false;}
+  if(_ckReservado!==null||_ckReservaEmVoo)return;
+  _ckReservaEmVoo=true;
+  Promise.resolve(client.auth.getSession()).then(function(r){
+    var tok=r&&r.data&&r.data.session&&r.data.session.access_token;if(!tok)return null;
+    return fetch('/api/checkout/config',{headers:{Authorization:'Bearer '+tok}}).then(function(x){return x.json();});
+  }).then(function(d){
+    if(_ckReservadoDe!==em)return;
+    _ckReservaEmVoo=false;
+    if(!d)return;
+    _ckReservado=d.founderReservado===true;
+    if(!_ckReservado)return;
+    var cp=document.getElementById('ck-coupon'),f=ckFounder();
+    if(cp&&!cp.value&&_ckPlan===((f&&f.plan)||'gold')&&_ckCycle==='anual')cp.value=String((f&&f.coupon)||'FUNDADOR');
+    try{ckUpdateView();}catch(e){}
+    try{var sc=document.getElementById('assine-screen');if(sc&&sc.style.display!=='none'){renderAssineFounder();renderAssinePlans();}}catch(e){}
+  }).catch(function(){if(_ckReservadoDe===em)_ckReservaEmVoo=false;});
+}
 function ckChecaFundador(){
   var client=getSupabaseClient();if(!client||!currentUser||!currentUser.email)return;
   var em=String(currentUser.email).toLowerCase();
@@ -13321,7 +13433,9 @@ function ckFillInstallments(){
   sel.innerHTML=html;if(cur)sel.value=cur;
 }
 function ckUpdateView(){
+  if(ckEstr()&&_ckMethod!=='credit_card'){_ckMethod='credit_card';ckSeg('ck-method-row','data-method',_ckMethod);} // sem CPF: só cartão
   var anual=_ckCycle==='anual';var method=anual?_ckMethod:'credit_card';
+  ckAplicaEstr();
   var mr=document.getElementById('ck-method-row');if(mr)mr.style.display=anual?'flex':'none';
   var cardF=document.getElementById('ck-card-fields');if(cardF)cardF.style.display=(method==='credit_card')?'block':'none';
   var addrF=document.getElementById('ck-addr-fields');if(addrF)addrF.style.display=(method==='credit_card'||method==='boleto')?'block':'none';
@@ -13334,7 +13448,7 @@ function ckUpdateView(){
   // Contador regressivo sob o cupom de Sócio-fundador aplicado, enquanto a oferta está aberta.
   var ckFc=document.getElementById('ck-founder-cont');
   if(ckFc){var _fz=ckFounder(),_fdOn=!!(ckFounderActive()&&_fz&&_fz.enabled&&_fz.ate&&window.fundadorContagemTxt&&window.fundadorContagemTxt(Date.parse(_fz.ate),Date.now()));ckFc.style.display=_fdOn?'block':'none';if(_fdOn)try{window.fundadorContagem(_fz.ate);}catch(e){}}
-  if(cpMsg){if(ckFounderActive()){var fa=ckFounder();cpMsg.textContent=(fa&&!fa.enabled&&_ckSouFundador)?'🎟️ Preço de Sócio-fundador garantido na sua renovação.':'🎟️ Cupom Sócio-fundador aplicado!';cpMsg.style.color='#4ade80';}else if(anual&&ckCouponVal()){
+  if(cpMsg){if(ckFounderActive()){var fa=ckFounder();cpMsg.textContent=(fa&&!fa.enabled&&_ckSouFundador)?'🎟️ Preço de Sócio-fundador garantido na sua renovação.':((fa&&!fa.enabled&&_ckReservado===true)?'🎟️ Sua vaga de Sócio-fundador está garantida.':'🎟️ Cupom Sócio-fundador aplicado!');cpMsg.style.color='#4ade80';}else if(anual&&ckCouponVal()){
       var cv=ckCouponVal(),fz=ckFounder(),txt='Cupom não aplicável a este plano.',cor='#f0a0a0';
       if(ckEhFundadorCod(cv)){if(fz&&fz.encerrada)txt='A oferta de Sócio-fundador foi encerrada.';}
       else if(_ckParc.cod===cv&&_ckParc.estado==='conferindo'){txt='Conferindo o cupom…';cor='#8a93a3';}
@@ -13355,7 +13469,7 @@ function ckUpdateView(){
   if(pay)pay.textContent=!anual?'Assinar agora':(method==='pix'?'Gerar PIX':(method==='boleto'?'Gerar boleto':'Pagar agora'));
 }
 function ckSetCycle(c){_ckCycle=(c==='anual')?'anual':'mensal';if(_ckCycle!=='anual')_ckMethod='credit_card';ckSeg('ck-cycle-row','data-cycle',_ckCycle);ckSeg('ck-method-row','data-method',_ckMethod);ckErr('');ckUpdateView();}
-function ckSetMethod(m){if(_ckCycle!=='anual')return;_ckMethod=['credit_card','pix','boleto'].indexOf(m)>=0?m:'credit_card';ckSeg('ck-method-row','data-method',_ckMethod);ckErr('');ckUpdateView();}
+function ckSetMethod(m){if(_ckCycle!=='anual')return;if(ckEstr()&&m!=='credit_card')return;_ckMethod=['credit_card','pix','boleto'].indexOf(m)>=0?m:'credit_card';ckSeg('ck-method-row','data-method',_ckMethod);ckErr('');ckUpdateView();}
 function openCheckout(key){
   var t=(ENDO_TIERS||[]).filter(function(x){return x&&x.key===key;})[0];
   if(!t)return;
@@ -13369,13 +13483,18 @@ function openCheckout(key){
   ['ck-num','ck-exp','ck-cvv'].forEach(function(id){var e=document.getElementById(id);if(e)e.value='';});
   // Pré-preenche os dados de cobrança salvos (nunca o cartão), agilizando próximas compras.
   (function(){var b=lsGet('ck_billing')||{};function pf(id,v){var e=document.getElementById(id);if(e)e.value=v||'';}
-    pf('ck-name',b.name||(currentUser&&currentUser.name)||'');pf('ck-doc',b.doc);pf('ck-phone',b.phone);pf('ck-cep',b.cep);pf('ck-uf',b.uf);pf('ck-addr',b.addr);pf('ck-numero',b.numero);pf('ck-city',b.city);})();
+    pf('ck-name',b.name||(currentUser&&currentUser.name)||'');pf('ck-doc',b.doc);pf('ck-phone',b.phone);pf('ck-cep',b.cep);pf('ck-uf',b.uf);pf('ck-addr',b.addr);pf('ck-numero',b.numero);pf('ck-city',b.city);
+    // modo estrangeiro (só quem já usou tem estes campos no ck_billing)
+    var es=document.getElementById('ck-estr');if(es)es.checked=!!b.estr;
+    if(b.estr||b.pais){ckPaisesPreenche();pf('ck-pais',b.pais);}
+    pf('ck-pass',b.pass);pf('ck-ddi',b.ddi);pf('ck-iphone',b.iphone);pf('ck-czip',b.czip);pf('ck-reg',b.reg);})();
   var cpEl=document.getElementById('ck-coupon');if(cpEl)cpEl.value=(window.__lpCoupon||cupomLink||'');window.__lpCoupon='';
   ckParcConfere();
   ckSeg('ck-cycle-row','data-cycle',startCycle);ckSeg('ck-method-row','data-method','credit_card');
   var pay=document.getElementById('ck-pay');if(pay)pay.disabled=false;
   loadPmConfig(function(){ckUpdateView();});
   ckChecaFundador();
+  ckChecaReserva();
   ckUpdateView();
   var m=document.getElementById('checkout-modal');if(m)m.style.display='flex';
 }
@@ -13475,15 +13594,18 @@ function ckPay(){
   var btn=document.getElementById('ck-pay');if(!btn||btn.disabled)return;
   ckErr('');
   var anual=_ckCycle==='anual';var method=anual?_ckMethod:'credit_card';
+  var estr=ckEstr(),ext=null;
+  if(estr&&method!=='credit_card'){ckErr('Pix e boleto exigem CPF. Sem CPF, o pagamento é no cartão de crédito.');return;}
   var doc=(document.getElementById('ck-doc').value||'').replace(/\D+/g,'');
   var phone=(document.getElementById('ck-phone').value||'').replace(/\D+/g,'');
   var email=(currentUser&&currentUser.email)||'';
   if(!email){ckErr('Sessão expirada. Entre novamente.');return;}
-  if(doc.length!==11){ckErr('Informe um CPF válido (11 dígitos).');return;}
-  if(phone.length<10){ckErr('Informe um celular válido com DDD.');return;}
+  if(estr){ext=ckLeEstr();if(ext.erro){ckErr(ext.erro);return;}}
+  if(!estr&&doc.length!==11){ckErr('Informe um CPF válido (11 dígitos).');return;}
+  if(!estr&&phone.length<10){ckErr('Informe um celular válido com DDD.');return;}
   var needAddr=(method==='credit_card'||method==='boleto');
   var cep='',uf='',addr='',numero='',city='',line1='';
-  if(needAddr){
+  if(needAddr&&!estr){
     cep=(document.getElementById('ck-cep').value||'').replace(/\D+/g,'');
     uf=(document.getElementById('ck-uf').value||'').trim().toUpperCase();
     addr=(document.getElementById('ck-addr').value||'').trim();
@@ -13496,10 +13618,13 @@ function ckPay(){
     if(uf.length!==2){ckErr('Informe a UF (2 letras).');return;}
     line1=addr+', '+numero;
   }
-  var address=needAddr?{zip:cep,line1:line1,city:city,state:uf}:undefined;
+  var address=needAddr?(ext?ext.address:{zip:cep,line1:line1,city:city,state:uf}):undefined;
   // Salva os dados de cobrança (NUNCA o cartão) para pré-preencher nas próximas compras.
   try{var _pb=lsGet('ck_billing')||{};function _gv(id){return (document.getElementById(id)||{}).value||'';}
-    lsSet('ck_billing',{name:_gv('ck-name').trim()||_pb.name||'',doc:_gv('ck-doc')||_pb.doc||'',phone:_gv('ck-phone')||_pb.phone||'',cep:_gv('ck-cep')||_pb.cep||'',uf:_gv('ck-uf')||_pb.uf||'',addr:_gv('ck-addr')||_pb.addr||'',numero:_gv('ck-numero')||_pb.numero||'',city:_gv('ck-city')||_pb.city||''});try{queueRemoteStateSave();}catch(e){}}catch(e){}
+    var _nb={name:_gv('ck-name').trim()||_pb.name||'',doc:_gv('ck-doc')||_pb.doc||'',phone:_gv('ck-phone')||_pb.phone||'',cep:_gv('ck-cep')||_pb.cep||'',uf:_gv('ck-uf')||_pb.uf||'',addr:_gv('ck-addr')||_pb.addr||'',numero:_gv('ck-numero')||_pb.numero||'',city:_gv('ck-city')||_pb.city||''};
+    // modo estrangeiro: guarda junto (passaporte, país, telefone internacional, código postal e região)
+    if(estr||_pb.estr!=null){_nb.estr=estr;_nb.pass=_gv('ck-pass')||_pb.pass||'';_nb.pais=_gv('ck-pais')||_pb.pais||'';_nb.ddi=_gv('ck-ddi')||_pb.ddi||'';_nb.iphone=_gv('ck-iphone')||_pb.iphone||'';_nb.czip=_gv('ck-czip')||_pb.czip||'';_nb.reg=_gv('ck-reg');}
+    lsSet('ck_billing',_nb);try{queueRemoteStateSave();}catch(e){}}catch(e){}
   var holder=(currentUser&&currentUser.name)||email.split('@')[0];
   loadPmConfig(function(cfg){
     if(!cfg||!cfg.enabled||!cfg.public_key){ckErr('O checkout ainda está sendo configurado. Tente novamente em instantes.');return;}
@@ -13524,10 +13649,10 @@ function ckPay(){
         var semResposta=function(){return {semResposta:true};};
         var lerResposta=function(r){return r.json().catch(semResposta);};
         if(!anual){
-          return fetch('/api/checkout/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plan:_ckPlan,card_token:tok.id,email:email,name:name,document:doc,phone:phone,address:address})}).then(lerResposta,semResposta);
+          return fetch('/api/checkout/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(ckCorpoEstr({plan:_ckPlan,card_token:tok.id,email:email,name:name,document:doc,phone:phone,address:address},ext))}).then(lerResposta,semResposta);
         }
         var inst=parseInt((document.getElementById('ck-inst')||{}).value,10)||1;
-        return fetch('/api/checkout/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plan:_ckPlan,method:'credit_card',installments:inst,card_token:tok.id,email:email,name:name,document:doc,phone:phone,address:address,coupon:ckCouponVal()})}).then(lerResposta,semResposta);
+        return fetch('/api/checkout/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(ckCorpoEstr({plan:_ckPlan,method:'credit_card',installments:inst,card_token:tok.id,email:email,name:name,document:doc,phone:phone,address:address,coupon:ckCouponVal()},ext))}).then(lerResposta,semResposta);
       }).then(function(d){
         if(d&&(d.semResposta||d.code==='nao_confirmado')){ckNaoConfirmado(d.semResposta?'':d.error,btn,done);return;}
         // Já tem o plano: o servidor não cobrou. Confere os acessos (pode ser a 1ª compra que já liberou).
@@ -33913,6 +34038,11 @@ document.addEventListener('DOMContentLoaded',function(){
   var ckNum=document.getElementById('ck-num');if(ckNum)ckNum.addEventListener('input',function(){var v=this.value.replace(/\D+/g,'').slice(0,19);this.value=v.replace(/(.{4})/g,'$1 ').trim();});
   var ckDoc=document.getElementById('ck-doc');if(ckDoc)ckDoc.addEventListener('input',function(){var v=this.value.replace(/\D+/g,'').slice(0,11);v=v.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');this.value=v;});
   var ckPhone=document.getElementById('ck-phone');if(ckPhone)ckPhone.addEventListener('input',function(){var v=this.value.replace(/\D+/g,'').slice(0,11);if(v.length>6)v=v.replace(/(\d{2})(\d{5})(\d{1,4})$/,'($1) $2-$3');else if(v.length>2)v=v.replace(/(\d{2})(\d{1,5})$/,'($1) $2');else if(v.length)v=v.replace(/(\d{1,2})$/,'($1');this.value=v;});
+  var ckEstrEl=document.getElementById('ck-estr');if(ckEstrEl)ckEstrEl.addEventListener('change',function(){ckErr('');ckUpdateView();});
+  // País escolhido: o código do telefone vem junto (o aluno pode trocar).
+  var ckPaisEl=document.getElementById('ck-pais');if(ckPaisEl)ckPaisEl.addEventListener('change',function(){var dd=document.getElementById('ck-ddi'),d=ckPaisDdi(this.value);if(dd&&d&&(!dd.value||dd.getAttribute('data-auto')===dd.value)){dd.value='+'+d;dd.setAttribute('data-auto',dd.value);}});
+  var ckDdiEl=document.getElementById('ck-ddi');if(ckDdiEl)ckDdiEl.addEventListener('input',function(){var v=this.value.replace(/\D+/g,'').slice(0,4);this.value=v?'+'+v:'';});
+  var ckPassEl=document.getElementById('ck-pass');if(ckPassEl)ckPassEl.addEventListener('input',function(){var v=this.value.toUpperCase().replace(/[^A-Z0-9]+/g,'').slice(0,20);if(v!==this.value)this.value=v;});
   var ckCep=document.getElementById('ck-cep');if(ckCep)ckCep.addEventListener('input',function(){var v=this.value.replace(/\D+/g,'').slice(0,8);this.value=v.length>5?v.slice(0,5)+'-'+v.slice(5):v;if(v.length===8)ckCepLookup(v);});
   var bStay=document.getElementById('btn-session-stay');if(bStay)bStay.addEventListener('click',keepSessionAlive);
   var bSout=document.getElementById('btn-session-logout');if(bSout)bSout.addEventListener('click',function(){hideSessionWarning();doLogout();});

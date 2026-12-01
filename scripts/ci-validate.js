@@ -2506,6 +2506,17 @@ try {
   fail('regressão do prazo do Sócio-fundador (lib/founder.js, api/checkout/order.js, index.html) falhou:\n' + out);
 }
 
+// 🧨 ALUNO ESTRANGEIRO SEM CPF + VAGA RESERVADA DE FUNDADOR (01/12/2026). Estrangeiro paga no
+//     cartão com passaporte e país; Pix/boleto sem CPF = 400; brasileiro byte a byte igual ao
+//     de antes; a reserva vale fora do prazo só para o e-mail reservado.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-estrangeiro-sem-cpf.js')], { stdio: 'pipe' });
+  ok('estrangeiro sem CPF: cartão com passaporte e país, Pix/boleto recusados, brasileiro igual; reserva de fundador fora do prazo');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão do pagamento sem CPF / reserva de fundador (lib/estrangeiro.js, lib/founder.js, order.js, subscribe.js, config.js, index.html) falhou:\n' + out);
+}
+
 // 🧨 CUPOM DE PARCEIRO (23/11/2026). Desconto no anual igual na tela e no servidor, venda
 //     registrada sem dado de aluno, recusa sem cobrar, webhook/estorno e a conta da comissão.
 try {

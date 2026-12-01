@@ -1,9 +1,42 @@
 ---
 tags: [cofre, pagamentos, area/pagamentos]
-atualizado: 2026-10-14
+atualizado: 2026-12-01
 ---
 
 # Pagamentos pagar.me
+
+## 🌍 ALUNO ESTRANGEIRO SEM CPF E VAGA RESERVADA DE SÓCIO-FUNDADOR (2026-12-01, v558)
+
+**Por quê:** em 30/11 uma aluna estrangeira não conseguiu assinar o Sócio-fundador: o checkout exigia CPF, CEP e UF.
+Decisão e detalhes em [[Decisões]] (01/12/2026). Branch `passaporte`, prévia aguardando o OK do professor.
+
+**Contrato com o servidor** (só com `estrangeiro: true`, booleano; texto `"true"` não liga o modo):
+`{ estrangeiro:true, passaporte, pais, phone_country, phone, address:{ zip, line1, city, state, country } }` em
+`/api/checkout/order` (anual) e `/api/checkout/subscribe` (mensal). Regras em `lib/estrangeiro.js` (`lerEstrangeiro`):
+- **só cartão**: `pix`/`boleto` → 400 `estrangeiro_so_cartao` antes de consultar banco ou pagar.me (Pix e boleto exigem CPF);
+- **cliente v5**: `document` = passaporte (só letras e números, 5–20), `document_type: 'PASSPORT'`, `type: 'individual'`;
+- **endereço** (cliente e `billing_address` do cartão): `country` = ISO-2 do país; `zip_code` = código postal só com
+  letras e números (até 16); `state` = sigla de até 2 caracteres informada pelo aluno, senão a sigla do país, com o nome
+  da região em `line_2` (o formato estrangeiro de `state` não é documentado: assim o campo nunca fica vazio nem longo);
+- **telefone**: `mobile_phone.country_code` = código do país; o número nacional vai como `area_code` (2 primeiros
+  dígitos) + `number` (o resto), porque o pagar.me pede DDD;
+- **pedido anual**: `metadata.estrangeiro = '1'` e `metadata.pais` (para achar no painel).
+Sem `estrangeiro`, os pedidos ao pagar.me são byte a byte os de antes (gabarito em `scripts/test-estrangeiro-sem-cpf.js`).
+Nomes de campos conferidos no SDK oficial `@pagarme/sdk` 5.8.1 (CreateCustomerRequest, CreateAddressRequest,
+CreatePhoneRequest); `PASSPORT` e o limite de 50 caracteres são da referência "Criar cliente". docs.pagar.me não resolve
+na rede deste ambiente.
+
+**Vaga reservada:** `public.endodirect_fundador_reservas` (email pk, motivo, criado_em, valida_ate; RLS sem política;
+estrutura em `supabase/fundador-reservas.sql`, sem dados). `lib/founder.js fundadorReservado(email)` → true só com linha
+do mesmo e-mail e `valida_ate` futuro; banco fora = false. No `order.js`, reservado conta como `renova` (cupom FUNDADOR
+vale fora do prazo, das vagas e do desligamento). `/api/checkout/config` com `Authorization: Bearer <sessão>` acrescenta
+`founderReservado` (só do e-mail da sessão); sem sessão a resposta não muda. Para reservar outra vaga: inserir a linha
+pelo conector (e-mail em minúsculas).
+
+⚠️ **Riscos abertos:** (1) cartão emitido fora do Brasil pode ser recusado se a conta do pagar.me não aceitar venda
+internacional ou pelo antifraude; o motivo da recusa aparece na tela como nas outras recusas; (2) o pagar.me pode exigir
+outro formato de `state`/`zip_code` para outros países (sem documentação); (3) país sem código postal: a tela pede "0000".
+Nada disso foi testado com cartão real.
 
 ## 🧨 COBRANÇA EM DOBRO DE UM GOLD ANUAL — E O FURO QUE A PERMITIA (2026-10-14)
 
@@ -134,7 +167,7 @@ API **v5**. Cartão **tokenizado no navegador** (`POST /core/v5/tokens?appId=PUB
 `PAGARME_PUBLIC_KEY`, `PAGARME_SECRET_KEY`, `PAGARME_WEBHOOK_BASIC_USER`, `PAGARME_WEBHOOK_BASIC_PASS`, `PAGARME_MAX_INSTALLMENTS`, e os valores de plano (ver [[Planos e Preços]]).
 
 ## Endpoints
-- `api/checkout/config.js` — expõe chave pública + valores + estado da oferta de fundador.
+- `api/checkout/config.js` — expõe chave pública + valores + estado da oferta de fundador (+ `founderReservado` da própria sessão, quando ela vem no Bearer).
 - `api/checkout/order.js` — **plano anual** (pagamento único, 365 dias). Cartão/PIX/boleto. Cartão aprovado libera na hora; PIX/boleto liberam pelo webhook.
 - `api/checkout/subscribe.js` — **assinatura mensal** recorrente (preço inline por env).
 - `api/webhooks/pagarme.js` — `URL https://www.endodirect.com.br/api/webhooks/pagarme`. Basic Auth (mesmos valores das env). Eventos: `order.paid`, `charge.paid`, `subscription.charged`, `invoice.paid` (libera) · `charge.refunded`, `charge.chargedback`, `subscription.canceled` (revoga) · `*.payment_failed` (past_due). Idempotente. Escopo via `metadata.scope` (ex.: `plano:gold`, `curso:endoteem`).
