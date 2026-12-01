@@ -7,6 +7,18 @@ atualizado: 2026-11-30
 
 Log de decisões de produto e técnicas (mais recentes no topo).
 
+## 2026-12
+- **🚫 PERSPECTIVA CLÍNICA E RELATO/SÉRIE DE CASOS FORA DO MURAL (2026-12-01, v557).** Professor: *"retirar os artigos de
+  perspectiva clínica, este relato e série de casos, tanto do filtro como também do nosso radar diário"*. Front:
+  `MURAL_TIPOS_RETIRADOS` + `muralTipoRetirado` (grade, filtro e destaques, aluno e professor). Rotina: categorias
+  'relato de caso' e 'série de casos' em `CATEGORIAS_OCULTAS` (ponte.js), além de 'perspectiva'.
+- **🌍 ALUNA ESTRANGEIRA SEM CPF (2026-11-30, 21h).** Não conseguiu assinar Sócio-fundador (o checkout exige CPF). Escolha do
+  professor: garantir a vaga e fazer com calma. Feito: tabela `endodirect_fundador_reservas` (RLS, só service role) com o
+  e-mail dela e `valida_ate` 15/12/2026; rascunho de e-mail a ela no Gmail. PENDENTE: (1) checkout (api/checkout/order.js,
+  lib/founder.js) aplicar o preço de fundador a quem está em `endodirect_fundador_reservas` dentro do prazo; (2) pagamento
+  de estrangeiro no cartão com passaporte (pagar.me v5: `document_type: 'PASSPORT'`, endereço e telefone de outro país;
+  Pix exige CPF). Dados da aluna só no banco e no rascunho, nunca aqui.
+
 ## 2026-11
 - **🧹 TAREFA DO CLAUDE CODE: CARTAS/EDITORIAIS FORA, SÓ COMUNICADO IMPORTANTE, RSS DE REVISTA COM CARD (2026-11-30).**
   Regras do professor: (1) *carta, resposta a carta ("Reply to", "Letter", "Comment on", "Correspondence"), editorial,

@@ -251,7 +251,7 @@ function acao(nome) {
     ok('professor/admin continua vendo', ctxAdm.muralVisivelAoAluno({ sourceId: 'pubmed:1', aiSummary: false, at: novo }));
     const grade = corpo(HTML, 'function muralGradeHTML(');
     ok('🧨 grade do Mural: painel do aluno usa a lista filtrada; o do professor, tudo',
-      /var lista=admin\?admAvisos:admAvisos\.filter\(muralVisivelAoAluno\);/.test(grade) && /muralSortList\(lista,e\.s\)/.test(grade) && /muralDestaqueItem\(lista\)/.test(grade));
+      /var lista=\(admin\?admAvisos:admAvisos\.filter\(muralVisivelAoAluno\)\)\.filter\(/.test(grade) && /muralSortList\(lista,e\.s\)/.test(grade) && /muralDestaqueItem\(lista\)/.test(grade));
     ok('destaques NEJM/Lancet do dashboard também filtram', /!muralVisivelAoAluno\(a\)/.test(corpo(HTML, 'function destaquesLista(')));
     const cache = Number((ler('sw.js').match(/var CACHE = 'endodirect-v(\d+)';/) || [])[1]);
     ok('sw.js com o cache novo (index.html mudou)', cache >= 554, String(cache));
