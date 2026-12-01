@@ -43,7 +43,8 @@ ok('Podcasts: navegação e caixa ligadas, escolha guardada', /muralPagerHTML\(p
 ok('🧨 trocar o filtro dos Podcasts volta à página 1', /k==='podfilter'\)\{podFilter=v;podPagina=0;renderPodcasts\(\);\}/.test(html));
 ok('estado dos Podcasts lido do aparelho (6/12/24, padrão 6: "menos episódios por página"; a grade de 3 ou 2 colunas fecha as linhas)', /\nvar podPor=listaPorLido\('pod_por_pagina',POD_POR_OPCOES\),podPagina=0,podMaisLigado=false,/.test(html) && /\nvar POD_POR_OPCOES=\[6,12,24\];/.test(html) && /listaPorHTML\('pod',podPor,_ver\.length,[^\n]*POD_POR_OPCOES\)/.test(html));
 const sr = corpo('renderSR');
-ok('🧨 Revisão mostra só a fatia da página', /DB\.fc\.slice\(srPagina\*srPor,srPagina\*srPor\+srPor\)\.map\(/.test(sr) && !/el\.innerHTML=DB\.fc\.map/.test(sr));
+// 01/12/2026: a Revisão pagina a lista JÁ FILTRADA (busca, subespecialidade, estado), não mais o DB.fc inteiro.
+ok('🧨 Revisão mostra só a fatia da página (da lista filtrada)', /var _pg=listaPaginas\(lista\.length,srPor,srPagina\);srPagina=_pg\.pagina;/.test(sr) && /lista\.slice\(srPagina\*srPor,srPagina\*srPor\+srPor\)\.map\(srItemHTML\)/.test(sr) && !/el\.innerHTML=DB\.fc\.map/.test(sr));
 ok('Revisão: navegação e caixa ligadas, escolha guardada', /muralPagerHTML\(srPagina,_pg\.paginas,'srl-pag'\)/.test(sr) && /qotdArchLigaPaginacao\(el,'srl',function\(n\)\{srPor=n;lsSet\('sr_por_pagina',n\);srPagina=0;renderSR\(\);\}/.test(sr) && /\nvar srPor=listaPorLido\('sr_por_pagina'\),srPagina=0;/.test(html));
 ok('caixa com 16 px no celular (o iPhone não amplia)', /@media \(max-width:820px\)\{\.lista-por select\{font-size:16px\}\}/.test(html));
 if (bad) { console.log('✗ paginação de Podcasts e Revisão: ' + bad + ' falha(s)'); process.exit(1); }

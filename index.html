@@ -311,6 +311,7 @@ html[data-theme="light"] .qo.correct{color:#16a34a!important}
 html[data-theme="light"] .q-fb.annul{background:#fffbeb;color:#b45309;border-color:#fde68a}
 html[data-theme="light"] .q-fb.ok{color:#16a34a;border-color:#bbf7d0}
 html[data-theme="light"] .q-fb.er{border-color:#fecaca}
+html[data-theme="light"] .sf-bloco.esperada>b{color:#15803d}
 html[data-theme="light"] .sr-easy{background:#dcfce7;color:#16a34a}
 html[data-theme="light"] .sr-good{background:#dbeafe;color:#2563eb}
 html[data-theme="light"] .tag-sub-diabetes{background:#dbeafe;color:#1d4ed8}
@@ -382,16 +383,14 @@ html[data-theme="light"] #login-screen{box-shadow:inset 0 env(safe-area-inset-to
 .mobile-nav-head{display:none}
 .mobile-nav-backdrop{display:none}
 .tb-right{display:flex;align-items:center;gap:.6rem}
-.tb-user{display:flex;align-items:center;gap:.5rem;cursor:pointer;position:relative}
+.tb-user{display:flex;align-items:center;position:relative}
 .tb-uname{font-size:.76rem;font-weight:600;color:var(--tx)}
 .tb-usub{font-size:.62rem;color:var(--t3)}
 .tb-avatar{width:30px;height:30px;background:var(--navy);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.73rem;font-weight:700;color:#fff;flex-shrink:0}
-.btn-cta{background:var(--blue);color:#fff;border:none;border-radius:99px;padding:.36rem .85rem;font-size:.73rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:4px;font-family:var(--font);white-space:nowrap}
 .user-menu{display:none;position:absolute;top:calc(100% + 8px);right:0;background:var(--surface);border:1px solid var(--bd);border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.12);min-width:170px;z-index:300;padding:.3rem 0}
 .user-menu-hd{padding:.5rem .9rem .3rem;border-bottom:1px solid var(--bd)}
 .um-name{font-size:.78rem;font-weight:600}
 .um-email{font-size:.65rem;color:var(--t3)}
-.um-btn{display:block;width:100%;background:none;border:none;font-family:var(--font);font-size:.78rem;color:var(--red);text-align:left;padding:.45rem .9rem;cursor:pointer}
 .workspace{flex:1;display:flex;overflow:hidden}
 .sidebar{width:240px;background:var(--navy);display:flex;flex-direction:column;padding:.6rem .5rem;flex-shrink:0;overflow-y:auto}
 .sb-sec{font-size:.54rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);padding:.55rem .82rem .22rem;margin-top:.3rem}
@@ -1033,6 +1032,41 @@ textarea{resize:vertical;line-height:1.6}
 .q-revisa{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .45rem;text-align:left;margin:.1rem 0 .4rem;white-space:normal;line-height:1.35}
 .q-revisa-cap{font-weight:400;color:var(--t2);font-size:.92em}
 .sf-revisa:not(:empty){margin-top:.5rem}
+/* SIMULADO SÓ DO BANCO (01/12/2026): Instituição e Ano numa linha discreta, a contagem do que há com os filtros, a
+   caixa da resposta discursiva e, no relatório, a resposta do aluno, a esperada e a autoavaliação. */
+#sf-setup .seg>label{text-transform:none;letter-spacing:0} /* dentro do .fld2, o rótulo do campo viraria MAIÚSCULAS */
+.sf-filtros{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;margin:.1rem 0 .5rem}
+.sf-filtros label{display:flex;align-items:center;gap:.4rem;min-width:0;max-width:100%;margin:0;font-size:.72rem;font-weight:500;color:var(--t2)}
+.sf-filtros select{width:auto;min-width:0;max-width:200px;font-size:.74rem;padding:.22rem .5rem;color:var(--t2)}
+.sf-disp{font-size:.74rem;color:var(--t2);line-height:1.5;margin:0 0 .7rem}
+.sf-disp:empty{display:none}
+.sf-disp.vazio{color:var(--red)}
+.sf-disc{min-height:10rem;font-size:.84rem;line-height:1.6}
+.sf-disc-dica{font-size:.68rem;color:var(--t3);margin-top:.3rem;line-height:1.45}
+.sf-placar-linhas{display:grid;gap:.2rem;max-width:22rem;margin:.6rem auto 0;font-size:.78rem;color:var(--t2);text-align:left}
+.sf-placar-linhas div{display:flex;justify-content:space-between;gap:.8rem;border-top:1px solid var(--bd);padding-top:.2rem}
+.sf-placar-linhas b{color:var(--tx);white-space:nowrap}
+.sf-placar-nota{font-size:.7rem;color:var(--t3);margin-top:.4rem}
+.sf-pend{max-width:30rem;margin:.55rem auto 0;font-size:.76rem;line-height:1.5;color:var(--gold-tx);background:var(--gold-l);border:1px solid var(--gold);border-radius:10px;padding:.4rem .8rem}
+.sf-rev-tipo{font-size:.62rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--t3);margin-bottom:.25rem}
+.sf-bloco{white-space:pre-wrap;overflow-wrap:break-word;font-size:.76rem;line-height:1.6;border-radius:var(--rs);padding:.5rem .7rem;margin-top:.45rem}
+.sf-bloco>b{display:block;font-size:.62rem;letter-spacing:.07em;text-transform:uppercase;margin-bottom:.15rem}
+.sf-bloco.aluno{background:var(--s2);border:1px solid var(--bd);color:var(--tx)}
+.sf-bloco.aluno>b{color:var(--t3)}
+.sf-bloco.esperada{background:var(--grn-l);border:1px solid rgba(34,197,94,.35);color:var(--t2)}
+.sf-bloco.esperada>b{color:var(--grn)}
+.sf-bloco img{max-width:100%;display:block;border-radius:8px;margin-top:.45rem;border:1px solid var(--bd)}
+.sf-autoav{margin-top:.6rem}
+.sf-autoav-tit{font-size:.74rem;font-weight:600;color:var(--tx);margin-bottom:.35rem}
+.sf-autoav-bts{display:flex;flex-wrap:wrap;gap:.4rem}
+.sf-autoav-bt{min-height:36px;padding:.35rem .8rem;border-radius:9px;border:1px solid var(--bd2);background:var(--surface);color:var(--t2);font:600 .76rem var(--font);cursor:pointer}
+.sf-autoav-bt:hover{border-color:var(--blue);color:var(--tx)}
+.sf-autoav-bt[aria-pressed="true"]{color:#0b1325}
+.sf-autoav-bt.certo[aria-pressed="true"]{background:var(--grn);border-color:var(--grn)}
+.sf-autoav-bt.parcial[aria-pressed="true"]{background:var(--gold);border-color:var(--gold)}
+.sf-autoav-bt.errado[aria-pressed="true"]{background:var(--red);border-color:var(--red)}
+.sf-autoav-nota{font-size:.72rem;color:var(--t3);margin-top:.5rem}
+@media (hover:none) and (pointer:coarse){.sf-disc{font-size:16px}}
 .sf-comparar{margin:.65rem auto 0;max-width:30rem;font-size:.86rem;line-height:1.5;color:var(--tx);background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:.45rem 1rem}
 .sf-comparar b{color:var(--gold)}
 .pf-lb-liga{display:flex;align-items:center;gap:.45rem;font-size:.84rem;font-weight:600;margin-bottom:.6rem;cursor:pointer}
@@ -1767,11 +1801,9 @@ html[data-theme="light"] .cat-pill.on{background:var(--blue);border-color:var(--
   .tb-logo-dark{display:none}
   html[data-theme="light"] .tb-logo-light{display:none}
   html[data-theme="light"] .tb-logo-dark{display:inline-block}
-  .tb-user>div:first-child{display:none}
   #panel-mmap.mm-open .mm-gen-card{display:none}
   .tb-bc{display:none}
   .tb-right{gap:.35rem;margin-left:auto}
-  .btn-cta{padding:.34rem .58rem;font-size:.68rem}
   .tb-uname{max-width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .workspace{display:block;overflow:visible}
   body.mobile-nav-open{overflow:hidden}
@@ -2321,6 +2353,16 @@ html[data-theme="light"] .adm-toc-it.on{color:#2f5fc4}
 .fbp-ok{font-size:.82rem;color:var(--grn);font-weight:600}
 @media (max-width:820px){
   #sf-setup,#sf-report{padding:.85rem .9rem!important}
+  /* Prova do Simulado (01/12/2026): a coluna de navegação (195 px) deixava a questão com metade da tela. Os números
+     viram uma faixa no alto, que rola de lado dentro dela; a questão fica com a largura toda. */
+  #sf-exam .sf-corpo{flex-direction:column}
+  #sf-exam .sf-navcol{width:auto!important;border-right:0!important;border-bottom:1px solid var(--bd);padding:.45rem .9rem!important;overflow:visible!important}
+  #sf-exam .sf-navtit{display:none}
+  #sf-nav{flex-wrap:nowrap!important;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:thin}
+  #sf-nav .sf-nav-btn{flex:0 0 auto;width:32px;height:32px}
+  #sf-exam .sf-qcol{padding:.9rem .9rem 1.1rem!important}
+  #sf-exam .sf-header{padding:.5rem .9rem;gap:.6rem}
+  #sf-exam-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   /* PAINEL DO PROFESSOR (proposta 9): abas de Provas em três colunas iguais (a 3ª saía cortada); abas de Cursos
      sem quebrar o texto; capas dos cursos em 2 colunas, como no painel do aluno. */
   .adm-subtabs{gap:0;overflow-x:visible}
@@ -2402,7 +2444,171 @@ html[data-theme="light"] .adm-toc-it.on{color:#2f5fc4}
   .pod-card .pod-links{display:none}
   .pod-longo:not(.pod-aberto) .pod-texto .pod-desc{max-height:4.7em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent);margin-bottom:.2rem}
   .pod-mais{display:inline-flex;margin:0 0 .55rem;padding:.35rem .75rem;border:1px solid var(--bd2);border-radius:999px;background:transparent;color:var(--blue);font:600 .76rem var(--font);cursor:pointer}
-  #sr-card-list .sr-item,#err-card-list .sr-item{flex-direction:row}
+  #err-card-list .sr-item{flex-direction:row}
+}
+/* REVISÃO NO FORMATO NOVO (01/12/2026; professor: "vamos melhorar também o layout aqui das revisões, deixá-lo mais
+   moderno, e mais funcional e bonito"). Sessão de hoje com anel, números como atalhos, previsão de 7 dias, lista com
+   busca e filtros (cor da subespecialidade como no card .fc2) e o reset no menu ⋯. Cores só das variáveis do tema. */
+.rv-ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.rv-oculto{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.rv-mais-menu[hidden],.rv-confirma[hidden],.rv-item-resp[hidden]{display:none!important}
+.ph.rv-ph{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.rv-mais{position:relative}
+.rv-mais-btn{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--bd);border-radius:10px;background:transparent;color:var(--t2);cursor:pointer}
+.rv-mais-btn .rv-ic{width:20px;height:20px}
+.rv-mais-btn:hover,.rv-mais-btn[aria-expanded="true"]{background:var(--s2);color:var(--tx)}
+.rv-mais-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:40;min-width:230px;padding:5px;background:var(--surface);border:1px solid var(--bd2);border-radius:12px;box-shadow:0 12px 32px -10px rgba(0,0,0,.45)}
+.rv-mais-item{display:flex;align-items:center;gap:.55rem;width:100%;padding:.6rem .7rem;border:0;border-radius:8px;background:transparent;color:var(--red);font:600 .8rem var(--font);text-align:left;cursor:pointer}
+.rv-mais-item:hover{background:var(--red-l)}
+#panel-sr.rv-em-sessao .rv-mais{display:none}
+.rv-confirma{display:flex;gap:.9rem;align-items:flex-start;margin-bottom:1rem;padding:1rem 1.1rem;border:1px solid color-mix(in srgb,var(--red) 45%,var(--bd));border-radius:14px;background:color-mix(in srgb,var(--red) 8%,var(--surface))}
+.rv-confirma-ic{width:38px;height:38px;flex:none;border-radius:10px;display:grid;place-items:center;color:var(--red);background:color-mix(in srgb,var(--red) 15%,transparent)}
+.rv-confirma-ic .rv-ic{width:20px;height:20px}
+.rv-confirma h2{font-size:.95rem;font-weight:700;color:var(--tx);margin-bottom:.3rem}
+.rv-confirma p{font-size:.8rem;color:var(--t2);line-height:1.55}
+.rv-confirma-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:.8rem}
+.rv-confirma-acts .btn{min-height:38px;padding:.5rem 1rem;font-size:.78rem;font-weight:600}
+#btn-sr-reset-sim{background:#dc2626;border-color:#dc2626;color:#fff}
+#btn-sr-reset-sim:hover{background:#b91c1c;border-color:#b91c1c}
+.rv-topo{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-areas:"hoje prev" "kpis kpis";gap:14px;margin-bottom:1.4rem}
+.rv-hoje{grid-area:hoje}.rv-prev{grid-area:prev;margin:0}.rv-kpis{grid-area:kpis}
+.rv-hoje{position:relative;display:flex;flex-direction:column;border:1px solid var(--bd);border-radius:16px;padding:1.15rem 1.3rem 1.25rem;background:linear-gradient(140deg,color-mix(in srgb,var(--blue) 17%,var(--surface)) 0%,var(--surface) 68%);min-width:0}
+.rv-hoje.ok{background:linear-gradient(140deg,color-mix(in srgb,var(--grn) 14%,var(--surface)) 0%,var(--surface) 68%)}
+.rv-hoje-cab{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin-bottom:.85rem}
+.rv-hoje-rot{font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--t2)}
+.rv-ofensiva{display:inline-flex;align-items:center;gap:.35rem;padding:.2rem .65rem;border-radius:999px;font-size:.72rem;font-weight:700;color:var(--gold-tx);background:color-mix(in srgb,var(--gold) 15%,transparent);border:1px solid color-mix(in srgb,var(--gold) 32%,transparent)}
+.rv-ofensiva .rv-ic{width:14px;height:14px}
+.rv-hoje-corpo{display:flex;align-items:center;gap:1.3rem;flex:1}
+.rv-anel{position:relative;width:118px;height:118px;flex:none}
+.rv-anel>svg{width:100%;height:100%;transform:rotate(-90deg)}
+.rv-anel>svg circle{fill:none;stroke-width:9}
+.rv-anel-f{stroke:color-mix(in srgb,var(--blue) 18%,var(--bd))}
+.rv-anel-p{stroke:var(--blue2);stroke-linecap:round;transition:stroke-dashoffset .5s ease}
+.rv-anel.ok .rv-anel-p{stroke:var(--grn)}
+.rv-anel-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.1}
+.rv-anel-c b{font-size:1.45rem;font-weight:800;color:var(--tx);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.rv-anel-c small{font-size:.8rem;font-weight:700;color:var(--t3)}
+.rv-anel-c span{font-size:.62rem;color:var(--t3);margin-top:.2rem}
+.rv-anel-c .rv-ic{width:44px;height:44px;color:var(--grn);stroke-width:2.4}
+.rv-hoje-info{flex:1;min-width:0}
+.rv-hoje-num{font-size:1.6rem;font-weight:500;color:var(--t2);letter-spacing:-.02em;line-height:1.2}
+.rv-hoje-num b{font-weight:800;color:var(--tx);font-variant-numeric:tabular-nums}
+.rv-hoje-num i{font-style:normal;color:var(--t3);margin:0 .1rem}
+.rv-hoje-num.rv-ok{font-weight:800;color:var(--tx)}
+.rv-hoje-tx{display:flex;flex-wrap:wrap;gap:.25rem .9rem;margin:.45rem 0 .9rem;font-size:.76rem;color:var(--t3)}
+.rv-hoje-tempo{display:inline-flex;align-items:center;gap:.35rem;color:var(--t2);font-weight:600}
+.rv-hoje-tempo .rv-ic{width:14px;height:14px}
+.rv-hoje-msg{display:block;margin-bottom:.35rem;font-size:.82rem;color:var(--t2)}
+.rv-hoje-prox{font-size:.8rem;color:var(--t2);line-height:1.5}
+.rv-hoje-prox b{color:var(--tx)}
+.rv-btn-grande{min-height:44px;padding:.7rem 1.4rem;font-size:.88rem;font-weight:700;border-radius:10px;gap:.5rem}
+.rv-btn-grande .rv-ic{width:15px;height:15px}
+.rv-hoje-vazio{display:flex;gap:1rem;align-items:flex-start}
+.rv-hoje-vazio .rv-hoje-ic{width:44px;height:44px;flex:none;border-radius:12px;display:grid;place-items:center;color:var(--blue2);background:color-mix(in srgb,var(--blue) 15%,transparent)}
+.rv-hoje-vazio .rv-hoje-ic .rv-ic{width:22px;height:22px}
+.rv-hoje-tit{font-size:1.05rem;font-weight:700;color:var(--tx);margin-bottom:.3rem}
+.rv-hoje-vazio .rv-hoje-tx{display:block;font-size:.8rem;color:var(--t2);line-height:1.55}
+.rv-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.rv-kpi{display:flex;align-items:center;gap:.8rem;min-width:0;padding:.85rem 1rem;border:1px solid var(--bd);border-radius:14px;background:var(--surface);color:var(--tx);font-family:var(--font);text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.rv-kpi:hover{border-color:color-mix(in srgb,var(--kc) 55%,var(--bd));background:color-mix(in srgb,var(--kc) 5%,var(--surface))}
+.rv-kpi-ic{width:40px;height:40px;flex:none;border-radius:11px;display:grid;place-items:center;color:var(--kc);background:color-mix(in srgb,var(--kc) 15%,transparent)}
+.rv-kpi-ic .rv-ic{width:20px;height:20px}
+.rv-kpi-tx{display:flex;flex-direction:column;min-width:0}
+.rv-kpi-tx b{font-size:1.4rem;font-weight:800;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--tx)}
+.rv-kpi-l{font-size:.74rem;font-weight:600;color:var(--t2);margin-top:.1rem}
+.rv-kpi-s{font-size:.64rem;color:var(--t3);margin-top:.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv-cab{display:flex;align-items:center;justify-content:space-between;gap:.5rem .8rem;flex-wrap:wrap;margin-bottom:.75rem}
+.rv-h2{font-size:.95rem;font-weight:700;color:var(--tx);letter-spacing:-.01em}
+.rv-mini{font-size:.72rem;font-weight:500;color:var(--t3);letter-spacing:0}
+.rv-prev{display:flex;flex-direction:column;border-radius:16px;padding:1.05rem 1.15rem}
+.rv-barras{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;flex:1;min-height:128px}
+.rv-barra{display:flex;flex-direction:column;align-items:center;min-width:0}
+.rv-barra-n{font-size:.72rem;font-weight:700;color:var(--tx);font-variant-numeric:tabular-nums;margin-bottom:4px}
+.rv-barra.zero .rv-barra-n{color:var(--t3);font-weight:500}
+.rv-barra-t{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid var(--bd2);min-height:64px}
+.rv-barra-t span{display:block;width:min(70%,30px);border-radius:4px 4px 0 0;background:var(--blue2)}
+html[data-theme="light"] .rv-barra-t span{background:var(--blue)}
+.rv-barra-d{font-size:.66rem;color:var(--t3);margin-top:5px;white-space:nowrap}
+.rv-barra.hoje .rv-barra-d{color:var(--tx);font-weight:700}
+.rv-prev-nota{font-size:.68rem;color:var(--t3);line-height:1.5;margin-top:.7rem}
+.rv-lista{min-width:0}
+.rv-btn-ic{gap:.4rem;min-height:32px;font-weight:600}
+.rv-btn-ic .rv-ic{width:12px;height:12px}
+.rv-filtros{display:flex;gap:10px;flex-wrap:wrap}
+.rv-busca{position:relative;flex:1 1 300px;min-width:0;display:block}
+.rv-busca .rv-ic{position:absolute;left:.75rem;top:50%;transform:translateY(-50%);color:var(--t3);pointer-events:none}
+.rv-busca input[type=search]{height:42px;padding-left:2.25rem;border-radius:10px;font-size:.8rem}
+.rv-sub{position:relative;flex:0 1 300px;min-width:0;display:block}
+.rv-dot{position:absolute;left:.8rem;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--rv-cor,var(--t3));pointer-events:none}
+.rv-sub select{height:42px;padding-left:2rem;border-radius:10px;font-size:.8rem;font-weight:600;cursor:pointer}
+.rv-sub.on select{border-color:color-mix(in srgb,var(--rv-cor) 60%,var(--bd2))}
+.rv-estados{display:flex;gap:6px;flex-wrap:wrap;margin:.75rem 0 .9rem}
+.rv-seg{display:inline-flex;align-items:center;gap:.4rem;min-height:34px;padding:.3rem .8rem;border:1px solid var(--bd2);border-radius:999px;background:transparent;color:var(--t2);font:600 .76rem var(--font);cursor:pointer}
+.rv-seg::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sc,var(--t3))}
+.rv-seg-hoje{--sc:var(--red)}.rv-seg-novos{--sc:var(--blue2)}.rv-seg-aprendendo{--sc:var(--gold)}.rv-seg-dominados{--sc:var(--grn)}
+.rv-seg-todos::before{display:none}
+.rv-seg:hover{background:var(--s2);color:var(--tx)}
+.rv-seg.on{background:var(--tx);border-color:var(--tx);color:var(--bg)}
+.rv-n{font-size:.68rem;font-weight:700;padding:.05rem .4rem;border-radius:999px;background:var(--s2);color:var(--t2);font-variant-numeric:tabular-nums}
+.rv-seg.on .rv-n{background:color-mix(in srgb,var(--bg) 22%,transparent);color:var(--bg)}
+.rv-itens{display:flex;flex-direction:column;gap:6px}
+.rv-item{background:var(--surface);border:1px solid var(--bd);border-left:4px solid var(--rv-cor,var(--t3));border-radius:10px;overflow:hidden}
+.rv-item-btn{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:.9rem;width:100%;padding:.72rem .85rem;border:0;background:transparent;color:inherit;font-family:var(--font);text-align:left;cursor:pointer}
+.rv-item-btn:hover{background:var(--s2)}
+.rv-item-tx{display:flex;flex-direction:column;gap:.3rem;min-width:0}
+.rv-item-q{font-size:.83rem;font-weight:600;color:var(--tx);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rv-item.aberto .rv-item-q{display:block}
+.rv-item-meta{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;font-size:.68rem;min-width:0}
+.rv-item-sub{font-weight:700;color:color-mix(in srgb,var(--rv-cor) 70%,var(--tx));background:color-mix(in srgb,var(--rv-cor) 13%,transparent);padding:.1rem .5rem;border-radius:999px;white-space:nowrap}
+.rv-item-tema{color:var(--t3);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rv-item-dir{display:flex;flex-direction:column;align-items:flex-end;gap:.3rem;text-align:right}
+.rv-est{font-size:.64rem;font-weight:700;padding:.12rem .55rem;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+.rv-est-novos{color:var(--blue2);background:color-mix(in srgb,var(--blue2) 14%,transparent);border-color:color-mix(in srgb,var(--blue2) 28%,transparent)}
+.rv-est-aprendendo{color:#fbbf24;background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.3)}
+.rv-est-dominados{color:#4ade80;background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.28)}
+html[data-theme="light"] .rv-est-novos{color:#2f5fc4}
+html[data-theme="light"] .rv-est-aprendendo{color:#a15c07}
+html[data-theme="light"] .rv-est-dominados{color:#15803d}
+.rv-quando{font-size:.7rem;color:var(--t2);white-space:nowrap}
+.rv-quando.hoje{color:var(--red);font-weight:700}
+html[data-theme="light"] .rv-quando.hoje{color:#b91c1c}
+.rv-item-seta{color:var(--t3);display:grid;place-items:center;transition:transform .15s}
+.rv-item.aberto .rv-item-seta{transform:rotate(180deg)}
+.rv-item-resp{padding:.7rem .9rem .85rem;border-top:1px dashed var(--bd2);font-size:.8rem;color:var(--t2);line-height:1.6;background:color-mix(in srgb,var(--grn) 5%,var(--surface))}
+.rv-item-resp-rot{display:block;font-size:.6rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--grn);margin-bottom:.2rem}
+html[data-theme="light"] .rv-item-resp-rot{color:#15803d}
+.rv-link{border:0;background:none;padding:0;color:var(--blue2);font:600 inherit var(--font);text-decoration:underline;cursor:pointer}
+.rv-mais-btn:focus-visible,.rv-mais-item:focus-visible,.rv-kpi:focus-visible,.rv-seg:focus-visible,.rv-item-btn:focus-visible,.rv-btn-grande:focus-visible,.rv-link:focus-visible,#panel-sr .rv-confirma .btn:focus-visible,#btn-sr-sel:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.rv-item-btn:focus-visible{outline-offset:-2px}
+@media (prefers-reduced-motion:reduce){.rv-anel-p,.rv-item-seta,.rv-kpi{transition:none}}
+@media (max-width:1100px){.rv-topo{grid-template-columns:minmax(0,1fr);grid-template-areas:"hoje" "kpis" "prev"}}
+@media (max-width:820px){
+  .rv-hoje{padding:1rem 1rem 1.1rem}
+  .rv-hoje-corpo{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:1rem;align-items:center}
+  .rv-hoje-info{display:contents}
+  .rv-anel{width:92px;height:92px;grid-row:1/span 2}
+  .rv-hoje-num{align-self:end}
+  .rv-hoje-corpo>.rv-hoje-tx,.rv-hoje-msg{align-self:start}
+  .rv-hoje-prox{grid-column:1/-1;margin-top:.75rem}
+  .rv-anel-c b{font-size:1.15rem}
+  .rv-anel-c small{font-size:.7rem}
+  .rv-hoje-num{font-size:1.25rem}
+  .rv-hoje-tx{margin:.35rem 0 .2rem;gap:.15rem .7rem}
+  #sr-hoje .rv-btn-grande{grid-column:1/-1;width:100%;justify-content:center;margin-top:.9rem}
+  .rv-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .rv-kpi{padding:.7rem .75rem;gap:.6rem}
+  .rv-kpi-ic{width:34px;height:34px;border-radius:9px}
+  .rv-kpi-ic .rv-ic{width:17px;height:17px}
+  .rv-kpi-tx b{font-size:1.2rem}
+  .rv-kpi-s{white-space:normal}
+  .rv-estados{gap:5px}
+  .rv-seg{padding:.3rem .62rem;gap:.32rem;font-size:.74rem}
+  .rv-n{padding:.05rem .32rem}
+  .rv-busca,.rv-sub{flex-basis:100%}
+  .rv-busca input[type=search],.rv-sub select{font-size:16px}
+  .rv-barras{min-height:112px;gap:4px}
+  .rv-item-btn{gap:.6rem;padding:.65rem .7rem}
+  .rv-item-seta{display:none}
 }
 /* NOTAS NO CELULAR (proposta 4 da revisão de formatação, 17/11/2026): uma coluna. A lista ocupa a tela; a nota abre
    em tela própria (classe .nota-aberta no painel) com "← Notas" na barra. Os !important vencem o estilo em linha
@@ -2469,8 +2675,6 @@ html[data-theme="light"] .adm-toc-it.on{color:#2f5fc4}
   .mobile-menu-btn{width:40px;height:40px}
   .mobile-menu-btn span{display:none}
   .tb-logo span{display:none}
-  .btn-cta span{display:none}
-  .tb-user{gap:.35rem}
   .tb-uname{max-width:104px;font-size:.72rem}
   .tb-usub{font-size:.58rem}
   .tb-avatar{width:29px;height:29px;border-radius:7px}
@@ -3723,6 +3927,97 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 .mv-tg:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
 .mv-card.mv-aberto>.mv-tg{border-top:0;padding-top:0}
 </style>
+<style>
+/* CANTO DO TOPO NOVO (01/12/2026; o professor aprovou montar a prévia). Perfil num bloco só: avatar redondo com as
+   iniciais e um ANEL na cor do plano (dourado no Gold, prateado no Standard, neutro sem plano), nome e "Gold · Médico(a)
+   Residente" embaixo; o clique abre o menu da conta. Chat IA discreto (borda azul e faísca) e o sininho de novidades
+   entre os dois. O painel do professor usa o mesmo bloco, sem plano. Cores só das variáveis dos dois temas.
+   Teste: scripts/test-cabecalho-perfil.js. */
+.tb-right{gap:.45rem}
+.tb-ic{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.tb-chat{height:34px;display:inline-flex;align-items:center;gap:6px;padding:0 .9rem 0 .72rem;border:1.5px solid var(--blue);border-radius:999px;background:var(--surface);color:var(--blue2);font:600 .76rem var(--font);white-space:nowrap;cursor:pointer;transition:background .12s ease}
+html[data-theme="light"] .tb-chat{color:var(--blue)}
+.tb-chat:hover{background:var(--blue-l)}
+.tb-chat .tb-ic{width:17px;height:17px;flex-basis:17px}
+.tb-sino-wrap{position:relative;display:flex}
+/* A busca do topo (só no celular; no computador ela mora no menu lateral) no mesmo desenho do sininho. */
+.topbar .tb-busca{width:36px;height:36px;border:0;background:transparent;color:var(--t2)}
+.topbar .tb-busca:hover{background:var(--s2);color:var(--tx)}
+.topbar .tb-busca .tb-ic{width:20px;height:20px;flex-basis:20px}
+.tb-sino{position:relative;width:38px;height:38px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;color:var(--t2);cursor:pointer;transition:background .12s ease}
+.tb-sino:hover,.tb-sino[aria-expanded="true"]{background:var(--s2);color:var(--tx)}
+.tb-sino .tb-ic{width:21px;height:21px;flex-basis:21px}
+.tb-sino-n{position:absolute;top:3px;right:2px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#e5484d;color:#fff;font:700 .6rem/17px var(--font);text-align:center;box-shadow:0 0 0 2px var(--surface);pointer-events:none}
+.tb-perfil{display:flex;align-items:center;gap:.6rem;height:44px;padding:0 .55rem 0 .3rem;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--tx);font-family:var(--font);text-align:left;cursor:pointer;transition:background .12s ease,border-color .12s ease}
+.tb-perfil:hover,.tb-perfil[aria-expanded="true"]{background:var(--s2);border-color:var(--bd)}
+.tb-av{--anel:var(--bd2);width:36px;height:36px;flex:0 0 36px;padding:2px;border-radius:50%;background:var(--anel)}
+.tb-av[data-plano="gold"]{--anel:linear-gradient(135deg,#fde68a,#f5b32c 48%,#b9790a)}
+.tb-av[data-plano="standard"]{--anel:linear-gradient(135deg,#f3f5f8,#aeb7c4 48%,#727d8c)}
+.tb-perfil .tb-avatar{width:100%;height:100%;border-radius:50%;border:2px solid var(--surface);background:var(--blue-l);color:var(--blue2);font-size:.74rem;font-weight:700;letter-spacing:.02em}
+html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
+.tb-ident{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.tb-ident .tb-uname{display:block;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.8rem;font-weight:650;color:var(--tx)}
+.tb-ident .tb-usub{display:block;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.68rem;color:var(--t2)}
+.tb-uplano{font-weight:700;color:var(--t2)}
+.tb-av[data-plano="gold"]+.tb-ident .tb-uplano{color:var(--gold-tx)}
+.tb-usub.com-plano #tb-usub:not(:empty)::before{content:"·";margin:0 .32em;color:var(--t3);font-weight:400}
+.tb-chev{width:14px;height:14px;flex:0 0 14px;fill:none;stroke:var(--t3);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s ease}
+.tb-perfil[aria-expanded="true"] .tb-chev{transform:rotate(180deg)}
+/* Menus suspensos do topo (conta e novidades): um aberto por vez; Esc e clique fora fecham (tbPopLigar). */
+.tb-pop{display:none;position:absolute;top:calc(100% + 8px);right:0;z-index:300;background:var(--surface);border:1px solid var(--bd);border-radius:14px;box-shadow:0 16px 40px rgba(6,12,30,.22)}
+.tb-user .user-menu{min-width:248px;padding:.35rem;border-radius:14px;box-shadow:0 16px 40px rgba(6,12,30,.22)}
+.tb-user .user-menu-hd{padding:.55rem .65rem .65rem;margin-bottom:.3rem}
+.tb-user .um-name{font-size:.84rem;font-weight:700;color:var(--tx)}
+.tb-user .um-email{font-size:.7rem;margin-top:.1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.um-sub{display:none;font-size:.72rem;color:var(--t2);margin-top:.1rem}
+.um-it{display:flex;align-items:center;gap:.7rem;width:100%;min-height:38px;padding:0 .65rem;border:0;border-radius:9px;background:none;color:var(--tx);font:500 .82rem var(--font);text-align:left;cursor:pointer}
+.um-it .tb-ic{color:var(--t2)}
+.um-it:hover{background:var(--s2)}
+.um-it.um-sair,.um-it.um-sair .tb-ic{color:var(--red)}
+.um-sep{height:1px;margin:.3rem .25rem;background:var(--bd)}
+.um-pill{margin-left:auto;padding:.1rem .55rem;border-radius:999px;font-size:.66rem;font-weight:700;background:var(--s2);color:var(--t2);border:1px solid var(--bd)}
+.um-pill[data-plano="gold"]{background:var(--gold-l);color:var(--gold-tx);border-color:transparent}
+.um-switch{position:relative;margin-left:auto;width:30px;height:18px;flex:0 0 30px;border-radius:9px;background:var(--bd2);transition:background .15s ease}
+.um-switch::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s ease}
+.um-it[aria-checked="true"] .um-switch{background:var(--blue)}
+.um-it[aria-checked="true"] .um-switch::after{transform:translateX(12px)}
+.tb-sino-pop{width:360px;max-width:calc(100vw - 24px);overflow:hidden}
+.tb-sino-cab{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;padding:.85rem 1rem .65rem;border-bottom:1px solid var(--bd)}
+.tb-sino-cab b{font-size:.9rem;color:var(--tx)}
+.tb-sino-cab span{font-size:.7rem;color:var(--t3);text-align:right}
+.tb-sino-lista{list-style:none;margin:0;padding:.35rem;max-height:min(420px,62vh);overflow-y:auto}
+.tb-sino-it{display:flex;align-items:flex-start;gap:.7rem;width:100%;padding:.6rem;border:0;border-radius:10px;background:none;color:var(--tx);font-family:var(--font);text-align:left;cursor:pointer}
+.tb-sino-it:hover{background:var(--s2)}
+.tb-sino-ico{width:32px;height:32px;flex:0 0 32px;display:grid;place-items:center;border-radius:9px;background:var(--blue-l);color:var(--blue2)}
+.tb-sino-ico[data-cor="pur"]{background:var(--pur-l);color:var(--pur)}
+.tb-sino-ico[data-cor="red"]{background:var(--red-l);color:var(--red)}
+.tb-sino-ico[data-cor="grn"]{background:var(--grn-l);color:var(--grn)}
+.tb-sino-ico[data-cor="gold"]{background:var(--gold-l);color:var(--gold-tx)}
+.tb-sino-ico .tb-ic{width:17px;height:17px;flex-basis:17px}
+.tb-sino-tx{display:flex;flex-direction:column;min-width:0;flex:1}
+.tb-sino-meta{display:flex;flex-wrap:wrap;gap:.15rem .45rem;font-size:.64rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--t3)}
+.tb-sino-meta span+span{font-weight:500;letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums}
+.tb-sino-tit{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:.15rem;font-size:.81rem;font-weight:600;line-height:1.38;overflow-wrap:anywhere}
+.tb-sino-vazio{display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:1.5rem 1rem 1.6rem;font-size:.82rem;color:var(--t2);text-align:center}
+.tb-sino-vazio .tb-ic{width:26px;height:26px;flex-basis:26px;color:var(--t3)}
+.tb-sino-pe{padding:.6rem 1rem;border-top:1px solid var(--bd);font-size:.7rem;color:var(--t3)}
+.tb-chat:focus-visible,.tb-sino:focus-visible,.topbar .tb-busca:focus-visible,.tb-perfil:focus-visible,.um-it:focus-visible,.tb-sino-it:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.um-it:focus-visible,.tb-sino-it:focus-visible{outline-offset:-2px;background:var(--s2)}
+@media (max-width:820px){
+  .tb-ident,.tb-chev{display:none}
+  .um-sub:not(:empty){display:block} /* sem o nome ao lado do avatar, o menu diz o plano e o perfil */
+  .tb-perfil{height:40px;padding:0 .1rem;border:0;gap:0}
+  .tb-perfil:hover,.tb-perfil[aria-expanded="true"]{background:transparent}
+}
+@media (max-width:560px){
+  .tb-right{gap:.3rem}
+  .tb-chat{width:36px;height:36px;padding:0;justify-content:center}
+  .tb-chat span{display:none}
+  .tb-sino{width:36px;height:36px}
+  .tb-sino-pop{position:fixed;top:calc(64px + env(safe-area-inset-top,0px));left:12px;right:12px;width:auto;max-width:none}
+}
+@media (prefers-reduced-motion:reduce){.tb-chev,.um-switch,.um-switch::after{transition:none}}
+</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/tus-js-client@4/dist/tus.min.js"></script>
 <script src="growth-lms.js"></script>
@@ -4599,15 +4894,27 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
       <div class="tb-bc" id="tb-bc">Dashboard</div>
     </div>
     <div class="tb-right">
-      <button class="tb-busca" id="btn-busca" type="button" aria-label="Buscar em todo o conteúdo" title="Buscar em todo o conteúdo">🔍</button>
-      <button class="btn-cta" id="btn-chat-cta">🤖 Chat IA</button>
-      <span id="tb-plan" title="Seu plano" style="display:none;font-size:.66rem;font-weight:800;padding:.3rem .7rem;border-radius:999px;white-space:nowrap;letter-spacing:.02em"></span>
-      <div class="tb-user" id="tb-user-btn">
-        <div style="text-align:right"><div class="tb-uname" id="tb-uname">—</div><div class="tb-usub" id="tb-usub-linha"><span id="tb-usub">—</span><span class="tb-selo" id="tb-selo" style="display:none" title="Embaixador Endodirect"><span class="tb-selo-sep"> · </span>🏅 Embaixador</span></div></div>
-        <div class="tb-avatar" id="tb-avatar">?</div>
-        <div class="user-menu" id="user-menu">
-          <div class="user-menu-hd"><div class="um-name" id="um-name">—</div><div class="um-email" id="um-email">—</div></div>
-          <button class="um-btn" id="btn-logout">↩ Sair</button>
+      <button class="tb-busca" id="btn-busca" type="button" aria-label="Buscar em todo o conteúdo" title="Buscar em todo o conteúdo"><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></button>
+      <!-- CANTO DO TOPO (01/12/2026; ver tbTopoIniciar): Chat IA discreto, sininho de novidades e o perfil num bloco só. -->
+      <button class="tb-chat" id="btn-chat-cta" type="button" title="Abrir o Chat IA" aria-label="Chat IA"><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2H9.5L5 20.5v-4H6"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></svg><span>Chat IA</span></button>
+      <div class="tb-sino-wrap" id="tb-sino-wrap">
+        <button class="tb-sino" id="tb-sino" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="tb-sino-pop" aria-label="Novidades" title="Novidades"><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 1 1 12 0v5.5l1.6 2.1H4.4z"/><path d="M9.8 20.6a2.3 2.3 0 0 0 4.4 0"/></svg><span class="tb-sino-n" id="tb-sino-n" style="display:none" aria-hidden="true"></span></button>
+        <div class="tb-pop tb-sino-pop" id="tb-sino-pop" role="dialog" aria-label="Novidades desde a sua última visita"></div>
+      </div>
+      <div class="tb-user" id="tb-user">
+        <button class="tb-perfil" id="tb-user-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="user-menu" title="Sua conta">
+          <span class="tb-av" id="tb-av" data-plano=""><span class="tb-avatar" id="tb-avatar">?</span></span>
+          <span class="tb-ident"><span class="tb-uname" id="tb-uname">—</span><span class="tb-usub" id="tb-usub-linha"><span class="tb-uplano" id="tb-uplano" style="display:none"></span><span id="tb-usub">—</span><span class="tb-selo" id="tb-selo" style="display:none" title="Embaixador Endodirect"><span class="tb-selo-sep"> · </span>🏅 Embaixador</span></span></span>
+          <svg class="tb-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="user-menu" id="user-menu" role="menu" aria-label="Sua conta">
+          <div class="user-menu-hd" role="none"><div class="um-name" id="um-name">—</div><div class="um-sub" id="um-sub"></div><div class="um-email" id="um-email">—</div></div>
+          <button class="um-it" type="button" role="menuitem" data-um="perfil"><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c.6-3.7 3.6-5.6 7.5-5.6s6.9 1.9 7.5 5.6"/></svg>Meu perfil</button>
+          <button class="um-it so-site" type="button" role="menuitem" data-um="plano"><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="M3 9.5h18M6.5 14.5h4"/></svg>Meu plano<span class="um-pill" id="um-plano" data-plano="" style="display:none"></span></button>
+          <button class="um-it" type="button" role="menuitem" data-um="suporte"><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1.1 1-1.1 1.7v.5M12 16.8h.01"/></svg>Suporte</button>
+          <button class="um-it" type="button" role="menuitemcheckbox" aria-checked="false" data-um="tema"><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.2A7.5 7.5 0 0 1 9.8 4.5a7.5 7.5 0 1 0 9.7 9.7z"/></svg>Tema escuro<span class="um-switch" aria-hidden="true"></span></button>
+          <div class="um-sep" role="separator"></div>
+          <button class="um-it um-sair" type="button" role="menuitem" data-um="sair" id="btn-logout"><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="M15 16l4-4-4-4M19 12H9"/></svg>Sair</button>
         </div>
       </div>
     </div>
@@ -4879,12 +5186,22 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 
     <div class="panel" id="panel-sr">
       <div class="breadcrumb">Dashboard <b>/ Revisão</b></div>
-      <div class="ph"><h1>Revisão</h1></div>
+      <div class="ph rv-ph"><h1>Revisão</h1>
+        <div class="rv-mais" id="sr-mais">
+          <button type="button" class="rv-mais-btn" id="btn-sr-mais" aria-label="Mais opções da Revisão" title="Mais opções" aria-haspopup="true" aria-expanded="false" aria-controls="sr-mais-menu"><svg class="rv-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/></svg></button>
+          <div class="rv-mais-menu" id="sr-mais-menu" hidden>
+            <button type="button" class="rv-mais-item" id="btn-sr-reset"><svg class="rv-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v3.5h3.5M4 13a8 8 0 0 0 14.6 4.5M20 20v-3.5h-3.5"/></svg>Resetar progresso…</button>
+          </div>
+        </div>
+      </div>
       <div class="pc">
-        <div class="g3 contadores" style="margin-bottom:.85rem">
-          <div class="card" style="text-align:center"><div style="font-size:1.45rem;font-weight:700;color:var(--red)" id="sr-due">0</div><div style="font-size:.66rem;color:var(--t3)">Para revisar hoje</div></div>
-          <div class="card" style="text-align:center"><div style="font-size:1.45rem;font-weight:700;color:var(--blue)" id="sr-total">0</div><div style="font-size:.66rem;color:var(--t3)">Total de cards</div></div>
-          <div class="card" style="text-align:center"><div style="font-size:1.45rem;font-weight:700;color:var(--grn)" id="sr-mastered">0</div><div style="font-size:.66rem;color:var(--t3)">Dominados</div></div>
+        <div class="rv-confirma" id="sr-reset-conf" role="alertdialog" aria-labelledby="sr-reset-tit" aria-describedby="sr-reset-txt" hidden>
+          <div class="rv-confirma-ic"><svg class="rv-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4.5M12 17.5v.01"/></svg></div>
+          <div class="rv-confirma-tx">
+            <h2 id="sr-reset-tit">Resetar o progresso da revisão?</h2>
+            <p id="sr-reset-txt"></p>
+            <div class="rv-confirma-acts"><button type="button" class="btn btn-outline" id="btn-sr-reset-nao">Cancelar</button><button type="button" class="btn btn-danger" id="btn-sr-reset-sim">Resetar progresso</button></div>
+          </div>
         </div>
         <div id="sr-session" style="display:none">
           <div style="max-width:440px;margin:0 auto">
@@ -4903,14 +5220,29 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
           </div>
         </div>
         <div id="sr-idle">
-          <div id="sr-today-note" style="font-size:.78rem;color:var(--t2);margin-bottom:.7rem"></div>
-          <div style="display:flex;gap:7px;margin-bottom:.85rem">
-            <button class="btn btn-primary" id="btn-sr-start">▶ Iniciar revisão</button>
-            <button class="btn btn-outline btn-sm" id="btn-sr-all">Todos os cards</button>
-            <button class="btn btn-ghost btn-sm" id="btn-sr-reset" style="margin-left:auto">🔄 Resetar</button>
+          <div class="rv-topo">
+            <section class="rv-hoje" id="sr-hoje" aria-labelledby="sr-hoje-tit"></section>
+            <div class="rv-kpis" id="sr-kpis">
+              <button type="button" class="rv-kpi" data-sr-kpi="hoje" style="--kc:var(--red)"><span class="rv-kpi-ic"><svg class="rv-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="rv-kpi-tx"><b id="sr-due">0</b><span class="rv-kpi-l">Para hoje</span><span class="rv-kpi-s" id="sr-due-sub"></span></span></button>
+              <button type="button" class="rv-kpi" data-sr-kpi="aprendendo" style="--kc:var(--gold)"><span class="rv-kpi-ic"><svg class="rv-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5v-8.5"/><path d="M12 12c0-4.2 3-6.8 7.5-6.8 0 4.2-3 6.8-7.5 6.8z"/><path d="M12 14.5c0-3.2-2.4-5.3-5.8-5.3 0 3.2 2.4 5.3 5.8 5.3z"/></svg></span><span class="rv-kpi-tx"><b id="sr-learning">0</b><span class="rv-kpi-l">Aprendendo</span><span class="rv-kpi-s">já vistos, em fixação</span></span></button>
+              <button type="button" class="rv-kpi" data-sr-kpi="dominados" style="--kc:var(--grn)"><span class="rv-kpi-ic"><svg class="rv-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.3l2.7 2.7L16 9.6"/></svg></span><span class="rv-kpi-tx"><b id="sr-mastered">0</b><span class="rv-kpi-l">Dominados</span><span class="rv-kpi-s">revisão a cada 7+ dias</span></span></button>
+              <button type="button" class="rv-kpi" data-sr-kpi="todos" style="--kc:var(--blue2)"><span class="rv-kpi-ic"><svg class="rv-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="13.5" height="11.5" rx="2"/><path d="M7.5 7.5V6A1.5 1.5 0 0 1 9 4.5h10.5A1.5 1.5 0 0 1 21 6v9a1.5 1.5 0 0 1-1.5 1.5h-3"/></svg></span><span class="rv-kpi-tx"><b id="sr-total">0</b><span class="rv-kpi-l">Total de cards</span><span class="rv-kpi-s" id="sr-total-sub"></span></span></button>
+            </div>
+            <section class="card rv-prev" aria-labelledby="sr-prev-tit">
+              <div class="rv-cab"><h2 class="rv-h2" id="sr-prev-tit">Próximos 7 dias</h2><span class="rv-mini" id="sr-prev-tot"></span></div>
+              <ol class="rv-barras" id="sr-prev"></ol>
+              <p class="rv-prev-nota" id="sr-prev-nota"></p>
+            </section>
           </div>
-          <div class="sec-h"><span class="sec-title">Todos os cards <span id="sr-list-count" style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--t3)"></span></span></div>
-          <div id="sr-card-list"></div>
+          <section class="rv-lista" aria-labelledby="sr-lista-tit">
+            <div class="rv-cab"><h2 class="rv-h2" id="sr-lista-tit">Seus cards <span id="sr-list-count" class="rv-mini"></span></h2><button type="button" class="btn btn-outline btn-sm rv-btn-ic" id="btn-sr-sel"><svg class="rv-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><span id="btn-sr-sel-tx">Revisar estes</span></button></div>
+            <div class="rv-filtros">
+              <label class="rv-busca"><svg class="rv-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="sr-busca" placeholder="Buscar na pergunta ou na resposta" aria-label="Buscar nos cards" autocomplete="off"></label>
+              <label class="rv-sub" id="sr-f-sub-wrap"><span class="rv-dot" aria-hidden="true"></span><select id="sr-f-sub" aria-label="Subespecialidade"></select></label>
+            </div>
+            <div class="rv-estados" id="sr-f-estado" role="group" aria-label="Filtrar por estado"></div>
+            <div id="sr-card-list"></div>
+          </section>
         </div>
       </div>
     </div>
@@ -4968,25 +5300,27 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
     <div class="panel" id="panel-simfull" style="overflow:hidden;padding:0">
       <div id="sf-setup" style="flex:1;overflow-y:auto;padding:1rem 1.5rem">
         <div class="ph" style="padding:0 0 .35rem"><h1>Simulado</h1></div>
+        <!-- SÓ O BANCO DE QUESTÕES DA PLATAFORMA (01/12/2026). Professor: "vamos retirar esses botões de fonte de IA,
+             provas e misto, porque o simulado agora vai ser só baseado no banco de questões da plataforma. E aí vamos
+             inserir um novo filtro, que é de questões objetivas, discursivas ou ambos." -->
         <div class="gen-box" style="margin-top:.85rem">
           <div class="g3" style="margin-bottom:.65rem">
-            <div class="fld2" style="margin:0"><label>Subespecialidade</label><select id="sf-area"><option value="">Todas</option><option>Diabetes</option><option>Obesidade</option><option>Tireoide</option><option>Adrenal</option><option>Neuroendocrinologia</option><option>Osteometabolismo</option><option>Endocrinologia Pediátrica</option><option value="Endocrinologia Esportiva">Endocrinologia do Esporte</option><option>Endocrinologia Masculina</option><option>Endocrinologia Feminina</option><option>Transgeneridade</option></select></div>
-            <div class="fld2" style="margin:0"><label>Questões</label><select id="sf-qty"><option value="20">20</option><option value="40">40</option><option value="60" selected>60</option><option value="100">100</option></select></div>
-            <div class="fld2" style="margin:0"><label>Tempo</label><select id="sf-time"><option value="60">60 min</option><option value="90">90 min</option><option value="120" selected>120 min</option><option value="180">180 min</option></select></div>
+            <div class="fld2" style="margin:0"><label for="sf-area">Subespecialidade</label><select id="sf-area"><option value="">Todas</option></select></div>
+            <div class="fld2" style="margin:0"><label for="sf-qty">Questões</label><select id="sf-qty"><option value="20">20</option><option value="40">40</option><option value="60" selected>60</option><option value="100">100</option></select></div>
+            <div class="fld2" style="margin:0"><label for="sf-time">Tempo</label><select id="sf-time"><option value="60">60 min</option><option value="90">90 min</option><option value="120" selected>120 min</option><option value="180">180 min</option></select></div>
           </div>
-          <div class="fld2"><label>Fonte</label>
-            <div class="seg seg-comp" role="radiogroup" aria-label="Fonte das questões">
-              <label style="display:flex;align-items:center;gap:.35rem;cursor:pointer;font-size:.77rem;font-weight:400;text-transform:none;letter-spacing:0;color:var(--tx)"><input type="radio" name="sf-fonte" value="ia" checked style="width:auto;accent-color:var(--blue)"> 🤖 IA</label>
-              <label style="display:flex;align-items:center;gap:.35rem;cursor:pointer;font-size:.77rem;font-weight:400;text-transform:none;letter-spacing:0;color:var(--tx)"><input type="radio" name="sf-fonte" value="provas" style="width:auto;accent-color:var(--pur)"> 🏛️ Provas</label>
-              <label style="display:flex;align-items:center;gap:.35rem;cursor:pointer;font-size:.77rem;font-weight:400;text-transform:none;letter-spacing:0;color:var(--tx)"><input type="radio" name="sf-fonte" value="misto" style="width:auto;accent-color:var(--grn)"> 🔀 Misto</label>
+          <div class="fld2"><label>Tipo de questão</label>
+            <div class="seg seg-comp" role="radiogroup" aria-label="Tipo de questão">
+              <label><input type="radio" name="sf-tipo" value="mc" checked> Objetivas</label>
+              <label><input type="radio" name="sf-tipo" value="disc"> Discursivas</label>
+              <label><input type="radio" name="sf-tipo" value="ambas"> Ambas</label>
             </div>
           </div>
-          <div id="sf-prova-filters" style="display:none;background:var(--s2);border:1px solid var(--bd);border-radius:var(--rs);padding:.7rem .85rem;margin-bottom:.65rem">
-            <div class="g2" style="gap:8px">
-              <div class="fld2" style="margin:0"><label>Instituição</label><select id="sf-inst"><option value="">Todas</option></select></div>
-              <div class="fld2" style="margin:0"><label>Ano</label><select id="sf-ano-prova"><option value="">Todos</option></select></div>
-            </div>
+          <div class="sf-filtros" id="sf-prova-filters">
+            <label>Instituição <select id="sf-inst"><option value="">Todas</option></select></label>
+            <label>Ano <select id="sf-ano-prova"><option value="">Todos</option></select></label>
           </div>
+          <div class="sf-disp" id="sf-disp" aria-live="polite"></div>
           <button class="btn btn-primary" id="btn-sf-start">▶ Iniciar simulado</button>
         </div>
         <div id="sf-prev-results"></div>
@@ -5000,15 +5334,16 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
             <button class="btn btn-sm" style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3)" id="btn-sf-submit">Entregar</button>
           </div>
         </div>
-        <div style="display:flex;flex:1;overflow:hidden">
-          <div style="width:195px;border-right:1px solid var(--bd);background:var(--s2);padding:.7rem;overflow-y:auto;flex-shrink:0">
-            <div style="font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--t3);margin-bottom:.5rem">Navegação</div>
+        <div class="sf-corpo" style="display:flex;flex:1;overflow:hidden">
+          <div class="sf-navcol" style="width:195px;border-right:1px solid var(--bd);background:var(--s2);padding:.7rem;overflow-y:auto;flex-shrink:0">
+            <div class="sf-navtit" style="font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--t3);margin-bottom:.5rem">Navegação</div>
             <div style="display:flex;flex-wrap:wrap;gap:4px" id="sf-nav"></div>
           </div>
-          <div style="flex:1;overflow-y:auto;padding:1.1rem 1.5rem">
+          <div class="sf-qcol" style="flex:1;min-width:0;overflow-y:auto;padding:1.1rem 1.5rem">
             <div class="desl-palco"><div id="sf-q-corpo">
             <div style="font-size:.68rem;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.5rem" id="sf-q-counter"></div>
-            <div style="font-size:.86rem;line-height:1.72;color:var(--tx);margin-bottom:.85rem;font-weight:500" id="sf-q-stem"></div>
+            <div style="font-size:.86rem;line-height:1.72;color:var(--tx);margin-bottom:.85rem;font-weight:500;white-space:pre-line;overflow-wrap:break-word" id="sf-q-stem"></div>
+            <div id="sf-q-img"></div>
             <div id="sf-q-opts"></div>
             </div></div>
             <div style="display:flex;gap:.5rem;margin-top:.8rem">
@@ -5305,9 +5640,21 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
             <button class="adm-menu-btn" id="adm-menu-btn" type="button" aria-label="Abrir menu administrativo" aria-expanded="false">☰</button>
             <span style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3)" id="adm-sec-title">Provas &amp; Questões</span>
           </div>
-          <div class="tb-user" id="adm-user-btn" style="gap:.6rem">
-            <div style="text-align:right"><div style="font-size:.78rem;font-weight:700;color:var(--tx)" id="adm-uname">Administrador</div><div style="font-size:.62rem;color:var(--t3)">Professor</div></div>
-            <div class="tb-avatar" id="adm-uavatar" style="background:var(--navy)">A</div><div class="user-menu" id="adm-user-menu"><div class="user-menu-hd"><div class="um-name" id="adm-um-name">Administrador</div><div class="um-email" id="adm-um-email">Professor</div></div><button class="um-btn" id="adm-logout-top">↩ Encerrar sessão</button></div>
+          <!-- O mesmo bloco de perfil do aluno, sem plano (ver tbTopoIniciar). -->
+          <div class="tb-user" id="adm-user">
+            <button class="tb-perfil" id="adm-user-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="adm-user-menu" title="Sua conta">
+              <span class="tb-av" data-plano=""><span class="tb-avatar" id="adm-uavatar">A</span></span>
+              <span class="tb-ident"><span class="tb-uname" id="adm-uname">Administrador</span><span class="tb-usub">Professor</span></span>
+              <svg class="tb-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="user-menu" id="adm-user-menu" role="menu" aria-label="Sua conta">
+              <div class="user-menu-hd" role="none"><div class="um-name" id="adm-um-name">Administrador</div><div class="um-email" id="adm-um-email">Professor</div></div>
+              <button class="um-it" type="button" role="menuitem" data-um="perfil"><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c.6-3.7 3.6-5.6 7.5-5.6s6.9 1.9 7.5 5.6"/></svg>Meu perfil</button>
+              <button class="um-it" type="button" role="menuitem" data-um="suporte"><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1.1 1-1.1 1.7v.5M12 16.8h.01"/></svg>Suporte</button>
+              <button class="um-it" type="button" role="menuitemcheckbox" aria-checked="false" data-um="tema"><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.2A7.5 7.5 0 0 1 9.8 4.5a7.5 7.5 0 1 0 9.7 9.7z"/></svg>Tema escuro<span class="um-switch" aria-hidden="true"></span></button>
+              <div class="um-sep" role="separator"></div>
+              <button class="um-it um-sair" type="button" role="menuitem" data-um="sair" id="adm-logout-top"><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="M15 16l4-4-4-4M19 12H9"/></svg>Sair</button>
+            </div>
           </div>
         </div>
         <div style="flex:1;overflow-y:auto" id="adm-main"></div>
@@ -10255,6 +10602,7 @@ function refreshAfterRemoteState(){
   try{var _rp=document.getElementById('panel-ref');if(_rp&&_rp.classList.contains('on')){var _rb=document.getElementById('ref-body');if(_rb&&DIRETRIZES_PUBLICADO){refPrivadoMode=false;renderDiretrizesInto(_rb);}}}catch(e){}
   try{var _rsp=document.getElementById('panel-resu');if(_rsp&&_rsp.classList.contains('on')){var _rsb=document.getElementById('resu-body');if(_rsb){refPrivadoMode=true;renderDiretrizesInto(_rsb);}}}catch(e){}
   try{if(painelNaTela('mural'))initMural();}catch(e){}
+  try{if(painelNaTela('simfull'))sfSetupAtualiza();}catch(e){} // Simulado: listas e contagem com as questões que chegaram
   try{populateInst('q-inst');}catch(e){}
   try{updateProvaInfo();}catch(e){}
   try{popularTemasFerramentas();}catch(e){} // temas do OSCE/Prescrição: chegaram os Resumos
@@ -12210,7 +12558,7 @@ function refreshAdminIdentity(){
   var em=(admPerfil&&admPerfil.email)||currentUser.email||'';
   setText('adm-uname',nome);setText('adm-um-name',nome);
   setText('adm-um-email',(em&&em.indexOf('@')>=0)?em:'Professor');
-  var av=document.getElementById('adm-uavatar');if(av)av.textContent=(nome||'A').charAt(0);
+  var av=document.getElementById('adm-uavatar');if(av)av.textContent=iniciaisDe(nome||'A');
 }
 // Landing (site público): mostrada por padrão a visitantes sem sessão.
 // O botão "Acessar a plataforma" revela a tela de login.
@@ -12380,7 +12728,7 @@ function startApp(){
   if(sidebar)sidebar.style.display=isAdmin?'none':'flex';
   document.getElementById('tb-uname').textContent=u.name;
   document.getElementById('tb-usub').textContent=u.role==='admin'?'Professor':u.sub;
-  document.getElementById('tb-avatar').textContent=u.name.charAt(0);
+  document.getElementById('tb-avatar').textContent=iniciaisDe(u.name); // iniciais no avatar redondo (canto do topo, 01/12/2026)
   document.getElementById('um-name').textContent=u.name;
   document.getElementById('um-email').textContent=u.email==='google'?u.name+'@gmail.com':u.email;
   document.getElementById('dash-greeting').textContent='Bem-vindo, '+u.name+'.';
@@ -12630,7 +12978,7 @@ function doLogout(){
   document.getElementById('app-screen').style.display='none';
   try{tabbarSync();}catch(e){} // barra de baixo some com a sessão
   document.getElementById('login-screen').style.display='flex';
-  document.getElementById('user-menu').style.display='none';
+  try{tbPopFechar(false);}catch(e){} // menu da conta / sininho abertos não sobram para a próxima sessão
   if(travarFaceId)faceIdMostrarTrava(false);else faceIdEsconderTrava();
   return travarFaceId; // true: só travou (Face ID), a sessão continua guardada
 }
@@ -14566,38 +14914,24 @@ function currentPlanKey(){
   if(userAcessos.indexOf('plano')>=0)return 'gold';
   return '';
 }
-// Mostra o plano atual do aluno na topbar (canto superior direito) e na aba Perfil.
+// Mostra o plano atual do aluno no canto do topo. Desde 01/12/2026 (canto do topo novo) o selo amarelo solto saiu:
+// o plano vira o ANEL do avatar (dourado no Gold, prateado no Standard, neutro na degustação e enquanto a lista de
+// acessos não chega), o nome do plano abre a linha de baixo do nome ("Gold · Médico(a) Residente") e aparece no item
+// "Meu plano" do menu da conta.
 function updatePlanBadge(){
   var k=currentPlanKey();
   var labels={standard:'Standard',gold:'Gold'};
   var label=k?labels[k]:(acessosPendentes()?'…':'Degustação');
   var isAluno=!!(currentUser&&currentUser.role==='aluno')&&!isAdminUser();
-  // Chip na topbar
-  var chip=document.getElementById('tb-plan');
-  if(chip){
-    if(!isAluno){chip.style.display='none';}
-    else{
-      chip.textContent=label;
-      chip.style.display='inline-block';
-      if(k==='gold'){ // Gold dourado (premium)
-        chip.style.background='linear-gradient(135deg,#fde68a,#f5b32c)';
-        chip.style.color='#5a3e00';
-        chip.style.fontWeight='800';
-        chip.style.border='1px solid rgba(180,120,0,.35)';
-      }else if(k){ // Standard
-        chip.style.background='rgba(59,111,212,.14)';
-        chip.style.color='#3b6fd4';
-        chip.style.fontWeight='';
-        chip.style.border='';
-      }else{ // Degustação
-        chip.style.background='rgba(154,170,192,.18)';
-        chip.style.color='#6b7a90';
-        chip.style.fontWeight='';
-        chip.style.border='';
-      }
-    }
-  }
-
+  var anel=isAluno&&(k==='gold'||k==='standard')?k:'';
+  var mostra=isAluno&&label!=='…'; // pendente: anel neutro e nenhum nome, até a lista chegar
+  var av=document.getElementById('tb-av');if(av)av.setAttribute('data-plano',anel);
+  var pl=document.getElementById('tb-uplano');
+  if(pl){pl.textContent=mostra?label:'';pl.style.display=mostra?'':'none';}
+  var linha=document.getElementById('tb-usub-linha');if(linha)linha.classList.toggle('com-plano',mostra);
+  var pill=document.getElementById('um-plano');
+  if(pill){pill.textContent=mostra?label:'';pill.style.display=mostra?'':'none';pill.setAttribute('data-plano',anel);}
+  try{sinoAgendar();}catch(e){} // o acesso decide o que entra no sininho (Mural, Podcasts, Resumos)
 }
 // 🧨 AQUI MORAVA `applyProfileMenuLayout()` (30/08/2026). Desde 12/06/2026 ela
 // ESCONDIA O DASHBOARD do menu de quem tem perfil de médico e subia o Mural para
@@ -14623,27 +14957,9 @@ function markLockedNavItems(){
     if(locked&&!has){var s=document.createElement('span');s.className='sb-lock';s.textContent='🔒';s.style.marginLeft='auto';s.style.opacity='.65';s.style.fontSize='.68rem';b.appendChild(s);}
     else if(!locked&&has){has.remove();}
   });
-  try{applyDegLocks();}catch(e){}
 }
-// Bloqueios visuais da DEGUSTAÇÃO: as fontes IA/Misto do Simulado ficam travadas (só
-// conteúdo pré-salvo/banco é liberado). O "Gerar com IA" de flashcards e de mapas do
-// aluno saiu em 11/11/2026 (pedido do professor), e com ele a trava deles.
-function applyDegLocks(){
-  var deg=isDegustacao()&&!acessosPendentes(); // pendente não tranca nem força a fonte do Simulado
-  ['ia','misto'].forEach(function(v){
-    var r=document.querySelector('input[name="sf-fonte"][value="'+v+'"]');if(!r)return;
-    var lab=r.closest('label');
-    if(deg){r.disabled=true;if(lab){lab.style.opacity='.5';lab.style.cursor='not-allowed';lab.title='Disponível nos pacotes';}}
-    else{r.disabled=false;if(lab){lab.style.opacity='';lab.style.cursor='pointer';lab.title='';}}
-  });
-  if(deg){
-    var checked=document.querySelector('input[name="sf-fonte"]:checked');
-    if(!checked||checked.disabled){
-      var pr=document.querySelector('input[name="sf-fonte"][value="provas"]');
-      if(pr){pr.checked=true;try{pr.dispatchEvent(new Event('change'));}catch(e){}}
-    }
-  }
-}
+// As travas da DEGUSTAÇÃO nas fontes IA/Misto do Simulado (applyDegLocks) saíram em 01/12/2026 com as próprias fontes:
+// o Simulado passou a sortear só do banco de questões, e provasPool() já entrega à degustação a amostra dela.
 function showBancoLock(show){
   var el=document.getElementById('q-banco-lock');
   if(!el){
@@ -14870,7 +15186,7 @@ function goPanel(id){
   if(id==='ref')renderRef();
   if(id==='resu')renderResu();
   if(id==='presc')initPresc();
-  if(id==='simfull'){renderSFPrev();populateInst('sf-inst');}
+  if(id==='simfull'){renderSFPrev();sfSetupAtualiza();}
   if(id==='art')initArtUpload();
   if(id==='perfil')renderPerfil();
   if(id==='support')initSupportForm();
@@ -15108,6 +15424,7 @@ function destaquesLista(){
   return out.sort(function(x,y){return (Number(y.at)||0)-(Number(x.at)||0);}).slice(0,DESTAQUES_N);
 }
 function renderDashDestaques(){
+  try{sinoAgendar();}catch(e){} // artigos novos do Mural também entram no sininho do topo
   var el=document.getElementById('dash-destaques');if(!el)return;
   var itens=canSeePanel('mural')?destaquesLista():[];
   dashDestaquesItens=itens;
@@ -15164,6 +15481,7 @@ function destaqueAbrir(a){
   },350);
 }
 function renderDashAvisos(){
+  try{sinoAgendar();}catch(e){} // avisos, videoaulas e podcasts também entram no sininho do topo
   var el=document.getElementById('dash-avisos');if(!el)return;
   var itens=avisosDoMural();dashAvisosItens=itens;
   if(!itens.length){el.style.display='none';el.innerHTML='';return;}
@@ -15210,6 +15528,225 @@ function avisoAbrir(a){
     try{renderDiretrizesInto(body);}catch(e){}
   }
 }
+// ── CANTO DO TOPO NOVO (01/12/2026) ────────────────────────────────────────────────────────────────
+// Pedido do professor: modernizar o canto superior direito do painel do aluno (botão azul "🤖 Chat IA", selo amarelo
+// "Gold", nome e um quadrado escuro com a inicial). Ficou:
+//  - o perfil num bloco só (avatar redondo com as INICIAIS e o anel na cor do plano; ver updatePlanBadge), com o menu
+//    da conta: Meu perfil, Meu plano, Suporte, Tema e Sair, ligados às MESMAS ações que já existiam (rodapé do menu
+//    lateral, troca de tema do Perfil, tela de planos e confirmLogout);
+//  - o Chat IA discreto (borda azul e faísca; no celular só o ícone), que abre o mesmo painel;
+//  - o sininho com o que entrou desde a última visita, das MESMAS fontes do Dashboard (a marca de acervoRefVisita, os
+//    artigos do Mural, o Mural de avisos com videoaulas, aulas da EMC e podcasts, e os Resumos e Diretrizes novos).
+// O professor ganha o mesmo bloco, sem plano (não há sininho nem Chat IA no topo dele). Teste: test-cabecalho-perfil.js.
+function iniciaisDe(nome){
+  var p=String(nome||'').trim().split(/\s+/).filter(function(w){return w&&!/^(d[aeo]s?|e)$/i.test(w);});
+  if(!p.length)return '?';
+  return (p[0].charAt(0)+(p.length>1?p[p.length-1].charAt(0):'')).toUpperCase();
+}
+// Um menu suspenso aberto por vez. Clique fora e Esc fecham (Esc devolve o foco ao botão); aria-expanded acompanha.
+var tbPopAberto=null;
+function tbPopFechar(devolverFoco){
+  var a=tbPopAberto;if(!a)return;
+  tbPopAberto=null;
+  a.pop.style.display='none';a.btn.setAttribute('aria-expanded','false');
+  if(a.aoFechar)try{a.aoFechar();}catch(e){}
+  if(devolverFoco)try{a.btn.focus();}catch(e){}
+}
+function tbPopLigar(btnId,popId,aoAbrir,aoFechar){
+  var btn=document.getElementById(btnId),pop=document.getElementById(popId);if(!btn||!pop)return;
+  btn.addEventListener('click',function(e){
+    e.stopPropagation();
+    if(tbPopAberto&&tbPopAberto.pop===pop){tbPopFechar(false);return;}
+    tbPopFechar(false);
+    if(aoAbrir)try{aoAbrir();}catch(err){}
+    pop.style.display='block';btn.setAttribute('aria-expanded','true');
+    tbPopAberto={btn:btn,pop:pop,aoFechar:aoFechar};
+    // Pelo teclado (Enter e espaço chegam como clique sem `detail`) o foco entra no primeiro item.
+    if(!e.detail){var f=tbMenuItens(pop)[0];if(f)try{f.focus();}catch(err){}}
+  });
+  pop.addEventListener('click',function(e){e.stopPropagation();});
+}
+function tbMenuItens(pop){return [].slice.call(pop.querySelectorAll('[data-um],[data-sino]')).filter(function(b){return b.offsetParent!==null||b.getClientRects().length>0;});}
+// Setas, Home e End andam pelos itens; Tab sai do menu e o fecha.
+function tbMenuTeclas(e){
+  var its=tbMenuItens(this);if(!its.length)return;
+  var i=its.indexOf(document.activeElement),n=its.length;
+  if(e.key==='ArrowDown'){e.preventDefault();its[(i+1)%n].focus();}
+  else if(e.key==='ArrowUp'){e.preventDefault();its[(i-1+n)%n].focus();}
+  else if(e.key==='Home'){e.preventDefault();its[0].focus();}
+  else if(e.key==='End'){e.preventDefault();its[n-1].focus();}
+  else if(e.key==='Tab'){tbPopFechar(false);}
+}
+// O interruptor do tema acompanha o tema atual (que também muda pelo cartão "Tema" do Perfil).
+function tbTemaSync(){
+  var escuro=currentTheme()!=='light';
+  document.querySelectorAll('.user-menu [data-um="tema"]').forEach(function(b){b.setAttribute('aria-checked',escuro?'true':'false');});
+}
+function tbMenuAcao(q,prof){
+  if(q==='perfil'){if(prof){renderAdmSec('perfil');closeAdminNav();}else goPanel('perfil');}
+  else if(q==='suporte'){if(prof){renderAdmSec('suporte');closeAdminNav();}else goPanel('support');}
+  else if(q==='plano'){showAssineScreen((currentUser&&currentUser.email)||'',{upgrade:!isDegustacao()});} // = "Fazer upgrade" do Perfil
+  else if(q==='sair'){confirmLogout();}
+}
+// No celular o nome sai do topo (fica só o avatar): o cabeçalho do menu repete "Gold · Médico(a) Residente".
+function tbMenuCabSync(){
+  var el=document.getElementById('um-sub');if(!el)return;
+  var pl=document.getElementById('tb-uplano'),sb=document.getElementById('tb-usub');
+  var partes=[pl&&pl.style.display!=='none'?pl.textContent:'',sb?sb.textContent:''].map(function(t){return String(t||'').trim();}).filter(function(t){return t&&t!=='—';});
+  el.textContent=partes.join(' · ');
+}
+function tbMenuLigar(menuId,btnId,prof){
+  var menu=document.getElementById(menuId);if(!menu)return;
+  tbPopLigar(btnId,menuId,function(){tbTemaSync();if(!prof)tbMenuCabSync();});
+  menu.addEventListener('click',function(e){
+    var it=e.target&&e.target.closest?e.target.closest('[data-um]'):null;if(!it)return;
+    var q=it.getAttribute('data-um');
+    if(q==='tema'){setTheme(currentTheme()==='light'?'dark':'light');tbTemaSync();return;} // o menu fica aberto: dá para ver a troca
+    tbPopFechar(false);
+    tbMenuAcao(q,prof);
+  });
+  menu.addEventListener('keydown',tbMenuTeclas);
+}
+// ── O sininho. Mesma marca de "última visita" do Dashboard (acervoRefVisita: fixada uma vez por sessão; na primeira
+// visita, os últimos 30 dias). O número é o de itens da lista; some quando o aluno fecha o painel depois de abri-lo
+// (e o que entrar com a página aberta volta a contar). Sem novidades: sino sem número e "Nada novo desde a sua última
+// visita".
+// Na lista, até SINO_ARTIGOS artigos do Mural um por um (o radar traz dezenas por dia e empurraria videoaulas e
+// podcasts para fora); o resto vira uma linha "Mais N artigos novos" que abre o Mural. O número conta todos.
+var SINO_MAX=15,SINO_ARTIGOS=5,sinoItens=[],sinoMostrados=[],sinoVisto=0,sinoLidoAte=0,sinoTimer=null;
+var SINO_ICO={
+  artigo:'<path d="M4 10v4h3l6 4.5v-13L7 10z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/>',
+  podcast:'<path d="M4 15.5V13a8 8 0 0 1 16 0v2.5"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.6"/>',
+  video:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.2 9.2v5.6l4.6-2.8z"/>',
+  emc:'<path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4.2c1.5 1.3 3.4 2 5.5 2s4-.7 5.5-2v-4.2"/>',
+  aviso:'<path d="M5.5 21V4.5"/><path d="M5.5 4.5h12l-2.4 3.7 2.4 3.8h-12"/>',
+  congresso:'<rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M8 3.5v4M16 3.5v4M4 10.5h16"/>',
+  resumo:'<path d="M12 6.8C10 5.3 7 4.8 3.8 5.2v13c3.2-.4 6.2.1 8.2 1.6 2-1.5 5-2 8.2-1.6v-13C17 4.8 14 5.3 12 6.8zM12 6.8v13"/>',
+  diretriz:'<rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 4.5V3.5h6v1M8.5 10h7M8.5 13.5h7M8.5 17h4.5"/>',
+  mapa:'<circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="6" r="1.9"/><circle cx="19" cy="6" r="1.9"/><circle cx="5" cy="18" r="1.9"/><circle cx="19" cy="18" r="1.9"/><path d="M6.5 7.3l3.4 3M17.5 7.3l-3.4 3M6.5 16.7l3.4-3M17.5 16.7l-3.4-3"/>',
+  flash:'<rect x="3" y="7.5" width="13.5" height="11.5" rx="2"/><path d="M7.5 7.5V6A1.5 1.5 0 0 1 9 4.5h10.5A1.5 1.5 0 0 1 21 6v9a1.5 1.5 0 0 1-1.5 1.5h-3"/>'
+};
+var SINO_COR={artigo:'blue',podcast:'pur',video:'red',emc:'grn',aviso:'gold',edital:'gold',prova:'gold',congresso:'gold',resumo:'pur',diretriz:'grn',mapa:'gold',flash:'red'};
+// Abre um capítulo dos Resumos ou uma diretriz (o mesmo caminho do "Continuar de onde parou" e da videoaula do aviso).
+function sinoAbrirCapitulo(d){
+  var priv=d.privado===true;
+  goPanel(priv?'resu':'ref');
+  var body=document.getElementById(priv?'resu-body':'ref-body');if(!body)return;
+  refPrivadoMode=priv;refSubSel=estSubDe(d);refTemaSel=dirTemaOf(d);refTipoSel=dirTipoOf(d);
+  refFormat='resumo';refVoltaCap=null;refRevArt=null;refFlashOpen={};
+  try{renderDiretrizesInto(body);}catch(e){}
+}
+// O artigo no Mural, na página dele (a mesma que abre ao tocar no card).
+function sinoAbrirArtigo(a){
+  goPanel('mural');
+  try{muralAbrir(avisoKeyStr(a),false,null);}catch(e){}
+}
+function sinoLista(agora){
+  agora=agora||Date.now();
+  var visto=0;try{visto=acervoRefVisita()||0;}catch(e){}
+  sinoVisto=visto;
+  var ref=visto||(agora-ACERVO_NOVO_DIAS*86400000),itens=[];
+  var novo=function(at){at=Number(at)||0;return at>ref&&at<=agora+60000;};
+  // Artigos do Mural: o que o aluno vê na grade (sem o resumo pendente, sem os tipos retirados e sem o artigo do
+  // formato novo que ficou sem card).
+  if(canSeePanel('mural'))(Array.isArray(admAvisos)?admAvisos:[]).forEach(function(a){
+    if(!a||!novo(a.at)||!muralVisivelAoAluno(a))return;
+    try{if(muralCardSituacao(a)==='falta')return;}catch(e){}
+    var tp=muralDisplayType(a),rot=(tp==='Comunicado'||tp==='Breaking News')?tp:'Artigo do Mural';
+    itens.push({tipo:'artigo',rotulo:rot,titulo:muralTitulo(a),at:Number(a.at),abrir:function(){sinoAbrirArtigo(a);}});
+  });
+  // Mural de avisos do Dashboard: avisos do professor, congressos, videoaulas, aulas da EMC e podcasts (os do mesmo
+  // dia, que lá viram um aviso só, aqui entram um por um, cada um com o seu link).
+  avisosDoMural(agora).forEach(function(a){
+    if(a.grupo){
+      a.grupo.forEach(function(v){
+        if(!novo(v.at))return;
+        itens.push({tipo:v.tipo,rotulo:v.tipo==='podcast'?'Podcast':'Videoaula',titulo:v.titulo,at:Number(v.at),abrir:function(){avisoAbrir(v);}});
+      });
+      return;
+    }
+    if(!novo(a.at))return;
+    var t=AVISO_TIPOS[a.tipo]||AVISO_TIPOS.aviso,abre=a.link||a.tipo==='emc'||a.tipo==='video';
+    itens.push({tipo:a.tipo,rotulo:a.tipo==='emc'?'Aula nova · EMC':t.nome,titulo:a.titulo,at:Number(a.at),abrir:function(){if(abre)avisoAbrir(a);else goPanel('dash');}});
+  });
+  // Resumos e Diretrizes novos (os mesmos do "Novos desde a sua última visita"), cada um abrindo o capítulo.
+  (Array.isArray(diretrizes)?diretrizes:[]).forEach(function(d){
+    if(!d||dirIsRascunho(d)||!acervoEhNovo(d,ref))return;
+    var priv=d.privado===true;
+    if(priv?!canSeePanel('resu'):(!canSeePanel('ref')||dirSoNosResumos(d)))return;
+    itens.push({tipo:priv?'resumo':'diretriz',rotulo:priv?'Resumo · '+estSubDe(d):'Diretriz · '+estSubDe(d),titulo:dirTemaOf(d),at:Number(d.pubAt||d.at)||0,abrir:function(){sinoAbrirCapitulo(d);}});
+  });
+  // Mapas mentais e flashcards entram como uma linha cada (são dezenas de uma vez).
+  [['mapa',typeof sharedMM!=='undefined'?sharedMM:[],'mmap','mapa mental novo','mapas mentais novos','Mapas mentais'],
+   ['flash',typeof fcShared!=='undefined'?fcShared:[],'flash','flashcard novo','flashcards novos','Flashcards']].forEach(function(g){
+    if(!canSeePanel(g[2]))return;
+    var n=0,ult=0;(Array.isArray(g[1])?g[1]:[]).forEach(function(x){if(acervoEhNovo(x,ref)){n++;ult=Math.max(ult,Number(x.pubAt||x.at)||0);}});
+    if(n)itens.push({tipo:g[0],rotulo:g[5],titulo:nBR(n)+' '+(n===1?g[3]:g[4]),at:ult,abrir:function(){goPanel(g[2]);}});
+  });
+  return itens.sort(function(x,y){return y.at-x.at;});
+}
+function sinoNaoLidos(){return sinoItens.filter(function(it){return it.at>sinoLidoAte;}).length;}
+function sinoAtualizar(){
+  var wrap=document.getElementById('tb-sino-wrap'),btn=document.getElementById('tb-sino'),num=document.getElementById('tb-sino-n');
+  if(!wrap||!btn||!num)return;
+  var aluno=!!(currentUser&&currentUser.role==='aluno')&&!isAdminUser();
+  wrap.style.display=aluno?'':'none';
+  if(!aluno){sinoItens=[];return;}
+  // A marca da visita só é fixada depois que o estado pessoal chegou (é ele que traz a visita anterior); até lá, o
+  // sino espera, como o Dashboard de quem não entrou por ele.
+  if(acervoVistoRef===null&&currentUser.id&&!remoteStateLoaded)return;
+  sinoItens=sinoLista();
+  var n=sinoNaoLidos();
+  num.textContent=n>99?'99+':String(n);num.style.display=n?'':'none';
+  btn.setAttribute('aria-label',n?('Novidades: '+n+(n===1?' nova':' novas')+' desde a sua última visita'):'Novidades: nada novo desde a sua última visita');
+  if(tbPopAberto&&tbPopAberto.btn===btn)sinoRender();
+}
+function sinoAgendar(){if(sinoTimer)return;sinoTimer=setTimeout(function(){sinoTimer=null;try{sinoAtualizar();}catch(e){}},0);}
+function sinoRender(){
+  var pop=document.getElementById('tb-sino-pop');if(!pop)return;
+  var desde=sinoVisto?('desde a sua última visita ('+new Date(sinoVisto).toLocaleDateString('pt-BR')+')'):'nos últimos 30 dias';
+  var vazio=sinoVisto?'Nada novo desde a sua última visita.':'Nada novo nos últimos 30 dias.';
+  var lista=[],arts=0,resto=0;
+  sinoItens.forEach(function(it){if(it.tipo!=='artigo')lista.push(it);else if(arts<SINO_ARTIGOS){arts++;lista.push(it);}else resto++;});
+  var corte=lista.length>SINO_MAX;
+  lista=lista.slice(0,SINO_MAX);
+  if(resto)lista.push({tipo:'artigo',rotulo:'Mural de artigos',titulo:'Mais '+nBR(resto)+(resto===1?' artigo novo':' artigos novos'),at:0,abrir:function(){goPanel('mural');}});
+  sinoMostrados=lista;
+  pop.innerHTML='<div class="tb-sino-cab"><b>Novidades</b><span>'+esc(desde)+'</span></div>'
+    +(lista.length
+      ? '<ul class="tb-sino-lista">'+lista.map(function(it,k){
+          var data=it.at?new Date(it.at).toLocaleDateString('pt-BR'):'';
+          return '<li><button type="button" class="tb-sino-it" data-sino="'+k+'">'
+            +'<span class="tb-sino-ico" data-cor="'+(SINO_COR[it.tipo]||'blue')+'"><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true">'+(SINO_ICO[it.tipo]||SINO_ICO.aviso)+'</svg></span>'
+            +'<span class="tb-sino-tx"><span class="tb-sino-meta"><span>'+esc(it.rotulo)+'</span>'+(data?'<span>'+esc(data)+'</span>':'')+'</span>'
+            +'<span class="tb-sino-tit">'+esc(it.titulo)+'</span></span></button></li>';
+        }).join('')+'</ul>'
+        +(corte?'<div class="tb-sino-pe">Mostrando as '+SINO_MAX+' novidades mais recentes.</div>':'')
+      : '<div class="tb-sino-vazio"><svg class="tb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 1 1 12 0v5.5l1.6 2.1H4.4z"/><path d="M9.8 20.6a2.3 2.3 0 0 0 4.4 0"/></svg>'+esc(vazio)+'</div>');
+}
+// Fechar o painel depois de abri-lo = visto: o número some até entrar algo novo.
+function sinoMarcarLido(){
+  var m=Date.now();sinoItens.forEach(function(it){if(it.at>m)m=it.at;});
+  sinoLidoAte=m;
+  try{sinoAtualizar();}catch(e){}
+}
+function tbTopoIniciar(){
+  tbMenuLigar('user-menu','tb-user-btn',false);
+  tbMenuLigar('adm-user-menu','adm-user-btn',true);
+  tbPopLigar('tb-sino','tb-sino-pop',function(){try{sinoAtualizar();}catch(e){}sinoRender();},sinoMarcarLido);
+  var sp=document.getElementById('tb-sino-pop');
+  if(sp){
+    sp.addEventListener('keydown',tbMenuTeclas);
+    sp.addEventListener('click',function(e){
+      var b=e.target&&e.target.closest?e.target.closest('[data-sino]'):null;if(!b)return;
+      var it=sinoMostrados[+b.getAttribute('data-sino')];
+      tbPopFechar(false);
+      if(it&&it.abrir)try{it.abrir();}catch(err){}
+    });
+  }
+  document.addEventListener('click',function(){tbPopFechar(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&tbPopAberto)tbPopFechar(true);});
+}
 function refreshDash(){
   DB.fc.forEach(function(c){srInit(c);});
   var due=srSessionCount();
@@ -15225,6 +15762,7 @@ function refreshDash(){
   try{renderEnqueteCme();}catch(e){}
   try{renderDesempenhoNoDash();}catch(e){}
   updateDashRec();renderDashCrono();renderDashNotas();
+  try{sinoAgendar();}catch(e){} // sininho do topo: mesmas fontes do Dashboard
 }
 
 // ---------- ATIVAÇÃO DA PRIMEIRA SESSÃO ----------
@@ -16897,7 +17435,8 @@ function saveFC(){
   renderFC();refreshDash();notify('Flashcard criado!','ok');
 }
 function fcCatColor(cat){
-  var k=String(cat||'').toLowerCase();
+  // Sem acento (01/12/2026): "Endocrinologia Pediátrica" não casava com 'pediatr' e saía cinza.
+  var k=String(cat||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   if(k.indexOf('diabet')>=0)return'#2563eb';
   if(k.indexOf('obes')>=0)return'#d97706';
   if(k.indexOf('tireo')>=0)return'#0d9488';
@@ -18982,30 +19521,267 @@ function srDueReviews(){return DB.fc.filter(function(c){return !srIsNew(c)&&srIs
 function srNewAvail(){return DB.fc.filter(srIsNew);}
 function srBuildQueue(){DB.fc.forEach(srInit);return srDueReviews().concat(srNewAvail().slice(0,srNewRemaining()));}
 function srSessionCount(){DB.fc.forEach(srInit);return srDueReviews().length+Math.min(srNewRemaining(),srNewAvail().length);}
-var srPor=listaPorLido('sr_por_pagina'),srPagina=0; // paginação da lista "Todos os cards" (proposta 5)
-function renderSR(){
+var srPor=listaPorLido('sr_por_pagina'),srPagina=0; // paginação da lista de cards (proposta 5)
+// ── REVISÃO: TELA NOVA (01/12/2026; professor: "vamos melhorar também o layout aqui das revisões, deixá-lo mais
+// moderno, e mais funcional e bonito"). Só a apresentação e a navegação mudam: a agenda (srUpdate, srBuildQueue,
+// SR_NEW_PER_DAY, DB.fc, DB.srNew) é a mesma. No topo, a sessão de hoje (anel com o que já foi feito hoje, revisões +
+// novos que faltam, tempo estimado e o botão); os quatro números viram atalhos para o filtro; a previsão dos 7 dias
+// sai das datas de vencimento que já existem (c.due); a lista ganha busca, filtro por subespecialidade (cor do card
+// .fc2) e por estado, e cada linha mostra estado e próxima data. "Resetar" foi para o menu ⋯, com confirmação.
+var SR_SEG_POR_CARD=10; // ~10 s por card, para o tempo estimado da sessão
+var srFiltro={estado:'todos',sub:'',busca:''};
+var SR_EST_NOME={hoje:'Hoje',novos:'Novos',aprendendo:'Aprendendo',dominados:'Dominados',todos:'Todos'};
+var SR_ICO={
+  play:'<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  chama:'<path d="M12 21c-3.7 0-6.5-2.7-6.5-6.3 0-3.2 2-5.2 3.7-7.2.3 1.7 1.2 2.8 2.4 3.3.1-3 1.3-5.6 3.6-7.3.4 3.2 3.3 5.6 3.3 10.4 0 4.2-2.8 7.1-6.5 7.1z"/>',
+  seta:'<path d="M6 9l6 6 6-6"/>',
+  cards:'<rect x="3" y="7.5" width="13.5" height="11.5" rx="2"/><path d="M7.5 7.5V6A1.5 1.5 0 0 1 9 4.5h10.5A1.5 1.5 0 0 1 21 6v9a1.5 1.5 0 0 1-1.5 1.5h-3"/>'
+};
+function srIco(n){return '<svg class="rv-ic" viewBox="0 0 24 24" aria-hidden="true">'+(SR_ICO[n]||'')+'</svg>';}
+function srDiaIni(t){var d=new Date(t);d.setHours(0,0,0,0);return d.getTime();}
+// Dias de calendário até a data (0 = hoje ou atrasado).
+function srDiasAte(t){return Math.max(0,Math.round((srDiaIni(Number(t)||0)-srDiaIni(Date.now()))/864e5));}
+function srQuandoTxt(d){return d<=0?'hoje':(d===1?'amanhã':'em '+d+' dias');}
+function srN(n){return Number(n||0).toLocaleString('pt-BR');}
+function srPlural(n,um,varios){return srN(n)+' '+(n===1?um:varios);}
+function srSemAcento(t){return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
+function srTempoTxt(n){var s=n*SR_SEG_POR_CARD;return s<60?'menos de 1 min':'cerca de '+Math.max(1,Math.round(s/60))+' min';}
+// Um retrato do baralho, calculado só com o que já está salvo em cada card.
+function srPanorama(){
   DB.fc.forEach(srInit);
-  var revN=srDueReviews().length, newN=Math.min(srNewRemaining(),srNewAvail().length);
-  var mastered=DB.fc.filter(function(c){return c.interval>=7;}).length;
-  setText('sr-due',revN+newN);setText('sr-total',DB.fc.length);setText('sr-mastered',mastered);
-  var note=document.getElementById('sr-today-note');
-  if(note)note.innerHTML=(revN+newN)?('Hoje: <b>'+revN+'</b> revisõe'+(revN===1?'':'s')+' + <b>'+newN+'</b> card'+(newN===1?'':'s')+' novo'+(newN===1?'':'s')+' <span style="color:var(--t3)">(limite '+SR_NEW_PER_DAY+' novos/dia)</span>'):'Tudo em dia! Nenhum card para revisar agora. 🎉';
+  var agora=Date.now(),hojeIni=srDiaIni(agora),amanhaIni=hojeIni+864e5;
+  var fila=srBuildQueue(),naFila=new Set(fila),novosIdx=new Map();
+  var restam=srNewRemaining(),pos=0;
+  DB.fc.forEach(function(c){if(srIsNew(c))novosIdx.set(c,pos++);});
+  var p={fila:fila,revN:0,newN:Math.min(restam,pos),novosTotal:pos,feitos:0,aprendendo:0,dominados:0,prev:[0,0,0,0,0,0,0],maisTardeHoje:0,proxTardeHoje:0,proxRev:0,itens:[]};
+  DB.fc.forEach(function(c,i){
+    var novo=srIsNew(c),est,dias;
+    if(c.lastRev!==undefined&&c.lastRev>=hojeIni)p.feitos++;
+    if(novo){
+      est='novos';
+      var k=novosIdx.get(c);
+      // Novos entram na fila na ordem do baralho, até SR_NEW_PER_DAY por dia (a mesma conta do srBuildQueue).
+      dias=k<restam?0:1+Math.floor((k-restam)/SR_NEW_PER_DAY);
+    }else{
+      est=(c.interval>=7)?'dominados':'aprendendo';
+      p[est]++;
+      dias=srDiasAte(c.due);
+      if(c.due<=agora)p.revN++;
+      else if(c.due<amanhaIni){p.maisTardeHoje++;if(!p.proxTardeHoje||c.due<p.proxTardeHoje)p.proxTardeHoje=c.due;}
+      else if(!p.proxRev||c.due<p.proxRev)p.proxRev=c.due;
+      if(dias<7)p.prev[dias]++;
+    }
+    p.itens.push({c:c,i:i,novo:novo,est:est,dias:dias,hoje:naFila.has(c)});
+  });
+  p.falta=p.revN+p.newN;
+  return p;
+}
+function srHojeHTML(p){
+  var total=DB.fc.length;
+  if(!total)return '<div class="rv-hoje-vazio"><span class="rv-hoje-ic">'+srIco('cards')+'</span><div><h2 class="rv-hoje-tit" id="sr-hoje-tit">Você ainda não tem flashcards</h2>'
+    +'<p class="rv-hoje-tx">A revisão espaçada usa os cards do seu baralho. Adicione os do professor ou crie os seus em Flashcards.</p>'
+    +'<button type="button" class="btn btn-primary rv-btn-grande" data-sr-ir="flash">Ir para Flashcards</button></div></div>';
+  var feitos=p.feitos,falta=p.falta,tot=feitos+falta,frac=tot?feitos/tot:1,R=42,C=2*Math.PI*R;
+  var streak=0;try{streak=computeStreak(DB.act||{});}catch(e){}
+  var chama=streak>0?'<span class="rv-ofensiva" title="Dias seguidos com estudo no app">'+srIco('chama')+srPlural(streak,'dia','dias')+' de ofensiva</span>':'';
+  var anel='<div class="rv-anel'+(falta?'':' ok')+'" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="rv-anel-f" cx="50" cy="50" r="'+R+'"/>'
+    +'<circle class="rv-anel-p" cx="50" cy="50" r="'+R+'" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-frac)).toFixed(1)+'"/></svg>'
+    +'<div class="rv-anel-c">'+(falta?'<b>'+srN(feitos)+'<small>/'+srN(tot)+'</small></b><span>feitos hoje</span>':srIco('check'))+'</div></div>';
+  var lido='<span class="rv-oculto">'+(falta?srN(feitos)+' de '+srN(tot)+' cards de hoje já feitos.':'Tudo em dia.')+'</span>';
+  if(falta){
+    var btn=feitos?'Continuar revisão':'Iniciar revisão';
+    return '<div class="rv-hoje-cab"><h2 class="rv-hoje-rot" id="sr-hoje-tit">Sessão de hoje</h2>'+chama+'</div>'
+      +'<div class="rv-hoje-corpo">'+anel+lido+'<div class="rv-hoje-info">'
+      +'<div class="rv-hoje-num"><b>'+srN(p.revN)+'</b> '+(p.revN===1?'revisão':'revisões')+' <i>+</i> <b>'+srN(p.newN)+'</b> '+(p.newN===1?'novo':'novos')+'</div>'
+      +'<div class="rv-hoje-tx"><span class="rv-hoje-tempo">'+srIco('clock')+srTempoTxt(falta)+'</span><span>~'+SR_SEG_POR_CARD+' s por card · até '+SR_NEW_PER_DAY+' novos por dia</span></div>'
+      +'<button type="button" class="btn btn-primary rv-btn-grande" id="btn-sr-start">'+srIco('play')+btn+'</button>'
+      +'</div></div>';
+  }
+  // Nada para agora: mensagem positiva e quando é a próxima.
+  var prox='';
+  if(p.maisTardeHoje){
+    var hh=new Date(p.proxTardeHoje);
+    prox='Mais <b>'+srPlural(p.maisTardeHoje,'card','cards')+'</b> '+(p.maisTardeHoje===1?'fica pronto':'ficam prontos')+' ainda hoje, a partir das '+('0'+hh.getHours()).slice(-2)+'h'+('0'+hh.getMinutes()).slice(-2)+'.';
+  }else{
+    var amanha=srDiaIni(Date.now())+864e5,novosAmanha=Math.min(SR_NEW_PER_DAY,p.novosTotal);
+    var dia=p.proxRev?srDiaIni(p.proxRev):0;
+    if(novosAmanha&&(!dia||dia>amanha))dia=amanha;
+    if(dia){
+      var nRev=0;p.itens.forEach(function(it){if(!it.novo&&srDiaIni(it.c.due)===dia)nRev++;});
+      var nNov=dia===amanha?novosAmanha:0,d=srDiasAte(dia);
+      var data=new Date(dia).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+      prox='Próxima revisão: <b>'+srQuandoTxt(d)+'</b> ('+data+'), '+srPlural(nRev+nNov,'card','cards')+'.';
+    }else prox='Nenhuma revisão agendada por enquanto.';
+  }
+  var cumpriu=feitos?'Você revisou '+srPlural(feitos,'card','cards')+' hoje. ':'';
+  if(!p.revN&&p.novosTotal&&srNewRemaining()<=0)cumpriu+='Os '+SR_NEW_PER_DAY+' novos de hoje já foram vistos. ';
+  return '<div class="rv-hoje-cab"><h2 class="rv-hoje-rot" id="sr-hoje-tit">Sessão de hoje</h2>'+chama+'</div>'
+    +'<div class="rv-hoje-corpo">'+anel+lido+'<div class="rv-hoje-info">'
+    +'<div class="rv-hoje-num rv-ok">Tudo em dia!</div>'
+    +'<p class="rv-hoje-tx rv-hoje-msg">'+cumpriu+'Nenhum card para revisar agora.</p>'
+    +'<p class="rv-hoje-prox">'+prox+'</p>'
+    +'</div></div>';
+}
+function srPrevHTML(p){
+  var max=Math.max.apply(null,p.prev),soma=0,hoje=srDiaIni(Date.now());
+  var DS=['dom','seg','ter','qua','qui','sex','sáb'];
+  var lis=p.prev.map(function(n,k){
+    soma+=n;
+    var d=new Date(hoje+k*864e5+43200000),rot=k===0?'Hoje':(k===1?'Amanhã':DS[d.getDay()]+' '+d.getDate());
+    var longo=(k===0?'Hoje':(k===1?'Amanhã':d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})))+': '+srPlural(n,'revisão','revisões');
+    var h=max?Math.round(n/max*100):0;
+    return '<li class="rv-barra'+(k===0?' hoje':'')+(n?'':' zero')+'" title="'+esc(longo)+'"><span class="rv-oculto">'+esc(longo)+'</span>'
+      +'<span class="rv-barra-n" aria-hidden="true">'+srN(n)+'</span><span class="rv-barra-t" aria-hidden="true"><span style="height:'+(n?Math.max(h,4):0)+'%"></span></span>'
+      +'<span class="rv-barra-d" aria-hidden="true">'+rot+'</span></li>';
+  }).join('');
+  return {lis:lis,soma:soma};
+}
+function srListaFiltrada(p){
+  var f=srFiltro,q=srSemAcento(f.busca).trim(),termos=q?q.split(/\s+/):[];
+  var lista=p.itens.filter(function(it){
+    if(f.estado==='hoje'&&!it.hoje)return false;
+    if(f.estado!=='hoje'&&f.estado!=='todos'&&it.est!==f.estado)return false;
+    if(f.sub&&subOf(it.c)!==f.sub)return false;
+    if(termos.length){var t=srSemAcento((it.c.front||'')+' '+(it.c.back||''));for(var k=0;k<termos.length;k++)if(t.indexOf(termos[k])<0)return false;}
+    return true;
+  });
+  // Na ordem em que vão aparecer: a fila de hoje primeiro (na ordem da sessão), depois pela próxima data.
+  var ordemFila=new Map();p.fila.forEach(function(c,k){ordemFila.set(c,k);});
+  lista.sort(function(a,b){
+    if(a.hoje!==b.hoje)return a.hoje?-1:1;
+    if(a.hoje)return ordemFila.get(a.c)-ordemFila.get(b.c);
+    return (a.dias-b.dias)||(a.i-b.i);
+  });
+  return lista;
+}
+function srItemHTML(it){
+  var c=it.c,sub=subOf(c),cor=fcCatColor(sub),tm='';
+  try{tm=temaOf(c,sub)||'';}catch(e){}
+  var chip=it.est==='novos'?'Novo':(it.est==='dominados'?'Dominado':'Aprendendo');
+  var quando=it.hoje?'Revisar hoje':(it.novo?'entra '+srQuandoTxt(it.dias):srQuandoTxt(it.dias));
+  var titQ=it.novo&&!it.hoje?' title="Os cards novos entram até '+SR_NEW_PER_DAY+' por dia, na ordem do baralho"':'';
+  return '<div class="rv-item" style="--rv-cor:'+cor+'">'
+    +'<button type="button" class="rv-item-btn" aria-expanded="false" data-sr-abre="'+it.i+'">'
+    +'<span class="rv-item-tx"><span class="rv-item-q">'+esc(c.front)+'</span>'
+    +'<span class="rv-item-meta"><span class="rv-item-sub">'+esc(sub)+'</span>'+(tm&&tm!==sub?'<span class="rv-item-tema">'+esc(tm)+'</span>':'')+'</span></span>'
+    +'<span class="rv-item-dir"><span class="rv-est rv-est-'+it.est+'">'+chip+'</span><span class="rv-quando'+(it.hoje?' hoje':'')+'"'+titQ+'>'+quando+'</span></span>'
+    +'<span class="rv-item-seta">'+srIco('seta')+'</span></button>'
+    +'<div class="rv-item-resp" hidden><span class="rv-item-resp-rot">Resposta</span>'+esc(c.back)+'</div></div>';
+}
+var srUltimo=null; // retrato da última renderização (a lista filtrada que "Revisar estes" usa)
+function renderSR(){
+  var p=srPanorama();
+  var total=DB.fc.length;
+  setText('sr-due',srN(p.falta));setText('sr-total',srN(total));setText('sr-mastered',srN(p.dominados));setText('sr-learning',srN(p.aprendendo));
+  setText('sr-due-sub',p.falta?'na sessão de hoje':'tudo em dia');
+  setText('sr-total-sub',p.novosTotal?srPlural(p.novosTotal,'ainda não visto','ainda não vistos'):'todos já vistos');
+  var hj=document.getElementById('sr-hoje');
+  if(hj){hj.innerHTML=srHojeHTML(p);hj.classList.toggle('ok',!!total&&!p.falta);}
+  var pv=srPrevHTML(p);
+  var ol=document.getElementById('sr-prev');if(ol)ol.innerHTML=pv.lis;
+  setText('sr-prev-tot',srPlural(pv.soma,'revisão','revisões')+' na semana');
+  setText('sr-prev-nota',p.novosTotal?'Revisões agendadas por dia. Além delas, entram até '+SR_NEW_PER_DAY+' cards novos por dia ('+srN(p.novosTotal)+' ainda não vistos).':'Revisões agendadas por dia, pelas datas de vencimento dos seus cards.');
+  // Filtro por subespecialidade: só as que têm cards, na ordem das outras abas; a bolinha leva a cor dela.
+  var subs=[];try{subs=fcSubList().filter(function(o){return o.count>0;});}catch(e){}
+  if(srFiltro.sub&&!subs.some(function(o){return o.sub===srFiltro.sub;}))srFiltro.sub='';
+  var sel=document.getElementById('sr-f-sub');
+  if(sel){
+    var ops='<option value="">Todas as subespecialidades</option>'+subs.map(function(o){return '<option value="'+esc(o.sub)+'"'+(o.sub===srFiltro.sub?' selected':'')+'>'+esc(o.sub)+' ('+srN(o.count)+')</option>';}).join('');
+    if(sel.getAttribute('data-ops')!==ops){sel.innerHTML=ops;sel.setAttribute('data-ops',ops);}
+    sel.value=srFiltro.sub;
+  }
+  var sw=document.getElementById('sr-f-sub-wrap');
+  if(sw){sw.style.setProperty('--rv-cor',srFiltro.sub?fcCatColor(srFiltro.sub):'var(--t3)');sw.classList.toggle('on',!!srFiltro.sub);}
+  // Estados, com a contagem dentro da subespecialidade e da busca escolhidas.
+  var f0=srFiltro.estado;
+  srFiltro.estado='todos';var noRecorte=srListaFiltrada(p);srFiltro.estado=f0;
+  var cont={hoje:0,novos:0,aprendendo:0,dominados:0,todos:noRecorte.length};
+  noRecorte.forEach(function(it){if(it.hoje)cont.hoje++;cont[it.est]++;});
+  var ge=document.getElementById('sr-f-estado');
+  if(ge)ge.innerHTML=['hoje','novos','aprendendo','dominados','todos'].map(function(k){
+    return '<button type="button" class="rv-seg rv-seg-'+k+(srFiltro.estado===k?' on':'')+'" data-sr-estado="'+k+'" aria-pressed="'+(srFiltro.estado===k)+'">'+SR_EST_NOME[k]+' <span class="rv-n">'+srN(cont[k])+'</span></button>';
+  }).join('');
+  var lista=srListaFiltrada(p);
+  srUltimo={lista:lista};
+  var filtrado=srFiltro.estado!=='todos'||srFiltro.sub||srFiltro.busca.trim();
+  setText('sr-list-count',filtrado?'('+srN(lista.length)+' de '+srN(total)+')':'('+srN(total)+')');
+  var bs=document.getElementById('btn-sr-sel');
+  if(bs){bs.style.display=lista.length?'':'none';setText('btn-sr-sel-tx','Revisar estes '+srN(lista.length));bs.setAttribute('aria-label','Revisar os '+srN(lista.length)+' cards desta lista');}
   var el=document.getElementById('sr-card-list');
-  setText('sr-list-count','('+DB.fc.length+')');
   if(el){
-    if(!DB.fc.length)el.innerHTML='<div class="empty">Crie flashcards primeiro.</div>';
+    if(!total)el.innerHTML='<div class="empty">Crie flashcards primeiro.</div>';
+    else if(!lista.length)el.innerHTML='<div class="empty rv-vazio">Nenhum card com esses filtros. <button type="button" class="rv-link" data-sr-limpa="1">Limpar filtros</button></div>';
     else{
-      var _pg=listaPaginas(DB.fc.length,srPor,srPagina);srPagina=_pg.pagina;
-      el.innerHTML=listaPorHTML('srl',srPor,DB.fc.length,'')+DB.fc.slice(srPagina*srPor,srPagina*srPor+srPor).map(function(c){var d=srIsDue(c);return'<div class="adm-row sr-item"><div class="adm-row-info"><div class="adm-row-title">'+esc(c.front)+'</div><div class="adm-row-sub">'+esc(c.cat||'Geral')+' · '+srQuandoHTML(c)+'</div></div></div>';}).join('')+muralPagerHTML(srPagina,_pg.paginas,'srl-pag');
+      var _pg=listaPaginas(lista.length,srPor,srPagina);srPagina=_pg.pagina;
+      el.innerHTML=listaPorHTML('srl',srPor,lista.length,'')+'<div class="rv-itens">'+lista.slice(srPagina*srPor,srPagina*srPor+srPor).map(srItemHTML).join('')+'</div>'+muralPagerHTML(srPagina,_pg.paginas,'srl-pag');
       qotdArchLigaPaginacao(el,'srl',function(n){srPor=n;lsSet('sr_por_pagina',n);srPagina=0;renderSR();},function(d){srPagina+=d;renderSR();});
     }
   }
 }
-function startSR(all){
+function srMudaFiltro(k,v){srFiltro[k]=v;srPagina=0;renderSR();}
+// Menu ⋯ e confirmação do reset (o reset em si é o mesmo de antes).
+function srMenu(abrir){
+  var m=document.getElementById('sr-mais-menu'),b=document.getElementById('btn-sr-mais');if(!m||!b)return;
+  m.hidden=!abrir;b.setAttribute('aria-expanded',abrir?'true':'false');
+  if(abrir){var it=document.getElementById('btn-sr-reset');if(it)it.focus();}
+}
+function srConfirmaReset(abrir){
+  var cx=document.getElementById('sr-reset-conf');if(!cx)return;
+  srMenu(false);
+  if(abrir){
+    var n=DB.fc.length;
+    setText('sr-reset-txt','Os '+srPlural(n,'card volta','cards voltam')+' a ser novos: as datas de revisão e o que você já dominou são apagados. Seus flashcards continuam no baralho. Não dá para desfazer.');
+    cx.hidden=false;try{cx.scrollIntoView({block:'nearest'});}catch(e){}
+    var nao=document.getElementById('btn-sr-reset-nao');if(nao)nao.focus();
+  }else{cx.hidden=true;var b=document.getElementById('btn-sr-mais');if(b)b.focus();}
+}
+function srResetar(){
+  DB.fc.forEach(function(c){c.ef=2.5;c.interval=0;c.reps=0;c.due=Date.now();delete c.lastRev;});DB.srNew={};persist();
+  var cx=document.getElementById('sr-reset-conf');if(cx)cx.hidden=true;
+  renderSR();notify('Progresso resetado.','info');
+}
+function srLigaTela(){
+  var pn=document.getElementById('panel-sr');if(!pn||pn.getAttribute('data-ligado'))return;
+  pn.setAttribute('data-ligado','1');
+  var bm=document.getElementById('btn-sr-mais');
+  if(bm)bm.addEventListener('click',function(e){e.stopPropagation();srMenu(document.getElementById('sr-mais-menu').hidden);});
+  document.addEventListener('click',function(e){var m=document.getElementById('sr-mais-menu');if(m&&!m.hidden&&!e.target.closest('#sr-mais'))srMenu(false);});
+  pn.addEventListener('keydown',function(e){
+    if(e.key!=='Escape')return;
+    var m=document.getElementById('sr-mais-menu'),cx=document.getElementById('sr-reset-conf');
+    if(m&&!m.hidden){srMenu(false);document.getElementById('btn-sr-mais').focus();}
+    else if(cx&&!cx.hidden)srConfirmaReset(false);
+  });
+  var g=function(id,fn){var e=document.getElementById(id);if(e)e.addEventListener('click',fn);};
+  g('btn-sr-reset',function(){srConfirmaReset(true);});
+  g('btn-sr-reset-nao',function(){srConfirmaReset(false);});
+  g('btn-sr-reset-sim',srResetar);
+  g('btn-sr-sel',function(){if(srUltimo&&srUltimo.lista.length)startSR(true,srUltimo.lista.map(function(it){return it.c;}));});
+  var t=null,bu=document.getElementById('sr-busca');
+  if(bu)bu.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){srMudaFiltro('busca',bu.value||'');},160);});
+  var se=document.getElementById('sr-f-sub');if(se)se.addEventListener('change',function(){srMudaFiltro('sub',se.value||'');});
+  pn.addEventListener('click',function(e){
+    var b;
+    if((b=e.target.closest('#btn-sr-start'))){startSR(false);return;}
+    if((b=e.target.closest('[data-sr-estado]'))){srMudaFiltro('estado',b.getAttribute('data-sr-estado'));return;}
+    if((b=e.target.closest('[data-sr-kpi]'))){srMudaFiltro('estado',b.getAttribute('data-sr-kpi'));var l=document.querySelector('#panel-sr .rv-lista');if(l)try{l.scrollIntoView({block:'start',behavior:'smooth'});}catch(er){}return;}
+    if((b=e.target.closest('[data-sr-limpa]'))){srFiltro={estado:'todos',sub:'',busca:''};if(bu)bu.value='';srPagina=0;renderSR();return;}
+    if((b=e.target.closest('[data-sr-ir]'))){goPanel(b.getAttribute('data-sr-ir'));return;}
+    if((b=e.target.closest('[data-sr-abre]'))){
+      var r=b.parentNode.querySelector('.rv-item-resp'),ab=b.getAttribute('aria-expanded')!=='true';
+      b.setAttribute('aria-expanded',ab?'true':'false');if(r)r.hidden=!ab;b.parentNode.classList.toggle('aberto',ab);
+    }
+  });
+}
+function startSR(all,lista){
   DB.fc.forEach(srInit);
-  srQueue=all?DB.fc.slice():srBuildQueue();
+  srQueue=lista?lista.slice():(all?DB.fc.slice():srBuildQueue());
   if(!srQueue.length){notify(all?'Nenhum card.':'Nenhum card para revisar agora!','info');return;}
   srIdx=0;srFlipped=false;
+  srMenu(false);var cx=document.getElementById('sr-reset-conf');if(cx)cx.hidden=true;
+  document.getElementById('panel-sr').classList.add('rv-em-sessao');
   document.getElementById('sr-idle').style.display='none';
   document.getElementById('sr-session').style.display='block';
   renderSRCard();
@@ -19036,6 +19812,7 @@ function rateSR(q){
   if(srIdx>=srQueue.length)finishSR();else renderSRCard();
 }
 function finishSR(){
+  document.getElementById('panel-sr').classList.remove('rv-em-sessao');
   document.getElementById('sr-session').style.display='none';
   document.getElementById('sr-idle').style.display='block';
   renderSR();refreshDash();notify('Revisão concluída!','ok');
@@ -23807,61 +24584,106 @@ function finishSim(){
   });
 }
 
-// ── SIMULADO CRONOMETRADO ──
+// ── SIMULADO ──
+// SÓ O BANCO DE QUESTÕES DA PLATAFORMA (01/12/2026). Professor: "vamos retirar esses botões de fonte de IA, provas e
+// misto, porque o simulado agora vai ser só baseado no banco de questões da plataforma. E aí vamos inserir um novo
+// filtro, que é de questões objetivas, discursivas ou ambos."
+//  - As questões saem de filterProvas → provasPool(): as MESMAS regras de visibilidade do Banco (amostra da
+//    degustação, cópia ENDODIRECT de questão do TEEM, o que chega a cada plano). A geração por IA (genSFQuestions)
+//    saiu daqui; o api/ai.js e as outras ferramentas de IA seguem como estavam.
+//  - SORTEIO de verdade: o caminho "Provas" antigo pegava pool.slice(0,qty), sempre as mesmas, na mesma ordem.
+//  - Tipo: Objetivas (padrão), Discursivas ou Ambas (metade de cada; o que faltar num tipo vem do outro).
+//  - Discursiva: caixa de texto na prova; no relatório, a resposta do aluno, a esperada (expected/explanation +
+//    expImg, como no Banco) e a autoavaliação: Acertei 1 · Acertei em parte 0,5 · Errei 0. Em branco não pontua.
+//    Objetivas: correção automática. O placar diz o que é automático e o que é autoavaliado.
+// ⚠️ sf_results[].correct CONTINUA INTEIRO: o endodirect_admin_overview do painel do professor faz
+// (r->>'correct')::int, e um "12.5" derrubaria o painel inteiro. A nota com meio ponto vai em `pts`.
 var sfState=null,sfTimer=null;
+var SF_TIPOS={mc:'Objetivas',disc:'Discursivas',ambas:'Objetivas e discursivas'};
+var SF_AUTOAV={certo:1,parcial:0.5,errado:0};
+function sfEhDisc(q){return !!q&&q.type==='disc';}
+function sfPtsTxt(n){return String(Math.round((Number(n)||0)*2)/2).replace('.',',');}
+function sfRespondida(i){var a=sfState&&sfState.answers[i];return a!=null&&String(a).trim()!=='';}
+function sfQtd(n,tipo){return nBR(n)+(n===1?' questão ':' questões ')+(tipo==='disc'?'discursiva':'objetiva')+(n===1?'':'s');}
+function sfTipoEscolhido(){var r=document.querySelector('input[name="sf-tipo"]:checked');var v=r&&r.value;return (v==='disc'||v==='ambas')?v:'mc';}
+function sfFiltros(){
+  var v=function(id){return (document.getElementById(id)||{}).value||'';};
+  return {area:v('sf-area'),inst:v('sf-inst'),ano:v('sf-ano-prova'),tipo:sfTipoEscolhido()};
+}
+// O que cada tipo tem com os filtros. filterProvas: type 'disc' = discursiva; qualquer outro valor = objetiva.
+function sfPools(f){
+  return {mc:f.tipo==='disc'?[]:filterProvas(f.inst,f.ano,f.area,'mc'),disc:f.tipo==='mc'?[]:filterProvas(f.inst,f.ano,f.area,'disc')};
+}
+function sfEmbaralha(lista){
+  var a=lista.slice();
+  for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}
+  return a;
+}
+// "Ambas": objetivas primeiro e discursivas depois, como na prova do TEEM.
+function sfSorteia(pools,qty,tipo){
+  var mc=sfEmbaralha(pools.mc),disc=sfEmbaralha(pools.disc);
+  if(tipo==='mc')return mc.slice(0,qty);
+  if(tipo==='disc')return disc.slice(0,qty);
+  var nd=Math.min(disc.length,Math.floor(qty/2));
+  var nm=Math.min(mc.length,qty-nd);
+  nd=Math.min(disc.length,qty-nm);
+  return mc.slice(0,nm).concat(disc.slice(0,nd));
+}
+function sfMsgVazia(f,est){
+  if(est==='carregando')return 'O banco de questões ainda está carregando. Tente de novo em alguns segundos.';
+  if(est==='erro')return 'Não foi possível carregar o banco de questões. Abra o Banco de questões e toque em "Tentar de novo".';
+  var um=f.tipo==='disc'?' discursiva':(f.tipo==='mc'?' objetiva':''),varias=um?um+'s':'';
+  if(!f.area&&!f.inst&&!f.ano)return 'Ainda não há questões'+varias+' no seu banco de questões.';
+  return 'Nenhuma questão'+um+' com esses filtros. Troque a subespecialidade, a instituição ou o ano.';
+}
+function sfDispAtualiza(){
+  var el=document.getElementById('sf-disp');if(!el)return;
+  var f=sfFiltros(),p=sfPools(f),nm=p.mc.length,nd=p.disc.length,txt,vazio=false;
+  var est=(typeof bancoEstado==='function')?bancoEstado():'';
+  if(!(nm+nd)){txt=sfMsgVazia(f,est);vazio=est!=='carregando';}
+  else if(f.tipo==='ambas'){
+    var tm=nm?nBR(nm)+(nm===1?' objetiva':' objetivas'):'Nenhuma objetiva';
+    var td=nd?nBR(nd)+(nd===1?' discursiva':' discursivas'):'nenhuma discursiva';
+    txt=tm+' e '+td+' com esses filtros. '+(!nd?'O simulado sai só com objetivas.':(!nm?'O simulado sai só com discursivas.':'O simulado divide as questões entre os dois tipos.'));
+  }
+  else txt=sfQtd(f.tipo==='disc'?nd:nm,f.tipo)+' com esses filtros.';
+  el.textContent=txt;el.classList.toggle('vazio',vazio);
+}
+// Ao abrir a tela e quando as questões chegam (refreshAfterRemoteState): listas e contagem do que o aluno tem.
+function sfSetupAtualiza(){
+  try{populateInst('sf-inst');}catch(e){}
+  var inst=(document.getElementById('sf-inst')||{}).value||'';
+  try{populateAno('sf-ano-prova',inst);}catch(e){}
+  try{populateArea('sf-area',inst);}catch(e){}
+  sfDispAtualiza();
+}
 function renderSFPrev(){
   var el=document.getElementById('sf-prev-results');if(!el)return;
   if(!DB.sf_results.length){el.innerHTML='';return;}
-  el.innerHTML='<div class="divider"></div><div class="sec-title" style="margin-bottom:.5rem">Simulados anteriores</div>'+DB.sf_results.slice().reverse().slice(0,5).map(function(r){return'<div class="adm-row"><div class="adm-row-info"><div class="adm-row-title">'+r.correct+'/'+r.total+' acertos ('+Math.round(r.correct/r.total*100)+'%)</div><div class="adm-row-sub">'+esc(r.area||'Todas')+' • '+new Date(r.at).toLocaleDateString('pt-BR')+'</div></div><span class="tag '+(r.correct/r.total>=0.7?'tag-grn':'tag-gold')+'">'+Math.round(r.correct/r.total*100)+'%</span></div>';}).join('');
+  el.innerHTML='<div class="divider"></div><div class="sec-title" style="margin-bottom:.5rem">Simulados anteriores</div>'+DB.sf_results.slice().reverse().slice(0,5).map(function(r){
+    var total=Number(r.total)||0,temPts=typeof r.pts==='number',pts=temPts?r.pts:(Number(r.correct)||0);
+    var pct=total?Math.round(pts/total*100):0;
+    var sub=esc(r.area||'Todas')+(SF_TIPOS[r.tipo]?' • '+SF_TIPOS[r.tipo]:'')+' • '+new Date(r.at).toLocaleDateString('pt-BR');
+    if(r.disc&&r.disc.pend>0)sub+=' • <span style="color:var(--gold-tx)">'+r.disc.pend+(r.disc.pend===1?' discursiva sem autoavaliação':' discursivas sem autoavaliação')+'</span>';
+    return'<div class="adm-row"><div class="adm-row-info"><div class="adm-row-title">'+sfPtsTxt(pts)+'/'+total+(temPts?' pontos':' acertos')+' ('+pct+'%)</div><div class="adm-row-sub">'+sub+'</div></div><span class="tag '+(pct>=70?'tag-grn':'tag-gold')+'">'+pct+'%</span></div>';
+  }).join('');
 }
 function startSimFull(){
-  if(!consumeTrial('simfull'))return;
-  var area=document.getElementById('sf-area').value;
-  var qty=parseInt(document.getElementById('sf-qty').value)||60;
-  var time=parseInt(document.getElementById('sf-time').value)||120;
-  var fonte=(document.querySelector('input[name="sf-fonte"]:checked')||{}).value||'ia';
-  var btn=document.getElementById('btn-sf-start');
-  if(fonte==='provas'||fonte==='misto'){
-    var inst=(document.getElementById('sf-inst')||{}).value||'';
-    var ano=(document.getElementById('sf-ano-prova')||{}).value||'';
-    var pool=filterProvas(inst,ano,area);
-    if(fonte==='provas'){
-      if(!pool.length){notify('Sem questões de provas com esses filtros.','err');return;}
-      var qs=pool.slice(0,qty);
-      launchSF(qs,time,area);return;
-    }
-    // misto: metade provas, metade IA
-    var half=Math.min(pool.length,Math.floor(qty/2));
-    var provasPart=pool.slice(0,half);
-    var need=qty-half;
-    btn.disabled=true;btn.innerHTML=ldHTML();
-    genSFQuestions(area,need).then(function(iaqs){
-      launchSF(provasPart.concat(iaqs),time,area);
-    }).catch(function(e){notify('Erro: '+e.message,'err');}).then(function(){btn.disabled=false;btn.innerHTML='▶ Iniciar simulado';});
-    return;
+  var f=sfFiltros();
+  var qty=parseInt(document.getElementById('sf-qty').value,10)||60;
+  var time=parseInt(document.getElementById('sf-time').value,10)||120;
+  var pools=sfPools(f);
+  if(!(pools.mc.length+pools.disc.length)){
+    notify(sfMsgVazia(f,(typeof bancoEstado==='function')?bancoEstado():''),'err');
+    sfDispAtualiza();return;
   }
-  btn.disabled=true;btn.innerHTML=ldHTML();
-  genSFQuestions(area,qty).then(function(qs){
-    launchSF(qs,time,area);
-  }).catch(function(e){notify('Erro: '+e.message,'err');}).then(function(){btn.disabled=false;btn.innerHTML='▶ Iniciar simulado';});
+  if(!consumeTrial('simfull'))return; // a cota da degustação só é gasta quando o simulado de fato começa
+  var qs=sfSorteia(pools,qty,f.tipo);
+  if(qs.length<qty)notify('Com esses filtros só há '+(f.tipo==='ambas'?nBR(qs.length)+(qs.length===1?' questão':' questões'):sfQtd(qs.length,f.tipo))+': o simulado terá '+qs.length+', e não '+qty+'.','info');
+  launchSF(qs,time,f.area,f.tipo);
 }
-function genSFQuestions(area,qty){
-  // gera em lotes de até 10 para caber no limite de tokens
-  var batches=[],remaining=qty;
-  while(remaining>0){batches.push(Math.min(10,remaining));remaining-=10;}
-  var all=[];
-  return batches.reduce(function(prom,n){
-    return prom.then(function(){
-      return callAI(groundSys('Examinador de endocrinologia BR. JSON APENAS: {"questions":[{"stem":"vinheta","options":{"A":"","B":"","C":"","D":""},"answer":"A","explanation":"","area":"')+(area||'Endocrinologia')+'","dificuldade":"intermediario"}]}','Gere '+n+' questões de '+(area||'endocrinologia geral')+', variadas.',2600)
-      .then(function(raw){var d=parseJ(raw);if(d&&d.questions)all=all.concat(d.questions);});
-    });
-  },Promise.resolve()).then(function(){
-    if(!all.length)throw new Error('Não foi possível gerar questões.');
-    return all.slice(0,qty);
-  });
-}
-function launchSF(qs,time,area){
-  sfState={qs:qs,answers:{},flags:{},idx:0,total:qs.length,area:area,timeLeft:time*60,startedAt:Date.now()};
+function launchSF(qs,time,area,tipo){
+  sfState={qs:qs,answers:{},flags:{},autoav:{},idx:0,total:qs.length,area:area,tipo:tipo||'mc',timeLeft:time*60,startedAt:Date.now()};
   document.getElementById('sf-setup').style.display='none';
   document.getElementById('sf-report').style.display='none';
   document.getElementById('sf-exam').style.display='flex';
@@ -23870,17 +24692,40 @@ function launchSF(qs,time,area){
 }
 function buildSFNav(){
   var nav=document.getElementById('sf-nav');
-  nav.innerHTML=sfState.qs.map(function(q,i){return'<button class="sf-nav-btn'+(sfState.answers[i]?' ans':'')+(sfState.flags[i]?' flag':'')+(i===sfState.idx?'" style="outline:2px solid #fff;outline-offset:1px':'')+'" data-sfnav="'+i+'">'+(i+1)+'</button>';}).join('');
+  nav.innerHTML=sfState.qs.map(function(q,i){return'<button class="sf-nav-btn'+(sfRespondida(i)?' ans':'')+(sfState.flags[i]?' flag':'')+(i===sfState.idx?'" style="outline:2px solid #fff;outline-offset:1px':'')+'" data-sfnav="'+i+'"'+(sfEhDisc(q)?' title="Discursiva"':'')+'>'+(i+1)+'</button>';}).join('');
+  // No celular a navegação é uma faixa que rola de lado: o número da questão aberta fica à vista.
+  var cur=nav.querySelector&&nav.querySelector('[data-sfnav="'+sfState.idx+'"]');
+  if(cur&&nav.scrollWidth>nav.clientWidth+1)nav.scrollLeft=Math.max(0,cur.offsetLeft-nav.offsetLeft-nav.clientWidth/2+cur.offsetWidth/2);
 }
+function sfContaRespondidas(){var n=0;for(var i=0;i<sfState.total;i++)if(sfRespondida(i))n++;setText('sf-answered',n+'/'+sfState.total);}
 function sfPegaCorpo(){return document.getElementById('sf-q-corpo');}
 function renderSFQuestion(){
   var q=sfState.qs[sfState.idx];if(!q)return;
-  setText('sf-q-counter','Questão '+(sfState.idx+1)+' de '+sfState.total);
+  var disc=sfEhDisc(q),idx=sfState.idx;
+  setText('sf-q-counter','Questão '+(idx+1)+' de '+sfState.total+(disc?' · Discursiva':''));
   setText('sf-q-stem',q.stem);
-  var sel=sfState.answers[sfState.idx];
-  document.getElementById('sf-q-opts').innerHTML=Object.keys(q.options||{}).map(function(k){return'<button class="sim-opt'+(sel===k?' sel':'')+'" data-sfopt="'+k+'"><span style="font-weight:700">'+k+'</span>'+esc(q.options[k])+'</button>';}).join('');
-  setText('sf-answered',Object.keys(sfState.answers).length+'/'+sfState.total);
+  var im=document.getElementById('sf-q-img');
+  if(im)im.innerHTML=q.img?'<img src="'+esc(q.img)+'" alt="Figura da questão" style="max-width:100%;display:block;border-radius:8px;margin:-.2rem 0 .85rem;border:1px solid var(--bd)">'
+    +(q.imgRef?'<div style="font-size:.66rem;color:var(--t3);line-height:1.4;margin:-.5rem 0 .8rem;font-style:italic">'+esc(igShortRef(q.imgRef))+'</div>':''):'';
+  var box=document.getElementById('sf-q-opts');
+  if(disc){
+    box.innerHTML='<div class="fld2" style="margin:0"><label for="sf-disc">Sua resposta</label><textarea id="sf-disc" class="sf-disc" rows="8" placeholder="Escreva sua resposta…"></textarea></div><div class="sf-disc-dica">Discursiva: ao entregar, você compara a sua resposta com a esperada e faz a autoavaliação.</div>';
+    var ta=document.getElementById('sf-disc');
+    ta.value=sfState.answers[idx]||'';
+    ta.addEventListener('input',function(){sfDiscDigita(idx,ta.value);});
+  }else{
+    var sel=sfState.answers[idx];
+    box.innerHTML=Object.keys(q.options||{}).map(function(k){return'<button class="sim-opt'+(sel===k?' sel':'')+'" data-sfopt="'+k+'"><span style="font-weight:700">'+k+'</span>'+esc(q.options[k])+'</button>';}).join('');
+  }
+  sfContaRespondidas();
   buildSFNav();
+}
+// A resposta discursiva fica no estado a cada tecla (como a letra da objetiva), sem redesenhar a questão.
+function sfDiscDigita(i,txt){
+  if(!sfState||sfState.entregue)return;
+  if(String(txt||'').trim())sfState.answers[i]=String(txt);else delete sfState.answers[i];
+  sfContaRespondidas();
+  var b=document.querySelector('#sf-nav [data-sfnav="'+i+'"]');if(b)b.classList.toggle('ans',sfRespondida(i));
 }
 function sfSelectOpt(k){
   sfState.answers[sfState.idx]=k;
@@ -23891,7 +24736,7 @@ function startSFTimer(){
   var upd=function(){
     var m=Math.floor(sfState.timeLeft/60),s=sfState.timeLeft%60;
     var el=document.getElementById('sf-timer');
-    el.textContent=('0'+m).slice(-2)+':'+('0'+s).slice(-2);
+    el.textContent=(m<10?'0'+m:String(m))+':'+('0'+s).slice(-2); // 120 min aparecia "20:00"
     el.className='sf-timer'+(sfState.timeLeft<60?' crit':sfState.timeLeft<300?' warn':'');
     if(sfState.timeLeft<=0){clearInterval(sfTimer);submitSF();return;}
     sfState.timeLeft--;
@@ -23901,8 +24746,9 @@ function startSFTimer(){
 // "VOCÊ FOI MELHOR QUE X% DOS ALUNOS" (27/11/2026). Professor, da lista de sugestões: "Faz a 1, 5,
 // 6 e 10" (a 6). A RPC compara a nota deste simulado com o aproveitamento geral em questões de cada
 // outro aluno (anônimo; só a porcentagem volta; com menos de 15 alunos, nada). Simulado de menos de
-// 10 questões não compara: a nota oscila demais para dizer algo.
-function simuladoComparar(pct,total){
+// 10 questões não compara: a nota oscila demais para dizer algo. Desde 01/12/2026 a nota comparada é a
+// das OBJETIVAS (a correção automática): a discursiva é autoavaliada e não entra.
+function simuladoComparar(pct,total,soObjetivas){
   var el=document.getElementById('sf-comparar');if(!el)return;
   if(!(total>=10)||!currentUser)return;
   var client=getSupabaseClient();if(!client)return;
@@ -23913,53 +24759,157 @@ function simuladoComparar(pct,total){
       el.innerHTML=x>0
         ?'📊 Você foi melhor que <b>'+x+'%</b> dos alunos'
         :'📊 Abaixo do aproveitamento dos demais alunos desta vez: os erros abaixo são o melhor guia de estudo.';
-      el.innerHTML+='<span>Comparação anônima com o aproveitamento de cada aluno da plataforma em questões.</span>';
+      el.innerHTML+='<span>Comparação anônima com o aproveitamento de cada aluno da plataforma em questões'+(soObjetivas?' (só as objetivas deste simulado)':'')+'.</span>';
       el.hidden=false;
     },function(){});
   }catch(e){}
 }
+// Placar, refeito a cada autoavaliação. Objetiva: automática (a anulada pela banca é creditada a todos, como
+// sempre foi). Discursiva: pela autoavaliação; em branco vale 0; respondida e ainda sem avaliação vale 0 e é "pendente".
+function sfPlacar(){
+  var r={pts:0,obj:{c:0,t:0},disc:{pts:0,t:0,pend:0},byArea:{},byTema:{}};
+  sfState.qs.forEach(function(q,i){
+    var a=q.area||'Geral',p;
+    if(sfEhDisc(q)){
+      r.disc.t++;
+      var av=sfState.autoav[i];
+      if(!sfRespondida(i))p=0;
+      else if(SF_AUTOAV.hasOwnProperty(av))p=SF_AUTOAV[av];
+      else{p=0;r.disc.pend++;}
+      r.disc.pts+=p;
+    }else{
+      p=(!q.answer||sfState.answers[i]===q.answer)?1:0;
+      r.obj.t++;r.obj.c+=p;
+    }
+    r.pts+=p;
+    if(!r.byArea[a])r.byArea[a]={c:0,t:0};
+    r.byArea[a].t++;r.byArea[a].c+=p;
+    var tk=sfState.temas&&sfState.temas[i];
+    if(tk){if(!r.byTema[tk])r.byTema[tk]={c:0,t:0};r.byTema[tk].t++;r.byTema[tk].c+=p;}
+  });
+  return r;
+}
+function sfRegistro(pl){
+  var r={correct:Math.floor(pl.pts),total:sfState.total,area:sfState.area,tipo:sfState.tipo,at:sfState.at};
+  if(pl.disc.t){r.pts=pl.pts;r.obj={c:pl.obj.c,t:pl.obj.t};r.disc={pts:pl.disc.pts,t:pl.disc.t,pend:pl.disc.pend};}
+  return r;
+}
+function sfPlacarHTML(pl){
+  var pct=sfState.total?Math.round(pl.pts/sfState.total*100):0;
+  var h='<div style="font-size:2.2rem">'+(pct>=70?'🎉':'📚')+'</div><div style="font-size:1.4rem;font-weight:700;margin:.3rem 0">'+sfPtsTxt(pl.pts)+'/'+sfState.total+' ('+pct+'%)</div><div style="font-size:.78rem;color:var(--t2)">Tempo usado: '+Math.round((sfState.at-sfState.startedAt)/60000)+' min</div>';
+  if(!pl.disc.t)return h;
+  h+='<div class="sf-placar-linhas">'
+    +(pl.obj.t?'<div><span>Objetivas · correção automática</span><b>'+pl.obj.c+'/'+pl.obj.t+'</b></div>':'')
+    +'<div><span>Discursivas · sua autoavaliação</span><b>'+sfPtsTxt(pl.disc.pts)+'/'+pl.disc.t+'</b></div></div>';
+  h+=pl.disc.pend
+    ?'<div class="sf-pend">✍️ '+(pl.disc.pend===1?'1 discursiva espera':pl.disc.pend+' discursivas esperam')+' a sua autoavaliação na revisão abaixo; até lá, '+(pl.disc.pend===1?'conta':'contam')+' zero.</div>'
+    :'';
+  h+='<div class="sf-placar-nota">Discursiva: Acertei = 1 ponto · Acertei em parte = 0,5 · Errei ou em branco = 0.</div>';
+  return h;
+}
+function sfBarrasHTML(titulo,mapa,chaves){
+  return '<div class="card" style="margin-bottom:.85rem"><div class="card-head"><span class="card-title">'+titulo+'</span></div>'+chaves.map(function(a){var d=mapa[a];var p=Math.round(d.c/d.t*100);var col=p>=70?'var(--grn)':p>=50?'var(--gold)':'var(--red)';return'<div class="rep-area-row"><div class="rep-area-name">'+esc(a)+'</div><div class="rep-area-track"><div class="rep-area-fill" style="width:'+p+'%;background:'+col+'"></div></div><div class="rep-area-pct">'+sfPtsTxt(d.c)+'/'+d.t+'</div></div>';}).join('')+'</div>';
+}
+function sfAreasHTML(pl){
+  var h=sfBarrasHTML('Desempenho por área',pl.byArea,Object.keys(pl.byArea));
+  var temaKeys=Object.keys(pl.byTema);
+  if(temaKeys.length>1){
+    temaKeys.sort(function(a,b){return (pl.byTema[a].c/pl.byTema[a].t)-(pl.byTema[b].c/pl.byTema[b].t);});
+    h+=sfBarrasHTML('Desempenho por tema (foque os mais fracos)',pl.byTema,temaKeys);
+  }
+  return h;
+}
+function sfDiscTagHTML(i){
+  var av=sfState.autoav[i],cls,txt;
+  if(!sfRespondida(i)){cls='tag-red';txt=' ✗';}
+  else if(av==='certo'){cls='tag-grn';txt=' ✓';}
+  else if(av==='parcial'){cls='tag-gold';txt=' ½';}
+  else if(av==='errado'){cls='tag-red';txt=' ✗';}
+  else{cls='tag-pur';txt=' ✍';}
+  return '<span class="tag '+cls+'" id="sf-rev-tag-'+i+'">'+(i+1)+txt+'</span>';
+}
+function sfAutoavBtsHTML(i){
+  var av=sfState.autoav[i];
+  return [['certo','✓ Acertei'],['parcial','½ Acertei em parte'],['errado','✗ Errei']].map(function(o){
+    return '<button type="button" class="sf-autoav-bt '+o[0]+'" data-sf-autoav="'+i+'" data-av="'+o[0]+'" aria-pressed="'+(av===o[0])+'">'+o[1]+'</button>';
+  }).join('');
+}
+function sfDiscCardHTML(q,i){
+  var branco=!sfRespondida(i);
+  var img=q.img?'<img src="'+esc(q.img)+'" alt="Figura da questão" style="max-width:100%;max-height:260px;width:auto;display:block;border-radius:8px;margin:.1rem 0 .4rem;border:1px solid var(--bd)">':''; // menor que na prova: a resposta e a esperada ficam à vista
+  var expImg=q.expImg?'<img src="'+esc(q.expImg)+'" alt="Figura da resposta esperada">':'';
+  var aval=branco
+    ?'<div class="sf-autoav-nota">Em branco: não pontua.</div>'
+    :'<div class="sf-autoav" role="group" aria-label="Autoavaliação da questão '+(i+1)+'"><div class="sf-autoav-tit">Compare com a resposta esperada e avalie a sua:</div><div class="sf-autoav-bts">'+sfAutoavBtsHTML(i)+'</div></div>';
+  return '<div class="card" style="margin-bottom:.5rem"><div style="display:flex;gap:.5rem;align-items:flex-start">'+sfDiscTagHTML(i)+'<div style="flex:1;min-width:0">'
+    +'<div class="sf-rev-tipo">Discursiva · autoavaliação</div>'
+    +'<div style="font-size:.79rem;line-height:1.6;margin-bottom:.4rem;white-space:pre-line;overflow-wrap:break-word">'+esc(q.stem)+'</div>'+img
+    +'<div class="sf-bloco aluno"><b>Sua resposta</b>'+(branco?'<i>(em branco)</i>':esc(sfState.answers[i]))+'</div>'
+    +'<div class="sf-bloco esperada"><b>Resposta esperada</b>'+esc(q.expected||q.explanation||'')+expImg+'</div>'
+    +aval+'<div class="sf-revisa" data-sf-revisa-disc="'+i+'"></div></div></div></div>';
+}
+// "📖 Revisar no Resumo" da discursiva: em branco, "Errei" ou "Acertei em parte".
+function sfDiscRevisa(i){
+  var el=document.querySelector('#sf-report-content [data-sf-revisa-disc="'+i+'"]');if(!el||!sfState)return;
+  var av=sfState.autoav[i];
+  el.innerHTML=(!sfRespondida(i)||av==='errado'||av==='parcial')?revisaBotaoHTML('sfd:'+i,sfState.qs[i]):'';
+}
+function sfAutoav(i,av){
+  if(!sfState||!sfState.entregue||!SF_AUTOAV.hasOwnProperty(av))return;
+  if(!sfEhDisc(sfState.qs[i])||!sfRespondida(i))return;
+  sfState.autoav[i]=av;
+  var pl=sfPlacar();
+  // O simulado já está em "Simulados anteriores": a nota de lá acompanha a autoavaliação.
+  var reg=(DB.sf_results||[]).filter(function(r){return r&&r.at===sfState.at;})[0];
+  if(reg){var novo=sfRegistro(pl);Object.keys(novo).forEach(function(k){reg[k]=novo[k];});persist();}
+  var tag=document.getElementById('sf-rev-tag-'+i);if(tag)tag.outerHTML=sfDiscTagHTML(i);
+  document.querySelectorAll('#sf-report-content [data-sf-autoav="'+i+'"]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-av')===av));});
+  var pc=document.getElementById('sf-placar');if(pc)pc.innerHTML=sfPlacarHTML(pl);
+  var ar=document.getElementById('sf-areas');if(ar)ar.innerHTML=sfAreasHTML(pl);
+  sfDiscRevisa(i);
+}
 function submitSF(){
   if(sfTimer)clearInterval(sfTimer);
-  var correct=0,byArea={},byTema={};
-  sfState.qs.forEach(function(q,i){
-    var anulada=!q.answer; // anulada pela banca: creditada a todos, fora do perf
-    var ok=anulada||(sfState.answers[i]===q.answer);
-    if(ok)correct++;
-    var a=q.area||'Geral';
-    if(!byArea[a])byArea[a]={c:0,t:0};
-    byArea[a].t++;if(ok)byArea[a].c++;
-    if(!anulada){var tm=q.tema||(typeof classifyTema==='function'?classifyTema(((q.stem||'')+' '+(q.explanation||'')),a):'Geral')||'Geral';var tk=a+' › '+tm;if(!byTema[tk])byTema[tk]={c:0,t:0};byTema[tk].t++;if(ok)byTema[tk].c++;}
-    if(!anulada&&q.area){if(!DB.perf[q.area])DB.perf[q.area]={correct:0,total:0};DB.perf[q.area].total++;if(ok)DB.perf[q.area].correct++;}
-    if(!anulada&&sfState.answers[i]!=null){try{studyEvent(q,ok);}catch(e){}} // alimenta perfTema/atividade/caderno de erros (só respondidas)
+  if(!sfState||sfState.entregue)return;
+  sfState.entregue=true;sfState.at=Date.now();
+  var errouObj=false;
+  sfState.temas=sfState.qs.map(function(q,i){
+    var a=q.area||'Geral',disc=sfEhDisc(q);
+    if(!disc&&!q.answer)return ''; // anulada pela banca: creditada a todos, fora do perf e dos temas
+    if(!disc){
+      var ok=sfState.answers[i]===q.answer;
+      if(q.area){if(!DB.perf[q.area])DB.perf[q.area]={correct:0,total:0};DB.perf[q.area].total++;if(ok)DB.perf[q.area].correct++;}
+      if(sfState.answers[i]!=null){if(!ok)errouObj=true;try{studyEvent(q,ok);}catch(e){}} // perfTema/atividade/caderno de erros (só respondidas)
+    }
+    // Discursiva fica fora do aproveitamento (perf) e do caderno de erros, como no Banco; entra no placar e nos temas.
+    var tm=q.tema||(typeof classifyTema==='function'?classifyTema(((q.stem||'')+' '+(q.explanation||q.expected||'')),a):'Geral')||'Geral';
+    return a+' › '+tm;
   });
-  DB.sf_results.push({correct:correct,total:sfState.total,area:sfState.area,at:Date.now()});
+  var pl=sfPlacar();
+  DB.sf_results.push(sfRegistro(pl));
   persist();
   document.getElementById('sf-exam').style.display='none';
   document.getElementById('sf-report').style.display='block';
-  var pct=Math.round(correct/sfState.total*100);
-  var html='<div class="card" style="text-align:center;margin-bottom:.85rem"><div style="font-size:2.2rem">'+(pct>=70?'🎉':'📚')+'</div><div style="font-size:1.4rem;font-weight:700;margin:.3rem 0">'+correct+'/'+sfState.total+' ('+pct+'%)</div><div style="font-size:.78rem;color:var(--t2)">Tempo usado: '+Math.round((Date.now()-sfState.startedAt)/60000)+' min</div><div id="sf-comparar" class="sf-comparar" hidden></div></div>';
-  html+='<div class="card" style="margin-bottom:.85rem"><div class="card-head"><span class="card-title">Desempenho por área</span></div>'+Object.keys(byArea).map(function(a){var d=byArea[a];var p=Math.round(d.c/d.t*100);var col=p>=70?'var(--grn)':p>=50?'var(--gold)':'var(--red)';return'<div class="rep-area-row"><div class="rep-area-name">'+esc(a)+'</div><div class="rep-area-track"><div class="rep-area-fill" style="width:'+p+'%;background:'+col+'"></div></div><div class="rep-area-pct">'+d.c+'/'+d.t+'</div></div>';}).join('')+'</div>';
-  var temaKeys=Object.keys(byTema);
-  if(temaKeys.length>1){
-    temaKeys.sort(function(a,b){return (byTema[a].c/byTema[a].t)-(byTema[b].c/byTema[b].t);});
-    html+='<div class="card" style="margin-bottom:.85rem"><div class="card-head"><span class="card-title">Desempenho por tema (foque os mais fracos)</span></div>'+temaKeys.map(function(a){var d=byTema[a];var p=Math.round(d.c/d.t*100);var col=p>=70?'var(--grn)':p>=50?'var(--gold)':'var(--red)';return'<div class="rep-area-row"><div class="rep-area-name">'+esc(a)+'</div><div class="rep-area-track"><div class="rep-area-fill" style="width:'+p+'%;background:'+col+'"></div></div><div class="rep-area-pct">'+d.c+'/'+d.t+'</div></div>';}).join('')+'</div>';
-  }
-  if(sfState.total-correct>0)html+='<div class="card" style="margin-bottom:.85rem;display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap"><span style="font-size:.78rem;color:var(--t2)">📕 As questões que você errou entraram no seu <b>Caderno de erros</b> para revisão espaçada.</span><button class="btn btn-primary btn-sm" id="sf-go-erros">Revisar erros →</button></div>';
+  var html='<div class="card" style="text-align:center;margin-bottom:.85rem"><div id="sf-placar">'+sfPlacarHTML(pl)+'</div><div id="sf-comparar" class="sf-comparar" hidden></div></div>';
+  html+='<div id="sf-areas">'+sfAreasHTML(pl)+'</div>';
+  if(errouObj)html+='<div class="card" style="margin-bottom:.85rem;display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap"><span style="font-size:.78rem;color:var(--t2)">📕 As questões que você errou entraram no seu <b>Caderno de erros</b> para revisão espaçada.</span><button class="btn btn-primary btn-sm" id="sf-go-erros">Revisar erros →</button></div>';
   html+='<div class="sec-title" style="margin-bottom:.5rem">Revisão das questões</div>';
   html+=sfState.qs.map(function(q,i){
+    if(sfEhDisc(q))return sfDiscCardHTML(q,i);
     var ua=sfState.answers[i];var anulada=!q.answer;var ok=anulada||(ua===q.answer);
     var gabHtml=anulada?'<strong style="color:#fbbf24">Anulada (sem gabarito)</strong>':'Gabarito: <strong>'+esc(q.answer)+'</strong>';
     var expImg=q.expImg?'<img src="'+esc(q.expImg)+'" alt="Figura do comentário" style="max-width:100%;display:block;border-radius:8px;margin-top:.4rem;border:1px solid var(--bd)">':'';
-    return'<div class="card" style="margin-bottom:.5rem"><div style="display:flex;gap:.5rem;align-items:flex-start"><span class="tag '+(anulada?'tag-gold':(ok?'tag-grn':'tag-red'))+'">'+(i+1)+(anulada?' ⚠':(ok?' ✓':' ✗'))+'</span><div style="flex:1"><div style="font-size:.79rem;line-height:1.6;margin-bottom:.4rem">'+esc(q.stem)+'</div><div style="font-size:.74rem;color:var(--t2)">Sua resposta: <strong>'+(ua||'—')+'</strong> • '+gabHtml+'</div>'+(q.explanation?'<div style="font-size:.73rem;color:var(--t2);margin-top:.3rem;background:var(--s2);padding:.4rem .6rem;border-radius:var(--rs)">'+esc(q.explanation)+expImg+'</div>':expImg)+(!ok?'<div class="sf-revisa" data-sf-revisa="'+i+'"></div>':'')+'</div></div></div>';
+    return'<div class="card" style="margin-bottom:.5rem"><div style="display:flex;gap:.5rem;align-items:flex-start"><span class="tag '+(anulada?'tag-gold':(ok?'tag-grn':'tag-red'))+'">'+(i+1)+(anulada?' ⚠':(ok?' ✓':' ✗'))+'</span><div style="flex:1;min-width:0"><div style="font-size:.79rem;line-height:1.6;margin-bottom:.4rem;white-space:pre-line;overflow-wrap:break-word">'+esc(q.stem)+'</div><div style="font-size:.74rem;color:var(--t2)">Sua resposta: <strong>'+(ua||'—')+'</strong> • '+gabHtml+'</div>'+(q.explanation?'<div style="font-size:.73rem;color:var(--t2);margin-top:.3rem;background:var(--s2);padding:.4rem .6rem;border-radius:var(--rs);white-space:pre-line">'+esc(q.explanation)+expImg+'</div>':expImg)+(!ok?'<div class="sf-revisa" data-sf-revisa="'+i+'"></div>':'')+'</div></div></div>';
   }).join('');
   document.getElementById('sf-report-content').innerHTML=fbPontualHTML()+html;
   fbPontualLigar();
-  simuladoComparar(pct,sfState.total);
+  simuladoComparar(pl.obj.t?Math.round(pl.obj.c/pl.obj.t*100):0,pl.obj.t,pl.disc.t>0);
   var sfQs=sfState.qs;
   setTimeout(function(){
     document.querySelectorAll('#sf-report-content [data-sf-revisa]').forEach(function(el){
       var i=+el.getAttribute('data-sf-revisa');el.innerHTML=revisaBotaoHTML('sf:'+i,sfQs[i]);
     });
+    document.querySelectorAll('#sf-report-content [data-sf-revisa-disc]').forEach(function(el){sfDiscRevisa(+el.getAttribute('data-sf-revisa-disc'));});
   },0);
   var ge=document.getElementById('sf-go-erros');if(ge)ge.addEventListener('click',function(){goPanel('erros');});
   refreshDash();
@@ -31293,6 +32243,7 @@ document.addEventListener('click',function(e){
   if(c('#btn-sim-submit-open')){submitSimOpen();return;}
   // simfull
   var sfo=c('[data-sfopt]');if(sfo){sfSelectOpt(sfo.dataset.sfopt);return;}
+  var sfav=c('[data-sf-autoav]');if(sfav){sfAutoav(parseInt(sfav.getAttribute('data-sf-autoav'),10),sfav.getAttribute('data-av'));return;}
   var sfn=c('[data-sfnav]');if(sfn){var _ni=parseInt(sfn.dataset.sfnav,10);deslizar(sfPegaCorpo,_ni>sfState.idx?1:(_ni<sfState.idx?-1:0),function(){sfState.idx=_ni;renderSFQuestion();});return;}
   // notas
   if(c('[data-note-grifos]')){grifosNotasAbre();return;}
@@ -34085,12 +35036,9 @@ document.addEventListener('DOMContentLoaded',function(){
     if(t&&t.id==='ativa-card-modal-ir')fecharJanelaEntrada('ativa-modal');
   });
 
-  // USER MENU
-  document.getElementById('tb-user-btn').addEventListener('click',function(e){e.stopPropagation();var m=document.getElementById('user-menu');m.style.display=m.style.display==='block'?'none':'block';});
-  var admUB=document.getElementById('adm-user-btn');if(admUB)admUB.addEventListener('click',function(e){e.stopPropagation();var m=document.getElementById('adm-user-menu');m.style.display=m.style.display==='block'?'none':'block';});
-  var admLogoutTop=document.getElementById('adm-logout-top');if(admLogoutTop)admLogoutTop.addEventListener('click',confirmLogout);
-  document.addEventListener('click',function(){document.getElementById('user-menu').style.display='none';var am=document.getElementById('adm-user-menu');if(am)am.style.display='none';});
-  document.getElementById('btn-logout').addEventListener('click',confirmLogout);
+  // CANTO DO TOPO (01/12/2026): menu da conta do aluno e do professor (Meu perfil, Meu plano, Suporte, Tema, Sair) e
+  // o sininho de novidades; um aberto por vez, Esc e clique fora fecham.
+  try{tbTopoIniciar();}catch(e){}
 
   // MOBILE NAV
   var mobileNavBtn=document.getElementById('btn-mobile-nav');
@@ -34224,10 +35172,8 @@ document.addEventListener('DOMContentLoaded',function(){
   document.getElementById('btn-crono-clear').addEventListener('click',function(){DB.crono=null;persist();renderSavedCrono();refreshDash();notify('Cronograma removido.','info');});
 
   // REVISÃO
-  document.getElementById('btn-sr-start').addEventListener('click',function(){startSR(false);});
-  document.getElementById('btn-sr-all').addEventListener('click',function(){startSR(true);});
   document.getElementById('btn-sr-stop').addEventListener('click',finishSR);
-  document.getElementById('btn-sr-reset').addEventListener('click',function(){DB.fc.forEach(function(c){c.ef=2.5;c.interval=0;c.reps=0;c.due=Date.now();delete c.lastRev;});DB.srNew={};persist();renderSR();notify('Progresso resetado.','info');});
+  srLigaTela(); // Revisão: Iniciar/Continuar, filtros, lista, menu ⋯ e reset com confirmação
   document.getElementById('sr-card').addEventListener('click',flipSR);
   document.getElementById('sr-again').addEventListener('click',function(){rateSR(1);});
   document.getElementById('sr-hard').addEventListener('click',function(){rateSR(3);});
@@ -34246,16 +35192,10 @@ document.addEventListener('DOMContentLoaded',function(){
 
   // SIMULADO
   document.getElementById('btn-sf-start').addEventListener('click',startSimFull);
-  document.querySelectorAll('input[name="sf-fonte"]').forEach(function(r){r.addEventListener('change',function(){
-    if((r.value==='provas'||r.value==='misto')&&!canAccessBanco()){
-      var ia=document.querySelector('input[name="sf-fonte"][value="ia"]');if(ia)ia.checked=true;
-      document.getElementById('sf-prova-filters').style.display='none';
-      notify('O banco de provas é liberado em qualquer pacote (Standard ou Gold) ou no EndoTEEM. Usando fonte IA.','err');
-      return;
-    }
-    document.getElementById('sf-prova-filters').style.display=(r.value==='provas'||r.value==='misto')?'block':'none';if(r.value!=='ia')populateInst('sf-inst');
-  });});
-  var sfInst=document.getElementById('sf-inst');if(sfInst)sfInst.addEventListener('change',function(){populateAno('sf-ano-prova',sfInst.value);});
+  // Tipo de questão, Instituição, Ano e Subespecialidade: a contagem do que há acompanha a escolha.
+  document.querySelectorAll('input[name="sf-tipo"]').forEach(function(r){r.addEventListener('change',sfDispAtualiza);});
+  var sfInst=document.getElementById('sf-inst');if(sfInst)sfInst.addEventListener('change',function(){populateAno('sf-ano-prova',sfInst.value);try{populateArea('sf-area',sfInst.value);}catch(e){}sfDispAtualiza();});
+  ['sf-ano-prova','sf-area'].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener('change',sfDispAtualiza);});
   document.getElementById('btn-sf-prev').addEventListener('click',function(){if(sfState.idx>0)deslizar(sfPegaCorpo,-1,function(){sfState.idx--;renderSFQuestion();});});
   document.getElementById('btn-sf-next').addEventListener('click',function(){if(sfState.idx<sfState.total-1)deslizar(sfPegaCorpo,1,function(){sfState.idx++;renderSFQuestion();});});
   document.getElementById('btn-sf-flag').addEventListener('click',function(){sfState.flags[sfState.idx]=!sfState.flags[sfState.idx];buildSFNav();});

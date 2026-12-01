@@ -232,7 +232,8 @@ const run = (c, codigo) => vm.runInContext(codigo, c);
   ok(/function blockIfDegustacao\(\)\{\s*if\(isAdminUser\(\)\)return false;\s*if\(acessosPendentes\(\)\)\{planoAindaNaoConfirmado\(\);return true;\}/.test(html), 'blockIfDegustacao: pendente espera a confirmação (mesma regra da cota)');
   // 11/11/2026: o "Gerar com IA" dos flashcards do aluno saiu (pedido do professor).
   ok(!/id="fc-btn-gen"/.test(html) && !/id="fc-gen"/.test(html) && !/function genFC\(/.test(html), 'Flashcards do aluno: sem botão nem painel "Gerar com IA"');
-  ok(/function applyDegLocks\(\)\{\s*var deg=isDegustacao\(\)&&!acessosPendentes\(\);/.test(html), 'applyDegLocks: pendente não tranca "Gerar com IA" nem força a fonte do Simulado');
+  // 01/12/2026: a Fonte do Simulado (IA/Provas/Misto) saiu, e com ela a trava da degustação (applyDegLocks).
+  ok(!/function applyDegLocks\(/.test(html) && !/name="sf-fonte"/.test(html), 'Simulado sem a Fonte IA/Misto: nada para a degustação travar nem para a pendência forçar');
   const dw = corpo('startDeviceWatcher');
   ok((dw.match(/acessosRetentarSePendente\(\)/g) || []).length === 3, 'startDeviceWatcher: voltar a aba, o foco e a rede pedem a lista de novo se ainda não veio');
   ok(/function maybeTrialModal\(\)\{\s*if\(trialModalSeen\|\|acessosPendentes\(\)\|\|!isDegustacao\(\)\)return;/.test(html), 'maybeTrialModal: pendente não mostra a janela');

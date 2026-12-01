@@ -69,8 +69,8 @@ const linha = GUIDE.split('\n').find((l) => /hipogonadismo masculino/i.test(l)) 
     ['flashcards (professor)', "callAI(authoringSys('Gere flashcards de estudo (pergunta na frente"],
     ['mapas mentais (professor)', "callAI(authoringSys('Crie um mapa mental de estudo. JSON APENAS: {\"root\""],
     ['caso p/ prescrição', "callAI(groundSys('Preceptor de endocrinologia BR. JSON APENAS: {\"caso\""],
-    ['avaliação da prescrição', "callAI(groundSys('Preceptor de endocrinologia. Avalie a prescrição"],
-    ['questões do simulado', "callAI(groundSys('Examinador de endocrinologia BR. JSON APENAS: {\"questions\""]
+    ['avaliação da prescrição', "callAI(groundSys('Preceptor de endocrinologia. Avalie a prescrição"]
+    // 01/12/2026: as "questões do simulado" por IA saíram; o Simulado sorteia só do banco de questões.
   ];
   geradores.forEach(([nome, marca]) => {
     ok('⚠️ ' + nome + ' recebe as diretrizes', APP.indexOf(marca) > 0,

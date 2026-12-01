@@ -2762,6 +2762,16 @@ try {
   const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
   fail('regressão da IA ao editar o mural (index.html) falhou:\n' + out);
 }
+// CANTO DO TOPO NOVO (01/12/2026; o professor aprovou montar a prévia): perfil num bloco (avatar redondo com as iniciais
+// e o anel do plano, "Gold · Médico(a) Residente" e o menu da conta), Chat IA discreto e o sininho de novidades com as
+// mesmas fontes do Dashboard. O painel do professor tem o mesmo bloco, sem plano.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-cabecalho-perfil.js')], { stdio: 'pipe' });
+  ok('Canto do topo: perfil com anel do plano e menu (Esc, clique fora), Chat IA discreto e sininho com as novidades do Dashboard');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão do canto do topo (index.html) falhou:\n' + out);
+}
 
 // CÓPIA ENDODIRECT DE QUESTÃO DO TEEM (28/11/2026). Professor: "Pode deixar conforme você sugeriu" (para quem tem o
 // EndoTEEM, a cópia sai do Banco quando a original TEEM está nele; nada é apagado).
@@ -2825,6 +2835,29 @@ try {
 } catch (e) {
   const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
   fail('regressão das regras da tarefa do Claude Code (.claude/skills/mural-claude-code, lib/mural-artigo RE_VETADAS) falhou:\n' + out);
+}
+
+// REVISÃO NO FORMATO NOVO (01/12/2026; professor: "vamos melhorar também o layout aqui das revisões, deixá-lo mais
+// moderno, e mais funcional e bonito"): sessão de hoje com anel, números como atalhos, previsão de 7 dias pelas datas
+// de vencimento, lista com busca e filtros, reset no menu ⋯ com confirmação. A agenda (srUpdate, fila, 20 novos/dia)
+// tem impressão fixa no teste: a tela nova não pode mexer nela.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-revisao-layout.js')], { stdio: 'pipe' });
+  ok('Revisão no formato novo: agenda intacta, sessão de hoje igual à fila, previsão pelas datas, filtros, reset com confirmação');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão da Revisão no formato novo (index.html, painel panel-sr) falhou:\n' + out);
+}
+
+// SIMULADO SÓ DO BANCO DE QUESTÕES (01/12/2026). Professor: "vamos retirar esses botões de fonte de IA, provas e misto,
+// porque o simulado agora vai ser só baseado no banco de questões da plataforma. E aí vamos inserir um novo filtro, que é
+// de questões objetivas, discursivas ou ambos." Sorteio do provasPool, discursiva com caixa de texto e autoavaliação.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-simulado-banco.js')], { stdio: 'pipe' });
+  ok('simulado só do banco: sem Fonte/IA, filtro de tipo, sorteio, discursiva com caixa de texto e autoavaliação, correct inteiro');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão do Simulado só do banco (index.html) falhou:\n' + out);
 }
 
 if (errors) { console.error(`\n${errors} verificação(ões) falharam.`); process.exit(1); }

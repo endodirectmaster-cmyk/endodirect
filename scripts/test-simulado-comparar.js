@@ -38,7 +38,9 @@ ok('🧨 anon não executa; authenticated sim', /revoke all on function public\.
 // ── 2. Tela ─────────────────────────────────────────────────────────────────────────────
 const sf = corpo('submitSF');
 ok('o resultado do simulado tem o lugar da comparação (escondido até a resposta)', /<div id="sf-comparar" class="sf-comparar" hidden><\/div>/.test(sf));
-ok('🧨 a comparação é pedida depois de o relatório estar na tela', /fbPontualLigar\(\);\n  simuladoComparar\(pct,sfState\.total\);/.test(sf));
+ok('🧨 a comparação é pedida depois de o relatório estar na tela', /fbPontualLigar\(\);\n  simuladoComparar\(/.test(sf));
+// 01/12/2026: a nota comparada é a das objetivas (correção automática); a discursiva é autoavaliada e fica fora.
+ok('🧨 compara só as objetivas do simulado', /simuladoComparar\(pl\.obj\.t\?Math\.round\(pl\.obj\.c\/pl\.obj\.t\*100\):0,pl\.obj\.t,pl\.disc\.t>0\);/.test(sf));
 function roda(total, resposta, logado) {
   const el = { innerHTML: '', hidden: true };
   let chamado = null;
