@@ -134,8 +134,10 @@ vm.runInContext([
   ok(/if\(acervoVistoRef===null\)/.test(ref) && /DB\.acervoVisto=Date\.now\(\)/.test(ref),
     '🧨 a referência da visita não é fixada uma vez por sessão — a contagem zeraria na segunda pintura do dashboard');
   const htmlNovos = corpo('acervoNovosHTML');
-  ok(/nos últimos 30 dias/.test(htmlNovos) && /Nenhum conteúdo novo/.test(htmlNovos),
-    '⚠️ primeira visita sem janela de 30 dias, ou "nada novo" sem frase — a ausência de novidade também é informação');
+  ok(/nos últimos 30 dias/.test(htmlNovos), '⚠️ primeira visita sem a janela de 30 dias');
+  // 01/12/2026: sem novidade, a linha some do Dashboard (o sininho do topo já mostra isso).
+  ok(/if\(!partes\.length\)return '';/.test(htmlNovos) && !/Nenhum conteúdo novo/.test(html),
+    '🧨 voltou a frase "Nenhum conteúdo novo…" no Dashboard (o professor pediu para tirar em 01/12/2026)');
 }
 
 if (falhas.length) { console.error('✗ ' + falhas.length + ' falha(s):\n - ' + falhas.join('\n - ')); process.exit(1); }

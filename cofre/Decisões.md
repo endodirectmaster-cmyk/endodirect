@@ -8,6 +8,11 @@ atualizado: 2026-12-01
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🔕 DASHBOARD SEM A FRASE DE "NADA NOVO" (2026-12-01, v561; "pode").** Com o sininho do topo (v559) mostrando o
+  que entrou desde a última visita, a linha do Dashboard (`acervoNovosHTML`) passou a repetir a informação quando não
+  havia novidade. Agora, sem novidade, a linha não é desenhada (`if(!partes.length)return ''`); com novidade, segue
+  igual ("Novos desde a sua última visita (data): …"). A classe `.acv-novos .n0`, que só pintava essa frase, saiu.
+  Teste: `scripts/test-acervo-novo.js`.
 - **⏱ SIMULADO SEM O CAMPO TEMPO, SÓ OBJETIVAS OU DISCURSIVAS, TEMPO AUTOMÁTICO NO RITMO DO TEEM, ATÉ 4 HORAS
   (2026-12-01, v560; aprovado e publicado).** Pedidos: tirar o campo Tempo, pôr Instituição e Ano ao lado de Subespecialidade e Questões e
   calcular o tempo pelas questões. Ele informou o ritmo do TEEM: 100 objetivas em 5 horas e 10 discursivas (cada uma
