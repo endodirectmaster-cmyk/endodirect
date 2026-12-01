@@ -15,16 +15,39 @@ Log de decisões de produto e técnicas (mais recentes no topo).
   hiperglicemia e lipides) e com `tier=null` em `endodirect_cursos`; as 68 aulas continuam prontas e invisíveis ao
   aluno. **Isto deixa de ser pendência de decisão** nas verificações do feedback: é escolha feita, à espera só do preço
   do produto novo e da regra do desconto para o Gold. Só mexer quando ele definir plano e preço.
-  **Tempo de acesso JÁ DECIDIDO (01/12, "isso"):** 12 meses, ou até a prova do TEEM 2027 mais duas semanas — o que for
-  mais longo. **Preço: proposta minha de 01/12, ainda sem decisão dele** — avulso R$ 3.960 (12× R$ 330) e metade para
-  quem é Gold, R$ 1.980 (12× R$ 165), com 40% (12× R$ 199) como alternativa conservadora e um combo Gold + EndoTEEM por
-  12× R$ 234. Base da proposta: R&R TEEM 2027 R$ 10.710 (12× R$ 935), Afya Mentoria TEEM 2027 R$ 9.859 (12× R$ 822),
-  MedCof Semiextensivo TEEM 2027 R$ 5.570 (12× R$ 557), R&R Revisão R$ 2.200 (4× R$ 550); o lançamento de 2024 saiu por
-  R$ 3.500, que corrigido dá ~R$ 4.000. O produto hoje: 68 aulas em 14 módulos (carregadas em 25/06/2026, ainda SEM
-  resumo e sem questões próprias por aula, ao contrário das da EMC) e 880 questões do TEEM de 2019 a 2026 (800
-  objetivas, 80 discursivas). **A trilha das 68 aulas (tópicos, resumo e 8 questões por aula, como na EMC) fica para
-  depois**, a pedido dele em 01/12: *"não para agora. Vamos primeiro amadurecer"* — registrada como pendência
-  adormecida em [[Pendências]], para não começar sem o "pode".
+  **O PACOTE FICOU FECHADO EM 01/12 ("Pode registrar"), À ESPERA SÓ DA DATA DE ABRIR:**
+
+  | | Preço | O que leva |
+  |---|---|---|
+  | Avulso | **12× R$ 330** (R$ 3.960) | Curso + plataforma INTEIRA durante o acesso |
+  | Já é Gold | **12× R$ 199** (R$ 2.388) | Só o curso (a plataforma ele já tem) — 40% abaixo |
+  | Combo | **12× R$ 269** (R$ 3.228) | Chega agora e leva Gold 12 meses + EndoTEEM |
+
+  - **Tempo de acesso:** 12 meses, ou até a prova do TEEM 2027 mais duas semanas — o que for mais longo (decidido em
+    01/12, "isso").
+  - **Quem assina o EndoTEEM leva a plataforma inteira** (decisão dele, 01/12: *"Pensei em quem faz a assinatura do
+    Endoteam ter direito a toda a plataforma"*). Motivos: é o mesmo público; evita telas trancadas e ticket de suporte;
+    e no fim do curso a renovação do Gold vira o caminho natural.
+  - **Por que 12× R$ 199 e não a metade (12× R$ 165):** 66 dos 67 assinantes ativos são Gold (1 Standard), então este é
+    o preço de lançamento da base inteira, não um desconto de cortesia. R$ 199 fica abaixo da linha dos R$ 200/mês
+    (com o Gold, ~R$ 268/mês), rende R$ 408 a mais por aluno e ainda é desconto de manchete.
+  - **Os R$ 165 ficam para a JANELA DE LANÇAMENTO**, se ele quiser na hora de abrir: primeiros 15 dias ou 30 vagas a
+    12× R$ 165, voltando a 199 — o mesmo mecanismo do Sócio-fundador (fechou com 53 vagas usadas).
+  - **O combo existe para fechar a brecha:** sem ele, quem vem de fora descobre que Gold (R$ 828) + preço de aluno
+    (R$ 2.388) dá R$ 3.216, contra R$ 3.960 do avulso. O combo entrega isso oficialmente, e a diferença de R$ 744
+    compra um assinante que renova em vez de uma venda única.
+  - **Base de mercado (pesquisa de 01/12):** R&R TEEM 2027 R$ 10.710 (12× R$ 935), Afya Mentoria TEEM 2027 R$ 9.859
+    (12× R$ 822), R&R TEEM 2026 standard R$ 9.900 (12× R$ 841), MedCof Semiextensivo TEEM 2027 R$ 5.570 (12× R$ 557),
+    R&R Revisão R$ 2.200 (4× R$ 550). O lançamento de 2024 saiu por R$ 3.500 (≈ R$ 4.000 corrigido). Ficamos entre 46%
+    e 70% abaixo dos extensivos.
+  - **O produto hoje:** 68 aulas em 14 módulos (carregadas em 25/06/2026, ainda SEM resumo e sem questões próprias por
+    aula, ao contrário das da EMC) e 880 questões do TEEM de 2019 a 2026 (800 objetivas, 80 discursivas), mais o
+    Simulado no ritmo real da prova (v560). **A trilha das 68 aulas fica para depois**, a pedido dele em 01/12: *"não
+    para agora. Vamos primeiro amadurecer"* — pendência adormecida em [[Pendências]], não começar sem o "pode".
+  - **NADA DISSO ESTÁ NO CÓDIGO AINDA.** Quando ele mandar abrir, é preciso: tirar `endoteem` de
+    `SHOWCASE_ONLY_CURSOS` e definir o `tier` em `endodirect_cursos`; criar os valores no checkout no padrão
+    `PAGARME_*_AMOUNT` (avulso, preço de aluno e combo) com a regra que reconhece quem já é Gold; e escrever os textos
+    na landing e na tela de assinatura. Preço, acesso e pacote já estão decididos: falta só a data.
 - **🔕 DASHBOARD SEM A FRASE DE "NADA NOVO" (2026-12-01, v561; "pode").** Com o sininho do topo (v559) mostrando o
   que entrou desde a última visita, a linha do Dashboard (`acervoNovosHTML`) passou a repetir a informação quando não
   havia novidade. Agora, sem novidade, a linha não é desenhada (`if(!partes.length)return ''`); com novidade, segue
