@@ -11,6 +11,8 @@
 //   1. Front: aluno preenche o cartao -> tokeniza direto no pagar.me
 //      (POST https://api.pagar.me/core/v5/tokens?appId=PUBLIC_KEY) -> card_token
 //   2. Front -> POST /api/checkout/subscribe { plan, card_token, email, name, document }
+//      Aluno sem CPF (01/12/2026): { estrangeiro:true, passaporte, pais, phone_country,
+//      phone, address:{zip,line1,city,state,country} } — ver lib/estrangeiro.js.
 //   3. Aqui (secret key): cria customer + subscription (preco inline) no pagar.me
 //   4. Em caso de sucesso: cria a conta (Supabase Auth) + assinatura ativa
 //      e dispara o e-mail de "definir senha". O webhook mantem sincronizado.
@@ -43,6 +45,8 @@ const SUPABASE_URL = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABAS
 const SERVICE_ROLE = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_KEY;
 // Quem já tem o plano ativo não é cobrado de novo — ver lib/acesso-vigente.js.
 const { acessoVigente, mensagemJaAtivo } = require('../../lib/acesso-vigente');
+// Aluno estrangeiro, sem CPF: passaporte + endereço/telefone de outro país, só cartão.
+const { ehEstrangeiro, lerEstrangeiro } = require('../../lib/estrangeiro');
 
 function json(res, status, body) {
   res.statusCode = status;
@@ -164,10 +168,13 @@ module.exports = async function handler(req, res) {
   const cardToken = String(body.card_token || body.cardToken || '').trim();
 
   if (!cfg || !(cfg.amount > 0)) return json(res, 400, { ok: false, error: 'Plano invalido ou preco nao configurado.' });
+  // Estrangeiro (sem CPF): a assinatura já é só no cartão; Pix/boleto pedidos aqui são recusados com o motivo.
+  const ext = ehEstrangeiro(body) ? lerEstrangeiro(body, body.method ? String(body.method).toLowerCase() : 'credit_card') : null;
+  if (ext && ext.erro) return json(res, 400, { ok: false, code: ext.code, error: ext.erro });
   if (!email || !/.+@.+\..+/.test(email)) return json(res, 400, { ok: false, error: 'E-mail invalido.' });
   if (!cardToken) return json(res, 400, { ok: false, error: 'Cartao nao tokenizado.' });
-  if (!document || document.length < 11) return json(res, 400, { ok: false, error: 'CPF e obrigatorio para o pagamento.' });
-  if (!phone || phone.length < 10) return json(res, 400, { ok: false, error: 'Telefone (celular com DDD) e obrigatorio.' });
+  if (!ext && (!document || document.length < 11)) return json(res, 400, { ok: false, error: 'CPF e obrigatorio para o pagamento.' });
+  if (!ext && (!phone || phone.length < 10)) return json(res, 400, { ok: false, error: 'Telefone (celular com DDD) e obrigatorio.' });
 
   // Endereco de cobranca (exigido pelo antifraude do pagar.me).
   const addr = body.address || {};
@@ -175,13 +182,13 @@ module.exports = async function handler(req, res) {
   const line1 = String(addr.line1 || addr.line_1 || '').trim();
   const city = String(addr.city || '').trim();
   const state = String(addr.state || addr.uf || '').trim().toUpperCase().slice(0, 2);
-  if (zip.length < 8 || !line1 || !city || state.length !== 2) {
+  if (!ext && (zip.length < 8 || !line1 || !city || state.length !== 2)) {
     return json(res, 400, { ok: false, error: 'Endereco de cobranca incompleto (CEP, endereco, cidade e UF).' });
   }
-  const billingAddress = { line_1: line1, zip_code: zip, city: city, state: state, country: 'BR' };
+  const billingAddress = ext ? ext.endereco : { line_1: line1, zip_code: zip, city: city, state: state, country: 'BR' };
 
   // pagar.me exige ao menos um telefone do cliente.
-  const phones = { mobile_phone: { country_code: '55', area_code: phone.slice(0, 2), number: phone.slice(2) } };
+  const phones = ext ? ext.phones : { mobile_phone: { country_code: '55', area_code: phone.slice(0, 2), number: phone.slice(2) } };
 
   // ⚠️ ANTES DE CRIAR A ASSINATURA (14/10/2026): uma segunda tentativa depois de uma
   // falha criava OUTRA assinatura — cobrança em dobro todo mês, e o id da primeira
@@ -191,17 +198,18 @@ module.exports = async function handler(req, res) {
 
   try {
     // 1) Cliente.
-    const docType = document.length > 11 ? 'CNPJ' : 'CPF';
+    const docType = ext ? ext.docType : (document.length > 11 ? 'CNPJ' : 'CPF');
+    const docNum = ext ? ext.documento : document;
     const customer = await pagarme('/customers', {
       name: name || email.split('@')[0], email: email, type: 'individual',
-      document: document, document_type: docType, phones: phones
+      document: docNum, document_type: docType, phones: phones
     });
     // O pagar.me reaproveita o cliente pelo e-mail; se ja existia sem documento/
     // telefone, o POST nao atualiza. Garante CPF + telefone com um PUT (best-effort).
     try {
       await pagarme('/customers/' + customer.id, {
         name: name || customer.name || email.split('@')[0], email: email, type: 'individual',
-        document: document, document_type: docType, phones: phones
+        document: docNum, document_type: docType, phones: phones
       }, 'PUT');
     } catch (e) { console.log('[subscribe] update customer falhou:', (e && e.message) || e); }
 

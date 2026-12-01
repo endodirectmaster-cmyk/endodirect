@@ -6,6 +6,8 @@
 // Cartão tokenizado no navegador (POST /core/v5/tokens?appId=PUBLIC_KEY).
 // Front -> POST /api/checkout/order { plan, method, email, name, document, phone,
 //   address:{zip,line1,city,state}, card_token, installments }
+// Aluno sem CPF (01/12/2026): { estrangeiro:true, passaporte, pais, phone_country,
+//   phone, address:{zip,line1,city,state,country} } — só cartão; ver lib/estrangeiro.js.
 //
 // Cartão aprovado: libera o acesso na hora (expira em ~365 dias).
 // PIX/boleto: devolve QR/linha digitável; o acesso é liberado pelo WEBHOOK
@@ -31,11 +33,13 @@ const ANNUAL_DIAS = 365;
 // Oferta de Sócio-fundador: cupom que libera o Gold anual por um valor
 // promocional (padrão R$540 = "Gold pelo preço do Standard"). As regras +
 // o limite de vagas (auto-desativa ao esgotar) ficam em lib/founder.js.
-const { FOUNDER_COUPON, FOUNDER_AMOUNT, FOUNDER_ENABLED_ENV, FOUNDER_LIMIT, FOUNDER_PLAN, founderNoPrazo, ehFundador, countFounderAccesses } = require('../../lib/founder');
+const { FOUNDER_COUPON, FOUNDER_AMOUNT, FOUNDER_ENABLED_ENV, FOUNDER_LIMIT, FOUNDER_PLAN, founderNoPrazo, ehFundador, fundadorReservado, countFounderAccesses } = require('../../lib/founder');
 // Cupons de PARCEIRO (desconto no anual + venda registrada para a comissão): lib/cupom-parceiro.js.
 const CUPOM = require('../../lib/cupom-parceiro');
 // Quem já tem o plano ativo não é cobrado de novo — ver lib/acesso-vigente.js.
 const { acessoVigente, mensagemJaAtivo } = require('../../lib/acesso-vigente');
+// Aluno estrangeiro, sem CPF: passaporte + endereço/telefone de outro país, só cartão.
+const { ehEstrangeiro, lerEstrangeiro, MSG_SO_CARTAO } = require('../../lib/estrangeiro');
 
 const SUPABASE_URL = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://auth.endodirect.com.br';
 const SERVICE_ROLE = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_KEY;
@@ -113,6 +117,9 @@ module.exports = async function handler(req, res) {
   const state = String(addr.state || addr.uf || '').trim().toUpperCase().slice(0, 2);
 
   if (!cfg || !(cfg.amount > 0)) return json(res, 400, { ok: false, error: 'Plano invalido ou preco anual nao configurado.' });
+  // Sem CPF não há Pix nem boleto: recusa antes de qualquer consulta ou cobrança.
+  const estrangeiro = ehEstrangeiro(body);
+  if (estrangeiro && method !== 'credit_card') return json(res, 400, { ok: false, code: 'estrangeiro_so_cartao', error: MSG_SO_CARTAO });
 
   // Cupom Sócio-fundador: só vale para o Gold anual, e enquanto houver vaga.
   // Cupom de parceiro: desconto % cadastrado no painel (lib/cupom-parceiro.js).
@@ -123,7 +130,9 @@ module.exports = async function handler(req, res) {
     if (coupon === FOUNDER_COUPON && planKey === FOUNDER_PLAN && FOUNDER_AMOUNT > 0) {
       // RENOVAÇÃO de quem já é fundador: "preço travado para sempre" vale fora do prazo, das
       // vagas e do desligamento da oferta (que são só para quem ainda não é fundador).
-      const renova = await ehFundador(email);
+      // RESERVA (01/12/2026): o e-mail com vaga guardada em endodirect_fundador_reservas, dentro
+      // do `valida_ate`, entra como quem renova (ver lib/founder.js fundadorReservado).
+      const renova = (await ehFundador(email)) || (await fundadorReservado(email)) === true;
       if (!renova) {
         // Oferta encerrada no prazo (30/11/2026, Black Friday): aviso claro, sem cobrar.
         if (!FOUNDER_ENABLED_ENV || !founderNoPrazo()) {
@@ -154,12 +163,15 @@ module.exports = async function handler(req, res) {
     }
   }
   if (!email || !/.+@.+\..+/.test(email)) return json(res, 400, { ok: false, error: 'E-mail invalido.' });
-  if (!document || document.length < 11) return json(res, 400, { ok: false, error: 'CPF e obrigatorio.' });
-  if (!phone || phone.length < 10) return json(res, 400, { ok: false, error: 'Telefone (celular com DDD) e obrigatorio.' });
+  // Estrangeiro: passaporte, país, telefone internacional e endereço livre (lib/estrangeiro.js).
+  const ext = estrangeiro ? lerEstrangeiro(body, method) : null;
+  if (ext && ext.erro) return json(res, 400, { ok: false, code: ext.code, error: ext.erro });
+  if (!ext && (!document || document.length < 11)) return json(res, 400, { ok: false, error: 'CPF e obrigatorio.' });
+  if (!ext && (!phone || phone.length < 10)) return json(res, 400, { ok: false, error: 'Telefone (celular com DDD) e obrigatorio.' });
   if (['credit_card', 'pix', 'boleto'].indexOf(method) < 0) return json(res, 400, { ok: false, error: 'Forma de pagamento invalida.' });
   if (method === 'credit_card' && !cardToken) return json(res, 400, { ok: false, error: 'Cartao nao tokenizado.' });
   const precisaEndereco = (method === 'credit_card' || method === 'boleto');
-  if (precisaEndereco && (zip.length < 8 || !line1 || !city || state.length !== 2)) return json(res, 400, { ok: false, error: 'Endereco incompleto (CEP, endereco, cidade e UF).' });
+  if (!ext && precisaEndereco && (zip.length < 8 || !line1 || !city || state.length !== 2)) return json(res, 400, { ok: false, error: 'Endereco incompleto (CEP, endereco, cidade e UF).' });
 
   // ⚠️ ANTES DE QUALQUER CHAMADA AO PAGAR.ME (14/10/2026): um Gold anual foi cobrado
   // duas vezes no mesmo dia (29/06) porque a segunda tentativa cobrava de novo quem
@@ -167,13 +179,13 @@ module.exports = async function handler(req, res) {
   const vigente = await acessoVigente(email, cfg.scope);
   if (vigente) return json(res, 409, { ok: false, code: 'ja_ativo', error: mensagemJaAtivo(vigente, cfg.label) });
 
-  const docType = document.length > 11 ? 'CNPJ' : 'CPF';
-  const phones = { mobile_phone: { country_code: '55', area_code: phone.slice(0, 2), number: phone.slice(2) } };
-  const enderecoPagarme = precisaEndereco ? { line_1: line1, zip_code: zip, city: city, state: state, country: 'BR' } : null;
+  const docType = ext ? ext.docType : (document.length > 11 ? 'CNPJ' : 'CPF');
+  const phones = ext ? ext.phones : { mobile_phone: { country_code: '55', area_code: phone.slice(0, 2), number: phone.slice(2) } };
+  const enderecoPagarme = ext ? ext.endereco : (precisaEndereco ? { line_1: line1, zip_code: zip, city: city, state: state, country: 'BR' } : null);
 
   try {
     // 1) Cliente (com documento + telefone; endereco quando necessario).
-    const custBody = { name: name || email.split('@')[0], email: email, type: 'individual', document: document, document_type: docType, phones: phones };
+    const custBody = { name: name || email.split('@')[0], email: email, type: 'individual', document: ext ? ext.documento : document, document_type: docType, phones: phones };
     if (enderecoPagarme) custBody.address = enderecoPagarme;
     const customer = await pagarme('/customers', custBody);
     try { await pagarme('/customers/' + customer.id, custBody, 'PUT'); } catch (e) { console.log('[order] update customer:', (e && e.message) || e); }
@@ -193,12 +205,14 @@ module.exports = async function handler(req, res) {
       payment = { payment_method: 'boleto', boleto: { instructions: 'Pagar ate o vencimento.', due_at: due } };
     }
 
+    // valor_cheio: o webhook registra a venda do cupom com o preço sem desconto.
+    const metadata = { scope: cfg.scope, plan: planKey, cycle: 'anual', coupon: founderApplied ? FOUNDER_COUPON : (parceiro ? parceiro.codigo : ''), valor_cheio: String(cfg.amount) };
+    if (ext) { metadata.estrangeiro = '1'; metadata.pais = ext.pais; }
     const order = await pagarme('/orders', {
       customer_id: customer.id,
       items: [{ code: 'endo-' + planKey + '-anual', amount: amount, description: 'Endodirect — ' + cfg.label + (founderApplied ? ' (Sócio-fundador)' : (parceiro ? ' (cupom ' + parceiro.codigo + ')' : '')), quantity: 1 }],
       payments: [payment],
-      // valor_cheio: o webhook registra a venda do cupom com o preço sem desconto.
-      metadata: { scope: cfg.scope, plan: planKey, cycle: 'anual', coupon: founderApplied ? FOUNDER_COUPON : (parceiro ? parceiro.codigo : ''), valor_cheio: String(cfg.amount) }
+      metadata: metadata
     });
 
     const charge = (Array.isArray(order.charges) && order.charges[0]) || {};
