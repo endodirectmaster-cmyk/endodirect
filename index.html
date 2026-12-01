@@ -2702,7 +2702,6 @@ html[data-theme="light"] .rv-item-resp-rot{color:#15803d}
 .novo-selo{display:inline-block;font-size:.58rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--gold-l);color:var(--gold);border:1px solid var(--gold);padding:.12rem .45rem;border-radius:999px;margin-left:.4rem;vertical-align:middle;line-height:1.3}
 .acv-novos{grid-column:1/-1;font-size:.8rem;color:var(--t2);padding:.55rem .2rem 0;line-height:1.5}
 .acv-novos b{color:var(--tx)}
-.acv-novos .n0{color:var(--t3)}
 .ref-card h3{font-size:.95rem;font-weight:800;color:var(--tx);line-height:1.35;margin-bottom:.55rem}
 .ref-card ul{list-style:none;margin:0 0 .75rem;padding:0}
 .ref-card li{font-size:.8rem;color:var(--t2);line-height:1.55;padding-left:1.05rem;position:relative;margin-bottom:.32rem}
@@ -15324,8 +15323,10 @@ function acervoNovosHTML(){
     .filter(function(p){return p[0]>0;})
     .map(function(p){return '<b>'+nBR(p[0])+'</b> '+(p[0]===1?p[1]:p[2]);});
   var quando=visto?('desde a sua última visita ('+new Date(visto).toLocaleDateString('pt-BR')+')'):'nos últimos 30 dias';
-  var txt=partes.length?('Novos '+quando+': '+partes.join(' · ')+'.'):('<span class="n0">Nenhum conteúdo novo '+quando+'.</span>');
-  return '<div class="acv-novos">'+txt+'</div>';
+  // Sem novidade, a linha não aparece (01/12/2026, pedido do professor): o sininho do topo já
+  // mostra o que entrou, e a frase de "nada novo" só ocupava espaço no Dashboard.
+  if(!partes.length)return '';
+  return '<div class="acv-novos">Novos '+quando+': '+partes.join(' · ')+'.</div>';
 }
 // ── MURAL DE AVISOS NO DASHBOARD (13/11/2026) ──────────────────────────────────────────
 // Professor: "Acho que vale a pena também aqui no dashboard o mural de avisos. Por exemplo,
