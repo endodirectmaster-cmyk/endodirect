@@ -1739,6 +1739,20 @@ html[data-theme="light"] .mural-text .mural-h1,html[data-theme="light"] .mural-t
 .chat-wrap{display:flex;flex-direction:column;height:100%;overflow:hidden}
 .chat-msgs{flex:1;overflow-y:auto;padding:.9rem 1.3rem;display:flex;flex-direction:column;gap:.65rem}
 .ai-md h3{font-size:.86rem;font-weight:700;margin:.55rem 0 .3rem;color:var(--tx)}
+/* h2 e h4 nos contêineres de markdown. O corpo da diretriz no modo LEITURA é só
+   `.dir-texto` (o editor do professor é `wys-edit dir-texto`), e lá não havia regra
+   para h2, h4, hr nem blockquote: saíam no padrão do navegador e, com o reset global,
+   sem margem nenhuma. Mesmos valores do editor, para o professor ver no editor o que
+   o aluno vê. */
+.dir-card .dir-texto h2,.wys-edit h2{margin:1.2rem 0 .5rem;font-size:1.2rem;font-weight:800;color:var(--tx);text-align:left;text-align-last:left}
+.dir-card .dir-texto h2:first-child,.wys-edit h2:first-child{margin-top:.1rem}
+.dir-card .dir-texto h4,.wys-edit h4{margin:.85rem 0 .35rem;font-size:.95rem;font-weight:700;color:var(--tx);text-align:left;text-align-last:left}
+.dir-card .dir-texto p{margin:.45rem 0}
+.dir-texto hr{border:none;border-top:1px solid var(--bd);margin:.9rem 0}
+.dir-texto blockquote{margin:.6rem 0;padding:.3rem .8rem;border-left:3px solid var(--bd2);color:var(--t2)}
+.ai-md h2{font-size:.95rem;font-weight:800;margin:.7rem 0 .35rem;color:var(--tx)}
+.ai-md h4{font-size:.82rem;font-weight:700;margin:.5rem 0 .28rem;color:var(--tx)}
+.ai-report h2{font-size:1.08rem;font-weight:800;margin:.95rem 0 .5rem;color:var(--tx)}
 .ai-md p{margin:.35rem 0}
 .ai-md ul{margin:.3rem 0 .3rem 1.1rem;padding:0}
 .ai-md li{margin:.15rem 0}
@@ -11907,7 +11921,14 @@ function mdToHtml(md){
       continue;
     }
     if(/^>\s?/.test(line)){flushList();out.push('<blockquote>'+mdInline(line.replace(/^>\s?/,''))+'</blockquote>');continue;}
-    if(/^#{1,4}\s+/.test(line)){flushList();out.push('<h3'+_als+'>'+mdInline(line.replace(/^#{1,4}\s+/,''))+'</h3>');continue;}
+    /* 🧨 Até 02/12/2026 TODO título (# a ####) saía como <h3>: seção e subseção ficavam
+       visualmente iguais e a divisão em capítulos do resumo desaparecia (55 itens grandes
+       do acervo). O nível agora segue o número de #: # e ## → h2, ### → h3, #### → h4.
+       htmlToMd faz o caminho de volta no MESMO mapa — antes devolvia '## ' para qualquer
+       h1..h6, então editar um Resumo no painel rebaixava todo ### para ##, de verdade. */
+    var _hm=/^(#{1,4})\s+/.exec(line);
+    if(_hm){flushList();var _ht=_hm[1].length<=2?'h2':(_hm[1].length===3?'h3':'h4');
+      out.push('<'+_ht+_als+'>'+mdInline(line.slice(_hm[0].length))+'</'+_ht+'>');continue;}
     if(/^[-*]\s+/.test(line)){list.push(line.replace(/^[-*]\s+/,''));continue;}
     if(/^\d+\.\s+/.test(line)){list.push(line.replace(/^\d+\.\s+/,''));continue;}
     flushList();
@@ -11971,7 +11992,10 @@ function htmlToMd(root){
     if(node.nodeType===3){var t=(node.nodeValue||'').trim();if(t)pushLine(t);return;}
     if(node.nodeType!==1)return;
     var tag=node.tagName.toLowerCase();
-    if(/^h[1-6]$/.test(tag)){pushLine(wysAlignMark(node)+'## '+inline(node).replace(/\s+/g,' ').trim());return;}
+    // Mesmo mapa de mdToHtml, ao contrário: h1/h2 → '##', h3 → '###', h4+ → '####'.
+    // Sem isso, a ida e volta do editor rebaixa subtítulo para título.
+    if(/^h[1-6]$/.test(tag)){var _n=+tag.slice(1),_mk=_n<=2?'## ':(_n===3?'### ':'#### ');
+      pushLine(wysAlignMark(node)+_mk+inline(node).replace(/\s+/g,' ').trim());return;}
     if(tag==='hr'){out.push('---');return;}
     if(tag==='blockquote'){pushLine('> '+inline(node).replace(/\s+/g,' ').trim());return;}
     if(tag==='ul'||tag==='ol'){

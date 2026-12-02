@@ -86,7 +86,9 @@ ok((mdToHtml(ANINHADA).match(/<li>/g) || []).length === 3,
   'lista aninhada foi fundida no item pai: ' + mdToHtml(ANINHADA));
 
 // Título, citação e regra horizontal indentados seguem blocos próprios.
-ok(/<h3/.test(mdToHtml('Texto\n  ## Título')), 'título indentado foi absorvido');
+// O nível do título é assunto de test-hierarquia-de-titulos.js; aqui só importa que
+// ele seja um bloco próprio e não seja absorvido pelo parágrafo de cima.
+ok(/<h[2-4]/.test(mdToHtml('Texto\n  ## Título')), 'título indentado foi absorvido');
 ok(/<blockquote>/.test(mdToHtml('Texto\n  > Citação')), 'citação indentada foi absorvida');
 ok(/<hr>/.test(mdToHtml('Texto\n  ---')), 'regra horizontal indentada foi absorvida');
 
@@ -136,17 +138,17 @@ ok(!/\*\*/.test(mdToHtml(CIT)), 'citação: sobrou `**` literal: ' + mdToHtml(CI
 // ── 3d. TÍTULO NUNCA ABSORVE O PARÁGRAFO SEGUINTE ────────────────────────────
 // 🧨 REGRESSÃO REAL da primeira versão desta correção (21/08, mesma noite). O
 // título não termina em pontuação, então a regra "frase não terminada" costurava
-// o parágrafo DENTRO do <h3> — e o capítulo inteiro virava um título gigante em
+// o parágrafo DENTRO do título — e o capítulo inteiro virava um título gigante em
 // negrito. O professor mandou print de "Emergências Hiperglicêmicas" e
 // "Complicações Crônicas" assim. Escapavam só os títulos seguidos de `- item`.
 const TITULO = ['## Precipitantes', 'Infecção (a mais comum), omissão de insulina, evento agudo'].join('\n');
 const sT = mdToHtml(TITULO);
-ok(/<h3[^>]*>Precipitantes<\/h3>/.test(sT), 'o título absorveu o parágrafo seguinte: ' + sT);
+ok(/<h([2-4])[^>]*>Precipitantes<\/h\1>/.test(sT), 'o título absorveu o parágrafo seguinte: ' + sT);
 ok(/<p[^>]*>Infecção/.test(sT), 'o parágrafo depois do título sumiu: ' + sT);
 
 // Mesmo com o título carregando emoji e parêntese, como no acervo.
 const T2 = ['## Prevenção (base de tudo)', 'Controle glicêmico, pressórico e lipídico'].join('\n');
-ok(/<h3[^>]*>Prevenção \(base de tudo\)<\/h3>/.test(mdToHtml(T2)), 'título com parêntese absorveu: ' + mdToHtml(T2));
+ok(/<h([2-4])[^>]*>Prevenção \(base de tudo\)<\/h\1>/.test(mdToHtml(T2)), 'título com parêntese absorveu: ' + mdToHtml(T2));
 
 // Regra horizontal e figura também se fecham na própria linha.
 ok(/<hr><p/.test(mdToHtml('---\nTexto depois')), 'o <hr> absorveu a linha seguinte: ' + mdToHtml('---\nTexto depois'));

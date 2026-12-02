@@ -2932,5 +2932,17 @@ try {
   fail('regressão da categoria de restrição (skill mural-claude-code, lib/news.js) falhou:\n' + out);
 }
 
+// HIERARQUIA DE TÍTULOS (02/12/2026). mdToHtml transformava TODO título (# a ####) em <h3>: seção e subseção saíam
+// idênticas nos 55 itens grandes do acervo. E htmlToMd devolvia '## ' para qualquer h1..h6, então editar um Resumo no
+// painel rebaixava todo '###' para '##' — perda de dado, não só defeito visual. O corpo do aluno é `.dir-texto`
+// sozinha (o editor é `wys-edit dir-texto`), por isso o CSS novo nomeia os dois.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-hierarquia-de-titulos.js')], { stdio: 'pipe' });
+  ok('títulos: ## → h2, ### → h3, #### → h4; a ida e volta do editor preserva o nível e o corpo do aluno tem o CSS');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão da hierarquia de títulos (mdToHtml, htmlToMd e o CSS do corpo da diretriz) falhou:\n' + out);
+}
+
 if (errors) { console.error(`\n${errors} verificação(ões) falharam.`); process.exit(1); }
 console.log('\nTodas as verificações passaram.');
