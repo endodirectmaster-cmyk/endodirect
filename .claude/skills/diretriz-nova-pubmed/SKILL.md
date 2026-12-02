@@ -86,6 +86,31 @@ atualização de item antigo). As outras ficam "na fila" no registro e vão prim
 Siga o formato e a profundidade do piloto aprovado em 24/10/2026 (ver `cofre/Pendências.md`, "Piloto"), e as
 diretrizes completas atuais (ex.: "Tireoide e gestação", ATA 2026). Máximo de 3 agentes ao mesmo tempo.
 
+**🧨 O FLUXOGRAMA ERRA ONDE A PROSA ACERTA (02/12/2026).** Nos dois primeiros itens escritos por esta skill, o
+resumo em prosa estava certo e **o fluxograma endurecia ou esticava a recomendação**:
+- na ETA 2026, o ramo "voltou à faixa de referência" dava **alta** a quem o consenso manda **seguir** (a dispensa
+  vale só para calcitonina *inicialmente* normal);
+- no PAIO 2026, um ramo acrescentava "encaminhar para cateterismo ou imagem molecular" a uma recomendação que só
+  manda **relatar**, e outro confinava a dispensa do cateterismo ao cenário em que o exame não existe.
+
+Por que acontece: o fluxograma **comprime** a recomendação em um rótulo de ramo, e o qualificador ("inicialmente",
+"pode ser considerado", "quando houver disponibilidade") é a primeira coisa que cai. E é o pior lugar para o erro
+estar, porque fluxograma é o que o aluno olha com pressa, na véspera da prova.
+
+Portanto, no passo 5:
+- o **revisor confere o fluxograma nó por nó e ramo por ramo**, contra a recomendação citada, como item próprio —
+  não por amostragem, e não confiando em que o resumo já foi conferido;
+- achado em fluxograma **se procura nos outros quatro arquivos** (`pts`, `flashcards`, `mapa`, `resumo`): em 02/12
+  o engano da ETA tinha gêmeo atenuado no `mapa`, e o da contagem de evidências do PAIO tinha gêmeo no `mapa` e no
+  `resumo`. Varra o termo, não só o trecho citado;
+- o campo `fonte` de cada fluxograma diz **de onde o fluxo saiu** (figura de algoritmo, quadro de estratificação ou
+  texto corrido) e, quando a conduta de um ramo vem de outra parte do documento, **qual parte** — foi assim que o
+  ramo do PAIO ficou honesto: relatar é da recomendação, encaminhar é das Conclusões.
+
+**Régua de tamanho: caracteres, não bytes.** `wc -c` conta bytes, e cada acento em UTF-8 ocupa dois: um resumo de
+35 mil caracteres dá ~36 mil bytes. Os dois revisores de 02/12 acusaram "estouro" por isso. Meça com
+`python3 -c "print(len(open('resumo.md',encoding='utf-8').read()))"`.
+
 **Redator** (subagente; recebe o caminho do texto completo salvo no scratchpad):
 - `resumo` em markdown, ~25–35 mil caracteres, seguindo as seções do documento: abre com "## Como ler este
   resumo" (como a sociedade gradua força e evidência), traz **todas** as recomendações com força e qualidade da
