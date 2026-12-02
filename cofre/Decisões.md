@@ -1,6 +1,6 @@
 ---
 tags: [cofre, decisoes]
-atualizado: 2026-12-01
+atualizado: 2026-12-02
 ---
 
 # Decisões
@@ -8,6 +8,34 @@ atualizado: 2026-12-01
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **📰 UMA ENTRADA POR REVISTA NO FILTRO DO MURAL — PADRONIZAR, NÃO EXCLUIR (2026-12-02).** O professor, com prints
+  do filtro "Periódico": *"Esse revista pode excluir do radar. É pouco conhecida. Qual o fator de impacto dela?"*
+  (Metabolism: Clinical and Experimental), depois *"Excluir essa também"* (Molecular Metabolism) e *"Retirar
+  também"* (Obesity Early View, Lancet (London, England)).
+  - **Respondi com o número antes de mexer:** a Metabolism **não** é pouco conhecida — fator de impacto ~12,0
+    (2024), Elsevier, editor-chefe Christos Mantzoros, Q1 e acima do JCEM (~5,8). E mostrei que o problema de
+    verdade era outro: **a mesma revista aparecia duas vezes**.
+  - **Causa:** o artigo entra por dois caminhos e cada um grava a `fonte` com um nome diferente — a busca no
+    **PubMed** grava o nome no padrão da Biblioteca Nacional de Medicina ("Lancet (London, England)", "Thyroid :
+    official journal of the American Thyroid Association") e o **RSS da editora** grava o rótulo dela
+    ("Metabolism", "Obesity Early View"). `muralPeriodicoFp` colapsa só o que difere em pontuação/maiúsculas/`&`
+    (por isso "Nature reviews. Endocrinology" já colapsava); nome realmente diferente precisa do mapa de
+    `normalizeMuralSource`.
+  - **Decisão dele, depois de ver os números: _"deixa padronizado mesmo, ao invés de excluir"_.** Nenhuma revista
+    saiu do radar. Some só o nome repetido.
+  - **O que mudou:** o mapa de `normalizeMuralSource` ganhou `'Metabolism'→'Metabolism: Clinical and
+    Experimental'`, `'Lancet (London, England)'→'The Lancet'`, `'Obesity Early View'→'Obesity'` e `'Thyroid :
+    official journal…'→'Thyroid'`; a lista-base `MURAL_PERIODICO_FILTERS` passou a trazer a Metabolism pelo nome
+    oficial; e em `lib/radar.js` o feed RSS 00260495 passou a gravar `journal: 'Metabolism: Clinical and
+    Experimental'` — assim **o artigo novo já entra padronizado**, e o mapa do index.html cobre os antigos.
+  - **Episódio do banco (vale a lição):** cheguei a excluir, como ele tinha mandado — 93 artigos fora de
+    `radar_avisos` (39 + 18 + 36), com cópia em `endodirect_global_state_backup`
+    (`main-antes-retirar-revistas-20261202`). Ele então reverteu a ordem, e a cópia devolveu **o payload
+    byte-a-byte idêntico ao original** (2.066 avisos, md5 do payload inteiro igual). **A cópia de segurança antes
+    de toda escrita não é burocracia: foi ela que permitiu desfazer sem perder nada.**
+  - Teste `scripts/test-mural-filtro-periodico.js` (no ci-validate) tranca as duas pontas: a revista continua no
+    radar **e** aparece uma vez só no filtro. `sw` v562→v563.
+
 - **🎟️ DUAS EXCEÇÕES DE SÓCIO-FUNDADOR DEPOIS DO ENCERRAMENTO (2026-12-01).** A oferta fechou em 30/11 23h59, mas o
   professor abriu duas exceções, cada uma com uma linha em `endodirect_fundador_reservas` (o checkout trata o e-mail
   reservado como renovação e aplica o FOUNDER_AMOUNT; ver `fundadorReservado` em lib/founder.js). **Sem nome nem

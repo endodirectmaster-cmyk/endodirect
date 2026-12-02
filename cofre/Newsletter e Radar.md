@@ -1,6 +1,6 @@
 ---
 tags: [cofre, newsletter, radar]
-atualizado: 2026-11-30
+atualizado: 2026-12-02
 ---
 
 # Newsletter e Radar
@@ -829,6 +829,36 @@ No mesmo dia o professor perguntou por que o Mural não pegou a notícia *"Anvis
 - **Destinatários:** membros + `newsletter_extra` − `newsletter_unsub`. List-Unsubscribe por destinatário; envio em batch (Resend).
 - **Personalização por subespecialidade:** `getMemberPrefs(key)` lê `app_state -> user_profile -> newsletterSubs` de cada aluno; `itemsFor(email)` filtra o pool do mural pelos temas escolhidos (fallback para destaques gerais). `sendViaResend(...)` aceita `itemsFor` (função por e-mail) ou lista fixa.
 - `muralItems(payload)` = todos os artigos não-breaking mapeados; `topFromMural` = primeiros 3.
+
+## Uma entrada por revista no filtro "Periódico" (2026-12-02)
+
+Professor, com prints do filtro do Mural; decisão final: **"deixa padronizado mesmo, ao invés de excluir"**.
+Nenhuma revista saiu do radar — some só o nome repetido.
+
+**O filtro listava a mesma revista duas vezes** porque o artigo chega por dois caminhos e cada um grava a `fonte`
+com um nome diferente: o **PubMed** grava o nome no padrão da Biblioteca Nacional de Medicina ("Lancet (London,
+England)", "Thyroid : official journal of the American Thyroid Association") e o **RSS da editora** grava o rótulo
+dela ("Metabolism", "Obesity Early View"). `muralPeriodicoFp` (index.html) colapsa só o que difere em
+pontuação/maiúsculas/`&`-vs-`and` — por isso "Nature reviews. Endocrinology" e "The lancet. Diabetes &
+endocrinology" já colapsavam sozinhas. **Nome realmente diferente precisa do mapa de `normalizeMuralSource`.**
+
+Correção nas duas pontas:
+
+- **Na entrada (`lib/radar.js`):** o feed RSS da Metabolism (ScienceDirect 00260495) passou a gravar
+  `journal: 'Metabolism: Clinical and Experimental'`, o mesmo nome que o artigo do PubMed já traz. Artigo novo
+  entra padronizado sem depender do mapa. Regra geral: **`journal` do feed = nome oficial da revista, nunca o
+  rótulo curto do RSS.**
+- **Na exibição (`index.html`):** o mapa de `normalizeMuralSource` cobre o que já está gravado —
+  `'Metabolism'→'Metabolism: Clinical and Experimental'`, `'Lancet (London, England)'→'The Lancet'`,
+  `'Obesity Early View'→'Obesity'`, `'Thyroid : official journal…'→'Thyroid'`. A lista-base
+  `MURAL_PERIODICO_FILTERS` traz a Metabolism pelo nome oficial (o `'Metabolism'` solto duplicaria).
+
+**Lição para a próxima revista que "parecer pouco conhecida":** olhar o fator de impacto e o motivo de o nome
+parecer estranho **antes** de tirar. Aqui o nome esquisito era duplicata de rótulo, não revista fraca — a
+Metabolism tem fator de impacto ~12,0, acima do JCEM. Com o número na mão o professor trocou "excluir" por
+"padronizar". **Dar o número junto com a resposta mudou a decisão.**
+
+Teste: `scripts/test-mural-filtro-periodico.js` (no ci-validate).
 
 ## Priorização editorial (#275, refinada 2026-06-15) e layout (#283)
 - **Ordenação (`rankArticles`)**: 1º por **tipo** (`articleTypeTier`: **0 = revisão/diretriz/consenso**, **1 = metanálise/revisão sistemática**, **2 = original/ensaio/coorte**, 3 = demais), 2º por **periódico** (`journalRank`: **NEJM=0 > Lancet=1 > JCEM=2 > outros=3**), 3º **data desc**. Aplicada ao pool (`topArticles ∪ muralItems`), `topFromMural` e `pool` personalizado.
