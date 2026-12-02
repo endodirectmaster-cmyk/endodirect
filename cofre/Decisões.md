@@ -8,6 +8,24 @@ atualizado: 2026-12-02
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **📘 DUAS DIRETRIZES NOVAS NO ACERVO: ETA 2026 (CALCITONINA) E CONSENSO PAIO 2026 (IMAGEM NO HAP) (2026-12-02).**
+  O professor mandou os dois PDFs pela conversa, depois de a varredura mensal ter travado por falta de texto completo.
+  Escritas com redator e revisor independente, prévia renderizada no `mdToHtml` do app, e gravadas nas posições 344 e
+  345 com backup, guarda e md5. Nenhum item existente foi tocado, e o núcleo `CLINICAL_GUIDELINES` ficou intacto.
+  - **A revisão independente justificou-se de novo:** na ETA, o fluxograma dava **alta** a quem normalizou a
+    calcitonina, enquanto o consenso manda **seguir** (a dispensa vale só para calcitonina *inicialmente* normal). A
+    prosa estava certa e o fluxograma contradizia o próprio resumo — e fluxograma é o que o aluno olha com pressa.
+  - **🧨 O ERRO MAIS GRAVE DA ETAPA FOI MEU, E DE SCRIPT.** Rodei uma substituição por regex para resolver uma
+    observação de estilo, e o `\s+` do padrão casava **através de linha em branco**: fundiu parágrafos inteiros,
+    engoliu a legenda de uma tabela no PAIO e transformou a letra do subitem no grau de evidência na ETA. Onze
+    ocorrências, e eu só havia identificado duas. **Conserto por script em texto clínico precisa das mesmas
+    conferências de um conserto de código:** contagem de parágrafos antes e depois, e uma passada de quem escreveu o
+    texto. Devolvi aos dois redatores com a assinatura exata do estrago, em vez de consertar de cabeça.
+  - **E o item.json que eu havia montado estava uma geração atrás do texto** — quem notou foi o redator. Se tivesse
+    gravado aquele arquivo, o item iria ao ar com a marcação que eu mesmo havia removido. Remontar o item a partir dos
+    arquivos de trabalho é passo obrigatório **depois** da última correção, não antes.
+  - Ver `cofre/Dados e Supabase.md` para o `${json}::jsonb` que gravou string e passou pela guarda, e
+    `.claude/skills/diretriz-nova-pubmed/SKILL.md` para a conferência de fluxograma nó por nó.
 - **📂 PASTA COMUM DO DRIVE: ROTINA DIÁRIA E OS DOIS SENTIDOS (2026-12-02).** Professor: *"crie uma rotina diária
   de sempre buscar e procurar artigos novos nessa pasta... E não precisa ficar mandando diariamente aqui se houve
   artigo direto ou não. Então, sempre que eu mandar um artigo para você aqui, automaticamente insira também nessa

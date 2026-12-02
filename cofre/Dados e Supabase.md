@@ -143,6 +143,28 @@ atualizado: 2026-11-28
   - Enquanto a regra do `.claude/settings.json` não valer na sessão em curso, dar 60 min
     de prazo.
 
+## 🧨 `${json}::jsonb` NO POSTGRES.JS GRAVA STRING, E A GUARDA NÃO PEGA (02/12/2026)
+
+Na v61 da `gravar-diretriz`, a diretriz nova entrou no acervo como **string JSON duplamente codificada**, não como
+objeto: `jsonb_typeof` dava `string`, e `item->>'tema'` vinha nulo. O aluno veria um item vazio.
+
+- **A causa:** `(payload->'diretrizes') || ${itemJson}::jsonb`, com `itemJson` sendo texto JS. O postgres.js serializa
+  o parâmetro como JSON, então o que chega ao banco já é um valor jsonb **string**, e o `::jsonb` vira no-op.
+- **🧨 E A GUARDA NÃO PEGOU, PORQUE CALCULAVA O MD5 DO MESMO JEITO ERRADO.** A função conferia
+  `md5((${itemJson}::jsonb)::text)` contra o md5 do item gravado: os dois lados erraram igual e bateram. É a mesma
+  armadilha do corte clínico de 02/12 — **conferência que compartilha o defeito do que ela deveria conferir não
+  confere nada.** Guarda por md5 só vale se os dois lados forem calculados por caminhos diferentes, ou se houver uma
+  asserção independente do md5 (aqui, `jsonb_typeof` e a leitura de um campo).
+- **A correção (v62):** normalizar com `((${itemJson}::jsonb) #>> '{}')::jsonb`, que desencapsula string e deixa
+  objeto intacto — **converge para o objeto nos dois casos**; calcular o md5 da guarda sobre o valor **já
+  normalizado**; e abortar antes de qualquer escrita se o normalizado não for `object` com as chaves esperadas. A
+  conferência final exige `jsonb_typeof = 'object'`, tamanho do resumo igual e `tema` legível no item gravado.
+- **Conserto do que já estava gravado, sem reenviar os 61 KB:** o conteúdo já está no banco, só encapsulado —
+  `jsonb_set(payload, '{diretrizes,<i>}', ((payload->'diretrizes'-><i>) #>> '{}')::jsonb)`, com guarda de
+  `jsonb_typeof = 'string'` e do md5 do elemento.
+- **A conferência que prova que nada mais mudou:** md5 do `jsonb_agg` dos N itens anteriores, comparado ao md5 da
+  lista de antes da operação. Em 02/12 os 344 itens pré-existentes saíram byte a byte idênticos.
+
 ## ✍️ Gravar item grande do acervo: função `gravar-diretriz` (25/10/2026)
 
 - **Modos de 28/11/2026** (fonte no scratchpad da sessão, não no repositório; a função fica no 410 entre usos):
