@@ -3413,25 +3413,78 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 .dir-vid-meta{font-size:.72rem;color:var(--t3);font-variant-numeric:tabular-nums}
 .dir-vid-seta{font-size:1.25rem;line-height:1;color:var(--t3);flex-shrink:0}
 .dir-vid-volta{margin-bottom:.6rem;scroll-margin-top:90px;max-width:calc(100% - 2rem)}
-.adm-vid-caps{display:grid;gap:.4rem;padding:.6rem .8rem .75rem;border-top:1px solid var(--bd)}
+/* ── PAINEL · ABA VIDEOAULAS DO CAPÍTULO (01/12/2026) ──────────────────────────────────
+   Pedido do professor, com o print da aba aberta: "Deixar esse layout mais moderno, bonito.
+   E eficaz." O que mudou: cabeçalho com a contagem, as duas notas (a da aba e a da
+   degustação) numa dica só, cartão compacto por vídeo — o player deixa de tomar a largura
+   inteira, então três videoaulas cabem numa tela em vez de três rolagens —, "Nesta aula"
+   recolhido e a área de envio como ação principal do capítulo vazio. */
+.adm-vid-cab{display:flex;align-items:center;justify-content:space-between;gap:.5rem .9rem;flex-wrap:wrap;margin-bottom:.45rem}
+.adm-vid-cab h3{margin:0;display:flex;align-items:center;gap:.45rem;font-size:.95rem;font-weight:800;color:var(--tx)}
+.adm-vid-cab h3 .adm-ic{width:17px;height:17px;color:var(--blue)}
+.adm-vid-cnt{font-size:.66rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--t2);background:var(--s2);border:1px solid var(--bd);border-radius:999px;padding:.14rem .55rem}
+.adm-vid-degchip{font-size:.7rem;font-weight:600;line-height:1.4;color:var(--t2);background:var(--s2);border:1px solid var(--bd);border-radius:999px;padding:.22rem .7rem;max-width:100%}
+.adm-vid-degchip.on{color:var(--gold-tx);background:var(--gold-l);border-color:var(--gold)}
+.adm-vid-dica{font-size:.72rem;color:var(--t2);line-height:1.55;margin-bottom:.85rem;max-width:78ch}
+.adm-vid-dica b{color:var(--tx);font-weight:700}
+.adm-vid-card .adm-vid-g{display:grid;grid-template-columns:minmax(0,clamp(200px,28%,310px)) minmax(0,1fr)}
+.adm-vid-card .dir-video-player{background:var(--s2);display:flex;align-items:center}
+.adm-vid-corpo{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:.55rem;padding:.7rem .85rem}
+.adm-vid-meta{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;font-size:.7rem;color:var(--t3);font-variant-numeric:tabular-nums}
+.adm-vid-n{font-weight:800;color:var(--t2);background:var(--s2);border:1px solid var(--bd);border-radius:6px;padding:.02rem .34rem}
+.adm-vid-ed{display:grid;gap:.45rem;min-width:0}
+.adm-vid-ed input[type=text]{width:100%;min-width:0;font-weight:600}
+.adm-vid-acoes{display:flex;gap:.35rem;align-items:center;flex-wrap:wrap}
+.adm-vid-acoes .btn{white-space:nowrap}
+/* Ordem e exclusão ficam no canto do cartão, pequenas: não competem com "Salvar título". */
+.adm-vid-mv{display:inline-flex;gap:.25rem;margin-left:auto}
+.adm-vid-mv .btn{min-width:1.85rem;padding:.18rem .4rem;justify-content:center;color:var(--t2)}
+/* Destrutiva discreta: só fica vermelha quando o professor chega nela. */
+.adm-vid-del{color:var(--t3);border-color:var(--bd)}
+.adm-vid-del:hover,.adm-vid-del:focus-visible{color:var(--red);border-color:var(--red)}
+.adm-vid-det{border-top:1px solid var(--bd)}
+.adm-vid-det>summary{display:flex;align-items:center;gap:.45rem;padding:.45rem .85rem;font-size:.71rem;font-weight:700;color:var(--t2);cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none}
+.adm-vid-det>summary::-webkit-details-marker{display:none}
+.adm-vid-det>summary::before{content:'›';font-size:1rem;line-height:1;color:var(--t3);transition:transform .15s}
+.adm-vid-det[open]>summary::before{transform:rotate(90deg)}
+.adm-vid-det>summary:hover{color:var(--tx);background:var(--s2)}
+.adm-vid-det-n{margin-left:auto;font-weight:600;color:var(--t3)}
+.adm-vid-prev{border-top:1px solid var(--bd);background:var(--s2)}
+.adm-vid-prev-lbl{font-size:.62rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--t3);padding:.5rem .8rem 0}
+.adm-vid-caps{display:grid;gap:.4rem;padding:.6rem .85rem .75rem;border-top:1px solid var(--bd)}
 .adm-vid-caps label{font-size:.7rem;font-weight:700;color:var(--t2)}
-.adm-vid-caps textarea{width:100%;min-height:6.5rem;font-family:var(--font);font-size:.78rem;line-height:1.5;resize:vertical}
+.adm-vid-caps textarea{width:100%;min-height:5.5rem;font-family:var(--font);font-size:.78rem;line-height:1.5;resize:vertical}
 .adm-vid-caps-pe{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;font-size:.7rem;color:var(--t3)}
-.adm-vid-ed{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;padding:.5rem .8rem .7rem;border-top:1px solid var(--bd)}
-.adm-vid-ed input[type=text]{flex:1 1 14rem;min-width:0}
-.adm-vid-form{border:1px dashed var(--bd2);border-radius:var(--r);padding:.85rem;display:grid;gap:.6rem;margin-top:1rem}
-.adm-vid-form .fld2{margin:0}
-.adm-vid-prog{height:6px;background:var(--s2);border-radius:99px;overflow:hidden}
+.adm-vid-form{border:1px solid var(--bd);border-radius:14px;background:var(--s2);padding:.9rem 1rem;display:grid;gap:.65rem;margin-top:1rem}
+.adm-vid-form.vazio{margin-top:0;border:1px dashed var(--blue);background:var(--blue-l)}
+.adm-vid-form .fld2{margin:0;min-width:0}
+.adm-vid-form-cab{display:flex;align-items:flex-start;gap:.65rem}
+.adm-vid-form-ico{flex:none;width:2.2rem;height:2.2rem;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.05rem;background:var(--surface);border:1px solid var(--bd)}
+.adm-vid-form.vazio .adm-vid-form-ico{border-color:var(--blue)}
+.adm-vid-form-tit{font-size:.85rem;font-weight:800;color:var(--tx);line-height:1.3}
+.adm-vid-form-sub{font-size:.72rem;color:var(--t2);line-height:1.5;margin-top:.15rem}
+.adm-vid-form-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.55rem .7rem}
+.adm-vid-form-g .fld2.inteira{grid-column:1/-1}
+.adm-vid-form input[type=file]{width:100%;font-family:var(--font);font-size:.74rem;color:var(--t2);background:var(--surface);border:1px dashed var(--bd2);border-radius:var(--rs);padding:.36rem .5rem}
+.adm-vid-form input[type=file]::file-selector-button{font-family:var(--font);font-size:.72rem;font-weight:700;color:var(--tx);background:var(--s2);border:1px solid var(--bd2);border-radius:6px;padding:.3rem .7rem;margin-right:.6rem;cursor:pointer}
+.adm-vid-form input[type=file]::file-selector-button:hover{color:var(--blue);border-color:var(--blue)}
+.adm-vid-form-pe{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+/* A barra do envio: o JS escreve style.width no <span> de dentro. */
+.adm-vid-prog{height:6px;background:var(--bd);border-radius:99px;overflow:hidden}
 .adm-vid-prog>span{display:block;height:100%;width:0;background:var(--blue);transition:width .2s}
 .adm-vid-msg{font-size:.72rem;color:var(--t2);min-height:1em}
+@media(max-width:760px){
+  .adm-vid-card .adm-vid-g{grid-template-columns:minmax(0,1fr)}
+  .adm-vid-form-g{grid-template-columns:minmax(0,1fr)}
+  .adm-vid-mv{margin-left:0}
+}
 /* Degustação (07/11/2026): uma videoaula liberada por subespecialidade. */
 .dir-sub-btn .dsb-vid{font-size:.68rem;font-weight:700;color:var(--gold);margin-top:.2rem}
 .dir-deg-vid{display:grid;gap:.55rem;margin:1.1rem 0 .4rem;padding:.85rem;border:1px solid var(--gold);border-radius:var(--r);background:var(--gold-l)}
 .dir-deg-vid-tit{font-size:.84rem;font-weight:800;color:var(--tx)}
 .dir-deg-vid-de{font-size:.76rem;color:var(--t2);line-height:1.5}
-.adm-vid-deg{font-size:.74rem;color:var(--t2);line-height:1.5;margin-bottom:.7rem;padding:.55rem .75rem;border:1px dashed var(--bd2);border-radius:10px;background:var(--s2)}
-.adm-vid-selo{font-size:.68rem;font-weight:800;color:var(--gold);background:var(--gold-l);padding:.12rem .5rem;border-radius:999px}
-.adm-vid-ed .btn.on-deg{background:var(--gold-l);color:var(--gold);border-color:var(--gold)}
+.adm-vid-selo{font-size:.66rem;font-weight:800;color:var(--gold-tx);background:var(--gold-l);border:1px solid var(--gold);padding:.08rem .45rem;border-radius:999px}
+.adm-vid-ed .btn.on-deg{background:var(--gold-l);color:var(--gold-tx);border-color:var(--gold)}
 .dir-tema-card{position:relative;border:1px solid var(--bd);border-left:4px solid var(--blue);border-radius:14px;background:var(--surface);padding:1rem 1.1rem;cursor:pointer;transition:.15s;display:flex;flex-direction:column;min-height:104px}
 .dir-tema-card:hover{border-color:var(--blue);transform:translateY(-2px)}
 .dir-tema-card .dtc-ico{font-size:1.4rem;line-height:1}
@@ -29268,38 +29321,65 @@ function admVideoLiberadoDaSub(sub){
   });
   return r;
 }
+// LAYOUT DA ABA (01/12/2026). Pedido do professor, com o print da aba aberta num capítulo:
+// "Deixar esse layout mais moderno, bonito. E eficaz." O trabalho real aqui é subir vídeo e
+// conferir o que já subiu — e era o que mais custava rolagem: o player ocupava a largura
+// inteira (~70vh por vídeo), as duas notas abriam a tela com dois parágrafos e o capítulo
+// sem vídeo dava um aviso em itálico em vez de um convite para subir o primeiro.
+// Agora: cabeçalho com a contagem e o selo da degustação, UMA dica discreta, um cartão
+// compacto por vídeo (player à esquerda, título e ações à direita), "Nesta aula" recolhido
+// e a área de envio como ação principal quando o capítulo está vazio.
+// ⚠️ Os atributos que os handlers leem (data-advid-* e os ids adm-vid-*) são os MESMOS, no
+// mesmo formato de índice: o redesenho é só de marcação e CSS (ver bindAdmSec).
 function admRefVideoHTML(d,i){
   var vs=Array.isArray(d.videos)?d.videos:[];
   var sub=String(d.sub||'Geral').trim()||'Geral',lib=admVideoLiberadoDaSub(sub);
-  var info='<div class="adm-vid-deg">🎁 <b>Degustação:</b> quem está no teste grátis assiste a <b>uma</b> videoaula de cada subespecialidade, a marcada com 🎁. '
-    +(lib?('Hoje, em '+esc(sub)+': <b>'+esc(lib.v.titulo||'Videoaula')+'</b>'+(lib.tema!==dirTemaOf(d)?' (capítulo '+esc(lib.tema)+')':' (neste capítulo)')+'.')
-         :('Nenhuma marcada em '+esc(sub)+' ainda: a degustação não vê vídeo desta área.'))
-    +'</div>';
+  var deg=lib
+    ? ('Degustação de '+esc(sub)+': '+esc(lib.v.titulo||'Videoaula')+(lib.tema!==dirTemaOf(d)?' — capítulo '+esc(lib.tema):' — neste capítulo'))
+    : ('Degustação de '+esc(sub)+': nenhuma marcada');
+  var cab='<div class="adm-vid-cab"><h3>'+admIco('play')+'Videoaulas <span class="adm-vid-cnt">'
+      +(vs.length?(vs.length+(vs.length>1?' vídeos':' vídeo')):'nenhum vídeo ainda')+'</span></h3>'
+    +'<span class="adm-vid-degchip'+(lib?' on':'')+'" title="Quem está no teste grátis assiste a uma videoaula de cada subespecialidade: a que estiver marcada com 🎁.">🎁 '+deg+'</span></div>'
+    +'<div class="adm-vid-dica">Vídeos curtos do capítulo (até 30 min cada). Para os assinantes, a aba <b>🎬 Videoaulas</b> só aparece quando o capítulo tem pelo menos um vídeo; na degustação entra apenas a marcada com <b>🎁</b>, uma por subespecialidade.</div>';
   var lista=vs.map(function(v,j){
-    return '<div class="dir-video"><div class="dir-video-player">'+dirVideoPlayerHTML(v)+'</div>'+dirVideoCabHTML(v)+dirVideoCapsHTML(v)
-      +'<div class="adm-vid-ed"><input type="text" id="adm-vid-t-'+i+'-'+j+'" value="'+esc(v.titulo||'')+'" aria-label="Título da videoaula">'
-      +(v.degustacao?'<span class="adm-vid-selo">🎁 Liberada na degustação</span>':'')
-      +'<button class="btn btn-outline btn-sm'+(v.degustacao?' on-deg':'')+'" data-advid-deg="'+i+'-'+j+'" title="'+(v.degustacao?'Tirar da degustação':'Liberar esta videoaula para quem está no teste grátis (uma por subespecialidade)')+'">'+(v.degustacao?'Tirar da degustação':'🎁 Liberar na degustação')+'</button>'
-      +'<button class="btn btn-primary btn-sm" data-advid-save="'+i+'-'+j+'">💾 Salvar título</button>'
-      +'<button class="btn btn-outline btn-sm" data-advid-mv="'+i+'-'+j+'-up"'+(j===0?' disabled':'')+' title="Subir">↑</button>'
-      +'<button class="btn btn-outline btn-sm" data-advid-mv="'+i+'-'+j+'-down"'+(j===vs.length-1?' disabled':'')+' title="Descer">↓</button>'
-      +'<button class="btn btn-outline btn-sm" data-advid-del="'+i+'-'+j+'" style="color:var(--red);border-color:var(--red)">🗑 Excluir</button></div>'
-      +'<div class="adm-vid-caps"><label for="adm-vid-caps-'+i+'-'+j+'">Capítulos (“Nesta aula”): um por linha, minuto e título</label>'
+    var nCaps=aulaCaps(v).length,nesta=dirVideoCapsHTML(v); // vazio no YouTube e no Vimeo (não dá para saltar o tempo deles)
+    return '<div class="dir-video adm-vid-card"><div class="adm-vid-g">'
+      +'<div class="dir-video-player">'+dirVideoPlayerHTML(v)+'</div>'
+      +'<div class="adm-vid-corpo">'
+        +'<div class="adm-vid-meta"><span class="adm-vid-n">'+(j<9?'0':'')+(j+1)+'</span>'
+        +(v.dur?'<span>'+dirVideoDur(v.dur)+'</span>':'')
+        +'<span>'+(nCaps?nCaps+' capítulos':'sem capítulos')+'</span>'
+        +(v.degustacao?'<span class="adm-vid-selo">🎁 Liberada na degustação</span>':'')
+        +'<span class="adm-vid-mv"><button class="btn btn-outline btn-sm" data-advid-mv="'+i+'-'+j+'-up"'+(j===0?' disabled':'')+' title="Subir" aria-label="Subir esta videoaula">↑</button>'
+        +'<button class="btn btn-outline btn-sm" data-advid-mv="'+i+'-'+j+'-down"'+(j===vs.length-1?' disabled':'')+' title="Descer" aria-label="Descer esta videoaula">↓</button>'
+        +'<button class="btn btn-outline btn-sm adm-vid-del" data-advid-del="'+i+'-'+j+'" title="Excluir esta videoaula" aria-label="Excluir esta videoaula">🗑</button></span></div>'
+        +'<div class="adm-vid-ed"><input type="text" id="adm-vid-t-'+i+'-'+j+'" value="'+esc(v.titulo||'')+'" aria-label="Título da videoaula">'
+        +'<div class="adm-vid-acoes">'
+        +'<button class="btn btn-primary btn-sm" data-advid-save="'+i+'-'+j+'">💾 Salvar título</button>'
+        +'<button class="btn btn-outline btn-sm'+(v.degustacao?' on-deg':'')+'" data-advid-deg="'+i+'-'+j+'" title="'+(v.degustacao?'Tirar da degustação':'Liberar esta videoaula para quem está no teste grátis (uma por subespecialidade)')+'">'+(v.degustacao?'Tirar da degustação':'🎁 Liberar na degustação')+'</button>'
+        +'</div></div></div></div>'
+      +'<details class="adm-vid-det"><summary>Capítulos (“Nesta aula”)<span class="adm-vid-det-n">'+(nCaps?nCaps+' no vídeo':'nenhum ainda')+'</span></summary>'
+      +(nesta?('<div class="adm-vid-prev"><div class="adm-vid-prev-lbl">Como o aluno vê</div>'+dirVideoCabHTML(v)+dirVideoCapsHTML(v)+'</div>'):'')
+      +'<div class="adm-vid-caps"><label for="adm-vid-caps-'+i+'-'+j+'">Um capítulo por linha: minuto e título</label>'
       +'<textarea id="adm-vid-caps-'+i+'-'+j+'" placeholder="00:44 O que é a lipoproteína(a)&#10;01:52 Por que importa">'+esc(capsTexto(v.caps))+'</textarea>'
       +'<div class="adm-vid-caps-pe"><button class="btn btn-outline btn-sm" data-advid-caps="'+i+'-'+j+'">💾 Salvar capítulos</button>'
-      +'<span>'+(aulaCaps(v).length?aulaCaps(v).length+' capítulos':'Sem capítulos ainda: o Claude lê os slides do vídeo e preenche na madrugada seguinte.')+'</span></div></div></div>';
+      +'<span>'+(nCaps?nCaps+' capítulos gravados':'Sem capítulos ainda: o Claude lê os slides do vídeo e preenche na madrugada seguinte.')+'</span></div></div></details></div>';
   }).join('');
-  return '<div class="dir-card">'
-    +'<div style="font-size:.72rem;color:var(--t2);margin-bottom:.7rem;line-height:1.5">Vídeos curtos do capítulo (até 30 min cada). Para os assinantes, a aba <b>🎬 Videoaulas</b> só aparece quando o capítulo tem pelo menos um vídeo.</div>'
-    +info
-    +(lista?'<div class="dir-videos">'+lista+'</div>':'<div class="dir-empty-fmt">Nenhuma videoaula neste capítulo ainda.</div>')
-    +'<div class="adm-vid-form"><div style="font-size:.78rem;font-weight:800;color:var(--tx)">＋ Nova videoaula</div>'
-      +'<div class="fld2"><label>Título</label><input type="text" id="adm-vid-titulo-'+i+'" placeholder="Ex.: Rastreio do hiperaldosteronismo primário"></div>'
-      +'<div class="fld2"><label>Arquivo de vídeo (MP4, até 30 min)</label><input type="file" id="adm-vid-file-'+i+'" accept="video/mp4,video/webm,video/quicktime,video/*"></div>'
-      +'<div class="fld2"><label>Ou cole um link (Bunny .m3u8, YouTube ou Vimeo)</label><input type="text" id="adm-vid-link-'+i+'" placeholder="https://…"></div>'
+  var vazio=!vs.length;
+  return '<div class="dir-card">'+cab
+    +(lista?'<div class="dir-videos">'+lista+'</div>':'')
+    +'<div class="adm-vid-form'+(vazio?' vazio':'')+'">'
+      +'<div class="adm-vid-form-cab"><span class="adm-vid-form-ico" aria-hidden="true">'+(vazio?'🎬':'＋')+'</span>'
+        +'<div><div class="adm-vid-form-tit">'+(vazio?'Suba a primeira videoaula deste capítulo':'Nova videoaula')+'</div>'
+        +'<div class="adm-vid-form-sub">'+(vazio?'Arquivo MP4 ou link do Bunny, YouTube ou Vimeo. Com o primeiro vídeo no ar, a aba 🎬 Videoaulas passa a aparecer para os assinantes.':'Mais um vídeo neste capítulo: ele entra no fim da lista.')+'</div></div></div>'
+      +'<div class="adm-vid-form-g">'
+        +'<div class="fld2 inteira"><label for="adm-vid-titulo-'+i+'">Título</label><input type="text" id="adm-vid-titulo-'+i+'" placeholder="Ex.: Rastreio do hiperaldosteronismo primário"></div>'
+        +'<div class="fld2"><label for="adm-vid-file-'+i+'">Arquivo de vídeo (MP4, até 30 min)</label><input type="file" id="adm-vid-file-'+i+'" accept="video/mp4,video/webm,video/quicktime,video/*"></div>'
+        +'<div class="fld2"><label for="adm-vid-link-'+i+'">Ou cole um link (Bunny .m3u8, YouTube ou Vimeo)</label><input type="text" id="adm-vid-link-'+i+'" placeholder="https://…"></div>'
+      +'</div>'
       +'<div class="adm-vid-prog" id="adm-vid-prog-'+i+'" hidden><span></span></div><div class="adm-vid-msg" id="adm-vid-msg-'+i+'"></div>'
-      +'<div><button class="btn btn-primary btn-sm" data-advid-add="'+i+'">⬆ Adicionar videoaula</button></div></div>'
-    +'</div>';
+      +'<div class="adm-vid-form-pe"><button class="btn btn-primary btn-sm" data-advid-add="'+i+'">⬆ Adicionar videoaula</button></div>'
+    +'</div></div>';
 }
 function admVidDuracao(file){
   return new Promise(function(resolve){

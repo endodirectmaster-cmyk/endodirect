@@ -8,6 +8,65 @@ atualizado: 2026-12-01
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🎟️ DUAS EXCEÇÕES DE SÓCIO-FUNDADOR DEPOIS DO ENCERRAMENTO (2026-12-01).** A oferta fechou em 30/11 23h59, mas o
+  professor abriu duas exceções, cada uma com uma linha em `endodirect_fundador_reservas` (o checkout trata o e-mail
+  reservado como renovação e aplica o FOUNDER_AMOUNT; ver `fundadorReservado` em lib/founder.js). **Sem nome nem
+  e-mail aqui: o repositório é público.**
+  - **Médico que pediu pelo Instagram**, tentou o cupom depois da virada e não conseguiu: vaga até **02/12 23h59 BRT**
+    (o professor primeiro autorizou 48 h, depois encurtou para o dia 2). E-mail enviado em 01/12 com o passo a passo.
+    ⚠️ **O cupom FUNDADOR tem de ser DIGITADO** — a reserva sozinha não baixa o preço; sem o cupom sai R$ 828. Por isso
+    o e-mail traz o cupom como passo numerado.
+  - **Aluna estrangeira sem CPF** (a de 30/11, v558): vaga estendida para **08/12 23h59 BRT**.
+- **🛡️ O ANTIFRAUDE DO PAGAR.ME BARRA CARTÃO ESTRANGEIRO (2026-12-01).** As 3 tentativas da aluna estrangeira (cartão
+  Visa da Bélgica, R$ 540, cupom aplicado, dados corretos) voltaram como `status=failed`. O painel do pagar.me diz:
+  *"Esta cobrança foi avaliada como suspeita e, por segurança, não foi aprovada pelo Antifraude."* **Não foi o emissor,
+  não foi o nosso código e não foi o cupom.** Nada foi cobrado: o que ela viu foi a reserva de valor do banco, que se
+  solta sozinha. Tentar de novo cai na mesma regra. Caminhos: (a) chamado ao pagar.me pedindo revisão manual da
+  transação; (b) transferência internacional (Wise/Revolut) e liberação do acesso à mão. ⚠️ Pela via (b) **não há
+  renovação automática em 12 meses**: marcar a validade do acesso e avisar o professor antes de vencer.
+  **Lição minha:** inferi o valor das cobranças dividindo o total do dia (R$ 5.184 ÷ 8) e concluí errado que ela pagava
+  R$ 828 sem o cupom. O painel mostrou R$ 540 com `coupon: FUNDADOR` nos metadados. Aritmética sobre um total agregado
+  não é evidência: ler o registro da cobrança, ou dizer que não se sabe.
+- **🎓 ENDOTEEM FICA FECHADO POR ORA; ENTRARÁ COMO PRODUTO À PARTE (2026-12-01).** Professor: *"Com relação às aulas
+  do Endoteam, a gente vai decidir qual a melhor estratégia, mas a priori entrará como um produto à parte. Quem já é
+  aluno do Gold terá um desconto em cima do novo plano, mas ainda estamos decidindo. Então, por hora, fica fechado
+  mesmo para os alunos."* **Nada muda no código:** o curso segue em `SHOWCASE_ONLY_CURSOS` (index.html, junto com
+  hiperglicemia e lipides) e com `tier=null` em `endodirect_cursos`; as 68 aulas continuam prontas e invisíveis ao
+  aluno. **Isto deixa de ser pendência de decisão** nas verificações do feedback: é escolha feita, à espera só do preço
+  do produto novo e da regra do desconto para o Gold. Só mexer quando ele definir plano e preço.
+  **O PACOTE FICOU FECHADO EM 01/12 ("Pode registrar"), À ESPERA SÓ DA DATA DE ABRIR:**
+
+  | | Preço | O que leva |
+  |---|---|---|
+  | Avulso | **12× R$ 330** (R$ 3.960) | Curso + plataforma INTEIRA durante o acesso |
+  | Já é Gold | **12× R$ 199** (R$ 2.388) | Só o curso (a plataforma ele já tem) — 40% abaixo |
+  | Combo | **12× R$ 269** (R$ 3.228) | Chega agora e leva Gold 12 meses + EndoTEEM |
+
+  - **Tempo de acesso:** 12 meses, ou até a prova do TEEM 2027 mais duas semanas — o que for mais longo (decidido em
+    01/12, "isso").
+  - **Quem assina o EndoTEEM leva a plataforma inteira** (decisão dele, 01/12: *"Pensei em quem faz a assinatura do
+    Endoteam ter direito a toda a plataforma"*). Motivos: é o mesmo público; evita telas trancadas e ticket de suporte;
+    e no fim do curso a renovação do Gold vira o caminho natural.
+  - **Por que 12× R$ 199 e não a metade (12× R$ 165):** 66 dos 67 assinantes ativos são Gold (1 Standard), então este é
+    o preço de lançamento da base inteira, não um desconto de cortesia. R$ 199 fica abaixo da linha dos R$ 200/mês
+    (com o Gold, ~R$ 268/mês), rende R$ 408 a mais por aluno e ainda é desconto de manchete.
+  - **Os R$ 165 ficam para a JANELA DE LANÇAMENTO**, se ele quiser na hora de abrir: primeiros 15 dias ou 30 vagas a
+    12× R$ 165, voltando a 199 — o mesmo mecanismo do Sócio-fundador (fechou com 53 vagas usadas).
+  - **O combo existe para fechar a brecha:** sem ele, quem vem de fora descobre que Gold (R$ 828) + preço de aluno
+    (R$ 2.388) dá R$ 3.216, contra R$ 3.960 do avulso. O combo entrega isso oficialmente, e a diferença de R$ 744
+    compra um assinante que renova em vez de uma venda única.
+  - **Base de mercado (pesquisa de 01/12):** R&R TEEM 2027 R$ 10.710 (12× R$ 935), Afya Mentoria TEEM 2027 R$ 9.859
+    (12× R$ 822), R&R TEEM 2026 standard R$ 9.900 (12× R$ 841), MedCof Semiextensivo TEEM 2027 R$ 5.570 (12× R$ 557),
+    R&R Revisão R$ 2.200 (4× R$ 550). O lançamento de 2024 saiu por R$ 3.500 (≈ R$ 4.000 corrigido). Ficamos entre 46%
+    e 70% abaixo dos extensivos.
+  - **O produto hoje:** 68 aulas em 14 módulos (carregadas em 25/06/2026, ainda SEM resumo e sem questões próprias por
+    aula, ao contrário das da EMC) e 880 questões do TEEM de 2019 a 2026 (800 objetivas, 80 discursivas), mais o
+    Simulado no ritmo real da prova (v560). **A trilha das 68 aulas fica para depois**, a pedido dele em 01/12: *"não
+    para agora. Vamos primeiro amadurecer"* — pendência adormecida em [[Pendências]], não começar sem o "pode".
+  - **NADA DISSO ESTÁ NO CÓDIGO AINDA.** Quando ele mandar abrir, é preciso: tirar `endoteem` de
+    `SHOWCASE_ONLY_CURSOS` e definir o `tier` em `endodirect_cursos`; criar os valores no checkout no padrão
+    `PAGARME_*_AMOUNT` (avulso, preço de aluno e combo) com a regra que reconhece quem já é Gold; e escrever os textos
+    na landing e na tela de assinatura. Preço, acesso e pacote já estão decididos: falta só a data.
 - **🔕 DASHBOARD SEM A FRASE DE "NADA NOVO" (2026-12-01, v561; "pode").** Com o sininho do topo (v559) mostrando o
   que entrou desde a última visita, a linha do Dashboard (`acervoNovosHTML`) passou a repetir a informação quando não
   havia novidade. Agora, sem novidade, a linha não é desenhada (`if(!partes.length)return ''`); com novidade, segue

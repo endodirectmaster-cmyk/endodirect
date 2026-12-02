@@ -10,6 +10,10 @@
 # Artefatos locais de revisão (gerados por agentes; aplicados ao Supabase, não versionados)
 .review/
 
+# Cópias isoladas do repositório que os subagentes usam para montar prévias (git worktree):
+# são transitórias e apagadas no fim; o que vale é o commit na branch deles.
+.claude/worktrees/
+
 # Artefatos transitórios de expansão de resumos (multi-agente; regeneráveis pelos
 # build*.js e aplicados ao Supabase — o registro durável é o banco + cofre/Decisões.md).
 scratchpad/**/*.sql
