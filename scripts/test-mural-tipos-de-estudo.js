@@ -70,6 +70,15 @@ ok(!/'Ensaio Clínico'/.test(radar.slice(radar.indexOf('const MURAL_TYPE_NAMES')
 ok(/MURAL_TYPE_LEGADO = \{ 'ensaio clinico': 'Estudo Original' \}/.test(radar),
   'radar converte "ensaio clinico" caso a IA ainda responda o nome antigo');
 
+// ── 2b. Tipo retirado não entra na fila das discussões ──────────────────────
+// 🧨 Achado na rodada de 02/12/2026: 4 dos 18 candidatos a discussão eram randomização mendeliana.
+// Entravam pelo RAMO DO TEXTO do SQL, porque o padrão 'randomi[sz]' casa com "mendelian randomization" —
+// e a discussão ficaria órfã, presa a um artigo que o aluno não vê mais. O corte é por TIPO, antes.
+const disc = fs.readFileSync(path.join(raiz, '.claude', 'skills', 'mural-claude-code', 'discussao.js'), 'utf8');
+ok(/not in \('Estudo Genético', 'Relato de Caso', 'Perspectiva Clínica'\)/.test(disc),
+  'fila das discussões corta os tipos retirados do Mural');
+ok(disc.indexOf("randomi[sz]") > 0, 'o ramo do texto continua pescando o ensaio randomizado');
+
 // ── 3. A hierarquia sobrevive à fusão ───────────────────────────────────────
 const r = (tipo, titulo, texto) => caixa.rank({ tipo: tipo, titulo: titulo || '', texto: texto || '', fonte: '' });
 const revisao = r('Artigo de Revisão', 'Terapias anti-obesidade: uma revisão');

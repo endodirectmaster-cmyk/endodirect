@@ -25,6 +25,11 @@ select coalesce(jsonb_agg(jsonb_build_object('sourceId', x->>'sourceId', 'titulo
 from (select x, case when (x->>'at') ~ '^[0-9]+$' then (x->>'at')::numeric else 0 end as q
       from st, jsonb_array_elements(st.payload->'radar_avisos') x
       where coalesce(x->>'link', '') ~* '/pmc/articles/PMC[0-9]+' and coalesce(x->>'sourceId', '') <> ''
+        -- Tipo RETIRADO do Mural (MURAL_TIPOS_RETIRADOS no index.html) não rende discussão: o artigo não
+        -- aparece para o aluno, então a discussão ficaria órfã. 02/12/2026: entrou 'Estudo Genético' e, na
+        -- rodada daquele dia, 4 dos 18 candidatos eram randomização mendeliana — entravam pelo RAMO DO TEXTO,
+        -- porque o padrão 'randomi[sz]' casa com "mendelian randomization". Por isso o corte é por TIPO, antes.
+        and coalesce(x->>'tipo', '') not in ('Estudo Genético', 'Relato de Caso', 'Perspectiva Clínica')
         and (x->>'tipo' in ('Metanálise', 'Diretriz', 'Consenso', 'Ensaio Clínico', 'Artigo de Revisão')
              or (coalesce(x->>'titulo', '') || ' ' || coalesce(x->>'studyType', '')) ~* '(consens|guideline|guidance|diretriz|position statement|practice recommendation|standards of|randomi[sz]|placebo|double-blind|duplo-cego|clinical trial|ensaio cl)')
         and not exists (select 1 from public.endodirect_mural_discussoes d where d.source_id = x->>'sourceId')

@@ -291,6 +291,11 @@ Refazer cards antigos no formato card-infográfico é outra ferramenta (`card-v2
 
 ## 5. Discussões automáticas
 
+**Tipo retirado do Mural não rende discussão** (02/12/2026): o artigo não aparece para o aluno, então a discussão
+ficaria órfã. O SQL corta `Estudo Genético`, `Relato de Caso` e `Perspectiva Clínica` POR TIPO, antes do resto —
+4 dos 18 candidatos daquele dia eram randomização mendeliana e entravam pelo **ramo do texto**, porque o padrão
+`randomi[sz]` casa com "mendelian randomization".
+
 1. Candidatos (`node $F/discussao.js sql-candidatos` imprime o mesmo):
 
    ```sql
@@ -300,6 +305,7 @@ Refazer cards antigos no formato card-infográfico é outra ferramenta (`card-v2
    from (select x, case when (x->>'at') ~ '^[0-9]+$' then (x->>'at')::numeric else 0 end as q
          from st, jsonb_array_elements(st.payload->'radar_avisos') x
          where coalesce(x->>'link', '') ~* '/pmc/articles/PMC[0-9]+' and coalesce(x->>'sourceId', '') <> ''
+           and coalesce(x->>'tipo', '') not in ('Estudo Genético', 'Relato de Caso', 'Perspectiva Clínica')
            and (x->>'tipo' in ('Metanálise', 'Diretriz', 'Consenso', 'Ensaio Clínico', 'Artigo de Revisão')
                 or (coalesce(x->>'titulo', '') || ' ' || coalesce(x->>'studyType', '')) ~* '(consens|guideline|guidance|diretriz|position statement|practice recommendation|standards of|randomi[sz]|placebo|double-blind|duplo-cego|clinical trial|ensaio cl)')
            and not exists (select 1 from public.endodirect_mural_discussoes d where d.source_id = x->>'sourceId')
