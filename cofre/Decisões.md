@@ -8,6 +8,40 @@ atualizado: 2026-12-02
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **📈 AS REVISTAS DE MAIOR FATOR DE IMPACTO SEMPRE CHEGAM AO ALUNO (2026-12-02).** O professor, com print do
+  Dashboard: *"os artigos do Lancet, do New England, estão um pouquinho desatualizados. É isso mesmo? Ou realmente
+  deu um bug aí?"* Era bug.
+  - **O que ele via:** o card "Destaques: NEJM e Lancet" com 2 artigos, um de **09/07/2026** — enquanto o banco
+    tinha **39 artigos visíveis** de NEJM/Lancet, o mais novo de 26/11.
+  - **A causa, rastreada até a RPC:** o card monta a lista do que está NO APARELHO (`admAvisos`), e
+    `endodirect_member_content_sem_provas` janela a entrega nos **200 artigos mais recentes**. Medido em 02/12,
+    esses 200 cobrem só os **últimos 10 dias**, porque o volume vem de poucas revistas (Frontiers 706 dos 2.066;
+    Diabetes, Obesity and Metabolism 333). NEJM, Lancet, JAMA e Nature publicam pouca endocrinologia: **1 dos 200**
+    era de NEJM/Lancet. Os outros itens do card vinham dos avisos manuais, que não têm janela — daí o de julho.
+  - **🧨 A JANELA POR DATA PIORA SOZINHA.** Quanto mais artigos por dia, mais curta ela fica (9 dias em 24/09 com
+    1.622 artigos; 10 dias hoje com 2.066) e menos revista boa sobra. Aumentar a janela só adia.
+  - **A correção, em duas pontas.** Servidor: `endodirect_revista_prioritaria(fonte)` + cota de **5 artigos por
+    revista prioritária** fora da janela (`partition by`, `ord < corte` para não mandar duplicata). Cliente:
+    `muralJournalRank` ampliado para 8 postos, do maior fator de impacto ao menor.
+  - **🧨 POR QUE COTA POR REVISTA, E NÃO "OS N MAIS NOVOS DO CONJUNTO".** Medido: dos 60 mais novos do conjunto
+    prioritário, só **2** eram de NEJM/Lancet — JCEM (88), Metabolism (57), Diabetologia (43) e Diabetes Care (39)
+    comem as vagas pelo mesmo motivo que a Frontiers come a janela. Com 5 por revista são **11**. Cota por item
+    só funciona quando o corte não depende do volume das vizinhas.
+  - **🧨 DEFEITO ANTIGO ACHADO NO CAMINHO:** os postos 3 e 4 de `muralJournalRank` **nunca eram alcançados**. Os
+    padrões eram `'nature reviews endocrin'` e `'j clin endocrinol'`, e o que chega é "Nature reviews**.**
+    Endocrinology" (com ponto) e "**Journal of** Clinical Endocrinology & Metabolism". As duas únicas revistas que
+    a função tentava priorizar caíam no posto do resto, desde sempre. Padrão escrito não é padrão que casa — o
+    teste agora usa as fontes REAIS do banco, não nomes inventados.
+  - **Custo medido, não estimado:** 43 itens extras = **127 KB**; a resposta vai de 1,64 MB para **1,76 MB**.
+    Conferido depois de aplicar: o aluno passa a receber **14 artigos de NEJM/Lancet**, o mais novo de 26/11.
+  - **O card de Destaques continua nos postos 1 e 2** (NEJM e Lancet): ampliar o rank não podia mudá-lo sozinho,
+    e o teste tranca isso.
+  - **Também corrigi um número que eu tinha dado errado:** eu disse que o pacote estava "perto do limite". Não
+    estava — eu repeti um comentário de 10/10/2026, escrito dois dias ANTES de as questões saírem do pacote. Eram
+    5,2 MB naquele dia; hoje são 1,64 MB (31% do limite de ~5,3 MB). **Comentário no código tem data: ler a data.**
+  - `supabase/revistas-prioritarias-no-aluno.sql` (corpo COMPLETO, lido do prosrc), teste
+    `scripts/test-revistas-prioritarias.js`, `sw` v563→v564.
+
 - **📰 UMA ENTRADA POR REVISTA NO FILTRO DO MURAL — PADRONIZAR, NÃO EXCLUIR (2026-12-02).** O professor, com prints
   do filtro "Periódico": *"Esse revista pode excluir do radar. É pouco conhecida. Qual o fator de impacto dela?"*
   (Metabolism: Clinical and Experimental), depois *"Excluir essa também"* (Molecular Metabolism) e *"Retirar
