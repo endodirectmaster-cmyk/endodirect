@@ -182,7 +182,7 @@ function vetadaEm(o) {
 // ---------------------------------------------------------------------------------------------------------------------
 // Perspectiva clínica e relato/série de casos entram na regra em 01/12/2026 (professor: "retirar os artigos de
 // perspectiva clínica, este relato e série de casos, tanto do filtro como também do nosso radar diário").
-const CATEGORIAS_OCULTAS = ['carta', 'resposta a carta', 'editorial', 'comentário', 'perspectiva', 'errata', 'relato de caso', 'série de casos'];
+const CATEGORIAS_OCULTAS = ['carta', 'resposta a carta', 'editorial', 'comentário', 'perspectiva', 'errata', 'relato de caso', 'série de casos', 'estudo genético'];
 const PUBTYPE_OCULTO = [
   ['carta', /^(?:letter|correspondence)$/],
   ['resposta a carta', /^(?:reply|response|author'?s? reply)$/],
@@ -208,6 +208,12 @@ const TITULO_OCULTO = [
   ['perspectiva', /^perspectives?\s*(?::|–|—|-\s)/i],
   ['relato de caso', /\bcase\s+report\b|\brelato\s+de\s+caso\b/i],
   ['série de casos', /\bcase\s+series\b|\bs[ée]rie\s+de\s+casos\b/i],
+  // Estudo genético (professor, 02/12/2026: "pode até tirar esse estudo genético", junto com relato/série de casos —
+  // "artigos de menor evidência científica"). Randomização mendeliana e GWAS não mudam conduta. O título pega a
+  // maioria; o que não disser no título é pego pelo "tipoMural":"Estudo Genético" de quem escreve.
+  // ⚠️ NÃO dá para usar ESTUDO_OCULTO aqui: ele casa a PRIMEIRA palavra de studyType, e "Randomização Mendeliana"
+  // começa por "randomizacao" — levaria junto todo ensaio clínico randomizado.
+  ['estudo genético', /\bmendelian\s+randomi[sz]ation\b|\brandomiza[cç][aã]o\s+mendeliana\b|\bgenome[-\s]?wide\s+association\b|\bGWAS\b|\bestudo\s+gen[ée]tico\b|\bgenetically\s+proxied\b/i],
   ['errata', /^(?:erratum|errata|corrigend(?:um|a))\b|^corrections?\s*(?::|–|—|-\s|to\b|$)|^(?:notice\s+of\s+)?retraction(?:\s+(?:note|notice|statement))?\s*(?::|–|—|-\s|to\b|$)|^expression\s+of\s+concern\b|\b(?:erratum|corrigendum)\b/i]
 ];
 const ESTUDO_OCULTO = { carta: 'carta', resposta: 'resposta a carta', errata: 'errata', editorial: 'editorial', comentario: 'comentário',
@@ -224,6 +230,11 @@ function tipoOculto(d) {
   for (const [cat, re, por] of LINK_OCULTO) if (re.test(link)) return { categoria: cat, por };
   const tit = String(o.titulo || '').replace(/\s+/g, ' ').trim();
   for (const [cat, re] of TITULO_OCULTO) if (re.test(tit)) return { categoria: cat, por: 'título' };
+  // "tipo de estudo" inteiro para a regra do estudo genético: "Randomização Mendeliana bidirecional",
+  // "Estudo de randomização mendeliana com validação..." quase nunca aparecem no título.
+  const gen = TITULO_OCULTO.find((x) => x[0] === 'estudo genético');
+  if (gen && gen[1].test(String(o.studyType || ''))) return { categoria: 'estudo genético', por: 'tipo de estudo: ' + String(o.studyType).slice(0, 60) };
+  if (String(o.tipoMural || '').trim() === 'Estudo Genético') return { categoria: 'estudo genético', por: 'tipoMural: Estudo Genético' };
   const m = semAcento(o.studyType).trim().toLowerCase().match(/^([a-z]+)/);
   if (m && ESTUDO_OCULTO[m[1]]) return { categoria: ESTUDO_OCULTO[m[1]], por: 'tipo de estudo: ' + String(o.studyType).slice(0, 60) };
   return null;

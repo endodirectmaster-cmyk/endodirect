@@ -8,6 +8,35 @@ atualizado: 2026-12-02
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🔬 TIPOS DE ESTUDO NO MURAL: GENÉTICO FORA, ENSAIO FUNDIDO EM ESTUDO ORIGINAL (2026-12-02).** Professor:
+  *"No mural de artigos, não precisa publicar relatos de casos, série de casos, etc, esses artigos de menor
+  evidência científica. Priorizar sempre artigo de revisão, revisão sistemática, meta-análise, um ensaio clínico
+  randomizado, fase 3, ou um fase 2 se for uma nova droga."* E: *"pode até tirar esse estudo genético. E ensaio
+  clínico pode ficar na mesma categoria de estudo original, porque, por exemplo, um estudo da cagrisema, que é um
+  estudo original, né, do inglês original article, entra como ensaio clínico randomizado fase 3."*
+  - **Relato e série de casos já estavam resolvidos** desde 30/11 (`ponte.tipoOculto` manda ao `radar_hidden` pelo
+    título e pelo tipo de publicação) e 01/12 (`MURAL_TIPOS_RETIRADOS`). Conferi antes de mexer, em vez de refazer.
+  - **Estudo genético sai** (77 artigos, quase todos randomização mendeliana). Perguntei se era tirar só a
+    categoria ou parar de publicar; ele escolheu **parar de publicar**. Entra em `MURAL_TIPOS_RETIRADOS` (oculto,
+    não apagado — reversível tirando a linha) e numa regra nova da tarefa diária.
+  - **🧨 A REGRA DO GENÉTICO NÃO PODE USAR `ESTUDO_OCULTO`:** ele casa a PRIMEIRA palavra de `studyType`, e
+    "Randomização Mendeliana" começa por "randomizacao" — levaria junto **todo ensaio clínico randomizado**, que é
+    dos que mais interessam. Por isso a regra é um padrão próprio sobre o título e o `studyType` inteiro
+    (mendelian randomization, GWAS, colocalização, "genetically proxied"), mais o `tipoMural` de quem escreve.
+    Testado com 4 genéticos reais do banco e 4 ensaios/revisões reais: separa os dois grupos sem engano.
+  - **"Ensaio Clínico" deixou de ser um tipo.** Sai de `MURAL_TYPES` e de `MURAL_TYPE_NAMES`; `normalizeMuralType`
+    converte o rótulo guardado nos 139 artigos, e `MURAL_TYPE_LEGADO` (lib/radar.js) converte caso a IA ainda
+    responda o nome antigo.
+  - **🧨 A HIERARQUIA NÃO PODE SE PERDER NA FUSÃO.** `muralTypeRank` reconhece o ensaio pelo **texto**
+    (randomized / controlled trial / fase 3), não pelo rótulo — senão o estudo da CagriSema, que é um "original
+    article" fase 3, cairia no fundo da ordenação ao perder o rótulo. **Fase 3 ganhou posto próprio, à frente do
+    ensaio sem fase declarada.** Fase 2 fica no posto do ensaio comum: *"se for uma nova droga"* não é decidível
+    pelo texto do resumo, e chutar seria pior que não distinguir — por isso a instrução da tarefa diária passou a
+    mandar declarar fase e desenho no `studyType`.
+  - `discussao.js` **não** mudou: o ensaio já é pescado pelo texto (`randomi[sz]|placebo|clinical trial`), e o
+    rótulo antigo no `in (...)` segue valendo para os 139 artigos guardados.
+  - Teste `scripts/test-mural-tipos-de-estudo.js`. `sw` v564→v565.
+
 - **📈 AS REVISTAS DE MAIOR FATOR DE IMPACTO SEMPRE CHEGAM AO ALUNO (2026-12-02).** O professor, com print do
   Dashboard: *"os artigos do Lancet, do New England, estão um pouquinho desatualizados. É isso mesmo? Ou realmente
   deu um bug aí?"* Era bug.
