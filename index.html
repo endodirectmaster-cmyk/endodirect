@@ -9875,12 +9875,17 @@ function normalizeMuralSource(source){
 function muralPlain(v){
   return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 }
-var MURAL_TYPES=['Comunicado','Diretriz','Consenso','Artigo de Revisão','Ensaio Clínico','Metanálise','Perspectiva Clínica','Discussão Clínica','Estudo Genético','Estudo Original','Relato de Caso','Evento','Breaking News'];
+// 'Ensaio Clínico' SAIU (professor, 02/12/2026): "ensaio clínico pode ficar na mesma categoria de estudo
+// original, porque, por exemplo, um estudo da cagrisema, que é um estudo original, né, do inglês original
+// article, entra como ensaio clínico randomizado fase 3". O rótulo antigo é convertido em normalizeMuralType;
+// a HIERARQUIA não se perde — muralTypeRank reconhece o ensaio pelo texto (randomized/fase 3), não pelo rótulo.
+var MURAL_TYPES=['Comunicado','Diretriz','Consenso','Artigo de Revisão','Metanálise','Perspectiva Clínica','Discussão Clínica','Estudo Genético','Estudo Original','Relato de Caso','Evento','Breaking News'];
 var MURAL_EMOJIS=['🧬','💊','🩺','🔬','🧪','🧠','🫀','🩸','🦴','📊','📈','📉','⚖️','💡','⚠️','✅','❌','📌','👉','➡️','⭐','🔥','🚨','📣','📝','✨','🎯','❓','❤️','🍬'];
 function normalizeMuralType(tipo,titulo,texto,fonte){
   var raw=String(tipo||'').trim();
   if(/breaking/i.test(raw)||raw==='Urgente')return'Breaking News'; // 'Urgente' (legado) virou Breaking News
   if(raw==='Aviso')return'Comunicado'; // 'Aviso' (legado) foi fundido em Comunicado
+  if(raw==='Ensaio Clínico')return'Estudo Original'; // 02/12/2026: fundido em Estudo Original (ver MURAL_TYPES)
   // Relato de caso (professor, 30/11/2026: "no mural este artigo aparece como 'Estudo Original', mas o próprio periódico
   // o classifica como relato de caso"). O radar marca 'Estudo Original' por padrão; o título ("case report") ou o tipo
   // de estudo do resumo ("Tipo de estudo: Relato de caso") corrigem. Escolha manual de outro tipo é respeitada.
@@ -9962,13 +9967,17 @@ function muralTypeRank(a){
   if(t==='Discussão Clínica')return 4;
   if(t==='Artigo de Revisão'||s.indexOf('revisao sistematica')>=0||s.indexOf('systematic review')>=0||s.indexOf('revisao')>=0||s.indexOf('review')>=0)return 5;
   if(s.indexOf('metanalise')>=0||s.indexOf('meta-anal')>=0||s.indexOf('metaanal')>=0)return 6;
-  if(t==='Ensaio Clínico'||s.indexOf('ensaio clinico')>=0||s.indexOf('randomized')>=0||s.indexOf('randomised')>=0||s.indexOf('controlled trial')>=0||s.indexOf('clinical trial')>=0)return 7;
-  if(t==='Perspectiva Clínica')return 8;
+  // Ensaio randomizado: FASE 3 à frente do resto (professor, 02/12/2026: "Priorizar sempre artigo de revisão,
+  // revisão sistemática, meta-análise, um ensaio clínico randomizado, fase 3, ou um fase 2 se for uma nova droga").
+  // Reconhecido pelo TEXTO, não pelo rótulo — 'Ensaio Clínico' deixou de ser um tipo e o estudo da CagriSema chega
+  // como "Estudo Original" sendo um fase 3. Fase 2 fica no posto do ensaio comum: "se for uma nova droga" não é
+  // decidível pelo texto do resumo, e chutar seria pior que não distinguir.
+  if(s.indexOf('fase 3')>=0||s.indexOf('fase iii')>=0||s.indexOf('phase 3')>=0||s.indexOf('phase iii')>=0)return 7;
+  if(s.indexOf('ensaio clinico')>=0||s.indexOf('randomized')>=0||s.indexOf('randomised')>=0||s.indexOf('controlled trial')>=0||s.indexOf('clinical trial')>=0)return 8;
   if(s.indexOf('coorte')>=0||s.indexOf('cohort')>=0)return 9;
   if(s.indexOf('caso-controle')>=0||s.indexOf('caso controle')>=0||s.indexOf('case-control')>=0||s.indexOf('case control')>=0)return 10;
   if(s.indexOf('transversal')>=0||s.indexOf('cross-sectional')>=0||s.indexOf('cross sectional')>=0)return 11;
-  if(t==='Estudo Genético')return 12;
-  return 13;
+  return 12;
 }
 // Relevância p/ ordenar o mural: o TIPO (hierarquia acima) domina; a data
 // desempata por último (em muralSortList). Maior número = mais importante.
@@ -10445,7 +10454,11 @@ function muralResumoPendente(a){
 }
 // Tipos RETIRADOS do Mural (professor, 01/12/2026: "retirar os artigos de perspectiva clínica, este relato e série de
 // casos, tanto do filtro como também do nosso radar diário"): somem da grade, do filtro e dos destaques, para todos.
-var MURAL_TIPOS_RETIRADOS={'Perspectiva Clínica':1,'Relato de Caso':1};
+// 02/12/2026: entra 'Estudo Genético' (professor: "pode até tirar esse estudo genético", na mesma conversa em que
+// pediu para não publicar relato/série de casos — "esses artigos de menor evidência científica"). São randomizações
+// mendelianas, que não mudam conduta. Fica OCULTO, não apagado: o mesmo caminho dos dois de 01/12, reversível
+// tirando a linha daqui (nenhum artigo some do radar_avisos).
+var MURAL_TIPOS_RETIRADOS={'Perspectiva Clínica':1,'Relato de Caso':1,'Estudo Genético':1};
 function muralTipoRetirado(a){return !!(a&&typeof muralDisplayType==='function'&&typeof MURAL_TIPOS_RETIRADOS==='object'&&MURAL_TIPOS_RETIRADOS[muralDisplayType(a)]);}
 function muralVisivelAoAluno(a){if(typeof muralTipoRetirado==='function'&&muralTipoRetirado(a))return false;return !muralResumoPendente(a)||(typeof isAdminUser==='function'&&isAdminUser());}
 // Título que o card EXIBE: a tradução gerada pelo radar (`titulo_pt`), quando existe;

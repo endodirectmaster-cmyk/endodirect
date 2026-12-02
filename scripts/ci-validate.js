@@ -2899,5 +2899,16 @@ try {
   fail('regressão das revistas prioritárias (index.html + supabase/revistas-prioritarias-no-aluno.sql) falhou:\n' + out);
 }
 
+// TIPOS DE ESTUDO NO MURAL (02/12/2026). Professor: "não precisa publicar relatos de casos, série de casos, etc,
+// esses artigos de menor evidência científica"; "pode até tirar esse estudo genético"; "ensaio clínico pode ficar na
+// mesma categoria de estudo original ... um estudo da cagrisema ... entra como ensaio clínico randomizado fase 3".
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-mural-tipos-de-estudo.js')], { stdio: 'pipe' });
+  ok('tipos do Mural: genético/relato fora, Ensaio Clínico fundido em Estudo Original, hierarquia intacta (fase 3 à frente)');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão dos tipos de estudo do Mural (index.html + lib/radar.js + skill mural-claude-code) falhou:\n' + out);
+}
+
 if (errors) { console.error(`\n${errors} verificação(ões) falharam.`); process.exit(1); }
 console.log('\nTodas as verificações passaram.');

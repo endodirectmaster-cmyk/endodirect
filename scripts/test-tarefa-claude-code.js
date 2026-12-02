@@ -100,13 +100,15 @@ const semDelete = (sql) => !/\bdelete\b/i.test(sql);
     const patches = JSON.parse(sql.match(/jsonb_to_recordset\('(\[[\s\S]*?\])'::jsonb\) as x\(sid text, patch jsonb\)/)[1].replace(/''/g, "'"));
     const pm = patches.find((x) => x.sid === 'pubmed:111').patch;
     ok('radar/PubMed: aiSummary:true', pm.aiSummary === true);
-    ok('radar/PubMed: tipo e subespecialidade canônicos (sem acento e caixa da resposta)', pm.tipo === 'Ensaio Clínico' && pm.subespecialidade === 'Obesidade', pm.tipo + ' / ' + pm.subespecialidade);
+    // 02/12/2026: a resposta diz "ensaio clinico" e o radar grava 'Estudo Original' — o tipo foi fundido
+    // (MURAL_TYPE_LEGADO em lib/radar.js), e a fase/desenho continuam no texto e no studyType.
+    ok('radar/PubMed: tipo canônico, com "ensaio clinico" convertido em Estudo Original', pm.tipo === 'Estudo Original' && pm.subespecialidade === 'Obesidade', pm.tipo + ' / ' + pm.subespecialidade);
     ok('radar/PubMed: texto no formato do radar', /^📅 Data de publicação: 03\/11\/2026\n🔬 Tipo de estudo: Ensaio clínico randomizado\n📝 Resumo: .+\n💡 Na prática: .+\n⚠️ Cautela\/limitação: .+$/.test(pm.texto), pm.texto);
     ok('radar/PubMed: fármaco em DCB (semaglutide → semaglutida)', /semaglutida/.test(pm.resumo) && !/semaglutide/.test(pm.texto));
     ok('radar/PubMed: titulo_pt, studyType, resumo e porque preenchidos', pm.titulo_pt === 'Semaglutida em adolescentes: ensaio randomizado' && pm.studyType === 'Ensaio clínico randomizado' && pm.porque === 'Opção para adolescentes.');
     ok('radar/PubMed: só os campos que o summarizeWithAI preenchia', Object.keys(pm).sort().join(',') === 'aiSummary,porque,resumo,studyType,subespecialidade,texto,tipo,titulo_pt', Object.keys(pm).join(','));
     const jr = patches.find((x) => /^journalrss:/.test(x.sid)).patch;
-    ok('radar/RSS: data gravada + formato do buildJournalRssItem', /^📅 Data de publicação: 11\/11\/2026\n🔬 Tipo de estudo: Análise post hoc de ensaios\n📝 Resumo: /.test(jr.texto) && jr.tipo === 'Ensaio Clínico', jr.texto);
+    ok('radar/RSS: data gravada + formato do buildJournalRssItem', /^📅 Data de publicação: 11\/11\/2026\n🔬 Tipo de estudo: Análise post hoc de ensaios\n📝 Resumo: /.test(jr.texto) && jr.tipo === 'Estudo Original', jr.texto);
     const so = patches.find((x) => /^society:/.test(x.sid)).patch;
     ok('radar/sociedade: cabeçalho mantido e texto formal', so.texto === 'Publicado em: 28/10/2026\nFonte: SBD (Sociedade Brasileira de Diabetes)\n\nA SBD discute alimentação e risco de câncer de mama.' && so.aiSummary === true && so.titulo_pt === '', so.texto);
     ok('radar/SQL: recusa nas janelas do radar (10:30 e 20:00 UTC)', sql.indexOf(P.JANELA_RADAR_SQL) > 0 && /raise exception 'janela do radar/.test(sql));

@@ -274,7 +274,8 @@ const flush = () => new Promise((r) => setTimeout(r, 0));
   ok('sw.js com o cache novo (index.html mudou)', cache >= 556, String(cache));
   ok('index.html sem "Clarity"', html.indexOf('Clarity') < 0);
   // 01/12/2026: Perspectiva Clínica e Relato de caso/Série de casos saem do Mural (grade, filtro e destaques), para todos.
-  ok('🧨 tipos retirados: Perspectiva Clínica e Relato de Caso', /var MURAL_TIPOS_RETIRADOS=\{'Perspectiva Clínica':1,'Relato de Caso':1\};/.test(html)
+  // 02/12/2026: entra Estudo Genético ("artigos de menor evidência científica").
+  ok('🧨 tipos retirados: Perspectiva Clínica, Relato de Caso e Estudo Genético', /var MURAL_TIPOS_RETIRADOS=\{'Perspectiva Clínica':1,'Relato de Caso':1,'Estudo Genético':1\};/.test(html)
     && /function muralVisivelAoAluno\(a\)\{if\(typeof muralTipoRetirado==='function'&&muralTipoRetirado\(a\)\)return false;/.test(html)
     && /var lista=\(admin\?admAvisos:admAvisos\.filter\(muralVisivelAoAluno\)\)\.filter\(function\(a\)\{return !\(typeof muralTipoRetirado==='function'&&muralTipoRetirado\(a\)\);\}\);/.test(html));
 

@@ -11,7 +11,12 @@
 //        → lê <pasta>/respostas.json ({"itens":[{"id":"<sourceId>", ...JSON pedido...}]}), monta cada item como o
 //          servidor e escreve <pasta>/gravar.sql (backup por item + jsonb_set por item + conferência por md5)
 //
-// REGRAS DO PROFESSOR (30/11/2026) que mandam item para o radar_hidden em vez do resumo:
+// REGRAS DO PROFESSOR que mandam item para o radar_hidden em vez do resumo:
+//  - relato de caso, série de casos e estudo genético (02/12/2026: "não precisa publicar relatos de casos, série de
+//    casos, etc, esses artigos de menor evidência científica" / "pode até tirar esse estudo genético"). Os dois
+//    primeiros já valiam desde 30/11 pelo título e pelo tipo de publicação; o genético entrou em 02/12
+//    (ponte.tipoOculto: randomização mendeliana / GWAS no título ou no "tipo de estudo", e "tipoMural":"Estudo Genético").
+//  (30/11/2026):
 //  - carta, resposta a carta, editorial, comentário, Perspective e errata: SEMPRE (ponte.tipoOculto: tipo de publicação
 //    do PubMed/Europe PMC, DOI do NEJM, página "L" da Oxford, título e "tipo de estudo"; quem escreve também pode
 //    responder {"id":…,"ocultar":"carta|resposta a carta|editorial|comentário|perspectiva|errata"});
@@ -195,7 +200,14 @@ async function escreverLote(dir, itens, k, total, regra) {
     'Regra do professor (30/11/2026): carta, resposta a carta, editorial, comentário, Perspective e errata NUNCA vão ao Mural,',
     'mesmo com resumo. Se o texto mostrar que o artigo é um desses, responda só {"id":"<id>","ocultar":"carta|resposta a carta|',
     'editorial|comentário|perspectiva|errata"} (vai para o radar_hidden). "tipoMural" Perspectiva Clínica com "tipo" começando por',
-    'Perspectiva/Comentário/Carta/Editorial/Errata também é ocultado; revisão narrativa é "Artigo de Revisão".', ''];
+    'Perspectiva/Comentário/Carta/Editorial/Errata também é ocultado; revisão narrativa é "Artigo de Revisão".',
+    'Regra do professor (02/12/2026): relato de caso, série de casos e ESTUDO GENÉTICO também NUNCA vão ao Mural — "esses',
+    'artigos de menor evidência científica". Estudo genético = randomização mendeliana, GWAS, colocalização, escore',
+    'poligênico: responda só {"id":"<id>","ocultar":"estudo genético"}. NÃO confunda com ensaio clínico RANDOMIZADO, que',
+    'é dos que mais interessam. Prioridade do professor, de cima para baixo: artigo de revisão e revisão sistemática,',
+    'metanálise, ensaio clínico randomizado (fase 3 à frente; fase 2 entra quando é droga nova), depois o resto.',
+    '"Ensaio Clínico" DEIXOU DE SER UM TIPO (02/12): um ensaio é "Estudo Original" — o estudo da CagriSema é um',
+    '"original article" que é fase 3. Diga a fase e o desenho no "tipo"/"studyType", que a hierarquia do Mural lê de lá.', ''];
   if (grupos['comunicado de sociedade']) partes.push('**Comunicados de sociedade.** ' + CRITERIO_COMUNICADO, '');
   Object.keys(grupos).forEach((g) => {
     const G = grupos[g];
