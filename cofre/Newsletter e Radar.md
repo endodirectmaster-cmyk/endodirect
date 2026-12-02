@@ -1,6 +1,6 @@
 ---
 tags: [cofre, newsletter, radar]
-atualizado: 2026-11-30
+atualizado: 2026-12-02
 ---
 
 # Newsletter e Radar
@@ -829,6 +829,34 @@ No mesmo dia o professor perguntou por que o Mural não pegou a notícia *"Anvis
 - **Destinatários:** membros + `newsletter_extra` − `newsletter_unsub`. List-Unsubscribe por destinatário; envio em batch (Resend).
 - **Personalização por subespecialidade:** `getMemberPrefs(key)` lê `app_state -> user_profile -> newsletterSubs` de cada aluno; `itemsFor(email)` filtra o pool do mural pelos temas escolhidos (fallback para destaques gerais). `sendViaResend(...)` aceita `itemsFor` (função por e-mail) ou lista fixa.
 - `muralItems(payload)` = todos os artigos não-breaking mapeados; `topFromMural` = primeiros 3.
+
+## Uma entrada por revista no filtro "Periódico", e duas revistas fora (2026-12-02)
+
+Professor, com prints do filtro do Mural: *"Excluir essas revistas, tanto do radar como também do filtro."*
+
+**O filtro listava a mesma revista duas vezes** porque o artigo chega por dois caminhos e cada um grava a `fonte`
+com um nome diferente: o **PubMed** grava o nome no padrão da Biblioteca Nacional de Medicina ("Lancet (London,
+England)", "Thyroid : official journal of the American Thyroid Association") e o **RSS da editora** grava o rótulo
+dela ("Metabolism", "Obesity Early View"). `muralPeriodicoFp` (index.html) colapsa só o que difere em
+pontuação/maiúsculas/`&`-vs-`and` — por isso "Nature reviews. Endocrinology" e "The lancet. Diabetes &
+endocrinology" já colapsavam sozinhas. **Nome realmente diferente precisa do mapa de `normalizeMuralSource`.**
+
+- **Fora do radar e do filtro:** `Metabolism: Clinical and Experimental` (tirada de `JOURNALS`) e os feeds RSS da
+  `Metabolism` (ScienceDirect 00260495) e da `Molecular Metabolism` (22128778), em `lib/radar.js`. `'Metabolism'`
+  saiu da lista-base `MURAL_PERIODICO_FILTERS`. 93 artigos saíram de `radar_avisos` (39 + 18 + 36), com cópia em
+  `endodirect_global_state_backup` (`main-antes-retirar-revistas-20261202`).
+- **Só colapsadas no rótulo:** `'Lancet (London, England)'→'The Lancet'`, `'Obesity Early View'→'Obesity'`,
+  `'Thyroid : official journal of the American Thyroid Association'→'Thyroid'`.
+  **Por que não dava para "excluir" essas três:** The Lancet, Obesity e Thyroid continuam no radar, então excluir o
+  rótulo sem excluir a revista faria o nome voltar na rodada seguinte. Colapsar é o único jeito de o nome sumir do
+  filtro **e não voltar** — e os 18 artigos passam a contar sob o nome certo em vez de sumirem.
+
+**Lição para a próxima revista que "parecer pouco conhecida":** antes de tirar, olhar o fator de impacto e o motivo
+de o nome parecer estranho. Aqui o nome esquisito era **duplicata de rótulo**, não revista fraca — a Metabolism tem
+fator de impacto ~12,0, acima do JCEM. O professor foi avisado disso e ainda assim mandou tirar; a ordem dele vale,
+mas o número tem de ir junto com a resposta.
+
+Teste: `scripts/test-mural-filtro-periodico.js` (no ci-validate).
 
 ## Priorização editorial (#275, refinada 2026-06-15) e layout (#283)
 - **Ordenação (`rankArticles`)**: 1º por **tipo** (`articleTypeTier`: **0 = revisão/diretriz/consenso**, **1 = metanálise/revisão sistemática**, **2 = original/ensaio/coorte**, 3 = demais), 2º por **periódico** (`journalRank`: **NEJM=0 > Lancet=1 > JCEM=2 > outros=3**), 3º **data desc**. Aplicada ao pool (`topArticles ∪ muralItems`), `topFromMural` e `pool` personalizado.
