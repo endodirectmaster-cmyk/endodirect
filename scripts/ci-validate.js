@@ -2910,5 +2910,16 @@ try {
   fail('regressão dos tipos de estudo do Mural (index.html + lib/radar.js + skill mural-claude-code) falhou:\n' + out);
 }
 
+// CORTE CLÍNICO COM "<" E ">" NÃO É HTML (02/12/2026). Achado na rodada diária do Mural: /<[^>]*>/g apagava tudo
+// entre um "<" e o ">" seguinte do mesmo campo — "HbA1c <7% nos que tinham TSH >10 mUI/L" virava "HbA1c 10 mUI/L",
+// em silêncio e ANTES da conferência de números. Corrigido em lib/mural-artigo.js, lib/radar.js e lib/news.js.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-corte-clinico-nao-some.js')], { stdio: 'pipe' });
+  ok('corte clínico (< e >) sobrevive à limpeza de HTML no texto escrito e no texto-fonte');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão do corte clínico (lib/mural-artigo.js, lib/radar.js, lib/news.js) falhou:\n' + out);
+}
+
 if (errors) { console.error(`\n${errors} verificação(ões) falharam.`); process.exit(1); }
 console.log('\nTodas as verificações passaram.');
