@@ -2877,11 +2877,11 @@ try {
 
 // FILTRO "PERIÓDICO" DO MURAL SEM REVISTA REPETIDA (02/12/2026). Professor, com prints do filtro: a mesma revista
 // aparecia duas vezes ("Metabolism" e "Metabolism: Clinical and Experimental", "The Lancet" e "Lancet (London,
-// England)", "Obesity" e "Obesity Early View") — nome do PubMed × rótulo do RSS da editora. E: "Excluir essas
-// revistas, tanto do radar como também do filtro" (Metabolism: Clinical and Experimental e Molecular Metabolism).
+// England)", "Obesity" e "Obesity Early View") — nome do PubMed × rótulo do RSS da editora. Decisão dele:
+// "deixa padronizado mesmo, ao invés de excluir" — nenhuma revista sai do radar; some só o nome repetido.
 try {
   execFileSync(process.execPath, [path.join('scripts', 'test-mural-filtro-periodico.js')], { stdio: 'pipe' });
-  ok('filtro Periódico do Mural: uma entrada por revista; Metabolism e Molecular Metabolism fora do radar e do filtro');
+  ok('filtro Periódico do Mural: uma entrada por revista, nenhuma revista fora do radar');
 } catch (e) {
   const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
   fail('regressão do filtro Periódico do Mural (index.html + lib/radar.js) falhou:\n' + out);
