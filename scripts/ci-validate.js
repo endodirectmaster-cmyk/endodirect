@@ -2887,5 +2887,17 @@ try {
   fail('regressão do filtro Periódico do Mural (index.html + lib/radar.js) falhou:\n' + out);
 }
 
+// REVISTAS DE MAIOR FATOR DE IMPACTO SEMPRE CHEGAM AO ALUNO (02/12/2026). O card "Destaques: NEJM e Lancet"
+// mostrava um artigo de julho porque a entrega ao aluno é janelada nos 200 mais recentes e esses 200 cobrem só
+// 10 dias — 1 dos 200 era de NEJM/Lancet. Cota de 5 POR REVISTA fora da janela (supabase/
+// revistas-prioritarias-no-aluno.sql) + muralJournalRank corrigido (os postos 3 e 4 nunca eram alcançados).
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-revistas-prioritarias.js')], { stdio: 'pipe' });
+  ok('revistas prioritárias: cota por revista no servidor, postos corrigidos no cliente, listas espelhadas');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão das revistas prioritárias (index.html + supabase/revistas-prioritarias-no-aluno.sql) falhou:\n' + out);
+}
+
 if (errors) { console.error(`\n${errors} verificação(ões) falharam.`); process.exit(1); }
 console.log('\nTodas as verificações passaram.');

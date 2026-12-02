@@ -24506,13 +24506,37 @@ function renderResu(){
 }
 // Ordem de prioridade dos periódicos no mural (pedido do Rodolpho, 2026-07-04):
 // New England Journal of Medicine > The Lancet > Nature Reviews Endocrinology > JCEM > demais.
+// Prioridade por REVISTA, do maior fator de impacto para o menor. Professor,
+// 02/12/2026: "Devemos sempre priorizar as seguintes revistas: New England Journal
+// of Medicine, Journal of Clinical Endocrinology and Metabolism, The Lancet, JAMA,
+// Nature Reviews in Endocrinology, Nature Reviews, Nature Medicine, Obesity,
+// Endocrine Reviews, Diabetes Care, etc. Essas de maior fator de impacto."
+// Ordena o Mural em "Mais relevantes" (muralPrioridade) e define o card de Destaques
+// do Dashboard (postos 1 e 2 — NEJM e Lancet; ver destaquesLista).
+// 🧨 OS POSTOS 3 E 4 NUNCA FORAM ALCANÇADOS (corrigido aqui). Eram
+// 'nature reviews endocrin' e 'j clin endocrinol', e o que CHEGA é "Nature reviews.
+// Endocrinology" (com ponto) e "Journal of Clinical Endocrinology & Metabolism" —
+// nenhum dos dois casava, e as duas revistas caíam no posto do resto desde sempre.
+// Daí casar por trecho curto e estável do nome, e o teste
+// scripts/test-revistas-prioritarias.js conferir com as fontes REAIS do banco.
+// ⚠️ ESPELHA endodirect_revista_prioritaria (supabase/revistas-prioritarias-no-aluno.sql),
+// que garante a entrega dessas revistas ao aluno fora da janela de 200. As duas listas
+// precisam andar juntas — o mesmo teste falha se divergirem.
+// ⚠️ A ORDEM DOS ifs IMPORTA: 'lancet' pega a Lancet Diabetes & Endocrinology antes do
+// posto 3, e 'diabetes care' vem antes do 'diabetes' exato.
 function muralJournalRank(a){
   var f=String((a&&a.fonte)||'').toLowerCase();
   if(f.indexOf('new england')>=0||f.indexOf('n engl j med')>=0||f.indexOf('nejm')>=0)return 1;
   if(f.indexOf('lancet')>=0)return 2;
-  if(f.indexOf('nature reviews endocrin')>=0||f.indexOf('nat rev endocrinol')>=0)return 3;
-  if(f.indexOf('j clin endocrinol')>=0||f.indexOf('jcem')>=0)return 4;
-  return 5;
+  if(f.indexOf('nature medicine')>=0||f.indexOf('nat med')>=0||f.indexOf('jama')>=0)return 3;
+  if(f.indexOf('nature review')>=0||f.indexOf('nat rev')>=0)return 4;
+  if(f.indexOf('endocrine review')>=0||f.indexOf('endocr rev')>=0||f.indexOf('cell metab')>=0)return 5;
+  if(f.indexOf('diabetes care')>=0||f.indexOf('clinical endocrinology & metabolism')>=0
+     ||f.indexOf('clinical endocrinology and metabolism')>=0
+     ||f.indexOf('j clin endocrinol')>=0||f.indexOf('jcem')>=0)return 6;
+  if(f.indexOf('metabolism:')===0||f==='metabolism'||f==='diabetologia'
+     ||f.indexOf('thyroid')===0||f==='diabetes'||f.indexOf('obesity')===0)return 7;
+  return 8;
 }
 // Breaking/urgente fica FIXADO no topo (é comunicado sensível ao tempo); o resto
 // segue a prioridade de periódico e, no empate, o mais recente primeiro.
