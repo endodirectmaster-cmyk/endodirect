@@ -8,6 +8,20 @@ atualizado: 2026-12-02
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **📂 PASTA COMUM DO DRIVE: ROTINA DIÁRIA E OS DOIS SENTIDOS (2026-12-02).** Professor: *"crie uma rotina diária
+  de sempre buscar e procurar artigos novos nessa pasta... E não precisa ficar mandando diariamente aqui se houve
+  artigo direto ou não. Então, sempre que eu mandar um artigo para você aqui, automaticamente insira também nessa
+  pasta do Drive para que o Claude Chat tenha acesso."*
+  - **Skill nova:** `.claude/skills/artigos-do-drive`. Acha a pasta pelo nome, compara com o registro no banco
+    (`endodirect_tarefa_cc_bkp`, etapa `drive_artigo`), e trata cada arquivo novo pelo conteúdo: diretriz segue a
+    skill `diretriz-nova-pubmed`; artigo que casa com item do Mural sem texto serve de texto-fonte; o resto é
+    listado para ele decidir.
+  - **Silêncio quando não há nada** — a mesma regra do Sentry, do radar e das videoaulas.
+  - **O registro vai para o banco, não para o repositório:** nome de arquivo de PDF costuma trazer o nome do autor,
+    e o repositório é público.
+  - **Os dois sentidos:** artigo que ele manda nesta conversa sobe para a pasta na hora, sem perguntar. Aplicado já
+    nos dois PDFs de 02/12 (ETA 2026 calcitonina e consenso PAIO 2026). Ele recebeu o prompt para colar no Claude
+    Chat e combinar o mesmo de lá para cá.
 - **🧨 CORTE CLÍNICO COM "<" E ">" ESTAVA SENDO APAGADO COMO SE FOSSE HTML (2026-12-02).** Achado por um
   subagente na rodada diária do Mural, ao ver um card sair com `(Q1 13,79)` no lugar de
   `(Q1 <7,56; Q2 7,56 a 10,14; Q3 10,14 a 13,79; Q4 >13,79)`.
