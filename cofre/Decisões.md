@@ -8,6 +8,25 @@ atualizado: 2026-12-02
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🧨 CORTE CLÍNICO COM "<" E ">" ESTAVA SENDO APAGADO COMO SE FOSSE HTML (2026-12-02).** Achado por um
+  subagente na rodada diária do Mural, ao ver um card sair com `(Q1 13,79)` no lugar de
+  `(Q1 <7,56; Q2 7,56 a 10,14; Q3 10,14 a 13,79; Q4 >13,79)`.
+  - **A causa:** `limpar` (lib/mural-artigo.js) tirava HTML com `/<[^>]*>/g`, que casa com **tudo entre um `<` e
+    o `>` seguinte do mesmo campo**. O mesmo padrão estava em `cleanText` de lib/radar.js e lib/news.js.
+  - **🧨 O PIOR CASO NÃO É PERDER TEXTO, É MUDAR O SENTIDO SEM DEIXAR RASTRO:** *"HbA1c <7% nos que tinham TSH
+    >10 mUI/L"* virava *"HbA1c 10 mUI/L"*. Corte com `<` e `>` é rotina em endocrinologia (TSH, HbA1c,
+    clearance, quartis, valor de p), então isto não é caso de borda.
+  - **E escapava da rede de proteção:** o corte acontece **antes** de `conferirNumeros`, então o validar via o
+    texto já estragado e não acusava nada. Proteção que roda depois do estrago não protege.
+  - **A correção:** `/<\/?[a-zA-Z][^>]*>/g` — só `<` seguido de letra (ou `</`) é tag. `<b>`, `<sup>`, `<br/>`
+    e `<a href>` continuam saindo; `<7`, `>10` e `<0,1` ficam. Nos três arquivos, porque dois deles limpam o
+    **texto-fonte** que se lê para escrever: o estrago chegava antes mesmo da escrita.
+  - **Não dá para achar o estrago antigo:** o texto cortado não deixa marca, e o original não fica guardado. O
+    que foi gravado antes de 02/12 pode ter perdido faixas; refazer uma página é possível pela ferramenta
+    `artigo.js`, a pedido.
+  - Teste `scripts/test-corte-clinico-nao-some.js` (no ci-validate), com os dois lados: o que tem de sobreviver
+    (5 cortes clínicos reais) e o que tem de sumir (6 formas de HTML). `index.html` não mudou, logo sem `sw` novo.
+
 - **🔬 TIPOS DE ESTUDO NO MURAL: GENÉTICO FORA, ENSAIO FUNDIDO EM ESTUDO ORIGINAL (2026-12-02).** Professor:
   *"No mural de artigos, não precisa publicar relatos de casos, série de casos, etc, esses artigos de menor
   evidência científica. Priorizar sempre artigo de revisão, revisão sistemática, meta-análise, um ensaio clínico
