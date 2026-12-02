@@ -1,9 +1,33 @@
 ---
 tags: [cofre, processo]
-atualizado: 2026-11-23
+atualizado: 2026-12-02
 ---
 
 # Convenções de Trabalho
+
+## 📂 PASTA COMUM DO DRIVE PARA ARTIGOS (02/12/2026)
+
+Professor: *"eu quero deixar uma pasta comum para que você e a conversa do chat do Claude tenham acesso a essa mesma
+pasta, para que eu não precise enviar os mesmos artigos 2 vezes, tanto para você como para o Claude Chat."*
+
+- **Pasta:** Google Drive, **"Endodirect – Artigos para a IA"**, na raiz do Drive dele. Ache pelo **nome**
+  (`search_files`), nunca pelo id: o repositório é público, mesma regra do arquivo do Metricool.
+- **Quem usa:** esta sessão (Claude Code) e a conversa do Claude Chat. O professor deixa o PDF lá uma vez só.
+- **Onde já está ligada:** `.claude/skills/diretriz-nova-pubmed` (passo 4, antes das outras pastas do Drive).
+- **O que o conector faz:** LER serve sempre. Alterar, mover ou apagar arquivo que não foi criado por ele o Drive
+  costuma recusar — então nada de "organizar" a pasta: só ler.
+- **Não vale para o Mural.** São até 25 artigos por noite; varrer o Drive para cada um sairia caro e lento. A pasta
+  é para diretriz e para artigo que o professor queira coberto especificamente.
+- **Rotina diária (02/12/2026):** tarefa agendada "Artigos novos na pasta do Drive", 02h38 de Brasília, nesta sessão.
+  Procura arquivo novo, trata o que der e **não escreve nada quando não há nada novo** — pedido dele: *"não precisa
+  ficar mandando diariamente aqui se houve artigo direto ou não"*. O registro do que já foi visto fica no banco
+  (`endodirect_tarefa_cc_bkp`, etapa `drive_artigo`), não no repositório: nome de arquivo pode trazer nome de autor.
+- **Os dois sentidos (02/12/2026):** *"sempre que eu mandar um artigo para você aqui, automaticamente insira também
+  nessa pasta do Drive para que o Claude Chat tenha acesso."* Artigo que ele manda NESTA conversa sobe para a pasta
+  na hora, sem perguntar (`create_file` com `base64Content: "sha256:<hash>:<caminho>"` e
+  `disableConversionToGoogleType: true`). Nome: `<ano> <sociedade ou revista> - <tema> (<identificador>).pdf`, sem
+  acento. Ele combinou o mesmo do outro lado, com o prompt que recebeu em 02/12 para colar no Claude Chat.
+- **Skill:** `.claude/skills/artigos-do-drive`.
 
 ## 💸 SÓ O LIMITE SEMANAL DO CLAUDE CODE, NUNCA A API COBRADA À PARTE (30/11/2026)
 

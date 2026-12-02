@@ -12,7 +12,7 @@
 //        → lê os feeds (rede), aplica os filtros do servidor (fonte confiável, palavras, data, duplicata) e escreve
 //          <pasta>/candidatas.json, <pasta>/lote.md (o pedido de cada uma) e <pasta>/saude.json (feeds que falharam)
 //   node noticias.js validar <pasta>
-//        → lê <pasta>/respostas.json ({"itens":[{"id":"news:…","categoria":"aprovacao|lancamento|fora","droga":"…","data_evento":"AAAA-MM-DD",
+//        → lê <pasta>/respostas.json ({"itens":[{"id":"news:…","categoria":"aprovacao|lancamento|restricao|fora","droga":"…","data_evento":"AAAA-MM-DD",
 //          "resumo":"…","orgao":"…"}]}) e escreve <pasta>/gravar.sql (insere no topo do radar_avisos, item a item, e
 //          registra cada decisão 'fora' em endodirect_tarefa_cc_bkp, etapa 'news_fora', para a candidata não voltar)
 'use strict';
@@ -63,9 +63,12 @@ async function candidatas(chaves, pasta) {
   P.gravar(path.join(pasta, 'saude.json'), saude);
   const md = ['# Notícias: ' + cands.length + ' candidata(s)', '',
     'Para CADA candidata, decida a categoria e grave tudo em `' + path.join(pasta, 'respostas.json') + '` assim:',
-    '{"itens":[{"id":"<id exato>","categoria":"aprovacao|lancamento|fora","droga":"…","data_evento":"AAAA-MM-DD ou vazio","resumo":"…","orgao":"…"}]}.',
+    '{"itens":[{"id":"<id exato>","categoria":"aprovacao|lancamento|restricao|fora","droga":"…","data_evento":"AAAA-MM-DD ou vazio","resumo":"…","orgao":"…"}]}.',
     '- "aprovacao" (vira Breaking News): APROVAÇÃO, REGISTRO ou INDICAÇÃO NOVA de medicamento de endocrinologia/metabolismo',
     '  pela FDA ou pela Anvisa, no site da agência ou no comunicado oficial da empresa, com o evento nos últimos 30 dias.',
+    '- "restricao" (vira Comunicado, sem destaque nem push): PROIBIÇÃO, SUSPENSÃO, RECOLHIMENTO ou ALERTA DE SEGURANÇA sobre',
+    '  medicamento de endocrinologia/metabolismo, pela Anvisa ou pela FDA, no site da própria agência. Exemplo do professor',
+    '  (02/12/2026): "Anvisa proíbe tirzepatida, retatrutida e GHK-CU sem registro". Vem da AGÊNCIA, não da empresa.',
     '- "lancamento" (vira Comunicado, sem destaque nem push): LANÇAMENTO COMERCIAL de medicamento de endocrinologia (chegada',
     '  ao mercado no Brasil ou nos EUA), só no site oficial da empresa.',
     '- "fora": todo o resto (resultado financeiro, estudo, parceria, evento, outra área, notícia velha). Na dúvida, "fora";',
@@ -89,9 +92,16 @@ async function validar(pasta) {
     if (itens.length >= news.MAX_NEWS_PER_RUN) { recusas.push([c.id, 'teto de ' + news.MAX_NEWS_PER_RUN + ' por rodada']); continue; }
     // Professor, 30/11/2026: "Breaking News mesmo, apenas aprovação das medicações. Esses outros temas como lançamento
     // comercial entram como um comunicado." categoria: aprovacao → Breaking News; lancamento → Comunicado; fora → nada.
-    const categoria = ['aprovacao', 'lancamento', 'fora'].indexOf(r.categoria) >= 0 ? r.categoria : (r.breaking === true ? 'aprovacao' : 'fora');
+    // 02/12/2026: entra 'restricao' — proibição, suspensão, recolhimento ou alerta de segurança da Anvisa/FDA, também
+    // como Comunicado. O professor, sobre "Anvisa proíbe tirzepatida, retatrutida e GHK-CU sem registro": "Esse tipo de
+    // notícia é interessante colocá-la como comunicado". Antes disso ela caía em 'fora', porque a regra só admitia
+    // aprovação, registro e indicação nova.
+    const categoria = ['aprovacao', 'lancamento', 'restricao', 'fora'].indexOf(r.categoria) >= 0 ? r.categoria : (r.breaking === true ? 'aprovacao' : 'fora');
     if (categoria === 'fora') { registrarFora(c, 'fora: decisão do Claude Code'); continue; }
     if (categoria === 'lancamento' && news.fonteOficial(c) !== 'empresa') { recusas.push([c.id, 'lançamento comercial só entra do site oficial da empresa']); continue; }
+    // ⚠️ Restrição vem da AGÊNCIA: comunicado de empresa sobre o próprio produto não serve de fonte para isto.
+    // fonteOficial devolve 'FDA', 'Anvisa', 'empresa' ou '' — não existe 'agencia'.
+    if (categoria === 'restricao' && ['FDA', 'Anvisa'].indexOf(news.fonteOficial(c)) < 0) { recusas.push([c.id, 'restrição/alerta só entra do site da Anvisa ou da FDA']); continue; }
     const txt = JSON.stringify(Object.assign({}, r, { id: undefined, categoria: undefined, breaking: true }));
     // A mesma classifyNews do servidor: aplica a segunda trava de data (data_evento velha → descarta) e o DCB.
     const ai = await P.comIA(() => txt, () => news.classifyNews('claude-code', c));
@@ -100,10 +110,12 @@ async function validar(pasta) {
     const item = news.buildBreakingItem(c, ai);
     const vet = P.vetadaEm({ resumo: ai.resumo, texto: item.texto });
     if (vet) { recusas.push([c.id, 'palavra vetada em: ' + vet]); continue; }
-    if (categoria === 'lancamento') {
+    if (categoria === 'lancamento' || categoria === 'restricao') {
       // Comunicado comum do Mural: sem a flag breaking (não vai para o topo nem para o banner) e sem push.
       delete item.breaking;
-      item.texto = item.texto.replace(/^🏷️ Tipo: [^\n]*/, '🏷️ Tipo: Lançamento comercial de medicamento');
+      item.texto = item.texto.replace(/^🏷️ Tipo: [^\n]*/, categoria === 'restricao'
+        ? '🏷️ Tipo: Restrição ou alerta de medicamento'
+        : '🏷️ Tipo: Lançamento comercial de medicamento');
     } else if (news.isBreakingTrusted(item)) item.pushPendente = true;
     itens.push(item);
   }

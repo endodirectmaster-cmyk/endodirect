@@ -2921,5 +2921,16 @@ try {
   fail('regressão do corte clínico (lib/mural-artigo.js, lib/radar.js, lib/news.js) falhou:\n' + out);
 }
 
+// PROIBIÇÃO E ALERTA ENTRAM COMO COMUNICADO (02/12/2026). Professor, sobre "Anvisa proíbe tirzepatida, retatrutida e
+// GHK-CU sem registro", que a rotina diária deixou de fora: "Esse tipo de notícia é interessante colocá-la como
+// comunicado". A regra de 30/11 só admitia aprovação/registro/indicação nova e lançamento comercial.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-noticia-restricao.js')], { stdio: 'pipe' });
+  ok('notícias: proibição e alerta da Anvisa/FDA entram como Comunicado; Breaking News segue só para aprovação');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão da categoria de restrição (skill mural-claude-code, lib/news.js) falhou:\n' + out);
+}
+
 if (errors) { console.error(`\n${errors} verificação(ões) falharam.`); process.exit(1); }
 console.log('\nTodas as verificações passaram.');

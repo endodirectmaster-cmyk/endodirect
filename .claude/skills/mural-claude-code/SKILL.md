@@ -149,6 +149,11 @@ comercial entram como um comunicado"*):**
   empresa, com o evento nos últimos 30 dias (a data no texto, não a do feed).
 - `lancamento` → **Comunicado** comum do Mural (sem `breaking`, sem push, fora do banner do topo): LANÇAMENTO COMERCIAL
   de medicamento de endocrinologia (chegada ao mercado no Brasil ou nos EUA), só do site oficial da empresa.
+- `restricao` → **Comunicado** comum do Mural (sem `breaking`, sem push): PROIBIÇÃO, SUSPENSÃO, RECOLHIMENTO ou ALERTA
+  DE SEGURANÇA sobre medicamento de endocrinologia, pela Anvisa ou pela FDA, **no site da própria agência** (comunicado
+  de empresa sobre o próprio produto não serve). Pedido do professor em 02/12/2026, sobre "Anvisa proíbe tirzepatida,
+  retatrutida e GHK-CU sem registro": *"Esse tipo de notícia é interessante colocá-la como comunicado"* — até então ela
+  caía em `fora`, porque a regra de 30/11 só admitia aprovação, registro e indicação nova.
 - `fora` → nada: resultado financeiro, estudo, parceria, evento, outra área, página antiga republicada. Na dúvida, `fora`.
 
 1. SQL das chaves que já estão no Mural (`node $F/noticias.js sql-chaves` imprime o mesmo):
@@ -177,7 +182,7 @@ comercial entram como um comunicado"*):**
    empresa só se fala de FDA/Anvisa ou de lançamento) e escreve `candidatas.json`, `lote.md` (o pedido do
    `classifyNews`, de lib/news.js ~:281-331) e `saude.json`. Zero candidatas → pule.
 3. Para cada candidata, decida a categoria (acima) e grave `$T/news/respostas.json`:
-   `{"itens":[{"id":"news:…","categoria":"aprovacao","droga":"…","data_evento":"AAAA-MM-DD","resumo":"2-3 linhas: o que foi aprovado (ou lançado), por qual órgão, para qual indicação","orgao":"…"}]}`.
+   `{"itens":[{"id":"news:…","categoria":"aprovacao|lancamento|restricao|fora","droga":"…","data_evento":"AAAA-MM-DD","resumo":"2-3 linhas: o que foi aprovado, lançado ou restringido, por qual órgão, para qual indicação","orgao":"…"}]}`.
    Com `fora` basta `{"id":"…","categoria":"fora"}`.
 4. `node $F/noticias.js validar $T/news` → `classifyNews` (com a 2ª trava de data) + `buildBreakingItem`. Aprovação:
    `pushPendente: true` quando a fonte é oficial (`isBreakingTrusted`), e o radar manda o push na rodada seguinte
@@ -378,8 +383,8 @@ rode o mesmo `gravar.sql` de novo.
 3. Categoria de cada candidata: `aprovacao` só para APROVAÇÃO, REGISTRO ou INDICAÇÃO NOVA de medicamento de
    endocrinologia/metabolismo pela Anvisa ou pela FDA (site da agência ou comunicado oficial da empresa), com o evento
    nos últimos 30 dias (a data no texto, não a do feed); `lancamento` só para lançamento comercial no site oficial da
-   empresa; ensaio, congresso, alerta de segurança, recolhimento, resultado financeiro e outra área = `fora`. Grave
-   `$T/news/respostas.json`.
+   empresa; `restricao` para proibição, suspensão, recolhimento ou alerta de segurança **no site da Anvisa ou da FDA**
+   (02/12/2026); ensaio, congresso, resultado financeiro e outra área = `fora`. Grave `$T/news/respostas.json`.
 4. `node $F/noticias.js validar $T/news` → `gravar.sql` (aprovação sai como Breaking News com `pushPendente: true`
    quando a fonte é oficial: o push vai na próxima rodada do radar, 17h de Brasília; gravado depois disso, 7h30 do dia
    seguinte; um por dia. Lançamento sai como Comunicado, sem push). Só `fora` → rode o `gravar.sql` assim mesmo (ele só

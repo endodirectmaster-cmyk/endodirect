@@ -60,11 +60,23 @@ Liste as diretrizes públicas (`privado` falso) com `sub`, `tema`, `fonte`, `ano
 
 ## 4. Texto completo (nunca escrever pelo resumo)
 
+**🧨 ARTIGO ABERTO NÃO QUER DIZER ALCANÇÁVEL.** Em 02/12/2026 a ETA 2026 estava em acesso aberto e mesmo assim
+não baixou: o host da revista não estava liberado na rede da sessão (o `curl` devolve 000, que é DNS, não paywall).
+O professor perguntou, com razão, por que não deu. Antes de concluir "paywall", **teste o host** (`curl -s -o
+/dev/null -w '%{http_code}'`): 403 ou 303 para login é paywall; **000 é rede da sessão**, e aí se pede a liberação
+do host com `update_environment` (`doi.org` e `etj.bioscientifica.com` entraram naquele dia).
+
 1. `get_full_text_article` do PubMed (PMC).
 2. Sem PMC: a página ou o PDF de acesso aberto da editora pelo DOI (agente `web-fetch`).
-3. O Drive do professor (pastas de diretrizes e `livros/`), pelo conector do Google Drive.
-4. Sem texto completo: **não escreve**. Registra "à espera do PDF" e pede no relato ("se o senhor subir o PDF
-   no Drive, eu insiro").
+3. **A PASTA COMUM DO DRIVE: "Endodirect – Artigos para a IA"** (conector do Google Drive; ache pelo NOME com
+   `search_files`, nunca pelo id — o repositório é público, como já vale para o arquivo do Metricool). Combinada
+   pelo professor em 02/12/2026: *"eu quero deixar uma pasta comum para que você e a conversa do chat do Claude
+   tenham acesso a essa mesma pasta, para que eu não precise enviar os mesmos artigos 2 vezes"*. O que ele deixa
+   lá serve às duas conversas. Procure pelo DOI, pelo PMID e por palavras do título; leia o PDF com
+   `download_file_content` ou `read_file_content`.
+4. As outras pastas do Drive (diretrizes antigas e `livros/`).
+5. Sem texto completo: **não escreve**. Registra "à espera do PDF" e pede no relato — dizendo o DOI, para ele
+   deixar o arquivo na pasta comum.
 
 **Até 3 diretrizes por mês**, as de maior impacto primeiro (sociedade internacional grande, tema de prova,
 atualização de item antigo). As outras ficam "na fila" no registro e vão primeiro no mês seguinte.
