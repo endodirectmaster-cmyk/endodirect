@@ -6,8 +6,25 @@
 // Uso: PLAYWRIGHT_CORE=… node confere.js --png <pasta> arq1.svg arq2.svg …
 const fs = require('fs');
 const path = require('path');
-const { chromium } = require(process.env.PLAYWRIGHT_CORE || 'playwright-core');
-const CHROME = process.env.CHROME || '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
+// 'playwright-core' não resolve neste ambiente; 'playwright' resolve de qualquer pasta.
+const { chromium } = (function () {
+  for (const m of [process.env.PLAYWRIGHT_CORE, 'playwright-core', 'playwright'].filter(Boolean)) {
+    try { return require(m); } catch (e) {}
+  }
+  throw new Error('nenhum playwright encontrado (tentei playwright-core e playwright)');
+})();
+// 🧨 O caminho do Chromium muda a cada versão do Playwright (o fixo chromium-1194 sumiu
+// e o confere.js parou de rodar sozinho, 03/12/2026). Procura o primeiro que existir.
+const CHROME = process.env.CHROME || (function () {
+  const cands = ['/opt/pw-browsers/chromium'];
+  try {
+    for (const d of fs.readdirSync('/opt/pw-browsers').filter((x) => /^chromium-\d+$/.test(x)).sort().reverse()) {
+      cands.push('/opt/pw-browsers/' + d + '/chrome-linux64/chrome', '/opt/pw-browsers/' + d + '/chrome-linux/chrome');
+    }
+  } catch (e) {}
+  for (const c of cands) { try { if (fs.statSync(c).isFile()) return c; } catch (e) {} }
+  return cands[cands.length - 1] || '';
+})();
 const html = fs.readFileSync(path.join(__dirname, '..', '..', 'index.html'), 'utf8');
 const css = [...html.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n');
 const args = process.argv.slice(2);

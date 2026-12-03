@@ -1,7 +1,7 @@
 {
   "i": 100,
   "sub": "Neuroendocrinologia",
-  "tema": "Apoplexia Hipofisária e Hipofisite",
+  "tema": "Apoplexia Hipofisária",
   "titulo": "Apoplexia hipofisária: do infarto do adenoma às manifestações",
   "subtitulo": "Isquemia ou hemorragia aguda comprimem estruturas vizinhas e derrubam o ACTH",
   "tipo": "fluxo",
@@ -22,7 +22,7 @@
       },
       {
         "id": "hem",
-        "texto": "Hemorragia\nfragilidade vascular",
+        "texto": "Hemorragia\nfragilidade dos vasos intratumorais",
         "tipo": "passo",
         "camada": 1
       },
@@ -46,13 +46,13 @@
       },
       {
         "id": "acth",
-        "texto": "Queda de ACTH\ninsuficiência adrenal aguda",
+        "texto": "Queda súbita de ACTH\ninsuficiência adrenal aguda",
         "tipo": "hormonio",
         "camada": 3
       },
       {
         "id": "choq",
-        "texto": "Maior ameaça à vida\nhipotensão, choque\nhiponatremia, hipoglicemia",
+        "texto": "Ameaça imediata à vida\nhipotensão, choque\nhiponatremia, hipoglicemia",
         "tipo": "alerta",
         "camada": 4
       },
@@ -64,73 +64,44 @@
       }
     ],
     "setas": [
-      {
-        "de": "ad",
-        "para": "isq"
-      },
-      {
-        "de": "ad",
-        "para": "hem"
-      },
-      {
-        "de": "isq",
-        "para": "ap"
-      },
-      {
-        "de": "hem",
-        "para": "ap"
-      },
-      {
-        "de": "ap",
-        "para": "qui"
-      },
-      {
-        "de": "ap",
-        "para": "sc"
-      },
-      {
-        "de": "ap",
-        "para": "acth"
-      },
-      {
-        "de": "acth",
-        "para": "choq"
-      },
-      {
-        "de": "choq",
-        "para": "gc",
-        "tipo": "estimula",
-        "rotulo": "tratar já"
-      }
+      { "de": "ad", "para": "isq" },
+      { "de": "ad", "para": "hem" },
+      { "de": "isq", "para": "ap" },
+      { "de": "hem", "para": "ap" },
+      { "de": "ap", "para": "qui" },
+      { "de": "ap", "para": "sc" },
+      { "de": "ap", "para": "acth" },
+      { "de": "acth", "para": "choq" },
+      { "de": "choq", "para": "gc", "tipo": "estimula", "rotulo": "tratar já" }
     ],
     "notas": [
       {
         "no": "ad",
-        "texto": "Desencadeantes: cirurgia, trauma craniano, radioterapia, anticoagulação e agonista dopaminérgico",
+        "texto": "Desencadeantes: hipertensão, cirurgia, trauma craniano, radioterapia, anticoagulação",
         "lado": "direita"
       },
       {
         "no": "ap",
-        "texto": "Diagnóstico por RM; a TC pode ser normal nas primeiras horas",
+        "texto": "Ressonância de sela é o exame de escolha; a tomografia pode ser normal nas primeiras horas",
         "lado": "direita"
       },
       {
         "no": "gc",
-        "texto": "Não esperar exames. Cirurgia só se rebaixamento ou perda visual importante",
+        "texto": "Não esperar exames. Cirurgia só se rebaixamento ou perda visual importante ou progressiva",
         "lado": "direita"
       }
     ],
     "legenda": "Setas douradas: sequência causal. Verde: conduta."
   },
   "lastro": [
-    "isquemia, quando a expansão tumoral rápida supera o suprimento vascular; e hemorragia, pela fragilidade vascular intratumoral",
-    "A apoplexia atinge 2 a 12% dos portadores de adenoma hipofisário conhecido",
-    "São desencadeantes: cirurgia, trauma craniano, radioterapia, anticoagulação e agonista dopaminérgico.",
-    "Oftalmoplegia por comprometimento do III, IV e VI pares cranianos",
-    "A maior ameaça à vida é a insuficiência adrenal aguda por deficiência súbita de ACTH.",
-    "Hipotensão, hiponatremia e hipoglicemia denunciam a insuficiência adrenal aguda.",
-    "hidrocortisona 100 a 200 mg de ataque, ou dexametasona 4 mg",
-    "a TC pode ser normal nas primeiras horas"
+    "isquemia, quando a expansão tumoral supera o suprimento vascular, e hemorragia, pela fragilidade dos vasos intratumorais",
+    "Atinge 2 a 12% dos pacientes com adenoma hipofisário conhecido",
+    "Desencadeantes: hipertensão arterial, cirurgia (sobretudo cardíaca), trauma craniano, radioterapia, anticoagulação e antiagregação",
+    "O déficit visual vem da compressão do quiasma: queda de acuidade e hemianopsia bitemporal",
+    "A oftalmoplegia vem da compressão do III, IV e VI pares no seio cavernoso",
+    "A insuficiência adrenal aguda por queda súbita de ACTH é a ameaça imediata à vida",
+    "Ataque com hidrocortisona 100 a 200 mg EV",
+    "a tomografia pode ser normal nas primeiras horas, e exame normal não afasta o diagnóstico"
   ],
   "justificativa": "O capítulo já tem o algoritmo de manejo; a figura mostra o mecanismo da apoplexia e liga cada estrutura comprimida à sua manifestação, destacando a insuficiência adrenal."
 }
