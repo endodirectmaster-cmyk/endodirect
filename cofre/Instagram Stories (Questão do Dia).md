@@ -1,9 +1,43 @@
 ---
 tags: [cofre, integracoes, marketing]
-atualizado: 2026-11-24
+atualizado: 2026-12-03
 ---
 
 # Instagram Stories — "Questão do Dia"
+
+## 🖼️ UMA QUESTÃO COM IMAGEM A CADA TRÊS DE TEXTO (03/12/2026)
+
+Professor: *"na questão do dia, todas elas das últimas semanas têm saído só texto, sem nenhuma imagem. Então é bom a
+gente se atentar na próxima geração de questões, colocar questões também com imagens."* Cadência aprovada por ele:
+**uma com imagem a cada três de texto.**
+
+- **Primeiro lote: 10 questões**, intercaladas na fila nas posições finais 144, 148, 152, 156, 160, 164, 168, 172, 176
+  e 180 (gabaritos `D A C D A C A B C B`, sem letra repetida em seguida). Tireoide 3, Diabetes 2, Osteometabolismo 2,
+  Endocrinopediatria 1, Neuroendocrinologia 1, Endocrinologia Feminina 1.
+- **De onde vêm as imagens: Open-i (PMC), e só licença `by`.**
+  `https://openi.nlm.nih.gov/api/search?query=<termo>&it=ph&coll=pmc&m=1&n=<N>`; o campo `ccLicense` tem de ser
+  **exatamente `by`**. **NC não serve** (a plataforma é paga) e **ND não serve** (a arte do story escreve por cima).
+  `imgLarge` entrega no máximo 512 px; o Pillow deste ambiente está quebrado (`cannot import name '_imaging'`), então
+  recorte e conversão vão de ImageMagick (`convert`).
+- **Crédito, sempre, em `imgRef` (e `expImgRef` quando a explicação traz figura):**
+  `Autor et al. · Revista · Ano · Open-i · PMID xxxxx · CC BY`.
+- **🧨 NUNCA ESCREVER O CASO A PARTIR DA MINIATURA.** Nesta rodada eu escrevi "homem de 42 anos" sobre a foto das
+  pernas de uma mulher de 49, porque li a legenda truncada em 200 caracteres. E duas imagens aprovadas por miniatura
+  estavam erradas: uma era orbitopatia por IgG4, não Graves, e outra dizia "xantoma eruptivo **resolvido**". Antes de
+  gravar: **abrir a imagem em tamanho cheio e ler a legenda inteira** do artigo.
+- **🧨 E OLHAR A IMAGEM PENSANDO NO ALUNO QUE VAI VER AQUILO NO INSTAGRAM.** A revisão independente barrou a foto de
+  uma criança seminua (painel A de um painel de vitiligo) que iria para um story público; ficou o painel C, recortado.
+  Quando a figura expõe o corpo do paciente sem necessidade didática, **troque a imagem** — o professor preferiu trocar
+  a tarjar: *"vamos trocar a imagem mesmo, ao invés de tarjar"*.
+- **Gabaritos:** conferir as duas coisas — distribuição entre A/B/C/D **e** nenhuma letra repetida em seguida. No
+  primeiro rascunho as 11 saíram "A"; depois do embaralho, três pares ficaram repetidos em sequência.
+- **Alternativas:** 80 a 100 caracteres cada, e a certa não pode destoar das outras por mais de 10.
+- **Depois de gravar, a arte não existe ainda.** Item novo entra sem `storyArte`; quem gera é o painel. O professor
+  precisa abrir **painel → Questão do Dia → Fila** uma vez para as artes saírem.
+- **Como se grava:** modo `intercalar-qotd` da `gravar-diretriz` (receita e armadilhas em [[Dados e Supabase]]).
+  O índice de **inserção** não é o **final**: inserindo de trás para a frente, o item k termina em
+  `base + 3*(k+1) + k`. E `payload->'ig_stories'->$1` com parâmetro sem tipo resolve para o operador de **chave de
+  texto**, devolve nulo e reprova a conferência: todo acesso por índice leva `::int`.
 
 ## 📥 LOTE "TEMAS DE REVISÃO" NAS PENDÊNCIAS, COM LUGAR MARCADO NA FILA (24/11/2026, sw v486)
 
