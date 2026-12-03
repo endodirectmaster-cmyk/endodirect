@@ -1,6 +1,6 @@
 ---
 tags: [cofre, decisoes]
-atualizado: 2026-12-02
+atualizado: 2026-12-03
 ---
 
 # Decisões
@@ -8,6 +8,20 @@ atualizado: 2026-12-02
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🖼️ QUESTÃO DO DIA GANHA IMAGEM: UMA A CADA TRÊS DE TEXTO (2026-12-03).** O professor notou que as últimas semanas
+  saíram só com texto e pediu imagem na próxima geração; a cadência de uma a cada três é dele. Dez questões entraram
+  na fila nas posições 144 a 180, com imagens do Open-i (PMC) **apenas** em licença `by` — NC não serve porque a
+  plataforma é paga, ND porque a arte escreve por cima — e crédito no formato
+  `Autor et al. · Revista · Ano · Open-i · PMID · CC BY`. Regra e armadilhas em
+  [[Instagram Stories (Questão do Dia)]].
+  - **A revisão independente barrou a foto de uma criança seminua** que iria para um story público, e pegou duas
+    imagens que eu havia aprovado por miniatura e que mostravam outra doença. **Imagem de caso clínico não se aprova
+    pela miniatura nem pela legenda truncada:** abrir em tamanho cheio e ler a legenda inteira. Diante de figura que
+    expõe o corpo do paciente sem ganho didático, o professor decidiu: *"vamos trocar a imagem mesmo, ao invés de
+    tarjar"*.
+  - **E a guarda por md5 fez o seu trabalho duas vezes:** reprovou a gravação quando a conferência lia o índice errado
+    (índice de inserção, não o final) e de novo quando `->$1` sem tipo caiu no operador de chave de texto. Nas duas, a
+    transação voltou atrás e nada foi escrito. Ver [[Dados e Supabase]].
 - **📘 DUAS DIRETRIZES NOVAS NO ACERVO: ETA 2026 (CALCITONINA) E CONSENSO PAIO 2026 (IMAGEM NO HAP) (2026-12-02).**
   O professor mandou os dois PDFs pela conversa, depois de a varredura mensal ter travado por falta de texto completo.
   Escritas com redator e revisor independente, prévia renderizada no `mdToHtml` do app, e gravadas nas posições 344 e

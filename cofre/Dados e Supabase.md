@@ -1,6 +1,6 @@
 ---
 tags: [cofre, dados, supabase]
-atualizado: 2026-11-28
+atualizado: 2026-12-03
 ---
 
 # Dados e Supabase
@@ -166,6 +166,19 @@ objeto: `jsonb_typeof` dava `string`, e `item->>'tema'` vinha nulo. O aluno veri
   lista de antes da operação. Em 02/12 os 344 itens pré-existentes saíram byte a byte idênticos.
 
 ## ✍️ Gravar item grande do acervo: função `gravar-diretriz` (25/10/2026)
+
+- **Modo `intercalar-qotd` (03/12/2026, v66):** insere questões na fila da Questão do Dia
+  (`payload->'ig_stories'`) uma a cada três itens ainda não postados, de trás para a frente, num `update` por item.
+  A guarda é o md5 da fila inteira; a conferência relê cada posição final e exige md5 igual, `jsonb_typeof = 'object'`,
+  `status = 'queued'` e `img` começando em `data:image/`; se algo não bate, `throw` e a transação volta atrás.
+  Duas armadilhas pagas em cima dela, as duas barradas pela conferência (nada foi gravado nas duas tentativas):
+  - 🧨 **O índice de inserção não é o índice final.** Inserindo de trás para a frente com um `jsonb_insert` por item,
+    o item k termina em `base + CADA*(k+1) + k`, não em `base + CADA*(k+1)`. A v64 conferiu o índice de inserção e
+    reprovou as dez posições.
+  - 🧨 **`jsonb -> $1` com parâmetro sem tipo cai no operador de CHAVE DE TEXTO**, não no de índice de array: devolve
+    NULL, e md5 nenhum bate. Todo acesso por índice em consulta parametrizada leva `::int` explícito
+    (`payload->'ig_stories'->(${i})::int`). O ensaio da v66 ganhou uma sonda que lê uma posição conhecida **antes**
+    de escrever e exige `object` — é ela que pega esse erro de graça.
 
 - **Modos de 28/11/2026** (fonte no scratchpad da sessão, não no repositório; a função fica no 410 entre usos):
   `acrescentar` (questões novas), `substituir`, `recategorizar` (só `category`, guarda pelo md5 do enunciado),
