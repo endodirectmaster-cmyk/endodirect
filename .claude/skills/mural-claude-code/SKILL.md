@@ -82,6 +82,7 @@ Os de PubMed/RSS ficam OCULTOS para o aluno até ganharem o resumo (`muralResumo
          from public.endodirect_global_state g, jsonb_array_elements(g.payload->'radar_avisos') x
          where g.id = 'main' and x->>'aiSummary' = 'false'
            and split_part(x->>'sourceId', ':', 1) in ('pubmed', 'journalrss', 'society')
+           and not (coalesce(g.payload->'radar_hidden', '[]'::jsonb) ? (x->>'sourceId'))
          order by q desc limit 60) s;
    ```
    `[]` → pule a etapa. Senão, salve em `$T/radar/pendentes.json`.
