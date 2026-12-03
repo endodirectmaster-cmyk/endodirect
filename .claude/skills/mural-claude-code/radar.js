@@ -63,6 +63,7 @@ from (select x, case when (x->>'at') ~ '^[0-9]+$' then (x->>'at')::numeric else 
       from public.endodirect_global_state g, jsonb_array_elements(g.payload->'radar_avisos') x
       where g.id = 'main' and x->>'aiSummary' = 'false'
         and split_part(x->>'sourceId', ':', 1) in ('pubmed', 'journalrss', 'society')
+        and not (coalesce(g.payload->'radar_hidden', '[]'::jsonb) ? (x->>'sourceId'))
       order by q desc limit ${n}) s;
 `;
 }
