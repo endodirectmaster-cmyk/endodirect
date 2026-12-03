@@ -20,6 +20,24 @@ nunca pelo id: o repositório é público, mesma regra do arquivo do Metricool.
 Só LEITURA. O conector costuma recusar alterar, mover ou apagar arquivo que não criou — e não há por que mexer.
 Exceção: subir arquivo novo, que é o que a seção "Os dois sentidos" manda fazer.
 
+## 🧨 A pasta é BIBLIOTECA, não fila (03/12/2026)
+
+Na primeira execução da rotina diária (03/12), a pasta tinha **259 PDFs** em 12 subpastas por subespecialidade
+(Obesidade 115, Lípides 74, Diabetes 22, Neuroendocrinologia 18, Tireoide 10, Adrenal 5, Osteometabolismo 5,
+Endocrinologia feminina 3, masculina 3, Transgeneridade 2, Tumores neuroendocrinos 1, Outros temas 1) — o acervo
+de referência do professor, subido de uma vez em 02/12, não uma fila de coisas a processar.
+
+- **Por isso a busca é `in ancestors`, nunca `in parents`:** os arquivos ficam nas subpastas, não na raiz da pasta.
+  Quem listar só a raiz acha zero e termina em silêncio, deixando passar artigo novo.
+- **Lote grande não se processa.** Conferi os ~20 documentos de sociedade do acervo dele (ADA 2026, ADA-EASD 2026,
+  SBD 2026, SBEM-SBU-ABEMSS 2026, EASO 2024, ABESO-SBEM 2024, SBC 2023, Endocrine Society…) contra o tema das 346
+  diretrizes da plataforma: **todos já cobertos**. As duas da SBD 2026 (DM2 e doença renal do diabetes) já estão
+  incorporadas ao texto das diretrizes existentes, declaradas na `fonte`.
+- Os 259 foram **registrados** na etapa `drive_artigo` com um `modifiedTime` de marca d'água (o mais recente da
+  varredura): quem for reenviado ganha data posterior e volta a aparecer como novo, e o resto não volta todo dia.
+- **A partir daqui, a rotina olha só o que for NOVO.** Se o professor quiser um desses documentos virando diretriz,
+  ele diz qual — não se escolhe por conta própria dentro da biblioteca.
+
 ## 1. O que já foi visto
 
 O registro fica no banco, não no repositório (nome de arquivo pode trazer o nome do autor, e o repositório é
