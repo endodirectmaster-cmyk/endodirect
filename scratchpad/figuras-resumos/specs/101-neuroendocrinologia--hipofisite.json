@@ -1,0 +1,89 @@
+{
+  "i": 101,
+  "sub": "Neuroendocrinologia",
+  "tema": "Hipofisite",
+  "titulo": "Padrão hormonal da hipofisite por inibidor de checkpoint",
+  "subtitulo": "Anti-PD-1/PD-L1 derruba só o ACTH; anti-CTLA-4 atinge vários eixos e aumenta a glândula",
+  "tipo": "fluxo",
+  "fluxo": {
+    "orientacao": "vertical",
+    "rotulos_camadas": ["Imunoterapia", "Classe", "Padrão hormonal", "Consequência", "Regra prática"],
+    "nos": [
+      {
+        "id": "ic",
+        "texto": "Inibidor de checkpoint imune\nhoje a forma mais encontrada de hipofisite",
+        "tipo": "inicio",
+        "camada": 0
+      },
+      {
+        "id": "pd",
+        "texto": "Anti-PD-1/PD-L1\nnivolumabe, pembrolizumabe",
+        "tipo": "passo",
+        "camada": 1
+      },
+      {
+        "id": "ct",
+        "texto": "Anti-CTLA-4\nipilimumabe\nhipofisite mais frequente",
+        "tipo": "passo",
+        "camada": 1
+      },
+      {
+        "id": "pdh",
+        "texto": "Deficiência isolada de ACTH\nmuitas vezes sem aumento glandular",
+        "tipo": "hormonio",
+        "camada": 2
+      },
+      {
+        "id": "cth",
+        "texto": "ACTH, TSH e LH/FSH\naumento da hipófise mais comum",
+        "tipo": "hormonio",
+        "camada": 2
+      },
+      {
+        "id": "ia",
+        "texto": "Insuficiência adrenal secundária\nnão reconhecida, pode ser fatal",
+        "tipo": "alerta",
+        "camada": 3
+      },
+      {
+        "id": "fim",
+        "texto": "Adrenal secundária isolada\nsob imunoterapia é hipofisite\naté prova em contrário",
+        "tipo": "fim",
+        "camada": 4
+      }
+    ],
+    "setas": [
+      { "de": "ic", "para": "pd" },
+      { "de": "ic", "para": "ct" },
+      { "de": "pd", "para": "pdh" },
+      { "de": "ct", "para": "cth" },
+      { "de": "pdh", "para": "ia" },
+      { "de": "cth", "para": "ia" },
+      { "de": "ia", "para": "fim" }
+    ],
+    "notas": [
+      {
+        "no": "cth",
+        "texto": "Hipotireoidismo central: TSH baixo ou inapropriadamente normal com T4 livre baixo",
+        "lado": "direita"
+      },
+      {
+        "no": "ia",
+        "texto": "Ordem de perda: ACTH, TSH, LH/FSH, prolactina e GH — oposta à do adenoma",
+        "lado": "direita"
+      }
+    ],
+    "legenda": "Pílulas douradas: padrão hormonal. Verde: a regra de reconhecimento."
+  },
+  "lastro": [
+    "As duas classes envolvidas são os inibidores de CTLA-4 (ipilimumabe) e os inibidores de PD-1/PD-L1 (nivolumabe, pembrolizumabe)",
+    "A hipofisite é mais frequente com o bloqueio de CTLA-4",
+    "Com anti-PD-1/PD-L1, a marca é a deficiência isolada de ACTH, muitas vezes sem aumento glandular visível na ressonância",
+    "Com anti-CTLA-4, além do eixo corticotrófico acometem-se com frequência os eixos tireotrófico e gonadotrófico, e o aumento da hipófise é mais comum",
+    "Insuficiência adrenal secundária isolada em paciente sob imunoterapia é, até prova em contrário, hipofisite",
+    "Não reconhecida, pode ser fatal pela insuficiência adrenal",
+    "na hipofisite, o TSH é baixo ou inapropriadamente normal com T4 livre baixo",
+    "A ordem de perda é ACTH, TSH, LH/FSH, prolactina e GH — oposta à do adenoma"
+  ],
+  "justificativa": "O fluxograma do capítulo já cobre o caminho diagnóstico e o tratamento; a figura mostra o que o fluxograma não desenha: como o padrão de deficiência hormonal aponta a classe do inibidor de checkpoint e por que a insuficiência adrenal vem na frente."
+}
