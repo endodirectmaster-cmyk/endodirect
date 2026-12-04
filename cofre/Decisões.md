@@ -26,8 +26,10 @@ Log de decisões de produto e técnicas (mais recentes no topo).
   enunciado e alternativa de prova oficial, e `FT4` dentro de imagem em base64 (dá falso positivo em `img`,
   `storyArte` e numa figura embutida do capítulo de Regulação do Apetite).
 
-  **Esperando o professor** (ver [[Pendências]]): as 7 glosas de sigla de figura, a alternativa ENDODIRECT-1890 e
-  as 2 trocas que precisariam acrescentar a palavra "total".
+  **Aprovado e gravado no mesmo dia** ("Aprovo tudo acima"): as 7 glosas de sigla passaram a nomear a sigla como
+  rótulo da imagem ("T4 livre (FT4 na figura)"), de modo que a cadeia "FT4" fica no texto de propósito, por ser o
+  que está impresso dentro da arte; a alternativa A da ENDODIRECT-1890 perdeu o "justamente", sem tocar no
+  gabarito; e as duas trocas ambíguas viraram "T4 total/T4 livre".
 
   **Achado de passagem, que não era o alvo:** 293 questões marcadas `inst='Endodirect'` (lote
   `endodirect_questoes.csv`) têm enunciado idêntico a questão de prova oficial — ENDODIRECT-954 é a 43 do TEEM 2021

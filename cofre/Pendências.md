@@ -5,26 +5,27 @@ atualizado: 2026-12-04
 
 # Pendências
 
-## 🔤 PENTE: O QUE FICOU PARA O PROFESSOR DECIDIR (04/12/2026 — ESPERA O PROFESSOR)
+## ✅ PENTE DAS PALAVRAS VETADAS: FECHADO (04/12/2026)
 
-A limpeza das palavras vetadas ([[Decisões]] 2026-12-04) gravou 362 trocas. Três grupos não gravei, porque mudam o
-que o aluno lê como gabarito ou apagam conteúdo:
+As 362 trocas foram gravadas e, em 04/12, o professor aprovou os três grupos que estavam de pé ("Aprovo tudo
+acima"), que entraram logo em seguida:
 
-1. **Sete glosas de sigla de figura.** Frases que existem só para dizer que o "FT4" **dentro da imagem** quer dizer
-   T4 livre. Trocar deixa "T4 livre (T4 livre)"; cortar tira do leitor a única linha que explica o rótulo da figura.
-   - Mural, `pubmed:42835826`: "A Tabela 2 identifica, na legenda, as siglas de imagem (FT3, T3 livre; FT4, T4 livre)."
-   - Mural, discussão do ETJ (journalrss): "…coma mixedematoso. FT4, T4 livre; IV, intravenoso."
-   - Resumos, item 77 (Tireoide / Avaliação da Função e Imagem): "T4 e **T4 livre (FT4)** também caem".
-   - Resumos, item 78 (Hipotireoidismo): "Diagnóstico do hipotireoidismo pelo TSH e **T4 livre (FT4)**:".
-   - Resumos, item 86 (Tireoide e Gestação): "**FT3/FT4: T3 e T4 livres**" e "o **T4 livre (FT4)** sobe um pouco".
-   Caminho possível: escrever "T4 livre, rotulado FT4 na figura", ou trocar a arte.
-2. **Uma alternativa de prova, que é o gabarito.** `ENDODIRECT-1890`, alternativa A: "indicada justamente na doença
-   mal controlada" → "indicada na doença mal controlada". Corte só enfático; a afirmação clínica não muda.
-3. **Duas trocas que acrescentam palavra que o original não tinha.** O texto diz "T4/fT4"; a troca pura daria
-   "T4/T4 livre", ambíguo. A saída seria "T4 total/T4 livre", mas "total" é palavra nova. São o flashcard
-   `fc-ped-hipocong-1` (verso) e o mapa `mm-ped-hipocong-2021`.
+- **As 7 glosas de sigla de figura** ganharam a forma que ele mesmo sugeriu: a sigla passa a ser nomeada como
+  rótulo da imagem, não como termo nosso — "T4 livre (FT4 na figura)", "T3 e T4 livres, rotulados FT3/FT4 na
+  figura", "o T3 livre e o T4 livre, rotulados FT3 e FT4 na tabela". **A cadeia "FT4" continua no texto de
+  propósito**, porque é o rótulo impresso dentro da arte; quem varrer o acervo procurando FT4 vai encontrar essas
+  5 em `diretrizes` (itens 77, 78 e 86) e 2 nas discussões do Mural, e elas são para ficar até a arte mudar.
+- **A alternativa A da ENDODIRECT-1890** (gabarito) perdeu o "justamente". Gabarito, enunciado e as outras
+  alternativas não foram tocados.
+- **As duas trocas com palavra nova** viraram "T4 total/T4 livre": flashcard `fc-ped-hipocong-1` e mapa
+  `mm-ped-hipocong-2021`.
 
-Fora disso, uma observação de layout: o mapa `mm-ped-graves-2022` passou a ter um rótulo de 95 caracteres
+🧨 **A guarda pegou um erro meu nessa leva, e vale a lição:** escrevi o `tema` do item 77 de cabeça
+("Avaliação da Função Tireoidiana e Imagem") quando o real é "Tireoide: Avaliação da Função e Imagem", e o
+`not exists` recusou as **quatro** trocas do lote de uma vez, não só a errada. Guarda é texto consultado na hora,
+nunca lembrado; e lote guardado em bloco falha em bloco — o que é o comportamento certo.
+
+Sobra uma observação de layout: o mapa `mm-ped-graves-2022` passou a ter um rótulo de 95 caracteres
 ("Dosar T4 livre, T3 livre e TSH; o T3 livre é o marcador mais sensível de hipertireoidismo franco"). Se estourar
 o desenho, a segunda metade pode sair.
 
