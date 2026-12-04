@@ -1,0 +1,106 @@
+// Pente de expressão de IA (04/12/2026).
+//
+// Pedido do professor, ao ler o título "O que o escore decide, e o que não decide"
+// no capítulo de apoplexia: "Isso é termo de IA, expressão genérica, frase de efeito
+// de IA. Troque essa e outras expressões também. Faça um pente e coloque na sua skill
+// para nunca usar esses tipos de expressões. Fica muito na cara que foi uma leitura,
+// uma expressão de IA."
+//
+// O que este pente procura NÃO é erro de português: é a assinatura retórica que
+// denuncia texto de modelo. Três famílias:
+//   1. ANTÍTESE DE EFEITO — "X orienta; não decide", "não é X, e sim Y", "mais do que
+//      X, é Y", "não apenas X, mas também Y". O contraste clínico honesto ("calcule
+//      depois do glicocorticoide, não antes") NÃO é isto; o que marca é o par
+//      simétrico usado como fecho de parágrafo ou título.
+//   2. TÍTULO RETÓRICO — "o que X e o que não X", "o que a evidência mostra", "o que
+//      isto muda", "afinal, …?". Título descreve o conteúdo; não faz pergunta nem
+//      promete revelação.
+//   3. ENCHIMENTO — "vale lembrar", "é importante destacar", "em última análise",
+//      "desempenha um papel fundamental", "panorama", "jornada", "mergulho",
+//      "robusto", "poderoso", "transformador", "crucial".
+//
+// Uso:
+//   node scripts/pente-ia.js <arquivo.json|arquivo.md|arquivo.txt> [...]
+//   node scripts/pente-ia.js -            # lê da entrada padrão
+// Em JSON, varre todas as strings (resumo, pts, flashcards, mapa, fluxogramas…).
+// Sai com código 1 se achar algo. É PENEIRA, não veredito: quem escreve lê a lista e
+// decide — contraste clínico legítimo fica, floreio sai.
+'use strict';
+const fs = require('fs');
+
+const PADROES = [
+  // ── 1. antítese de efeito ───────────────────────────────────────────────────
+  ['antítese de efeito ("X; não Y" como fecho)', /\b[a-zà-ú]{3,}\s*;\s*não\s+[a-zà-ú]{3,}\s*[.!]/giu],
+  ['"não é X, e sim Y"', /não (é|são|foi|era)\b[^.]{0,90}?,\s*(e sim|mas sim)\b/giu],
+  ['"mais do que X, é Y"', /mais do que\b[^.]{0,70}?,\s*(é|são|foi|eram)\b/giu],
+  ['"não apenas/só X, mas também Y"', /não (apenas|só)\b[^.]{0,70}?\bmas também\b/giu],
+  ['"não se trata de X, mas de Y"', /não se trata de\b/giu],
+  ['"longe de ser"', /longe de ser\b/giu],
+  ['"vai além de"', /vai(m)? além d[eoa]/giu],
+  // ── 2. título retórico ──────────────────────────────────────────────────────
+  ['título "o que X e o que não X"', /o que .{0,40}?\be o que não\b/giu],
+  ['título "o que a evidência mostra"', /o que a (evidência|literatura|ciência) (mostra|diz|ensina)/giu],
+  ['título "o que isto muda"', /o que (isto|isso) (muda|significa|quer dizer)/giu],
+  ['título com "afinal"', /\bafinal\b[^.]{0,40}\?/giu],
+  ['"a leitura correta/certa"', /a leitura (correta|certa)\b/giu],
+  ['"o ponto é/central/chave"', /\bo ponto (é|central|chave)\b/giu],
+  ['"a chave está/é"', /\ba chave (está|é)\b/giu],
+  // ── 3. enchimento ───────────────────────────────────────────────────────────
+  ['"vale lembrar/notar/registrar/a pena"', /vale (lembrar|notar|registrar|ressaltar|destacar|a pena)\b/giu],
+  ['"é importante notar/ressaltar/destacar"', /é important[e]\s+(notar|ressaltar|destacar|lembrar|mencionar)\b/giu],
+  ['"em última análise" / "em suma" / "em resumo"', /\b(em última análise|em suma|em resumo|no fim das contas)\b/giu],
+  ['"desempenha um papel"', /desempenh\w+\s+um\s+papel\b/giu],
+  ['"papel crucial/fundamental/central"', /papel\s+(crucial|fundamental|central|chave|vital)\b/giu],
+  ['superlativo vago (crucial, robusto, poderoso, transformador)', /\b(crucial|cruciais|robust[oa]s?|poderos[oa]s?|transformador\w*|revolucionár\w+|inestimável|incontornável)\b/giu],
+  ['metáfora de IA (panorama, cenário, jornada, mergulho, navegar)', /\b(panorama|jornada|mergulh\w+|navegar por|cenário atual|nova era|divisor de águas)\b/giu],
+  ['"insight" / "aprofundar-se" / "desvendar"', /\b(insight\w*|aprofundar-se|desvenda\w+|descortina\w+)\b/giu],
+  ['"não por acaso" / "não é coincidência"', /\b(não por acaso|não é coincidência)\b/giu],
+  ['"o que realmente importa"', /o que (realmente |de fato )?importa\b/giu],
+  ['abertura "Num mundo/cenário em que"', /\bnu(m|ma) (mundo|cenário|contexto|época)\b/giu],
+];
+
+function strings(v, saco) {
+  if (typeof v === 'string') { saco.push(v); return saco; }
+  if (Array.isArray(v)) { v.forEach((x) => strings(x, saco)); return saco; }
+  if (v && typeof v === 'object') { Object.keys(v).forEach((k) => strings(v[k], saco)); return saco; }
+  return saco;
+}
+
+function texto(arquivo) {
+  const bruto = arquivo === '-' ? fs.readFileSync(0, 'utf8') : fs.readFileSync(arquivo, 'utf8');
+  if (/\.json$/i.test(arquivo)) {
+    try { return strings(JSON.parse(bruto), []).join('\n'); } catch (e) { return bruto; }
+  }
+  return bruto;
+}
+
+const arquivos = process.argv.slice(2);
+if (!arquivos.length) {
+  console.error('uso: node scripts/pente-ia.js <arquivo.json|.md|.txt> [...]   (ou "-" para a entrada padrão)');
+  process.exit(2);
+}
+
+let total = 0;
+for (const arq of arquivos) {
+  const t = texto(arq);
+  const achados = [];
+  for (const [nome, re] of PADROES) {
+    re.lastIndex = 0;
+    let m;
+    while ((m = re.exec(t)) !== null) {
+      const i = Math.max(0, m.index - 45), f = Math.min(t.length, m.index + m[0].length + 45);
+      achados.push([nome, t.slice(i, f).replace(/\s+/g, ' ').trim()]);
+      if (re.lastIndex === m.index) re.lastIndex++;
+    }
+  }
+  if (!achados.length) { console.log('✓ ' + arq + ': nada a trocar'); continue; }
+  total += achados.length;
+  console.log('⚠ ' + arq + ': ' + achados.length + ' trecho(s) para olhar');
+  const porNome = {};
+  achados.forEach(([n, ctx]) => { (porNome[n] = porNome[n] || []).push(ctx); });
+  Object.keys(porNome).forEach((n) => {
+    console.log('  ' + n + ' (' + porNome[n].length + ')');
+    porNome[n].slice(0, 8).forEach((c) => console.log('    · …' + c + '…'));
+  });
+}
+process.exit(total ? 1 : 0);

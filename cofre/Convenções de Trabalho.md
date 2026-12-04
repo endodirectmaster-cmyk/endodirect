@@ -29,6 +29,36 @@ pasta, para que eu não precise enviar os mesmos artigos 2 vezes, tanto para voc
   acento. Ele combinou o mesmo do outro lado, com o prompt que recebeu em 02/12 para colar no Claude Chat.
 - **Skill:** `.claude/skills/artigos-do-drive`.
 
+## ✍️ NADA DE EXPRESSÃO DE IA (04/12/2026)
+
+Professor, ao ler o título **"O que o escore decide, e o que não decide"** no capítulo de apoplexia: *"Isso é termo
+de IA, expressão genérica, frase de efeito de IA. Troque essa e outras expressões também. Faça um pente e coloque na
+sua skill para nunca usar esses tipos de expressões. Fica muito na cara que foi uma leitura, uma expressão de IA."*
+
+Vale para **todo texto que o aluno lê** — capítulo, página do Mural, discussão, questão, comentário, notícia,
+e-mail, story. Três famílias:
+
+1. **Antítese de efeito.** "X orienta; não decide", "não é X, e sim Y", "mais do que X, é Y", "não apenas X, mas
+   também Y", "não se trata de X, mas de Y", "longe de ser", "vai além de". O contraste clínico honesto FICA
+   ("calcule o PAS depois do glicocorticoide, não antes"); o que sai é o par simétrico usado como fecho de
+   parágrafo ou como título.
+2. **Título retórico.** "o que X e o que não X", "o que a evidência mostra", "o que isto muda", "afinal, …?",
+   "a leitura correta", "o ponto é", "a chave está em". Título descreve o conteúdo: não pergunta, não promete
+   revelação.
+3. **Enchimento.** "vale lembrar/notar/registrar", "é importante destacar", "em última análise", "em suma",
+   "desempenha um papel fundamental", "crucial", "robusto", "poderoso", "transformador", "panorama", "cenário
+   atual", "jornada", "mergulho", "navegar por", "insight", "desvendar", "não por acaso", "o que realmente
+   importa", "num mundo em que".
+
+**O pente:** `node scripts/pente-ia.js <arquivo>`. Varre as três famílias e imprime cada trecho com o contexto; em
+JSON varre todas as strings. Código 1 se achar algo. É peneira, não veredito.
+
+**O que foi trocado no capítulo de apoplexia (04/12):** o título da seção 7 virou "Pontos de corte propostos e
+limitações do escore"; "O PAS orienta; não decide" virou "O PAS não decide a conduta sozinho"; "mais do que o
+déficit visual, é ela que determina" perdeu a comparação; "Cirurgia ou conduta conservadora: o que a evidência
+mostra" virou "…: a evidência disponível"; "O limite dessa literatura" virou "Limitações dessa literatura"; "A
+leitura correta não é que a cirurgia não funciona, e sim que…" foi reescrito; mais um flashcard com o mesmo vício.
+
 ## 💸 SÓ O LIMITE SEMANAL DO CLAUDE CODE, NUNCA A API COBRADA À PARTE (30/11/2026)
 
 Professor: *"nunca utilizar execução de API sendo cobrada à parte aqui no Claude Code. Todos os comandos que forem dados é
