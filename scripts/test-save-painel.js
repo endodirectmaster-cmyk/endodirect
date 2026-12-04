@@ -46,7 +46,7 @@ const DECL = (html.match(/^var globalReadRetries=[^\n]*;$/m) || [])[0];
 ok(DECL, 'index.html tem de declarar globalReadRetries e globalReadRetryTimer');
 const clone = (x) => JSON.parse(JSON.stringify(x));
 const VAZIAS = ['provasDB', 'podcasts', 'admCursos', 'admCursoModsExtra', 'admEstudantes', 'sharedMM', 'fcShared',
-  'dirTemasExtra', 'igStories', 'igPending', 'admAvisos', 'radarAvisos', 'radarHidden', 'admQuestoes', 'avisosAlunos'];
+  'dirTemasExtra', 'igStories', 'igPending', 'qotdPedidos', 'admAvisos', 'radarAvisos', 'radarHidden', 'admQuestoes', 'avisosAlunos'];
 
 function cenario(servidor) {
   const sb = {

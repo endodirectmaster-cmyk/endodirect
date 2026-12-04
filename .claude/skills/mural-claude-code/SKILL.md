@@ -348,12 +348,67 @@ oculto, a discussão ficou órfã e precisa ser retirada.
    (refazer só a pedido: `--refazer`).
 5. Rode `gravar.sql`. Confira `confere` true.
 
+   🧨 **O `gravar.sql` juntado de 5 discussões não cabe numa chamada** (04/12/2026): o literal das 5 vai numa
+   **única linha** (136 KB no dia, 131 mil caracteres só na linha 4 de 24). Não é recusa do conector — é mais do que
+   se emite num parâmetro de chamada de ferramenta, e tentar trunca no meio do literal. Com 3 discussões ou mais,
+   vá direto aos `<slug>/gravar.sql` das subpastas, **um por chamada**. Antes, confira que as duas rotas são a mesma
+   coisa: o md5 do markdown de cada slug tem de ser igual nos dois arquivos e igual ao md5 declarado no bloco de
+   conferência. O `meta.em` difere entre eles (são momentos de validação distintos) e isso não importa; o que importa
+   é `markdown`, `pmcid`, licença, contagens, `tabelas_inseridas` e `modelo`.
+
+   O bloco de conferência traz o md5 esperado de cada markdown, então **transcrição errada aparece como
+   `confere: false`** — é essa linha que decide se a gravação valeu, não o relato de quem rodou.
+
 ## 6. Regras de escrita (todas as etapas)
 
 - Português do Brasil, registro técnico e sóbrio; fármacos pela DCB (semaglutida, tirzepatida, levotiroxina…).
 - Nunca "diabético(a)" ou "obeso(a)" para a pessoa ("pessoa com diabetes", "pessoa com obesidade"); "retinopatia
   diabética", "cetoacidose diabética" valem. Sem "freio", "desmame/desmamar", "justamente". "T4 livre", nunca "FT4".
   "Mimetizar", nunca "imitar". Sem frase de efeito nem superlativo vago. As ferramentas recusam o que escapar.
+- **🧨 NADA DE EXPRESSÃO DE IA (04/12/2026).** O professor, ao ler o título "O que o escore decide, e o que não
+  decide" no capítulo de apoplexia: *"Isso é termo de IA, expressão genérica, frase de efeito de IA. Troque essa e
+  outras expressões também. Faça um pente e coloque na sua skill para nunca usar esses tipos de expressões. Fica
+  muito na cara que foi uma leitura, uma expressão de IA."* Três famílias, todas proibidas:
+  1. **Antítese de efeito**: "X orienta; não decide", "não é X, e sim Y", "mais do que X, é Y", "não apenas X, mas
+     também Y", "não se trata de X, mas de Y", "longe de ser", "vai além de". O contraste clínico honesto fica
+     ("calcule o PAS depois do glicocorticoide, não antes"); o que sai é o par simétrico usado como fecho de
+     parágrafo ou como título.
+  2. **Título retórico**: "o que X e o que não X", "o que a evidência mostra", "o que isto muda", "afinal, …?",
+     "a leitura correta", "o ponto é", "a chave está em". Título descreve o conteúdo — não pergunta nem promete
+     revelação. "Pontos de corte propostos e limitações do escore" no lugar de "O que o escore decide, e o que não
+     decide".
+  3. **Enchimento**: "vale lembrar/notar/registrar", "é importante destacar", "em última análise", "em suma",
+     "desempenha um papel fundamental", "papel crucial", "crucial", "robusto", "poderoso", "transformador",
+     "panorama", "cenário atual", "jornada", "mergulho", "navegar por", "insight", "desvendar", "não por acaso",
+     "o que realmente importa", "num mundo em que".
+
+  4. **Aposto e título avaliativos** — a frase que não traz dado nenhum e só avisa o leitor de que o dado ao
+     lado é importante: "— o desfecho que realmente importa", "É o achado que define", "## Por que a fratura de
+     quadril é o desfecho que conta", "o sinal cardiovascular, que é a informação decisiva", "a parte que decide a
+     ordem". Junto com ela, o aforismo de definição por oposição: "Densitometria é um marcador; fratura é a doença."
+
+  🧨 **O conserto padrão é CORTAR, não reescrever** (04/12/2026, aprendido errando três vezes seguidas na frente do
+  professor). Ao trocar "a leitura correta" por "o desfecho de maior peso clínico" eu só troquei de floreio: tirei
+  as palavras e mantive o gesto — a frase que editorializa. **O número já diz que o dado é importante.** Então:
+  apague o aposto, apague a frase de fecho, e no título ponha o que a seção contém ("## Fisiopatologia",
+  "## O seguimento observacional (EDIC)", "## Epidemiologia"). Só reescreva quando a frase cortada levar junto um
+  dado que não está em outro lugar — e aí escreva o dado, não o julgamento.
+
+  🧨 **A armadilha de quem escreve o pente: lista de permissão em vez de lista de proibição** (04/12/2026). O padrão
+  de "diabético/obeso como pessoa" exigia um substantivo de pessoa antes ("pacientes obesos", "crianças obesas") e
+  por isso não via o uso **substantivado**, que é o mais comum na base: "em diabéticos", "controles obesos", "não
+  obesos", "entre diabéticos", "grupo obeso". Eram 32 ocorrências invisíveis só no Mural, e o professor as veria
+  antes de mim. A regra geral: quando o veto é sobre uma palavra, **acuse a palavra e abra exceção pelo que vem
+  antes** — doença ("retinopatia diabética"), tecido ou estado ("ambiente diabético", "fenótipo obeso") e modelo
+  animal ("camundongos obesos", "Zucker diabético", ob/ob) ficam de fora por lista; todo o resto é acusado. Depois
+  de varrer, **inverta a conferência**: liste a palavra que vem antes de cada ocorrência que o pente NÃO acusou e
+  leia essa lista — foi assim que apareceram "na PCOS/PMOS obesa", "doentes graves, obesos" e "população
+  primariamente obesa", que nenhum padrão razoável pegaria.
+
+  **O pente:** `node scripts/pente-ia.js <arquivo.json|.md|.txt>` varre as três famílias e imprime cada trecho com
+  o contexto; em JSON varre todas as strings (resumo, pts, flashcards, mapa, fluxogramas). Sai com código 1 se achar
+  algo. É peneira, não veredito: contraste clínico legítimo fica, floreio sai. **Rode antes de gravar qualquer texto
+  que o aluno vá ler** — capítulo, página do Mural, discussão, questão, comentário, notícia.
 - Número só do texto do artigo; nada de calcular diferença, razão ou média.
 - Privacidade: nada de dado de aluno no repositório nem no relatório; os arquivos de trabalho ficam fora do repositório.
 

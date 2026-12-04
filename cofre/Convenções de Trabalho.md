@@ -1,6 +1,6 @@
 ---
 tags: [cofre, processo]
-atualizado: 2026-12-02
+atualizado: 2026-12-04
 ---
 
 # Convenções de Trabalho
@@ -29,6 +29,61 @@ pasta, para que eu não precise enviar os mesmos artigos 2 vezes, tanto para voc
   acento. Ele combinou o mesmo do outro lado, com o prompt que recebeu em 02/12 para colar no Claude Chat.
 - **Skill:** `.claude/skills/artigos-do-drive`.
 
+## ✍️ NADA DE EXPRESSÃO DE IA (04/12/2026)
+
+Professor, ao ler o título **"O que o escore decide, e o que não decide"** no capítulo de apoplexia: *"Isso é termo
+de IA, expressão genérica, frase de efeito de IA. Troque essa e outras expressões também. Faça um pente e coloque na
+sua skill para nunca usar esses tipos de expressões. Fica muito na cara que foi uma leitura, uma expressão de IA."*
+
+Vale para **todo texto que o aluno lê** — capítulo, página do Mural, discussão, questão, comentário, notícia,
+e-mail, story. Três famílias:
+
+1. **Antítese de efeito.** "X orienta; não decide", "não é X, e sim Y", "mais do que X, é Y", "não apenas X, mas
+   também Y", "não se trata de X, mas de Y", "longe de ser", "vai além de". O contraste clínico honesto FICA
+   ("calcule o PAS depois do glicocorticoide, não antes"); o que sai é o par simétrico usado como fecho de
+   parágrafo ou como título.
+2. **Título retórico.** "o que X e o que não X", "o que a evidência mostra", "o que isto muda", "afinal, …?",
+   "a leitura correta", "o ponto é", "a chave está em". Título descreve o conteúdo: não pergunta, não promete
+   revelação.
+3. **Enchimento.** "vale lembrar/notar/registrar", "é importante destacar", "em última análise", "em suma",
+   "desempenha um papel fundamental", "crucial", "robusto", "poderoso", "transformador", "panorama", "cenário
+   atual", "jornada", "mergulho", "navegar por", "insight", "desvendar", "não por acaso", "o que realmente
+   importa", "num mundo em que".
+
+**O pente:** `node scripts/pente-ia.js <arquivo>`. Varre as três famílias e imprime cada trecho com o contexto; em
+JSON varre todas as strings. Código 1 se achar algo. É peneira, não veredito.
+
+## 🧹 O PENTE RODADO NOS RESUMOS (04/12/2026)
+
+272 capítulos varridos (o acervo tem **273**, não ~100 como eu supunha). **252 limpos.** Depois de calibrar o pente
+duas vezes na própria base, sobraram **28 trechos em 20 capítulos**; corrigi **22 trocas em 17 capítulos** e deixei
+três de propósito, porque o pente errou:
+
+- **Bases Laboratoriais** (2×): "a fração livre permanece **a leitura correta**" — "leitura" aqui é a do exame.
+- **ESSENCI 2025**: "o que importa é a **diferença entre grupos**, não o número absoluto" — é a observação
+  metodológica, e está certa.
+- **Carcinoma medular**: "cuidados paliativos têm **papel central** desde o diagnóstico" — é como a LATS 2026 põe.
+
+Quase tudo foi **corte**: `— o desfecho que realmente importa`, `É o achado que define em quem vale a pena`,
+`O que se sabe e o que não se sabe:`, `Vale lembrar que`, `crucial` em "Diferencial crucial". Os títulos passaram a
+nomear o conteúdo: `## Panorama` → `## Epidemiologia`; `## Fisiopatologia em resumo` → `## Fisiopatologia`;
+`## Mecanismo, em uma frase` → `## Mecanismo`; `## Desenho — o detalhe que define o estudo` → `## Desenho`;
+`## O desdobramento que importa` → `## O seguimento observacional (EDIC)`; `## Por que a fratura de quadril é o
+desfecho que conta` → `## A fratura de quadril`; `## ⚠️ A lacuna que define este fármaco` → `## ⚠️ O estudo de
+desfecho cardiovascular (LIGHT)`.
+
+De quebra, o FIT tinha **"justamente"**, palavra vetada pelo professor desde sempre, que nenhuma varredura anterior
+pegou. Vale somar as palavras vetadas ao pente numa próxima passada.
+
+Gravação: backup `main-antes-pente-resumos-2026-12-04`, uma transação, um `update` por campo com guarda pelo md5 do
+texto atual e pelo `tema`; **19 campos, 19 conferências true**, resto do payload idêntico, 347 diretrizes.
+
+**O que foi trocado no capítulo de apoplexia (04/12):** o título da seção 7 virou "Pontos de corte propostos e
+limitações do escore"; "O PAS orienta; não decide" virou "O PAS não decide a conduta sozinho"; "mais do que o
+déficit visual, é ela que determina" perdeu a comparação; "Cirurgia ou conduta conservadora: o que a evidência
+mostra" virou "…: a evidência disponível"; "O limite dessa literatura" virou "Limitações dessa literatura"; "A
+leitura correta não é que a cirurgia não funciona, e sim que…" foi reescrito; mais um flashcard com o mesmo vício.
+
 ## 💸 SÓ O LIMITE SEMANAL DO CLAUDE CODE, NUNCA A API COBRADA À PARTE (30/11/2026)
 
 Professor: *"nunca utilizar execução de API sendo cobrada à parte aqui no Claude Code. Todos os comandos que forem dados é
@@ -36,6 +91,17 @@ para usar única e exclusivamente os limites semanais."* Todo trabalho pedido po
 subagentes, tarefas agendadas). Não criar nem estender automação do servidor que chame api.anthropic.com. Exceção
 decidida por ele em 30/11: as ferramentas que o aluno usa na hora (Chat IA, Resumidor etc., api/ai.js) continuam na API.
 Ver cofre/Decisões.md (30/11/2026).
+
+**A geração de questões da Questão do Dia também entra no limite semanal (04/12/2026).** Professor, depois de eu
+avisar que "Gerar lote com IA" cria questões novas e gastaria API: *"Deixa essa geração de questões no limite semanal
+também. Nada de usar a API."* Ou seja, **questão nova da Questão do Dia se escreve aqui**, pelo Claude Code, com
+redator e revisor independente, e se grava pelo conector do Supabase com backup, guarda e md5 — como os outros lotes.
+Os dois botões do painel que ainda chamam `aiRequest` (api/ai.js, API cobrada) são:
+- **"Gerar lote com IA"** → aba Gerar em lote, botão `ig-lote-gen` (index.html ~:26777);
+- **"Gerar 1 com IA"** → aba Nova questão, botão `ig-gen` (index.html ~:27402).
+
+Não são a exceção do aluno: quem aperta é o professor, no painel. Enquanto ele não decidir tirá-los, **não usá-los**.
+A busca de figura (Open-i, NLM) e a arte da story não são API cobrada e seguem como estão.
 
 ## 🔁 METRICOOL: SINCRONIA COM A CONVERSA DO INSTAGRAM (COWORK) PELO ARQUIVO NO DRIVE (23/11/2026)
 

@@ -1,9 +1,113 @@
 ---
 tags: [cofre, dados, supabase]
-atualizado: 2026-12-03
+atualizado: 2026-12-04
 ---
 
 # Dados e Supabase
+
+## 🔁 TROCA DE TEXTO EM MASSA: FOLD RECURSIVO COM A TABELA DE BACKUP COMO GUARDA (04/12/2026)
+
+Na limpeza das palavras vetadas foram 115 trocas em 68 discussões do Mural. Colar o texto inteiro de cada item
+não cabia; e aplicar um `update` por troca quebra a guarda por md5, porque a 2ª troca no mesmo item já encontra
+o md5 mudado pela 1ª. O jeito que funcionou faz as três coisas numa chamada só:
+
+```sql
+create table bkp_<coisa>_<data> as
+  select source_id, markdown, md5(markdown) as md5_antes, now() as em
+  from endodirect_mural_discussoes where source_id in (...);
+
+with recursive tr as (                      -- as trocas, numeradas por item
+  select n, sid, velho, novo, row_number() over (partition by sid order by n) as ord
+  from (values (0,'pubmed:1','velho','novo'), ...) v(n,sid,velho,novo)
+),
+fold as (                                   -- aplica uma troca por volta
+  select b.source_id as sid, 0::bigint as ord, b.markdown as txt from bkp_<coisa>_<data> b
+  union all
+  select f.sid, t.ord, replace(f.txt, t.velho, t.novo)
+  from fold f join tr t on t.sid = f.sid and t.ord = f.ord + 1
+),
+fim as (select f.sid, f.txt from fold f where f.ord = (select max(t.ord) from tr t where t.sid = f.sid))
+update endodirect_mural_discussoes d set markdown = fim.txt, updated_at = now()
+  from fim join bkp_<coisa>_<data> b on b.source_id = fim.sid
+ where d.source_id = fim.sid
+   and md5(d.markdown) = b.md5_antes                                   -- não mudou desde o backup
+   and d.markdown <> fim.txt                                           -- alguma troca de fato ocorreu
+   and not exists (select 1 from tr t where t.sid=fim.sid and strpos(d.markdown,t.velho)=0);  -- todo "velho" ainda está lá
+```
+
+- **A guarda vem do backup feito na mesma chamada**, não de um md5 que eu anotei num passo anterior. Some o risco
+  da lição de 02/12 (guarda tirada de um estado local que nunca chegou ao banco).
+- O `not exists` com `strpos` substitui, em uma linha, uma guarda por troca.
+- Só um ramo recursivo referenciando o CTE (o `join tr`): dois ramos o Postgres recusa.
+- **Conferência depois:** refaça o texto esperado localmente a partir do export e compare `md5`. Nas 28 primeiras
+  discussões o md5 bateu nas 28 — é a única conferência que prova byte a byte.
+
+## 🌿 ENUMERAR AS FOLHAS DE TEXTO DE UMA COLEÇÃO JSONB (04/12/2026)
+
+Para varrer `payload->'diretrizes'`, `->'provas'` e afins procurando uma palavra, sem baixar o payload inteiro:
+
+```sql
+with recursive w(i, caminho, v) as (
+  select (x.ord-1)::int, '[]'::jsonb, x.it
+  from endodirect_global_state g, jsonb_array_elements(g.payload->'<colecao>') with ordinality x(it,ord)
+  where g.id='main'
+  union all
+  select w.i, w.caminho || to_jsonb(e.k), e.v
+  from w, lateral (
+    select k.key::text as k, k.value as v from jsonb_each(w.v) k where jsonb_typeof(w.v)='object'
+    union all
+    select (a.ord-1)::text, a.value from jsonb_array_elements(w.v) with ordinality a(value,ord) where jsonb_typeof(w.v)='array'
+  ) e
+  where jsonb_typeof(w.v) in ('object','array')
+)
+select w.i, w.caminho, (w.v #>> '{}') as texto
+from w where jsonb_typeof(w.v)='string' and (w.v #>> '{}') ~ '<padrão>';
+```
+
+Devolve o índice do item, o **caminho jsonb** da folha e o texto. O caminho entra direto no `jsonb_set` da gravação.
+O `union all` dentro do `lateral` é obrigatório: dois ramos recursivos referenciando o mesmo CTE são recusados.
+
+## ✅ CONFERIR GRAVAÇÃO GRANDE FOLHA POR FOLHA (04/12/2026)
+
+Gravar um item do acervo pelo conector obriga a **colar o JSON inteiro** na chamada (o conector não lê arquivo).
+No capítulo de apoplexia foram 39 KB. O md5 do item que o Postgres devolve não serve de conferência, porque não
+há como reproduzir localmente a serialização canônica do `jsonb` (ordem das chaves por tamanho e depois por byte,
+separadores `", "` e `": "`). O md5 por campo de texto resolve os campos grandes, mas deixa `mapa`, `fluxogramas`,
+`pts` e `flashcards` sem cobertura.
+
+**O que cobre tudo:** achatar o item em pares *caminho = valor* e comparar o md5 dos dois lados.
+
+```sql
+with recursive w(caminho, no) as (
+    select ''::text, (select payload->'diretrizes'->100 from endodirect_global_state where id = 'main')
+  union all
+    select w.caminho || '/' || e.k, e.v
+      from w, lateral (
+            select k, v from jsonb_each(w.no) t(k, v) where jsonb_typeof(w.no) = 'object'
+            union all
+            select (t.i - 1)::text, t.v from jsonb_array_elements(w.no) with ordinality t(v, i) where jsonb_typeof(w.no) = 'array'
+           ) e(k, v)
+)
+select count(*) as folhas,
+       md5(string_agg(caminho || '=' || coalesce(no #>> '{}', 'null'), E'\n' order by caminho collate "C")) as md5_folhas
+from w where jsonb_typeof(no) not in ('object', 'array');
+```
+
+Do lado de cá, o mesmo caminhamento em Python (`'/'+chave` para objeto, `'/'+índice` para lista; `true`/`false`
+para booleano, inteiro sem `.0`), ordenado por **bytes** do caminho e juntado com `\n`. No capítulo: **121 folhas,
+md5 igual** nos dois lados.
+
+Dois detalhes que, se escaparem, dão falso alarme:
+- **`order by caminho collate "C"`** é obrigatório. Sem o `collate`, o Postgres ordena pela collation do banco e a
+  ordem não bate com a do Python.
+- Dois ramos recursivos em `union all` referenciando o mesmo CTE o Postgres recusa ("recursive reference … more
+  than once"). Daí o `lateral` com o `union all` **dentro**: o CTE aparece uma vez só no FROM.
+
+Armadilhas de redação da chamada, já pagas:
+- **Use dollar-quoting** (`$capXXXX$ … $capXXXX$`) no literal JSON. Com aspas simples é preciso dobrar apóstrofo, e
+  foi exatamente aí que um lote do Mural errou em 04/12: dobrou o apóstrofo de `Nurses' Health Study` e a página
+  gravou diferente do arquivo.
+- O conector **recusa a palavra DELETE** em qualquer lugar do SQL, inclusive dentro do texto clínico. Confira antes.
 
 ## 💽 PODA DAS CÓPIAS EM `endodirect_global_state_backup` (28/11/2026)
 

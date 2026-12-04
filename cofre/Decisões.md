@@ -1,6 +1,6 @@
 ---
 tags: [cofre, decisoes]
-atualizado: 2026-12-03
+atualizado: 2026-12-04
 ---
 
 # Decisões
@@ -8,6 +8,58 @@ atualizado: 2026-12-03
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🧹 PENTE DAS PALAVRAS VETADAS: 362 TROCAS NO ACERVO INTEIRO (2026-12-04).** Pedido dele depois de ver "O que
+  o escore decide, e o que não decide" no capítulo de apoplexia: *"Faça um pente e coloque na sua skill para nunca
+  usar esses tipos de expressões"*, depois *"Passar por todos eles. Discussões, questões, flashcards e assim vai."*
+  e *"Pode fazer a limpeza."* Gravado, com backup e guarda em cada leva:
+
+  | frente | trocas | o que entrou |
+  |---|---|---|
+  | discussões do Mural | 115 | 14 FT4/FT3, 62 rótulo de pessoa, 17 obeso/diabético, 6 justamente, 5 desmame, 5 freio, 2 imitar |
+  | capítulos dos Resumos | 96 | 69 FT4/FT3 (12 deles `fT4` minúsculo), 17 imitar, 10 justamente |
+  | banco de provas | 137 | 126 justamente, 9 imitar, 2 FT4 — **só em `explanation`** |
+  | radar | 10 | 2 rótulo de pessoa, 8 desmame |
+  | stories, aulas, flashcards, mapas | 45 | 18 justamente, 25 FT4/FT3, 1 imitar, 2 rótulo de pessoa, 1 página do Mural |
+
+  O que ficou e **por que ficar é o certo**: citação em inglês da fonte (102 só nas discussões), adjetivo de doença
+  ("retinopatia diabética"), modelo animal ("camundongos obesos", "gerbils mongóis"), nome de escore ("TFQI-fT3"),
+  enunciado e alternativa de prova oficial, e `FT4` dentro de imagem em base64 (dá falso positivo em `img`,
+  `storyArte` e numa figura embutida do capítulo de Regulação do Apetite).
+
+  **Esperando o professor** (ver [[Pendências]]): as 7 glosas de sigla de figura, a alternativa ENDODIRECT-1890 e
+  as 2 trocas que precisariam acrescentar a palavra "total".
+
+  **Achado de passagem, que não era o alvo:** 293 questões marcadas `inst='Endodirect'` (lote
+  `endodirect_questoes.csv`) têm enunciado idêntico a questão de prova oficial — ENDODIRECT-954 é a 43 do TEEM 2021
+  com o OCR limpo. O rótulo de autoria dessas 293 está errado. Nada foi mexido.
+
+- **💸 QUESTÃO DO DIA: QUESTÃO NOVA TAMBÉM SAI DO LIMITE SEMANAL, NÃO DA API (2026-12-04).** Ele perguntou se devia
+  apertar "Gerar lote com IA" para gerar a arte das stories; avisei que esse botão escreve questões novas e gasta API.
+  Resposta: *"Deixa essa geração de questões no limite semanal também. Nada de usar a API."* A regra de 30/11 valia
+  para automação do servidor; agora vale também para o que o professor aperta no painel. Os dois botões que ainda
+  chamam `aiRequest` são "Gerar lote com IA" (`ig-lote-gen`) e "Gerar 1 com IA" (`ig-gen`) — ficam sem uso até ele
+  decidir se quer que eu os tire do painel. Daqui em diante, questão nova da Questão do Dia se escreve aqui, com
+  redator e revisor independente. Sem urgência: a fila tem 112 questões, cerca de 16 semanas a uma por dia.
+  - **Arte das stories:** não é API. Gera-se sozinha com a tela aberta, e só para as **30 próximas** da fila. Das 12
+    questões com imagem na fila, 10 já estão com arte; as das posições 34 e 38 entram na janela conforme a fila anda.
+- **📚 CAPÍTULO DE APOPLEXIA HIPOFISÁRIA ATUALIZADO COM OS ARTIGOS DO DRIVE (2026-12-04).** Pedido dele:
+  *"Depois atualizo o capítulo de resumo de apoplexia hipofisária. Tem uns artigos novos lá na parte do Drive."* e
+  *"Pode prosseguir."* Entraram sete trabalhos: a atualização do manejo (Eur J Endocrinol 2026), o registro
+  prospectivo PASTOR, a coorte espanhola de 301 pacientes, o estudo do escore e do limiar cirúrgico, duas
+  metanálises e a revisão sistemática de fatores de risco não gestacionais. O resumo foi de **9.963 para 22.659
+  caracteres**, com 25 pontos-chave, 14 flashcards e o fluxograma revisto. A incidência passou de **2 a 12% dos
+  adenomas** para **2 a 16% dos tumores hipofisários**, e a figura do capítulo acompanhou (v568).
+  - **Sobre o tamanho:** eu havia recomendado condensar a seção de evidência e projetado 15 a 16 mil caracteres, e
+    ele respondeu *"Acato essa sugestão."* A condensação foi feita (de 46.108 para 40.147 bytes de item), mas a
+    projeção estava errada: o piso intocável do capítulo é de cerca de 12 mil, e chegar a 16 mil exigiria cortar
+    71% das seções clínicas — o que ele não pediu. Publiquei o que ele aprovou, em 22.659, e relatei a diferença.
+  - **Dois erros de sentido corrigidos antes de gravar**, os dois invertiam o dado da coorte espanhola: "um terço
+    dos operados por critérios que o escore não registra" (são **dois terços**: só 31,6% tinham PAS de 4 ou mais) e
+    "PAS acima de 4" onde a série francesa mede o corte em **5** e a espanhola em **4 ou mais**. O redator também
+    havia inventado cinco números apesar da instrução explícita; o revisor independente tirou todos.
+  - **Conferência da gravação:** backup `main-antes-apoplexia-2026-12-04-0a336a`, guarda por md5 do item anterior,
+    347 diretrizes, resto do payload byte-idêntico e as **121 folhas do item conferidas uma a uma** por md5 de
+    caminho/valor — método novo, que pega erro de transcrição em qualquer campo, não só nos grandes.
 - **🖼️ QUESTÃO DO DIA GANHA IMAGEM: UMA A CADA TRÊS DE TEXTO (2026-12-03).** O professor notou que as últimas semanas
   saíram só com texto e pediu imagem na próxima geração; a cadência de uma a cada três é dele. Dez questões entraram
   na fila nas posições 144 a 180, com imagens do Open-i (PMC) **apenas** em licença `by` — NC não serve porque a

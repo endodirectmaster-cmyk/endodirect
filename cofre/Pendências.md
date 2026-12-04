@@ -1,9 +1,55 @@
 ---
 tags: [cofre, pendencias]
-atualizado: 2026-11-30
+atualizado: 2026-12-04
 ---
 
 # Pendências
+
+## 🔤 PENTE: O QUE FICOU PARA O PROFESSOR DECIDIR (04/12/2026 — ESPERA O PROFESSOR)
+
+A limpeza das palavras vetadas ([[Decisões]] 2026-12-04) gravou 362 trocas. Três grupos não gravei, porque mudam o
+que o aluno lê como gabarito ou apagam conteúdo:
+
+1. **Sete glosas de sigla de figura.** Frases que existem só para dizer que o "FT4" **dentro da imagem** quer dizer
+   T4 livre. Trocar deixa "T4 livre (T4 livre)"; cortar tira do leitor a única linha que explica o rótulo da figura.
+   - Mural, `pubmed:42835826`: "A Tabela 2 identifica, na legenda, as siglas de imagem (FT3, T3 livre; FT4, T4 livre)."
+   - Mural, discussão do ETJ (journalrss): "…coma mixedematoso. FT4, T4 livre; IV, intravenoso."
+   - Resumos, item 77 (Tireoide / Avaliação da Função e Imagem): "T4 e **T4 livre (FT4)** também caem".
+   - Resumos, item 78 (Hipotireoidismo): "Diagnóstico do hipotireoidismo pelo TSH e **T4 livre (FT4)**:".
+   - Resumos, item 86 (Tireoide e Gestação): "**FT3/FT4: T3 e T4 livres**" e "o **T4 livre (FT4)** sobe um pouco".
+   Caminho possível: escrever "T4 livre, rotulado FT4 na figura", ou trocar a arte.
+2. **Uma alternativa de prova, que é o gabarito.** `ENDODIRECT-1890`, alternativa A: "indicada justamente na doença
+   mal controlada" → "indicada na doença mal controlada". Corte só enfático; a afirmação clínica não muda.
+3. **Duas trocas que acrescentam palavra que o original não tinha.** O texto diz "T4/fT4"; a troca pura daria
+   "T4/T4 livre", ambíguo. A saída seria "T4 total/T4 livre", mas "total" é palavra nova. São o flashcard
+   `fc-ped-hipocong-1` (verso) e o mapa `mm-ped-hipocong-2021`.
+
+Fora disso, uma observação de layout: o mapa `mm-ped-graves-2022` passou a ter um rótulo de 95 caracteres
+("Dosar T4 livre, T3 livre e TSH; o T3 livre é o marcador mais sensível de hipertireoidismo franco"). Se estourar
+o desenho, a segunda metade pode sair.
+
+## ❓ TEEM2021-075: o OCR da prova engoliu a pergunta e uma alternativa (04/12/2026 — ESPERA O PROFESSOR)
+
+Questão de Endocrinologia Pediátrica (`provas[1552]`, code `TEEM2021-075`, gabarito C, ativa e gratuita). A
+importação por OCR da prova de 2021 quebrou em dois lugares:
+
+1. **A frase de fecho do enunciado ficou presa na alternativa A**, junto com o ruído do gráfico de crescimento:
+   `"3rd sB+ 145 1405) sá 135 130 125/50] … Age (years) Caso necessário, utilize o gráfico acima e escolha a conduta
+   CORRETA neste momento:"`. O `stem` termina em *"A curva de crescimento da paciente está na figura abaixo."* — sem
+   a pergunta. O ruído é redundante: o gráfico está em `/figuras/teem2021-q75.png` (268 KB, no ar).
+2. **A alternativa D guarda duas alternativas numa só:** `"Avaliar a função hipofisária completa e conduzir o
+   tratamento conforme os achados. D) Pela idade cronológica, iniciar estrogênio por 6 meses e a seguir, adicionar
+   progesterona."` O comentário discute B, C e D e chama de D a primeira metade ("a avaliação restrita à função
+   hipofisária não contempla a causa gonadal sugerida pelo FSH"), o que deixa a segunda metade órfã.
+
+**O que eu faria (e não fiz):** levar `"Caso necessário, utilize o gráfico acima e escolha a conduta CORRETA neste
+momento:"` para o fim do `stem`, separar a alternativa órfã e pôr o texto certo em A.
+
+**O que só o professor decide:** se a alternativa A da prova original é mesmo *"Pela idade cronológica, iniciar
+estrogênio por 6 meses e a seguir, adicionar progesterona."* Nem o OCR nem o comentário guardam a A, e isto é prova
+oficial — reconstruir alternativa por dedução seria inventar. Com o "pode" dele e a confirmação da A, a gravação
+sai com backup, guarda por md5 do enunciado e das alternativas atuais, e conferência de que o resto do payload
+ficou idêntico.
 
 ## 💤 ADORMECIDA — Trilha das 68 aulas do EndoTEEM (01/12/2026, "não para agora")
 
