@@ -10224,6 +10224,11 @@ function breakingAutoPush(p){
     .then(function(){breakingEmVoo=false;});
 }
 function persistIgPending(){try{lsSet('ig_pending',igPending);}catch(e){}queueRemoteStateSave();}
+// Pedidos de lote da Questão do Dia (04/12/2026). O botão do painel registra aqui;
+// o Claude Code escreve as questões na tarefa agendada e devolve em `questoes`,
+// com `status` 'pronto'. Nada disto chama a API cobrada.
+var qotdPedidos=lsGet('qotd_pedidos')||[];
+function persistQotdPedidos(){try{lsSet('qotd_pedidos',qotdPedidos);}catch(e){}queueRemoteStateSave();}
 // Alerta (1x por login) quando o professor entra e tem questões pendentes de revisão.
 var pendAlertShown=false;
 function maybePendAlert(){
@@ -10276,6 +10281,7 @@ var GLOBAL_MERGE_KEYS={
   adm_estudantes:function(it){return (it.email||it.cpf||it.nome||'');},
   ig_stories:function(it){return it.id||((it.stem||'')+'|'+(it.answer||''));},
   ig_pending:function(it){return it.id||((it.stem||'')+'|'+(it.answer||''));},
+  qotd_pedidos:function(it){return it.id||'';},
   avisos_alunos:function(it){return it.id||((it.titulo||'')+'|'+(it.at||''));}
 };
 
@@ -10285,7 +10291,7 @@ var GLOBAL_MERGE_KEYS={
 // olhava a aba Resumos, sem como saber que o conflito era de duas QUESTÕES noutra aba.
 // Agora cada conflito carrega a coleção, e o rótulo nomeia a ABA e um trecho que
 // identifica o item.
-var MERGE_ABAS={provas:'Provas & Questões',diretrizes:'Diretrizes/Resumos',diretrizes_temas:'Temas de Diretrizes',adm_cursos:'Cursos',podcasts:'Podcasts',mm_shared:'Mapas Mentais',fc_shared:'Flashcards',curso_mods_extra:'Módulos de curso',adm_estudantes:'Estudantes',ig_stories:'Stories',ig_pending:'Stories (pendentes)',avisos_alunos:'Avisos aos alunos'};
+var MERGE_ABAS={provas:'Provas & Questões',diretrizes:'Diretrizes/Resumos',diretrizes_temas:'Temas de Diretrizes',adm_cursos:'Cursos',podcasts:'Podcasts',mm_shared:'Mapas Mentais',fc_shared:'Flashcards',curso_mods_extra:'Módulos de curso',adm_estudantes:'Estudantes',ig_stories:'Stories',ig_pending:'Stories (pendentes)',qotd_pedidos:'Questão do Dia (pedidos de lote)',avisos_alunos:'Avisos aos alunos'};
 var MERGE_ROTULOS={
   provas:function(pr){return pr[0]||'';},            // o enunciado, não a alternativa
   ig_stories:function(pr){return pr[0]||'';},
@@ -10300,6 +10306,7 @@ var MERGE_ITEM_ROTULO={
   provas:function(it){return it.stem||'';},
   ig_stories:function(it){return it.stem||'';},
   ig_pending:function(it){return it.stem||'';},
+  qotd_pedidos:function(it){return 'lote de '+(it.n||'?')+' questões'+(it.sub?(' — '+it.sub):'');},
   diretrizes:function(it){return it.tema||it.titulo||'';},
   diretrizes_temas:function(it){return it.tema||'';},
   podcasts:function(it){return it.title||'';},
@@ -10489,7 +10496,7 @@ function globalStatePayload(){
   // professor grava apenas os avisos manuais em adm_avisos. A leitura
   // (member_content/public_content) mescla os dois.
   // Mescla as chaves geridas pelo servidor (newsletter_*) para NÃO apagá-las no save.
-  return Object.assign({},globalServerKeys,{provas:provasDB,adm_avisos:admAvisos.filter(function(a){return !isRadarAuto(a);}),radar_avisos:radarAvisos,radar_hidden:radarHidden,adm_questoes:admQuestoes,podcasts:podcasts,adm_cursos:admCursos,curso_mods_extra:admCursoModsExtra,adm_estudantes:admEstudantes,mm_shared:sharedMM,fc_shared:fcShared,diretrizes:diretrizes,diretrizes_temas:dirTemasExtra,ig_stories:igStories,ig_pending:igPending,aovivo:aoVivoAgendada,avisos_alunos:avisosAlunos});
+  return Object.assign({},globalServerKeys,{provas:provasDB,adm_avisos:admAvisos.filter(function(a){return !isRadarAuto(a);}),radar_avisos:radarAvisos,radar_hidden:radarHidden,adm_questoes:admQuestoes,podcasts:podcasts,adm_cursos:admCursos,curso_mods_extra:admCursoModsExtra,adm_estudantes:admEstudantes,mm_shared:sharedMM,fc_shared:fcShared,diretrizes:diretrizes,diretrizes_temas:dirTemasExtra,ig_stories:igStories,ig_pending:igPending,qotd_pedidos:qotdPedidos,aovivo:aoVivoAgendada,avisos_alunos:avisosAlunos});
 }
 function currentStatePayload(){
   return Object.assign({},userStatePayload(),globalStatePayload());
@@ -10576,6 +10583,10 @@ function applyStatePayload(payload,personalOnly){
       try{igArtesAgenda(8000);}catch(e){}}
     if(payload.aovivo!==undefined)aoVivoAgendada=(payload.aovivo&&typeof payload.aovivo==='object')?payload.aovivo:null;
   if(Array.isArray(payload.ig_pending)){igPending=payload.ig_pending;try{lsSet('ig_pending',igPending);}catch(e){}try{updateAdmPendBadge();}catch(e){}try{maybePendAlert();}catch(e){}}
+  // Pedidos de lote: o Claude Code grava as questões pelo banco, então o painel
+  // precisa redesenhar a aba quando o payload chega — senão o professor fica
+  // olhando 'pedido registrado' com o lote já pronto no servidor.
+  if(Array.isArray(payload.qotd_pedidos)){qotdPedidos=payload.qotd_pedidos;try{lsSet('qotd_pedidos',qotdPedidos);}catch(e){}try{if(document.getElementById('ig-lote-results'))renderIgLote();}catch(e){}}
     // Preserva chaves geridas pelo servidor (newsletter + lembrete IG) p/ o save do admin não apagá-las.
     ['newsletter_extra','newsletter_unsub','newsletter_sent','newsletter','newsletter_recent','newsletter_qotd_id','ig_notice_sent','qotd_autopost_date','trial_emails','ig_story_auto'].forEach(function(k){if(payload[k]!==undefined)globalServerKeys[k]=payload[k];});
   }
@@ -26767,14 +26778,14 @@ function admStoriesHTML(){
    +'<div class="ig-abas"><div class="adm-seg" role="tablist">'+aba('fila','Fila',q.length)+aba('postados','Postadas',nPosted)+'</div>'
    +'<span class="adm-mini">A ordem é a de publicação: uma por dia, às 18h. Segure a alça ⠿ e arraste para mudar a ordem.</span></div>'
    +'<div id="stview-lote" style="'+vs('lote')+'">'
-   +'<div class="card" style="margin-bottom:1rem"><div class="card-head"><span class="card-title">🤖 Gerar em lote</span></div>'
-   +'<div style="font-size:.74rem;color:var(--t2);margin-bottom:.6rem">Gera várias questões de uma vez (modelo Opus). Revise cada uma e <b>edite</b>, <b>aprove</b> ou <b>descarte</b> — ou aprove todas. Em <b>Casos e diretas</b>, cerca de 1 em cada 3 sai direta, sem caso clínico, e 2 em cada 3 casos pedem figura (exame de imagem ou foto do sinal clínico), que entra quando o PubMed Central tem uma que combine com o enunciado.</div>'
+   +'<div class="card" style="margin-bottom:1rem"><div class="card-head"><span class="card-title">🤖 Pedir lote de questões</span></div>'
+   +'<div style="font-size:.74rem;color:var(--t2);margin-bottom:.6rem">Pede um lote de questões ao <b>Claude Code</b>, que as escreve com redator e revisor independente e as devolve nesta mesma tela para o senhor <b>editar</b>, <b>aprovar</b> ou <b>descartar</b>. O pedido fica registrado e é atendido na rodada seguinte — não é instantâneo. Em <b>Casos e diretas</b>, cerca de 1 em cada 3 sai direta, sem caso clínico, e 2 em cada 3 casos pedem figura (exame de imagem ou foto do sinal clínico), que entra quando o PubMed Central tem uma que combine com o enunciado.</div>'
    +'<div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:flex-end;margin-bottom:.7rem">'
    +'<label style="width:110px">'+igLbl('Quantidade')+'<select id="ig-lote-qty"><option>1</option><option>3</option><option selected>5</option><option>7</option><option>10</option></select></label>'
    +'<label style="width:170px">'+igLbl('Formato')+'<select id="ig-lote-formato"><option value="misto" selected>Casos e diretas</option><option value="caso">Só casos clínicos</option><option value="direta">Só diretas</option></select></label>'
    +'<label style="flex:1;min-width:160px">'+igLbl('Subespecialidade')+'<select id="ig-lote-sub">'+loteSubs+'</select></label>'
    +'<label style="flex:1;min-width:150px">'+igLbl('Tema (opcional)')+'<select id="ig-lote-tema"><option value="">Todos os temas</option></select></label>'
-   +'<button class="btn btn-primary btn-sm" id="ig-lote-gen">🤖 Gerar lote</button>'
+   +'<button class="btn btn-primary btn-sm" id="ig-lote-gen">🤖 Pedir lote ao Claude Code</button>'
    +'<span id="ig-lote-status" style="font-size:.72rem;color:var(--t3)"></span></div>'
    +'<div id="ig-lote-results"></div></div>'
    +'<div class="card" style="margin-bottom:1rem"><div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;justify-content:space-between">'
@@ -27237,13 +27248,13 @@ function igPlanoLote(n,formato){
   return fm.map(function(f){return {formato:f,imagem:(f==='caso'&&(c++)<nImg)};});
 }
 function igLoteToQueue(it){igStories.push(Object.assign({id:'ig-'+Date.now()+'-'+Math.round(Math.random()*1e6),sub:it.sub,teem:it.teem||'',stem:it.stem,options:it.options,answer:it.answer,explanation:it.explanation,img:it.img||'',imgRef:it.imgRef||''},igExpCampos(it),{status:'queued',createdAt:Date.now()}));}
-function igLoteApprove(i){var it=igLoteDraft[i];if(!it)return;igLoteToQueue(it);igLoteDraft.splice(i,1);persistIgStories();notify('Aprovada e adicionada à fila.','ok');renderAdmSec('stories');}
-function igLoteApproveAll(){if(!igLoteDraft.length)return;var n=igLoteDraft.length;igLoteDraft.forEach(igLoteToQueue);igLoteDraft=[];persistIgStories();notify(n+' questões aprovadas.','ok');renderAdmSec('stories');}
+function igLoteApprove(i){var it=igLoteDraft[i];if(!it)return;igLoteToQueue(it);igLoteConsumir(it);igLoteDraft.splice(i,1);persistIgStories();notify('Aprovada e adicionada à fila.','ok');renderAdmSec('stories');}
+function igLoteApproveAll(){if(!igLoteDraft.length)return;var n=igLoteDraft.length;igLoteDraft.forEach(function(it){igLoteToQueue(it);igLoteConsumir(it);});igLoteDraft=[];persistIgStories();notify(n+' questões aprovadas.','ok');renderAdmSec('stories');}
 // DISTRIBUIR: envia a questão para a aba Pendências do professor responsável (pela
 // subespecialidade). Vive no estado global; o professor aprova/edita lá.
 function igMakePending(it){return Object.assign({id:'igp-'+Date.now()+'-'+Math.round(Math.random()*1e6),sub:it.sub,teem:it.teem||'',stem:it.stem,options:it.options,answer:it.answer,explanation:it.explanation||'',img:it.img||'',imgRef:it.imgRef||''},igExpCampos(it),{status:'pending',distributedBy:admEmail(),distributedAt:Date.now()});}
-function igDistribute(i){var it=igLoteDraft[i];if(!it)return;igPending.push(igMakePending(it));igLoteDraft.splice(i,1);persistIgPending();var c=qotdCuratorForSub(it.sub);notify('Distribuída para '+(c?c.nome:'Pendências')+' ('+esc(it.sub||'')+').','ok');renderAdmSec('stories');}
-function igDistributeAll(){if(!igLoteDraft.length)return;var n=igLoteDraft.length;igLoteDraft.forEach(function(it){igPending.push(igMakePending(it));});igLoteDraft=[];persistIgPending();notify(n+' questões distribuídas.','ok');renderAdmSec('stories');}
+function igDistribute(i){var it=igLoteDraft[i];if(!it)return;igPending.push(igMakePending(it));igLoteConsumir(it);igLoteDraft.splice(i,1);persistIgPending();var c=qotdCuratorForSub(it.sub);notify('Distribuída para '+(c?c.nome:'Pendências')+' ('+esc(it.sub||'')+').','ok');renderAdmSec('stories');}
+function igDistributeAll(){if(!igLoteDraft.length)return;var n=igLoteDraft.length;igLoteDraft.forEach(function(it){igPending.push(igMakePending(it));igLoteConsumir(it);});igLoteDraft=[];persistIgPending();notify(n+' questões distribuídas.','ok');renderAdmSec('stories');}
 // Reordena a fila (ordem = ordem de publicação; topo = próxima). dir: -1 sobe, +1 desce.
 // Aplica a nova ordem da FILA sem mexer nas POSTADAS.
 // ⚠️ `igStories` guarda postadas e não postadas no MESMO array; a fila mostra só as
@@ -27323,11 +27334,59 @@ function bindIgFilaDrag(root){
   });
 }
 function igMoveQueued(idx,dir){if(idx<0||idx>=igStories.length)return;var j=idx+dir;while(j>=0&&j<igStories.length&&igStories[j]&&igStories[j].status==='posted')j+=dir;if(j<0||j>=igStories.length)return;var t=igStories[idx];igStories[idx]=igStories[j];igStories[j]=t;persistIgStories();renderAdmSec('stories');}
-function igLoteEdit(i){var it=igLoteDraft[i];if(!it)return;igEditId=null;stShowView('manual');igFillForm(it);igLoteDraft.splice(i,1);renderIgLote();try{document.getElementById('ig-stem').scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}notify('Carregada no formulário — edite e clique em "Aprovar p/ a fila".','ok');}
+function igLoteEdit(i){var it=igLoteDraft[i];if(!it)return;igEditId=null;stShowView('manual');igFillForm(it);igLoteConsumir(it);igLoteDraft.splice(i,1);renderIgLote();try{document.getElementById('ig-stem').scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}notify('Carregada no formulário — edite e clique em "Aprovar p/ a fila".','ok');}
+// ── Pedidos de lote ao Claude Code (04/12/2026) ─────────────────────────────
+// Traz para a tela de revisão as questões dos pedidos já atendidos. Cada questão
+// carrega `_pid` (o pedido) e `_qid` (ela mesma), para sair do pedido quando o
+// professor a aprovar, distribuir ou descartar.
+function igLoteCarregarProntos(){
+  var mudou=false;
+  (qotdPedidos||[]).forEach(function(pd){
+    if(!pd||pd.status!=='pronto'||!Array.isArray(pd.questoes))return;
+    pd.questoes.forEach(function(q){
+      if(!q||!q.stem||!q._qid)return;
+      if(igLoteDraft.some(function(x){return x._qid===q._qid;}))return;
+      igLoteDraft.push(Object.assign({},q,{_pid:pd.id}));mudou=true;
+    });
+  });
+  return mudou;
+}
+// O pedido só vira 'feito' quando a ÚLTIMA questão sai da tela. Fechar a página no
+// meio da revisão não pode perder o que o Claude Code escreveu.
+function igLoteConsumir(it){
+  if(!it||!it._pid)return;
+  var pd=(qotdPedidos||[]).filter(function(x){return x.id===it._pid;})[0];if(!pd)return;
+  pd.questoes=(pd.questoes||[]).filter(function(q){return q._qid!==it._qid;});
+  if(!pd.questoes.length){pd.status='feito';pd.feitoEm=Date.now();}
+  persistQotdPedidos();
+}
+function qotdPedidoCancelar(id){
+  var pd=(qotdPedidos||[]).filter(function(x){return x.id===id;})[0];if(!pd)return;
+  pd.status='cancelado';pd.canceladoEm=Date.now();persistQotdPedidos();
+  notify('Pedido cancelado.','ok');renderIgLote();
+}
+function qotdPedidosHTML(){
+  var abertos=(qotdPedidos||[]).filter(function(pd){return pd&&(pd.status==='pendente'||pd.status==='pronto');});
+  if(!abertos.length)return '';
+  return '<div style="margin:.1rem 0 .7rem">'+abertos.map(function(pd){
+    var quando=pd.em?new Date(pd.em).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+    var alvo=(pd.sub||'todas as subespecialidades')+(pd.tema?(' · '+pd.tema):'');
+    var fmt=pd.formato==='caso'?'só casos':pd.formato==='direta'?'só diretas':'casos e diretas';
+    if(pd.status==='pronto')
+      return '<div style="border:1px solid rgba(22,163,74,.4);background:rgba(22,163,74,.08);border-radius:10px;padding:.5rem .7rem;margin-bottom:.4rem;font-size:.74rem;color:var(--t2)">'
+        +'✅ <b>Lote pronto</b> — '+esc(String(pd.n||''))+' questões · '+esc(alvo)+' · '+esc(fmt)+'. Revise abaixo.</div>';
+    return '<div style="border:1px solid var(--bd);border-radius:10px;padding:.5rem .7rem;margin-bottom:.4rem;display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;justify-content:space-between">'
+      +'<div style="font-size:.74rem;color:var(--t2)">⏳ <b>Pedido registrado</b> ('+esc(quando)+') — '+esc(String(pd.n||''))+' questões · '+esc(alvo)+' · '+esc(fmt)+'.<br><span style="color:var(--t3)">O Claude Code escreve e devolve aqui. Não é instantâneo.</span></div>'
+      +'<button class="btn btn-ghost btn-sm" data-pedcancel="'+esc(pd.id)+'">✕ Cancelar</button></div>';
+  }).join('')+'</div>';
+}
 function renderIgLote(){
   var res=document.getElementById('ig-lote-results');if(!res)return;
-  if(!igLoteDraft.length){res.innerHTML='';return;}
-  res.innerHTML='<div style="font-size:.74rem;color:var(--t2);margin:.2rem 0 .5rem">'+igLoteDraft.length+' gerada(s) — revise e aprove:</div>'+igLoteDraft.map(function(it,i){
+  try{igLoteCarregarProntos();}catch(e){}
+  var _ped=qotdPedidosHTML();
+  function _bindPed(){res.querySelectorAll('[data-pedcancel]').forEach(function(b){b.addEventListener('click',function(){qotdPedidoCancelar(b.dataset.pedcancel);});});}
+  if(!igLoteDraft.length){res.innerHTML=_ped;_bindPed();return;}
+  res.innerHTML=_ped+'<div style="font-size:.74rem;color:var(--t2);margin:.2rem 0 .5rem">'+igLoteDraft.length+' questão(ões) para revisar:</div>'+igLoteDraft.map(function(it,i){
     var _stem=String(it.stem||'');
     var _prev=esc(_stem.slice(0,220))+(_stem.length>220?'…':'');
     var _fig=it.img?'<div style="margin-top:.4rem"><img src="'+esc(it.img)+'" alt="Figura do caso" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'" style="max-width:100%;max-height:200px;border-radius:6px;border:1px solid var(--bd)">'+(it.imgRef?'<div style="font-size:.66rem;color:var(--t3);font-style:italic;line-height:1.4;margin-top:.25rem">'+esc(igShortRef(it.imgRef))+'</div>':'')+'</div>':'';
@@ -27356,10 +27415,11 @@ function renderIgLote(){
       +'</div>'
       +'</div>';
   }).join('')+(igLoteDraft.length>1?'<div style="display:flex;gap:.4rem;flex-wrap:wrap"><button class="btn btn-primary btn-sm" id="ig-lote-distall">📤 Distribuir todas ('+igLoteDraft.length+')</button><button class="btn btn-outline btn-sm" id="ig-lote-okall">✓ Aprovar todas</button></div>':'');
+  _bindPed();
   res.querySelectorAll('[data-iglote-dist]').forEach(function(b){b.addEventListener('click',function(){igDistribute(parseInt(b.dataset.igloteDist,10));});});
   res.querySelectorAll('[data-iglote-ok]').forEach(function(b){b.addEventListener('click',function(){igLoteApprove(parseInt(b.dataset.igloteOk,10));});});
   res.querySelectorAll('[data-iglote-edit]').forEach(function(b){b.addEventListener('click',function(){igLoteEdit(parseInt(b.dataset.igloteEdit,10));});});
-  res.querySelectorAll('[data-iglote-del]').forEach(function(b){b.addEventListener('click',function(){igLoteDraft.splice(parseInt(b.dataset.igloteDel,10),1);renderIgLote();});});
+  res.querySelectorAll('[data-iglote-del]').forEach(function(b){b.addEventListener('click',function(){var _i=parseInt(b.dataset.igloteDel,10);igLoteConsumir(igLoteDraft[_i]);igLoteDraft.splice(_i,1);renderIgLote();});});
   res.querySelectorAll('[data-iglote-rmexp]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();var it=igLoteDraft[parseInt(b.dataset.igloteRmexp,10)];if(!it)return;['expImg','expImgRef','expImgTema','expImgOrigem','_expMotivo'].forEach(function(k){delete it[k];});renderIgLote();var f=res.querySelector('[data-iglote-full="'+b.dataset.igloteRmexp+'"]'),p=res.querySelector('[data-iglote-prev="'+b.dataset.igloteRmexp+'"]');if(f&&p){f.style.display='';p.style.display='none';}notify('Imagem do comentário retirada.','ok');});});
   // Clicar na figura AMPLIA (ensureLightbox); não recolhe o cartão.
   try{ensureLightbox();}catch(e){}
@@ -27429,67 +27489,27 @@ function bindAdmStories(){
   });
   var loteGen=document.getElementById('ig-lote-gen');
   if(loteGen)loteGen.addEventListener('click',function(){
+    // 04/12/2026 — pedido do professor: "Deixa essa geração de questões no limite
+    // semanal também. Nada de usar a API." O botão NÃO chama mais `aiRequest`: ele
+    // registra um PEDIDO em `qotd_pedidos`, e o Claude Code escreve as questões (com
+    // redator e revisor independente) numa tarefa agendada, devolvendo-as aqui mesmo,
+    // na tela de revisão de sempre. Ver cofre/Convenções de Trabalho.md.
     var n=parseInt((document.getElementById('ig-lote-qty')||{}).value,10)||5;
     var selSub=(document.getElementById('ig-lote-sub')||{}).value||'__random__';
-    var pool=igShuffle(DIR_SUBS.concat(['Transgeneridade']));
-    var userTopic=(selSub==='__random__')?'':((document.getElementById('ig-lote-tema')||{}).value||'');
-    var st=document.getElementById('ig-lote-status'),res=document.getElementById('ig-lote-results');
-    // Subtemas VARIADOS entre as N questões (evita repetição — pedido do Rodolpho):
-    // se o usuário fixou um tema, usa-o em todas; senão, sorteia subtemas DISTINTOS de
-    // FC_SUBTOPICS por subespecialidade (round-robin embaralhado por sub).
-    var temaBag={},temaIdx={};
-    function pickTema(s){
-      if(userTopic)return userTopic;
-      var list=(typeof FC_SUBTOPICS!=='undefined'&&FC_SUBTOPICS[s])?FC_SUBTOPICS[s]:[];
-      if(!list.length)return '';
-      if(!temaBag[s]){temaBag[s]=igShuffle(list);temaIdx[s]=0;}
-      var t=temaBag[s][temaIdx[s]%temaBag[s].length];temaIdx[s]++;return t;
-    }
-    var subs=[],topics=[];
-    for(var i=0;i<n;i++){var s=(selSub==='__random__')?pool[i%pool.length]:selSub;subs.push(s);topics.push(pickTema(s));}
-    // Dificuldade 60/40 (pedido do Rodolpho): 60% prova de título, 40% muito
-    // avançado. Monta o array na proporção e embaralha (não agrupa os difíceis).
-    var nHard=Math.round(n*0.4),levels=[];
-    for(var li=0;li<n;li++)levels.push(li<nHard?'muito_avancado':'titulo');
-    levels=igShuffle(levels);
-    // Formato (caso clínico ou direta) e imagem de cada questão — ver igPlanoLote.
-    var plano=igPlanoLote(n,(document.getElementById('ig-lote-formato')||{}).value||'misto');
-    // EIXO da pergunta, distinto entre as questões. Mesmo tema com eixos diferentes
-    // vira questão diferente de verdade — no lote que o professor devolveu, as três
-    // perguntavam "qual a melhor conduta?" sobre a MESMA vinheta. A direta tem eixos
-    // próprios: os de IG_EIXOS pressupõem um paciente.
-    var eixos=[],bagE=igShuffle(IG_EIXOS.slice()),bagD=igShuffle(IG_EIXOS_DIRETA.slice()),nE=0,nD=0;
-    for(var xi=0;xi<n;xi++)eixos.push(plano[xi].formato==='direta'?bagD[(nD++)%bagD.length]:bagE[(nE++)%bagE.length]);
-    loteGen.disabled=true;loteGen.innerHTML=ldHTML('Gerando '+n+'…');if(st)st.textContent='';if(res)res.innerHTML='';
-    var done=0;
-    // `produzidas` acumula, POR SUBESPECIALIDADE, o que o lote já gerou — e é lido no
-    // momento da chamada, não na montagem. Com 3 em paralelo, as três primeiras não se
-    // veem, mas as seguintes já evitam o que saiu; o que escapar disso ainda passa pela
-    // conferência de semelhança em igGenOneUnica.
-    var produzidas={};
-    igPool(subs.map(function(s,idx){
-      var lvl=levels[idx]||'titulo';
-      return function(){
-        if(!produzidas[s])produzidas[s]=[];
-        return igGenOneUnica(s,topics[idx],lvl,eixos[idx],igStemsExistentes(s),produzidas[s],plano[idx]).then(function(r){
-          if(r&&r.stem)produzidas[s].push(r.stem);
-          // Figura do comentário só com a questão PRONTA: a 2ª tentativa de
-          // igGenOneUnica troca o comentário, e a figura tem de casar com o que fica.
-          return (r&&r.stem)?igAttachExpImage(r):r;
-        }).then(function(r){
-          done++;if(st)st.textContent='Gerando… '+done+'/'+n;
-          return r;
-        });
-      };
-    }),3)
-    .then(function(items){
-      igLoteDraft=(items||[]).filter(function(x){return x&&x.stem;});
-      if(!igLoteDraft.length){if(res)res.innerHTML='<div style="color:var(--red);font-size:.78rem">❌ A IA não retornou questões. Tente de novo.</div>';return;}
-      var nRep=igLoteDraft.filter(function(x){return x.repetida;}).length;
-      if(st)st.textContent='✓ '+igLoteDraft.length+' gerada(s).'+(nRep?(' ⚠️ '+nRep+' ainda parecida(s) com questão existente — marcada(s) abaixo.'):'');
-      renderIgLote();return;
-    }).catch(function(e){if(res)res.innerHTML='<div style="color:var(--red);font-size:.78rem">❌ '+esc((e&&e.message)||e)+'</div>';})
-    .then(function(){loteGen.disabled=false;loteGen.innerHTML='🤖 Gerar lote';});
+    var pedido={
+      id:'ped-'+Date.now()+'-'+Math.round(Math.random()*1e6),
+      em:Date.now(),
+      por:(currentUser&&(currentUser.nome||currentUser.email))||'',
+      n:n,
+      formato:(document.getElementById('ig-lote-formato')||{}).value||'misto',
+      sub:(selSub==='__random__')?'':selSub,
+      tema:(selSub==='__random__')?'':((document.getElementById('ig-lote-tema')||{}).value||''),
+      status:'pendente',
+      questoes:[]
+    };
+    qotdPedidos.push(pedido);persistQotdPedidos();
+    notify('Pedido registrado. O Claude Code escreve as questões e elas aparecem aqui para revisão.','ok');
+    renderIgLote();
   });
   var prev=document.getElementById('ig-preview');
   if(prev)prev.addEventListener('click',function(){

@@ -124,8 +124,15 @@ Promise.all([
      'o pedido da direta não pode trazer o nível que proíbe questão direta');
 
   // ── 6) Ligações no index.html ──────────────────────────────────────────────────
-  ok(/igPlanoLote\(n,\(document\.getElementById\('ig-lote-formato'\)\|\|\{\}\)\.value\|\|'misto'\)/.test(html),
-     'o botão do lote tem de montar o plano pelo seletor de formato');
+  // 04/12/2026: o botão não gera mais pela API — registra um pedido, e quem monta o
+  // plano (igPlanoLote) é o Claude Code, na skill `questao-do-dia-lote`. O que o
+  // index.html ainda tem de garantir é que o FORMATO escolhido viaje no pedido.
+  ok(/formato:\(document\.getElementById\('ig-lote-formato'\)\|\|\{\}\)\.value\|\|'misto'/.test(html),
+     'o pedido de lote tem de levar o formato escolhido no seletor');
+  ok(/qotdPedidos\.push\(pedido\);persistQotdPedidos\(\);/.test(html),
+     'o botão do lote tem de registrar o pedido e persistir');
+  ok(!/aiRequest\(/.test((html.match(/var loteGen=document\.getElementById\('ig-lote-gen'\);[\s\S]*?\n  \}\);/) || [''])[0]),
+     'o botão do lote não pode mais chamar a API (aiRequest)');
   ok(/<select id="ig-lote-formato"><option value="misto" selected>Casos e diretas<\/option><option value="caso">Só casos clínicos<\/option><option value="direta">Só diretas<\/option><\/select>/.test(html),
      'o seletor de formato tem de existir no lote, com "Casos e diretas" como padrão');
   ok(/var sys=igSysQuestao\(sub,'',\{formato:'caso'\}\);/.test(html),

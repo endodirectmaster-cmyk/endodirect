@@ -106,8 +106,12 @@ ok(sb.igBlocoEixo('o DIAGNÓSTICO mais provável').indexOf('DIAGNÓSTICO') >= 0,
 ok(sb.igBlocoEixo('') === '', 'sem eixo, nada é acrescentado');
 
 // ── Ligações no index.html (o que faz a correção valer no produto) ──────────────
-ok(/igGenOneUnica\(s,topics\[idx\],lvl,eixos\[idx\],igStemsExistentes\(s\),produzidas\[s\],plano\[idx\]\)/.test(html),
-   'o lote tem de gerar por igGenOneUnica, passando eixo, o que já existe, o que o lote já produziu e o plano (formato e imagem)');
+// 04/12/2026: a geração saiu do navegador. igGenOneUnica continua aqui como ESPECIFICAÇÃO
+// (exercitada pelos testes de caixa acima) e é ela que a skill `questao-do-dia-lote`
+// reproduz; o que o index.html ainda tem de fazer é marcar, na revisão, a que saiu
+// parecida — a marca vem pronta do Claude Code, no campo `repetida`.
+ok(/function igGenOneUnica\(sub,topic,level,eixo,existentes,produzidas,opts\)/.test(html),
+   'igGenOneUnica tem de continuar no arquivo: é a especificação que o Claude Code segue');
 ok(/var IG_EIXOS=\[/.test(html) && (html.match(/var IG_EIXOS=\[[\s\S]*?\]/) || [''])[0].split("',").length >= 5,
    'precisa de uma lista de eixos de pergunta com pelo menos 5 opções');
 ok(/it\.repetida\?/.test(html),

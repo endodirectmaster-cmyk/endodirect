@@ -240,7 +240,12 @@ casos.reduce((p, c) => p.then(c), Promise.resolve()).then(() => {
   ok(tirada.stem && !tirada.expImg, 'o revisor marcou "remover imagem do comentário" e ela foi publicada assim mesmo');
 
   // ── 6. onde a figura é pedida ───────────────────────────────────────────────
-  ok(/igGenOneUnica\([^;]*\)\.then\(function\(r\)\{[\s\S]{0,400}?igAttachExpImage\(r\)/.test(html), 'o lote não pede a figura do comentário depois de a questão ficar pronta');
+  // 04/12/2026: o lote não gera mais no navegador (o Claude Code escreve e entrega
+  // as questões já com a figura do comentário). O que o index.html tem de garantir é
+  // que a tela de revisão DESENHE essa figura e deixe o professor tirá-la.
+  ok(/qExpFigHTML\(it\)\?\('<div style="margin-top:\.35rem;max-width:520px">'\+qExpFigHTML\(it\)/.test(html),
+     'a revisão do lote tem de desenhar a figura do comentário da questão entregue');
+  ok(/data-iglote-rmexp="'\+i\+'"/.test(html), 'a revisão do lote tem de deixar tirar a imagem do comentário');
   ok(/igAttachExamImage\(q,d\)\.then\(function\(qq\)\{[\s\S]{0,200}?igAttachExpImage\(qq\)/.test(html), 'o "Gerar 1 com IA" não pede a figura do comentário');
   ok(/uploadAdminAsset\(f,'qotd'\)/.test(html), 'a imagem nova do professor não vai para o armazenamento (em base64 iria na Questão do Dia de cada aluno)');
   ok(/t\.classList\.contains\('qp-zoom'\)/.test(html), 'o ampliador não conhece a classe qp-zoom');
