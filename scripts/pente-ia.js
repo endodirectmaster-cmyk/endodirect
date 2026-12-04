@@ -40,7 +40,10 @@ const PADROES = [
   // ── 2. título retórico ──────────────────────────────────────────────────────
   ['título "o que X e o que não X"', /o que .{0,40}?\be o que não\b/giu],
   ['título "o que a evidência mostra"', /o que a (evidência|literatura|ciência) (mostra|diz|ensina)/giu],
-  ['título "o que isto muda"', /o que (isto|isso) (muda|significa|quer dizer)/giu],
+  // ⚠️🐛 "## O que isto muda na prática" é o CABEÇALHO FIXO de toda discussão do Mural
+  // (gabarito de lib/discussao.js): 415 das 416 ocorrências na varredura de 04/12 eram
+  // ele. O padrão passa a ignorar exatamente esse heading e a acusar o resto.
+  ['título "o que isto muda"', /(?<!## )o que (isto|isso) (muda|significa|quer dizer)(?! na prática)/giu],
   ['título com "afinal"', /\bafinal\b[^.]{0,40}\?/giu],
   ['"a leitura correta/certa"', /a leitura (correta|certa)\b/giu],
   ['"o ponto é/central/chave"', /\bo ponto (é|central|chave)\b/giu],
@@ -71,19 +74,31 @@ const PADROES = [
   // ── 3. enchimento ───────────────────────────────────────────────────────────
   ['"vale lembrar/notar/registrar/a pena"', /vale (lembrar|notar|registrar|ressaltar|destacar|a pena)\b/giu],
   ['"é importante notar/ressaltar/destacar"', /é important[e]\s+(notar|ressaltar|destacar|lembrar|mencionar)\b/giu],
-  ['"em última análise" / "em suma" / "em resumo"', /\b(em última análise|em suma|em resumo|no fim das contas)\b/giu],
+  ['"em última análise" / "em suma" / "em resumo"', /\b(em última análise|em suma|no fim das contas)\b|\bem resumo\b(?!\s+de congresso)/giu],
   ['"desempenha um papel"', /desempenh\w+\s+um\s+papel\b/giu],
   ['"papel crucial/fundamental/central"', /papel\s+(crucial|fundamental|central|chave|vital)\b/giu],
   // "robusto" saiu da lista: na base é quase sempre estatística ("dados robustos",
   // "ensaio robusto", "associação robusta"), não superlativo de efeito.
   ['superlativo vago (crucial, poderoso, transformador)', /\b(crucial|cruciais|poderos[oa]s?|transformador\w*|revolucionár\w+|inestimável|incontornável)\b/giu],
-  ['metáfora de IA (panorama, cenário, jornada, mergulho, navegar)', /\b(panorama|jornada|mergulh(?!ante)\w+|navegar por|cenário atual|nova era|divisor de águas|a balança pende|peça[- ]chave|pedra angular|fio condutor)\b/giu],
+  ['metáfora de IA (panorama, cenário, jornada, mergulho, navegar)', /\b(panorama|mergulh(?!ante)\w+|navegar por|cenário atual|nova era|divisor de águas|a balança pende|peça[- ]chave|pedra angular|fio condutor)\b|\bjornada\b(?!\s+(de trabalho|do paciente|de cuidado|assistencial))/giu],
   // "mergulhante" (bócio) é anatomia, não metáfora — por isso o mergulh\w+ acima
   // exclui a forma, e não o contrário.
   ['"insight" / "aprofundar-se" / "desvendar"', /\b(insight\w*|aprofundar-se|desvenda\w+|descortina\w+)\b/giu],
   ['"não por acaso" / "não é coincidência"', /\b(não por acaso|não é coincidência)\b/giu],
   ['"o que realmente importa"', /o que (realmente |de fato )?importa\b/giu],
   ['abertura "Num mundo/cenário em que"', /\bnu(m|ma) (mundo|cenário|contexto|época)\b/giu],
+  // ── 4. palavras vetadas pelo professor ──────────────────────────────────────
+  // Estavam só no validador do Mural (lib/mural-artigo.js, RE_VETADAS) e por isso
+  // nenhuma varredura pegava o que já estava gravado: o capítulo do FIT carregava
+  // "justamente" havia meses (04/12/2026). O pente passa a cobri-las no acervo todo.
+  ['palavra vetada: desmame/desmamar', /desmam\w*/giu],
+  ['palavra vetada: freio', /\bfreio\w*/giu],
+  ['palavra vetada: justamente', /\bjustamente\b/giu],
+  ['palavra vetada: FT4/FT3 (escreva T4 livre, T3 livre)', /\bFT[34]\b/g],
+  ['palavra vetada: imitar (escreva mimetizar)', /\bimit(a|am|ar|ando|ou|aram)\b/giu],
+  // "diabético(a)"/"obeso(a)" só barra como PESSOA; a doença segue valendo
+  // ("retinopatia diabética", "cetoacidose diabética").
+  ['pessoa chamada de diabético/obeso', /(?<![\p{L}\p{N}_])(pacientes?|pessoas?|indiv[íi]duos?|homens?|mulheres?|crian[çc]as?|adultos?|idosos?|gestantes?|participantes?|jovens?|adolescentes?|os|as|dos|das|nos|nas)\s+(diab[ée]tic|obes)[oa]s?(?![\p{L}\p{N}_])/giu],
 ];
 
 function strings(v, saco) {
