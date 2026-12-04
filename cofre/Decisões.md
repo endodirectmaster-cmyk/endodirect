@@ -1,6 +1,6 @@
 ---
 tags: [cofre, decisoes]
-atualizado: 2026-12-03
+atualizado: 2026-12-04
 ---
 
 # Decisões
@@ -8,6 +8,24 @@ atualizado: 2026-12-03
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **📚 CAPÍTULO DE APOPLEXIA HIPOFISÁRIA ATUALIZADO COM OS ARTIGOS DO DRIVE (2026-12-04).** Pedido dele:
+  *"Depois atualizo o capítulo de resumo de apoplexia hipofisária. Tem uns artigos novos lá na parte do Drive."* e
+  *"Pode prosseguir."* Entraram sete trabalhos: a atualização do manejo (Eur J Endocrinol 2026), o registro
+  prospectivo PASTOR, a coorte espanhola de 301 pacientes, o estudo do escore e do limiar cirúrgico, duas
+  metanálises e a revisão sistemática de fatores de risco não gestacionais. O resumo foi de **9.963 para 22.659
+  caracteres**, com 25 pontos-chave, 14 flashcards e o fluxograma revisto. A incidência passou de **2 a 12% dos
+  adenomas** para **2 a 16% dos tumores hipofisários**, e a figura do capítulo acompanhou (v568).
+  - **Sobre o tamanho:** eu havia recomendado condensar a seção de evidência e projetado 15 a 16 mil caracteres, e
+    ele respondeu *"Acato essa sugestão."* A condensação foi feita (de 46.108 para 40.147 bytes de item), mas a
+    projeção estava errada: o piso intocável do capítulo é de cerca de 12 mil, e chegar a 16 mil exigiria cortar
+    71% das seções clínicas — o que ele não pediu. Publiquei o que ele aprovou, em 22.659, e relatei a diferença.
+  - **Dois erros de sentido corrigidos antes de gravar**, os dois invertiam o dado da coorte espanhola: "um terço
+    dos operados por critérios que o escore não registra" (são **dois terços**: só 31,6% tinham PAS de 4 ou mais) e
+    "PAS acima de 4" onde a série francesa mede o corte em **5** e a espanhola em **4 ou mais**. O redator também
+    havia inventado cinco números apesar da instrução explícita; o revisor independente tirou todos.
+  - **Conferência da gravação:** backup `main-antes-apoplexia-2026-12-04-0a336a`, guarda por md5 do item anterior,
+    347 diretrizes, resto do payload byte-idêntico e as **121 folhas do item conferidas uma a uma** por md5 de
+    caminho/valor — método novo, que pega erro de transcrição em qualquer campo, não só nos grandes.
 - **🖼️ QUESTÃO DO DIA GANHA IMAGEM: UMA A CADA TRÊS DE TEXTO (2026-12-03).** O professor notou que as últimas semanas
   saíram só com texto e pediu imagem na próxima geração; a cadência de uma a cada três é dele. Dez questões entraram
   na fila nas posições 144 a 180, com imagens do Open-i (PMC) **apenas** em licença `by` — NC não serve porque a

@@ -1,9 +1,51 @@
 ---
 tags: [cofre, dados, supabase]
-atualizado: 2026-12-03
+atualizado: 2026-12-04
 ---
 
 # Dados e Supabase
+
+## ✅ CONFERIR GRAVAÇÃO GRANDE FOLHA POR FOLHA (04/12/2026)
+
+Gravar um item do acervo pelo conector obriga a **colar o JSON inteiro** na chamada (o conector não lê arquivo).
+No capítulo de apoplexia foram 39 KB. O md5 do item que o Postgres devolve não serve de conferência, porque não
+há como reproduzir localmente a serialização canônica do `jsonb` (ordem das chaves por tamanho e depois por byte,
+separadores `", "` e `": "`). O md5 por campo de texto resolve os campos grandes, mas deixa `mapa`, `fluxogramas`,
+`pts` e `flashcards` sem cobertura.
+
+**O que cobre tudo:** achatar o item em pares *caminho = valor* e comparar o md5 dos dois lados.
+
+```sql
+with recursive w(caminho, no) as (
+    select ''::text, (select payload->'diretrizes'->100 from endodirect_global_state where id = 'main')
+  union all
+    select w.caminho || '/' || e.k, e.v
+      from w, lateral (
+            select k, v from jsonb_each(w.no) t(k, v) where jsonb_typeof(w.no) = 'object'
+            union all
+            select (t.i - 1)::text, t.v from jsonb_array_elements(w.no) with ordinality t(v, i) where jsonb_typeof(w.no) = 'array'
+           ) e(k, v)
+)
+select count(*) as folhas,
+       md5(string_agg(caminho || '=' || coalesce(no #>> '{}', 'null'), E'\n' order by caminho collate "C")) as md5_folhas
+from w where jsonb_typeof(no) not in ('object', 'array');
+```
+
+Do lado de cá, o mesmo caminhamento em Python (`'/'+chave` para objeto, `'/'+índice` para lista; `true`/`false`
+para booleano, inteiro sem `.0`), ordenado por **bytes** do caminho e juntado com `\n`. No capítulo: **121 folhas,
+md5 igual** nos dois lados.
+
+Dois detalhes que, se escaparem, dão falso alarme:
+- **`order by caminho collate "C"`** é obrigatório. Sem o `collate`, o Postgres ordena pela collation do banco e a
+  ordem não bate com a do Python.
+- Dois ramos recursivos em `union all` referenciando o mesmo CTE o Postgres recusa ("recursive reference … more
+  than once"). Daí o `lateral` com o `union all` **dentro**: o CTE aparece uma vez só no FROM.
+
+Armadilhas de redação da chamada, já pagas:
+- **Use dollar-quoting** (`$capXXXX$ … $capXXXX$`) no literal JSON. Com aspas simples é preciso dobrar apóstrofo, e
+  foi exatamente aí que um lote do Mural errou em 04/12: dobrou o apóstrofo de `Nurses' Health Study` e a página
+  gravou diferente do arquivo.
+- O conector **recusa a palavra DELETE** em qualquer lugar do SQL, inclusive dentro do texto clínico. Confira antes.
 
 ## 💽 PODA DAS CÓPIAS EM `endodirect_global_state_backup` (28/11/2026)
 

@@ -1,6 +1,6 @@
 ---
 tags: [cofre, conteudo, resumos]
-atualizado: 2026-10-17
+atualizado: 2026-12-04
 ---
 
 # Figuras dos Resumos
@@ -65,6 +65,25 @@ figura ganharam uma cada (os outros já tinham figura própria).
   `figuras` apontaria para o SVG velho.
 - O `lastro` das 122 e 143 passou a citar a ponte "SOMP (antiga SOP)", que entrou na
   1ª menção do capítulo.
+
+## 🧨 CAPÍTULO REESCRITO INVALIDA O LASTRO INTEIRO (04/12/2026)
+
+Quando o capítulo é atualizado com artigos novos, **nenhum trecho do `lastro` sobrevive** — o texto foi reescrito,
+e os excertos literais deixam de casar. Na apoplexia foram **8 de 8 fora** depois da atualização, e o
+`confere-texto.js` acusou todos. O trabalho é refazer o lastro a partir do texto novo (lá ficaram 14 trechos), não
+remendar o antigo.
+
+Na mesma passagem, o número que a figura afirmava (2 a 12% dos adenomas) tinha mudado no capítulo (2 a 16% dos
+tumores hipofisários). **A figura é parte do capítulo: toda atualização de capítulo com figura obrigada a refazer
+as três checagens** (`render.js`, `confere.js`, `confere-texto.js`) e a regerar `figuras/resumos/textos.json`.
+
+Duas armadilhas de ferramenta, as duas já corrigidas no `confere.js`:
+- O **caminho do Chromium muda a cada versão do Playwright**; o script agora procura `/opt/pw-browsers/chromium` e
+  depois as pastas `chromium-<n>` em ordem decrescente.
+- **`playwright-core` não resolve neste ambiente**; `playwright` resolve de qualquer pasta. O script tenta os dois.
+  Enquanto isso não foi visto, o `confere.js` estava quebrado em silêncio.
+- O `confere.js` recebe o **SVG**, não o spec. Passar o JSON dá
+  `Cannot read properties of null (reading 'viewBox')`.
 
 ## Lições
 
