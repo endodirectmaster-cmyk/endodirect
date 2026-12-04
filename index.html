@@ -26753,7 +26753,8 @@ function admStoriesHTML(){
   var nPosted=(igStories||[]).filter(function(q){return q&&q.status==='posted';}).length;
   function nb(id,label){return '<button class="btn '+(view===id?'btn-primary':'btn-outline')+' btn-sm" data-stview="'+id+'" style="padding:.52rem 1.05rem">'+label+'</button>';}
   function vs(id){return (view===id)?'':'display:none';}
-  // LAYOUT NOVO (29/11/2026, prévia aprovada): "Gerar lote com IA", "Nova questão" e "Como o aluno vê" no topo;
+  // LAYOUT NOVO (29/11/2026, prévia aprovada): "Pedir lote de questões" (era "Gerar lote com IA" até
+  // 04/12/2026, quando a geração saiu da API), "Nova questão" e "Como o aluno vê" no topo;
   // em destaque, a próxima da fila com a arte do story (ou um desenho da questão, se a arte ainda não saiu);
   // abaixo, as abas Fila e Postadas.
   function acao(id,ico,label,pri){return '<button type="button" class="btn btn-sm adm-btn-ic adm-st-acao '+(pri?'btn-primary':'btn-outline')+'" data-stview="'+id+'" aria-pressed="'+(view===id?'true':'false')+'">'+admIco(ico)+label+'</button>';}
@@ -26773,7 +26774,7 @@ function admStoriesHTML(){
       +'<div class="ig-hero-prev">'+arte+'</div></div>';
   }
   return '<div class="adm-ph adm-ph2"><div><div class="adm-crumb">Comunicação</div><h1>Questão do Dia</h1></div><div class="adm-ph-acts">'
-     +acao('aluno','eye','Como o aluno vê')+acao('manual','edit','Nova questão')+acao('lote','spark','Gerar lote com IA',true)+'</div></div><div class="adm-pc">'
+     +acao('aluno','eye','Como o aluno vê')+acao('manual','edit','Nova questão')+acao('lote','spark','Pedir lote de questões',true)+'</div></div><div class="adm-pc">'
    +destaque
    +'<div class="ig-abas"><div class="adm-seg" role="tablist">'+aba('fila','Fila',q.length)+aba('postados','Postadas',nPosted)+'</div>'
    +'<span class="adm-mini">A ordem é a de publicação: uma por dia, às 18h. Segure a alça ⠿ e arraste para mudar a ordem.</span></div>'

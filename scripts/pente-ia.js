@@ -97,8 +97,15 @@ const PADROES = [
   ['palavra vetada: FT4/FT3 (escreva T4 livre, T3 livre)', /\bFT[34]\b/g],
   ['palavra vetada: imitar (escreva mimetizar)', /\bimit(a|am|ar|ando|ou|aram)\b/giu],
   // "diabético(a)"/"obeso(a)" só barra como PESSOA; a doença segue valendo
-  // ("retinopatia diabética", "cetoacidose diabética").
-  ['pessoa chamada de diabético/obeso', /(?<![\p{L}\p{N}_])(pacientes?|pessoas?|indiv[íi]duos?|homens?|mulheres?|crian[çc]as?|adultos?|idosos?|gestantes?|participantes?|jovens?|adolescentes?|os|as|dos|das|nos|nas)\s+(diab[ée]tic|obes)[oa]s?(?![\p{L}\p{N}_])/giu],
+  // ("retinopatia diabética", "cetoacidose diabética"), e o modelo animal também
+  // ("camundongos obesos", "rato diabético" — nomenclatura da literatura).
+  // ⚠️🐛 A 1ª versão exigia SUBSTANTIVO DE PESSOA antes ("pacientes obesos") e por isso
+  // deixava passar o uso SUBSTANTIVADO, que é o mais comum na base: "em diabéticos",
+  // "controles obesos", "não obesos", "entre diabéticos", "grupo obeso" — 32 ocorrências
+  // escaparam da 1ª varredura do Mural (04/12/2026). Agora o gatilho inclui preposição,
+  // artigo, quantificador e "não", e a exceção de doença/animal vem da palavra seguinte
+  // não existir: o que vem ANTES é que decide.
+  ['pessoa chamada de diabético/obeso', /(?<![\p{L}\p{N}_])(pacientes?|pessoas?|indiv[íi]duos?|homens?|mulheres?|crian[çc]as?|adultos?|idosos?|gestantes?|participantes?|jovens?|adolescentes?|meninos?|meninas?|sujeitos?|volunt[áa]rios?|portadores?|doadores?|candidatos?|controles?|casos?|grupos?|popula[çc][õo]es|popula[çc][ãa]o|em|entre|de|dos?|das?|aos?|[àa]s?|nos?|nas?|os|as|e|ou|versus|vs\.?|com|para|todos?|todas?|cada|alguns|algumas|muitos|muitas|v[áa]rios|v[áa]rias|ambos|ambas|n[ãa]o)\s+(diab[ée]tic|obes)[oa]s?(?![\p{L}\p{N}_])/giu],
 ];
 
 function strings(v, saco) {
