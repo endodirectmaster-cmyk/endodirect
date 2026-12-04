@@ -1,6 +1,6 @@
 ---
 tags: [cofre, processo]
-atualizado: 2026-12-02
+atualizado: 2026-12-04
 ---
 
 # Convenções de Trabalho
@@ -36,6 +36,17 @@ para usar única e exclusivamente os limites semanais."* Todo trabalho pedido po
 subagentes, tarefas agendadas). Não criar nem estender automação do servidor que chame api.anthropic.com. Exceção
 decidida por ele em 30/11: as ferramentas que o aluno usa na hora (Chat IA, Resumidor etc., api/ai.js) continuam na API.
 Ver cofre/Decisões.md (30/11/2026).
+
+**A geração de questões da Questão do Dia também entra no limite semanal (04/12/2026).** Professor, depois de eu
+avisar que "Gerar lote com IA" cria questões novas e gastaria API: *"Deixa essa geração de questões no limite semanal
+também. Nada de usar a API."* Ou seja, **questão nova da Questão do Dia se escreve aqui**, pelo Claude Code, com
+redator e revisor independente, e se grava pelo conector do Supabase com backup, guarda e md5 — como os outros lotes.
+Os dois botões do painel que ainda chamam `aiRequest` (api/ai.js, API cobrada) são:
+- **"Gerar lote com IA"** → aba Gerar em lote, botão `ig-lote-gen` (index.html ~:26777);
+- **"Gerar 1 com IA"** → aba Nova questão, botão `ig-gen` (index.html ~:27402).
+
+Não são a exceção do aluno: quem aperta é o professor, no painel. Enquanto ele não decidir tirá-los, **não usá-los**.
+A busca de figura (Open-i, NLM) e a arte da story não são API cobrada e seguem como estão.
 
 ## 🔁 METRICOOL: SINCRONIA COM A CONVERSA DO INSTAGRAM (COWORK) PELO ARQUIVO NO DRIVE (23/11/2026)
 

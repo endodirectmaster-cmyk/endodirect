@@ -8,6 +8,15 @@ atualizado: 2026-12-04
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **💸 QUESTÃO DO DIA: QUESTÃO NOVA TAMBÉM SAI DO LIMITE SEMANAL, NÃO DA API (2026-12-04).** Ele perguntou se devia
+  apertar "Gerar lote com IA" para gerar a arte das stories; avisei que esse botão escreve questões novas e gasta API.
+  Resposta: *"Deixa essa geração de questões no limite semanal também. Nada de usar a API."* A regra de 30/11 valia
+  para automação do servidor; agora vale também para o que o professor aperta no painel. Os dois botões que ainda
+  chamam `aiRequest` são "Gerar lote com IA" (`ig-lote-gen`) e "Gerar 1 com IA" (`ig-gen`) — ficam sem uso até ele
+  decidir se quer que eu os tire do painel. Daqui em diante, questão nova da Questão do Dia se escreve aqui, com
+  redator e revisor independente. Sem urgência: a fila tem 112 questões, cerca de 16 semanas a uma por dia.
+  - **Arte das stories:** não é API. Gera-se sozinha com a tela aberta, e só para as **30 próximas** da fila. Das 12
+    questões com imagem na fila, 10 já estão com arte; as das posições 34 e 38 entram na janela conforme a fila anda.
 - **📚 CAPÍTULO DE APOPLEXIA HIPOFISÁRIA ATUALIZADO COM OS ARTIGOS DO DRIVE (2026-12-04).** Pedido dele:
   *"Depois atualizo o capítulo de resumo de apoplexia hipofisária. Tem uns artigos novos lá na parte do Drive."* e
   *"Pode prosseguir."* Entraram sete trabalhos: a atualização do manejo (Eur J Endocrinol 2026), o registro
