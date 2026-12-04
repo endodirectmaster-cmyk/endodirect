@@ -103,7 +103,10 @@ ok(/Nenhuma questão encontrada/.test(b.eval('admProvasListHTML()')), 'busca sem
 // Questão do Dia (29/11/2026)
 const st = corpo('admStoriesHTML');
 ok(/var admStoriesView='fila';/.test(html), '🧨 a Questão do Dia abre na Fila');
-ok(/acao\('aluno','eye','Como o aluno vê'\)\+acao\('manual','edit','Nova questão'\)\+acao\('lote','spark','Gerar lote com IA',true\)/.test(st), 'Como o aluno vê, Nova questão e Gerar lote com IA no topo');
+// 04/12/2026: a aba virou "Pedir lote de questões" quando a geração saiu da API cobrada
+// à parte e passou a ser um pedido ao Claude Code. O que o teste protege é o trio de botões
+// no topo, na ordem; o nome do terceiro acompanha o que ele faz.
+ok(/acao\('aluno','eye','Como o aluno vê'\)\+acao\('manual','edit','Nova questão'\)\+acao\('lote','spark','Pedir lote de questões',true\)/.test(st), 'Como o aluno vê, Nova questão e Pedir lote de questões no topo');
 ok(/aba\('fila','Fila',q\.length\)\+aba\('postados','Postadas',nPosted\)/.test(st), 'abas Fila e Postadas, com as contagens');
 ok(/<div class="ig-fila-card ig-fila-linha" data-ig-idx="'\+idx\+'">/.test(st) && /<span class="ig-drag" data-ig-drag="'\+idx\+'"/.test(st), '🧨 a linha da fila mantém o que o arrastar usa (.ig-fila-card, data-ig-idx, .ig-drag)');
 ['data-ig-load', 'data-ig-dlq', 'data-ig-toggle', 'data-ig-del'].forEach((k) => ok(new RegExp('class="ig-ic-btn[^"]*" ' + k + '="\'\\+idx\\+\'" title="[^"]+" aria-label="[^"]+"').test(st), 'botão de ícone com nome acessível: ' + k));
