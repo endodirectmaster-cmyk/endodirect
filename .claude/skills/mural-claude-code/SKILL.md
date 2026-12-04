@@ -394,6 +394,17 @@ oculto, a discussão ficou órfã e precisa ser retirada.
   "## O seguimento observacional (EDIC)", "## Epidemiologia"). Só reescreva quando a frase cortada levar junto um
   dado que não está em outro lugar — e aí escreva o dado, não o julgamento.
 
+  🧨 **A armadilha de quem escreve o pente: lista de permissão em vez de lista de proibição** (04/12/2026). O padrão
+  de "diabético/obeso como pessoa" exigia um substantivo de pessoa antes ("pacientes obesos", "crianças obesas") e
+  por isso não via o uso **substantivado**, que é o mais comum na base: "em diabéticos", "controles obesos", "não
+  obesos", "entre diabéticos", "grupo obeso". Eram 32 ocorrências invisíveis só no Mural, e o professor as veria
+  antes de mim. A regra geral: quando o veto é sobre uma palavra, **acuse a palavra e abra exceção pelo que vem
+  antes** — doença ("retinopatia diabética"), tecido ou estado ("ambiente diabético", "fenótipo obeso") e modelo
+  animal ("camundongos obesos", "Zucker diabético", ob/ob) ficam de fora por lista; todo o resto é acusado. Depois
+  de varrer, **inverta a conferência**: liste a palavra que vem antes de cada ocorrência que o pente NÃO acusou e
+  leia essa lista — foi assim que apareceram "na PCOS/PMOS obesa", "doentes graves, obesos" e "população
+  primariamente obesa", que nenhum padrão razoável pegaria.
+
   **O pente:** `node scripts/pente-ia.js <arquivo.json|.md|.txt>` varre as três famílias e imprime cada trecho com
   o contexto; em JSON varre todas as strings (resumo, pts, flashcards, mapa, fluxogramas). Sai com código 1 se achar
   algo. É peneira, não veredito: contraste clínico legítimo fica, floreio sai. **Rode antes de gravar qualquer texto
