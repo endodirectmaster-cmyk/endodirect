@@ -50,7 +50,13 @@ const PADROES = [
   // (04/12/2026: o professor pegou este depois de eu já ter trocado o título da seção).
   // Pode acusar aviso legítimo ("calcule depois do glicocorticoide, não antes") — leia
   // e decida: manchete sai, instrução fica.
-  ['manchete de aviso em negação (⚠️ **…não…**)', /⚠️\s*\*\*[^*\n]{0,90}\bnão\b[^*\n]{0,90}\*\*/giu],
+  // ⚠️🐛 CALIBRADO na base real (04/12/2026): a 1ª versão acusava QUALQUER negação em
+  // negrito dentro de ⚠️ e deu 111 achados em 272 capítulos, ~95% instrução clínica
+  // legítima da casa ("⚠️ **NÃO administrar insulina**", "⚠️ **Glibenclamida NÃO é
+  // recomendada**"). O que marca o epigrama é outra coisa: a negação que ABRE uma
+  // definição ("X não é Y:") ou que corrige uma expectativa ("não é só", "não é
+  // apenas", "não é cura"). Instrução ("não administrar", "não usar") não entra.
+  ['epigrama em negação (⚠️ **X não é Y:**)', /⚠️\s*\*\*[^*\n]{0,80}?\bnão\s+(é|são)\s+(só|apenas|somente)\b[^*\n]{0,80}\*\*|⚠️\s*\*\*[^*\n]{0,80}?\bnão\s+(é|são)\b[^*\n]{0,80}\*\*\s*:/giu],
   ['"não … sozinho/sozinha" como fecho', /\bnão\b[^.\n]{0,60}\bsozinh[oa]s?\s*[.!]/giu],
   // ── 3. enchimento ───────────────────────────────────────────────────────────
   ['"vale lembrar/notar/registrar/a pena"', /vale (lembrar|notar|registrar|ressaltar|destacar|a pena)\b/giu],
@@ -58,8 +64,12 @@ const PADROES = [
   ['"em última análise" / "em suma" / "em resumo"', /\b(em última análise|em suma|em resumo|no fim das contas)\b/giu],
   ['"desempenha um papel"', /desempenh\w+\s+um\s+papel\b/giu],
   ['"papel crucial/fundamental/central"', /papel\s+(crucial|fundamental|central|chave|vital)\b/giu],
-  ['superlativo vago (crucial, robusto, poderoso, transformador)', /\b(crucial|cruciais|robust[oa]s?|poderos[oa]s?|transformador\w*|revolucionár\w+|inestimável|incontornável)\b/giu],
-  ['metáfora de IA (panorama, cenário, jornada, mergulho, navegar)', /\b(panorama|jornada|mergulh\w+|navegar por|cenário atual|nova era|divisor de águas|a balança pende|peça[- ]chave|pedra angular|fio condutor)\b/giu],
+  // "robusto" saiu da lista: na base é quase sempre estatística ("dados robustos",
+  // "ensaio robusto", "associação robusta"), não superlativo de efeito.
+  ['superlativo vago (crucial, poderoso, transformador)', /\b(crucial|cruciais|poderos[oa]s?|transformador\w*|revolucionár\w+|inestimável|incontornável)\b/giu],
+  ['metáfora de IA (panorama, cenário, jornada, mergulho, navegar)', /\b(panorama|jornada|mergulh(?!ante)\w+|navegar por|cenário atual|nova era|divisor de águas|a balança pende|peça[- ]chave|pedra angular|fio condutor)\b/giu],
+  // "mergulhante" (bócio) é anatomia, não metáfora — por isso o mergulh\w+ acima
+  // exclui a forma, e não o contrário.
   ['"insight" / "aprofundar-se" / "desvendar"', /\b(insight\w*|aprofundar-se|desvenda\w+|descortina\w+)\b/giu],
   ['"não por acaso" / "não é coincidência"', /\b(não por acaso|não é coincidência)\b/giu],
   ['"o que realmente importa"', /o que (realmente |de fato )?importa\b/giu],
