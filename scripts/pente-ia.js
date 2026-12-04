@@ -45,6 +45,13 @@ const PADROES = [
   ['"a leitura correta/certa"', /a leitura (correta|certa)\b/giu],
   ['"o ponto é/central/chave"', /\bo ponto (é|central|chave)\b/giu],
   ['"a chave está/é"', /\ba chave (está|é)\b/giu],
+  // Manchete de aviso construída sobre uma negação curta: "⚠️ **O PAS não decide a
+  // conduta sozinho.**", "⚠️ **Isto não é X.**". É o mesmo aforismo, só mais discreto
+  // (04/12/2026: o professor pegou este depois de eu já ter trocado o título da seção).
+  // Pode acusar aviso legítimo ("calcule depois do glicocorticoide, não antes") — leia
+  // e decida: manchete sai, instrução fica.
+  ['manchete de aviso em negação (⚠️ **…não…**)', /⚠️\s*\*\*[^*\n]{0,90}\bnão\b[^*\n]{0,90}\*\*/giu],
+  ['"não … sozinho/sozinha" como fecho', /\bnão\b[^.\n]{0,60}\bsozinh[oa]s?\s*[.!]/giu],
   // ── 3. enchimento ───────────────────────────────────────────────────────────
   ['"vale lembrar/notar/registrar/a pena"', /vale (lembrar|notar|registrar|ressaltar|destacar|a pena)\b/giu],
   ['"é importante notar/ressaltar/destacar"', /é important[e]\s+(notar|ressaltar|destacar|lembrar|mencionar)\b/giu],
@@ -52,7 +59,7 @@ const PADROES = [
   ['"desempenha um papel"', /desempenh\w+\s+um\s+papel\b/giu],
   ['"papel crucial/fundamental/central"', /papel\s+(crucial|fundamental|central|chave|vital)\b/giu],
   ['superlativo vago (crucial, robusto, poderoso, transformador)', /\b(crucial|cruciais|robust[oa]s?|poderos[oa]s?|transformador\w*|revolucionár\w+|inestimável|incontornável)\b/giu],
-  ['metáfora de IA (panorama, cenário, jornada, mergulho, navegar)', /\b(panorama|jornada|mergulh\w+|navegar por|cenário atual|nova era|divisor de águas)\b/giu],
+  ['metáfora de IA (panorama, cenário, jornada, mergulho, navegar)', /\b(panorama|jornada|mergulh\w+|navegar por|cenário atual|nova era|divisor de águas|a balança pende|peça[- ]chave|pedra angular|fio condutor)\b/giu],
   ['"insight" / "aprofundar-se" / "desvendar"', /\b(insight\w*|aprofundar-se|desvenda\w+|descortina\w+)\b/giu],
   ['"não por acaso" / "não é coincidência"', /\b(não por acaso|não é coincidência)\b/giu],
   ['"o que realmente importa"', /o que (realmente |de fato )?importa\b/giu],
