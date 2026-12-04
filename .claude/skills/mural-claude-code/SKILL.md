@@ -348,6 +348,17 @@ oculto, a discussão ficou órfã e precisa ser retirada.
    (refazer só a pedido: `--refazer`).
 5. Rode `gravar.sql`. Confira `confere` true.
 
+   🧨 **O `gravar.sql` juntado de 5 discussões não cabe numa chamada** (04/12/2026): o literal das 5 vai numa
+   **única linha** (136 KB no dia, 131 mil caracteres só na linha 4 de 24). Não é recusa do conector — é mais do que
+   se emite num parâmetro de chamada de ferramenta, e tentar trunca no meio do literal. Com 3 discussões ou mais,
+   vá direto aos `<slug>/gravar.sql` das subpastas, **um por chamada**. Antes, confira que as duas rotas são a mesma
+   coisa: o md5 do markdown de cada slug tem de ser igual nos dois arquivos e igual ao md5 declarado no bloco de
+   conferência. O `meta.em` difere entre eles (são momentos de validação distintos) e isso não importa; o que importa
+   é `markdown`, `pmcid`, licença, contagens, `tabelas_inseridas` e `modelo`.
+
+   O bloco de conferência traz o md5 esperado de cada markdown, então **transcrição errada aparece como
+   `confere: false`** — é essa linha que decide se a gravação valeu, não o relato de quem rodou.
+
 ## 6. Regras de escrita (todas as etapas)
 
 - Português do Brasil, registro técnico e sóbrio; fármacos pela DCB (semaglutida, tirzepatida, levotiroxina…).
