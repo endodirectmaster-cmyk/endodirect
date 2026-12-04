@@ -53,6 +53,31 @@ e-mail, story. Três famílias:
 **O pente:** `node scripts/pente-ia.js <arquivo>`. Varre as três famílias e imprime cada trecho com o contexto; em
 JSON varre todas as strings. Código 1 se achar algo. É peneira, não veredito.
 
+## 🧹 O PENTE RODADO NOS RESUMOS (04/12/2026)
+
+272 capítulos varridos (o acervo tem **273**, não ~100 como eu supunha). **252 limpos.** Depois de calibrar o pente
+duas vezes na própria base, sobraram **28 trechos em 20 capítulos**; corrigi **22 trocas em 17 capítulos** e deixei
+três de propósito, porque o pente errou:
+
+- **Bases Laboratoriais** (2×): "a fração livre permanece **a leitura correta**" — "leitura" aqui é a do exame.
+- **ESSENCI 2025**: "o que importa é a **diferença entre grupos**, não o número absoluto" — é a observação
+  metodológica, e está certa.
+- **Carcinoma medular**: "cuidados paliativos têm **papel central** desde o diagnóstico" — é como a LATS 2026 põe.
+
+Quase tudo foi **corte**: `— o desfecho que realmente importa`, `É o achado que define em quem vale a pena`,
+`O que se sabe e o que não se sabe:`, `Vale lembrar que`, `crucial` em "Diferencial crucial". Os títulos passaram a
+nomear o conteúdo: `## Panorama` → `## Epidemiologia`; `## Fisiopatologia em resumo` → `## Fisiopatologia`;
+`## Mecanismo, em uma frase` → `## Mecanismo`; `## Desenho — o detalhe que define o estudo` → `## Desenho`;
+`## O desdobramento que importa` → `## O seguimento observacional (EDIC)`; `## Por que a fratura de quadril é o
+desfecho que conta` → `## A fratura de quadril`; `## ⚠️ A lacuna que define este fármaco` → `## ⚠️ O estudo de
+desfecho cardiovascular (LIGHT)`.
+
+De quebra, o FIT tinha **"justamente"**, palavra vetada pelo professor desde sempre, que nenhuma varredura anterior
+pegou. Vale somar as palavras vetadas ao pente numa próxima passada.
+
+Gravação: backup `main-antes-pente-resumos-2026-12-04`, uma transação, um `update` por campo com guarda pelo md5 do
+texto atual e pelo `tema`; **19 campos, 19 conferências true**, resto do payload idêntico, 347 diretrizes.
+
 **O que foi trocado no capítulo de apoplexia (04/12):** o título da seção 7 virou "Pontos de corte propostos e
 limitações do escore"; "O PAS orienta; não decide" virou "O PAS não decide a conduta sozinho"; "mais do que o
 déficit visual, é ela que determina" perdeu a comparação; "Cirurgia ou conduta conservadora: o que a evidência
