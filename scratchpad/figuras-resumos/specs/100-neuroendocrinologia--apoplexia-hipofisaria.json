@@ -10,7 +10,7 @@
     "nos": [
       {
         "id": "ad",
-        "texto": "Adenoma hipofisário\n2 a 12% evoluem com apoplexia",
+        "texto": "Tumor hipofisário\n2 a 16% evoluem com apoplexia",
         "tipo": "orgao",
         "camada": 0
       },
@@ -64,15 +64,44 @@
       }
     ],
     "setas": [
-      { "de": "ad", "para": "isq" },
-      { "de": "ad", "para": "hem" },
-      { "de": "isq", "para": "ap" },
-      { "de": "hem", "para": "ap" },
-      { "de": "ap", "para": "qui" },
-      { "de": "ap", "para": "sc" },
-      { "de": "ap", "para": "acth" },
-      { "de": "acth", "para": "choq" },
-      { "de": "choq", "para": "gc", "tipo": "estimula", "rotulo": "tratar já" }
+      {
+        "de": "ad",
+        "para": "isq"
+      },
+      {
+        "de": "ad",
+        "para": "hem"
+      },
+      {
+        "de": "isq",
+        "para": "ap"
+      },
+      {
+        "de": "hem",
+        "para": "ap"
+      },
+      {
+        "de": "ap",
+        "para": "qui"
+      },
+      {
+        "de": "ap",
+        "para": "sc"
+      },
+      {
+        "de": "ap",
+        "para": "acth"
+      },
+      {
+        "de": "acth",
+        "para": "choq"
+      },
+      {
+        "de": "choq",
+        "para": "gc",
+        "tipo": "estimula",
+        "rotulo": "tratar já"
+      }
     ],
     "notas": [
       {
@@ -94,14 +123,20 @@
     "legenda": "Setas douradas: sequência causal. Verde: conduta."
   },
   "lastro": [
-    "isquemia, quando a expansão tumoral supera o suprimento vascular, e hemorragia, pela fragilidade dos vasos intratumorais",
-    "Atinge 2 a 12% dos pacientes com adenoma hipofisário conhecido",
-    "Desencadeantes: hipertensão arterial, cirurgia (sobretudo cardíaca), trauma craniano, radioterapia, anticoagulação e antiagregação",
-    "O déficit visual vem da compressão do quiasma: queda de acuidade e hemianopsia bitemporal",
-    "A oftalmoplegia vem da compressão do III, IV e VI pares no seio cavernoso",
-    "A insuficiência adrenal aguda por queda súbita de ACTH é a ameaça imediata à vida",
-    "Ataque com hidrocortisona 100 a 200 mg EV",
-    "a tomografia pode ser normal nas primeiras horas, e exame normal não afasta o diagnóstico"
+    "isquemia, quando a expansão tumoral rápida supera o suprimento vascular, e hemorragia, pela fragilidade dos vasos intratumorais",
+    "Atinge 2 a 16% dos pacientes com tumor hipofisário",
+    "Fatores desencadeantes são identificados em até 40% dos casos — a hipertensão arterial encabeça a lista",
+    "Cefaleia intensa, “em trovoada”, com frequência retro-orbitária",
+    "Déficit visual por compressão do quiasma: queda de acuidade, hemianopsia bitemporal",
+    "Oftalmoplegia e diplopia por compressão dos pares cranianos que cursam no seio cavernoso — III, IV e VI",
+    "o risco imediato não vem da massa, e sim da insuficiência adrenal aguda por queda súbita de ACTH",
+    "A deficiência súbita de ACTH é a ameaça imediata à vida",
+    "Hipotensão e choque, com hiponatremia e hipoglicemia, traduzindo a insuficiência adrenal aguda",
+    "A hidrocortisona é o glicocorticoide preferido",
+    "100 a 200 mg EV em bólus",
+    "Dexametasona — alternativa, pelo efeito antiedema | 4 mg EV",
+    "Ressonância magnética de sela é o exame de escolha",
+    "A tomografia pode ser normal nas primeiras horas ou apenas sugerir sangramento — exame normal não afasta o diagnóstico"
   ],
   "justificativa": "O capítulo já tem o algoritmo de manejo; a figura mostra o mecanismo da apoplexia e liga cada estrutura comprimida à sua manifestação, destacando a insuficiência adrenal."
 }
