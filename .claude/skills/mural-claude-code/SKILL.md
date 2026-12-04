@@ -382,6 +382,18 @@ oculto, a discussão ficou órfã e precisa ser retirada.
      "panorama", "cenário atual", "jornada", "mergulho", "navegar por", "insight", "desvendar", "não por acaso",
      "o que realmente importa", "num mundo em que".
 
+  4. **Aposto e título avaliativos** — a frase que não traz dado nenhum e só avisa o leitor de que o dado ao
+     lado é importante: "— o desfecho que realmente importa", "É o achado que define", "## Por que a fratura de
+     quadril é o desfecho que conta", "o sinal cardiovascular, que é a informação decisiva", "a parte que decide a
+     ordem". Junto com ela, o aforismo de definição por oposição: "Densitometria é um marcador; fratura é a doença."
+
+  🧨 **O conserto padrão é CORTAR, não reescrever** (04/12/2026, aprendido errando três vezes seguidas na frente do
+  professor). Ao trocar "a leitura correta" por "o desfecho de maior peso clínico" eu só troquei de floreio: tirei
+  as palavras e mantive o gesto — a frase que editorializa. **O número já diz que o dado é importante.** Então:
+  apague o aposto, apague a frase de fecho, e no título ponha o que a seção contém ("## Fisiopatologia",
+  "## O seguimento observacional (EDIC)", "## Epidemiologia"). Só reescreva quando a frase cortada levar junto um
+  dado que não está em outro lugar — e aí escreva o dado, não o julgamento.
+
   **O pente:** `node scripts/pente-ia.js <arquivo.json|.md|.txt>` varre as três famílias e imprime cada trecho com
   o contexto; em JSON varre todas as strings (resumo, pts, flashcards, mapa, fluxogramas). Sai com código 1 se achar
   algo. É peneira, não veredito: contraste clínico legítimo fica, floreio sai. **Rode antes de gravar qualquer texto

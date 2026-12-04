@@ -45,6 +45,16 @@ const PADROES = [
   ['"a leitura correta/certa"', /a leitura (correta|certa)\b/giu],
   ['"o ponto é/central/chave"', /\bo ponto (é|central|chave)\b/giu],
   ['"a chave está/é"', /\ba chave (está|é)\b/giu],
+  // ⚠️ A FAMÍLIA QUE MAIS ESCAPOU (04/12/2026, 3ª rodada): o APOSTO AVALIATIVO e o
+  // TÍTULO AVALIATIVO — a frase que não traz dado nenhum, só avisa o leitor de que o
+  // dado ao lado é importante: "— o desfecho que realmente importa", "o achado que
+  // define", "## Por que X é o desfecho que conta", "que é a informação decisiva".
+  // O conserto NUNCA é trocar por outro aposto ("o desfecho de maior peso clínico"):
+  // é CORTAR. O número já diz que é importante.
+  ['aposto/título avaliativo ("que importa", "que conta", "decisivo")', /(—|-|:|\s)\s*(o|a)\s+\w+\s+que\s+(realmente\s+)?(importa|conta|define|decide|muda tudo)\b|\bque é a (informação|parte|questão) (decisiv|important|central)\w*|\bPor que .{0,60} é o (desfecho|achado|dado|ponto) que (conta|importa)\b/giu],
+  // Aforismo de definição por oposição: "Densitometria é um marcador; fratura é a
+  // doença." Duas orações curtas, simétricas, separadas por ponto e vírgula.
+  ['aforismo "X é A; Y é B"', /\b[A-ZÀ-Ú][a-zà-ú]{3,}\s+(é|são)\s+[^;.\n]{3,40};\s*[a-zà-ú]{3,}\s+(é|são)\s+[^.\n]{3,40}\./gu],
   // Manchete de aviso construída sobre uma negação curta: "⚠️ **O PAS não decide a
   // conduta sozinho.**", "⚠️ **Isto não é X.**". É o mesmo aforismo, só mais discreto
   // (04/12/2026: o professor pegou este depois de eu já ter trocado o título da seção).
