@@ -302,6 +302,17 @@ ficaria órfã. O SQL corta `Estudo Genético`, `Relato de Caso` e `Perspectiva 
 4 dos 18 candidatos daquele dia eram randomização mendeliana e entravam pelo **ramo do texto**, porque o padrão
 `randomi[sz]` casa com "mendelian randomization".
 
+🧨 **O corte por `tipo` não fecha o buraco, e ele volta todo dia** (04/12/2026, 2ª vez): o `not in (…)` só pega o
+item cujo `tipo` o radar classificou certo. O item mal classificado — `tipo` vazio, `Estudo Observacional`,
+`Ensaio Clínico` num estudo que não é ensaio — passa pelo **ramo do texto** e chega à fila de discussão mesmo
+sendo de um tipo que o Mural retira. Já aconteceu com randomização mendeliana (02/12) e com um estudo de
+transcriptômica (04/12). **Confira o desenho de cada candidato à mão, um por um, antes de rodar o `texto`:** leia
+`titulo` + `studyType` de cada linha de `candidatos.json` e tire o que, pelo desenho, o Mural não publicaria
+(genético, transcriptômico/ômico, relato ou série de casos, carta, editorial, perspectiva). O `discussao.js
+sql-candidatos` não faz isso por você. Ao final da rodada, confirme que **todo** candidato que virou discussão saiu
+como `Artigo de Revisão`, `Metanálise`, `Diretriz`, `Consenso` ou `Ensaio Clínico` na página do Mural: se saiu
+oculto, a discussão ficou órfã e precisa ser retirada.
+
 1. Candidatos (`node $F/discussao.js sql-candidatos` imprime o mesmo):
 
    ```sql
