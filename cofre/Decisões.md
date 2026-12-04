@@ -8,6 +8,31 @@ atualizado: 2026-12-04
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🧹 PENTE DAS PALAVRAS VETADAS: 362 TROCAS NO ACERVO INTEIRO (2026-12-04).** Pedido dele depois de ver "O que
+  o escore decide, e o que não decide" no capítulo de apoplexia: *"Faça um pente e coloque na sua skill para nunca
+  usar esses tipos de expressões"*, depois *"Passar por todos eles. Discussões, questões, flashcards e assim vai."*
+  e *"Pode fazer a limpeza."* Gravado, com backup e guarda em cada leva:
+
+  | frente | trocas | o que entrou |
+  |---|---|---|
+  | discussões do Mural | 115 | 14 FT4/FT3, 62 rótulo de pessoa, 17 obeso/diabético, 6 justamente, 5 desmame, 5 freio, 2 imitar |
+  | capítulos dos Resumos | 96 | 69 FT4/FT3 (12 deles `fT4` minúsculo), 17 imitar, 10 justamente |
+  | banco de provas | 137 | 126 justamente, 9 imitar, 2 FT4 — **só em `explanation`** |
+  | radar | 10 | 2 rótulo de pessoa, 8 desmame |
+  | stories, aulas, flashcards, mapas | 45 | 18 justamente, 25 FT4/FT3, 1 imitar, 2 rótulo de pessoa, 1 página do Mural |
+
+  O que ficou e **por que ficar é o certo**: citação em inglês da fonte (102 só nas discussões), adjetivo de doença
+  ("retinopatia diabética"), modelo animal ("camundongos obesos", "gerbils mongóis"), nome de escore ("TFQI-fT3"),
+  enunciado e alternativa de prova oficial, e `FT4` dentro de imagem em base64 (dá falso positivo em `img`,
+  `storyArte` e numa figura embutida do capítulo de Regulação do Apetite).
+
+  **Esperando o professor** (ver [[Pendências]]): as 7 glosas de sigla de figura, a alternativa ENDODIRECT-1890 e
+  as 2 trocas que precisariam acrescentar a palavra "total".
+
+  **Achado de passagem, que não era o alvo:** 293 questões marcadas `inst='Endodirect'` (lote
+  `endodirect_questoes.csv`) têm enunciado idêntico a questão de prova oficial — ENDODIRECT-954 é a 43 do TEEM 2021
+  com o OCR limpo. O rótulo de autoria dessas 293 está errado. Nada foi mexido.
+
 - **💸 QUESTÃO DO DIA: QUESTÃO NOVA TAMBÉM SAI DO LIMITE SEMANAL, NÃO DA API (2026-12-04).** Ele perguntou se devia
   apertar "Gerar lote com IA" para gerar a arte das stories; avisei que esse botão escreve questões novas e gasta API.
   Resposta: *"Deixa essa geração de questões no limite semanal também. Nada de usar a API."* A regra de 30/11 valia
