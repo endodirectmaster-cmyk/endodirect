@@ -4378,7 +4378,7 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
 .lp-stat span{font-size:.72rem;color:#8a93a3;letter-spacing:.04em;text-transform:uppercase;font-weight:700}
 /* 🧨 `.lp-hero p` (0,1,1) vence `.lp-hero-nota` (0,1,0): o tamanho e a margem escritos só na classe
    nunca valeram, e a linha ficava colada nos botões. Daqui em diante, com o seletor mais específico. */
-.lp-hero p.lp-hero-nota{margin:1.6rem 0 0;color:#98a2b3;line-height:1.55;text-wrap:balance}
+.lp-hero p.lp-hero-nota{font-size:.9rem;margin:1.6rem 0 0;color:#98a2b3;line-height:1.55;text-wrap:balance}
 .lp-hero-art{display:none;position:relative;min-height:264px}
 .lp-hero-art .lp-shot{margin:0}
 /* Carrossel do herói: três telas da plataforma, 5 s cada, em ciclo de 15 s.
@@ -4408,6 +4408,7 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
      equilibradas. */
   .lp-hero p.lp-hero-nota{text-align:left;text-wrap:balance}
   .lp-hero-btns,.lp-stats{justify-content:flex-start}
+  .lp-stats{gap:2.6rem}
   .lp-hero-art{display:block}
 }
 .lp-bar{position:fixed;left:0;right:0;bottom:0;z-index:7;display:none;gap:.8rem;align-items:center;justify-content:space-between;padding:.6rem .9rem;background:rgba(13,20,36,.96);backdrop-filter:blur(8px);border-top:1px solid #21304d}
