@@ -27,9 +27,17 @@ Mentais traz a captura real do mapa de hipotireoidismo dentro de um MacBook em C
 das videoaulas tem o selo, o título e a linha de apoio **acima** dos vídeos, centralizados
 (`.lp-faixa-cab`). `scripts/test-landing-veja-por-dentro.js` guarda tudo isso no CI.
 
-**Como o herói está montado.** `.lp-hero` é uma grade de duas colunas no desktop (`min-width:900px`):
-`.lp-hero-txt` (título, parágrafo, fileira de números, botões, linha das sociedades) e `.lp-hero-art`
-(o carrossel). No celular a arte não aparece (`display:none`) e o texto fica centralizado.
+**Como o herói está montado (desde 05/12/2026, v576).** **Um eixo só, em qualquer largura**: título,
+frase, caixa branca dos números e botões centralizados, `.lp-hero-art` (o carrossel) embaixo com 920 px
+no desktop, e a linha das sociedades fechando o bloco. Era uma grade de duas colunas até a v575, e isso
+punha o título no eixo da página e o resto no eixo da coluna da esquerda — dois eixos brigando, que
+faziam a frase de apoio parecer jogada no canto. 🧨 **Não devolva `display:grid` sem devolver junto os
+alinhamentos à esquerda**: meia mudança traz os dois eixos de volta. No celular a arte não aparece
+(`display:none`).
+Os números ficam numa **caixa branca** (`.lp-stats`) com filetes entre eles e sombra; o número é azul da
+marca, não dourado, porque dourado sobre branco quase não se lê.
+🧨 Qualquer regra nova dentro de `.lp-hero` precisa do **elemento no seletor** (`.lp-hero h1.lp-hero-tit`,
+`.lp-hero p.lp-hero-nota`): escrita só na classe, ela perde para `.lp-hero h1` e `.lp-hero p` e não aplica.
 
 **O carrossel.** Três `.lp-hero-pane` empilhadas com `position:absolute`, trocando por opacidade:
 ciclo de 15 s, 5 s cada, `animation-delay` de 0, 5 s e 10 s. A primeira mostra uma questão com a

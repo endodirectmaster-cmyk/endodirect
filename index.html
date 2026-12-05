@@ -4399,7 +4399,7 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
 .lp-stat span{font-size:.72rem;color:#6b7488;letter-spacing:.04em;text-transform:uppercase;font-weight:700}
 /* 🧨 `.lp-hero p` (0,1,1) vence `.lp-hero-nota` (0,1,0): o tamanho e a margem escritos só na classe
    nunca valeram, e a linha ficava colada nos botões. Daqui em diante, com o seletor mais específico. */
-.lp-hero p.lp-hero-nota{font-size:.9rem;margin:1.6rem auto 0;color:#98a2b3;line-height:1.55;text-wrap:balance}
+.lp-hero p.lp-hero-nota{font-size:.9rem;margin:-.9rem auto 1.5rem;color:#98a2b3;line-height:1.55;text-wrap:balance}
 .lp-hero-art{display:none;position:relative;min-height:264px}
 .lp-hero-art .lp-shot{margin:0}
 /* Carrossel do herói: três telas da plataforma, 5 s cada, em ciclo de 15 s.
@@ -4427,14 +4427,26 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
    esquerda: meia mudança traz os dois eixos de volta. */
 @media(min-width:900px){
   .lp-hero{text-align:center;padding:2.8rem 0 2.4rem}
-  .lp-hero h1.lp-hero-tit{max-width:24ch;margin:0 auto .9rem}
+  /* Sem teto de largura: o título cabe numa linha só a partir de ~1.150 px, que é o que o
+     professor pediu ao ver a tela cheia sobrando (05/12/2026). Abaixo disso ele quebra sozinho.
+     O corpo cresce com a tela (clamp) para ocupar a largura que sobrava, mas o piso é o tamanho
+     antigo e o teto para em 3,4rem: acima disso a linha estoura em tela de 1.200 px. */
+  .lp-hero h1.lp-hero-tit{margin:0 auto 1.1rem;font-size:clamp(2.6rem,3.2vw,3.4rem)}
   .lp-hero p{margin-left:auto;margin-right:auto;text-align:center}
-  .lp-hero p.lp-hero-nota{text-align:center;text-wrap:balance;margin:1.1rem auto 0}
+  .lp-hero p.lp-hero-nota{text-align:center;text-wrap:balance;margin:-.8rem auto 1.5rem}
   .lp-hero-btns,.lp-stats{justify-content:center}
   .lp-stats{margin-bottom:1.4rem}
   /* O carrossel tem 920 px no desktop: é a largura em que a questão cabe em linhas curtas sem a
      caixa ficar oca. A altura mínima de .lp-hero-art continua valendo para as três telas. */
   .lp-hero-art{display:block;max-width:920px;margin:1.9rem auto 0}
+}
+/* A frase de apoio também numa linha só, onde couber (05/12/2026, pedido do professor: "acho que
+   também cabe a frase (...) em uma linha só. Tenta ver se cabe"). Ela mede 1.166 px no tamanho
+   atual; com o recuo de 2,5rem do miolo, isso exige uma tela de ~1.250 px. O teto de 660 px é o
+   que a quebrava. Abaixo deste degrau ela volta a quebrar sozinha, que é o certo: forçada numa
+   linha só em tela estreita, encolheria ou vazaria. */
+@media(min-width:1260px){
+  .lp-hero-txt p{max-width:1200px}
 }
 .lp-bar{position:fixed;left:0;right:0;bottom:0;z-index:7;display:none;gap:.8rem;align-items:center;justify-content:space-between;padding:.6rem .9rem;background:rgba(13,20,36,.96);backdrop-filter:blur(8px);border-top:1px solid #21304d}
 .lp-bar b{color:#fff;font-size:.86rem;display:block;line-height:1.2}
@@ -4701,6 +4713,7 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
       <h1 class="lp-hero-tit">A maior plataforma de <span>Endocrinologia</span> e Metabologia</h1>
       <div class="lp-hero-txt">
         <p>Da preparação para a prova de título à atualização contínua em endocrinologia: questões comentadas, diretrizes vigentes e mural de artigos diário.</p>
+        <p class="lp-hero-nota">Alinhado às diretrizes da Endocrine Society, SBEM, SBD, ATA e ADA.</p>
         <div class="lp-stats">
           <div class="lp-stat"><b>3.000+</b><span>questões comentadas</span></div>
           <div class="lp-stat"><b>2.000+</b><span>flashcards</span></div>
@@ -4755,7 +4768,6 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
           </div>
         </div>
       </div>
-      <p class="lp-hero-nota">Alinhado às diretrizes da Endocrine Society, SBEM, SBD, ATA e ADA.</p>
     </section>
     <section class="lp-section" id="recursos">
       <h2 class="lp-sec-title">Tudo o que você precisa para estudar</h2>
