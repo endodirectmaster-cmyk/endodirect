@@ -4399,7 +4399,14 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
 }
 @media(min-width:900px){
   .lp-hero{display:grid;grid-template-columns:1.02fr .98fr;gap:2.4rem;align-items:center;text-align:left;padding:3.2rem 0 2.6rem}
-  .lp-hero p{margin-left:0}
+  /* Justificado só aqui, onde o texto é alinhado à esquerda em coluna larga. No celular o herói é
+     centralizado e justificar brigaria com isso; `text-wrap:balance` também sai, porque equilibrar
+     as linhas e esticá-las são decisões que se atrapalham. */
+  .lp-hero p{margin-left:0;text-align:justify;text-justify:inter-word}
+  /* A linha das sociedades NÃO entra no justificado: são poucas palavras por linha e os vãos entre
+     elas ficam enormes ("Alinhado    às    diretrizes    da"). Fica à esquerda, com as linhas
+     equilibradas. */
+  .lp-hero p.lp-hero-nota{text-align:left;text-wrap:balance}
   .lp-hero-btns,.lp-stats{justify-content:flex-start}
   .lp-hero-art{display:block}
 }
