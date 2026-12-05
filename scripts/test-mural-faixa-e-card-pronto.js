@@ -240,6 +240,11 @@ const flush = () => new Promise((r) => setTimeout(r, 0));
   ok('🧨 card-infográfico nasce recolhido, com "Ver card completo ▾" (aria-expanded=false, aria-controls do corpo)', c && c.classList.contains('mv-fechado') && b && b.getAttribute('aria-expanded') === 'false'
     && /Ver card completo/.test(b.textContent) && !!pc.querySelector('#' + b.getAttribute('aria-controls')));
   ok('o card recolhido já traz o card inteiro no HTML (Objetivo, Desfecho, números, prática, "Ler a análise completa")', c && c.querySelector('.mv2-et') && c.querySelector('.mv2-nums') && c.querySelector('.mv2-pra') && /Ler a análise completa/.test(c.textContent));
+  // 🧨 O 1º bloco descritivo é marcado pela ORDEM, não pelo rótulo: na revisão ele se chama "Foco", e um teste preso
+  // à palavra "Objetivo" deixaria a revisão passar sem nada descritivo no card recolhido.
+  ok('🧨 o 1º bloco descritivo leva mv2-et-1 (fica visível recolhido) e o 2º leva mv2-et-mais', c
+    && c.querySelectorAll('.mv2-et-1').length === 1 && c.querySelector('.mv2-et').classList.contains('mv2-et-1')
+    && c.querySelectorAll('.mv2-et-mais').length === c.querySelectorAll('.mv2-et').length - 1);
   c.querySelector('h3').dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true }));
   c = cardEl(); b = c.querySelector('[data-mv-expandir]');
   ok('🧨 1º clique no card recolhido abre o card inteiro no lugar (não vai para a página do artigo)', run('muralDetalhe') === null && c.classList.contains('mv-aberto') && !c.classList.contains('mv-fechado') && b.getAttribute('aria-expanded') === 'true' && /Recolher/.test(b.textContent));
@@ -262,8 +267,11 @@ const flush = () => new Promise((r) => setTimeout(r, 0));
   ok('painel do professor: o mesmo card recolhido, com os botões do professor', !!g.querySelector('[data-mural-abrir="pubmed:101"].mv-fechado [data-mv-expandir]') && !!g.querySelector('[data-mural-abrir="pubmed:101"] [data-adm-editav]'));
 
   // ── 5. CSS (tema por variáveis, mesma altura recolhido, celular sem rolagem lateral da página) ─────────────────
-  ok('recolhido: corpo de altura fixa e só o quadro do Resultado', /\n\.mv-card\.mv-fechado \.mv-corpo\.mv-corpo2\{height:14\.5rem\}/.test(html)
-    && /\n\.mv-card\.mv-fechado \.mv2-et,\.mv-card\.mv-fechado \.mv2-pra,\.mv-card\.mv-fechado>\.mv-pe,\.mv-card\.mv-fechado \.mv-img,\.mv-card\.mv-fechado \.mv2-res>em\{display:none\}/.test(html)
+  // 04/12/2026: o 1º bloco descritivo (Objetivo no ensaio, Foco na revisão) passa a aparecer também no card
+  // recolhido, a pedido do professor; o corpo cresce o que ele ocupa. Só os blocos seguintes ficam escondidos.
+  ok('recolhido: corpo de altura fixa, o 1º bloco descritivo e o quadro do Resultado', /\n\.mv-card\.mv-fechado \.mv-corpo\.mv-corpo2\{height:18\.3rem\}/.test(html)
+    && /\n\.mv-card\.mv-fechado \.mv2-et-mais,\.mv-card\.mv-fechado \.mv2-pra,\.mv-card\.mv-fechado>\.mv-pe,\.mv-card\.mv-fechado \.mv-img,\.mv-card\.mv-fechado \.mv2-res>em\{display:none\}/.test(html)
+    && !/\.mv-card\.mv-fechado \.mv2-et,/.test(html)
     && /\n\.mv-card\.mv-fechado:not\(\.mv-sem-graf\) \.mv2-nums\{display:none\}/.test(html));
   ok('card recolhido não estica com o vizinho aberto', /\n\.mv-card\.mv-fechado\{align-self:start\}/.test(html));
   ok('faixa: 3 lado a lado no computador; no celular rola só dentro da faixa', /\n\.mv-coms-lista\{display:grid;grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/.test(html)

@@ -1,30 +1,44 @@
 ---
 tags: [cofre, pendencias]
-atualizado: 2026-12-04
+atualizado: 2026-12-05
 ---
 
 # Pendências
 
-## 🔤 PENTE: O QUE FICOU PARA O PROFESSOR DECIDIR (04/12/2026 — ESPERA O PROFESSOR)
+## ❓ "O que isto muda na prática": título de IA DENTRO do molde do servidor (05/12/2026 — ESPERA O PROFESSOR)
 
-A limpeza das palavras vetadas ([[Decisões]] 2026-12-04) gravou 362 trocas. Três grupos não gravei, porque mudam o
-que o aluno lê como gabarito ou apagam conteúdo:
+O pente de 04/12 proíbe o título retórico da família "o que X e o que não X / o que isto muda". Esse título está
+**em todas as 420 discussões do Mural** (`select count(*) filter (where markdown like '%## O que isto muda na
+prática%')` = 420 de 420), porque ele não é escolha de quem escreve: é um dos cinco cabeçalhos que o molde do
+servidor exige (`SISTEMA`/`montarPrompt` de `lib/discussao.js`), ao lado de Pergunta e contexto, Métodos, Achados
+e Limitações. O `discussao.js validar` recusa a discussão que não trouxer os cinco.
 
-1. **Sete glosas de sigla de figura.** Frases que existem só para dizer que o "FT4" **dentro da imagem** quer dizer
-   T4 livre. Trocar deixa "T4 livre (T4 livre)"; cortar tira do leitor a única linha que explica o rótulo da figura.
-   - Mural, `pubmed:42835826`: "A Tabela 2 identifica, na legenda, as siglas de imagem (FT3, T3 livre; FT4, T4 livre)."
-   - Mural, discussão do ETJ (journalrss): "…coma mixedematoso. FT4, T4 livre; IV, intravenoso."
-   - Resumos, item 77 (Tireoide / Avaliação da Função e Imagem): "T4 e **T4 livre (FT4)** também caem".
-   - Resumos, item 78 (Hipotireoidismo): "Diagnóstico do hipotireoidismo pelo TSH e **T4 livre (FT4)**:".
-   - Resumos, item 86 (Tireoide e Gestação): "**FT3/FT4: T3 e T4 livres**" e "o **T4 livre (FT4)** sobe um pouco".
-   Caminho possível: escrever "T4 livre, rotulado FT4 na figura", ou trocar a arte.
-2. **Uma alternativa de prova, que é o gabarito.** `ENDODIRECT-1890`, alternativa A: "indicada justamente na doença
-   mal controlada" → "indicada na doença mal controlada". Corte só enfático; a afirmação clínica não muda.
-3. **Duas trocas que acrescentam palavra que o original não tinha.** O texto diz "T4/fT4"; a troca pura daria
-   "T4/T4 livre", ambíguo. A saída seria "T4 total/T4 livre", mas "total" é palavra nova. São o flashcard
-   `fc-ped-hipocong-1` (verso) e o mapa `mm-ped-hipocong-2021`.
+Trocar custa duas coisas juntas: **o molde** (`lib/discussao.js`, mais os testes que conferem os cabeçalhos) e
+**as 420 discussões gravadas** (uma troca de texto com backup e guarda de md5, pelo padrão do fold). Candidatos a
+substituto, todos descritivos: "Aplicação clínica", "Uso na prática" ou "Consequências para a conduta". Não toquei
+em nada: é conteúdo clínico em massa e cabeçalho de molde. **Aguarda o senhor dizer se troca e por qual.**
 
-Fora disso, uma observação de layout: o mapa `mm-ped-graves-2022` passou a ter um rótulo de 95 caracteres
+## ✅ PENTE DAS PALAVRAS VETADAS: FECHADO (04/12/2026)
+
+As 362 trocas foram gravadas e, em 04/12, o professor aprovou os três grupos que estavam de pé ("Aprovo tudo
+acima"), que entraram logo em seguida:
+
+- **As 7 glosas de sigla de figura** ganharam a forma que ele mesmo sugeriu: a sigla passa a ser nomeada como
+  rótulo da imagem, não como termo nosso — "T4 livre (FT4 na figura)", "T3 e T4 livres, rotulados FT3/FT4 na
+  figura", "o T3 livre e o T4 livre, rotulados FT3 e FT4 na tabela". **A cadeia "FT4" continua no texto de
+  propósito**, porque é o rótulo impresso dentro da arte; quem varrer o acervo procurando FT4 vai encontrar essas
+  5 em `diretrizes` (itens 77, 78 e 86) e 2 nas discussões do Mural, e elas são para ficar até a arte mudar.
+- **A alternativa A da ENDODIRECT-1890** (gabarito) perdeu o "justamente". Gabarito, enunciado e as outras
+  alternativas não foram tocados.
+- **As duas trocas com palavra nova** viraram "T4 total/T4 livre": flashcard `fc-ped-hipocong-1` e mapa
+  `mm-ped-hipocong-2021`.
+
+🧨 **A guarda pegou um erro meu nessa leva, e vale a lição:** escrevi o `tema` do item 77 de cabeça
+("Avaliação da Função Tireoidiana e Imagem") quando o real é "Tireoide: Avaliação da Função e Imagem", e o
+`not exists` recusou as **quatro** trocas do lote de uma vez, não só a errada. Guarda é texto consultado na hora,
+nunca lembrado; e lote guardado em bloco falha em bloco — o que é o comportamento certo.
+
+Sobra uma observação de layout: o mapa `mm-ped-graves-2022` passou a ter um rótulo de 95 caracteres
 ("Dosar T4 livre, T3 livre e TSH; o T3 livre é o marcador mais sensível de hipertireoidismo franco"). Se estourar
 o desenho, a segunda metade pode sair.
 

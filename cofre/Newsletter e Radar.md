@@ -1,9 +1,23 @@
 ---
 tags: [cofre, newsletter, radar]
-atualizado: 2026-12-02
+atualizado: 2026-12-05
 ---
 
 # Newsletter e Radar
+
+## 🧨 A REGRA DA FIGURA DE 04/12 DEIXA ARTIGO SEM `destaques` — E ISSO ESTÁ CERTO (2026-12-05)
+
+A regra que proíbe número do próprio trabalho dos autores no `pagina.destaques` e arcabouço dos autores como
+figura (pedido do professor de 04/12) teve o primeiro dia inteiro de uso: **6 dos 25 artigos da noite saíram com
+`destaques` vazio** e 3 com menos de 3. São os que não têm número clínico nenhum no resumo — pré-clínico
+(miR-335-3p na pancreatite, NNAT-SERCA2 na MASLD, folículos de suíno in vitro), revisão de mecanismo (ac4C no
+esqueleto) e revisão sem desfecho numérico (saúde digital no diabetes tipo 1 pediátrico, harmonização das
+classificações de obesidade).
+
+**Não há buraco na página.** Em `muralPaginaHTML`, com `destaques` vazio o herói continua renderizando a figura
+(`mv-hero` sem `mv-hero2`); o que desaparece é só a fileira de números. A alternativa — preencher com "4 níveis
+qualitativos de evidência" ou "145 referências incluídas" — é o que o professor mandou tirar. Então, em artigo sem
+número clínico, `destaques` vazio é o resultado correto, e não sinal de lote mal escrito.
 
 ## 🤖 ROTINA DIÁRIA DO CLAUDE CODE NO LUGAR DA API (2026-11-30)
 Desde a v555 o radar, as Breaking News, a página + card do Mural e as discussões automáticas não chamam mais a API
