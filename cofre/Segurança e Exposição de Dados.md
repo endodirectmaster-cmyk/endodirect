@@ -1,9 +1,28 @@
 ---
 tags: [cofre, seguranca, supabase]
-atualizado: 2026-11-18
+atualizado: 2026-12-05
 ---
 
 # Segurança e Exposição de Dados
+
+
+## 🔓 12 TABELAS DE BACKUP ABERTAS PELA CHAVE PÚBLICA (2026-12-05) — FECHADAS
+
+O `create table <bkp> as select ...` **não liga RLS**. Toda tabela de backup criada assim fica no schema `public`,
+com os grants que o Supabase dá a `anon` e `authenticated` por padrão: qualquer pessoa com a chave pública do app
+lia (e escrevia) o conteúdo pelo PostgREST. Eram 12, entre elas `endodirect_support_bkp_20261201` — mensagens de
+suporte, que podem trazer nome e e-mail de aluno — e sete backups meus do Mural de 30/11, 04/12 e 05/12.
+
+- **Como achar:** `get_advisors` com `type: security`. O que importa é o lint **`rls_disabled_in_public`**, nível
+  ERROR. O lint `rls_enabled_no_policy` (INFO) é o estado CERTO: RLS ligada e sem política = ninguém entra por
+  `anon`/`authenticated`, e o serviço (esta sessão, as funções SECURITY DEFINER) passa normalmente.
+- **Conserto:** `alter table public.<tabela> enable row level security;` em cada uma. Não quebra nada: nenhuma
+  delas é lida pelo código (conferido com grep no repositório) e o papel de serviço ignora RLS.
+- **Regra nova:** toda vez que criar uma tabela de backup, ligue a RLS na mesma chamada.
+- As 4 tabelas de agosto (`bkp_provas_20260821`, `bkp_diretrizes_20260821` e companhia) estão com RLS desligada
+  mas **sem grant** para `anon`/`authenticated` — por isso o advisor não as acusa, e por isso não são expostas.
+- Chegou por outra conversa do professor, que viu o alerta do Supabase. Confirmado aqui antes de mexer: o número
+  certo é 12 com RLS desligada, não 16 (as outras estavam no lint INFO, que é o estado desejado).
 
 ## 📱 CONTA COMPARTILHADA: APARELHOS CADASTRADOS (2026-11-18)
 
