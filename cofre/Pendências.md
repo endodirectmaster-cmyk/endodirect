@@ -1,9 +1,22 @@
 ---
 tags: [cofre, pendencias]
-atualizado: 2026-12-04
+atualizado: 2026-12-05
 ---
 
 # Pendências
+
+## ❓ "O que isto muda na prática": título de IA DENTRO do molde do servidor (05/12/2026 — ESPERA O PROFESSOR)
+
+O pente de 04/12 proíbe o título retórico da família "o que X e o que não X / o que isto muda". Esse título está
+**em todas as 420 discussões do Mural** (`select count(*) filter (where markdown like '%## O que isto muda na
+prática%')` = 420 de 420), porque ele não é escolha de quem escreve: é um dos cinco cabeçalhos que o molde do
+servidor exige (`SISTEMA`/`montarPrompt` de `lib/discussao.js`), ao lado de Pergunta e contexto, Métodos, Achados
+e Limitações. O `discussao.js validar` recusa a discussão que não trouxer os cinco.
+
+Trocar custa duas coisas juntas: **o molde** (`lib/discussao.js`, mais os testes que conferem os cabeçalhos) e
+**as 420 discussões gravadas** (uma troca de texto com backup e guarda de md5, pelo padrão do fold). Candidatos a
+substituto, todos descritivos: "Aplicação clínica", "Uso na prática" ou "Consequências para a conduta". Não toquei
+em nada: é conteúdo clínico em massa e cabeçalho de molde. **Aguarda o senhor dizer se troca e por qual.**
 
 ## ✅ PENTE DAS PALAVRAS VETADAS: FECHADO (04/12/2026)
 

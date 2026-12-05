@@ -1,6 +1,6 @@
 ---
 tags: [cofre, decisoes]
-atualizado: 2026-12-04
+atualizado: 2026-12-05
 ---
 
 # Decisões
@@ -8,6 +8,12 @@ atualizado: 2026-12-04
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **📊 `destaques` VAZIO É RESULTADO VÁLIDO (2026-12-05).** Primeiro dia inteiro com a regra da figura de 04/12:
+  6 dos 25 artigos do Mural saíram sem nenhum número em `pagina.destaques`, porque o resumo não traz número
+  clínico (pré-clínico e revisão de mecanismo). A página não fica com buraco — o herói mantém a figura e só a
+  fileira de números desaparece. Preencher com número do trabalho dos autores é o que ele mandou tirar, então
+  fica vazio. Detalhe em `cofre/Newsletter e Radar.md`.
+
 - **🧹 PENTE DAS PALAVRAS VETADAS: 362 TROCAS NO ACERVO INTEIRO (2026-12-04).** Pedido dele depois de ver "O que
   o escore decide, e o que não decide" no capítulo de apoplexia: *"Faça um pente e coloque na sua skill para nunca
   usar esses tipos de expressões"*, depois *"Passar por todos eles. Discussões, questões, flashcards e assim vai."*
