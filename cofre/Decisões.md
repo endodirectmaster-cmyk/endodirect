@@ -8,6 +8,35 @@ atualizado: 2026-12-05
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🎯 HERÓI DE EIXO ÚNICO E NÚMEROS EM CAIXA BRANCA (2026-12-05, v576).** Começou com um incômodo dele:
+  *"estou incomodado com essa frase da preparação para a prova de título lá no cantinho. Eu acho que
+  ficaria melhor toda essa frase do lado mais centralizado, abaixo de a maior plataforma (...). Mas essa
+  parte do GIF também ficou muito boa."*
+
+  **O erro foi meu, e foi de diagnóstico.** Tentei duas vezes mover a frase: centralizada sob o título,
+  e depois com a linha das sociedades também centralizada embaixo. Ele reprovou as duas — *"nenhuma das
+  duas formas ficou boa"* — e tinha razão. O problema não era onde a frase estava: **o herói tinha dois
+  eixos brigando**, o título centralizado no eixo da página e o resto encostado no eixo da coluna da
+  esquerda. Qualquer coisa movida de um eixo para o outro continua parecendo deslocada. Só quando
+  desisti de remendar e perguntei *por que* as duas tentativas falharam é que apareceu a saída: **tirar
+  um dos eixos**. Mostrei as duas opostas — eixo único com o carrossel embaixo (D) ou manter as duas
+  colunas e centralizar o bloco da esquerda nele mesmo (E) — e ele ficou com a D.
+
+  **Como está agora:** título, frase, números e botões centralizados; carrossel embaixo com **920 px**
+  (contra 808 ao lado do texto); linha das sociedades fechando o bloco. Herói de 743 px, contra 517.
+  🧨 **Não devolva `display:grid` ao herói sem devolver junto os alinhamentos à esquerda**: meia mudança
+  traz os dois eixos de volta. O aviso está escrito no CSS.
+
+  **A caixa branca** (*"eu apenas colocaria dentro de uma caixa branca, por exemplo, para frisar mais"*):
+  num herói todo escuro ela é o único bloco claro da tela, e é isso que faz os números pararem o olho.
+  Filetes entre os três, sombra, e **o número mudou de dourado para o azul da marca** — dourado sobre
+  branco quase não se lê. Ele perguntou qual eu recomendava entre azul da marca, azul-marinho e dourado
+  escurecido; argumentei pelo azul da marca, porque na landing **o dourado marca assunto e o azul marca
+  ação**, número em caixa é dado, e o azul ainda amarra a caixa aos dois botões logo abaixo. Ele aprovou.
+
+  Conferido no ar em 1.920, 1.366 e no iPhone: título, frase, caixa e sociedades no centro exato, caixa
+  branca com número `rgb(47,98,200)`, carrossel de 920 px, sem rolagem lateral.
+
 - **💻 O MAPA MENTAL DA LANDING VIROU A CAPTURA REAL, DENTRO DE UM MACBOOK (2026-12-05, v574).** Dois
   pedidos no mesmo recado: *"Trocar o mapa mental da landing page por esse daqui, colocando essa imagem
   aí dentro de um MacBook"* (com o print do mapa de hipotireoidismo aberto na plataforma) e *"Colocar o
