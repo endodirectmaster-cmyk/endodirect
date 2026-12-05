@@ -47,14 +47,17 @@ const iGrade = vid.indexOf('class="lp-prof-grid"');
 ok('o título "Videoaulas com os professores" está na seção', iCab >= 0);
 ok('o título vem ACIMA das imagens das videoaulas', iCab >= 0 && iGrade >= 0 && iCab < iGrade, 'título em ' + iCab + ', grade em ' + iGrade);
 ok('o selo "Endocrinologia Essencial" também vem acima', vid.indexOf('Endocrinologia Essencial') >= 0 && vid.indexOf('Endocrinologia Essencial') < iGrade);
-ok('os dois cabeçalhos usam a classe comum .lp-faixa-cab', (secao.match(/class="lp-faixa-cab"/g) || []).length === 2, String((secao.match(/class="lp-faixa-cab"/g) || []).length));
+ok('o cabeçalho das videoaulas usa a classe .lp-faixa-cab', (secao.match(/class="lp-faixa-cab"/g) || []).length === 1, String((secao.match(/class="lp-faixa-cab"/g) || []).length));
 ok('.lp-faixa-cab é centralizado no CSS', /\.lp-faixa-cab\{[^}]*text-align:center/.test(html));
 
 // ---- 4. as colunas são fixas: faixa larga nunca sobra sozinha numa fileira --------------------
-ok('o "Veja por dentro" tem colunas fixas em 2 e em 3', /@media\(min-width:660px\)\{\.lp-show\{grid-template-columns:repeat\(2,1fr\)\}/.test(html) && /@media\(min-width:1000px\)\{\.lp-show\{grid-template-columns:repeat\(3,1fr\)\}/.test(html));
-ok('as faixas largas ocupam a fileira inteira nos dois degraus', /\.lp-shot-wide,\.lp-shot-par\{grid-column:span 2\}/.test(html) && /\.lp-shot-wide\{grid-column:span 3\}/.test(html));
-ok('o card do Mural volta a uma coluna quando são 3', /\.lp-shot-par\{grid-column:auto\}/.test(html));
-ok('são 3 cards simples e 2 faixas largas', (secao.match(/class="lp-shot"/g) || []).length === 2 && (secao.match(/class="lp-shot lp-shot-par"/g) || []).length === 1 && (secao.match(/class="lp-shot lp-shot-wide"/g) || []).length === 2);
+// 🧨 NUNCA 3 COLUNAS: são 4 cards, e com 3 colunas um deles fica órfão numa fileira sozinho.
+ok('o "Veja por dentro" tem colunas fixas em 2 e em 4', /@media\(min-width:660px\)\{\.lp-show\{grid-template-columns:repeat\(2,1fr\)\}/.test(html) && /@media\(min-width:1200px\)\{\.lp-show\{grid-template-columns:repeat\(4,1fr\)\}/.test(html));
+ok('a faixa das videoaulas ocupa a fileira inteira nos dois degraus', /\.lp-shot-wide\{grid-column:span 2\}/.test(html) && /\.lp-shot-wide\{grid-column:span 4\}/.test(html));
+ok('são 4 cards do mesmo tamanho e 1 faixa larga', (secao.match(/class="lp-shot"/g) || []).length === 4 && (secao.match(/class="lp-shot lp-shot-wide"/g) || []).length === 1);
+// O professor pediu o card de Mapas Mentais do tamanho dos outros e o MacBook menor no iPhone.
+ok('o MacBook encolhe no celular', /@media\(max-width:659px\)\{\.lp-mac\{max-width:(\d+)px\}\}/.test(html) && Number(html.match(/@media\(max-width:659px\)\{\.lp-mac\{max-width:(\d+)px\}\}/)[1]) <= 280);
+ok('o card do mapa não é faixa larga', !/lp-shot lp-shot-wide">\s*<div class="lp-shot-tag">✦ Mapas/.test(secao));
 
 if (bad) { console.log('\n' + bad + ' verificação(ões) falharam.'); process.exit(1); }
 console.log('Veja por dentro: MacBook com a imagem real, cabeçalho acima e centralizado, colunas fixas — tudo certo.');

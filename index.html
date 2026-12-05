@@ -4519,8 +4519,8 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
 .lp-mm-branch ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.4rem}
 .lp-mm-branch li{font-size:.8rem;color:#cdd4df;line-height:1.4;padding-left:.6rem;border-left:2px solid #2a3a5c}
 .lp-show{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.1rem;align-items:start}
-@media(min-width:660px){.lp-show{grid-template-columns:repeat(2,1fr)}.lp-shot-wide,.lp-shot-par{grid-column:span 2}}
-@media(min-width:1000px){.lp-show{grid-template-columns:repeat(3,1fr)}.lp-shot-wide{grid-column:span 3}.lp-shot-par{grid-column:auto}}
+@media(min-width:660px){.lp-show{grid-template-columns:repeat(2,1fr)}.lp-shot-wide{grid-column:span 2}}
+@media(min-width:1200px){.lp-show{grid-template-columns:repeat(4,1fr)}.lp-shot-wide{grid-column:span 4}}
 .lp-shot{background:#14203a;border:1px solid #223052;border-radius:16px;padding:1.1rem;display:flex;flex-direction:column}
 .lp-shot-tag{font-size:.62rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#6f9bff;margin-bottom:.7rem}
 .lp-q-stem{font-size:.82rem;color:#e6e9ef;line-height:1.5;margin-bottom:.7rem}
@@ -4537,9 +4537,13 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
    a tela dentro e a câmera no alto; a base é a barra clara, um pouco mais larga que a tampa, com o
    encaixe do polegar no meio.
    🧨 A LARGURA MÁXIMA É DE PROPÓSITO. A captura tem 650 px de conteúdo real: mostrada maior que
-   isso, o texto do mapa borra. Por isso o MacBook para em 680 px e a faixa centraliza o conjunto,
-   em vez de esticar a imagem até a borda. */
-.lp-mac{width:100%;max-width:680px;margin:0 auto}
+   isso, o texto do mapa borra. Dentro do card ela nunca chega perto disso, mas o teto fica aqui
+   para o dia em que alguém quiser soltar o MacBook numa faixa larga.
+   O professor pediu (05/12/2026) que o card ficasse do tamanho dos outros — "senão fica muito
+   desproporcional" — e que no iPhone o MacBook encolhesse: por isso o teto de 250 px no celular. */
+.lp-mac{width:100%;max-width:680px;margin:.25rem auto 0}
+@media(max-width:659px){.lp-mac{max-width:250px}}
+.lp-mac-leg{font-size:.74rem;color:#9aa3b2;line-height:1.45;margin-top:.9rem}
 .lp-mac-tampa{position:relative;background:linear-gradient(180deg,#23252b,#17191e);border:1px solid #32353d;border-radius:13px 13px 5px 5px;padding:13px 12px 15px;box-shadow:0 18px 34px rgba(0,0,0,.42)}
 .lp-mac-tampa::after{content:"";position:absolute;top:5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#3b414c;box-shadow:inset 0 0 0 1px #15171b}
 .lp-mac-tampa img{display:block;width:100%;height:auto;border-radius:4px;background:#1c2a48}
@@ -4595,9 +4599,10 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
    decide por ordem quando a especificidade empata, e .lp-grid, .lp-show e .lp-shot-wide
    estão definidas mais acima. Já me custou uma prévia errada (05/12/2026). */
 /* 🧨 CAIXA COM `span` PRECISA DE UM NÚMERO DE COLUNAS COMBINADO COM ELA. O "Veja por dentro"
-   tem 3 cards e 2 faixas largas; com `auto-fit` o número de colunas mudava com a largura e a
+   tem 4 cards e 1 faixa larga; com `auto-fit` o número de colunas mudava com a largura e a
    faixa caía sozinha numa fileira, com colunas vazias ao lado. As colunas agora são fixas
-   (1, 2 e 3) e as faixas ocupam a fileira inteira em cada degrau — ver as regras do .lp-show.
+   (1, 2 e 4, nunca 3, que deixaria um card órfão) e a faixa ocupa a fileira inteira em cada
+   degrau — ver as regras do .lp-show.
    Aqui em cima só os quatro vídeos passam a ficar lado a lado. */
 @media(min-width:1200px){
   .lp-shot-wide .lp-prof-grid{grid-template-columns:repeat(4,1fr)}
@@ -4798,7 +4803,15 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
             </div>
           </div>
         </div>
-        <div class="lp-shot lp-shot-par">
+        <div class="lp-shot">
+          <div class="lp-shot-tag">✦ Mapas Mentais</div>
+          <div class="lp-mac">
+            <div class="lp-mac-tampa"><img src="img/landing/mapa-mental-hipotireoidismo.webp" width="1042" height="651" loading="lazy" decoding="async" alt="Mapa mental de hipotireoidismo aberto na plataforma, com os ramos de etiologia, quadro clínico, laboratório, tratamento e situações especiais"></div>
+            <div class="lp-mac-base"></div>
+          </div>
+          <div class="lp-mac-leg">O mapa de hipotireoidismo, como ele abre na plataforma. Cada tema tem o seu, pronto para editar.</div>
+        </div>
+        <div class="lp-shot">
           <div class="lp-shot-tag">📢 Mural de Atualizações</div>
           <div class="lp-mural-card">
             <div class="lp-mural-tags"><span class="lp-mural-tag" style="background:rgba(59,111,212,.18);color:#7ab8ff">Diretriz</span><span class="lp-mural-tag" style="background:rgba(245,158,11,.16);color:#f0b35b">Tireoide</span></div>
@@ -4814,18 +4827,6 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
             <div class="lp-mural-tags"><span class="lp-mural-tag" style="background:rgba(20,184,166,.18);color:#5fd3c0">Artigo de revisão</span><span class="lp-mural-tag" style="background:rgba(239,68,68,.16);color:#f87171">Adrenal</span></div>
             <h4>Hiperaldosteronismo primário: quando rastrear e como confirmar — revisão 2026</h4>
             <div class="lp-mural-meta">Atualizado pelo radar diário · Fonte: Endocrine Society</div>
-          </div>
-        </div>
-        <div class="lp-shot lp-shot-wide">
-          <div class="lp-shot-tag">✦ Mapas Mentais</div>
-          <div class="lp-faixa-cab">
-            <span class="lp-mural-tag" style="background:rgba(139,92,246,.18);color:#b79dff;font-size:.6rem;font-weight:700;padding:.12rem .5rem;border-radius:999px">Hipotireoidismo</span>
-            <div class="lp-faixa-tit">Mapas mentais de cada tema</div>
-            <div class="lp-faixa-sub">Abra, edite e use na revisão. Este é o mapa de hipotireoidismo como ele aparece na plataforma.</div>
-          </div>
-          <div class="lp-mac">
-            <div class="lp-mac-tampa"><img src="img/landing/mapa-mental-hipotireoidismo.webp" width="1042" height="651" loading="lazy" decoding="async" alt="Mapa mental de hipotireoidismo aberto na plataforma, com os ramos de etiologia, quadro clínico, laboratório, tratamento e situações especiais"></div>
-            <div class="lp-mac-base"></div>
           </div>
         </div>
         <div class="lp-shot lp-shot-wide">
