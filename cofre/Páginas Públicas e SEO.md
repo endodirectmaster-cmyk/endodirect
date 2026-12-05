@@ -35,7 +35,11 @@ faziam a frase de apoio parecer jogada no canto. 🧨 **Não devolva `display:gr
 alinhamentos à esquerda**: meia mudança traz os dois eixos de volta. No celular a arte não aparece
 (`display:none`).
 Os números ficam numa **caixa branca** (`.lp-stats`) com filetes entre eles e sombra; o número é azul da
-marca, não dourado, porque dourado sobre branco quase não se lê.
+marca, não dourado, porque dourado sobre branco quase não se lê. Desde a v577 o topo tem **três linhas,
+uma de cada**: título (corpo em `clamp(2.6rem,3.2vw,3.4rem)`, uma linha a partir de ~1.200 px), frase de
+apoio (uma linha a partir de ~1.260 px; ela mede 1.166 px) e a linha das sociedades. 🧨 Os tetos de
+largura que havia aqui (24ch no título, 660 px na frase) eram herança do layout de duas colunas e eram o
+que quebrava as linhas; o teto de 3,4rem do título, esse fica, senão a linha estoura em 1.200 px.
 🧨 Qualquer regra nova dentro de `.lp-hero` precisa do **elemento no seletor** (`.lp-hero h1.lp-hero-tit`,
 `.lp-hero p.lp-hero-nota`): escrita só na classe, ela perde para `.lp-hero h1` e `.lp-hero p` e não aplica.
 
