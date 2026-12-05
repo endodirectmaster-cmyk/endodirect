@@ -4353,14 +4353,43 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
 .lp-brand img{width:30px;height:30px;object-fit:contain;border-radius:7px}
 .lp-cta{background:#3b6fd4;color:#fff;border:0;border-radius:999px;padding:.6rem 1.15rem;font-weight:800;cursor:pointer;font-size:.85rem;text-decoration:none;display:inline-block}
 .lp-cta:hover{filter:brightness(1.08)}
-.lp-ghost{background:transparent;color:#cbd2dd;border:1px solid #2a3a5c;border-radius:999px;padding:.6rem 1.15rem;font-weight:700;cursor:pointer;font-size:.85rem;text-decoration:none;display:inline-block}
+.lp-ghost{background:transparent;color:#e3e9f3;border:1px solid #44598a;border-radius:999px;padding:.6rem 1.15rem;font-weight:700;cursor:pointer;font-size:.85rem;text-decoration:none;display:inline-block}
 .lp-hero{text-align:center;padding:4.2rem 0 3rem}
 .lp-eyebrow{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#6f9bff;background:rgba(85,133,232,.12);border:1px solid rgba(85,133,232,.3);padding:.3rem .7rem;border-radius:999px;margin-bottom:1.1rem}
 .lp-hero h1{font-size:2.6rem;line-height:1.12;font-weight:800;margin:0 0 1rem;letter-spacing:-.01em;color:#fff}
 .lp-hero h1 span{color:#f5b32c}
 .lp-hero p{font-size:1.05rem;color:#aeb6c2;max-width:660px;margin:0 auto 1.7rem;line-height:1.6}
 .lp-hero-btns{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap}
-.lp-section{padding:2.6rem 0}
+.lp-section{padding:2rem 0}
+/* ── Acabamentos de 05/12/2026 ──────────────────────────────────────────────
+   Âncoras no topo, herói em duas colunas com amostra do produto, faixa de
+   números no lugar da lista de recursos, botão do topo discreto (o do herói é
+   o primário) e barra fixa no celular, que até aqui ficava sem nenhum botão
+   entre a primeira tela e os planos. */
+.lp-links{display:none;gap:1.3rem;margin-left:auto;margin-right:1.1rem}
+.lp-links a{color:#9aa3b2;font-size:.82rem;font-weight:600;text-decoration:none}
+.lp-links a:hover{color:#e6e9ef}
+@media(min-width:860px){.lp-links{display:flex}}
+.lp-cta-quiet{background:transparent;border:1px solid #44598a;color:#dbe3f0;font-weight:700}
+.lp-cta-quiet:hover{background:rgba(255,255,255,.06);filter:none}
+.lp-stats{display:grid;grid-template-columns:repeat(3,auto);gap:1.1rem;justify-content:center;margin:0 0 1.5rem}
+@media(max-width:420px){.lp-stats{gap:.7rem}.lp-stat b{font-size:1.2rem}.lp-stat span{font-size:.62rem;letter-spacing:.02em}}
+.lp-stat b{display:block;font-size:1.5rem;font-weight:800;color:#f5b32c;line-height:1.05}
+.lp-stat span{font-size:.72rem;color:#8a93a3;letter-spacing:.04em;text-transform:uppercase;font-weight:700}
+.lp-hero-nota{font-size:.78rem;color:#7d8697;margin:1.05rem 0 0}
+.lp-hero-art{display:none}
+.lp-hero-art .lp-shot{margin:0}
+@media(min-width:900px){
+  .lp-hero{display:grid;grid-template-columns:1.02fr .98fr;gap:2.4rem;align-items:center;text-align:left;padding:3.2rem 0 2.6rem}
+  .lp-hero p{margin-left:0}
+  .lp-hero-btns,.lp-stats{justify-content:flex-start}
+  .lp-hero-art{display:block}
+}
+.lp-bar{position:fixed;left:0;right:0;bottom:0;z-index:7;display:none;gap:.8rem;align-items:center;justify-content:space-between;padding:.6rem .9rem;background:rgba(13,20,36,.96);backdrop-filter:blur(8px);border-top:1px solid #21304d}
+.lp-bar b{color:#fff;font-size:.86rem;display:block;line-height:1.2}
+.lp-bar small{font-size:.72rem;color:#9aa3b2}
+.lp-bar-btn{background:#3b6fd4;color:#fff;border-radius:999px;padding:.55rem 1.1rem;font-weight:800;font-size:.82rem;text-decoration:none;white-space:nowrap}
+@media(max-width:860px){.lp-bar{display:flex}#landing-screen{padding-bottom:4.6rem}}
 .lp-sec-title{text-align:center;font-size:1.7rem;font-weight:800;margin:0 0 .5rem;color:#fff}
 .lp-sec-sub{text-align:center;color:#8a93a3;margin:0 auto 2rem;max-width:580px;font-size:.92rem;line-height:1.55}
 .lp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:1rem}
@@ -4457,7 +4486,7 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
 .lp-mm-branch h4{margin:0 0 .6rem;font-size:.74rem;font-weight:800;color:#fff;display:inline-block;padding:.25rem .7rem;border-radius:999px}
 .lp-mm-branch ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.4rem}
 .lp-mm-branch li{font-size:.8rem;color:#cdd4df;line-height:1.4;padding-left:.6rem;border-left:2px solid #2a3a5c}
-.lp-show{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.1rem}
+.lp-show{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.1rem;align-items:start}
 @media(min-width:880px){.lp-shot-wide{grid-column:span 2}}
 .lp-shot{background:#14203a;border:1px solid #223052;border-radius:16px;padding:1.1rem;display:flex;flex-direction:column}
 .lp-shot-tag{font-size:.62rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#6f9bff;margin-bottom:.7rem}
@@ -4499,7 +4528,7 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
 .lp-faq .lp-appstore:hover{background:#fff}
 .lp-foot{border-top:1px solid #21304d;padding:1.8rem 0;text-align:center;color:#9aa6ba;font-size:.8rem}
 .lp-foot a{color:#8a93a3;text-decoration:none}
-@media(max-width:640px){.lp-hero h1{font-size:1.95rem}.lp-hero{padding:2.6rem 0 1.8rem}.lp-hero p{font-size:.96rem}.lp-sec-title{font-size:1.4rem}.lp-section{padding:2rem 0}.lp-stage{min-height:380px}}
+@media(max-width:640px){.lp-hero h1{font-size:1.95rem}.lp-hero{padding:2.6rem 0 1.8rem}.lp-hero p{font-size:.96rem}.lp-sec-title{font-size:1.4rem}.lp-section{padding:1.5rem 0}.lp-stage{min-height:380px}}
 @media(max-width:480px){
   .lp-wrap{padding:0 1rem}
   .lp-nav-in{height:56px}
@@ -4571,18 +4600,36 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
   <div id="lp-cupom" style="display:none;background:linear-gradient(90deg,#064e3b,#047857);color:#ecfdf5;padding:.55rem 1rem;text-align:center;font-size:.84rem;line-height:1.5"></div>
   <div class="lp-nav"><div class="lp-wrap lp-nav-in">
     <div class="lp-brand"><img src="logo.png.png" alt="Endodirect">Endodirect</div>
-    <button class="lp-cta">Acessar a plataforma</button>
+    <nav class="lp-links"><a href="#recursos">Recursos</a><a href="#dentro">Veja por dentro</a><a href="#quem">Professores</a><a href="#planos">Planos</a><a href="#faq">Dúvidas</a></nav>
+    <button class="lp-cta lp-cta-quiet">Entrar</button>
   </div></div>
   <div class="lp-wrap">
     <section class="lp-hero">
-      <h1>A plataforma completa de <span>Endocrinologia</span> e Metabologia</h1>
-      <p>Mais de 3 mil questões comentadas, mais de 2 mil flashcards, mapas mentais, simulados, prescrição e um assistente de IA — para quem quer se aprofundar e se manter atualizado. Baseado nas principais diretrizes (SBEM, SBD, ADA).</p>
-      <div class="lp-hero-btns">
-        <button class="lp-cta">Acessar a plataforma</button>
-        <a class="lp-ghost" href="#planos">Ver planos</a>
+      <div class="lp-hero-txt">
+        <h1>A maior plataforma de <span>Endocrinologia</span> e Metabologia</h1>
+        <p>Para quem vai prestar a prova de título e para quem atende todo dia: questões comentadas das provas, resumos das diretrizes vigentes e os artigos novos já lidos e resumidos.</p>
+        <div class="lp-stats">
+          <div class="lp-stat"><b>3.000+</b><span>questões comentadas</span></div>
+          <div class="lp-stat"><b>2.000+</b><span>flashcards</span></div>
+          <div class="lp-stat"><b>100+</b><span>capítulos de estudo</span></div>
+        </div>
+        <div class="lp-hero-btns">
+          <button class="lp-cta" data-modo="cadastro">Começar agora</button>
+          <a class="lp-ghost" href="#planos">Ver planos</a>
+        </div>
+        <p class="lp-hero-nota">Baseado nas principais diretrizes: SBEM, SBD e ADA.</p>
+      </div>
+      <div class="lp-hero-art" aria-hidden="true">
+        <div class="lp-shot">
+          <div class="lp-shot-tag">Banco de Questões</div>
+          <div class="lp-q-stem">Mulher de 34 anos, TSH 8,2 mUI/L, T4 livre normal, anti-TPO positivo, sem sintomas. Qual a conduta?</div>
+          <div class="lp-q-opt">A. Repetir o TSH em 6 a 12 semanas</div>
+          <div class="lp-q-opt ok">B. Iniciar levotiroxina ✓</div>
+          <div class="lp-q-opt">C. Solicitar ultrassonografia de tireoide</div>
+        </div>
       </div>
     </section>
-    <section class="lp-section">
+    <section class="lp-section" id="recursos">
       <h2 class="lp-sec-title">Tudo o que você precisa para estudar</h2>
       <p class="lp-sec-sub">Ferramentas integradas para teoria, prática clínica e revisão.</p>
       <div class="lp-grid">
@@ -4603,7 +4650,7 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
         <div class="lp-card"><div class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6M15.8 15.8a5.4 5.4 0 0 0 0-7.6"/><path d="M5.5 5.5a9.2 9.2 0 0 0 0 13M18.5 18.5a9.2 9.2 0 0 0 0-13"/></svg></div><h3>Mural de Atualizações</h3><p>Radar diário com os artigos mais relevantes das principais revistas.</p></div>
       </div>
     </section>
-    <section class="lp-section">
+    <section class="lp-section" id="dentro">
       <h2 class="lp-sec-title">Veja por dentro</h2>
       <p class="lp-sec-sub">Exemplos do conteúdo e das ferramentas que você usa na plataforma.</p>
       <div class="lp-show">
@@ -4729,7 +4776,7 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
         </div>
       </div>
     </section>
-    <section class="lp-section">
+    <section class="lp-section" id="quem">
       <h2 class="lp-sec-title">Quem ensina</h2>
       <p class="lp-sec-sub">Conteúdo produzido por endocrinologistas com sólida formação e experiência em ensino.</p>
       <div class="lp-team">
@@ -4818,7 +4865,7 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
         var bv=document.getElementById('lp-bf-ver');if(bv&&!bv.__ok){bv.__ok=1;bv.addEventListener('click',function(){set(true);var pl=document.getElementById('planos');if(pl)pl.scrollIntoView({behavior:'smooth',block:'start'});});}
         applyFounder();}).catch(function(){});})();</script>
     </section>
-    <section class="lp-section">
+    <section class="lp-section" id="faq">
       <h2 class="lp-sec-title">Perguntas frequentes</h2>
       <p class="lp-sec-sub">Tudo o que você precisa saber antes de começar.</p>
       <div class="lp-faq">
@@ -4853,6 +4900,10 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
     </div>
   </div>
   <div class="lp-foot"><div class="lp-wrap">© <span id="lp-year"></span> Endodirect · Educação médica em Endocrinologia · <a href="mailto:contato@endodirect.com.br">contato@endodirect.com.br</a> · <a href="/resumos">Resumos de diretrizes</a> · <a href="/privacidade" target="_blank" rel="noopener">Privacidade</a> · <a href="/termos" target="_blank" rel="noopener">Termos</a></div></div>
+  <div class="lp-bar">
+    <div><b>Gold · 12× R$ 69</b><small>por mês, no plano anual</small></div>
+    <a class="lp-bar-btn" href="#planos">Ver planos</a>
+  </div>
 </div>
 
 <div id="login-screen" style="display:none">

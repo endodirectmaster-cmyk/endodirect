@@ -26,8 +26,14 @@ ok('título até 60 caracteres', titulo.length <= 60, String(titulo.length));
 const desc = meta(/<meta name="description" content="([^"]*)">/) || '';
 ok('meta description existe, entre 120 e 160 caracteres', desc.length >= 120 && desc.length <= 160, desc.length + ': ' + desc);
 // Os números da description são os da landing: se a landing mudar, a description não pode mentir.
-const hero = (html.match(/<section class="lp-hero">[\s\S]*?<\/p>/) || [''])[0];
-ok('números da description são os da landing', /Mais de 3 mil questões comentadas, mais de 2 mil flashcards/.test(hero) && /3 mil questões/.test(desc) && /2 mil flashcards/.test(desc));
+// 05/12/2026: os números saíram do parágrafo do herói e foram para a faixa `.lp-stats` ("3.000+ questões
+// comentadas", "2.000+ flashcards"). A conferência passa a olhar o HERÓI INTEIRO, não só o 1º parágrafo —
+// a garantia é a mesma (o número prometido na busca tem de estar à vista na página), e aceita as duas
+// grafias, "3 mil" e "3.000".
+const hero = (html.match(/<section class="lp-hero">[\s\S]*?<\/section>/) || [''])[0];
+const naLanding = (n, palavra) => new RegExp('(' + n + ' mil|' + n + '\\.000)[^<]{0,40}' + palavra, 'i').test(hero)
+  || (new RegExp('>' + n + '\\.000\\+?<').test(hero) && new RegExp('>[^<]*' + palavra, 'i').test(hero));
+ok('números da description são os da landing', naLanding(3, 'quest') && naLanding(2, 'flashcard') && /3 mil questões/.test(desc) && /2 mil flashcards/.test(desc));
 ok('canonical na raiz do domínio com www', /<link rel="canonical" href="https:\/\/www\.endodirect\.com\.br\/">/.test(head));
 ['og:type', 'og:site_name', 'og:locale', 'og:url', 'og:title', 'og:description', 'og:image'].forEach((p) => {
   ok('Open Graph: ' + p, new RegExp('<meta property="' + p + '" content="[^"]+">').test(head));
