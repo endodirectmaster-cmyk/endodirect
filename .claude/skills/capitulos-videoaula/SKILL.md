@@ -103,6 +103,13 @@ Regras do projeto para escrever no banco (ver `cofre/Dados e Supabase.md`):
    backed_up_at, motivo) select 'main-antes-capitulos-<data>', payload, now(), '<motivo>'
    from endodirect_global_state where id='main';`. O insert é simples: a tabela não tem
    chave única, então `on conflict` falha.
+🧨 **`jsonb_set` com `false` no fim não cria o `caps` que ainda não existe** (05/12/2026). Vídeo recém-subido
+pelo painel não tem a chave `caps` — não é lista vazia, é chave ausente. Com `create_missing` em `false`
+(`jsonb_set(payload, '{...,caps}', <lista>, false)`) o Postgres devolve o payload **inalterado**, sem erro e sem
+aviso: o `update` roda, a linha é reescrita igual e a conferência acusa `caps` nulo. Use `true` no último
+argumento; a guarda do `where` (`jsonb_array_length(coalesce(... ,'[]'))=0`) já garante que não há capítulo a
+sobrescrever. Sempre confira relendo os `caps` gravados — foi isso que pegou o erro.
+
 2. **Guarda:** grave cada vídeo com `jsonb_set` no caminho exato
    (`{diretrizes,<i>,videos,<j>,caps}` ou `{adm_cursos,<k>,caps}`), dentro de um `update`
    cujo `where` confere o `src` e o `titulo` daquele caminho. Assim, se a lista mudou de
