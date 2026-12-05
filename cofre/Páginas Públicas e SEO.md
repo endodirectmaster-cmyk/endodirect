@@ -18,6 +18,15 @@ ocupa a largura toda (`span 4`, quatro vídeos lado a lado); a partir de 1.500 p
 fecham em 3 fileiras de 5 e o herói divide a tela ao meio. Seguem centralizados de propósito: o
 Simulador de Casos e a Prescrição Comentada (1.280 px), os planos (760 px) e a FAQ (760 px).
 
+**"Veja por dentro" (desde 05/12/2026, v574).** Quatro cards do mesmo tamanho — Banco de Questões,
+Flashcards, Mapas Mentais e Mural — e uma faixa larga embaixo, a das videoaulas. As colunas são fixas:
+**1, 2 e 4, nunca 3**, porque com 3 um dos quatro cards ficaria órfão numa fileira. O card de Mapas
+Mentais traz a captura real do mapa de hipotireoidismo dentro de um MacBook em CSS
+(`img/landing/mapa-mental-hipotireoidismo.webp`, 22 KB): o `max-width` de 680 px no computador e de
+250 px no celular existe porque a captura tem 650 px de conteúdo real e borra se for esticada. A faixa
+das videoaulas tem o selo, o título e a linha de apoio **acima** dos vídeos, centralizados
+(`.lp-faixa-cab`). `scripts/test-landing-veja-por-dentro.js` guarda tudo isso no CI.
+
 **Como o herói está montado.** `.lp-hero` é uma grade de duas colunas no desktop (`min-width:900px`):
 `.lp-hero-txt` (título, parágrafo, fileira de números, botões, linha das sociedades) e `.lp-hero-art`
 (o carrossel). No celular a arte não aparece (`display:none`) e o texto fica centralizado.
