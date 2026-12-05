@@ -64,7 +64,9 @@ ok(!/<b>Limitação:<\/b>/.test(js) && !/Cautela:/.test(js) && /<h3>Limitações
     'card: etapas (Objetivo → Desfecho → Resultados → Conclusão) sem frase nem limitação; o desenho do estudo só no rodapé do card-infográfico'); }
 // Card-infográfico (professor, 30/11/2026, com o modelo do outro chat: "Daria para fazer de forma semelhante [...] nos demais?").
 { const v2 = js.slice(js.indexOf('function muralCardV2HTML(c){'), js.indexOf('muralNoticeCardHTML=function(a,admin){'));
-  ok(v2.length > 300 && /tit\(c\.objetivo_icone\|\|MV_ICO_ROT\[rot1\],rot1,c\.objetivo\)/.test(v2) && /tit\(c\.desfecho_icone\|\|MV_ICO_ROT\[rot2\],rot2,c\.desfecho\)/.test(v2) && /g\.tipo==='sequencia'/.test(js) && /class="mv2-res"><small>Resultado/.test(v2) && /Conclusão · na prática/.test(v2)
+  // 04/12/2026: os dois blocos passaram a ser montados numa lista, para o 1º levar mv2-et-1 e aparecer também no
+  // card recolhido (o rótulo muda — Objetivo no ensaio, Foco na revisão —, então quem decide é a ordem).
+  ok(v2.length > 300 && /c\.objetivo_icone\|\|MV_ICO_ROT\[rot1\],rot1,c\.objetivo/.test(v2) && /c\.desfecho_icone\|\|MV_ICO_ROT\[rot2\],rot2,c\.desfecho/.test(v2) && /mv2-et-mais':'mv2-et-1'/.test(v2) && /g\.tipo==='sequencia'/.test(js) && /class="mv2-res"><small>Resultado/.test(v2) && /Conclusão · na prática/.test(v2)
     && /var MV_ICO=\{/.test(js) && /g\.tipo==='proporcao'/.test(js) && /if\(c&&\(c\.resultado\|\|c\.pratica\)\)\{\s*corpo=muralCardV2HTML\(c\);/.test(js),
     'card-infográfico: Objetivo e Desfecho com ícone, quadro de Resultado (proporção/barras/esquema + números + fonte), Conclusão na prática com ícones'); }
 ok(/muralNoticeCardHTML=function\(a,admin\)/.test(js) && /data-adm-artigo=/.test(js), 'card do professor com Gerar/Refazer página');
