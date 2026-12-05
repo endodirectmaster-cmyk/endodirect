@@ -8,6 +8,44 @@ atualizado: 2026-12-05
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🖥️ A LANDING PASSOU A OCUPAR A TELA (2026-12-05, v573).** Pergunta dele, com print da Memed ao lado:
+  *"Não dá para deixar esse site do Direct ocupando toda a tela do computador, como existe, por exemplo,
+  nessa tela do Memed?"*, e depois *"Por dentro da plataforma já está tudo normal. Eu me refiro mais a
+  essa página da landing page mesmo."* Ele estava certo nas duas pontas: o app já era de ponta a ponta
+  (barra lateral + `.panel{flex:1}`); quem estava preso era só a landing, com `.lp-wrap` em **1.100 px** —
+  numa tela de 1.920 px, **410 px de vazio de cada lado**.
+
+  Mostrei três larguras (1.100, 1.360 e 1.760) e ele escolheu a maior: *"Acho que tela cheia fica melhor."*
+  O miolo vai a **1.760 px**, com recuo de 2,5 rem a partir de 1.100 px. Daí para cima:
+
+  | a partir de | o que muda |
+  |---|---|
+  | 1.200 px | "Veja por dentro" em 4 colunas, faixa das videoaulas de ponta a ponta com os 4 vídeos lado a lado, professores numa fileira só |
+  | 1.500 px | os 15 cards de recursos em 3 fileiras de 5, herói dividindo a tela ao meio |
+
+  **🧨 A CASCATA DECIDE POR ORDEM QUANDO A ESPECIFICIDADE EMPATA.** Escrevi o bloco de tela larga junto do
+  `.lp-wrap`, no começo das regras da landing, e **metade dele não aplicou**: `.lp-grid`, `.lp-show` e
+  `.lp-shot-wide` estão definidas 150 linhas abaixo, com a mesma especificidade, e ganham por vir depois.
+  A prévia saiu errada e eu só vi porque fui conferir a figura. O bloco agora fica **depois de todas as
+  regras `.lp-`**. É o mesmo tropeço de `.lp-hero-nota` no mesmo dia, pela outra metade da regra: lá foi
+  especificidade, aqui foi ordem.
+
+  **🧨 CAIXA QUE OCUPA 2 COLUNAS ESTOURA QUANDO O GRID CRESCE.** A caixa das videoaulas tem
+  `grid-column:span 2` e o `.lp-show` é `auto-fit`. Com o miolo maior o grid abriu 5 colunas e a caixa
+  caiu sozinha na 2ª fileira, com **3 colunas vazias ao lado**. Toda caixa com `span` precisa de um número
+  de colunas combinado com ela, não de `auto-fit`. Hoje são 4 colunas e `span 4`.
+
+  **O que ficou de propósito sem esticar:** o Simulador de Casos e a Prescrição Comentada (duas conversas
+  de altura fixa — esticadas, a linha fica comprida e a caixa parece vazia) seguem centralizados em
+  1.280 px, e os planos em 760 px, porque são dois cartões.
+
+  **O limite de 1.760 px é escolha, não esquecimento:** acima disso a linha de texto deixa de ser
+  confortável. Num monitor de 2.560 px voltam 400 px de margem.
+
+  Conferido em 390, 768, 1.024, 1.200, 1.280, 1.366, 1.440, 1.600, 1.920 e 2.560 px, e no ar depois:
+  sem rolagem lateral, sem fileira com buraco, celular inalterado, as três videoaulas em HLS tocando
+  (`readyState` 4) na faixa larga.
+
 - **🛬 LANDING MODERNIZADA EM QUATRO LEVAS (2026-12-05, v569 a v572).** Pergunta dele: *"acho que vale a
   pena mexer em algo da landing page para deixar mais moderno, mais bonito, mais funcional?"* → *"Pode
   fazer os ajustes."*, e depois mais três rodadas de prévia e aprovação. O que entrou:

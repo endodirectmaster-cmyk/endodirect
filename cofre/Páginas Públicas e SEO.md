@@ -10,6 +10,14 @@ atualizado: 2026-12-05
 Quatro levas de modernização, cada uma com prévia e aprovação dele. O detalhe das decisões e das
 armadilhas está em `cofre/Decisões.md` (entrada de 05/12). O que importa guardar aqui:
 
+**Largura (desde 05/12/2026, v573).** O miolo (`.lp-wrap`) vai até **1.760 px**, não 1.100: numa tela
+de 1.920 px sobram 80 px de cada lado. As quebras ficam num bloco `@media` **no fim** das regras da
+landing — `.lp-grid`, `.lp-show` e `.lp-shot-wide` estão definidas acima e, com a mesma especificidade,
+ganhariam por ordem. A partir de 1.200 px o "Veja por dentro" fica em 4 colunas e a faixa das videoaulas
+ocupa a largura toda (`span 4`, quatro vídeos lado a lado); a partir de 1.500 px os 15 cards de recursos
+fecham em 3 fileiras de 5 e o herói divide a tela ao meio. Seguem centralizados de propósito: o
+Simulador de Casos e a Prescrição Comentada (1.280 px), os planos (760 px) e a FAQ (760 px).
+
 **Como o herói está montado.** `.lp-hero` é uma grade de duas colunas no desktop (`min-width:900px`):
 `.lp-hero-txt` (título, parágrafo, fileira de números, botões, linha das sociedades) e `.lp-hero-art`
 (o carrossel). No celular a arte não aparece (`display:none`) e o texto fica centralizado.
