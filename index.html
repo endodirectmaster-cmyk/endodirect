@@ -4386,13 +4386,20 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
 @media(min-width:860px){.lp-links{display:flex}}
 .lp-cta-quiet{background:#3b6fd4;border:1px solid #3b6fd4;color:#fff;font-weight:700}
 .lp-cta-quiet:hover{background:#4a7ee4;border-color:#4a7ee4;filter:none}
-.lp-stats{display:grid;grid-template-columns:repeat(3,auto);gap:1.1rem;justify-content:center;margin:0 0 1.5rem}
-@media(max-width:420px){.lp-stats{gap:.7rem}.lp-stat b{font-size:1.2rem}.lp-stat span{font-size:.62rem;letter-spacing:.02em}}
-.lp-stat b{display:block;font-size:1.5rem;font-weight:800;color:#f5b32c;line-height:1.05}
-.lp-stat span{font-size:.72rem;color:#8a93a3;letter-spacing:.04em;text-transform:uppercase;font-weight:700}
+/* 🔢 OS NÚMEROS DENTRO DE UMA CAIXA BRANCA (05/12/2026, pedido do professor: "eu apenas colocaria
+   dentro de uma caixa branca, por exemplo, para frisar mais"). Num herói todo escuro, a caixa
+   branca é o único bloco claro da tela: é o que faz os números pararem o olho. Os números mudam
+   de cor junto com o fundo — dourado sobre branco quase não se lê. */
+.lp-stats{display:inline-grid;grid-template-columns:repeat(3,auto);gap:0;justify-content:center;margin:0 0 1.4rem;background:#fff;border-radius:16px;padding:.85rem 1.1rem;box-shadow:0 14px 34px rgba(4,10,24,.45)}
+.lp-stat{padding:0 1rem}
+.lp-stat + .lp-stat{border-left:1px solid #e3e8f2}
+@media(min-width:620px){.lp-stats{padding:1rem 1.2rem}.lp-stat{padding:0 1.6rem}}
+@media(max-width:420px){.lp-stats{padding:.7rem .5rem}.lp-stat{padding:0 .55rem}.lp-stat b{font-size:1.2rem}.lp-stat span{font-size:.62rem;letter-spacing:.02em}}
+.lp-stat b{display:block;font-size:1.5rem;font-weight:800;color:#2f62c8;line-height:1.05}
+.lp-stat span{font-size:.72rem;color:#6b7488;letter-spacing:.04em;text-transform:uppercase;font-weight:700}
 /* 🧨 `.lp-hero p` (0,1,1) vence `.lp-hero-nota` (0,1,0): o tamanho e a margem escritos só na classe
    nunca valeram, e a linha ficava colada nos botões. Daqui em diante, com o seletor mais específico. */
-.lp-hero p.lp-hero-nota{font-size:.9rem;margin:1.6rem 0 0;color:#98a2b3;line-height:1.55;text-wrap:balance}
+.lp-hero p.lp-hero-nota{font-size:.9rem;margin:1.6rem auto 0;color:#98a2b3;line-height:1.55;text-wrap:balance}
 .lp-hero-art{display:none;position:relative;min-height:264px}
 .lp-hero-art .lp-shot{margin:0}
 /* Carrossel do herói: três telas da plataforma, 5 s cada, em ciclo de 15 s.
@@ -4411,23 +4418,23 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
   .lp-hero-pane:first-child{opacity:1}
   .lp-hero-hl{-webkit-animation:none;animation:none;border-color:#2e7d54;background:rgba(95,211,154,.1);color:#7fe0ad;font-weight:600}
 }
+/* 🎯 HERÓI DE EIXO ÚNICO (05/12/2026). O herói era uma grade de duas colunas, com o título
+   centralizado na página e o resto encostado no eixo da coluna da esquerda: dois eixos brigando,
+   e a frase de apoio parecia jogada no canto ("estou incomodado com essa frase (...) lá no
+   cantinho"). Mexer a frase de um eixo para o outro não resolveu — tentei, e ele reprovou as duas
+   formas. O que resolve é tirar um dos eixos: agora tudo é centralizado e o carrossel vai embaixo,
+   com o palco inteiro. 🧨 Não devolva `display:grid` aqui sem devolver junto os alinhamentos à
+   esquerda: meia mudança traz os dois eixos de volta. */
 @media(min-width:900px){
-  .lp-hero{display:grid;grid-template-columns:1.02fr .98fr;gap:1.6rem 2.4rem;align-items:center;text-align:left;padding:3.2rem 0 2.6rem}
-  /* 🧨 `.lp-hero h1` (0,1,1) ganha de `.lp-hero-tit` (0,1,0): a margem automática escrita só na
-     classe NÃO centralizava, e o título ficava encostado à esquerda. Mesma armadilha da linha
-     das sociedades, no mesmo dia. Com o elemento no seletor, e `justify-self` por garantia. */
-  .lp-hero h1.lp-hero-tit{grid-column:1 / -1;justify-self:center;max-width:24ch;margin:0 0 .2rem}
-  /* Justificado só aqui, onde o texto é alinhado à esquerda em coluna larga. No celular o herói é
-     centralizado e justificar brigaria com isso; `text-wrap:balance` também sai, porque equilibrar
-     as linhas e esticá-las são decisões que se atrapalham. */
-  .lp-hero p{margin-left:0;text-align:justify;text-justify:inter-word}
-  /* A linha das sociedades NÃO entra no justificado: são poucas palavras por linha e os vãos entre
-     elas ficam enormes ("Alinhado    às    diretrizes    da"). Fica à esquerda, com as linhas
-     equilibradas. */
-  .lp-hero p.lp-hero-nota{text-align:left;text-wrap:balance}
-  .lp-hero-btns,.lp-stats{justify-content:flex-start}
-  .lp-stats{gap:2.6rem}
-  .lp-hero-art{display:block}
+  .lp-hero{text-align:center;padding:2.8rem 0 2.4rem}
+  .lp-hero h1.lp-hero-tit{max-width:24ch;margin:0 auto .9rem}
+  .lp-hero p{margin-left:auto;margin-right:auto;text-align:center}
+  .lp-hero p.lp-hero-nota{text-align:center;text-wrap:balance;margin:1.1rem auto 0}
+  .lp-hero-btns,.lp-stats{justify-content:center}
+  .lp-stats{margin-bottom:1.4rem}
+  /* O carrossel tem 920 px no desktop: é a largura em que a questão cabe em linhas curtas sem a
+     caixa ficar oca. A altura mínima de .lp-hero-art continua valendo para as três telas. */
+  .lp-hero-art{display:block;max-width:920px;margin:1.9rem auto 0}
 }
 .lp-bar{position:fixed;left:0;right:0;bottom:0;z-index:7;display:none;gap:.8rem;align-items:center;justify-content:space-between;padding:.6rem .9rem;background:rgba(13,20,36,.96);backdrop-filter:blur(8px);border-top:1px solid #21304d}
 .lp-bar b{color:#fff;font-size:.86rem;display:block;line-height:1.2}
@@ -4621,8 +4628,6 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
 }
 @media(min-width:1500px){
   .lp-grid{grid-template-columns:repeat(5,1fr)}
-  .lp-hero{grid-template-columns:1fr 1fr;gap:4rem}
-  .lp-hero p{max-width:720px}
   /* O Simulador de Casos e a Prescrição Comentada são duas conversas. Esticadas até a borda
      a linha fica comprida e a caixa parece vazia, porque a altura é fixa. Ficam centralizadas. */
   .lp-demo{max-width:1280px;margin-left:auto;margin-right:auto}
@@ -4705,7 +4710,6 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
           <button class="lp-cta" data-modo="cadastro">Começar agora</button>
           <a class="lp-ghost" href="#planos">Ver planos</a>
         </div>
-        <p class="lp-hero-nota">Alinhado às diretrizes da Endocrine Society, SBEM, SBD, ATA e ADA.</p>
       </div>
       <div class="lp-hero-art" aria-hidden="true">
         <div class="lp-hero-pane">
@@ -4751,6 +4755,7 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
           </div>
         </div>
       </div>
+      <p class="lp-hero-nota">Alinhado às diretrizes da Endocrine Society, SBEM, SBD, ATA e ADA.</p>
     </section>
     <section class="lp-section" id="recursos">
       <h2 class="lp-sec-title">Tudo o que você precisa para estudar</h2>
