@@ -8,6 +8,41 @@ atualizado: 2026-12-05
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🛬 LANDING MODERNIZADA EM QUATRO LEVAS (2026-12-05, v569 a v572).** Pergunta dele: *"acho que vale a
+  pena mexer em algo da landing page para deixar mais moderno, mais bonito, mais funcional?"* → *"Pode
+  fazer os ajustes."*, e depois mais três rodadas de prévia e aprovação. O que entrou:
+
+  | versão | o que mudou |
+  |---|---|
+  | v569 | emoji dos 15 cards trocado por ícone SVG de linha (`viewBox="0 0 24 24"`, traço 1,6); grade dos professores 2×2 sem card órfão; plano Standard passou a riscar os três itens que são só do Gold; etiqueta do print "+2.000" → "+3.000" |
+  | v570 | menu com âncoras (Recursos, Veja por dentro, Professores, Planos, Dúvidas); botão do topo "Entrar" discreto; herói partido em texto + arte; fileira de números; barra fixa no celular |
+  | v571 | título "A maior plataforma de Endocrinologia e Metabologia" (pedido dele) |
+  | v572 | herói animado (3 telas em 15 s: questão com a resposta acendendo, flashcard virando, Mural), frase nova, linha das sociedades, texto justificado no desktop |
+
+  **🧨 BOTÃO COM `lp-cta` ABRE O LOGIN, SEM EXCEÇÃO.** O handler da landing é
+  `e.target.closest('.lp-cta,#lp-aovivo-cta')`: quem tem a classe e não tem `data-checkout` cai em
+  `showLoginScreen()`. Por isso a barra fixa do celular leva `class="lp-bar-btn"` e um `href="#planos"`
+  **de propósito** — com `lp-cta` ela abriria a tela de entrada em vez de rolar para os planos. E os dois
+  botões do herói **têm** de manter `lp-cta`, senão param de funcionar.
+
+  **🧨 ESPECIFICIDADE: `.lp-hero p` (0,1,1) GANHA DE `.lp-hero-nota` (0,1,0).** A linha das sociedades
+  nasceu com tamanho e margem escritos só na classe, e **nada aplicou**: ela herdou `margin-top:0` do
+  seletor do parágrafo e ficou colada nos botões. Ele viu antes de mim (*"ficou muito em cima do botão"*).
+  Conserto: `.lp-hero p.lp-hero-nota`. Toda regra nova dentro de `.lp-hero` precisa do elemento no seletor.
+
+  **🧨 ALTERNATIVA NOVA ESTOURA A ALTURA DO CARROSSEL.** As telas são `position:absolute` dentro de
+  `.lp-hero-art` com `min-height` fixa; a alternativa D levou a tela da questão a 262 px contra 252 px do
+  contêiner, e os 10 px sobraram em cima da seção de baixo. `min-height` subiu para 264 px. Medido vivo:
+  262 / 200 / 254 px dentro de 264.
+
+  **Dois testes ficaram mais exatos, não mais frouxos:** `test-emc-no-plano-gold.js` passou a aceitar o nome
+  do Programa no card do Standard **só dentro de `li.x`** (o item riscado), e `test-seo-home.js` passou a
+  procurar os números no herói inteiro, não no primeiro parágrafo.
+
+  **Em aberto, esperando ele decidir:** prova social e política de cancelamento perto do "Assinar"; cortar
+  os 15 cards para 6; subir a promessa de "mais de 3 mil" para "mais de 4 mil" questões (o banco tem 4.006);
+  a meta description, que ainda diz "diretrizes SBEM, SBD e ADA" enquanto o herói nomeia cinco sociedades.
+
 - **📊 `destaques` VAZIO É RESULTADO VÁLIDO (2026-12-05).** Primeiro dia inteiro com a regra da figura de 04/12:
   6 dos 25 artigos do Mural saíram sem nenhum número em `pagina.destaques`, porque o resumo não traz número
   clínico (pré-clínico e revisão de mecanismo). A página não fica com buraco — o herói mantém a figura e só a

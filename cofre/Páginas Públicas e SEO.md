@@ -1,9 +1,35 @@
 ---
 tags: [cofre, seo, conteudo-publico, conversao]
-atualizado: 2026-11-09
+atualizado: 2026-12-05
 ---
 
 # Páginas Públicas e SEO
+
+## 🛬 O herói da landing depois de 05/12/2026 (v569 a v572)
+
+Quatro levas de modernização, cada uma com prévia e aprovação dele. O detalhe das decisões e das
+armadilhas está em `cofre/Decisões.md` (entrada de 05/12). O que importa guardar aqui:
+
+**Como o herói está montado.** `.lp-hero` é uma grade de duas colunas no desktop (`min-width:900px`):
+`.lp-hero-txt` (título, parágrafo, fileira de números, botões, linha das sociedades) e `.lp-hero-art`
+(o carrossel). No celular a arte não aparece (`display:none`) e o texto fica centralizado.
+
+**O carrossel.** Três `.lp-hero-pane` empilhadas com `position:absolute`, trocando por opacidade:
+ciclo de 15 s, 5 s cada, `animation-delay` de 0, 5 s e 10 s. A primeira mostra uma questão com a
+alternativa certa acendendo (`.lp-hero-hl`, animação própria no mesmo ciclo), a segunda um flashcard
+virando (reusa `.lp-flip`), a terceira dois cards do Mural. Com `prefers-reduced-motion:reduce` a
+animação para e fica só a primeira tela. **A altura é fixa** (`min-height` em `.lp-hero-art`): mexer
+no conteúdo de uma tela exige medir as três e subir a altura, senão sobra em cima da seção seguinte.
+
+**O texto.** Título "A maior plataforma de Endocrinologia e Metabologia"; parágrafo "Da preparação para
+a prova de título à atualização contínua em endocrinologia: questões comentadas, diretrizes vigentes e
+mural de artigos diário."; e a linha "Alinhado às diretrizes da Endocrine Society, SBEM, SBD, ATA e ADA."
+O parágrafo é justificado só no desktop; a linha das sociedades fica alinhada à esquerda de propósito,
+porque justificar uma linha curta abre vãos enormes entre as palavras.
+
+**O que o teste de SEO cobra.** `scripts/test-seo-home.js` confere que os números da meta description
+(3 mil questões, 2 mil flashcards) são os mesmos que o herói anuncia, procurando no herói inteiro. Mudar
+o número num lugar e esquecer o outro quebra o CI — é essa a função do teste.
 
 ## 🔎 A home no Google e a auditoria de 09/11/2026
 
