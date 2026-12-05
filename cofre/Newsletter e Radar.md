@@ -5,6 +5,27 @@ atualizado: 2026-12-05
 
 # Newsletter e Radar
 
+## 🏷️ APROVAÇÃO DE MEDICAÇÃO PASSA A SE CHAMAR "BREAKING NEWS" (2026-12-05)
+
+Professor: *"pode transferir para Breaking News tudo que for relacionado à aprovação de medicação"*. Substitui a
+decisão de 20/07/2026, que mandava rotular tudo de `buildBreakingItem` como "Comunicado".
+
+- **O que mudou é só o RÓTULO.** Por dentro, a aprovação já carregava a flag `breaking` desde sempre: ia ao topo
+  do Mural e disparava o push automático. O aluno é que lia "Comunicado".
+- `lib/news.js`, `buildBreakingItem`: `tipo: 'Breaking News'`.
+- `.claude/skills/mural-claude-code/noticias.js`: o ramo de **lançamento comercial** e de **restrição/alerta**, que
+  já tirava a flag `breaking`, agora também devolve `item.tipo = 'Comunicado'`. Sem essa linha, proibição da Anvisa
+  apareceria ao aluno como Breaking News — o contrário do pedido de 02/12.
+- **Acervo:** as 6 aprovações já gravadas em `radar_avisos` com `breaking:true` foram do rótulo "Comunicado" para
+  "Breaking News" (backup `main-antes-rotulo-aprovacao-20261205`). Os 3 Comunicados sem a flag ficaram como estavam.
+- Testes atualizados: `test-tarefa-claude-code.js`, `test-radar-feed-mudo.js`, `test-radar-anvisa.js` e
+  `test-noticia-restricao.js` (este ganhou duas asserções novas, uma de cada lado da regra).
+
+🧨 **Aviso digitado à mão não é aviso do robô.** No mesmo dia, o professor estranhou que a aprovação do GLP-1 oral
+(04/11) tivesse entrado como Comunicado e sem push. Ela não veio da automação: foi digitada no painel (sem `auto`,
+sem `sourceId`), e o disparo automático de Breaking News ao salvar só existe desde **24/11**. Ao investigar um
+aviso, olhe `auto` e `sourceId` antes de culpar a classificação.
+
 ## 🧨 A REGRA DA FIGURA DE 04/12 DEIXA ARTIGO SEM `destaques` — E ISSO ESTÁ CERTO (2026-12-05)
 
 A regra que proíbe número do próprio trabalho dos autores no `pagina.destaques` e arcabouço dos autores como

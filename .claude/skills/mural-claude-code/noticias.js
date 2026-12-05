@@ -112,7 +112,10 @@ async function validar(pasta) {
     if (vet) { recusas.push([c.id, 'palavra vetada em: ' + vet]); continue; }
     if (categoria === 'lancamento' || categoria === 'restricao') {
       // Comunicado comum do Mural: sem a flag breaking (não vai para o topo nem para o banner) e sem push.
+      // Desde 05/12/2026 o buildBreakingItem rotula "Breaking News" (aprovação de medicação); aqui o rótulo
+      // volta a "Comunicado", que é o que lançamento comercial e restrição/alerta são.
       delete item.breaking;
+      item.tipo = 'Comunicado';
       item.texto = item.texto.replace(/^🏷️ Tipo: [^\n]*/, categoria === 'restricao'
         ? '🏷️ Tipo: Restrição ou alerta de medicamento'
         : '🏷️ Tipo: Lançamento comercial de medicamento');

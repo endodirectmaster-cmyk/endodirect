@@ -48,6 +48,11 @@ const bloco = nt.slice(nt.indexOf("const categoria = ["), nt.indexOf('itens.push
 ok(/else if \(news\.isBreakingTrusted\(item\)\) item\.pushPendente = true;/.test(bloco),
   'só a aprovação segue para o push (restrição e lançamento caem no else-if)');
 ok(/delete item\.breaking;/.test(bloco), 'Comunicado perde a flag breaking (não vai ao banner do topo)');
+// 05/12/2026: a aprovação passou a ser rotulada "Breaking News" no buildBreakingItem. Lançamento e restrição
+// voltam ao rótulo "Comunicado" aqui — sem isto, proibição da Anvisa apareceria ao aluno como Breaking News.
+ok(/item\.tipo = 'Comunicado';/.test(bloco), 'lançamento e restrição voltam ao rótulo Comunicado');
+ok(/tipo: 'Breaking News',/.test(fs.readFileSync(path.join(raiz, 'lib', 'news.js'), 'utf8')),
+  'aprovação sai do buildBreakingItem rotulada Breaking News');
 
 // ── 4. A skill documenta a regra ────────────────────────────────────────────
 ok(sk.indexOf('`restricao`') > 0 && /PROIBIÇÃO, SUSPENSÃO, RECOLHIMENTO ou ALERTA/.test(sk), 'SKILL.md descreve a categoria');

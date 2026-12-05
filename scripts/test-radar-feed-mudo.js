@@ -60,7 +60,8 @@ function carregarNews() {
       '⚠️ a aprovação cardiovascular do Mounjaro NÃO atravessou o radar — é exatamente a notícia que o professor viu antes do mural em 28/08/2026');
     if (mounjaro[0]) {
       const it = mounjaro[0];
-      ok(it.tipo === 'Comunicado', 'aprovação de medicamento tem de entrar como Comunicado, veio ' + it.tipo);
+      // 05/12/2026: aprovação passou a ser rotulada "Breaking News" (antes era "Comunicado", decisão de 20/07).
+      ok(it.tipo === 'Breaking News', 'aprovação de medicamento tem de entrar como Breaking News, veio ' + it.tipo);
       ok(it.breaking === true, 'a flag `breaking` é o que põe o item no topo do mural');
       ok(it.official === true, 'item de feed oficial tem de ficar marcado como oficial');
       ok(/investor\.lilly\.com/.test(it.link), 'o link do comunicado se perdeu');

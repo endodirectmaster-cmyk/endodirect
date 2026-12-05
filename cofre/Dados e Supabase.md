@@ -1,9 +1,25 @@
 ---
 tags: [cofre, dados, supabase]
-atualizado: 2026-12-04
+atualizado: 2026-12-05
 ---
 
 # Dados e Supabase
+
+
+## 🔓 TABELA DE BACKUP NOVA NASCE ABERTA — LIGUE A RLS NA MESMA CHAMADA (2026-12-05)
+
+`create table bkp_x as select ...` cria a tabela **sem RLS**, no schema `public`, com os grants padrão do Supabase
+para `anon` e `authenticated`: ela fica legível e gravável por qualquer pessoa com a chave pública do app. Em
+05/12 havia 12 assim, incluindo o backup das mensagens de suporte. O padrão do backup passa a ser:
+
+```sql
+create table bkp_<coisa>_<data> as select ... ;
+alter table public.bkp_<coisa>_<data> enable row level security;
+```
+
+RLS ligada e sem política = ninguém entra por `anon`/`authenticated`; esta sessão e as funções SECURITY DEFINER
+continuam passando. Confira com `get_advisors` (`type: security`): o lint que acusa é `rls_disabled_in_public`
+(ERROR). Detalhe em `cofre/Segurança e Exposição de Dados.md`.
 
 ## 🔁 TROCA DE TEXTO EM MASSA: FOLD RECURSIVO COM A TABELA DE BACKUP COMO GUARDA (04/12/2026)
 

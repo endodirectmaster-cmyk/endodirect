@@ -68,7 +68,8 @@ function comFeeds(mapa) {
     const glp = itens.filter((i) => /GLP-1 oral/i.test(i.titulo));
     ok(glp.length === 1, 'a aprovação do GLP-1 oral pela ANVISA tem de entrar UMA vez (entraram ' + glp.length + ')');
     if (glp[0]) {
-      ok(glp[0].breaking === true && glp[0].tipo === 'Comunicado', 'entra como Comunicado com a flag breaking');
+      // 05/12/2026: o rótulo da aprovação virou "Breaking News"; a flag `breaking` continua, como sempre esteve.
+      ok(glp[0].breaking === true && glp[0].tipo === 'Breaking News', 'entra como Breaking News com a flag breaking');
       ok(n.isBreakingTrusted(glp[0]), 'origem gov.br tem de contar como confiável (push e destaque)');
     }
   }
