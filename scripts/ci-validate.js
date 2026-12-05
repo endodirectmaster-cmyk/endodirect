@@ -1803,6 +1803,18 @@ try {
   fail('regressão dos modelos de IA falhou (lib/modelos-ia.js, api/ai.js, lib/discussao.js, lib/radar.js, lib/news.js):\n' + out);
 }
 
+// 17c-undecies-v. "VEJA POR DENTRO" DA LANDING (05/12/2026). Pedidos do professor: o mapa mental
+//      trocado pela captura real dentro de um MacBook, e o título das videoaulas acima das imagens
+//      e centralizado. Guarda o arquivo da imagem, a ordem do cabeçalho, a largura máxima do
+//      MacBook (acima de 680 px o texto do mapa borra) e as colunas fixas da seção.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-landing-veja-por-dentro.js')], { stdio: 'pipe' });
+  ok('"Veja por dentro": MacBook com a imagem real, cabeçalho acima e centralizado, colunas fixas');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão do "Veja por dentro" da landing falhou:\n' + out);
+}
+
 // 17c-undecies-u. BUSCA NO GOOGLE (09/11/2026). Pedido do professor: "ver como está o motor de
 //      busca no google da nossa plataforma". A home ganhou título com "Endocrinologia", description,
 //      canonical, Open Graph, JSON-LD e favicon quadrado; a description das páginas públicas deixou

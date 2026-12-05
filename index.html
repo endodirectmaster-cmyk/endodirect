@@ -4519,7 +4519,8 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
 .lp-mm-branch ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.4rem}
 .lp-mm-branch li{font-size:.8rem;color:#cdd4df;line-height:1.4;padding-left:.6rem;border-left:2px solid #2a3a5c}
 .lp-show{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.1rem;align-items:start}
-@media(min-width:880px){.lp-shot-wide{grid-column:span 2}}
+@media(min-width:660px){.lp-show{grid-template-columns:repeat(2,1fr)}.lp-shot-wide{grid-column:span 2}}
+@media(min-width:1200px){.lp-show{grid-template-columns:repeat(4,1fr)}.lp-shot-wide{grid-column:span 4}}
 .lp-shot{background:#14203a;border:1px solid #223052;border-radius:16px;padding:1.1rem;display:flex;flex-direction:column}
 .lp-shot-tag{font-size:.62rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#6f9bff;margin-bottom:.7rem}
 .lp-q-stem{font-size:.82rem;color:#e6e9ef;line-height:1.5;margin-bottom:.7rem}
@@ -4531,6 +4532,28 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
 .lp-mural-tag{font-size:.6rem;font-weight:700;padding:.12rem .5rem;border-radius:999px}
 .lp-mural-card h4{margin:.1rem 0 .35rem;font-size:.86rem;color:#fff;line-height:1.35}
 .lp-mural-meta{font-size:.68rem;color:#8a93a3}
+/* 💻 MACBOOK DA LANDING (05/12/2026, pedido do professor: "Trocar o mapa mental da landing page
+   por esse daqui, colocando essa imagem aí dentro de um MacBook"). A tampa é a moldura escura com
+   a tela dentro e a câmera no alto; a base é a barra clara, um pouco mais larga que a tampa, com o
+   encaixe do polegar no meio.
+   🧨 A LARGURA MÁXIMA É DE PROPÓSITO. A captura tem 650 px de conteúdo real: mostrada maior que
+   isso, o texto do mapa borra. Dentro do card ela nunca chega perto disso, mas o teto fica aqui
+   para o dia em que alguém quiser soltar o MacBook numa faixa larga.
+   O professor pediu (05/12/2026) que o card ficasse do tamanho dos outros — "senão fica muito
+   desproporcional" — e que no iPhone o MacBook encolhesse: por isso o teto de 250 px no celular. */
+.lp-mac{width:100%;max-width:680px;margin:.25rem auto 0}
+@media(max-width:659px){.lp-mac{max-width:250px}}
+.lp-mac-leg{font-size:.74rem;color:#9aa3b2;line-height:1.45;margin-top:.9rem}
+.lp-mac-tampa{position:relative;background:linear-gradient(180deg,#23252b,#17191e);border:1px solid #32353d;border-radius:13px 13px 5px 5px;padding:13px 12px 15px;box-shadow:0 18px 34px rgba(0,0,0,.42)}
+.lp-mac-tampa::after{content:"";position:absolute;top:5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#3b414c;box-shadow:inset 0 0 0 1px #15171b}
+.lp-mac-tampa img{display:block;width:100%;height:auto;border-radius:4px;background:#1c2a48}
+.lp-mac-base{position:relative;height:12px;margin:0 -4.5%;border-radius:0 0 11px 11px;background:linear-gradient(180deg,#c6cad1,#9ba1ac 48%,#7c8390);box-shadow:0 10px 18px rgba(0,0,0,.33)}
+.lp-mac-base::after{content:"";position:absolute;top:0;left:50%;width:13%;height:5px;margin-left:-6.5%;border-radius:0 0 6px 6px;background:#878e9a}
+/* Cabeçalho das duas faixas largas (mapa mental e videoaulas): o professor pediu o título acima das
+   imagens e centralizado (05/12/2026). */
+.lp-faixa-cab{text-align:center;margin:.55rem 0 .9rem}
+.lp-faixa-tit{font-size:.95rem;font-weight:700;color:#fff;margin-top:.45rem}
+.lp-faixa-sub{font-size:.76rem;color:#9aa3b2;line-height:1.45;margin-top:.2rem}
 .lp-prof-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
 .lp-prof-frame{position:relative;aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:#000}
 .aovivo-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#e5484d;box-shadow:0 0 0 0 rgba(229,72,77,.7);animation:aovivoPulse 1.6s infinite}
@@ -4575,13 +4598,13 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
 /* 🖥️ TELA LARGA. Fica DEPOIS de todas as regras de .lp-, senão perde para elas: a cascata
    decide por ordem quando a especificidade empata, e .lp-grid, .lp-show e .lp-shot-wide
    estão definidas mais acima. Já me custou uma prévia errada (05/12/2026). */
-/* O "Veja por dentro" tem 5 caixas e a última, a das videoaulas, ocupa 2 colunas. Deixar o
-   auto-fit decidir punha essa caixa sozinha na 2ª fileira, com colunas vazias ao lado. Daqui
-   para cima são 4 colunas e a faixa das videoaulas vai de ponta a ponta, com os quatro
-   vídeos lado a lado. */
+/* 🧨 CAIXA COM `span` PRECISA DE UM NÚMERO DE COLUNAS COMBINADO COM ELA. O "Veja por dentro"
+   tem 4 cards e 1 faixa larga; com `auto-fit` o número de colunas mudava com a largura e a
+   faixa caía sozinha numa fileira, com colunas vazias ao lado. As colunas agora são fixas
+   (1, 2 e 4, nunca 3, que deixaria um card órfão) e a faixa ocupa a fileira inteira em cada
+   degrau — ver as regras do .lp-show.
+   Aqui em cima só os quatro vídeos passam a ficar lado a lado. */
 @media(min-width:1200px){
-  .lp-show{grid-template-columns:repeat(4,1fr)}
-  .lp-shot-wide{grid-column:span 4}
   .lp-shot-wide .lp-prof-grid{grid-template-columns:repeat(4,1fr)}
 }
 @media(min-width:1500px){
@@ -4782,20 +4805,11 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
         </div>
         <div class="lp-shot">
           <div class="lp-shot-tag">✦ Mapas Mentais</div>
-          <svg viewBox="0 0 320 200" style="width:100%;height:auto;margin-top:.2rem">
-            <g stroke="#3a5180" stroke-width="1.5">
-              <line x1="120" y1="100" x2="196" y2="26"/><line x1="120" y1="100" x2="196" y2="63"/><line x1="120" y1="100" x2="196" y2="100"/><line x1="120" y1="100" x2="196" y2="137"/><line x1="120" y1="100" x2="196" y2="174"/>
-            </g>
-            <g font-size="9" font-weight="700">
-              <rect x="196" y="14" width="116" height="24" rx="7" fill="#8b5cf6"/><text x="254" y="30" text-anchor="middle" fill="#fff">Etiologia</text>
-              <rect x="196" y="51" width="116" height="24" rx="7" fill="#3b6fd4"/><text x="254" y="67" text-anchor="middle" fill="#fff">Fisiopatologia</text>
-              <rect x="196" y="88" width="116" height="24" rx="7" fill="#10b981"/><text x="254" y="104" text-anchor="middle" fill="#08251a">Manifestações</text>
-              <rect x="196" y="125" width="116" height="24" rx="7" fill="#f59e0b"/><text x="254" y="141" text-anchor="middle" fill="#1a1320">Diagnóstico</text>
-              <rect x="196" y="162" width="116" height="24" rx="7" fill="#ef4444"/><text x="254" y="178" text-anchor="middle" fill="#fff">Tratamento</text>
-            </g>
-            <rect x="8" y="84" width="120" height="32" rx="10" fill="#1a2744" stroke="#3a5180"/>
-            <text x="68" y="104" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">Hipotireoidismo</text>
-          </svg>
+          <div class="lp-mac">
+            <div class="lp-mac-tampa"><img src="img/landing/mapa-mental-hipotireoidismo.webp" width="1042" height="651" loading="lazy" decoding="async" alt="Mapa mental de hipotireoidismo aberto na plataforma, com os ramos de etiologia, quadro clínico, laboratório, tratamento e situações especiais"></div>
+            <div class="lp-mac-base"></div>
+          </div>
+          <div class="lp-mac-leg">O mapa de hipotireoidismo, como ele abre na plataforma. Cada tema tem o seu, pronto para editar.</div>
         </div>
         <div class="lp-shot">
           <div class="lp-shot-tag">📢 Mural de Atualizações</div>
@@ -4817,15 +4831,17 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
         </div>
         <div class="lp-shot lp-shot-wide">
           <div class="lp-shot-tag">🎬 Cursos · Videoaulas</div>
+          <div class="lp-faixa-cab">
+            <span class="lp-mural-tag" style="background:rgba(16,185,129,.18);color:#5fd3c0;font-size:.6rem;font-weight:700;padding:.12rem .5rem;border-radius:999px">Endocrinologia Essencial</span>
+            <div class="lp-faixa-tit">Videoaulas com os professores</div>
+            <div class="lp-faixa-sub">Trechos das aulas gravadas pelo time de endocrinologistas.</div>
+          </div>
           <div class="lp-prof-grid">
             <div><div class="lp-prof-frame"><iframe id="lp-vimeo-rod" src="https://player.vimeo.com/video/1199272118?background=1&muted=1&dnt=1&title=0&byline=0&portrait=0#t=55s" loading="lazy" allow="autoplay" title="Dr. Rodolpho"></iframe></div><div class="lp-prof-name">Dr. Rodolpho</div></div>
             <div><div class="lp-prof-frame"><video class="lp-prof-vid" data-hls="https://vz-1196f9a8-6ea.b-cdn.net/77f6d123-91c7-4f8a-9888-47c17609a293/playlist.m3u8" muted loop playsinline preload="none"></video></div><div class="lp-prof-name">Dr. Eduardo</div></div>
             <div><div class="lp-prof-frame"><video class="lp-prof-vid" data-hls="https://vz-1196f9a8-6ea.b-cdn.net/5ac14159-94a1-451f-a9da-7a4f30d6caba/playlist.m3u8" muted loop playsinline preload="none"></video></div><div class="lp-prof-name">Dr. Rafael</div></div>
             <div><div class="lp-prof-frame"><video class="lp-prof-vid" data-hls="https://vz-1196f9a8-6ea.b-cdn.net/57aaaef7-a168-491e-99d9-92ce17705f9f/playlist.m3u8" muted loop playsinline preload="none"></video></div><div class="lp-prof-name">Dr. Bruno</div></div>
           </div>
-          <div style="margin-top:.6rem"><span class="lp-mural-tag" style="background:rgba(16,185,129,.18);color:#5fd3c0;font-size:.6rem;font-weight:700;padding:.12rem .5rem;border-radius:999px">Endocrinologia Essencial</span></div>
-          <div style="font-size:.86rem;font-weight:700;color:#fff;margin-top:.45rem">Videoaulas com os professores</div>
-          <div style="font-size:.74rem;color:#9aa3b2;line-height:1.45;margin-top:.2rem">Trechos das aulas gravadas pelo time de endocrinologistas.</div>
         </div>
       </div>
     </section>
