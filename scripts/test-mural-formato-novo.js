@@ -45,7 +45,10 @@ ok(/\n@media \(hover:hover\) and \(pointer:fine\)\{\.mv-sel select\{font-size:13
 // Professor, 30/11/2026 (print): "A ideia é que todos eles têm o mesmo formato e o mesmo tamanho" → faixas de altura fixa.
 ok(/\n\.mv-card h3\{display:-webkit-box;-webkit-line-clamp:3;[^}]*height:4\.05em/.test(html) && /\n\.mv-corpo\{height:24rem;/.test(html) && /\n\.mv-corpo>\.mv-frase\{[^}]*-webkit-line-clamp:4/.test(html) && /\n\.mv-vis\{flex:1 1 0!important/.test(html), 'card de tamanho fixo: título em 3 linhas, corpo de altura fixa, frase em 4 linhas, infográfico no espaço que sobra');
 ok(/<div class="mv-corpo'\+\(\(c&&\(c\.resultado\|\|c\.pratica\)\)\?' mv-corpo2':''\)\+'"'\+\(idc\?' id="'\+esc\(idc\)\+'"':''\)\+'>'\+img\+corpo\+'<\/div>/.test(js) && /'<div class="mv-vis">'\+vis\+'<\/div>'/.test(js), 'card com corpo e quadro do infográfico');
-ok(/\n\.mv-vis \.mv-esq li div>span\{display:-webkit-box/.test(html) && !/\n\.mv-vis \.mv-esq li span\{/.test(html), 'clamp do esquema só no texto do bloco (o círculo numerado não é afetado)');
+// 04/12/2026: o esquema deixou de ser lista numerada e virou grade de blocos (o 1,2,3,4 não tem sentido num
+// conjunto paralelo). O clamp passa para o texto do bloco; o que não pode voltar é a numeração.
+ok(/\n\.mv-vis \.mv-esq-t span\{display:-webkit-box/.test(html) && !/mv-esq-n/.test(html) && !/mv-esq li/.test(html),
+  'clamp do esquema no texto do bloco, e a grade sem numeração');
 ok(/\n\.mv-card>\.mv-acoes\{display:grid;grid-template-columns:1fr 1fr\}/.test(html), 'botões do professor em 2×2 (mesma altura em todo card)');
 // Professor, 30/11/2026: relato de caso aparecia como "Estudo Original"; "inserir filtro 'Relato de caso/Série de casos'".
 ok(/'Relato de Caso','Evento','Breaking News'\]/.test(html) && /return'Relato de Caso';/.test(html) && /t==='Relato de Caso'\?'Relato de caso\/Série de casos':t/.test(js) && /tipo='Série de Casos'/.test(js), 'tipo Relato de Caso (título/"Tipo de estudo") e filtro "Relato de caso/Série de casos"');

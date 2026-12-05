@@ -3844,14 +3844,19 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 .mv-card>.mv-pe{margin-top:auto}
 .mv-card>.mv-acoes:not(.mv-pe ~ .mv-acoes){margin-top:auto}
 /* Mural: esquema (artigos sem números) e aviso do card ainda sem infográfico (30/11/2026). */
-.mv-esq ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.55rem;position:relative}
-.mv-esq li{display:grid;grid-template-columns:1.6rem minmax(0,1fr);gap:.55rem;align-items:start;position:relative}
-.mv-esq li:not(:last-child)::before{content:'';position:absolute;left:.78rem;top:1.6rem;bottom:-.55rem;width:2px;background:var(--bd2)}
-.mv-esq-n{width:1.6rem;height:1.6rem;border-radius:50%;background:var(--blue-l);color:var(--blue2);display:grid;place-items:center;font-size:.72rem;font-weight:800;position:relative;z-index:1}
-.mv-esq li div{display:flex;flex-direction:column;gap:.1rem;min-width:0}
-.mv-esq li b{font-size:.8rem;color:var(--tx);line-height:1.3}
-.mv-esq li span{font-size:.74rem;color:var(--t2);line-height:1.45;text-align:justify;text-align-last:left;-webkit-hyphens:auto;hyphens:auto}
+/* Esquema: grade de blocos paralelos, SEM numeração (professor, 04/12/2026: "esse 1, 2, 3, 4 fica sem sentido
+   nesse resumo"). Cada bloco leva um ponto colorido, que separa os blocos sem sugerir ordem. A ordem continua
+   existindo no tipo `sequencia`, que é onde ela significa alguma coisa. */
+.mv-esq-g{display:grid;gap:.5rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.mv-esq-g1{grid-template-columns:minmax(0,1fr)}
+.mv-esq-g3,.mv-esq-g5,.mv-esq-g6{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mv-esq-t{background:var(--surface);border:1px solid var(--bd);border-radius:12px;padding:.55rem .6rem .6rem;min-width:0;display:flex;flex-direction:column;gap:.18rem}
+.mv-esq-t b{display:flex;align-items:baseline;gap:.4rem;font-size:.78rem;color:var(--tx);line-height:1.28;font-weight:700}
+.mv-esq-t b::before{content:'';width:.45rem;height:.45rem;border-radius:50%;background:var(--mv-esq-c,var(--blue));flex:0 0 auto;transform:translateY(-1px)}
+.mv-esq-t span{font-size:.72rem;color:var(--t2);line-height:1.42;text-align:left}
+.mv-esq-c0{--mv-esq-c:var(--blue)}.mv-esq-c1{--mv-esq-c:var(--grn)}.mv-esq-c2{--mv-esq-c:var(--gold)}.mv-esq-c3{--mv-esq-c:var(--pur)}
 .mv-esq .mv-rot{display:block;margin-bottom:.45rem}
+@media(max-width:560px){.mv-esq-g,.mv-esq-g3,.mv-esq-g5,.mv-esq-g6{grid-template-columns:minmax(0,1fr)}}
 .mv-prep{flex:1 1 auto;display:flex;align-items:center;gap:.7rem;padding:.9rem 1rem;border:1px dashed var(--bd2);border-radius:12px;background:var(--s2);color:var(--t2)}
 .mv-prep>span{font-size:1.4rem}
 .mv-prep b{display:block;font-size:.82rem;color:var(--tx)}
@@ -3893,9 +3898,11 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 .mv2-res .mv-barras{gap:.4rem}
 .mv2-res .mv-barra{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"r r" "i b";row-gap:.12rem;column-gap:.6rem;font-size:.72rem}
 .mv2-res .mv-barra span{grid-area:r}.mv2-res .mv-barra i{grid-area:i;height:.65rem}.mv2-res .mv-barra b{grid-area:b}
-.mv2-res .mv-esq ol{gap:.3rem}
-.mv2-res .mv-esq li:not(:last-child)::before{bottom:-.3rem}
-.mv-card .mv2-res .mv-esq li div>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden}
+/* Dentro do quadro de Resultado o espaço é fixo: a grade do esquema fica compacta e o texto em 2 linhas, senão
+   ela empurra os números para fora do quadro (foi o que aconteceu na 1ª versão desta grade, 04/12/2026). */
+.mv2-res .mv-esq-g{gap:.4rem}
+.mv2-res .mv-esq-t{padding:.45rem .5rem .5rem;gap:.1rem}
+.mv-card .mv2-res .mv-esq-t span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .mv2-seq{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.35rem}
 .mv2-seq li{display:grid;grid-template-columns:1.45rem minmax(0,.9fr) minmax(0,1.1fr);gap:.5rem;align-items:center;background:var(--surface);border:1px solid var(--bd);border-radius:10px;padding:.4rem .55rem}
 .mv2-seq li>span{width:1.45rem;height:1.45rem;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:.72rem;font-weight:800}
@@ -3931,9 +3938,8 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 .mv-card .mv-bl-res .mv-vis>.mv-barras{gap:.45rem}
 .mv-card .mv-bl-res .mv-barra{font-size:.74rem;row-gap:.15rem}
 .mv-card .mv-bl-res .mv-barra i{height:.7rem}
-.mv-card .mv-bl-res .mv-esq ol{gap:.35rem}
-.mv-card .mv-bl-res .mv-esq li:not(:last-child)::before{bottom:-.35rem}
-.mv-card .mv-bl-res .mv-esq li div>span{-webkit-line-clamp:1}
+.mv-card .mv-bl-res .mv-esq-g{gap:.4rem}
+.mv-card .mv-bl-res .mv-esq-t span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .mv-corpo>*{flex:0 0 auto}
 .mv-corpo>.mv-frase{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;height:calc(6em + 1.1rem)}
 .mv-corpo>.mv-cautela{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -3956,10 +3962,9 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 .mv-vis .mv-barra span{grid-area:r}
 .mv-vis .mv-barra i{grid-area:i;height:.85rem}
 .mv-vis .mv-barra b{grid-area:b}
-.mv-vis .mv-esq ol{gap:.45rem}
-.mv-vis .mv-esq li:not(:last-child)::before{bottom:-.45rem}
-.mv-vis .mv-esq li b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mv-vis .mv-esq li div>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mv-vis .mv-esq-g{gap:.5rem}
+.mv-vis .mv-esq-t b{min-width:0}
+.mv-vis .mv-esq-t span{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .mv-vis .mv-esq ol:has(li:nth-child(5)) li div>span{-webkit-line-clamp:1}
 .mv-card>.mv-acoes{display:grid;grid-template-columns:1fr 1fr}
 .mv-card>.mv-acoes .btn{justify-content:center}
@@ -34556,10 +34561,16 @@ function muralVisualHTML(v,comRotulo){
     }).join('')+'</div>';
   }
   // Esquema (30/11/2026; professor: "todo card fique preenchido, de preferência com algum esquema, algum
-  // infográfico"): artigos sem números (revisão, perspectiva, diretriz) ganham os blocos do raciocínio, numerados.
-  if(v.tipo==='esquema')return '<div class="mv-esq">'+(v.titulo?'<small class="mv-rot">'+esc(v.titulo)+'</small>':'')+'<ol>'+v.itens.map(function(it,ix){
-      return '<li><span class="mv-esq-n">'+(ix+1)+'</span><div><b>'+esc(it.rotulo)+'</b>'+(it.texto?'<span>'+esc(it.texto)+'</span>':'')+'</div></li>';
-    }).join('')+'</ol></div>';
+  // infográfico"): artigos sem números (revisão, perspectiva, diretriz) ganham os blocos do raciocínio.
+  // 🧨 SEM NUMERAÇÃO (professor, 04/12/2026: "esse formato de 2, 3, 4 de artigo de revisão não ficou legal [...]
+  // esse 1, 2, 3, 4 fica sem sentido nesse resumo"). O esquema é um CONJUNTO de blocos paralelos — domínios,
+  // mecanismos, achados —, não uma ordem: numerá-los promete uma sequência que o artigo não tem. Vira uma grade
+  // de blocos, cada um com um ponto colorido, que é o que o professor chamou de infográfico. A SEQUÊNCIA, essa
+  // sim ordenada (etapas de um algoritmo, caminho diagnóstico), continua numerada: é o tipo `sequencia`.
+  if(v.tipo==='esquema')return '<div class="mv-esq">'+(v.titulo?'<small class="mv-rot">'+esc(v.titulo)+'</small>':'')
+    +'<div class="mv-esq-g mv-esq-g'+Math.min(6,v.itens.length)+'">'+v.itens.map(function(it,ix){
+      return '<div class="mv-esq-t mv-esq-c'+(ix%4)+'"><b>'+esc(it.rotulo)+'</b>'+(it.texto?'<span>'+esc(it.texto)+'</span>':'')+'</div>';
+    }).join('')+'</div></div>';
   if(v.tipo==='numeros')return '<div class="mv-nums" style="grid-template-columns:repeat('+v.itens.length+',minmax(0,1fr))">'+v.itens.map(function(i){return '<div class="mv-num"><b>'+esc(i.valor)+'</b><span>'+esc(i.rotulo)+'</span></div>';}).join('')+'</div>';
   return '';
 }
