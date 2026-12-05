@@ -4366,7 +4366,8 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
 .lp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:1rem}
 .lp-card{background:#14203a;border:1px solid #223052;border-radius:16px;padding:1.3rem;transition:transform .2s,border-color .2s}
 .lp-card:hover{transform:translateY(-3px);border-color:#3a5180}
-.lp-ico{font-size:1.7rem;margin-bottom:.6rem}
+.lp-ico{color:#6f9bff;margin-bottom:.65rem;line-height:0}
+.lp-ico svg{width:26px;height:26px;display:block}
 .lp-card h3{margin:0 0 .35rem;font-size:1rem;font-weight:700;color:#fff}
 .lp-card p{margin:0;font-size:.84rem;color:#9aa3b2;line-height:1.55}
 .lp-plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:1rem;align-items:stretch}
@@ -4476,7 +4477,10 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
 @media (prefers-reduced-motion:reduce){.aovivo-dot{animation:none}}
 .lp-prof-frame iframe,.lp-prof-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
 .lp-prof-name{font-size:.66rem;font-weight:700;color:#c3cee0;margin-top:.28rem;text-align:center}
-.lp-team{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:1rem}
+/* 4 professores: 2x2 no computador e 1 por linha no celular. Com auto-fit sobrava um card
+   sozinho na 2ª linha (cabiam 3 na 1ª). */
+.lp-team{display:grid;grid-template-columns:1fr;gap:1rem}
+@media (min-width:700px){.lp-team{grid-template-columns:1fr 1fr}}
 .lp-prof{background:#14203a;border:1px solid #223052;border-radius:16px;padding:1.3rem;text-align:center}
 .lp-prof .av{position:relative;overflow:hidden;width:74px;height:74px;border-radius:50%;background:linear-gradient(135deg,#5585e8,#2f5fc0);color:#fff;font-weight:800;font-size:1.45rem;display:flex;align-items:center;justify-content:center;margin:0 auto .7rem}
 .lp-prof .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%}
@@ -4582,21 +4586,21 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
       <h2 class="lp-sec-title">Tudo o que você precisa para estudar</h2>
       <p class="lp-sec-sub">Ferramentas integradas para teoria, prática clínica e revisão.</p>
       <div class="lp-grid">
-        <div class="lp-card"><div class="lp-ico">📝</div><h3>Banco de Questões</h3><p><b style="color:#f5b32c">Mais de 3.000 questões</b> de provas comentadas, filtráveis por subespecialidade, ano e tipo.</p></div>
-        <div class="lp-card"><div class="lp-ico">🧠</div><h3>Questão do Dia</h3><p>Uma questão comentada nova a cada dia para criar o hábito de estudo.</p></div>
-        <div class="lp-card"><div class="lp-ico">📇</div><h3>Flashcards</h3><p><b style="color:#f5b32c">Mais de 2.000 flashcards</b> com revisão espaçada, organizados por subespecialidade.</p></div>
-        <div class="lp-card"><div class="lp-ico">✦</div><h3>Mapas Mentais</h3><p>Mapas visuais editáveis para fixar os conteúdos.</p></div>
-        <div class="lp-card"><div class="lp-ico">📚</div><h3>Resumos</h3><p><b style="color:#f5b32c">Mais de 100 capítulos</b> de estudo por subespecialidade, com pontos-chave, flashcards e mapas mentais.</p></div>
-        <div class="lp-card"><div class="lp-ico">📋</div><h3>Diretrizes</h3><p>Resumos das principais diretrizes e consensos (ADA, ATA, Endocrine Society), em resumo, flashcards e mapa mental.</p></div>
-        <div class="lp-card"><div class="lp-ico">🩺</div><h3>Simulador de Casos</h3><p>Casos clínicos passo a passo, estilo OSCE, com feedback imediato.</p></div>
-        <div class="lp-card"><div class="lp-ico">📝</div><h3>Simulado</h3><p>Provas cronometradas com correção e desempenho por área.</p></div>
-        <div class="lp-card"><div class="lp-ico">💊</div><h3>Prescrição Comentada</h3><p>Treine prescrições e receba avaliação detalhada.</p></div>
-        <div class="lp-card"><div class="lp-ico">⚕️</div><h3>Consultório</h3><p>Faça a prescrição dos seus pacientes diretamente pela plataforma.</p></div>
-        <div class="lp-card"><div class="lp-ico">💬</div><h3>Chat IA</h3><p>Tire dúvidas com um assistente especializado em endocrinologia.</p></div>
-        <div class="lp-card"><div class="lp-ico">🎧</div><h3>Podcasts exclusivos</h3><p>Episódios sobre atualizações e temas-chave da endocrinologia.</p></div>
-        <div class="lp-card"><div class="lp-ico">🎬</div><h3>Cursos</h3><p>Videoaulas organizadas por curso e módulo.</p></div>
-        <div class="lp-card"><div class="lp-ico">📅</div><h3>Cronograma &amp; Revisão</h3><p>Plano de estudos personalizado e revisão espaçada inteligente.</p></div>
-        <div class="lp-card"><div class="lp-ico">📢</div><h3>Mural de Atualizações</h3><p>Radar diário com os artigos mais relevantes das principais revistas.</p></div>
+        <div class="lp-card"><div class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M8.5 11.5l1.5 1.5 3-3"/><path d="M8.5 16.5l1.5 1.5 3-3"/></svg></div><h3>Banco de Questões</h3><p><b style="color:#f5b32c">Mais de 3.000 questões</b> de provas comentadas, filtráveis por subespecialidade, ano e tipo.</p></div>
+        <div class="lp-card"><div class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M10.4 14.2a1.6 1.6 0 1 1 2.3 1.5c-.5.3-.7.6-.7 1.1"/><path d="M12 19h.01"/></svg></div><h3>Questão do Dia</h3><p>Uma questão comentada nova a cada dia para criar o hábito de estudo.</p></div>
+        <div class="lp-card"><div class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="13" height="10" rx="2"/><path d="M7 4.5h10a2 2 0 0 1 2 2v8"/><path d="M11 3h8a2 2 0 0 1 2 2v9"/></svg></div><h3>Flashcards</h3><p><b style="color:#f5b32c">Mais de 2.000 flashcards</b> com revisão espaçada, organizados por subespecialidade.</p></div>
+        <div class="lp-card"><div class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="18" cy="12" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M7.2 12h8.6M7 11l9-4.3M7 13l9 4.3"/></svg></div><h3>Mapas Mentais</h3><p>Mapas visuais editáveis para fixar os conteúdos.</p></div>
+        <div class="lp-card"><div class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.4 4.4 4.5 4.4V18c3.9 0 6 .6 7.5 2.1 1.5-1.5 3.6-2.1 7.5-2.1V4.4c-3.9 0-6 .6-7.5 2.1z"/><path d="M12 6.5v13.6"/></svg></div><h3>Resumos</h3><p><b style="color:#f5b32c">Mais de 100 capítulos</b> de estudo por subespecialidade, com pontos-chave, flashcards e mapas mentais.</p></div>
+        <div class="lp-card"><div class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></div><h3>Diretrizes</h3><p>Resumos das principais diretrizes e consensos (ADA, ATA, Endocrine Society), em resumo, flashcards e mapa mental.</p></div>
+        <div class="lp-card"><div class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v5a4.5 4.5 0 0 0 9 0V3"/><path d="M6 3H4.5M15 3h1.5"/><path d="M10.5 12.5v2a5 5 0 0 0 5 5 3.5 3.5 0 0 0 3.5-3.5v-1.2"/><circle cx="19" cy="12.3" r="2.1"/></svg></div><h3>Simulador de Casos</h3><p>Casos clínicos passo a passo, estilo OSCE, com feedback imediato.</p></div>
+        <div class="lp-card"><div class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.6"/><path d="M9.5 2h5M12 2v4"/></svg></div><h3>Simulado</h3><p>Provas cronometradas com correção e desempenho por área.</p></div>
+        <div class="lp-card"><div class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(-40 12 12)"><rect x="3.5" y="7.5" width="17" height="9" rx="4.5"/><path d="M12 7.5v9"/></g></svg></div><h3>Prescrição Comentada</h3><p>Treine prescrições e receba avaliação detalhada.</p></div>
+        <div class="lp-card"><div class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.2"/><path d="M15.5 4.5H21v6h-5.5z"/><path d="M17.3 7.5h1.9M18.2 6.6v1.9"/></svg></div><h3>Consultório</h3><p>Faça a prescrição dos seus pacientes diretamente pela plataforma.</p></div>
+        <div class="lp-card"><div class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a7.5 7.5 0 0 1-10.9 6.7L4 19.5l1.4-5A7.5 7.5 0 1 1 20.5 11.5z"/><path d="M12 7.8l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z"/></svg></div><h3>Chat IA</h3><p>Tire dúvidas com um assistente especializado em endocrinologia.</p></div>
+        <div class="lp-card"><div class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3.5M9 21.5h6"/></svg></div><h3>Podcasts exclusivos</h3><p>Episódios sobre atualizações e temas-chave da endocrinologia.</p></div>
+        <div class="lp-card"><div class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M10.2 9.3l4.6 2.7-4.6 2.7z"/></svg></div><h3>Cursos</h3><p>Videoaulas organizadas por curso e módulo.</p></div>
+        <div class="lp-card"><div class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11A8.5 8.5 0 1 0 19 16.4"/><path d="M20.8 11h-4.2M20.5 7v4"/><path d="M12 7.5V12l3 1.8"/></svg></div><h3>Cronograma &amp; Revisão</h3><p>Plano de estudos personalizado e revisão espaçada inteligente.</p></div>
+        <div class="lp-card"><div class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6M15.8 15.8a5.4 5.4 0 0 0 0-7.6"/><path d="M5.5 5.5a9.2 9.2 0 0 0 0 13M18.5 18.5a9.2 9.2 0 0 0 0-13"/></svg></div><h3>Mural de Atualizações</h3><p>Radar diário com os artigos mais relevantes das principais revistas.</p></div>
       </div>
     </section>
     <section class="lp-section">
@@ -4604,7 +4608,7 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
       <p class="lp-sec-sub">Exemplos do conteúdo e das ferramentas que você usa na plataforma.</p>
       <div class="lp-show">
         <div class="lp-shot">
-          <div class="lp-shot-tag">📝 Banco de Questões · +2.000</div>
+          <div class="lp-shot-tag">Banco de Questões · +3.000</div>
           <div class="lp-q-stem">Gestante, 9 semanas, anti-TPO positivo. TSH 4,8 mUI/L (referência do 1º trimestre: 0,1–4,0), T4 livre normal. Qual a conduta?</div>
           <div class="lp-q-opt">A. Apenas observar e repetir o TSH em 4 semanas</div>
           <div class="lp-q-opt lp-q-reveal">B. Iniciar levotiroxina ✓</div>
@@ -4797,7 +4801,7 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
         <button class="lp-cta lp-founder-btn" data-checkout="gold" data-cycle="anual" data-coupon="FUNDADOR">Quero ser fundador</button>
       </div>
       <div class="lp-plans show-anual" id="lp-plans">
-        <div class="lp-plan"><div class="nm">Standard</div><div class="pr"><span class="pr-m">R$ 69<small>/mês</small></span><span class="pr-a">12× R$ 45<small>/mês no anual</small></span></div><div class="pr-note pr-a-note">R$ 540/ano · economize ~35%</div><ul><li>Banco de questões</li><li>Simulado</li><li>Flashcards</li><li>Mapas mentais</li><li>Podcasts exclusivos</li><li>Mural de atualizações</li><li>Newsletter diária</li><li>Resumidor de artigos</li><li>Simulador de Casos</li><li>Prescrição Comentada</li></ul><button class="lp-cta" style="margin-top:auto;width:100%;text-align:center" data-checkout="standard">Assinar</button></div>
+        <div class="lp-plan"><div class="nm">Standard</div><div class="pr"><span class="pr-m">R$ 69<small>/mês</small></span><span class="pr-a">12× R$ 45<small>/mês no anual</small></span></div><div class="pr-note pr-a-note">R$ 540/ano · economize ~35%</div><ul><li>Banco de questões</li><li>Simulado</li><li>Flashcards</li><li>Mapas mentais</li><li>Podcasts exclusivos</li><li>Mural de atualizações</li><li>Newsletter diária</li><li>Resumidor de artigos</li><li>Simulador de Casos</li><li>Prescrição Comentada</li><li class="x">Videoaulas dos Resumos</li><li class="x">Curso de Endocrinologia Essencial</li><li class="x">Programa de Educação Médica Continuada</li></ul><button class="lp-cta" style="margin-top:auto;width:100%;text-align:center" data-checkout="standard">Assinar</button></div>
         <div class="lp-plan hot"><span class="badge">Completo</span><div class="nm">Gold</div><div class="pr"><span class="pr-m">R$ 99<small>/mês</small></span><span class="pr-a">12× R$ 69<small>/mês no anual</small></span></div><div class="pr-note pr-a-note">R$ 828/ano · economize ~30%</div><div class="lp-founder-ribbon" data-founder-some>🎟️ <b>Sócio-fundador</b> · 12× R$ 45,00<span class="lp-fr-cupom">cupom FUNDADOR</span><span class="fd-cont fd-mini" data-founder-cont hidden></span></div><ul><li>Banco de questões</li><li>Simulado</li><li>Flashcards</li><li>Mapas mentais</li><li>Podcasts exclusivos</li><li>Mural de atualizações</li><li>Newsletter diária</li><li>Resumidor de artigos</li><li>Simulador de Casos</li><li>Prescrição Comentada</li><li class="course">Videoaulas dos Resumos</li><li class="course">Curso de Endocrinologia Essencial</li><li class="course">Programa de Educação Médica Continuada</li></ul><button class="lp-cta" style="margin-top:auto;width:100%;text-align:center" data-checkout="gold">Assinar</button></div>
       </div>
       <p style="text-align:center;color:#9aa6ba;font-size:.78rem;margin-top:1.1rem">Plano anual em até 12× sem juros. O EndoTEEM é um produto à parte. Consulte na plataforma.</p>

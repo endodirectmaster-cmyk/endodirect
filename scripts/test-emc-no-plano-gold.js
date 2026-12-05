@@ -33,11 +33,19 @@ const NOME = 'Programa de Educação Médica Continuada';
   ok(new RegExp('<li class="course">' + NOME.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '</li>').test(gold),
     '⚠️ o Programa entrou na landing sem `class="course"` — perde a ★ que marca o exclusivo do Gold');
 
-  // E NÃO pode aparecer no Standard: é exclusivo do Gold.
+  // E NÃO pode ser PROMETIDO no Standard: é exclusivo do Gold. Desde 05/12/2026 o card do Standard lista os três
+  // exclusivos do Gold como `<li class="x">` — riscados, com o ✕ vermelho de `.lp-plan li.x::before` —, para
+  // fechar o vão que sobrava embaixo da lista e deixar à vista o que se ganha subindo de plano. Isso é o
+  // CONTRÁRIO de prometer, então a regra passa a ser: o nome pode estar no card do Standard, mas só dentro de um
+  // `li.x`. Num `<li>` comum continua sendo promessa que a plataforma não cumpre.
   const iS = html.indexOf('<div class="lp-plan"');
   const std = iS >= 0 ? html.slice(iS, html.indexOf('</ul>', iS)) : '';
-  ok(std.indexOf(NOME) < 0,
-    '🧨 o Programa apareceu no card do STANDARD — é exclusivo do Gold; prometer no plano errado é promessa que a plataforma não cumpre');
+  const stdSemExcluidos = std.replace(/<li class="x">[\s\S]*?<\/li>/g, '');
+  ok(stdSemExcluidos.indexOf(NOME) < 0,
+    '🧨 o Programa apareceu no card do STANDARD fora de um `li.x` — é exclusivo do Gold; prometer no plano errado é promessa que a plataforma não cumpre');
+  // E, se estiver lá como excluído, tem de estar riscado de verdade (a classe que desenha o ✕ vermelho).
+  ok(std.indexOf(NOME) < 0 || new RegExp('<li class="x">' + NOME.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '</li>').test(std),
+    '🧨 o Programa está no card do Standard sem o `class="x"` que o risca — o aluno leria como incluído');
 }
 
 // ── 2. O pacote de compra dentro do app (ENDO_TIERS) ──────────────────────
