@@ -8,6 +8,39 @@ atualizado: 2026-12-05
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **💻 O MAPA MENTAL DA LANDING VIROU A CAPTURA REAL, DENTRO DE UM MACBOOK (2026-12-05, v574).** Dois
+  pedidos no mesmo recado: *"Trocar o mapa mental da landing page por esse daqui, colocando essa imagem
+  aí dentro de um MacBook"* (com o print do mapa de hipotireoidismo aberto na plataforma) e *"Colocar o
+  título de endocrinologia essencial, videoaula com os professores, acima das imagens das videoaulas e
+  centralizado"*.
+
+  O mapa desenhado à mão em SVG saiu. Entrou a captura dele, recortada no conteúdo real (650 px),
+  convertida para WebP (**22 KB**, contra 87 KB em JPEG), dentro de uma moldura de MacBook feita em CSS:
+  tampa escura com a câmera, tela e base clara um pouco mais larga, com o encaixe do polegar.
+  `img/landing/mapa-mental-hipotireoidismo.webp` — é o primeiro WebP do repositório.
+
+  **O que eu errei na primeira prévia, e ele corrigiu.** Eu tinha transformado o mapa numa faixa larga,
+  como a das videoaulas, para o texto do mapa ficar legível. Ele viu e respondeu: *"eu pensei em deixar
+  dentro de um card desse, do mesmo tamanho que tal de flashcards, mural de atualizações (...) senão fica
+  muito desproporcional, um card muito grande de mapas mentais"*, e *"na tela para iPhone, diminuiu também
+  um pouco o tamanho, ficou muito grande"*. Ele tem razão: **proporção da seção vale mais que ler o texto
+  dentro da miniatura**. O card mostra *que existe* um mapa por tema; quem quer ler abre a plataforma.
+  No card o mapa aparece com cerca de 340 px num monitor de 1.920, e no celular o MacBook para em 250 px.
+
+  **🧨 A LARGURA MÁXIMA DE 680 px NÃO É ESTÉTICA, É O FIM DO PIXEL.** A captura tem 650 px de conteúdo
+  real: mostrada maior, o texto do mapa borra, e borrão nenhum teste de layout pega. O teto ficou no CSS
+  com o porquê escrito ao lado, e o teste reprova quem o aumentar.
+
+  **🧨 CAIXA COM `span` PRECISA DE UM NÚMERO DE COLUNAS COMBINADO COM ELA** (segunda vez no mesmo dia).
+  São 4 cards e 1 faixa larga: as colunas do "Veja por dentro" são **1, 2 e 4, nunca 3** — com 3 colunas
+  um dos quatro cards fica órfão numa fileira sozinho. Com `auto-fit` o número de colunas mudava com a
+  largura e a faixa caía sozinha com colunas vazias ao lado.
+
+  Teste novo `scripts/test-landing-veja-por-dentro.js` no `ci-validate`, conferido por mutação: guarda o
+  arquivo da imagem existir, o cabeçalho continuar acima dos vídeos, os dois tetos do MacBook e as colunas.
+  Conferido no ar em 1.920, 1.200 e no iPhone: fileiras cheias (4+1 no computador), imagem carregando,
+  cabeçalho acima e centralizado, sem rolagem lateral.
+
 - **🖥️ A LANDING PASSOU A OCUPAR A TELA (2026-12-05, v573).** Pergunta dele, com print da Memed ao lado:
   *"Não dá para deixar esse site do Direct ocupando toda a tela do computador, como existe, por exemplo,
   nessa tela do Memed?"*, e depois *"Por dentro da plataforma já está tudo normal. Eu me refiro mais a
