@@ -8,6 +8,52 @@ atualizado: 2026-12-05
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🃏 935 NO DASHBOARD CONTRA "MAIS DE 2.000" NA LANDING (2026-12-06, v581).** Ele viu a contradição
+  que estava no ar havia meses: *"existe uma informação divergente aqui, fala que tem 935 flashcards,
+  mas além de page fala mais de 2.000"*.
+
+  **Os flashcards moram em dois lugares**, e cada tela contava um:
+
+  | onde | quantos |
+  |---|---|
+  | baralho compartilhado (`payload.fc_shared`, a aba Flashcards) | 935 |
+  | dentro dos capítulos (`diretrizes[*].flashcards`) — 1.097 nas Diretrizes, 1.042 nos Resumos | 2.139 |
+  | **total** | **3.074** |
+
+  **E a landing estava subestimando, não exagerando:** quando o "mais de 2.000" foi escrito, em
+  19/07/2026, eram 1.490 + 533 = 2.023. O acervo cresceu 50% e a promessa ficou parada. Ele escolheu a
+  saída de somar os dois no card e subir o anúncio para "mais de 3.000" (faixa de números, card de
+  recursos, meta description e og:description).
+
+  **🧨 A MARGEM DO ANÚNCIO É DE 74 CARDS.** `scripts/test-vitrine-nao-mente.js` guarda que a landing
+  nunca prometa mais do que o acervo tem, e me obrigou a recontar no banco antes de deixar o número
+  subir — teto novo de 4.006 questões e 3.074 flashcards, com a data, como o próprio arquivo manda.
+  Apagar um lote de flashcards de capítulo derruba a promessa; o CI avisa.
+
+  `scripts/test-dashboard-flashcards.js` (novo) roda a **expressão de verdade**, recortada do
+  `index.html`, com um acervo de brinquedo: se alguém "simplificar" a conta de volta para só o baralho,
+  o número cai pela metade sem quebrar nada na tela.
+
+  **Ficou pendente, por falta de permissão:** `supabase/flashcards-no-acervo-totais.sql` acrescenta a
+  chave `flashcards` em `endodirect_acervo_totais()`. Hoje a conta é feita no aparelho, com os capítulos
+  que ele carregou; com a migração o número viria pronto do servidor, igual para todo mundo. A política
+  de permissões da sessão recusou aplicar a migração — o arquivo está no repositório, pronto.
+
+- **🔑 LOGIN QUE O NAVEGADOR PREENCHE SOZINHO (2026-12-06, v581).** *"Dá para deixar apenas no meu
+  computador login e a senha pré-salvo desse perfil de estudante do aluno Pro, para não ter que ficar
+  toda hora digitando quando precisar sair da plataforma?"*
+
+  **A senha não entra no código** — o repositório é público. Quem guarda é o gerenciador do navegador,
+  na máquina de cada pessoa, que é exatamente o "apenas no meu computador" do pedido. O que faltava era
+  do lado do site: os campos não tinham `autocomplete` nem `name`, e o e-mail era `type="text"`. Sem
+  isso o Chrome não reconhecia ali um login, então não oferecia salvar nem preenchia depois. Agora
+  e-mail com `type="email"` e `autocomplete="username"`, senha com `current-password`, e a confirmação
+  do cadastro com **`new-password`** — 🧨 com `current-password` nos dois, o navegador preencheria a
+  senha antiga no cadastro.
+
+  `scripts/test-login-autofill.js` guarda os três campos: isto quebra em silêncio, sem erro e sem mudar
+  nada na tela, e só se descobre quando alguém reclama de digitar de novo toda vez.
+
 - **🔖 FAVICON DA ABA COM CANTOS ARREDONDADOS (2026-12-06, v580).** *"Acho que só precisa melhorar o
   símbolozinho do Direct. Lá em cima da janela da página. Está quadrado."* Ele viu o que eu não tinha
   visto: o favicon da aba era **o próprio ícone do PWA**, um quadrado duro de fundo azul-marinho, e a
