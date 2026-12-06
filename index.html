@@ -5074,14 +5074,20 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
       <div class="login-divider"><span>OU</span></div>
       <div id="login-err" class="login-err">E-mail ou senha incorretos.</div>
       <div id="login-ok" style="display:none;background:#103726;border:1px solid #86efac;color:#4ade80;border-radius:10px;padding:.7rem .85rem;font-size:.77rem;line-height:1.5;margin-bottom:.7rem"></div>
-      <div class="fld"><label>E-mail</label><input type="text" id="login-email" placeholder="nome@exemplo.com"></div>
+      <!-- 🔑 O GERENCIADOR DE SENHAS DO NAVEGADOR precisa reconhecer o par usuário/senha para oferecer
+           "salvar" e depois preencher sozinho (06/12/2026, pedido do professor: "dá para deixar apenas no meu
+           computador login e a senha pré-salvo (...) para não ter que ficar toda hora digitando"). Sem
+           `autocomplete`, `name` e `type="email"`, o Chrome não via estes campos como login: os três atributos
+           são o que liga o preenchimento automático. A senha em si nunca entra no código: ela fica no
+           gerenciador do navegador de cada pessoa, na máquina dela. -->
+      <div class="fld"><label>E-mail</label><input type="email" id="login-email" name="email" autocomplete="username" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="nome@exemplo.com"></div>
       <div class="fld"><label>Senha</label>
         <div style="position:relative">
-          <input type="password" id="login-pass" placeholder="Sua senha" style="padding-right:2.2rem">
+          <input type="password" id="login-pass" name="password" autocomplete="current-password" placeholder="Sua senha" style="padding-right:2.2rem">
           <button id="btn-toggle-pass" style="position:absolute;right:9px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--t3);font-size:.77rem">👁</button>
         </div>
       </div>
-      <div class="fld" id="login-pass2-wrap" style="display:none"><label>Confirmar senha</label><input type="password" id="login-pass2" placeholder="Repita a senha"></div>
+      <div class="fld" id="login-pass2-wrap" style="display:none"><label>Confirmar senha</label><input type="password" id="login-pass2" name="new-password" autocomplete="new-password" placeholder="Repita a senha"></div>
       <button class="login-btn" id="btn-login">Entrar</button>
       <button class="login-btn" id="btn-signup" type="button" style="display:none">Criar conta</button>
       <div id="signup-hint" style="display:none;font-size:.72rem;color:var(--t3);text-align:center;margin-top:.6rem;line-height:1.55">Crie sua conta gratuita e explore no modo degustação.<span class="so-site"> Assine quando quiser para liberar tudo.</span></div>

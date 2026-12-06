@@ -1803,6 +1803,18 @@ try {
   fail('regressão dos modelos de IA falhou (lib/modelos-ia.js, api/ai.js, lib/discussao.js, lib/radar.js, lib/news.js):\n' + out);
 }
 
+// 17c-undecies-w. PREENCHIMENTO AUTOMÁTICO DA SENHA (06/12/2026). Pedido do professor: não ter de
+//      digitar o login do perfil de teste toda vez. A senha fica no gerenciador do navegador, na
+//      máquina de cada pessoa; o site só precisa deixar o par usuário/senha reconhecível. Guarda os
+//      `autocomplete`, o `name` e o `type` dos três campos — sumir com eles não quebra nada na tela.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-login-autofill.js')], { stdio: 'pipe' });
+  ok('login: o navegador reconhece o par usuário/senha e pode preencher sozinho');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão do preenchimento automático do login falhou:\n' + out);
+}
+
 // 17c-undecies-v. "VEJA POR DENTRO" DA LANDING (05/12/2026). Pedidos do professor: o mapa mental
 //      trocado pela captura real dentro de um MacBook, e o título das videoaulas acima das imagens
 //      e centralizado. Guarda o arquivo da imagem, a ordem do cabeçalho, a largura máxima do
