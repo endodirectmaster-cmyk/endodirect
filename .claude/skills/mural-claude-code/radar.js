@@ -71,8 +71,14 @@ from (select x, case when (x->>'at') ~ '^[0-9]+$' then (x->>'at')::numeric else 
 // ---------------------------------------------------------------------------------------------------------------------
 // Leitura do resumo (rede)
 // ---------------------------------------------------------------------------------------------------------------------
+// 🧨 O CORTE CLÍNICO SOME SE A LIMPEZA ACEITAR QUALQUER "<" (06/12/2026). Com `/<[^>]+>/g`, o
+// resumo "suboptimal (%EWL < 66%) ... BMI < 25 kg/m2 and waist-to-height ratio (WHtR) < 0.5)" vira
+// "suboptimal (%EWL 2 and waist-to-height ratio (WHtR) 2 )": tudo entre o primeiro "<" e o ">"
+// seguinte é comido como se fosse etiqueta, e o aluno lê um ponto de corte sem o corte. O padrão
+// certo é o que lib/mural-artigo.js e lib/news.js já usam desde a correção do professor: a etiqueta
+// precisa começar com LETRA. Sem isso, nenhum teste quebra — só o número desaparece da página.
 function semTags(s) {
-  return P.entidades(String(s || '')).replace(/<h\d[^>]*>([\s\S]*?)<\/h\d>/gi, ' $1: ').replace(/<[^>]+>/g, ' ')
+  return P.entidades(String(s || '')).replace(/<h\d[^>]*>([\s\S]*?)<\/h\d>/gi, ' $1: ').replace(/<\/?[a-zA-Z][^>]*>/g, ' ')
     .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0*39;/g, "'")
     .replace(/\s+:\s/g, ': ').replace(/\s+/g, ' ').trim();
 }
