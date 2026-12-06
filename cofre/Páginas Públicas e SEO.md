@@ -35,11 +35,15 @@ faziam a frase de apoio parecer jogada no canto. 🧨 **Não devolva `display:gr
 alinhamentos à esquerda**: meia mudança traz os dois eixos de volta. No celular a arte não aparece
 (`display:none`).
 Os números ficam numa **caixa branca** (`.lp-stats`) com filetes entre eles e sombra; o número é azul da
-marca, não dourado, porque dourado sobre branco quase não se lê. Desde a v577 o topo tem **três linhas,
-uma de cada**: título (corpo em `clamp(2.6rem,3.2vw,3.4rem)`, uma linha a partir de ~1.200 px), frase de
-apoio (uma linha a partir de ~1.260 px; ela mede 1.166 px) e a linha das sociedades. 🧨 Os tetos de
-largura que havia aqui (24ch no título, 660 px na frase) eram herança do layout de duas colunas e eram o
-que quebrava as linhas; o teto de 3,4rem do título, esse fica, senão a linha estoura em 1.200 px.
+marca, não dourado, porque dourado sobre branco quase não se lê. Desde a v577 o topo tem **três linhas, uma de cada**:
+título (`clamp(2.5rem,3.2vw,3rem)`, uma linha a partir de ~1.100 px), frase de apoio (uma linha a partir
+de ~1.260 px) e a linha das sociedades. Em telas de **1.500 px** para cima a frase vai a 1,2rem e as
+sociedades a 1rem (v579). Os **subtítulos das seções** (`.lp-sec-sub`) têm teto de 1.100 px acima de
+1.200 px de tela: os seis ficam com uma linha cada.
+🧨 **Teto de largura é calculado para um corpo de letra**: a frase mede 1.166 px em 16,8 px e 1.333 em
+19,2, por isso o teto dela sobe de 1.200 para 1.400 px junto com a fonte. E os tetos antigos (24ch no
+título, 660 px na frase, 580 px nos subtítulos) eram herança do layout de duas colunas — eram o que
+quebrava as linhas. O teto de 3rem do título, esse fica: acima de 3,4rem a linha estoura em 1.200 px.
 🧨 Qualquer regra nova dentro de `.lp-hero` precisa do **elemento no seletor** (`.lp-hero h1.lp-hero-tit`,
 `.lp-hero p.lp-hero-nota`): escrita só na classe, ela perde para `.lp-hero h1` e `.lp-hero p` e não aplica.
 
