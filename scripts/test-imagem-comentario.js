@@ -204,7 +204,12 @@ casos.reduce((p, c) => p.then(c), Promise.resolve()).then(() => {
   ok(cap && /📚 Resumos · Tireotoxicose/.test(cap.textContent) && /Fonte: Vilar/.test(cap.textContent), 'a legenda da figura dos Resumos não diz o capítulo e a fonte: ' + (cap && cap.textContent));
   const pub = Object.assign({}, Q, { expImg: 'https://openi.nlm.nih.gov/imgs/512/1/2/x.png', expImgRef: 'Silva A et al.. · Thyroid Res : x. · 2019 · Fonte: PubMed Central/Open-i · PMID 1', expImgOrigem: 'pubmed', expImgTema: '' });
   const ph = run('qExpFigHTML(' + JSON.stringify(pub) + ')');
-  ok(/Open-i · PMID 1/.test(ph) && !/PubMed Central\/Open-i/.test(ph) && !/📚/.test(ph), 'a figura do PubMed não saiu com a minirreferência abreviada: ' + ph);
+  // 06/12/2026: a cauda técnica saiu da LEGENDA a pedido do professor ("essa parte selecionada não
+  // precisa aparecer"), aqui e na figura da questão. Fica autor, revista e ano; o repositório, o
+  // PMID e a licença continuam gravados em `expImgRef` e aparecem no banco, não na tela.
+  ok(/Silva A et al\./.test(ph) && /2019/.test(ph), 'a figura do PubMed perdeu o autor ou o ano da minirreferência: ' + ph);
+  ok(!/Open-i/.test(ph) && !/PMID/.test(ph), 'a cauda técnica voltou à legenda da figura do comentário: ' + ph);
+  ok(!/📚/.test(ph), 'a figura do PubMed saiu marcada como figura dos Resumos: ' + ph);
   ['javascript:alert(1)', 'data:image/svg+xml;base64,PHN2Zz4=', '/relativa.png', ''].forEach((u) => {
     ok(run('qExpFigHTML(' + JSON.stringify(Object.assign({}, Q, { expImg: u })) + ')') === '', '⚠️ endereço que não é de imagem saiu na figura do comentário: ' + u);
   });

@@ -3014,5 +3014,16 @@ try {
   fail('regressão da normalização de números (lib/mural-artigo.js) falhou:\n' + out);
 }
 
+// LEGENDA DA IMAGEM SEM A FICHA TÉCNICA (06/12/2026). Pedido do professor com print da Questão do
+// Dia: a cauda "Open-i · PMID … · CC BY" sai da legenda e fica só autor, revista e ano. 🧨 O corte é
+// no DESENHO; a referência inteira continua gravada, e mover o corte para a gravação perde o dado.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-legenda-imagem.js')], { stdio: 'pipe' });
+  ok('legenda da imagem: autor/revista/ano na tela, repositório e PMID só no banco');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão da legenda da imagem (igShortRef/igFormatImgRef) falhou:\n' + out);
+}
+
 if (errors) { console.error(`\n${errors} verificação(ões) falharam.`); process.exit(1); }
 console.log('\nTodas as verificações passaram.');

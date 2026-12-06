@@ -8,6 +8,29 @@ atualizado: 2026-12-06
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🖼️ A LEGENDA DA IMAGEM PERDEU A FICHA TÉCNICA, E A LETRA DO ESTUDO CRESCEU (2026-12-06, v584).**
+  Dois pedidos curtos do professor diante da v582 no ar.
+
+  **Legenda.** Com print da Questão do Dia e a cauda marcada: *"essa parte selecionada não precisa
+  aparecer na legenda da imagem"*. Saiu `· Open-i · PMID 37193106 · CC BY`; fica
+  `Thewjitcharoen Y et al. · Pan Afr Med J · 2023` — o que o aluno usa para achar o trabalho.
+  Vale para a figura da questão e para a figura do comentário, que usam a mesma `igShortRef`.
+
+  **🧨 O CORTE É NO DESENHO, NÃO NA GRAVAÇÃO.** `igFormatImgRef` continua montando a referência
+  inteira, com repositório, identificador e licença, e é ela que está no banco. Mover o corte para a
+  gravação pareceria mais simples e apagaria a procedência de cada figura, sem volta. Voltar atrás
+  hoje é apagar uma linha de `igShortRef`, sem regravar questão nenhuma.
+  `scripts/test-legenda-imagem.js` (novo) guarda os dois lados, e a asserção antiga de
+  `test-imagem-comentario.js` — que exigia o `Open-i · PMID` na legenda — foi reescrita para a
+  intenção nova.
+
+  **Ponto que ficou com o professor:** a licença CC BY pede, na forma recomendada, crédito com fonte
+  e licença visíveis. Com a cauda fora da legenda, a atribuição na tela passa a ser só autor, revista
+  e ano. Ele foi avisado e decidiu assim; o dado completo continua no banco.
+
+  **Letra do estudo em tela cheia:** pergunta 17,9 → 20,8 px, resposta 15,7 → 18,4 px e a linha
+  "Clique para virar" 9,9 → 11,2 px, que ficaria pequena demais ao lado do texto novo. A pergunta
+  continua em uma linha só no cartão de 760 px.
 - **♻️ AS TRÊS PÁGINAS SEM O CORTE CLÍNICO FORAM REFEITAS (2026-12-06).** Com o conserto da v582 no ar,
   os resumos voltaram íntegros e as três páginas de 06/12 foram regravadas: o eixo grelina-LEAP2 na
   bariátrica, o seguimento de 30 meses do ALERTT1 e o Imperial Satiety Protocol. Entraram os cortes que
