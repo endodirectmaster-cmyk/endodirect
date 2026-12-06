@@ -4449,6 +4449,15 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
 @media(min-width:1260px){
   .lp-hero-txt p{max-width:1200px}
 }
+/* Em tela grande as duas linhas de apoio crescem um pouco (06/12/2026, professor: "acho que dá para
+   deixar a fonte também um pouco maior"). Só a partir de 1.500 px: aí a frase, que mede 1.333 px
+   neste corpo, ainda cabe numa linha. Abaixo disso ela voltaria a quebrar. */
+@media(min-width:1500px){
+  /* 🧨 O teto de 1.200 px da frase foi calculado para o corpo antigo: com o corpo maior ela mede
+     1.333 px e voltaria a quebrar. Corpo e teto andam juntos. */
+  .lp-hero-txt p{font-size:1.2rem;max-width:1400px}
+  .lp-hero p.lp-hero-nota{font-size:1rem}
+}
 .lp-bar{position:fixed;left:0;right:0;bottom:0;z-index:7;display:none;gap:.8rem;align-items:center;justify-content:space-between;padding:.6rem .9rem;background:rgba(13,20,36,.96);backdrop-filter:blur(8px);border-top:1px solid #21304d}
 .lp-bar b{color:#fff;font-size:.86rem;display:block;line-height:1.2}
 .lp-bar small{font-size:.72rem;color:#9aa3b2}
