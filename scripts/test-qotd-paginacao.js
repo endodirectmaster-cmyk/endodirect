@@ -4,7 +4,9 @@
 // Pedido do professor: "um filtro também para o aluno escolher se na página vai ter uma
 // visualização de 10 ou 30 questões ... e o restante ser na próxima página, e assim
 // sucessivamente", e depois: "Deixa paginação 10/30/50".
-//  - caixa "N por página" (10, 30 ou 50) ao lado da ordem; padrão 10; a escolha fica no aparelho;
+//  - caixa "N por página" (5, 10, 30 ou 50) ao lado da ordem; padrão 5 no arquivo do aluno (professor,
+//    06/12/2026: "Deixa aparecendo apenas 5 por página"); a escolha fica no aparelho, na chave _v2 — a chave
+//    mudou de nome para que quem já tinha 10 guardado começasse nos 5;
 //  - "‹ Anterior · Página X de Y · Próxima ›" no fim da lista;
 //  - trocar a ordem ou o tamanho volta à página 1;
 //  - a questão aberta sozinha (a de hoje) ou por link abre na página dela;
@@ -35,7 +37,7 @@ function bloco(inicio) {
 
 // ---- 1. as funções, rodando ---------------------------------------------------------------------
 const opc = (html.match(/var QOTD_POR_OPCOES=\[[^\]]*\];/) || [''])[0];
-ok('🧨 tamanhos de página: 10, 30 e 50 (pedido do professor)', opc === 'var QOTD_POR_OPCOES=[10,30,50];', opc);
+ok('🧨 tamanhos de página: 5, 10, 30 e 50 (pedido do professor)', opc === 'var QOTD_POR_OPCOES=[5,10,30,50];', opc);
 const fontes = ['function qotdArchDate(q){', 'function qotdArchOrdenadas(all,ordem){', 'function qotdArchPaginaDe(all,ordem,id,por){',
   'function qotdArchPaginas(n,por){', 'function qotdArchListHTML(all,mm,aberto,ordem,hoje,pre,pag){', 'function muralPagerHTML(page,pages,pfx){',
   'function admQotdTrecho(q){'].map(bloco);
@@ -76,14 +78,14 @@ ok('prefixo do professor não cruza com o do aluno', /id="admqal-por"/.test(ctx.
 
 // ---- 2. o aluno ---------------------------------------------------------------------------------------
 const est = (html.match(/var qotdArchPor=\(function\(\)\{[^\n]*\n/) || [''])[0];
-ok('🧨 tamanho lembrado no aparelho (qotd_por_pagina), padrão 10, valor inválido vira 10',
-  /lsGet\('qotd_por_pagina'\)/.test(est) && /QOTD_POR_OPCOES\.indexOf\(v\)>=0\?v:10/.test(est));
+ok('🧨 tamanho lembrado no aparelho (qotd_por_pagina_v2), padrão 5, valor inválido vira 5',
+  /lsGet\('qotd_por_pagina_v2'\)/.test(est) && /QOTD_POR_OPCOES\.indexOf\(v\)>=0\?v:5/.test(est));
 const ra = bloco('function renderQotdArchive(){');
 ok('aluno: lista desenhada com a página e o tamanho', /qotdArchListHTML\(all,mm,qotdArchOpen,qotdArchSort,hoje,'qa',\{por:qotdArchPor,pagina:qotdArchPagina\}\)/.test(ra));
 ok('🧨 aluno: a de hoje (aberta sozinha) e a do link vão para a página delas',
   /qotdArchOpen=hoje\.id;qotdArchIrAberto=true;/.test(ra) && /\(qotdArchIrAberto\|\|qotdArchRolar\)&&qotdArchOpen/.test(ra) && /qotdArchPagina=_pg/.test(ra));
 ok('aluno: trocar a ordem volta à página 1', /qotdArchSort=so\.value;qotdArchPagina=0;/.test(ra));
-ok('🧨 aluno: trocar o tamanho grava a escolha e volta à página 1', /qotdArchPor=n;lsSet\('qotd_por_pagina',n\);qotdArchPagina=0;/.test(ra));
+ok('🧨 aluno: trocar o tamanho grava a escolha e volta à página 1', /qotdArchPor=n;lsSet\('qotd_por_pagina_v2',n\);qotdArchPagina=0;/.test(ra));
 ok('aluno: Anterior/Próxima ligados', /qotdArchLigaPaginacao\(el,'qa',/.test(ra) && /qotdArchPagina\+=d;/.test(ra));
 const lig = bloco('function qotdArchLigaPaginacao(el,pre,aoMudarPor,aoMudarPagina){');
 ok('trocar de página leva ao topo da lista', /pre\+'-pag-prev'/.test(lig) && /pre\+'-pag-next'/.test(lig) && /scrollIntoView/.test(lig));
@@ -96,4 +98,4 @@ ok('professor: lista com página, de hoje na página dela, ordem volta à 1',
 ok('professor: tamanho não grava no aparelho do aluno (só muda a tela)', /qotdArchLigaPaginacao\(el,'admqal',/.test(rp) && !/lsSet\(/.test(rp));
 
 if (bad) { console.log('\n' + bad + ' falha(s): paginação da Questão do Dia'); process.exit(1); }
-console.log('✓ Questão do Dia em páginas de 10, 30 ou 50: fatia certa, navegação, escolha lembrada, a de hoje na página dela, e o mesmo na aba do professor');
+console.log('✓ Questão do Dia em páginas de 5, 10, 30 ou 50: fatia certa, navegação, escolha lembrada, a de hoje na página dela, e o mesmo na aba do professor');
