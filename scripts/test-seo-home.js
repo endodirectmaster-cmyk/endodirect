@@ -26,14 +26,28 @@ ok('título até 60 caracteres', titulo.length <= 60, String(titulo.length));
 const desc = meta(/<meta name="description" content="([^"]*)">/) || '';
 ok('meta description existe, entre 120 e 160 caracteres', desc.length >= 120 && desc.length <= 160, desc.length + ': ' + desc);
 // Os números da description são os da landing: se a landing mudar, a description não pode mentir.
-// 05/12/2026: os números saíram do parágrafo do herói e foram para a faixa `.lp-stats` ("3.000+ questões
-// comentadas", "2.000+ flashcards"). A conferência passa a olhar o HERÓI INTEIRO, não só o 1º parágrafo —
-// a garantia é a mesma (o número prometido na busca tem de estar à vista na página), e aceita as duas
-// grafias, "3 mil" e "3.000".
+// 05/12/2026: os números saíram do parágrafo do herói e foram para a faixa `.lp-stats`.
+// 🧨 06/12/2026: a conferência era por número FIXO no teste (3 e 3), então trocar a faixa da landing exigia
+// mexer aqui — e, enquanto não se mexia, a busca prometia "3 mil flashcards" com 2.139 no acervo. Agora o
+// teste LÊ o número da própria description e cobra que a landing mostre pelo menos aquilo: o que mentir é
+// a description, não o teste.
 const hero = (html.match(/<section class="lp-hero">[\s\S]*?<\/section>/) || [''])[0];
-const naLanding = (n, palavra) => new RegExp('(' + n + ' mil|' + n + '\\.000)[^<]{0,40}' + palavra, 'i').test(hero)
-  || (new RegExp('>' + n + '\\.000\\+?<').test(hero) && new RegExp('>[^<]*' + palavra, 'i').test(hero));
-ok('números da description são os da landing', naLanding(3, 'quest') && naLanding(3, 'flashcard') && /3 mil questões/.test(desc) && /3 mil flashcards/.test(desc));
+const naFaixa = (palavra) => {
+  const re = new RegExp('<b>([\\d.]+)\\+?<\\/b><span>[^<]*' + palavra, 'i');
+  const m = hero.match(re);
+  return m ? Number(m[1].replace(/\./g, '')) : null;
+};
+const naDesc = (palavra) => {
+  const m = desc.match(new RegExp('(\\d+) mil [^,.]*' + palavra, 'i'));
+  return m ? Number(m[1]) * 1000 : null;
+};
+[['quest', 'questões'], ['flashcard', 'flashcards']].forEach(([chave, nome]) => {
+  const landing = naFaixa(chave), prometido = naDesc(chave);
+  ok('a busca promete ' + nome + ' e a landing mostra o número', landing !== null && prometido !== null,
+    'faixa: ' + landing + ', description: ' + prometido);
+  ok('🧨 a description não promete mais ' + nome + ' do que a landing mostra', (prometido || 0) <= (landing || 0),
+    'description ' + prometido + ' > landing ' + landing);
+});
 ok('canonical na raiz do domínio com www', /<link rel="canonical" href="https:\/\/www\.endodirect\.com\.br\/">/.test(head));
 ['og:type', 'og:site_name', 'og:locale', 'og:url', 'og:title', 'og:description', 'og:image'].forEach((p) => {
   ok('Open Graph: ' + p, new RegExp('<meta property="' + p + '" content="[^"]+">').test(head));
