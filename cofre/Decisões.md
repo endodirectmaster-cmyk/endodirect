@@ -4055,3 +4055,26 @@ em 10/30/50, por `LISTA_POR_OPCOES`) e a figura do caso centralizada em `.qp-fig
 
 **Testes novos:** `scripts/test-mural-prototipo.js` e `scripts/test-telas-estudo-layout.js`, os dois no
 ci-validate. `muralCardV2HTML` saiu (o V3 absorveu).
+
+## 06/12/2026 — 39 artigos dos últimos 3 dias refeitos no formato do protótipo
+
+Pedido do professor: *"Refaça os artigos da última semana no modelo novo"* e, logo depois, *"Ou melhor, dos
+últimos 3 dias."* Foram 39 artigos com página pronta (02 a 04/12), refeitos com `--refazer` — a flag que
+sobrescreve página com status ok, criada em 06/12 para o conserto do corte clínico. 21 lotes, 3 subagentes por
+vez, cada um gravando o seu SQL.
+
+**Resultado: 39 de 39 gravados, 0 recusados.** Todos com `tipo_estudo`, `na_pratica`, `conclusao_frase`,
+`desenho`, `contexto` e resultados agrupados por subtítulo; 4 com fluxograma de mecanismo (os pré-clínicos),
+30 com os três números grandes, 22 escritos do texto integral do PMC e 17 do resumo publicado.
+
+Tipos: 16 observacionais, 10 revisões, 4 ensaios clínicos randomizados, 4 pré-clínicos, 3 metanálises,
+1 diretriz, 1 revisão sistemática. Veredito de "Na prática": 18 reforçam a conduta, 19 ainda sem aplicação
+clínica, 2 mudam a conduta (a diretriz ISPAD 2026 de cetoacidose e a metanálise em rede da Lp(a)).
+
+**Faltou uma categoria.** O ensaio de viabilidade de braço único (algoritmo MiniMed Vivera em crianças com DM1,
+pubmed:43132619) não é ECR nem coorte. Ficou como `observacional`, para não dar o selo verde de 4/5 a um estudo
+sem randomização. Proposto ao professor acrescentar o tipo "Ensaio não randomizado" (3/5); aguardando resposta.
+
+**Dois falsos positivos recorrentes da conferência de números**, sempre dentro do teto de 2: o ano da referência
+curta (vem da data de publicação, não do corpo do texto) e número escrito por extenso no resumo em inglês
+("Ninety-three", "Thirteen"). Nenhum dos dois é erro de conteúdo.
