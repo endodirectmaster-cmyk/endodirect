@@ -3003,5 +3003,16 @@ try {
   fail('regressão do salvamento automático do mapa mental falhou:\n' + out);
 }
 
+// COORDENADA DE GENÉTICA NA CONFERÊNCIA DE NÚMEROS (06/12/2026). "c.1189" virava "c0.1189" na
+// normalização da fonte, e o 1189 que o redator copiou do artigo era acusado de estar fora do texto.
+// O sinal que protege o aluno de número inventado apontava para o lugar errado.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-coordenada-genetica.js')], { stdio: 'pipe' });
+  ok('conferência de números: c./g./p. de genética sobrevive, e "p<.001" continua virando 0.001');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão da normalização de números (lib/mural-artigo.js) falhou:\n' + out);
+}
+
 if (errors) { console.error(`\n${errors} verificação(ões) falharam.`); process.exit(1); }
 console.log('\nTodas as verificações passaram.');
