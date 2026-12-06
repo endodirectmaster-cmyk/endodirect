@@ -4429,9 +4429,10 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
   .lp-hero{text-align:center;padding:2.8rem 0 2.4rem}
   /* Sem teto de largura: o título cabe numa linha só a partir de ~1.150 px, que é o que o
      professor pediu ao ver a tela cheia sobrando (05/12/2026). Abaixo disso ele quebra sozinho.
-     O corpo cresce com a tela (clamp) para ocupar a largura que sobrava, mas o piso é o tamanho
-     antigo e o teto para em 3,4rem: acima disso a linha estoura em tela de 1.200 px. */
-  .lp-hero h1.lp-hero-tit{margin:0 auto 1.1rem;font-size:clamp(2.6rem,3.2vw,3.4rem)}
+     O corpo cresce com a tela (clamp), mas com teto: 3rem desde 05/12/2026, quando o professor
+     pediu "reduzir um pouco a fonte" ao ver os 3,4rem no ar. Acima de 3,4rem a linha estoura em
+     tela de 1.200 px, então esse é o limite máximo que o clamp pode ter, não uma escolha de gosto. */
+  .lp-hero h1.lp-hero-tit{margin:0 auto 1.1rem;font-size:clamp(2.5rem,3.2vw,3rem)}
   .lp-hero p{margin-left:auto;margin-right:auto;text-align:center}
   .lp-hero p.lp-hero-nota{text-align:center;text-wrap:balance;margin:-.8rem auto 1.5rem}
   .lp-hero-btns,.lp-stats{justify-content:center}
@@ -4455,6 +4456,10 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
 @media(max-width:860px){.lp-bar{display:flex}#landing-screen{padding-bottom:4.6rem}}
 .lp-sec-title{text-align:center;font-size:1.7rem;font-weight:800;margin:0 0 .5rem;color:#fff}
 .lp-sec-sub{text-align:center;color:#8a93a3;margin:0 auto 2rem;max-width:580px;font-size:.92rem;line-height:1.55}
+/* Em tela larga o subtítulo da seção cabe numa linha só (05/12/2026, pedido do professor olhando
+   o "Quem ensina": "Deixar numa frase so"). O de 85 caracteres pede 626 px e o do Simulador, 1.093;
+   o teto de 580 px é o que os quebrava. Abaixo de 1.200 px eles voltam a quebrar, que é o certo. */
+@media(min-width:1200px){.lp-sec-sub{max-width:1100px}}
 .lp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:1rem}
 .lp-card{background:#14203a;border:1px solid #223052;border-radius:16px;padding:1.3rem;transition:transform .2s,border-color .2s}
 .lp-card:hover{transform:translateY(-3px);border-color:#3a5180}

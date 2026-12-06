@@ -8,6 +8,32 @@ atualizado: 2026-12-05
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **📏 TÍTULO E FRASE DO HERÓI NUMA LINHA SÓ (2026-12-05, v577).** Vendo a v576 no ar: *"Deixar o nome,
+  a frase, a maior plataforma de endocrinologia e metabologia na mesma linha, pois dá para aproveitar a
+  tela cheia, que não foi preenchida. Colocar a frase alinhada às diretrizes da Endocrine Society abaixo
+  da frase da preparação para a prova de título."* E logo depois: *"Acho que também cabe a frase (...) em
+  uma linha só. Tenta ver se cabe."*
+
+  **Os dois tetos que quebravam as linhas eram herança de layouts antigos**, não decisões ainda válidas:
+  os 24 caracteres do título vieram de quando ele dividia a tela com o carrossel, e os 660 px da frase,
+  de quando ela morava na coluna da esquerda. Com o herói de eixo único, os dois sobraram. Tirados:
+  título numa linha a partir de ~1.200 px, frase a partir de ~1.260 px (ela mede **1.166 px** e o miolo
+  tem 1.680 px na tela dele). Abaixo desses degraus as duas quebram sozinhas, que é o certo.
+
+  O corpo do título passou a crescer com a tela: `clamp(2.6rem, 3.2vw, 3.4rem)` — 41,6 px em 1.200 px e
+  54,4 px em 1.920 px. **O teto de 3,4rem não é estética:** acima dele a linha estoura num monitor de
+  1.200 px e volta a quebrar. A linha das sociedades saiu do fim do herói e subiu para debaixo da frase.
+  O herói encurtou de 707 para 680 px.
+
+  **O que eu recomendei NÃO fazer, e por quê:** alargar o carrossel de 920 para 1.100 px, para acompanhar
+  o título, que agora mede 1.379 px. Renderizei: as alternativas da questão passam a ter mais de mil
+  pixels de linha para quatro ou cinco palavras, e a caixa fica oca. A diferença de largura entre os dois
+  não incomoda porque eles não competem — um é linha de texto solta, o outro é bloco com moldura. Ele
+  aceitou o argumento e ficou em 920 px.
+
+  **Ressalva dita a ele:** a frase tem 146 caracteres, bem acima da medida confortável de leitura. No
+  herói pesa pouco (é escaneada, e o cinza-claro já a trata como apoio), mas não serviria para parágrafo.
+
 - **🎯 HERÓI DE EIXO ÚNICO E NÚMEROS EM CAIXA BRANCA (2026-12-05, v576).** Começou com um incômodo dele:
   *"estou incomodado com essa frase da preparação para a prova de título lá no cantinho. Eu acho que
   ficaria melhor toda essa frase do lado mais centralizado, abaixo de a maior plataforma (...). Mas essa
