@@ -8,8 +8,9 @@
    - Cross-origin (Supabase, jsDelivr, Vimeo, etc.): passa direto, sem interceptar — menos a
      biblioteca supabase-js (rede primeiro, cópia sem rede), para os Resumos baixados abrirem offline.
    - Estáticos do próprio domínio: stale-while-revalidate. */
-var CACHE = 'endodirect-v579';
+var CACHE = 'endodirect-v580';
 var ASSETS = [
+  '/icons/favicon-192.png',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
   '/icons/icon-maskable-512.png',
