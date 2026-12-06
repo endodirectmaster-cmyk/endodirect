@@ -36,11 +36,13 @@ const agora = Date.now();
 ok('vencido: "Revisar hoje"', /Revisar hoje/.test(vm.runInContext('srQuandoHTML({due:' + (agora - 1000) + '})', c)));
 ok('daqui a 1 dia: "Próxima revisão em 1 dia"', /Próxima revisão em 1 dia</.test(vm.runInContext('srQuandoHTML({due:' + (agora + 5 * 3600000) + '})', c)));
 ok('daqui a 3 dias: "Próxima revisão em 3 dias"', /Próxima revisão em 3 dias</.test(vm.runInContext('srQuandoHTML({due:' + (agora + 2.5 * 86400000) + '})', c)));
-const sr = corpo('renderSR'), err = html.slice(html.indexOf("var el=document.getElementById('err-card-list');"), html.indexOf("var el=document.getElementById('err-card-list');") + 1200);
+const sr = corpo('renderSR'), err = corpo('errItemHTML') + corpo('renderErros');
 // 01/12/2026: a linha da Revisão é srItemHTML (formato novo): área em etiqueta, estado em chip e o "quando" em palavras.
 const srIt = corpo('srItemHTML');
 ok('🧨 Revisão sem "intervalo/EF/Devido", com o "quando" em palavras', !/intervalo '|• EF |>Devido</.test(sr + srIt) && /srQuandoTxt\(it\.dias\)/.test(srIt) && /'Revisar hoje'/.test(srIt));
-ok('🧨 Caderno de erros sem "intervalo/Devido", com o "quando" na linha da área', !/intervalo '|>Devido</.test(err) && /esc\(sub\)\+' · '\+srQuandoHTML\(it\)/.test(err));
+// 06/12/2026: o Caderno de erros passou ao mesmo formato da Revisão (errItemHTML): área em etiqueta, estado em
+// chip e o "quando" em palavras, sem o jargão do algoritmo.
+ok('🧨 Caderno de erros sem "intervalo/Devido", com o "quando" em palavras', !/intervalo '|>Devido</.test(err) && /srQuandoTxt\(o\.dias\)/.test(err) && /'Revisar hoje'/.test(err));
 // 17. Textos
 const upi = corpo('updateProvaInfo');
 ok('🧨 sem "questão(ões)" no Banco', !/questão\(ões\)/.test(upi));

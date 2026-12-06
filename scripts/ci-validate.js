@@ -2900,6 +2900,17 @@ try {
   fail('regressão da Revisão no formato novo (index.html, painel panel-sr) falhou:\n' + out);
 }
 
+// TELAS DE "MEU ESTUDO" (06/12/2026; professor: "Diminua um pouco o tamanho dos botões aqui no cronograma semanal.
+// Melhora também o layout aqui do caderno de erros e do plano de estudos" e, na Questão do Dia, "Deixa aparecendo
+// apenas 5 por página e a figura sempre centralizada na questão").
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-telas-estudo-layout.js')], { stdio: 'pipe' });
+  ok('Meu estudo: Cronograma compacto, Caderno de erros no formato da Revisão, Plano em duas colunas, figura da questão centralizada');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão das telas de Meu estudo (Cronograma, Caderno de erros, Plano de estudo, figura da Questão do Dia) falhou:\n' + out);
+}
+
 // SIMULADO SÓ DO BANCO DE QUESTÕES (01/12/2026). Professor: "vamos retirar esses botões de fonte de IA, provas e misto,
 // porque o simulado agora vai ser só baseado no banco de questões da plataforma. E aí vamos inserir um novo filtro, que é
 // de questões objetivas, discursivas ou ambos." Sorteio do provasPool, discursiva com caixa de texto e autoavaliação.

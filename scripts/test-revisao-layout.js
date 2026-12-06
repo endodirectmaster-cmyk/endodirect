@@ -83,6 +83,7 @@ vm.runInContext(`
 const fns = ['todayKey', 'computeStreak', 'esc', 'setText', 'listaPorLido', 'listaPaginas', 'listaPorHTML', 'muralPagerHTML', 'qotdArchLigaPaginacao', 'fcCatColor']
   .concat(AGENDA, ['srIco', 'srDiaIni', 'srDiasAte', 'srQuandoTxt', 'srN', 'srPlural', 'srSemAcento', 'srTempoTxt', 'srPanorama', 'srHojeHTML', 'srPrevHTML', 'srListaFiltrada', 'srItemHTML', 'renderSR', 'srMudaFiltro', 'srMenu', 'srConfirmaReset', 'srResetar', 'srLigaTela', 'startSR', 'renderSRCard', 'flipSR', 'finishSR']);
 vm.runInContext([
+  linha(/\nvar LISTA_POR_OPCOES=\[[^\]]*\];/, 'LISTA_POR_OPCOES'),
   linha(/\nvar SR_NEW_PER_DAY=\d+;/, 'SR_NEW_PER_DAY'), linha(/\nvar srQueue=\[\],srIdx=0,srFlipped=false;/, 'srQueue'),
   linha(/\nvar srPor=listaPorLido\('sr_por_pagina'\),srPagina=0;/, 'srPor'), linha(/\nvar SR_SEG_POR_CARD=\d+;/, 'SR_SEG_POR_CARD'),
   linha(/\nvar srFiltro=\{estado:'todos',sub:'',busca:''\};/, 'srFiltro'), varObj('SR_EST_NOME'), varObj('SR_ICO'), linha(/\nvar srUltimo=null;/, 'srUltimo')

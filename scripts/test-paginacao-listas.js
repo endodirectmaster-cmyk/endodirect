@@ -18,7 +18,9 @@ function corpo(nome) {
   return html.slice(ini + 1, html.indexOf('\n}', ini) + 2);
 }
 const ls = {};
-const ctx = { QOTD_POR_OPCOES: [10, 30, 50], lsGet: (k) => ls[k], esc: (x) => String(x) };
+// A Questão do Dia passou a oferecer 5 por página (professor, 06/12/2026); as outras listas seguem em 10/30/50,
+// pela constante própria LISTA_POR_OPCOES — é ela que `listaPorLido`/`listaPorHTML` usam quando ninguém passa a lista.
+const ctx = { LISTA_POR_OPCOES: [10, 30, 50], QOTD_POR_OPCOES: [5, 10, 30, 50], lsGet: (k) => ls[k], esc: (x) => String(x) };
 vm.createContext(ctx);
 vm.runInContext(['listaPorLido', 'listaPaginas', 'listaPorHTML'].map(corpo).join('\n'), ctx);
 ok('sem escolha guardada: 10 por página', vm.runInContext("listaPorLido('x')", ctx) === 10);

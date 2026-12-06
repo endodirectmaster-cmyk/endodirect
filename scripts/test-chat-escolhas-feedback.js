@@ -25,7 +25,9 @@ ok('🧨 rolar até o fim rola também a página no celular', /window\.scrollTo\
 // 14. Escolhas
 // 30/11/2026 (professor, com print: "Botões de simulado cronometrado e OSCE, caso clínico, ainda muito grandes"):
 // Simulado e OSCE com a versão compacta (seg-comp), do tamanho do texto; o Plano de estudo segue com os grandes.
-ok('🧨 grupo "Preferência de horário" em botões grandes', html.indexOf('<div class="seg" role="radiogroup" aria-label="Preferência de horário">') > 0);
+// 06/12/2026: os botões do Cronograma ficaram menores (professor: "Diminua um pouco o tamanho dos botões aqui no
+// cronograma semanal") — seguem sendo um radiogroup de três botões, agora no tamanho compacto (.seg-comp).
+ok('🧨 grupo "Preferência de horário" em botões, no tamanho compacto', html.indexOf('<div class="seg seg-comp" role="radiogroup" aria-label="Preferência de horário">') > 0);
 // 01/12/2026: a "Fonte das questões" (IA/Provas/Misto) do Simulado saiu; no lugar, "Tipo de questão" (Objetivas/
 // Discursivas/Ambas), também compacto.
 ['Modo de resposta', 'Tipo de questão'].forEach((r) => ok('🧨 grupo "' + r + '" em botões compactos', html.indexOf('<div class="seg seg-comp" role="radiogroup" aria-label="' + r + '">') > 0));
