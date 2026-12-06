@@ -78,7 +78,11 @@ from (select x, case when (x->>'at') ~ '^[0-9]+$' then (x->>'at')::numeric else 
 // certo é o que lib/mural-artigo.js e lib/news.js já usam desde a correção do professor: a etiqueta
 // precisa começar com LETRA. Sem isso, nenhum teste quebra — só o número desaparece da página.
 function semTags(s) {
-  return P.entidades(String(s || '')).replace(/<h\d[^>]*>([\s\S]*?)<\/h\d>/gi, ' $1: ').replace(/<\/?[a-zA-Z][^>]*>/g, ' ')
+// 🧨 SÓ TAG COM NOME DE TAG. O padrão anterior (`<` + qualquer letra … `>`) ainda apagava texto clínico em
+// silêncio: "peso ao nascer (<P3, P3–<P10, P10–P90, >P90–P97 e >P97)" virava "(P90–P97 e >P97)", porque `<P3,`
+// começa com letra e o `>` de ">P90" fecha o suposto marcador (achado em 06/12/2026, ao refazer os artigos).
+// Agora a limpeza só tira o que tem NOME DE TAG de verdade (HTML e o XML JATS do PMC): `<P3` e `<Q1` ficam.
+  return P.entidades(String(s || '')).replace(/<h\d[^>]*>([\s\S]*?)<\/h\d>/gi, ' $1: ').replace(/<\/?(?:a|abbr|address|area|article|aside|audio|b|base|bdi|bdo|big|blockquote|body|br|button|canvas|caption|center|cite|code|col|colgroup|data|datalist|dd|del|details|dfn|dialog|div|dl|dt|em|embed|fieldset|figcaption|figure|font|footer|form|h1|h2|h3|h4|h5|h6|head|header|hgroup|hr|html|i|iframe|img|input|ins|kbd|label|legend|li|link|main|map|mark|menu|meta|meter|nav|nobr|noscript|object|ol|optgroup|option|output|p|param|picture|pre|progress|q|rp|rt|ruby|s|samp|script|section|select|small|source|span|strike|strong|style|sub|summary|sup|svg|table|tbody|td|template|textarea|tfoot|th|thead|time|title|tr|track|tt|u|ul|var|video|wbr|abstract|alt-text|alternatives|array|attrib|award-id|bold|boxed-text|break|caption|chem-struct|contrib|corresp|def|def-item|def-list|disp-formula|disp-quote|ext-link|fig|fn|funding-source|given-names|graphic|inline-formula|inline-graphic|italic|list|list-item|media|monospace|named-content|private-char|roman|sans-serif|sc|sec|statement|styled-content|supplementary-material|tex-math|table-wrap|term|underline|uri|verse-group|xref|mml:[a-z]+|m:[a-z]+)(?:\s[^<>]*)?\/?>/gi, ' ')
     .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0*39;/g, "'")
     .replace(/\s+:\s/g, ': ').replace(/\s+/g, ' ').trim();
 }

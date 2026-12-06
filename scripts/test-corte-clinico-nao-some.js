@@ -27,17 +27,32 @@ const ok = (c, n) => { if (!c) { bad++; console.log('  ✗ ' + n); } };
 // waist-to-height ratio (WHtR) < 0,5)". O redator escreveu certo com o que tinha, e a página do
 // aluno saiu com a meta de IMC sem o valor de corte.
 // A lição é a da própria lista: quem trata TEXTO CIENTÍFICO entra aqui, esteja em lib/ ou não.
-['lib/mural-artigo.js', 'lib/radar.js', 'lib/news.js', '.claude/skills/mural-claude-code/radar.js'].forEach((f) => {
+// 🧨 E O TERCEIRO PADRÃO CAIU EM 06/12/2026, ao refazer os artigos no formato novo: `<` + LETRA também não
+// basta. "peso ao nascer (<P3, P3–<P10, P10–P90, >P90–P97 e >P97)" virava "(P90–P97 e >P97)", porque `<P3,`
+// começa com letra e o `>` de ">P90" fecha o suposto marcador. Agora só sai o que tem NOME DE TAG de verdade.
+const PADROES_LARGOS = [/replace\(\/<\[\^>\][*+]>\/g/g, /replace\(\/<\\\/\?\[a-zA-Z\]\[\^>\]\*>\/g/g];
+const ARQUIVOS = ['lib/mural-artigo.js', 'lib/radar.js', 'lib/news.js', '.claude/skills/mural-claude-code/radar.js'];
+let padraoComum = '';
+ARQUIVOS.forEach((f) => {
   const s = fs.readFileSync(path.join(raiz, f), 'utf8');
-  const largo = (s.match(/replace\(\/<\[\^>\][*+]>\/g/g) || []).length;
-  ok(largo === 0, f + ' não usa mais /<[^>]*>/g nem /<[^>]+>/g (achei ' + largo + ')');
-  ok(/replace\(\/<\\\/\?\[a-zA-Z\]\[\^>\]\*>\/g/.test(s), f + ' tira só tag de verdade (< seguido de letra)');
+  PADROES_LARGOS.forEach((re) => {
+    const n = (s.match(re) || []).length;
+    ok(n === 0, f + ' não usa mais o padrão largo ' + re.source.slice(0, 30) + ' (achei ' + n + ')');
+  });
+  const m = s.match(/\/<\\\/\?\(\?:a\|abbr[^\n]*?\/gi/);
+  ok(!!m, f + ' tira só o que tem nome de tag (lista de HTML + JATS)');
+  // 🧨 Os quatro têm de usar O MESMO padrão: foi a divergência entre eles que deixou o 4º para trás em 06/12.
+  if (m) { if (!padraoComum) padraoComum = m[0]; else ok(m[0] === padraoComum, f + ' usa o MESMO padrão dos outros três'); }
 });
 
 // ── 2. O comportamento, nas duas pontas ─────────────────────────────────────
-const tira = (s) => String(s).replace(/<\/?[a-zA-Z][^>]*>/g, '');
+const tira = (s) => String(s).replace(eval(padraoComum), '');
 // O que PRECISA sobreviver: corte clínico, faixa de quartil, intervalo.
 [['HbA1c <7% nos que tinham TSH >10 mUI/L', 'HbA1c <7% nos que tinham TSH >10 mUI/L'],
+  // 06/12/2026: faixa de percentil é o caso em que o "<" vem seguido de LETRA.
+  ['peso ao nascer (<P3, P3–<P10, P10–P90, >P90–P97 e >P97)', 'peso ao nascer (<P3, P3–<P10, P10–P90, >P90–P97 e >P97)'],
+  ['de <P3 a >P97', 'de <P3 a >P97'],
+  ['estágio <T2 e ≥T3 na classificação', 'estágio <T2 e ≥T3 na classificação'],
   ['(Q1 <7,56; Q2 7,56 a 10,14; Q3 10,14 a 13,79; Q4 >13,79)', '(Q1 <7,56; Q2 7,56 a 10,14; Q3 10,14 a 13,79; Q4 >13,79)'],
   ['TSH <0,1 isolado', 'TSH <0,1 isolado'],
   ['clearance <30 mL/min e proteinúria >300 mg/g', 'clearance <30 mL/min e proteinúria >300 mg/g'],
@@ -51,7 +66,12 @@ const tira = (s) => String(s).replace(/<\/?[a-zA-Z][^>]*>/g, '');
   ['<h2>ABSTRACT</h2>Aims', 'ABSTRACTAims'],
   ['<sup>2</sup>', '2'],
   ['<a href="x">link</a>', 'link'],
-  ['<br/>quebra', 'quebra']].forEach(([entra, sai]) => {
+  ['<br/>quebra', 'quebra'],
+  // XML do PMC (JATS): o texto integral não vem em HTML.
+  ['<italic>Lys</italic> no <sub>2</sub>', 'Lys no 2'],
+  ['com <xref ref-type="bibr" rid="b1">1</xref> citação', 'com 1 citação'],
+  ['<mml:math><mml:mi>x</mml:mi></mml:math>', 'x'],
+  ['<SPAN>maiúscula</SPAN>', 'maiúscula']].forEach(([entra, sai]) => {
   const r = tira(entra);
   ok(r === sai, 'HTML sai: "' + entra.slice(0, 40) + '" (deu "' + r.slice(0, 40) + '")');
 });
@@ -69,6 +89,8 @@ const { _limpar } = (() => {
 ok(_limpar('HbA1c <7% nos que tinham TSH >10 mUI/L') === 'HbA1c <7% nos que tinham TSH >10 mUI/L',
   'o limpar do lib preserva o corte clínico');
 ok(_limpar('com <b>tag</b> de verdade') === 'com tag de verdade', 'o limpar do lib continua tirando HTML');
+ok(_limpar('peso ao nascer (<P3, P3–<P10, >P90–P97 e >P97)') === 'peso ao nascer (<P3, P3–<P10, >P90–P97 e >P97)',
+  '🧨 o limpar do lib preserva a faixa de percentil (o "<" seguido de letra)');
 
 // ── 4. O caso real de 06/12/2026, pelo semTags da skill ─────────────────────
 // O resumo do Europe PMC chega com <i>, <sub> e <h4> no meio dos cortes clínicos. Recorta-se a
@@ -80,6 +102,9 @@ ok(_limpar('com <b>tag</b> de verdade') === 'com tag de verdade', 'o limpar do l
   const semTags = new Function('P', corpo + '\nreturn semTags;')({ entidades: (x) => x });
   const entra = 'optimal (%EWL \u2265 66%) or suboptimal (%EWL < 66%); <i>BMI</i> < 25 kg/m2 and WHtR < 0,5 (p < 0,001)';
   const saiu = semTags(entra);
+  const pct = semTags('birthweight (<P3, P3-<P10, >P90-P97 and >P97) by <italic>group</italic>');
+  ok(/<P3, P3-<P10, >P90-P97 and >P97/.test(pct), '🧨 semTags da skill preserva a faixa de percentil (deu "' + pct.slice(0, 70) + '")');
+  ok(!/<italic>/.test(pct), 'semTags da skill tira a tag do XML do PMC no mesmo texto');
   ok(/%EWL < 66%/.test(saiu), 'semTags da skill preserva o corte do %EWL (deu "' + saiu.slice(0, 70) + '")');
   ok(/BMI < 25 kg\/m2/.test(saiu), 'semTags da skill preserva a meta de IMC');
   ok(/p < 0,001/.test(saiu), 'semTags da skill preserva o p');
