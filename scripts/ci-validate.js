@@ -2900,6 +2900,15 @@ try {
   fail('regressão da Revisão no formato novo (index.html, painel panel-sr) falhou:\n' + out);
 }
 
+// MURAL NOS PROTÓTIPOS APROVADOS (06/12/2026): card recolhido e completo, e a página do artigo em duas colunas.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-mural-prototipo.js')], { stdio: 'pipe' });
+  ok('Mural nos protótipos: tipo de estudo colorido, mecanismo, nível em bolinhas, página em 2 colunas com ficha e "Na prática"');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão do Mural nos protótipos (index.html + lib/mural-artigo.js) falhou:\n' + out);
+}
+
 // TELAS DE "MEU ESTUDO" (06/12/2026; professor: "Diminua um pouco o tamanho dos botões aqui no cronograma semanal.
 // Melhora também o layout aqui do caderno de erros e do plano de estudos" e, na Questão do Dia, "Deixa aparecendo
 // apenas 5 por página e a figura sempre centralizada na questão").

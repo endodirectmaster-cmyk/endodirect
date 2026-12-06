@@ -44,7 +44,7 @@ ok(/var soNews=e\.t==='Breaking News';/.test(grade) && /var tp=muralDisplayType\
 ok(/\n@media \(hover:hover\) and \(pointer:fine\)\{\.mv-sel select\{font-size:13px\}\}/.test(html), 'lista aberta dos filtros com fonte menor no computador (13px)');
 // Professor, 30/11/2026 (print): "A ideia é que todos eles têm o mesmo formato e o mesmo tamanho" → faixas de altura fixa.
 ok(/\n\.mv-card h3\{display:-webkit-box;-webkit-line-clamp:3;[^}]*height:4\.05em/.test(html) && /\n\.mv-corpo\{height:24rem;/.test(html) && /\n\.mv-corpo>\.mv-frase\{[^}]*-webkit-line-clamp:4/.test(html) && /\n\.mv-vis\{flex:1 1 0!important/.test(html), 'card de tamanho fixo: título em 3 linhas, corpo de altura fixa, frase em 4 linhas, infográfico no espaço que sobra');
-ok(/<div class="mv-corpo'\+\(\(c&&\(c\.resultado\|\|c\.pratica\)\)\?' mv-corpo2':''\)\+'"'\+\(idc\?' id="'\+esc\(idc\)\+'"':''\)\+'>'\+img\+corpo\+'<\/div>/.test(js) && /'<div class="mv-vis">'\+vis\+'<\/div>'/.test(js), 'card com corpo e quadro do infográfico');
+ok(/<div class="mv-corpo'\+\(v3\?' mv-corpo3':''\)\+'"'\+\(idc\?' id="'\+esc\(idc\)\+'"':''\)\+'>'\+img\+corpo\+'<\/div>/.test(js) && /'<div class="mv-vis">'\+vis\+'<\/div>'/.test(js), 'card com corpo e quadro do infográfico');
 // 04/12/2026: o esquema deixou de ser lista numerada e virou grade de blocos (o 1,2,3,4 não tem sentido num
 // conjunto paralelo). O clamp passa para o texto do bloco; o que não pode voltar é a numeração.
 ok(/\n\.mv-vis \.mv-esq-t span\{display:-webkit-box/.test(html) && !/mv-esq-n/.test(html) && !/mv-esq li/.test(html),
@@ -62,16 +62,36 @@ ok(/Página feita a partir do resumo publicado/.test(js) && /Página feita a par
 // formato de infográfico" — no card não entram frase, desenho do estudo, limitação nem conclusão; ficam na página.
 ok(!/<b>Limitação:<\/b>/.test(js) && !/Cautela:/.test(js) && /<h3>Limitações<\/h3>/.test(js), 'card sem limitação (ela fica na página do artigo)');
 { const cardFn = js.slice(js.indexOf('muralNoticeCardHTML=function(a,admin){'), js.indexOf('// ---- página do artigo ----'));
+  // 06/12/2026: o card passou ao protótipo. O card ANTIGO (sem `resultado`) segue nas etapas de 30/11; o card novo
+  // tem etiqueta do tipo de estudo, data do PubMed e rodapé com as bolinhas do nível, e continua sem frase nem nota.
   ok(/bl\('obj','Objetivo'/.test(cardFn) && /bl\('desf',esc\(c\.desfecho_rotulo\|\|'Desfecho primário'\)/.test(cardFn) && /bl\('res',/.test(cardFn) && /bl\('conc','Conclusão'/.test(cardFn)
-    && !/mv-cautela|c\.nota|c\.frase/.test(cardFn) && /esc\(\(c&&\(c\.resultado\|\|c\.pratica\)&&c\.pe\)\|\|''\)/.test(cardFn),
-    'card: etapas (Objetivo → Desfecho → Resultados → Conclusão) sem frase nem limitação; o desenho do estudo só no rodapé do card-infográfico'); }
-// Card-infográfico (professor, 30/11/2026, com o modelo do outro chat: "Daria para fazer de forma semelhante [...] nos demais?").
-{ const v2 = js.slice(js.indexOf('function muralCardV2HTML(c){'), js.indexOf('muralNoticeCardHTML=function(a,admin){'));
-  // 04/12/2026: os dois blocos passaram a ser montados numa lista, para o 1º levar mv2-et-1 e aparecer também no
-  // card recolhido (o rótulo muda — Objetivo no ensaio, Foco na revisão —, então quem decide é a ordem).
-  ok(v2.length > 300 && /c\.objetivo_icone\|\|MV_ICO_ROT\[rot1\],rot1,c\.objetivo/.test(v2) && /c\.desfecho_icone\|\|MV_ICO_ROT\[rot2\],rot2,c\.desfecho/.test(v2) && /mv2-et-mais':'mv2-et-1'/.test(v2) && /g\.tipo==='sequencia'/.test(js) && /class="mv2-res"><small>Resultado/.test(v2) && /Conclusão · na prática/.test(v2)
-    && /var MV_ICO=\{/.test(js) && /g\.tipo==='proporcao'/.test(js) && /if\(c&&\(c\.resultado\|\|c\.pratica\)\)\{\s*corpo=muralCardV2HTML\(c\);/.test(js),
-    'card-infográfico: Objetivo e Desfecho com ícone, quadro de Resultado (proporção/barras/esquema + números + fonte), Conclusão na prática com ícones'); }
+    && !/mv-cautela|c\.nota|c\.frase/.test(cardFn)
+    && /var v3=!!\(c&&\(c\.resultado\|\|c\.pratica\)\),tm=v3\?muralTipoMeta\(a,c\):null;/.test(cardFn)
+    && /etqTipo=v3\?\('<span class="tag mv-tipo '\+tm\.cls/.test(cardFn) && /dataTx=v3\?muralDataPub\(a\)/.test(cardFn)
+    && /muralNivelHTML\(tm\.nivel,tm\.nome\)/.test(cardFn),
+    'card: etapas no formato anterior; no card novo, tipo de estudo colorido, data do PubMed e nível em bolinhas, sem frase nem limitação'); }
+// CARD DO PROTÓTIPO (06/12/2026). O bloco visual muda com o tipo: fluxograma do mecanismo no estudo básico, três
+// números grandes no clínico e, sem os campos novos (os ~2.000 artigos já prontos), o quadro de Resultado de antes.
+{ const v3 = js.slice(js.indexOf('function muralVisualCardHTML(a,c){'), js.indexOf('muralNoticeCardHTML=function(a,admin){'));
+  ok(v3.length > 2000
+    && /var mec=muralMecanismoHTML\(c\.mecanismo\),mini=muralMiniHTML\(c\.mini\);/.test(v3) && /if\(mec\)return/.test(v3)
+    && /var gr=muralGruposHTML\(c\.grupos\)/.test(v3) && /if\(gr\)return/.test(v3)
+    && /class="mv2-res"><small>Resultado/.test(v3)
+    && /class="mv3-conc"><b>Conclusão:<\/b>/.test(v3)
+    && /g\.tipo==='sequencia'/.test(js) && /g\.tipo==='proporcao'/.test(js) && /var MV_ICO=\{/.test(js)
+    && /if\(c&&\(c\.resultado\|\|c\.pratica\)\)\{\s*corpo=muralCardV3HTML\(a,c\);/.test(js),
+    'card do protótipo: mecanismo em 2 linhas (básico), 3 números grandes (clínico), quadro de Resultado como reserva e faixa de conclusão'); }
+// 🧨 Sem o campo novo, nada pode sumir: o tipo de estudo e o nível de evidência são DERIVADOS do que já existe.
+{ const t = js.slice(js.indexOf('function muralTipoEstudo(a,c){'), js.indexOf('function muralTipoMeta('));
+  ok(/if\(MV_TIPOS\[t\]\)return t;/.test(t) && /muralDisplayType\(a\)/.test(t) && /a&&a\.studyType/.test(t) && /c&&c\.pe/.test(t)
+    && /preclinico:\{nome:'Pré-clínico',cls:'mvt-amb',nivel:1/.test(js) && /ecr:\{nome:'Ensaio clínico randomizado',cls:'mvt-ver',nivel:4/.test(js)
+    && /metanalise:\{nome:'Metanálise',cls:'mvt-rox',nivel:5/.test(js) && /observacional:\{nome:'Observacional',cls:'mvt-azu',nivel:3/.test(js),
+    '🧨 tipo de estudo e nível de evidência derivados: o artigo antigo ganha etiqueta e bolinhas sem ser refeito'); }
+// Data do PubMed, e não a hora em que o radar viu o artigo (professor, 06/12/2026: "Data 05/12, mas a publicação
+// no PubMed é de 04/12").
+{ const d = js.slice(js.indexOf('function muralDataPub(a){'), js.indexOf('function muralAnoDe('));
+  ok(/a&&a\.publicationDate/.test(d) && /muralDataBR\(a&&a\.at\)/.test(d),
+    '🧨 a data do card é a da publicação no PubMed; a hora do radar só serve de reserva'); }
 ok(/muralNoticeCardHTML=function\(a,admin\)/.test(js) && /data-adm-artigo=/.test(js), 'card do professor com Gerar/Refazer página');
 console.log(bad ? '\nFALHOU: ' + bad : '\n✓ Mural formato novo: cinco tópicos, metodologia compacta, justificado, filtros do celular, RPCs');
 process.exit(bad ? 1 : 0);

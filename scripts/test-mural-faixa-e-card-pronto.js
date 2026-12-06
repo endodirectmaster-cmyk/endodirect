@@ -97,7 +97,10 @@ run(html.slice(i0, i1));
 run('MURAL_PER_PAGE=50;'); // tudo numa página nos testes de conteúdo; a paginação (9) é conferida à parte
 
 // ---- dados (formato dos itens reais de radar_avisos / adm_avisos) ----
+// `conclusao` entra em todo card gerado (normEtapas, em lib/mural-artigo.js) e é o que vira a faixa amarela do
+// protótipo de 06/12/2026; `studyType` é o que o radar grava e de onde sai o tipo de estudo do artigo antigo.
 const card = (titulo, grafico) => ({ titulo_card: titulo, objetivo: 'Objetivo do estudo', desfecho: 'Desfecho do estudo', pe: 'Coorte · 100 pacientes',
+  conclusao: 'o risco caiu no grupo que recebeu a intervenção',
   resultado: { subtitulo: 'achado', grafico: grafico === null ? undefined : (grafico || { tipo: 'barras', itens: [{ rotulo: 'A', valor: 40, texto: '40%' }, { rotulo: 'B', valor: 20, texto: '20%' }] }), numeros: [{ valor: '40%', rotulo: 'no grupo A' }], fonte: 'Fonte' },
   pratica: [{ icone: 'check', titulo: 'Ação', detalhe: 'curta' }, { icone: 'alerta', titulo: 'Cuidado', detalhe: 'curto' }] });
 const art = (id, dias, extra) => Object.assign({ sourceId: 'pubmed:' + id, pmid: String(id), auto: true, aiSummary: true, tipo: 'Estudo Original', fonte: 'Diabetes', titulo: 'Article ' + id, titulo_pt: 'Artigo ' + id, texto: '📝 Resumo: resumo do artigo ' + id + '.', subespecialidade: 'Diabetes', at: HOJE - dias * D, link: 'https://doi.org/10/' + id }, extra || {});
@@ -239,12 +242,18 @@ const flush = () => new Promise((r) => setTimeout(r, 0));
   let c = cardEl(), b = c && c.querySelector('[data-mv-expandir]');
   ok('🧨 card-infográfico nasce recolhido, com "Ver card completo ▾" (aria-expanded=false, aria-controls do corpo)', c && c.classList.contains('mv-fechado') && b && b.getAttribute('aria-expanded') === 'false'
     && /Ver card completo/.test(b.textContent) && !!pc.querySelector('#' + b.getAttribute('aria-controls')));
-  ok('o card recolhido já traz o card inteiro no HTML (Objetivo, Desfecho, números, prática, "Ler a análise completa")', c && c.querySelector('.mv2-et') && c.querySelector('.mv2-nums') && c.querySelector('.mv2-pra') && /Ler a análise completa/.test(c.textContent));
-  // 🧨 O 1º bloco descritivo é marcado pela ORDEM, não pelo rótulo: na revisão ele se chama "Foco", e um teste preso
-  // à palavra "Objetivo" deixaria a revisão passar sem nada descritivo no card recolhido.
-  ok('🧨 o 1º bloco descritivo leva mv2-et-1 (fica visível recolhido) e o 2º leva mv2-et-mais', c
-    && c.querySelectorAll('.mv2-et-1').length === 1 && c.querySelector('.mv2-et').classList.contains('mv2-et-1')
-    && c.querySelectorAll('.mv2-et-mais').length === c.querySelectorAll('.mv2-et').length - 1);
+  // 06/12/2026: o card passou ao formato do protótipo. Recolhido mostra o bloco visual e a faixa de conclusão; o
+  // card completo (cabeçalho do artigo, desenho, resultados, limitações, na prática, botão do DOI) já vem no HTML
+  // e a folha o esconde — assim abrir não refaz nada e o estado sobrevive ao redesenho da grade.
+  ok('o card recolhido já traz o card completo no HTML (desenho, resultados, DOI, "Ler a análise completa")', c
+    && c.querySelector('.mv3-mais') && c.querySelector('.mv3-des') && c.querySelector('.mv3-acao a.mv3-doi')
+    && /Ler a análise completa/.test(c.textContent));
+  // 🧨 O que o protótipo manda ver recolhido: etiqueta do tipo de estudo, título, bloco visual, faixa de conclusão
+  // e as bolinhas do nível — e NADA de texto descritivo solto.
+  ok('🧨 recolhido: tipo de estudo colorido, bloco visual, faixa de conclusão e nível em bolinhas', c
+    && c.querySelector('.mv-tags .mv-tipo') && c.querySelector('.mv3-vis') && c.querySelector('.mv3-conc')
+    && c.querySelectorAll('.mv3-pe .mv-niv-b i.on').length >= 1 && c.querySelectorAll('.mv3-pe .mv-niv-b i').length === 5,
+    c ? [!!c.querySelector('.mv-tags .mv-tipo'), !!c.querySelector('.mv3-vis'), !!c.querySelector('.mv3-conc'), c.querySelectorAll('.mv3-pe .mv-niv-b i').length].join('/') : 'sem card');
   c.querySelector('h3').dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true }));
   c = cardEl(); b = c.querySelector('[data-mv-expandir]');
   ok('🧨 1º clique no card recolhido abre o card inteiro no lugar (não vai para a página do artigo)', run('muralDetalhe') === null && c.classList.contains('mv-aberto') && !c.classList.contains('mv-fechado') && b.getAttribute('aria-expanded') === 'true' && /Recolher/.test(b.textContent));

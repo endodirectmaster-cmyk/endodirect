@@ -4018,6 +4018,213 @@ html[data-theme="light"] .rv-est-hoje{color:#b91c1c}
 .mv2-chips b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-weight:700}
 .mv2-chips em{display:block;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mv2-chips b:has(+em){-webkit-line-clamp:1;display:block;white-space:nowrap;text-overflow:ellipsis}
+/* MURAL NO FORMATO DO PROTÓTIPO (professor, 06/12/2026; protótipos "Mural de artigos - proposta de card
+   (recolhido e completo).png" e "... da página do artigo.png", aprovados pelo Rodolpho). Card recolhido:
+   etiqueta do tipo de estudo colorida, título em pergunta clínica, bloco visual conforme o tipo, faixa amarela
+   de conclusão e rodapé com o nível de evidência em bolinhas. Card completo abaixo, no mesmo cartão. */
+.mv-oculto{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.mv-tipo{font-weight:700;border:1px solid transparent}
+.mvt-amb{background:rgba(245,158,11,.14);color:#b45309;border-color:rgba(245,158,11,.38)}
+.mvt-ver{background:rgba(34,197,94,.14);color:#15803d;border-color:rgba(34,197,94,.38)}
+.mvt-azu{background:rgba(59,130,246,.14);color:#1d4ed8;border-color:rgba(59,130,246,.38)}
+.mvt-rox{background:rgba(139,92,246,.14);color:#6d28d9;border-color:rgba(139,92,246,.38)}
+.mvt-nav{background:rgba(30,58,99,.14);color:#1e3a63;border-color:rgba(30,58,99,.4)}
+.mvt-cin{background:var(--s2);color:var(--t2);border-color:var(--bd2)}
+html[data-theme="dark"] .mvt-amb{color:#fbbf24}
+html[data-theme="dark"] .mvt-ver{color:#4ade80}
+html[data-theme="dark"] .mvt-azu{color:#7aa0ff}
+html[data-theme="dark"] .mvt-rox{color:#c4b5fd}
+html[data-theme="dark"] .mvt-nav{background:rgba(125,160,220,.16);color:#9db8e8;border-color:rgba(125,160,220,.4)}
+/* nível de evidência em bolinhas */
+.mv-niv{display:inline-flex;align-items:center;gap:.4rem;min-width:0}
+.mv-niv-b{display:inline-flex;gap:3px;align-items:center;flex:none}
+.mv-niv-b i{width:7px;height:7px;border-radius:50%;background:var(--bd2)}
+.mv-niv-b i.on{background:var(--t2)}
+.mv-niv small{font-size:.66rem;color:var(--t3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mv3-pe{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding-top:.55rem;margin-top:auto;border-top:1px solid var(--bd);min-width:0}
+.mv3-pe .mv-tg{width:auto;margin:0;padding:0;border:0;white-space:nowrap;flex:none}
+.mv3-pe .mv-ler{font-size:.72rem;color:var(--blue2);font-weight:700;white-space:nowrap}
+/* corpo do card novo */
+.mv-corpo>.mv3{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:.7rem}
+.mv3-vis{flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:.5rem;justify-content:safe center}
+/* fluxograma do mecanismo, em 2 linhas com setas */
+.mv-mec{display:flex;flex-direction:column;gap:.45rem}
+.mv-mec-l{border-radius:12px;padding:.5rem .6rem .55rem;border:1px solid transparent}
+.mv-mec-l small{display:block;font-size:.6rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;margin-bottom:.3rem}
+.mv-mec-ps{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .3rem}
+.mv-mec-ps span{font-size:.72rem;line-height:1.3;font-weight:600;padding:.2rem .45rem;border-radius:7px;background:var(--surface);border:1px solid var(--bd)}
+.mv-mec-ps em{font-style:normal;font-size:.78rem;opacity:.7}
+.mv-mec-sem{background:rgba(239,68,68,.08);border-color:rgba(239,68,68,.3)}
+.mv-mec-sem small{color:#b91c1c}
+.mv-mec-com{background:rgba(34,197,94,.09);border-color:rgba(34,197,94,.32)}
+.mv-mec-com small{color:#15803d}
+html[data-theme="dark"] .mv-mec-sem small{color:#f87171}
+html[data-theme="dark"] .mv-mec-com small{color:#4ade80}
+/* 3 mini-cards: Modelo / Intervenção / Humanos */
+.mv-mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
+.mv-mini>div{background:var(--s2);border:1px solid var(--bd);border-radius:10px;padding:.45rem .5rem;min-width:0}
+.mv-mini small{display:block;font-size:.58rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--t3);margin-bottom:.12rem}
+.mv-mini span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:.69rem;line-height:1.3;color:var(--tx)}
+.mv-mini-sem span{color:var(--t3);font-style:italic}
+/* 3 números grandes do estudo clínico */
+.mv-gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}
+.mv-gr-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mv-gr>div{background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:.6rem .5rem;text-align:center;min-width:0}
+.mv-gr b{display:block;font-size:1.3rem;font-weight:800;color:var(--tx);font-variant-numeric:tabular-nums;line-height:1.1}
+.mv-gr span{display:block;font-size:.66rem;line-height:1.3;color:var(--t2);margin-top:.15rem}
+.mv-gr em{display:block;font-style:normal;font-size:.6rem;color:var(--t3);margin-top:.1rem}
+.mv3-fig{background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:.6rem .65rem}
+.mv3-fig>em{display:block;font-style:normal;font-size:.66rem;color:var(--t3);text-align:center;margin-top:.35rem}
+/* faixa amarela da conclusão */
+.mv3-conc{flex:0 0 auto;background:rgba(245,158,11,.13);border-left:3px solid #f59e0b;border-radius:0 10px 10px 0;padding:.55rem .7rem;font-size:.78rem;line-height:1.45;color:var(--tx)}
+.mv3-conc b{color:#b45309;font-weight:800}
+html[data-theme="dark"] .mv3-conc b{color:#fbbf24}
+/* card completo */
+.mv3-mais{display:flex;flex-direction:column;gap:.75rem;padding-top:.2rem}
+.mv3-cab{background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:.6rem .7rem}
+.mv3-cab small{display:block;font-size:.62rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--t3)}
+.mv3-cab p{margin:.2rem 0 0;font-size:.78rem;line-height:1.4;color:var(--tx);font-style:italic}
+.mv3-cab em{display:block;font-style:normal;font-size:.68rem;color:var(--t3);margin-top:.25rem}
+.mv3-bl h4{margin:0 0 .3rem;font-size:.63rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--t3)}
+.mv3-des{display:grid;grid-template-columns:8.5rem minmax(0,1fr);border:1px solid var(--bd);border-radius:10px;overflow:hidden;margin:0}
+.mv3-des dt,.mv3-des dd{margin:0;padding:.42rem .6rem;border-top:1px solid var(--bd);font-size:.74rem;line-height:1.45}
+.mv3-des dt:first-of-type,.mv3-des dd:first-of-type{border-top:0}
+.mv3-des dt{font-weight:700;color:var(--t3);background:var(--s2)}
+.mv3-des dd{color:var(--t2)}
+.mv3-li{margin:0;padding-left:1.05rem}
+.mv3-li li{font-size:.76rem;line-height:1.5;color:var(--t2);margin-bottom:.22rem}
+.mv3-li li b{color:var(--tx);font-variant-numeric:tabular-nums}
+.mv3-img{margin:.35rem 0 0;border-radius:10px;overflow:hidden;background:var(--s2)}
+.mv3-img img{display:block;width:100%;max-height:220px;object-fit:contain}
+.mv3-np{border-radius:10px;padding:.55rem .7rem;font-size:.76rem;line-height:1.5;color:var(--tx);border:1px solid var(--bd2);background:var(--s2)}
+.mv3-np b{display:block;font-size:.64rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;margin-bottom:.15rem}
+.mv-vd-muda{background:rgba(34,197,94,.1);border-color:rgba(34,197,94,.32)}
+.mv-vd-muda b{color:#15803d}
+.mv-vd-ref{background:rgba(59,130,246,.1);border-color:rgba(59,130,246,.3)}
+.mv-vd-ref b{color:#1d4ed8}
+.mv-vd-sem{background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.32)}
+.mv-vd-sem b{color:#b45309}
+html[data-theme="dark"] .mv-vd-muda b{color:#4ade80}
+html[data-theme="dark"] .mv-vd-ref b{color:#7aa0ff}
+html[data-theme="dark"] .mv-vd-sem b{color:#fbbf24}
+.mv3-acao{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;padding-top:.6rem;border-top:1px solid var(--bd)}
+.mv3-doi{display:inline-flex;align-items:center;gap:.3rem;padding:.42rem .9rem;border-radius:999px;background:#f59e0b;color:#3d2e05;font-size:.74rem;font-weight:800;text-decoration:none;white-space:nowrap}
+.mv3-doi:hover{background:#d97706;color:#fff}
+.mv3-acao .mv-ler{font-size:.74rem;color:var(--blue2);font-weight:700;white-space:nowrap;cursor:pointer}
+.mv3-ref{font-size:.66rem;color:var(--t3);min-width:0;flex:1 1 100%}
+/* PÁGINA DO ARTIGO EM DUAS COLUNAS (protótipo de 06/12/2026). A metade direita da tela estava vazia; agora leva
+   a Ficha rápida, o "Na prática" e o que existe na plataforma sobre o tema, fixos ao rolar. */
+.mv-det3{max-width:1180px}
+.mv-pag{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:1.6rem;align-items:start;margin-top:.6rem}
+.mv-pag-main{min-width:0}
+.mv-pag-main .mv-tags{margin-bottom:.5rem}
+.mv-pag-main h1{font-size:1.5rem;line-height:1.28;margin:.15rem 0 .3rem;color:var(--tx);text-wrap:balance}
+.mv-pag-main .mv-orig{font-size:.8rem;color:var(--t3);font-style:italic;margin:0 0 .9rem;line-height:1.45}
+.mv-pag-main .mv-meta{font-size:.72rem;color:var(--t3);font-weight:600}
+.mv-navchips{display:flex;flex-wrap:wrap;gap:.35rem;padding:.2rem 0 .9rem;border-bottom:1px solid var(--bd);margin-bottom:.2rem}
+.mv-navchips button{padding:.3rem .75rem;border-radius:999px;border:1px solid var(--bd2);background:transparent;color:var(--t2);font:600 .74rem var(--font);cursor:pointer}
+.mv-navchips button:hover{background:var(--s2);color:var(--tx)}
+.mv-sec3{margin:0 0 1.3rem;padding-top:1rem;scroll-margin-top:1rem}
+.mv-sec3 h2{font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin:0 0 .55rem}
+.mv-sec3 h3{font-size:.84rem;font-weight:700;color:var(--tx);margin:.9rem 0 .3rem}
+/* 🧨 Texto à ESQUERDA e SEM hifenização (professor, 06/12/2026: "Blocos longos de texto justificado com
+   hifenização (de-gradação)"). A regra geral do Mural justifica e hifeniza: aqui ela é desfeita. */
+.mv-pag :is(p,li,dd,summary){text-align:left!important;text-align-last:auto!important;-webkit-hyphens:none!important;hyphens:none!important}
+.mv-sec3 p,.mv-sec3 li{font-size:.86rem;line-height:1.65;color:var(--t2)}
+.mv-sec3 p{margin:0 0 .55rem;max-width:66ch}
+.mv-sec3 ul{margin:.1rem 0 0;padding-left:1.1rem}
+.mv-sec3 li{margin-bottom:.3rem;max-width:66ch}
+.mv-top{list-style:none;padding:0!important;margin:0!important;display:flex;flex-direction:column;gap:.45rem}
+.mv-top li{position:relative;padding-left:1.1rem;margin:0}
+.mv-top li::before{content:'';position:absolute;left:.15rem;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--bd2)}
+.mv-top .mv-top-q{font-weight:650;color:var(--tx)}
+.mv-top .mv-top-q::before{background:var(--blue2)}
+.mv-des3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.mv-des3-l{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.mv-des3>div{background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:.6rem .7rem;min-width:0}
+.mv-des3 small{display:block;font-size:.58rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);margin-bottom:.2rem}
+.mv-des3 p{margin:0;font-size:.78rem;line-height:1.5;color:var(--tx)}
+.mv-mais{margin-top:.6rem;border:1px dashed var(--bd2);border-radius:10px;padding:.5rem .7rem}
+.mv-mais summary{font-size:.74rem;font-weight:700;color:var(--blue2);cursor:pointer}
+.mv-mais ul{margin-top:.45rem}
+.mv-mais li{font-size:.76rem;color:var(--t2)}
+.mv-lim{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);border-radius:12px;padding:.6rem .8rem}
+.mv-lim ul{margin:0;padding-left:1rem}
+.mv-lim li{color:var(--t2);margin-bottom:.2rem}
+.mv-lim li:last-child{margin-bottom:0}
+.mv3-conc-p{font-size:.88rem;line-height:1.6;padding:.7rem .9rem}
+.mv-semnum{font-size:.78rem!important;color:var(--t3)!important;font-style:italic;margin-top:.5rem!important}
+.mv-pag .mv3-fig-g{margin-top:.5rem}
+.mv-pag .mv-mec+.mv-mini{margin-top:.5rem}
+/* coluna da direita, fixa ao rolar */
+.mv-lado{display:flex;flex-direction:column;gap:.8rem;position:sticky;top:1rem;min-width:0}
+.mv-lado-bl{background:var(--surface);border:1px solid var(--bd);border-radius:14px;padding:.85rem .95rem}
+.mv-lado-bl h3{margin:0 0 .55rem;font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--t3)}
+.mv-ficha dl{margin:0;display:flex;flex-direction:column;gap:.45rem}
+.mv-ficha dl>div{display:grid;grid-template-columns:7.2rem minmax(0,1fr);gap:.5rem;align-items:center}
+.mv-ficha dt{font-size:.68rem;color:var(--t3);margin:0}
+.mv-ficha dd{margin:0;font-size:.76rem;color:var(--tx);line-height:1.4;min-width:0}
+.mv-ficha-nao{color:#b45309}
+html[data-theme="dark"] .mv-ficha-nao{color:#fbbf24}
+.mv-lado-np{background:#13213d;border-color:#1e3a63}
+.mv-lado-np h3{color:#9db8e8}
+.mv-lado-np p{margin:.1rem 0 .75rem;font-size:.79rem;line-height:1.55;color:#e4ecfa}
+.mv-np-v{display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:.14rem .55rem;border-radius:999px;margin-bottom:.35rem;border:1px solid transparent}
+.mv-lado-np .mv-vd-muda{background:rgba(34,197,94,.18);color:#6ee7a0;border-color:rgba(34,197,94,.4)}
+.mv-lado-np .mv-vd-ref{background:rgba(122,160,255,.18);color:#a8c2ff;border-color:rgba(122,160,255,.4)}
+.mv-lado-np .mv-vd-sem{background:rgba(245,158,11,.18);color:#fcd34d;border-color:rgba(245,158,11,.4)}
+.mv-lado-np .mv3-doi{width:100%;justify-content:center}
+.mv-rel{display:flex;flex-direction:column;gap:.35rem}
+.mv-rel button{text-align:left;padding:.45rem .6rem;border:1px solid var(--bd);border-radius:9px;background:var(--s2);color:var(--blue2);font:600 .76rem var(--font);cursor:pointer;line-height:1.35}
+.mv-rel button:hover{border-color:var(--blue);background:var(--surface)}
+.mv-lado-ref p{margin:0 0 .3rem;font-size:.72rem;line-height:1.45;color:var(--t2)}
+.mv-lado-ref span{display:inline-block;margin-right:.6rem;font-size:.68rem;color:var(--t3);font-variant-numeric:tabular-nums}
+@media(max-width:980px){
+  /* No celular, a Ficha rápida e o "Na prática" descem para logo abaixo do título, e o restante vem depois
+     (professor, 06/12/2026). 🧨 Mover a coluna inteira com `order:-1` jogava a ficha ACIMA do título: as duas
+     colunas viram `display:contents`, e aí cada bloco entra na ordem pedida, um por um. */
+  .mv-pag{display:flex;flex-direction:column;gap:.9rem}
+  .mv-pag-main,.mv-lado{display:contents}
+  .mv-pag-main .mv-tags{order:1}
+  .mv-pag-main h1{order:2}
+  .mv-pag-main .mv-orig{order:3}
+  .mv-navchips{order:4}
+  .mv-ficha{order:5}
+  .mv-lado-np{order:6}
+  .mv-sec3{order:7;margin-bottom:0}
+  .mv-pag .mv-nota{order:8}
+  .mv-lado-bl:not(.mv-ficha):not(.mv-lado-np){order:9}
+  .mv-des3{grid-template-columns:1fr}
+  .mv-pag-main h1{font-size:1.25rem}
+  .mv-navchips{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+  .mv-navchips::-webkit-scrollbar{display:none}
+  .mv-navchips button{flex:0 0 auto}
+}
+/* 🧨 O CARD RECOLHIDO ESCONDE O CARD COMPLETO PELA FOLHA, NÃO PELA MARCAÇÃO: o estado (muralCardsAbertos)
+   sobrevive ao redesenho da grade, e abrir não refaz o HTML. Só o que o protótipo manda ver fica de pé. */
+.mv-card.mv-fechado .mv3-mais{display:none}
+/* A grade continua pareja (professor, 30/11/2026: "todos eles têm o mesmo formato e o mesmo tamanho"):
+   recolhido, o corpo tem altura fixa e o bloco visual ocupa o que sobra depois da faixa de conclusão. A altura
+   é a do pior caso — fluxograma de 2 linhas + 3 mini-cards + faixa de 3 linhas —, para nada ficar cortado.
+   🧨 O card novo NÃO usa `mv-corpo2`: aquelas alturas (18,3rem recolhido e 36,5rem aberto) são do card anterior
+   e, por virem depois na folha com a mesma especificidade, venciam estas em silêncio. */
+.mv-corpo.mv-corpo3{height:auto}
+.mv-card.mv-fechado .mv-corpo.mv-corpo3{height:21.5rem}
+/* 🧨 Aberto, o corpo deixa de ter altura fixa: um bloco visual com `flex:1 1 auto` e `min-height:0` encolhe
+   até sumir (o gráfico do artigo antigo virava uma tira vazia). Aberto ele passa a ocupar o que precisa. */
+.mv-card.mv-aberto .mv3-vis{flex:0 0 auto;overflow:visible}
+.mv-card.mv-aberto .mv3-vis .mv2-res,.mv-card.mv-aberto .mv3-vis .mv2-res-c{flex:0 0 auto;min-height:0;overflow:visible}
+.mv3-card{gap:.6rem;align-self:start}
+@media(max-width:700px){
+  /* Uma coluna só: não há altura para parear, e o recolhido cortava os mini-cards. */
+  .mv-card.mv-fechado .mv-corpo.mv-corpo3{height:auto}
+  .mv-mini{grid-template-columns:1fr}
+  .mv-gr,.mv-gr-2{grid-template-columns:1fr}
+  .mv3-des{grid-template-columns:1fr}
+  .mv3-des dd{border-top:0;padding-top:0}
+  .mv3-des dt{background:transparent}
+  .mv-niv small{display:none}
+}
 /* Infográfico em etapas (Objetivo → Desfecho → Resultados → Conclusão), ligadas por uma linha. */
 .mv-corpo>.mv-info{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:.6rem}
 .mv-bl{position:relative;padding-left:1.3rem;flex:0 0 auto;min-height:0}
@@ -35161,27 +35368,176 @@ function muralGraficoV2HTML(g){
   if(g.tipo==='barras'||g.tipo==='esquema')return muralVisualHTML(g,false);
   return '';
 }
-function muralCardV2HTML(c){
-  // O 1º bloco descritivo aparece TAMBÉM no card recolhido (professor, 04/12/2026: "na forma recolhida, deixa
-  // aparecendo também o objetivo do estudo e, claro, se for um artigo ensaio clínico [...] e o artigo de revisão
-  // como está aparecendo o foco"). Por isso ele não é marcado pelo rótulo (que muda: Objetivo, Foco, Pergunta),
-  // e sim pela ordem: o 1º leva mv2-et-1 e fica visível; os demais levam mv2-et-mais e só aparecem com o card aberto.
-  var r=c.resultado||{},tit=function(k,rot,txt,cls){return '<div class="mv2-et '+cls+'"><i class="mv2-ico">'+(MV_ICO[k]||MV_ICO.objetivo)+'</i><div><small>'+esc(rot)+'</small><p>'+esc(txt)+'</p></div></div>';};
-  var rot1=c.objetivo_rotulo||'Objetivo',rot2=c.desfecho_rotulo||'Desfecho';
+// ── MURAL NO FORMATO DO PROTÓTIPO (professor, 06/12/2026) ───────────────────────────────────────────────────
+// "Refaça o card do MURAL DE ARTIGOS da plataforma (estado recolhido e completo), seguindo o protótipo aprovado
+// pelo Rodolpho" e "Refaça também a PÁGINA DO ARTIGO do mural". O card recolhido passa a ter: etiqueta do TIPO DE
+// ESTUDO com cor própria, título em pergunta clínica, bloco visual conforme o tipo (fluxograma do mecanismo em
+// estudo básico, três números grandes em estudo clínico), faixa amarela de conclusão em uma frase e, no rodapé,
+// o nível de evidência em bolinhas.
+//
+// 🧨 OS ~2.000 ARTIGOS JÁ PRONTOS NÃO TÊM OS CAMPOS NOVOS (mecanismo, grupos, na_pratica, conclusao_frase). Nada
+// aqui pode depender deles: o tipo de estudo e o nível de evidência são DERIVADOS do que já existe (tipo do Mural,
+// studyType do radar, "pe" do card), e cada bloco novo cai no bloco antigo equivalente quando o campo falta. Assim
+// o artigo de ontem ganha etiqueta, data do PubMed, bolinhas e faixa de conclusão sem ser refeito.
+var MV_TIPOS={
+  preclinico:{nome:'Pré-clínico',cls:'mvt-amb',nivel:1,humanos:false},
+  caso:{nome:'Relato de caso',cls:'mvt-cin',nivel:1,humanos:true},
+  revisao:{nome:'Revisão narrativa',cls:'mvt-cin',nivel:2,humanos:true},
+  observacional:{nome:'Observacional',cls:'mvt-azu',nivel:3,humanos:true},
+  sistematica:{nome:'Revisão sistemática',cls:'mvt-rox',nivel:4,humanos:true},
+  ecr:{nome:'Ensaio clínico randomizado',cls:'mvt-ver',nivel:4,humanos:true},
+  metanalise:{nome:'Metanálise',cls:'mvt-rox',nivel:5,humanos:true},
+  diretriz:{nome:'Diretriz',cls:'mvt-nav',nivel:5,humanos:true}
+};
+// Classificação derivada, para o artigo sem `tipo_estudo`. A ordem importa: metanálise antes de revisão
+// sistemática, diretriz antes de revisão, e bancada antes de observacional (um estudo genético em linhagem
+// celular não é coorte).
+function muralTipoEstudo(a,c){
+  var t=String((c&&c.tipo_estudo)||'').trim();
+  if(MV_TIPOS[t])return t;
+  var disp=muralDisplayType(a);
+  var p=muralPlain([(a&&a.studyType)||'',(c&&c.pe)||'',disp,(a&&a.titulo)||''].join(' '));
+  if(/metanal|meta-anal/.test(p))return'metanalise';
+  if(/revisao sistematica|systematic review|revisao de escopo|scoping review/.test(p))return'sistematica';
+  if(disp==='Diretriz'||/diretriz|consenso|guideline|consensus|posicionament/.test(p))return'diretriz';
+  if(disp==='Relato de Caso'||/relato de caso|serie de casos|case report|case series/.test(p))return'caso';
+  if(/camundong|murino|\brato\b|\bratos\b|in vitro|in vivo|linhagem celular|hepatocito|cultura de celula|bancada|pre-clinic|preclinic|modelo animal|knockout|translacional/.test(p))return'preclinico';
+  if(disp==='Ensaio Clínico'||/ensaio clinico|randomiz|\becr\b|\brct\b|controlled trial|crossover|cruzado|fase 2|fase 3/.test(p))return'ecr';
+  if(/coorte|cohort|caso-controle|case-control|transversal|cross-sectional|registro|observacional|prospectiv|retrospectiv/.test(p))return'observacional';
+  if(disp==='Artigo de Revisão'||disp==='Perspectiva Clínica'||/revisao|review|perspectiva|editorial/.test(p))return'revisao';
+  if(disp==='Estudo Genético')return'preclinico';
+  return'observacional';
+}
+function muralTipoMeta(a,c){return MV_TIPOS[muralTipoEstudo(a,c)]||MV_TIPOS.observacional;}
+// Nível de evidência em bolinhas (professor: pré-clínico 1/5; observacional 2–3/5; ECR 4/5; metanálise de ECR 5/5).
+function muralNivelHTML(n,nome){
+  var b='';for(var i=1;i<=5;i++)b+='<i'+(i<=n?' class="on"':'')+'></i>';
+  return '<span class="mv-niv" title="'+esc('Nível de evidência: '+n+' de 5 ('+nome+')')+'"><span class="mv-niv-b" aria-hidden="true">'+b+'</span>'
+    +'<small>'+esc(nome)+'</small><span class="mv-oculto">Nível de evidência '+n+' de 5</span></span>';
+}
+// Data de PUBLICAÇÃO do artigo no PubMed (professor, 06/12/2026: "Data 05/12, mas a publicação no PubMed é de
+// 04/12"). `a.at` é a hora em que o radar viu o artigo, não a data de publicação: só serve de reserva.
+function muralDataPub(a){
+  var d=String((a&&a.publicationDate)||'').trim();
+  if(/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(d)||/^\d{1,2}\/\d{4}$/.test(d)||/^\d{4}$/.test(d))return d;
+  return muralDataBR(a&&a.at)||d;
+}
+function muralAnoDe(a){var m=String(muralDataPub(a)||'').match(/(\d{4})/);return m?m[1]:'';}
+// Referência curta: a que a IA montou do texto, ou a que dá para montar com o que o Mural tem.
+function muralRefCurta(a,c){
+  var r=String((c&&c.referencia)||'').trim();
+  if(r)return r;
+  var f=muralFonteDe(a),an=muralAnoDe(a);
+  return [f,an].filter(Boolean).join('. ')+(an?'.':'');
+}
+function muralDoiDe(a){
+  var doi=(String((a&&a.link)||'').match(/doi\.org\/(.+)$/i)||[])[1]||'';
+  try{doi=decodeURIComponent(doi);}catch(e){}
+  return doi;
+}
+var MV_VEREDITO={muda:{rot:'Muda a conduta',cls:'mv-vd-muda'},reforca:{rot:'Reforça a conduta atual',cls:'mv-vd-ref'},sem_aplicacao:{rot:'Ainda sem aplicação clínica',cls:'mv-vd-sem'}};
+// "Na prática" sem o campo novo: o estudo pré-clínico nunca muda conduta hoje — é o único veredito que dá para
+// derivar com honestidade. Nos demais, mostra o texto da conclusão sem carimbar veredito nenhum.
+function muralNaPratica(a,c){
+  var np=c&&c.na_pratica;
+  if(np&&MV_VEREDITO[np.veredito])return {veredito:np.veredito,texto:np.texto};
+  var tipo=muralTipoEstudo(a,c);
+  var txt=String((c&&(c.conclusao_frase||c.conclusao))||'').trim();
+  if(tipo==='preclinico'||tipo==='caso')return {veredito:'sem_aplicacao',texto:txt||'Achado ainda sem estudo em pessoas.'};
+  return txt?{veredito:'',texto:txt}:null;
+}
+// Fluxograma do mecanismo, em duas linhas com setas (vermelha sem a intervenção, verde com ela).
+function muralMecanismoHTML(m){
+  if(!m||!m.sem||!m.com)return '';
+  var linha=function(l,cls){
+    return '<div class="mv-mec-l '+cls+'">'+(l.rotulo?'<small>'+esc(l.rotulo)+'</small>':'')
+      +'<div class="mv-mec-ps">'+l.passos.map(function(x,i){return (i?'<em aria-hidden="true">→</em>':'')+'<span>'+esc(x)+'</span>';}).join('')+'</div></div>';
+  };
+  return '<div class="mv-mec">'+linha(m.sem,'mv-mec-sem')+linha(m.com,'mv-mec-com')+'</div>';
+}
+function muralMiniHTML(mini){
+  if(!mini||!mini.length)return '';
+  return '<div class="mv-mini">'+mini.map(function(x){
+    var semDado=/^sem dados?$/i.test(String(x.texto||'').trim());
+    return '<div'+(semDado?' class="mv-mini-sem"':'')+'><small>'+esc(x.rotulo)+'</small><span>'+esc(x.texto)+'</span></div>';
+  }).join('')+'</div>';
+}
+function muralGruposHTML(g){
+  if(!g||!g.length)return '';
+  return '<div class="mv-gr mv-gr-'+g.length+'">'+g.map(function(x){
+    return '<div><b>'+esc(x.valor)+'</b><span>'+esc(x.rotulo)+'</span>'+(x.nota?'<em>'+esc(x.nota)+'</em>':'')+'</div>';
+  }).join('')+'</div>';
+}
+// Bloco visual do card recolhido, conforme o tipo (protótipo de 06/12/2026):
+//  - estudo básico: fluxograma do mecanismo em 2 linhas + 3 mini-cards (Modelo / Intervenção / Humanos);
+//  - estudo clínico: 3 números grandes (quem foi estudado, grupo da intervenção, grupo-controle) + a figura;
+//  - sem os campos novos: o quadro "Resultado" de sempre, com o gráfico e os números.
+function muralVisualCardHTML(a,c){
+  var mec=muralMecanismoHTML(c.mecanismo),mini=muralMiniHTML(c.mini);
+  if(mec)return '<div class="mv3-vis">'+mec+mini+'</div>';
+  // Com os três números grandes, o gráfico fica SÓ no card completo ("Figura principal"): no recolhido ele
+  // repetiria os mesmos dois valores logo abaixo deles.
+  var gr=muralGruposHTML(c.grupos),r=c.resultado||{},graf=muralGraficoV2HTML(r.grafico);
+  if(gr)return '<div class="mv3-vis">'+gr+'</div>';
   var nums=(r.numeros||[]).slice(0,3);
-  var res='<div class="mv2-res"><small>Resultado'+(r.subtitulo?' · '+esc(r.subtitulo):'')+'</small><div class="mv2-res-c">'
-    +muralGraficoV2HTML(r.grafico)
-    +(nums.length?'<div class="mv2-nums mv2-n'+nums.length+'">'+nums.map(function(n){return '<div><b>'+esc(n.valor)+'</b><span>'+esc(n.rotulo)+'</span></div>';}).join('')+'</div>':'')
-    +'</div>'+(r.fonte?'<em>'+esc(r.fonte)+'</em>':'')+'</div>';
-  var pr=(c.pratica||[]).slice(0,4);
-  var pra=pr.length?('<div class="mv2-pra"><small>Conclusão · na prática</small><div class="mv2-chips'+(pr.length===1?' mv2-um':'')+'">'+pr.map(function(x){
-      return '<div><i>'+(MV_ICO[x.icone]||MV_ICO.check)+'</i><span><b>'+esc(x.titulo)+'</b>'+(x.detalhe?'<em>'+esc(x.detalhe)+'</em>':'')+'</span></div>';}).join('')+'</div></div>')
-    :(c.conclusao?'<div class="mv2-pra"><small>Conclusão · na prática</small><div class="mv2-chips mv2-um"><div><i>'+MV_ICO.check+'</i><span>'+esc(c.conclusao)+'</span></div></div></div>':'');
-  var ets=[];
-  if(c.objetivo)ets.push([c.objetivo_icone||MV_ICO_ROT[rot1],rot1,c.objetivo]);
-  if(c.desfecho)ets.push([c.desfecho_icone||MV_ICO_ROT[rot2],rot2,c.desfecho]);
-  var et=ets.map(function(x,i){return tit(x[0],x[1],x[2],i?'mv2-et-mais':'mv2-et-1');}).join('');
-  return '<div class="mv2">'+et+res+pra+'</div>';
+  if(!graf&&!nums.length)return '';
+  return '<div class="mv3-vis"><div class="mv2-res"><small>Resultado'+(r.subtitulo?' · '+esc(r.subtitulo):'')+'</small><div class="mv2-res-c">'
+    +graf+(nums.length?'<div class="mv2-nums mv2-n'+nums.length+'">'+nums.map(function(n){return '<div><b>'+esc(n.valor)+'</b><span>'+esc(n.rotulo)+'</span></div>';}).join('')+'</div>':'')
+    +'</div>'+(r.fonte?'<em>'+esc(r.fonte)+'</em>':'')+'</div></div>';
+}
+// Card completo: abre abaixo do recolhido, na ordem do protótipo.
+function muralCardMaisHTML(a,c){
+  var orig=String(a.titulo||'').trim(),ref=muralRefCurta(a,c),doi=muralDoiDe(a),link=(a.link&&safeHttpUrl(a.link))?a.link:'';
+  var bl=function(rot,inner){return inner?'<section class="mv3-bl"><h4>'+rot+'</h4>'+inner+'</section>':'';};
+  var cab='<div class="mv3-cab"><small>'+esc(muralFonteDe(a))+(muralAnoDe(a)?' · '+esc(muralAnoDe(a)):'')+'</small>'
+    +(orig?'<p>'+esc(orig)+'</p>':'')+(ref?'<em>'+esc(ref)+'</em>':'')+'</div>';
+  // Desenho do estudo: as linhas novas ou, sem elas, os tópicos do card antigo (Objetivo/Desfecho).
+  var des='';
+  if(c.desenho&&c.desenho.length)des='<dl class="mv3-des">'+c.desenho.map(function(x){return '<dt>'+esc(x.rotulo)+'</dt><dd>'+esc(x.texto)+'</dd>';}).join('')+'</dl>';
+  else{
+    var ets=[];
+    if(c.objetivo)ets.push([c.objetivo_rotulo||'Objetivo',c.objetivo]);
+    if(c.desfecho)ets.push([c.desfecho_rotulo||'Desfecho primário',c.desfecho]);
+    if(c.pe)ets.push(['Desenho',c.pe]);
+    if(ets.length)des='<dl class="mv3-des">'+ets.map(function(x){return '<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>';}).join('')+'</dl>';
+  }
+  // Figura principal: a figura original quando a licença permite; senão o gráfico redesenhado com os valores
+  // publicados. No card recolhido do estudo básico o gráfico ainda não apareceu — é aqui que ele entra.
+  var r=c.resultado||{},graf=muralGraficoV2HTML(r.grafico),jaUsou=!c.mecanismo&&!c.grupos;
+  var img=(a.img&&safeHttpUrl(a.img))?'<figure class="mv3-img"><img src="'+esc(a.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest(\'.mv3-img\').remove()"></figure>':'';
+  var fig=(!jaUsou&&graf)?('<div class="mv3-fig mv3-fig-g">'+graf+(r.fonte?'<em>'+esc(r.fonte)+'</em>':'')+'</div>'):'';
+  var res='';
+  if(c.resultados&&c.resultados.length)res='<ul class="mv3-li">'+c.resultados.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>';
+  else{
+    var ns=(r.numeros||[]);
+    if(ns.length)res='<ul class="mv3-li">'+ns.map(function(n){return '<li><b>'+esc(n.valor)+'</b> — '+esc(n.rotulo)+'</li>';}).join('')+'</ul>';
+  }
+  var lim=(c.limitacoes&&c.limitacoes.length)?'<ul class="mv3-li">'+c.limitacoes.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>':'';
+  var np=muralNaPratica(a,c),pratica='';
+  if(np){
+    var v=MV_VEREDITO[np.veredito];
+    pratica='<div class="mv3-np'+(v?' '+v.cls:'')+'"><b>'+(v?v.rot:'O que os autores concluem')+'</b><span>'+esc(np.texto)+'</span></div>';
+  }else if(c.pratica&&c.pratica.length){
+    pratica='<div class="mv2-chips'+(c.pratica.length===1?' mv2-um':'')+'">'+c.pratica.slice(0,4).map(function(x){
+      return '<div><i>'+(MV_ICO[x.icone]||MV_ICO.check)+'</i><span><b>'+esc(x.titulo)+'</b>'+(x.detalhe?'<em>'+esc(x.detalhe)+'</em>':'')+'</span></div>';}).join('')+'</div>';
+  }
+  // O botão amarelo leva ao artigo original (DOI); "Ver a análise completa" segue levando à página do Mural, como
+  // antes — o clique num <a> não dispara o clique do card, então os dois convivem no mesmo rodapé.
+  return '<div class="mv3-mais">'+cab
+    +bl('Desenho do estudo',des)
+    +bl('Figura principal',fig+img)
+    +bl('Principais resultados',res)
+    +bl('Limitações',lim)
+    +bl('Na prática',pratica)
+    +'<div class="mv3-acao">'+(link?'<a class="mv3-doi" href="'+esc(link)+'" target="_blank" rel="noopener">Ler o artigo original ↗</a>':'')
+    +'<span class="mv-ler">Ler a análise completa →</span>'
+    +'<span class="mv3-ref">'+esc(ref)+(doi?' · doi '+esc(doi):'')+'</span></div></div>';
+}
+function muralCardV3HTML(a,c){
+  var conc=String(c.conclusao_frase||c.conclusao||'').trim();
+  return '<div class="mv3">'+muralVisualCardHTML(a,c)
+    +(conc?'<div class="mv3-conc"><b>Conclusão:</b> '+esc(conc)+'</div>':'')
+    +muralCardMaisHTML(a,c)+'</div>';
 }
 muralNoticeCardHTML=function(a,admin){
   var sub=muralSubspecialty(a),meta=muralSubMeta(sub),tipo=muralDisplayType(a),key=avisoKeyStr(a),sid=String((a&&a.sourceId)||'');
@@ -35190,7 +35546,7 @@ muralNoticeCardHTML=function(a,admin){
   var img=(a.img&&safeHttpUrl(a.img))?'<figure class="mv-img"><img src="'+esc(a.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest(\'.mv-img\').remove()"></figure>':'';
   var corpo;
   if(c&&(c.resultado||c.pratica)){
-    corpo=muralCardV2HTML(c);
+    corpo=muralCardV3HTML(a,c);
   }else if(c){
     // Card = título + principais resultados em infográfico, e nada descritivo (professor, 30/11/2026: "em cada card de
     // artigo, a ideia é não ter nada descritivo, ser tudo em formato didático [...] não ter nada de conclusão
@@ -35227,13 +35583,20 @@ muralNoticeCardHTML=function(a,admin){
   // página do artigo, como antes, e "Recolher ▴" fecha. O estado fica em muralCardsAbertos (sobrevive ao redesenho).
   var rec=!!(c&&c.resultado),aberto=rec&&!!muralCardsAbertos[key];
   var semGraf=rec&&!muralGraficoV2HTML(c.resultado.grafico),idc=rec?'mvc-'+(admin?'a':'s')+'-'+key.replace(/[^a-z0-9]/gi,'').slice(-40):'';
+  // Formato do protótipo (06/12/2026): etiqueta do tipo de estudo com cor própria, data de publicação do PubMed e
+  // rodapé com o nível de evidência em bolinhas ao lado de "Ver card completo".
+  var v3=!!(c&&(c.resultado||c.pratica)),tm=v3?muralTipoMeta(a,c):null;
+  var etqTipo=v3?('<span class="tag mv-tipo '+tm.cls+'">'+esc(tm.nome)+'</span>')
+    :('<span class="tag '+(com?'tag-red':'tag-blue')+'">'+esc(tipo)+'</span>');
+  var dataTx=v3?muralDataPub(a):muralDataBR(a.at);
   var tg=rec?'<button type="button" class="mv-tg" data-mv-expandir aria-expanded="'+(aberto?'true':'false')+'" aria-controls="'+esc(idc)+'">'+muralTgRotulo(aberto)+'</button>':'';
-  return '<article class="mv-card'+(com?' mv-card-com':'')+(rec?' mv-rec '+(aberto?'mv-aberto':'mv-fechado')+(semGraf?' mv-sem-graf':''):'')+'" data-mural-card data-mural-abrir="'+esc(key)+'"'+(sid?' data-mural-sid="'+esc(sid)+'"':'')+' tabindex="0" role="button" aria-label="'+esc('Abrir: '+(muralTitulo(a)||'aviso'))+'">'
-    +'<div class="mv-tags"><span class="tag '+(com?'tag-red':'tag-blue')+'">'+esc(tipo)+'</span>'+(sub?'<span class="tag '+meta.tag+'">'+esc(sub)+'</span>':'')+'</div>'
-    +'<div class="mv-meta"><span>'+esc(muralFonteDe(a))+'</span>'+((muralDataBR(a.at)||a.oa)?'<span>'+(muralDataBR(a.at)?'· '+muralDataBR(a.at):'')+(a.oa?' · acesso aberto':'')+'</span>':'')+'</div>'
-    +'<h3 title="'+esc(muralTitulo(a)||'')+'">'+esc((c&&c.titulo_card)||muralTitulo(a)||'Aviso aos alunos')+'</h3><div class="mv-corpo'+((c&&(c.resultado||c.pratica))?' mv-corpo2':'')+'"'+(idc?' id="'+esc(idc)+'"':'')+'>'+img+corpo+'</div>'
-    +'<div class="mv-pe"><span>'+esc((c&&(c.resultado||c.pratica)&&c.pe)||'')+'</span><span class="mv-ler">'+(c?((c.resultado||c.pratica)?'Ler a análise completa →':'Ler o artigo detalhado →'):'Ler →')+'</span></div>'
-    +tg+acoes+'</article>';
+  var pe=v3?('<div class="mv3-pe">'+muralNivelHTML(tm.nivel,tm.nome)+(rec?tg:'<span class="mv-ler">Ler a análise completa →</span>')+'</div>')
+    :('<div class="mv-pe"><span></span><span class="mv-ler">'+(c?'Ler o artigo detalhado →':'Ler →')+'</span></div>'+tg);
+  return '<article class="mv-card'+(com?' mv-card-com':'')+(v3?' mv3-card':'')+(rec?' mv-rec '+(aberto?'mv-aberto':'mv-fechado')+(semGraf?' mv-sem-graf':''):'')+'" data-mural-card data-mural-abrir="'+esc(key)+'"'+(sid?' data-mural-sid="'+esc(sid)+'"':'')+' tabindex="0" role="button" aria-label="'+esc('Abrir: '+(muralTitulo(a)||'aviso'))+'">'
+    +'<div class="mv-tags">'+etqTipo+(sub?'<span class="tag '+meta.tag+'">'+esc(sub)+'</span>':'')+'</div>'
+    +'<div class="mv-meta"><span>'+esc(muralFonteDe(a))+'</span>'+((dataTx||a.oa)?'<span>'+(dataTx?'· '+esc(dataTx):'')+(a.oa?' · acesso aberto':'')+'</span>':'')+'</div>'
+    +'<h3 title="'+esc(muralTitulo(a)||'')+'">'+esc((c&&c.titulo_card)||muralTitulo(a)||'Aviso aos alunos')+'</h3><div class="mv-corpo'+(v3?' mv-corpo3':'')+'"'+(idc?' id="'+esc(idc)+'"':'')+'>'+img+corpo+'</div>'
+    +pe+acoes+'</article>';
 };
 var muralCardsAbertos={};
 function muralTgRotulo(aberto){return aberto?'Recolher <span aria-hidden="true">▴</span>':'Ver card completo <span aria-hidden="true">▾</span>';}
@@ -35250,6 +35613,162 @@ function muralCardAlternar(card){
 function muralSecHTML(n,tit,inner){return '<section class="mv-sec"><h2><i>'+n+'</i>'+tit+'</h2>'+inner+'</section>';}
 function muralParagrafos(lista){return (lista||[]).map(function(p){return '<p>'+muralMdBold(p)+'</p>';}).join('');}
 function muralLista(lista){return (lista&&lista.length)?'<ul>'+lista.map(function(t){return '<li>'+muralMdBold(t)+'</li>';}).join('')+'</ul>':'';}
+// ── PÁGINA DO ARTIGO NO FORMATO DO PROTÓTIPO (professor, 06/12/2026) ────────────────────────────────────────
+// "Refaça também a PÁGINA DO ARTIGO do mural (a tela que abre ao clicar no card)". Duas colunas: à esquerda
+// etiquetas, título em pergunta clínica, chips de navegação, Contexto em tópicos, Desenho em três cartões,
+// Mecanismo (estudo básico) ou figura + números (clínico), Resultados agrupados, Limitações e Conclusão; à
+// direita, fixa ao rolar, a Ficha rápida, a caixa "Na prática" com o botão do DOI, o que existe na plataforma
+// sobre o tema e a referência curta. Texto à esquerda, sem hifenização, parágrafos de 2 a 3 linhas.
+// Sem os campos novos, cada bloco cai no equivalente antigo — nenhum dos ~2.000 artigos já prontos fica vazio.
+// Leva ao que existe na plataforma sobre o tema. 🧨 `renderRef`/`renderResu` ZERAM a seleção ao abrir o painel:
+// a subespecialidade e o tema têm de ser postos DEPOIS do goPanel, e a tela redesenhada em seguida.
+function muralIrRelacionado(b){
+  var acao=b.getAttribute('data-mv-rel'),sub=b.getAttribute('data-sub')||'';
+  if(acao==='quest'){
+    goPanel('quest');
+    try{var sel=document.getElementById('q-parea');if(sel){sel.value=sub;sel.dispatchEvent(new Event('change',{bubbles:true}));}}catch(e){}
+    return;
+  }
+  if(acao==='dir'){
+    var priv=!!b.getAttribute('data-priv'),tema=b.getAttribute('data-tema')||'';
+    goPanel(priv?'resu':'ref');
+    try{
+      refPrivadoMode=priv;refSubSel=sub;refTemaSel=tema;refTipoSel='capitulo';
+      var el=document.getElementById(priv?'resu-body':'ref-body');if(el)renderDiretrizesInto(el);
+    }catch(e){}
+  }
+}
+function muralRelacionadosHTML(a){
+  var sub=muralSubspecialty(a);if(!sub)return '';
+  var itens=[],alvo=muralPlain([muralTitulo(a),a.titulo,a.texto].join(' '));
+  try{
+    var lista=(typeof diretrizes!=='undefined'&&Array.isArray(diretrizes))?diretrizes:[];
+    lista.filter(function(d){return d&&d.sub===sub&&d.tema;}).map(function(d){
+      var pal=muralPlain(d.tema).split(/\s+/).filter(function(w){return w.length>4;});
+      return {d:d,n:pal.filter(function(w){return alvo.indexOf(w)>=0;}).length};
+    }).sort(function(x,y){return y.n-x.n;}).slice(0,2).forEach(function(o){
+      if(!o.n)return;
+      itens.push('<button type="button" data-mv-rel="dir" data-sub="'+esc(sub)+'" data-tema="'+esc(o.d.tema)+'" data-priv="'+(o.d.privado?'1':'')+'">'
+        +(o.d.privado?'Resumo':'Diretriz')+': '+esc(o.d.tema)+'</button>');
+    });
+  }catch(e){}
+  try{
+    if(typeof provasDB!=='undefined'&&Array.isArray(provasDB)&&provasDB.some(function(q){return q&&q.sub===sub;}))
+      itens.push('<button type="button" data-mv-rel="quest" data-sub="'+esc(sub)+'">Questões de '+esc(sub)+'</button>');
+  }catch(e){}
+  // "Só mostrar o que existe": sem link de verdade, a caixa inteira não aparece.
+  return itens.length?'<div class="mv-lado-bl"><h3>Relacionado na plataforma</h3><div class="mv-rel">'+itens.join('')+'</div></div>':'';
+}
+// Ficha rápida: tipo, modelo ou tamanho da amostra, se há dado humano, nível em bolinhas, revista e ano.
+function muralFichaHTML(a,c){
+  var tm=muralTipoMeta(a,c),tipo=muralTipoEstudo(a,c);
+  var modelo='';
+  if(c&&c.mini&&c.mini.length)modelo=(c.mini[0]||{}).texto||'';
+  if(!modelo&&c&&c.grupos&&c.grupos.length)modelo=c.grupos[0].valor+' '+c.grupos[0].rotulo;
+  if(!modelo&&c&&c.pe)modelo=String(c.pe).split('·').slice(1).join('·').trim()||String(c.pe);
+  var humanos;
+  if(c&&c.mini&&c.mini.length===3)humanos=/^sem dados?$/i.test(String(c.mini[2].texto||'').trim())?'não':'sim';
+  else humanos=tm.humanos?'sim':'não';
+  var li=function(r,v){return v?'<div><dt>'+r+'</dt><dd>'+v+'</dd></div>':'';};
+  return '<div class="mv-lado-bl mv-ficha"><h3>Ficha rápida</h3><dl>'
+    +li('Tipo','<span class="tag mv-tipo '+tm.cls+'">'+esc(tm.nome)+'</span>')
+    +li(tipo==='preclinico'?'Modelo':'Amostra',esc(modelo))
+    +li('Dado humano',humanos==='sim'?'sim':'<b class="mv-ficha-nao">não</b>')
+    +li('Nível de evidência',muralNivelHTML(tm.nivel,tm.nivel+' de 5'))
+    +li('Revista',esc(muralFonteDe(a))+(muralAnoDe(a)?' · '+esc(muralAnoDe(a)):''))
+    +'</dl></div>';
+}
+function muralPagina3HTML(a,d){
+  var pg=d.pagina||{},c=d.card||muralCards[String(a.sourceId||'')]||{},base=d.base==='texto_integral';
+  var sid=String(a.sourceId||''),pid='mvp-'+sid.replace(/[^a-z0-9]/gi,'').slice(-32);
+  var tm=muralTipoMeta(a,c),tipo=muralTipoEstudo(a,c);
+  var sub=muralSubspecialty(a),meta=muralSubMeta(sub);
+  var orig=String(a.titulo||'').trim(),pt=muralTitulo(a)||'',titulo=(c&&c.titulo_card)||pt;
+  var link=(a.link&&safeHttpUrl(a.link))?a.link:'',doi=muralDoiDe(a);
+  var secoes=[],corpo='';
+  var sec=function(id,rot,inner){
+    if(!inner)return '';
+    secoes.push([id,rot]);
+    return '<section class="mv-sec3" id="'+pid+'-'+id+'"><h2>'+rot+'</h2>'+inner+'</section>';
+  };
+  // 1. Contexto em tópicos (o último é a pergunta do estudo). Sem ele, a introdução de sempre.
+  var ctx=(pg.contexto&&pg.contexto.length)
+    ? '<ul class="mv-top">'+pg.contexto.map(function(t,i){return '<li'+(i===pg.contexto.length-1?' class="mv-top-q"':'')+'>'+muralMdBold(t)+'</li>';}).join('')+'</ul>'
+    : (pg.introducao?'<p>'+muralMdBold(pg.introducao)+'</p>':'');
+  corpo+=sec('ctx','Contexto',ctx);
+  // 2. Desenho do estudo em três cartões, com o detalhe de bancada recolhido.
+  var des='';
+  if(pg.desenho&&pg.desenho.length===3){
+    des='<div class="mv-des3">'+pg.desenho.map(function(x){return '<div><small>'+esc(x.rotulo)+'</small><p>'+muralMdBold(x.texto)+'</p></div>';}).join('')+'</div>';
+  }else if(c.desenho&&c.desenho.length){
+    des='<div class="mv-des3 mv-des3-l">'+c.desenho.map(function(x){return '<div><small>'+esc(x.rotulo)+'</small><p>'+esc(x.texto)+'</p></div>';}).join('')+'</div>';
+  }else{
+    var met=(pg.metodologia||[]).map(function(m){return '<dt>'+esc(m.rotulo)+'</dt><dd>'+(m.itens&&m.itens.length?muralLista(m.itens):muralMdBold(m.texto))+'</dd>';}).join('');
+    if(met)des='<dl class="mv-met">'+met+'</dl>';
+  }
+  if(des&&pg.desenho_mais&&pg.desenho_mais.length)
+    des+='<details class="mv-mais"><summary>Ver o detalhe técnico</summary>'+muralLista(pg.desenho_mais)+'</details>';
+  corpo+=sec('des','Desenho do estudo',des);
+  // 3. Mecanismo (estudo básico) ou figura principal + números (estudo clínico).
+  var mec=muralMecanismoHTML(c.mecanismo),r=c.resultado||{},graf=muralGraficoV2HTML(r.grafico);
+  var figura=graf?('<div class="mv3-fig mv3-fig-g">'+graf+(r.fonte?'<em>'+esc(r.fonte)+'</em>':'')+'</div>'):'';
+  var img=(a.img&&safeHttpUrl(a.img))?'<figure class="mv3-img"><img src="'+esc(a.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest(\'.mv3-img\').remove()"></figure>':'';
+  if(mec)corpo+=sec('mec','Mecanismo',mec+muralMiniHTML(c.mini)+figura+img);
+  else{
+    var gr=muralGruposHTML(c.grupos);
+    if(gr||figura||img)corpo+=sec('fig','Figura principal',figura+gr+img);
+  }
+  // 4. Resultados agrupados por subtítulo.
+  var rr=pg.resultados||{},res='';
+  if(rr.grupos&&rr.grupos.length){
+    res=rr.grupos.map(function(g){return '<h3>'+esc(g.subtitulo)+'</h3>'+muralLista(g.itens);}).join('');
+  }else{
+    var tabs=(rr.tabelas||[]).map(function(t){
+      return '<div class="mv-tabw"><table class="mv-tab">'+(t.titulo?'<caption>'+esc(t.titulo)+'</caption>':'')
+        +'<thead><tr>'+(t.colunas||[]).map(function(x){return '<th>'+esc(x)+'</th>';}).join('')+'</tr></thead><tbody>'
+        +(t.linhas||[]).map(function(l){return '<tr>'+l.map(function(x){return '<td>'+esc(x)+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div>'
+        +(t.nota?'<p class="mv-tabn">'+esc(t.nota)+'</p>':'');
+    }).join('');
+    res=tabs+muralLista(rr.itens);
+    if(!res&&c.resultados&&c.resultados.length)res=muralLista(c.resultados);
+  }
+  if(res&&rr.sem_numeros)res+='<p class="mv-semnum">'+esc(rr.sem_numeros)+'</p>';
+  corpo+=sec('res','Principais resultados',res);
+  // 5. Limitações, em caixa âmbar.
+  var lim=(pg.limitacoes&&pg.limitacoes.length)?pg.limitacoes:(c.limitacoes||[]);
+  corpo+=sec('lim','Limitações',lim.length?'<div class="mv-lim">'+muralLista(lim)+'</div>':'');
+  // 6. Conclusão, em faixa amarela, no máximo duas frases.
+  var conc=String(pg.conclusao||c.conclusao_frase||c.conclusao||'').trim();
+  corpo+=sec('conc','Conclusão',conc?'<div class="mv3-conc mv3-conc-p">'+muralMdBold(conc)+'</div>':'');
+  var chips=secoes.length>1?'<nav class="mv-navchips" aria-label="Seções desta página">'+secoes.map(function(x){
+    return '<button type="button" data-mv-ir="'+pid+'-'+x[0]+'">'+x[1]+'</button>';}).join('')+'</nav>':'';
+  var np=muralNaPratica(a,c),v=np&&MV_VEREDITO[np.veredito];
+  var lado='<aside class="mv-lado">'+muralFichaHTML(a,c)
+    +(np?('<div class="mv-lado-bl mv-lado-np"><h3>Na prática</h3>'+(v?'<b class="mv-np-v '+v.cls+'">'+v.rot+'</b>':'')
+      +'<p>'+esc(np.texto)+'</p>'+(link?'<a class="mv3-doi" href="'+esc(link)+'" target="_blank" rel="noopener">Ler o artigo original ↗</a>':'')+'</div>'):'')
+    +muralRelacionadosHTML(a)
+    +'<div class="mv-lado-bl mv-lado-ref"><p>'+esc(muralRefCurta(a,c))+'</p>'
+      +((/^\d+$/.test(String(a.pmid||''))?'<span>PMID '+esc(a.pmid)+'</span>':'')+(doi?'<span>doi '+esc(doi)+'</span>':''))+'</div></aside>';
+  return '<div class="mv-pag">'
+    +'<main class="mv-pag-main">'
+    +'<div class="mv-tags"><span class="tag mv-tipo '+tm.cls+'">'+esc(tm.nome)+'</span>'
+      +(sub?'<span class="tag '+meta.tag+'">'+esc(sub)+'</span>':'')
+      +(base?'':'<span class="tag mv-tipo mvt-cin">Baseado no resumo</span>')
+      +'<span class="mv-meta">'+esc(muralFonteDe(a))+(muralDataPub(a)?' · '+esc(muralDataPub(a)):'')+(a.oa?' · acesso aberto':'')+'</span></div>'
+    +'<h1>'+esc(titulo)+'</h1>'
+    +(orig?'<p class="mv-orig">'+esc(orig)+'</p>':'')
+    +chips+corpo
+    +'<div class="mv-nota">'+(base?'Página feita a partir do texto completo do artigo (acesso aberto).':'Página feita a partir do resumo publicado: o texto completo deste artigo não é de acesso aberto.')+'</div>'
+    +'</main>'+lado+'</div>';
+}
+function muralDetalhe3HTML(a,d,admin,temDisc){
+  var sid=String(a.sourceId||'');
+  return '<div class="mv mv-det mv-det3">'
+    +'<div class="mv-det-volta"><button type="button" class="mv-voltar" data-mural-voltar>← Mural de artigos</button>'
+    +(temDisc?'<button type="button" class="mv-ref-disc" data-mural-disc-abrir>Leitura aprofundada →</button>':'')+'</div>'
+    +((admin&&muralPodeGerar(a))?'<div class="mv-acoes" style="border:0;padding:0 0 1rem"><button class="btn btn-outline btn-sm" data-adm-artigo="'+esc(sid)+'">🔁 Refazer a página</button></div>':'')
+    +muralPagina3HTML(a,d)+'</div>';
+}
 function muralPaginaHTML(a,d){
   var pg=d.pagina||{},c=d.card||{},base=d.base==='texto_integral';
   var falta='<p>'+(base?'Não informado no artigo.':'Não informado no resumo.')+'</p>';
@@ -35321,6 +35840,9 @@ function muralDetalheHTML(a,admin){
   var sid=String(a.sourceId||''),p=sid?muralPaginas[sid]:null,d=(p&&p.st==='ok')?p.d:null;
   var temDisc=!!(sid&&muralDiscIds[sid]);
   if(temDisc&&(admin?admMuralDiscView:muralDiscView))return muralDiscPaginaHTML(a);
+  // Artigo com a página pronta: duas colunas do protótipo (06/12/2026). O resto desta função segue valendo
+  // para comunicado, evento e artigo cuja página ainda não foi gerada.
+  if(d&&!muralEhComunicado(a))return muralDetalhe3HTML(a,d,admin,temDisc);
   var sub=muralSubspecialty(a),meta=muralSubMeta(sub),tipo=muralDisplayType(a),com=muralEhComunicado(a);
   var link=(a.link&&safeHttpUrl(a.link))?a.link:'',doi=(String(a.link||'').match(/doi\.org\/(.+)$/i)||[])[1]||'';
   try{doi=decodeURIComponent(doi);}catch(e){}
@@ -35435,6 +35957,8 @@ function muralAdmGerarPagina(sid,btn){
     var g=t.closest('[data-adm-artigo]');if(g){ev.preventDefault();ev.stopPropagation();muralAdmGerarPagina(g.getAttribute('data-adm-artigo'),g);return;}
     var m=t.closest('[data-mural-met]');if(m&&(window.innerWidth<=700||t.closest('.mv-met-ver'))){ev.preventDefault();muralMetAbrir(m);return;}
     var tg=t.closest('[data-mv-expandir]');if(tg){ev.preventDefault();ev.stopPropagation();muralCardAlternar(tg.closest('.mv-card'));return;}
+    var ir=t.closest('[data-mv-ir]');if(ir){ev.preventDefault();ev.stopPropagation();var al=document.getElementById(ir.getAttribute('data-mv-ir'));if(al)try{al.scrollIntoView({block:'start',behavior:'smooth'});}catch(e2){al.scrollIntoView();}return;}
+    var rl=t.closest('[data-mv-rel]');if(rl){ev.preventDefault();ev.stopPropagation();muralIrRelacionado(rl);return;}
     var c=t.closest('[data-mural-abrir]');if(!c)return;
     if(t.closest('button,a,input,select,textarea,label,details,summary,.mural-inline-edit'))return;
     ev.preventDefault();

@@ -4011,3 +4011,47 @@ Log de decisões de produto e técnicas (mais recentes no topo).
 - **Nunca** colar segredos no chat, em commits ou neste cofre.
 - Não reescrever commits já mergeados em `main`.
 - Não incluir identificador de modelo em commits/PRs/artefatos.
+
+## 06/12/2026 — v586: Mural no formato dos protótipos; Cronograma, Caderno de erros, Plano de estudo e Questão do Dia
+
+**Pedido do professor (06/12/2026):** "Refaça o card do MURAL DE ARTIGOS da plataforma (estado recolhido e
+completo), seguindo o protótipo aprovado pelo Rodolpho" e "Refaça também a PÁGINA DO ARTIGO do mural". No mesmo
+dia: "Diminua um pouco o tamanho dos botões aqui no cronograma semanal. Melhora também o layout aqui do caderno
+de erros e do plano de estudos" e "Deixa aparecendo apenas 5 por página e a figura sempre centralizada na
+questão". Autorização: *"Quando acabar, pode publicar tudo."*
+
+**Card do Mural.** Recolhido: etiqueta do TIPO DE ESTUDO com cor própria (pré-clínico âmbar, ECR verde,
+observacional azul, metanálise/revisão sistemática roxo, diretriz navy, caso/revisão cinza), revista · **data de
+publicação do PubMed** (antes era a hora em que o radar viu o artigo), título em pergunta clínica, bloco visual
+conforme o tipo (fluxograma do mecanismo em 2 linhas + 3 mini-cards no estudo básico; 3 números grandes no
+clínico; o quadro de Resultado de antes como reserva), faixa amarela de conclusão e rodapé com o nível de
+evidência em bolinhas. Completo: cabeçalho do artigo, desenho do estudo, figura principal, principais resultados,
+limitações, "Na prática" com veredito e o botão amarelo do DOI.
+
+**Página do artigo.** Duas colunas: à esquerda etiquetas, título em pergunta, chips de navegação, Contexto em
+tópicos, Desenho em 3 cartões (detalhe de bancada atrás de "ver mais"), Mecanismo (ou figura + números),
+Resultados agrupados por subtítulo, Limitações em caixa âmbar e Conclusão em faixa amarela; à direita, fixa ao
+rolar, Ficha rápida, "Na prática" (fundo navy) com o botão do DOI, "Relacionado na plataforma" e a referência
+curta com PMID. Texto à esquerda, sem hifenização.
+
+**🧨 Os ~2.000 artigos já prontos não têm os campos novos.** Nada no cliente depende deles: o tipo de estudo e o
+nível de evidência são DERIVADOS (tipo do Mural + `studyType` do radar + `pe` do card) e cada bloco novo cai no
+bloco antigo equivalente. O artigo de ontem ganha etiqueta, data do PubMed, bolinhas e faixa de conclusão sem ser
+refeito; os campos novos entram nos que forem gerados ou refeitos daqui para frente.
+
+**🧨 Três armadilhas pagas nesta rodada:**
+- `.rv-hoje` e `.rv-kpis` trazem `grid-area` NOMEADO da grade da Revisão: numa grade que não declara essas áreas,
+  o nome abre uma área implícita e os dois saem das colunas (a caixa do dia foi parar sozinha num canto).
+- O card novo não pode usar `mv-corpo2`: aquelas alturas (18,3rem/36,5rem) vinham depois na folha, com a mesma
+  especificidade, e venciam em silêncio.
+- Mover a coluna da direita inteira com `order:-1` no celular jogava a Ficha rápida ACIMA do título. As duas
+  colunas viram `display:contents` e cada bloco entra na ordem pedida.
+
+**Outras telas.** Cronograma: turno e botão em 34 px (eram 44/46). Caderno de erros: formato da tela de Revisão —
+caixa "Erros de hoje" com anel, três números que filtram, busca, filtro por área, chips de estado e itens com a
+cor da área; um toque revisa só aquela questão. Plano de estudo: formulário com largura de leitura e, à direita,
+o que o plano acrescenta. Questão do Dia: arquivo em 5 por página (`qotd_por_pagina_v2`; as outras listas seguem
+em 10/30/50, por `LISTA_POR_OPCOES`) e a figura do caso centralizada em `.qp-fig`, com a medida fora do `style`.
+
+**Testes novos:** `scripts/test-mural-prototipo.js` e `scripts/test-telas-estudo-layout.js`, os dois no
+ci-validate. `muralCardV2HTML` saiu (o V3 absorveu).
