@@ -8,6 +8,36 @@ atualizado: 2026-12-05
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🔠 ACERTO FINO DO HERÓI E DOS SUBTÍTULOS (2026-12-05/06, v578 e v579).** Três pedidos curtos dele,
+  todos olhando o site no ar, um puxando o outro: *"Deixar numa frase so"* (com o print do "Quem ensina",
+  cujo subtítulo quebrava em duas linhas), *"Reduzir um pouco a fonte de A maior plataforma de
+  Endocrinologia e Metabologia"* e, com as duas linhas de apoio selecionadas no print, *"Acho que dá para
+  deixar a fonte também um pouco maior."*
+
+  | o que | de | para | a partir de |
+  |---|---|---|---|
+  | título do herói | `clamp(2.6rem,3.2vw,3.4rem)` | `clamp(2.5rem,3.2vw,3rem)` — 48 px em 1.920 | sempre |
+  | subtítulo das seções | teto de 580 px | teto de 1.100 px, **os seis numa linha cada** | 1.200 px |
+  | frase de apoio | 16,8 px | 19,2 px | 1.500 px |
+  | linha das sociedades | 14,4 px | 16 px | 1.500 px |
+
+  **🧨 TETO DE LARGURA É CALCULADO PARA UM CORPO DE LETRA.** Aumentei só a fonte da frase e ela quebrou
+  em duas linhas na hora: o teto de 1.200 px tinha sido calculado para 16,8 px, e em 19,2 px ela passa a
+  medir 1.333. O teto subiu junto, para 1.400. **Corpo e teto andam juntos** — está escrito no CSS.
+  É o mesmo tipo de entulho dos tetos da v577: número guardado de um layout que já mudou.
+
+  **O teto de 3,4rem do título nunca foi gosto:** é o ponto em que a linha estoura num monitor de
+  1.200 px. Baixá-lo a pedido dele trouxe um ganho de brinde — baixando o piso junto, o título passou a
+  caber numa linha só a partir de ~1.100 px, e não de 1.200.
+
+  **O que recusei, com o motivo:** alargar o carrossel de 920 para 1.100 px para acompanhar o título.
+  Renderizei antes de responder: as alternativas da questão ficam com mil pixels de linha para quatro
+  palavras e a caixa fica oca. E não subi mais as linhas de apoio: perto do título, os dois competem e
+  some a hierarquia que faz o título ser lido primeiro.
+
+  Conferido no ar em 1.920, 1.600, 1.366 e no iPhone: título, frase e sociedades com uma linha cada no
+  desktop, corpos certos em cada degrau, sem rolagem lateral.
+
 - **📏 TÍTULO E FRASE DO HERÓI NUMA LINHA SÓ (2026-12-05, v577).** Vendo a v576 no ar: *"Deixar o nome,
   a frase, a maior plataforma de endocrinologia e metabologia na mesma linha, pois dá para aproveitar a
   tela cheia, que não foi preenchida. Colocar a frase alinhada às diretrizes da Endocrine Society abaixo

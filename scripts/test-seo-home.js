@@ -46,9 +46,15 @@ const tipos = grafo && Array.isArray(grafo['@graph']) ? grafo['@graph'].map((x) 
 ok('JSON-LD: Organization e WebSite', tipos.indexOf('Organization') >= 0 && tipos.indexOf('WebSite') >= 0, tipos.join());
 // Favicon: o Google só mostra ícone QUADRADO (múltiplo de 48 px). O antigo tinha 951x1064.
 const icone = meta(/<link rel="icon"[^>]*href="([^"]+)"/) || '';
-ok('favicon é o quadrado de /icons', icone === '/icons/icon-192.png', icone);
-const png = fs.readFileSync(path.join(RAIZ, 'icons', 'icon-192.png'));
-ok('icon-192.png é 192x192', png.readUInt32BE(16) === 192 && png.readUInt32BE(20) === 192);
+// 06/12/2026: o favicon da aba deixou de ser o ícone do PWA. O professor viu o quadrado duro na aba
+// ("Está quadrado") e o ícone ganhou cantos arredondados — mas só o da aba: o /icons/icon-192.png segue
+// quadrado e cheio porque é o do manifest, e Android e iOS aplicam a própria máscara nele.
+// 🧨 O que o Google exige continua sendo 1:1, e é isso que este teste guarda, não o quadrado duro.
+ok('favicon da aba é o /icons/favicon-192.png', icone === '/icons/favicon-192.png', icone);
+const png = fs.readFileSync(path.join(RAIZ, 'icons', 'favicon-192.png'));
+ok('favicon-192.png é 192x192 (o Google só mostra ícone 1:1)', png.readUInt32BE(16) === 192 && png.readUInt32BE(20) === 192);
+const pwa = fs.readFileSync(path.join(RAIZ, 'icons', 'icon-192.png'));
+ok('o ícone do PWA segue 192x192 e separado do da aba', pwa.readUInt32BE(16) === 192 && pwa.readUInt32BE(20) === 192 && !/rel="icon"[^>]*\/icons\/icon-192\.png/.test(head));
 ok('o favicon retangular saiu do <head>', !/rel="(shortcut )?icon"[^>]*Icone%20-%20MD%202\.png/.test(head));
 ok('home sem noindex', !/name="robots"[^>]*noindex/.test(head));
 
