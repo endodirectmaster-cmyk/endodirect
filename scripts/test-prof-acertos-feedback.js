@@ -36,7 +36,18 @@ const c = {};
 vm.createContext(c);
 vm.runInContext(corpo('rotuloSubesp'), c);
 ok('rótulo: Esportiva → do Esporte; o resto igual', vm.runInContext("rotuloSubesp('Endocrinologia Esportiva')", c) === 'Endocrinologia do Esporte' && vm.runInContext("rotuloSubesp('Diabetes')", c) === 'Diabetes');
-ok('Podcasts e Cronograma usam o rótulo', /esc\(rotuloSubesp\(a\)\)/.test(corpo('podCardHTML')) && /t:rotuloSubesp\(c\)\+' \('/.test(corpo('renderPodcasts')) && /esc\(rotuloSubesp\(a\.name\)\)\+'<\/span><input type="number"[^>]*data-crono-area="'\+esc\(a\.name\)/.test(html));
+ok('Podcasts usam o rótulo', /esc\(rotuloSubesp\(a\)\)/.test(corpo('podCardHTML')) && /t:rotuloSubesp\(c\)\+' \('/.test(corpo('renderPodcasts')));
+// 06/12/2026: o Cronograma foi redesenhado em grade (peças de área em vez de uma coluna só), então a
+// verificação deixou de casar a marcação inteira e passa a cobrar as DUAS coisas que importam, cada
+// uma por si: o aluno lê o rótulo e o que vai gravado continua sendo o nome canônico.
+// 🧨 Trocar `data-crono-area` pelo rótulo quebraria o filtro em silêncio: "Endocrinologia do
+// Esporte" não existe como valor em lugar nenhum do acervo.
+{
+  const ic = corpo('initCrono');
+  ok('Cronograma mostra o rótulo da subespecialidade', /rotuloSubesp\(a\.name\)/.test(ic));
+  ok('🧨 Cronograma guarda o nome canônico, não o rótulo', /data-crono-area="'\+esc\(a\.name\)/.test(ic));
+  ok('Cronograma ainda marca o campo de horas com a classe que soma o total', /class="crono-h"/.test(ic));
+}
 // Feedback pontual
 const ls = {};
 const f = { Date, Number, Array, currentUser: { role: 'aluno', id: 'u1', name: 'A' }, lsGet: (k) => ls[k], fbSessionEmail: () => 'a@b.co' };

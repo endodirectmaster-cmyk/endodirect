@@ -182,8 +182,14 @@ for (let i = 0; i < 6; i++) banco.push(D(i, i % 2 ? 'Adrenal' : 'Tireoide'));
   const o = lanca('mc', 40), d = lanca('disc', 5), d2 = lanca('disc', 2), falta = lanca('disc', 10);
   ok('🧨 o cronômetro recebe o tempo das questões sorteadas, arredondado para a meia hora', o.time === 120 && d.time === 120 && d2.time === 60 && falta.time === 150);
   const tela = (tipo, qty) => { const a = ambiente(banco, { tipo, 'sf-qty': qty == null ? '' : String(qty) }); a.ctx.sfDispAtualiza(); return a.els['sf-tempo'].innerHTML; };
-  ok('a tela mostra o tempo antes de começar (conta exata: sem "arredondado")', /Tempo de prova: <b>3h<\/b>/.test(tela('mc', 60)) && /60 objetivas × 3 min<\/span>$/.test(tela('mc', 60)) && !/arredondado/.test(tela('mc', 60)));
-  ok('o arredondamento aparece na conta', /Tempo de prova: <b>1h<\/b>[\s\S]*2 discursivas × 24 min = 48 min, arredondado para a meia hora/.test(tela('disc', 2)));
+  // 06/12/2026, pedido do professor com print da tela: a conta que explicava o tempo saiu. Fica o
+  // total. 🧨 O que o teste guarda agora é que o NÚMERO continua certo — inclusive o arredondamento,
+  // que deixou de ser escrito mas continua valendo no cronômetro (ver a verificação acima).
+  ok('a tela mostra o tempo total antes de começar', /Tempo de prova: <b>3h<\/b>/.test(tela('mc', 60)));
+  ok('a tela mostra o total já arredondado, sem explicar a conta', /Tempo de prova: <b>1h<\/b>/.test(tela('disc', 2)));
+  ok('🧨 a conta por questão não aparece mais na tela',
+    !/objetivas? ×/.test(tela('mc', 60)) && !/discursivas? ×/.test(tela('disc', 2))
+    && !/arredondado/.test(tela('disc', 2)) && !/sf-tempo-conta/.test(tela('mc', 60)));
   ok('sem número escolhido, vale o padrão do tipo (Discursivas: 10; aqui há 6)', /Tempo de prova: <b>2h30<\/b>/.test(tela('disc', null)));
   ok('banco vazio: sem linha de tempo', ambiente([], { tipo: 'mc' }).ctx.sfDispAtualiza() === undefined && (() => { const a = ambiente([], { tipo: 'mc' }); a.ctx.sfDispAtualiza(); return a.els['sf-tempo'].innerHTML === ''; })());
   ok('🧨 quantidades: 1h/2h/3h/4h e, nas objetivas, as 100 do TEEM com 5h', JSON.stringify(ctx.SF_QTDS) === JSON.stringify({ mc: [20, 40, 60, 80, 100], disc: [2, 5, 7, 10] }) && JSON.stringify(ctx.SF_QTDS.disc.map((n) => ctx.sfTempoProva(0, n))) === '[60,120,180,240]' && JSON.stringify(ctx.SF_QTDS.mc.map((n) => ctx.sfTempoProva(n, 0))) === '[60,120,180,240,300]' && ctx.SF_QTDS.disc.every((n) => ctx.sfTempoProva(0, n) <= 240) && ctx.SF_QTDS.mc.indexOf(ctx.SF_QTD_PADRAO.mc) >= 0 && ctx.SF_QTDS.disc.indexOf(ctx.SF_QTD_PADRAO.disc) >= 0);
