@@ -1803,6 +1803,18 @@ try {
   fail('regressão dos modelos de IA falhou (lib/modelos-ia.js, api/ai.js, lib/discussao.js, lib/radar.js, lib/news.js):\n' + out);
 }
 
+// 17c-undecies-x. FLASHCARDS DO DASHBOARD (06/12/2026). O professor viu o Dashboard dizer 935 e a
+//      landing prometer mais de 2.000: os flashcards moram no baralho compartilhado E dentro dos
+//      capítulos, e o card contava só o primeiro. Guarda a conta dos dois lugares, que volta sozinha
+//      para a metade se alguém "simplificar" a expressão.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-dashboard-flashcards.js')], { stdio: 'pipe' });
+  ok('Dashboard: o card de flashcards soma o baralho e os capítulos');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão da contagem de flashcards do Dashboard falhou:\n' + out);
+}
+
 // 17c-undecies-w. PREENCHIMENTO AUTOMÁTICO DA SENHA (06/12/2026). Pedido do professor: não ter de
 //      digitar o login do perfil de teste toda vez. A senha fica no gerenciador do navegador, na
 //      máquina de cada pessoa; o site só precisa deixar o par usuário/senha reconhecível. Guarda os
