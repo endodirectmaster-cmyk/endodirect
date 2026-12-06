@@ -1109,8 +1109,9 @@ body.fc-tela-cheia .fc-study-head{flex:0 0 auto;position:absolute;top:calc(env(s
 body.fc-tela-cheia .study-c{min-height:min(52vh,420px)}
 body.fc-tela-cheia .study-inner{min-height:min(52vh,420px)}
 /* Na tela cheia o cartão é a tela inteira: cabe texto maior, e com ele a frente e o verso. */
-body.fc-tela-cheia #study-front{font-size:1.12rem}
-body.fc-tela-cheia #study-back{font-size:.98rem}
+body.fc-tela-cheia #study-front{font-size:1.3rem}
+body.fc-tela-cheia #study-back{font-size:1.15rem}
+body.fc-tela-cheia .study-dica{font-size:.7rem}
 @media (min-width:900px){body.fc-tela-cheia .fc-study-in{max-width:min(760px,100%)}}
 .fc-study-in{max-width:440px;margin:0 auto}
 #study-front{font-size:.93rem;font-weight:600;color:var(--tx);line-height:1.55}
@@ -26378,6 +26379,13 @@ function igShortRef(s){
   s=s.replace(/\set al\.\./g,' et al.');              // ponto duplo "et al.."
   s=s.replace(/\s*:\s*[^.·]*(?=\.)/,'');               // remove o nome longo da revista após " : "
   s=s.replace(/Fonte:\s*PubMed Central\/Open-i/gi,'Open-i').replace(/PubMed Central\/Open-i/gi,'Open-i');
+  // 06/12/2026, pedido do professor sobre a legenda da Questão do Dia ("essa parte selecionada não
+  // precisa aparecer"): a cauda técnica — o repositório, o PMID e a licença — sai da LEGENDA. Fica o
+  // que o aluno usa para achar o trabalho: autor, revista e ano.
+  // ⚠️ O DADO CONTINUA GRAVADO. `igFormatImgRef` segue montando a referência inteira, e é ela que
+  // está no banco; o corte é só na hora de desenhar. Assim a procedência não se perde, e voltar
+  // atrás é apagar esta linha — sem regravar questão nenhuma.
+  s=s.replace(/\s*·\s*Open-i\b[\s\S]*$/i,'');
   return s.replace(/\.\s*\./g,'.').replace(/\s{2,}/g,' ').trim();
 }
 // Figura da questão (imagem + minirreferência) usada nas telas do app (Questão do Dia).

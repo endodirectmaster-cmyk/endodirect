@@ -181,6 +181,7 @@ async function texto(fila, pasta, opts) {
 async function validar(pasta, opts) {
   const M = P.lib('mural-artigo.js');
   const comFalhas = !!(opts && opts.falhas);
+  const refazer = !!(opts && opts.refazer);     // grava por cima de página pronta: só quando a fonte melhorou
   const arqs = P.arquivosFonte(pasta);
   const ok = [], falhas = [], recusas = [], semResposta = [];
   // Ocultados: os que o `texto` já separou (ocultar.json desta pasta) + as respostas {"ocultar":"…"}.
@@ -217,12 +218,12 @@ async function validar(pasta, opts) {
     ok.push({ sid, arq: f, card: out.card, pagina: out.pagina, base: out.base, meta,
       md5_card: P.md5(P.jsonbTexto(out.card)), md5_pagina: P.md5(P.jsonbTexto(out.pagina)), numeros_fora: out.meta.numeros_fora || [] });
   }
-  const sql = ok.length || falhas.length ? sqlGravar(ok, falhas) : '';
+  const sql = ok.length || falhas.length ? sqlGravar(ok, falhas, refazer) : '';
   P.gravarSql(pasta, sql);
   // Um SQL por artigo, ao lado do .fonte.json (o do lote leva o texto de até 5 páginas; este, de uma). Mesma guarda:
   // rodar os dois não grava duas vezes. O de um artigo que agora não passou é apagado do disco (não fica um velho).
-  ok.forEach((o) => { porArq[o.arq] = sqlGravar([o], []); });
-  falhas.forEach((x) => { porArq[x.arq] = sqlGravar([], [x]); });
+  ok.forEach((o) => { porArq[o.arq] = sqlGravar([o], [], refazer); });
+  falhas.forEach((x) => { porArq[x.arq] = sqlGravar([], [x], refazer); });
   arqs.forEach((f) => {
     const alvo = f.replace(/\.fonte\.json$/, '.gravar.sql');
     if (porArq[f]) P.gravar(alvo, porArq[f]);
@@ -235,19 +236,25 @@ async function validar(pasta, opts) {
     sql: sql ? path.join(pasta, 'gravar.sql') : '', sql_por_artigo: Object.keys(porArq).length, ocultar_sql: ocultar.length ? path.join(pasta, 'ocultar.sql') : '' };
 }
 
-function sqlGravar(ok, falhas) {
+// `refazer`: grava POR CIMA de página que já está pronta (status ok). Existe desde 06/12/2026, quando
+// o conserto do corte clínico mostrou que três páginas tinham sido escritas a partir de um resumo com
+// os sinais de "menor que" apagados. Sem isto, a única saída seria editar o SQL à mão — que a skill
+// proíbe, e com razão: é onde se perde a guarda e a conferência por md5.
+// 🧨 Use só quando a FONTE melhorou (texto que chegou cortado, licença liberada). Refazer por gosto
+// apaga a página que o professor já pode ter revisado.
+function sqlGravar(ok, falhas, refazer) {
   const linhas = ok.map((o) => ({ sid: o.sid, status: 'ok', card: o.card, pagina: o.pagina, base: o.base, meta: o.meta }))
     .concat(falhas.map((f) => ({ sid: f.sid, status: 'falhou', card: null, pagina: null, base: null, meta: f.meta })));
   const conf = ok.map((o) => '(' + [P.q(o.sid), P.q(o.md5_card), P.q(o.md5_pagina)].join(', ') + ')');
   return `-- Mural: ${ok.length} página(s) e ${falhas.length} falha(s) do Claude Code (artigo.js validar, ${new Date().toISOString()}).
 -- Uma transação: backup da linha anterior (ou null) em endodirect_tarefa_cc_bkp e upsert como o gravar() do lib. Guarda:
--- página já pronta (status ok) não é sobrescrita. tentativas: +1 (sem_texto = 2, como o servidor).
+-- página já pronta (status ok) não é sobrescrita${refazer ? ', EXCETO neste SQL: --refazer está ligado' : ''}. tentativas: +1 (sem_texto = 2).
 with v as (select * from jsonb_to_recordset(${P.jb(linhas)}) as x(sid text, status text, card jsonb, pagina jsonb, base text, meta jsonb)),
 bkp as (
   insert into public.endodirect_tarefa_cc_bkp (etapa, chave, antes, md5_antes, motivo)
   select 'mural', v.sid, case when a.source_id is null then null else to_jsonb(a) end, case when a.source_id is null then null else md5(to_jsonb(a)::text) end, 'antes da gravação do Claude Code (linha nova: ' || v.status || ')'
   from v left join public.endodirect_mural_artigos a on a.source_id = v.sid
-  where a.source_id is null or a.status <> 'ok'
+  where a.source_id is null or a.status <> 'ok'${refazer ? ' or a.source_id in (select sid from v)' : ''}
   returning 1
 )
 insert into public.endodirect_mural_artigos as a (source_id, status, card, pagina, base, meta, tentativas, updated_at)
@@ -255,7 +262,7 @@ select v.sid, v.status, v.card, v.pagina, v.base, v.meta, case when v.meta->>'mo
 on conflict (source_id) do update set status = excluded.status, card = excluded.card, pagina = excluded.pagina,
   base = excluded.base, meta = excluded.meta, updated_at = now(),
   tentativas = case when excluded.meta->>'motivo' = 'sem_texto' then 2 else a.tentativas + 1 end
-where a.status <> 'ok'
+where a.status <> 'ok'${refazer ? ' or true' : ''}
 returning a.source_id, a.status, a.tentativas, (select count(*) from bkp) as backups;
 ${conf.length ? `-- Conferência (mesma transação; é o resultado que o conector mostra): card e página gravados = os que a ferramenta montou; card com 'resultado'.
 select v.sid, a.status, a.base, a.meta->>'modelo' as modelo, md5(a.card::text) = v.mc as card_confere, md5(a.pagina::text) = v.mp as pagina_confere,
@@ -288,8 +295,8 @@ if (require.main === module) {
       });
       return console.log(JSON.stringify(await texto(juntos, pasta, { teto }), null, 1));
     }
-    if (cmd === 'validar' && a) return console.log(JSON.stringify(await validar(a, { falhas: process.argv.includes('--falhas') }), null, 1));
-    console.error('uso: artigo.js sql-fila [limite] | sql-esgotados [limite] | sql-journalrss [limite] | texto <fila.json> [<esgotados.json>] [<journalrss.json>] <pasta> [--teto N] | validar <pasta> [--falhas]');
+    if (cmd === 'validar' && a) return console.log(JSON.stringify(await validar(a, { falhas: process.argv.includes('--falhas'), refazer: process.argv.includes('--refazer') }), null, 1));
+    console.error('uso: artigo.js sql-fila [limite] | sql-esgotados [limite] | sql-journalrss [limite] | texto <fila.json> [<esgotados.json>] [<journalrss.json>] <pasta> [--teto N] | validar <pasta> [--falhas] [--refazer]');
     process.exit(2);
   })().catch((e) => { console.error(e && e.stack || e); process.exit(1); });
 }
