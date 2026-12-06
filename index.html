@@ -1097,6 +1097,26 @@ textarea{resize:vertical;line-height:1.6}
 .fc-hint{font-size:.56rem;color:var(--t3);margin-top:.5rem;text-align:right}
 .fc-del{position:absolute;top:5px;right:5px;z-index:3;border:none;background:rgba(255,255,255,.75);color:var(--t3);border-radius:6px;cursor:pointer;font-size:.72rem;line-height:1;padding:3px 6px}
 .fc-del:hover{color:#dc2626}
+/* 🗂️ ESTUDO DOS FLASHCARDS EM TELA CHEIA (06/12/2026, pedido do professor: "esse botão de estudar
+   (...) acho que pode ficar igual, semelhante ao dos mapas mentais, que abre em tela cheia").
+   Mesmo esquema do #mm-live: a caixa vai para o <body> enquanto o estudo está aberto e volta ao
+   lugar ao sair (`fcTelaCheia`). 🧨 Só funciona porque o CSS do cartão (.study-c, .study-face) é
+   global; se algum dia ele passar a viver sob `#panel-flash`, a tela cheia perde o estilo. */
+body.fc-tela-cheia{overflow:hidden}
+body.fc-tela-cheia #fc-study{position:fixed;inset:0;z-index:850;margin:0;display:flex!important;flex-direction:column;background:var(--bg);padding:calc(env(safe-area-inset-top,0px) + .7rem) calc(env(safe-area-inset-right,0px) + .9rem) calc(env(safe-area-inset-bottom,0px) + 1rem) calc(env(safe-area-inset-left,0px) + .9rem)}
+body.fc-tela-cheia .fc-study-in{max-width:min(620px,100%);width:100%;margin:0 auto;flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;gap:.2rem}
+body.fc-tela-cheia .fc-study-head{flex:0 0 auto;position:absolute;top:calc(env(safe-area-inset-top,0px) + .7rem);left:calc(env(safe-area-inset-left,0px) + .9rem);right:calc(env(safe-area-inset-right,0px) + .9rem);margin:0}
+body.fc-tela-cheia .study-c{min-height:min(52vh,420px)}
+body.fc-tela-cheia .study-inner{min-height:min(52vh,420px)}
+/* Na tela cheia o cartão é a tela inteira: cabe texto maior, e com ele a frente e o verso. */
+body.fc-tela-cheia #study-front{font-size:1.12rem}
+body.fc-tela-cheia #study-back{font-size:.98rem}
+@media (min-width:900px){body.fc-tela-cheia .fc-study-in{max-width:min(760px,100%)}}
+.fc-study-in{max-width:440px;margin:0 auto}
+#study-front{font-size:.93rem;font-weight:600;color:var(--tx);line-height:1.55}
+#study-back{font-size:.81rem;color:#34d399;line-height:1.6}
+.study-dica{font-size:.62rem;color:var(--t3);margin-top:.65rem}
+.study-dica-r{color:#4ade80}
 .study-c{position:relative;min-height:200px;cursor:pointer;-webkit-perspective:1200px;perspective:1200px;margin-bottom:.75rem}
 .study-inner{position:relative;width:100%;height:100%;min-height:200px;transition:-webkit-transform .55s cubic-bezier(.4,.2,.2,1);transition:transform .55s cubic-bezier(.4,.2,.2,1);-webkit-transform-style:preserve-3d;transform-style:preserve-3d}
 .study-c.fl .study-inner{-webkit-transform:rotateY(180deg);transform:rotateY(180deg)}
@@ -5396,10 +5416,10 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
         <!-- 11/11/2026: o "Gerar com IA" dos flashcards do aluno saiu, a pedido do professor
              (o baralho vem do professor; o aluno ainda cria card à mão em "+ Novo card"). -->
         <div id="fc-study" style="display:none">
-          <div style="max-width:440px;margin:0 auto">
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.65rem"><span class="sec-title">Modo estudo</span><button class="btn btn-outline btn-sm" id="fc-end-study">Sair</button></div>
+          <div class="fc-study-in">
+            <div class="fc-study-head" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.65rem"><span class="sec-title">Modo estudo</span><button class="btn btn-outline btn-sm" id="fc-end-study">Sair</button></div>
             <div style="font-size:.68rem;color:var(--t3);text-align:center;margin-bottom:.55rem" id="study-prog"></div>
-            <div class="desl-palco"><div class="study-c" id="study-c"><div class="study-inner"><div class="study-face study-face-front"><div id="study-front" style="font-size:.93rem;font-weight:600;color:var(--tx);line-height:1.55"></div><div style="font-size:.62rem;color:var(--t3);margin-top:.65rem">Clique para virar ↻</div></div><div class="study-face study-face-back"><div id="study-back" style="font-size:.81rem;color:#34d399;line-height:1.6"></div><div style="font-size:.62rem;color:#4ade80;margin-top:.65rem">Clique para voltar ↺</div></div></div></div></div>
+            <div class="desl-palco"><div class="study-c" id="study-c"><div class="study-inner"><div class="study-face study-face-front"><div id="study-front"></div><div class="study-dica">Clique para virar ↻</div></div><div class="study-face study-face-back"><div id="study-back"></div><div class="study-dica study-dica-r">Clique para voltar ↺</div></div></div></div></div>
             <div style="display:flex;gap:.55rem;justify-content:center"><button class="btn btn-outline btn-sm" id="study-prev">← Anterior</button><button class="btn btn-outline btn-sm" id="study-next">Próximo →</button></div>
           </div>
         </div>
@@ -17854,6 +17874,23 @@ function toggleFC(i){
   var cards=document.querySelectorAll('[data-fctoggle]');
   cards.forEach(function(c){if(c.dataset.fctoggle==String(i))c.classList.toggle('rev');});
 }
+// Tela cheia do estudo: a caixa sai do painel e vira a tela, como o #mm-live dos mapas mentais
+// (06/12/2026). Guarda de onde ela veio para devolver no lugar certo ao sair.
+var __fcStudyHome=null;
+function fcTelaCheia(on){
+  var box=document.getElementById('fc-study');if(!box)return;
+  var sair=document.getElementById('fc-end-study');
+  if(on){
+    if(!__fcStudyHome)__fcStudyHome=box.parentNode;
+    if(box.parentNode!==document.body)document.body.appendChild(box);
+    document.body.classList.add('fc-tela-cheia');
+    if(sair)sair.textContent='← Voltar';
+  }else{
+    document.body.classList.remove('fc-tela-cheia');
+    if(__fcStudyHome&&box.parentNode!==__fcStudyHome)__fcStudyHome.appendChild(box);
+    if(sair)sair.textContent='Sair';
+  }
+}
 function startStudy(){
   // Na grade (sem subespecialidade aberta) estuda tudo; dentro de uma, só ela.
   studyCards=fcFilter?DB.fc.filter(function(c){return canonSub(c.cat||c.sub)===fcFilter;}):DB.fc.slice();
@@ -17862,11 +17899,16 @@ function startStudy(){
   document.getElementById('fc-study').style.display='block';
   document.getElementById('fc-grid').style.display='none';
   var frow=document.getElementById('fc-filter-row');if(frow)frow.style.display='none';
+  fcTelaCheia(true);
   renderStudyCard();
 }
 function endStudy(){
+  fcTelaCheia(false);
   document.getElementById('fc-study').style.display='none';
   var g=document.getElementById('fc-grid');if(g)g.style.display='';
+  // 🧨 A fileira de filtros é escondida ao começar e precisa VOLTAR: sem isto ela some para sempre
+  // depois do primeiro estudo, e o aluno perde o filtro por subespecialidade sem entender por quê.
+  var frow=document.getElementById('fc-filter-row');if(frow)frow.style.display='';
   renderFC();
 }
 // ── AVANÇAR/VOLTAR DESLIZANDO (11/11/2026) ──
@@ -18184,7 +18226,10 @@ function newBlankMM(){
   document.getElementById('mm-live').style.display='block';
   mmTelaCheia(true);
   mmNovaAbertura();
-  mmEditando=true;mmBotaoEditar(); // mapa novo, feito à mão: já abre para editar
+  // Mapa novo, feito à mão: já abre para editar e é guardado ao sair (mmMapaNovo).
+  // Aqui NÃO serve mmModoEdicao(true): ele leria o #mm-editor do mapa anterior (renderMMEditor
+  // ainda não rodou) e jogaria aquele conteúdo dentro deste mapa.
+  mmEditando=true;mmMapaNovo=true;mmBotaoEditar();
   setText('mm-live-title',curMM.data.root||topic);
   renderMMEditor();
 }
@@ -18367,8 +18412,37 @@ function mmTelaCheia(on){document.body.classList.toggle('mm-tela-cheia',!!on);}
 //  - mmEditando: o botão "Editar" (ao lado de "Salvar") está ligado; as caixas viram editáveis.
 //  - mmEditarDepois: caixa a pôr o cursor depois de redesenhar (a recém-criada pelo +).
 var mmAberto={},mmAjustar=false,mmEditando=false,mmEditarDepois=null,MM_ENCAIXE_MIN=0.3,mmLarg='',MM_LARGURAS=['','mm-l1','mm-l2'];
-function mmNovaAbertura(){mmAberto={};mmAjustar=true;mmEditarDepois=null;mmLarg='';mmEditando=false;mmBotaoEditar();}
+function mmNovaAbertura(){mmAberto={};mmAjustar=true;mmEditarDepois=null;mmLarg='';mmEditando=false;mmAntesDaEdicao=null;mmMapaNovo=false;mmBotaoEditar();}
+// 💾 O ALUNO NÃO APERTA "SALVAR" (06/12/2026, pedido do professor: "não precisa esse botão salvar,
+// porque automaticamente, quando o aluno editar, terminar de editar, automaticamente já pode
+// salvar"). Terminar a edição (ou sair do mapa com a edição aberta) guarda sozinho.
+// 🧨 O MESMO BOTÃO FAZ TRÊS COISAS DIFERENTES, e só uma delas é "salvar meu mapa": no painel do
+// professor ele PUBLICA o mapa para todos os alunos (`mmAdminEdit`) ou grava no capítulo
+// (`mmCapAdmin`). Publicar sozinho a cada edição seria grave, então o botão continua existindo
+// nesses dois casos — some só no caminho do aluno.
+function mmProfessorEditando(){
+  return !!(typeof mmNoPainel!=='undefined'&&mmNoPainel)
+      || !!(typeof mmAdminEdit!=='undefined'&&mmAdminEdit)
+      || (typeof mmCapAdmin!=='undefined'&&mmCapAdmin>=0);
+}
+// Retrato do mapa ao ABRIR a edição, para não criar cópia de quem só abriu e fechou sem mexer.
+// mmMapaNovo: mapa em branco que o aluno acabou de criar pelo tema. Esse SEMPRE é guardado, mesmo
+// sem uma letra digitada — 🧨 sem essa exceção, quem criasse um mapa e fechasse perderia o mapa
+// inteiro, porque o retrato de abertura seria igual ao de saída.
+var mmAntesDaEdicao=null,mmMapaNovo=false;
+function mmGuardaSozinho(){
+  if(mmProfessorEditando()||!curMM)return;
+  try{
+    syncMMFromDOM();
+    var agora=JSON.stringify(normalizeMMData(curMM.data));
+    if(!mmMapaNovo&&(mmAntesDaEdicao===null||agora===mmAntesDaEdicao))return; // nada mudou: nada a guardar
+    mmAntesDaEdicao=agora;mmMapaNovo=false;
+    saveMM();
+  }catch(e){}
+}
 function mmBotaoEditar(){
+  var sv=document.getElementById('btn-mm-save');
+  if(sv)sv.style.display=mmProfessorEditando()?'':'none';
   var b=document.getElementById('btn-mm-editar');if(!b)return;
   b.classList.toggle('on',mmEditando);b.setAttribute('aria-pressed',mmEditando?'true':'false');
   b.textContent=mmEditando?'✓ Concluir':'✏️ Editar';
@@ -18474,8 +18548,13 @@ function mmAlterna(box){
 function mmCaixaDe(nw){return nw&&nw.querySelector(':scope > [data-mm-root], :scope > [data-mm-branch], :scope > [data-mm-leaf]');}
 // Liga/desliga o modo de edição sem redesenhar o mapa (mantém zoom, rolagem e ramos abertos).
 function mmModoEdicao(on){
+  var saindo=mmEditando&&!on;
+  if(!mmEditando&&on&&curMM){try{syncMMFromDOM();mmAntesDaEdicao=JSON.stringify(normalizeMMData(curMM.data));}catch(err){mmAntesDaEdicao=null;}}
   mmEditando=!!on;mmBotaoEditar();
-  var e=document.getElementById('mm-editor');if(!e)return;
+  var e=document.getElementById('mm-editor');
+  if(saindo&&e){try{e.querySelectorAll('[data-mm-root],[data-mm-branch],[data-mm-leaf]').forEach(function(b){b.contentEditable='false';});}catch(err){}}
+  if(saindo)mmGuardaSozinho();
+  if(!e)return;
   if(!mmEditando){var a=document.activeElement;if(a&&e.contains(a))a.blur();}
   e.classList.toggle('mm-modo-edicao',mmEditando&&mmLeitura());
   e.querySelectorAll('[data-mm-root],[data-mm-branch],[data-mm-leaf]').forEach(function(b){b.contentEditable=(mmEditando||!mmLeitura())?'true':'false';});
@@ -25691,7 +25770,14 @@ function admMMEditPanel(m,j){
 // aluno (#mm-live), movendo-o para dentro do admin. mmAdminEdit=true enquanto o
 // professor edita; __mmLiveHome guarda o lugar original p/ devolver ao sair.
 var mmAdminEdit=false,__mmLiveHome=null;
+// 🧨 ESTE SINAL EXISTE POR CAUSA DA ORDEM. Quem abre o mapa no painel só liga `mmAdminEdit`
+// (ferramenta) ou `mmCapAdmin` (capítulo) DEPOIS que `mmAbreNoPainel` retorna — e é lá dentro
+// que o botão "Salvar" é redesenhado. Perguntar por aqueles dois naquele instante dá "não é o
+// professor", e o Salvar dele sumiria logo na abertura, levando com ele o "publicar para os
+// alunos". `mmNoPainel` é ligado dentro de mmAbreNoPainel, antes do redesenho.
+var mmNoPainel=false;
 function restoreMMLive(){
+  mmNoPainel=false;
   mmTelaCheia(false);
   try{document.body.classList.remove('mm-adm-inline');}catch(e){}
   var live=document.getElementById('mm-live');
@@ -25727,6 +25813,7 @@ function mmAbreNoPainel(host,mm,editar,telaCheia){
   if(telaCheia){if(live.parentNode!==document.body)document.body.appendChild(live);document.body.classList.remove('mm-adm-inline');}
   else{host.appendChild(live);document.body.classList.add('mm-adm-inline');}
   curMM=mm;
+  mmNoPainel=true;                                      // antes de mmNovaAbertura: ver o comentário em mmNoPainel
   mmTelaCheia(true);
   live.style.display='block';
   setText('mm-live-title',curMM.data.root||curMM.topic);
@@ -35675,6 +35762,8 @@ document.addEventListener('DOMContentLoaded',function(){
   document.getElementById('btn-mm-editar').addEventListener('click',function(){mmModoEdicao(!mmEditando);});
   document.getElementById('btn-mm-close').addEventListener('click',function(){
     mmTelaCheia(false);
+    // Saiu com a edição aberta: guarda antes de fechar, senão o trabalho ia embora com a tela.
+    if(mmEditando)mmGuardaSozinho();
     if(mmDoCapitulo){fecharMapaDoCapitulo();return;} // mapa do capítulo: volta ao Resumo
     if(mmCapAdmin>=0){admCapMM=-1;restoreMMLive();try{rerenderRef();}catch(e){}return;} // capítulo no painel: volta ao cartão
     if(mmAdminEdit){admMMDraft=null;admMMEditId=null;restoreMMLive();try{renderAdmSec('mapas');}catch(e){}return;}

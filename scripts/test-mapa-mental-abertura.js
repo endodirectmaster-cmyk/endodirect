@@ -224,7 +224,14 @@ ok('🧨 "mãozinha" só nas caixas com ramos para abrir (e não no modo de edi�
   /body\.mm-tela-cheia \[data-mm-branch\],body\.mm-tela-cheia \[data-mm-leaf\]\{cursor:default;/.test(html)
   && /body\.mm-tela-cheia \.mm-editor:not\(\.mm-modo-edicao\) \.mm-tem-filhos>\.mm-node-wrap>\[data-mm-branch\],body\.mm-tela-cheia \.mm-editor:not\(\.mm-modo-edicao\) \.mm-tem-filhos>\.mm-node-wrap>\[data-mm-leaf\]\{cursor:pointer\}/.test(html));
 ok('🧨 abrir um mapa (do professor, salvo ou novo) pede o encaixe', ['viewMM', 'viewMMShared', 'newBlankMM'].every((f) => /mmNovaAbertura\(\)/.test(corpo(f))));
-ok('mapa novo, feito à mão, já abre no modo de edição', /mmNovaAbertura\(\);\s*mmEditando=true;mmBotaoEditar\(\);/.test(corpo('newBlankMM')));
+// ⚠️ A ORDEM É O TESTE. mmNovaAbertura() zera o retrato de edição; só depois o mapa novo entra
+// no modo de edição e é marcado como novo. E tem de ser a atribuição direta, NÃO mmModoEdicao(true):
+// aquele leria o #mm-editor do mapa anterior (renderMMEditor ainda não rodou) e colaria o conteúdo
+// daquele mapa dentro deste.
+ok('mapa novo, feito à mão, já abre no modo de edição e marcado para ser guardado',
+  /mmNovaAbertura\(\);[\s\S]*?mmEditando=true;mmMapaNovo=true;mmBotaoEditar\(\);/.test(corpo('newBlankMM'))
+  // sem os comentários: este arquivo CITA a chamada proibida para explicar por que ela é proibida
+  && !/mmModoEdicao\(true\)/.test(corpo('newBlankMM').replace(/\/\/[^\n]*/g, '')));
 ok('o editor do professor também começa do zero ao abrir', /mmNovaAbertura\(\);\s*renderMMEditor\(\);/.test(corpo('mmAbreNoPainel')));
 ok('🧨 botão "✏️ Editar" no topo, ao lado de "Salvar"', /<button[^>]*id="btn-mm-editar"[^>]*>✏️ Editar<\/button><button[^>]*id="btn-mm-save"/.test(html));
 ok('🧨 o botão liga e desliga o modo de edição', /getElementById\('btn-mm-editar'\)\.addEventListener\('click',function\(\)\{mmModoEdicao\(!mmEditando\);\}\)/.test(html));

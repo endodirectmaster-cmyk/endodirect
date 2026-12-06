@@ -18,11 +18,19 @@ const raiz = path.join(__dirname, '..');
 let bad = 0;
 const ok = (c, n) => { if (!c) { bad++; console.log('  ✗ ' + n); } };
 
-// ── 1. Nenhum dos três ficou com o padrão largo ─────────────────────────────
-['lib/mural-artigo.js', 'lib/radar.js', 'lib/news.js'].forEach((f) => {
+// ── 1. Nenhum dos QUATRO ficou com o padrão largo ───────────────────────────
+// 🧨 ERAM TRÊS, E O QUARTO APARECEU SOZINHO EM 06/12/2026. A rotina diária do Mural lê o resumo
+// publicado pelo Europe PMC por uma limpeza PRÓPRIA, em .claude/skills/mural-claude-code/radar.js,
+// que ficou de fora da correção de 02/12 porque não está em lib/. Ela usava `/<[^>]+>/g` (com mais,
+// não com asterisco: a varredura antiga nem a veria) e entregou ao redator "suboptimal (%EWL 2 and
+// waist-to-height ratio (WHtR) 2 )" no lugar de "suboptimal (%EWL < 66%) ... BMI < 25 kg/m2 and
+// waist-to-height ratio (WHtR) < 0,5)". O redator escreveu certo com o que tinha, e a página do
+// aluno saiu com a meta de IMC sem o valor de corte.
+// A lição é a da própria lista: quem trata TEXTO CIENTÍFICO entra aqui, esteja em lib/ ou não.
+['lib/mural-artigo.js', 'lib/radar.js', 'lib/news.js', '.claude/skills/mural-claude-code/radar.js'].forEach((f) => {
   const s = fs.readFileSync(path.join(raiz, f), 'utf8');
-  const largo = (s.match(/replace\(\/<\[\^>\]\*>\/g/g) || []).length;
-  ok(largo === 0, f + ' não usa mais /<[^>]*>/g (achei ' + largo + ')');
+  const largo = (s.match(/replace\(\/<\[\^>\][*+]>\/g/g) || []).length;
+  ok(largo === 0, f + ' não usa mais /<[^>]*>/g nem /<[^>]+>/g (achei ' + largo + ')');
   ok(/replace\(\/<\\\/\?\[a-zA-Z\]\[\^>\]\*>\/g/.test(s), f + ' tira só tag de verdade (< seguido de letra)');
 });
 
@@ -62,5 +70,21 @@ ok(_limpar('HbA1c <7% nos que tinham TSH >10 mUI/L') === 'HbA1c <7% nos que tinh
   'o limpar do lib preserva o corte clínico');
 ok(_limpar('com <b>tag</b> de verdade') === 'com tag de verdade', 'o limpar do lib continua tirando HTML');
 
+// ── 4. O caso real de 06/12/2026, pelo semTags da skill ─────────────────────
+// O resumo do Europe PMC chega com <i>, <sub> e <h4> no meio dos cortes clínicos. Recorta-se a
+// função de verdade do arquivo da skill e roda-se com o trecho que se perdeu naquele dia.
+{
+  const src = fs.readFileSync(path.join(raiz, '.claude', 'skills', 'mural-claude-code', 'radar.js'), 'utf8');
+  const i = src.indexOf('function semTags(');
+  const corpo = src.slice(i, src.indexOf('\n}', i) + 2);
+  const semTags = new Function('P', corpo + '\nreturn semTags;')({ entidades: (x) => x });
+  const entra = 'optimal (%EWL \u2265 66%) or suboptimal (%EWL < 66%); <i>BMI</i> < 25 kg/m2 and WHtR < 0,5 (p < 0,001)';
+  const saiu = semTags(entra);
+  ok(/%EWL < 66%/.test(saiu), 'semTags da skill preserva o corte do %EWL (deu "' + saiu.slice(0, 70) + '")');
+  ok(/BMI < 25 kg\/m2/.test(saiu), 'semTags da skill preserva a meta de IMC');
+  ok(/p < 0,001/.test(saiu), 'semTags da skill preserva o p');
+  ok(!/<i>|<\/i>/.test(saiu), 'semTags da skill continua tirando HTML de verdade');
+}
+
 if (bad) { console.log('\n' + bad + ' verificação(ões) falharam.'); process.exit(1); }
-console.log('Corte clínico (< e >) sobrevive à limpeza de HTML, nos três pontos que tratam texto científico.');
+console.log('Corte clínico (< e >) sobrevive à limpeza de HTML, nos quatro arquivos que tratam texto científico.');
