@@ -8,6 +8,43 @@ atualizado: 2026-12-06
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🧹 CINCO LIMPEZAS DE TELA, E UM REDESENHO (2026-12-06, v585).** Uma série de prints do professor
+  marcando o que estava sobrando. O padrão é o mesmo nos cinco: **informação que descreve a
+  ferramenta, em vez de servir ao aluno.**
+
+  | tela | o que saiu |
+  |---|---|
+  | Questão do Dia (arquivo) | a moldura e o título do cartão de dentro |
+  | Simulado | "80 objetivas × 3 min" e o "arredondado para a meia hora" |
+  | Mapas mentais | "4 ramos · 14 tópicos" nos cartões |
+  | Consultório | a linha que explicava a prescrição via Memed |
+  | Cronograma | o "com IA" do botão |
+
+  **🧨 CAIXA DENTRO DE CAIXA.** No arquivo da Questão do Dia, o item da lista já é um cartão — data,
+  subespecialidade, selo, trecho — e `qotdCardHTML` trazia o SEU cartão, com moldura dourada e o
+  título "🧠 Questão do Dia" repetindo o cabeçalho logo acima. Dentro de `.qa-body` o cartão perde a
+  casca e vira conteúdo. A estrela de favorito flutua à direita: sem o título, o cabeçalho viraria
+  uma faixa vazia com ela solta no meio. Só vale no arquivo do aluno — o do professor desenha com
+  `qotdReviewCardHTML`, que não usa `.qp`.
+
+  **O CRONOGRAMA FOI REDESENHADO** (*"deixando-a mais moderna e funcional e mais bonita. Inclusive, os
+  botões estão com tamanhos diferentes, padronizá-los"*). As 12 áreas estavam numa coluna só, com o
+  campo de horas na outra ponta da tela: num monitor largo o olho atravessava a tela inteira para
+  ligar o nome ao número. Agora cada área é uma peça fechada numa grade de 1 a 5 colunas conforme a
+  largura. 🧨 **E os dois controles do rodapé tinham alturas diferentes** — 44 px no seletor de turno
+  (que vem de `.seg`) contra os 38 px do `.btn` —, lado a lado. Ficaram os dois com 46 px.
+
+  **🧨 O `.fld2` DEIXA TUDO EM MAIÚSCULAS.** Ao limpar a marcação do seletor de turno, "Manhã/Tarde/
+  Noite" virou "MANHÃ/TARDE/NOITE": o CSS do rótulo de campo alcança os filhos, e a marcação antiga
+  contornava isso com `style=` em cada rótulo. Voltou para a folha, como já era no Simulado
+  (`#sf-setup .seg>label`). Lição: ao tirar estilo embutido de dentro de um `.fld2`, confira o que o
+  rótulo do campo impõe aos filhos.
+
+  **Dois testes cobravam a tela velha** e foram reescritos para a intenção nova, mantendo o que de
+  fato protegem: no Simulado, que o total continue certo (inclusive o arredondamento, que deixou de
+  ser escrito mas segue valendo no cronômetro); no Cronograma, que o aluno leia "Endocrinologia do
+  Esporte" e o valor gravado siga sendo o nome canônico — trocar `data-crono-area` pelo rótulo
+  quebraria o filtro em silêncio.
 - **🖼️ A LEGENDA DA IMAGEM PERDEU A FICHA TÉCNICA, E A LETRA DO ESTUDO CRESCEU (2026-12-06, v584).**
   Dois pedidos curtos do professor diante da v582 no ar.
 
