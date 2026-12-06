@@ -1647,6 +1647,21 @@ html[data-theme="light"] .mural-text .mural-h1,html[data-theme="light"] .mural-t
 .adm-cme-outros{font-size:.7rem;color:var(--t2);margin-top:.3rem;line-height:1.5}
 .adm-cme-outros b{color:var(--gold);font-weight:700}
 .qa-body{padding:0 .85rem .85rem}
+/* 🧨 CAIXA DENTRO DE CAIXA NO ARQUIVO DA QUESTÃO DO DIA (06/12/2026, print do professor: "aqui ficou
+   uma caixa dentro da outra. Deixe uma caixa só"). O item da lista já é um cartão — com data,
+   subespecialidade, selo e trecho —, e `qotdCardHTML` traz o SEU cartão, com moldura dourada, fundo
+   próprio e o título "🧠 Questão do Dia". Juntos, viram duas molduras concêntricas.
+   Aqui o cartão de dentro perde a casca e vira só conteúdo: a moldura é a do item.
+   O título também sai, porque o item acima já diz que aquilo é a Questão do Dia; a estrela de
+   favorito fica, encostada à direita, que é o único controle do cabeçalho.
+   ⚠️ Só vale no arquivo do aluno: o do professor desenha com `qotdReviewCardHTML`, que não usa `.qp`.
+   A especificidade (0,2,0) passa na frente do `.qp` do `@media(max-width:600px)`, que é (0,1,0) e
+   vem antes — é por isso que não precisa de !important. */
+.qa-body .qp{max-width:none;background:none;border:0;border-radius:0;padding:0}
+.qa-body .qp-tit{display:none}
+/* Sem o título, o cabeçalho viraria uma faixa vazia com a estrela solta no meio. Flutuando, ela
+   encosta no canto e o enunciado começa na primeira linha, sem buraco. */
+.qa-body .qp-topo{float:right;margin:0 0 .2rem .6rem;min-height:0}
 .adm-qa-filtros{display:grid;grid-template-columns:1fr 1fr;gap:.65rem .75rem;margin-bottom:1rem}
 .adm-qa-filtros .f-sub{grid-column:1/-1}
 .adm-qa-filtros select{width:100%}
@@ -3856,6 +3871,30 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 .bq-rodape{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:.2rem}
 .bq-rodape .bq-info{flex:1 1 16rem;min-width:0;background:var(--blue-l);border-radius:var(--rs);padding:.55rem .8rem;font-size:.74rem;color:var(--blue)}
 .bq-rodape .qz-estudar{min-height:38px;padding:.45rem 1.25rem;font-size:.84rem;flex:0 0 auto}
+/* ── CRONOGRAMA (06/12/2026, pedido do professor: "deixando-a mais moderna e funcional e mais
+   bonita. Inclusive, os botões estão com tamanhos diferentes, padronizá-los").
+   Eram 12 linhas numa coluna só: o nome da área à esquerda e o campo de horas lá na outra ponta da
+   tela, com meio metro de vazio no meio num monitor largo. Agora cada área é uma peça fechada, e a
+   grade acomoda de 1 a 4 colunas conforme a largura. */
+.crono-areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(224px,1fr));gap:.45rem}
+.crono-area{display:flex;align-items:center;gap:.55rem;background:var(--s2);border:1px solid var(--bd);border-radius:10px;padding:.35rem .4rem .35rem .6rem}
+.crono-area .crono-cor{width:9px;height:9px;border-radius:2px;flex-shrink:0}
+.crono-area .crono-nome{font-size:.78rem;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crono-area input.crono-h{width:56px;text-align:center;margin:0;padding:.3rem .25rem;font-size:.8rem}
+.crono-area:focus-within{border-color:var(--blue)}
+.crono-total{font-size:.73rem;color:var(--t2);background:var(--s2);border:1px solid var(--bd);border-radius:999px;padding:.2rem .6rem;white-space:nowrap}
+/* 🧨 OS DOIS CONTROLES TINHAM ALTURAS DIFERENTES: o seletor de turno vem de `.seg`, com 44px de
+   altura por rótulo, e o botão usava a altura padrão do `.btn`, uns 38px. Lado a lado, um ficava
+   mais baixo que o outro. Aqui os dois ficam na mesma linha de base e na mesma altura. */
+.crono-rodape{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.6rem;margin-top:.9rem}
+.crono-rodape .fld2{margin:0;flex:1 1 260px;max-width:380px}
+/* 🧨 Dentro do `.fld2`, o CSS do rótulo de campo deixa TUDO em maiúsculas — o "Manhã/Tarde/Noite"
+   virava "MANHÃ/TARDE/NOITE". A marcação antiga resolvia com `style=` em cada rótulo; aqui fica na
+   folha, como já é no Simulado (`#sf-setup .seg>label`). */
+.crono-rodape .seg{max-width:none}
+.crono-rodape .seg>label{text-transform:none;letter-spacing:0}
+.crono-gerar{min-height:46px;padding:0 1.15rem;flex:0 0 auto}
+@media(max-width:600px){.crono-rodape .fld2{max-width:none}.crono-gerar{width:100%}}
 .seg.seg-comp{display:inline-flex;width:auto;max-width:100%;border-radius:9px}
 .seg.seg-comp>label{flex:0 0 auto;min-height:32px;padding:.3rem .9rem;font-size:.76rem!important}
 @media(max-width:700px){.bq-rodape .qz-estudar{flex:1 1 100%}}
@@ -5478,16 +5517,18 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
       <div class="ph"><h1>Cronograma Semanal</h1></div>
       <div class="pc">
         <div class="gen-box">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem"><span class="sec-title">Horas por área</span><div style="font-size:.73rem;color:var(--t3)">Total: <strong id="crono-total">0</strong>h/sem</div></div>
-          <div id="crono-areas"></div>
-          <div class="fld2" style="margin-top:.7rem"><label>Preferência de horário</label>
-            <div class="seg" role="radiogroup" aria-label="Preferência de horário">
-              <label style="display:flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.77rem;font-weight:400;text-transform:none;letter-spacing:0;color:var(--tx)"><input type="radio" name="crono-sess" value="manhã" checked style="width:auto;accent-color:var(--blue)"> Manhã</label>
-              <label style="display:flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.77rem;font-weight:400;text-transform:none;letter-spacing:0;color:var(--tx)"><input type="radio" name="crono-sess" value="tarde" style="width:auto;accent-color:var(--blue)"> Tarde</label>
-              <label style="display:flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.77rem;font-weight:400;text-transform:none;letter-spacing:0;color:var(--tx)"><input type="radio" name="crono-sess" value="noite" style="width:auto;accent-color:var(--blue)"> Noite</label>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin-bottom:.75rem"><span class="sec-title">Horas por área</span><div class="crono-total">Total: <strong id="crono-total">0</strong> h por semana</div></div>
+          <div id="crono-areas" class="crono-areas"></div>
+          <div class="crono-rodape">
+            <div class="fld2"><label>Preferência de horário</label>
+              <div class="seg" role="radiogroup" aria-label="Preferência de horário">
+                <label><input type="radio" name="crono-sess" value="manhã" checked> Manhã</label>
+                <label><input type="radio" name="crono-sess" value="tarde"> Tarde</label>
+                <label><input type="radio" name="crono-sess" value="noite"> Noite</label>
+              </div>
             </div>
+            <button class="btn btn-primary crono-gerar" id="btn-crono-gen">▶ Gerar plano de estudos</button>
           </div>
-          <button class="btn btn-primary" id="btn-crono-gen">▶ Gerar plano com IA</button>
         </div>
         <div id="crono-plan" style="display:none">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.7rem">
@@ -18315,11 +18356,11 @@ function renderMMList(){
   var phF=mmTema?ph.filter(function(o){return temaOf(o.m,mmSubSel)===mmTema;}):ph;
   setText('mm-count','('+(shF.length+phF.length)+')');
   // Cards (professor, 30/11/2026: "deixá-lo mais moderno, mais bonito"; a miniatura do desenho saiu na prévia: "não
-  // precisa aparecer essa imagem"): título, quantos ramos e tópicos, e a estrela. O card inteiro abre o mapa.
+  // precisa aparecer essa imagem"; 06/12/2026, com print: "não precisa aparecer o número de ramos e tópicos"):
+  // título, subtópico e a estrela. O card inteiro abre o mapa.
   var card=function(m,attr,extra,sub2,selo){
-    var d=normalizeMMData(m.data),nr=d.branches.length,nt=0;d.branches.forEach(function(b){nt+=b.leaves.length;});
     return'<div class="mm2-card mm-abre" '+attr+' role="button" tabindex="0" title="Abrir o mapa" data-fav-tit="'+esc(m.topic||'')+'" data-fav-sub="'+esc(canonSub(m.sub)||'')+'">'
-      +'<div class="mm2-body"><b>'+esc(m.topic)+selo+'</b><span>'+nr+' ramo'+(nr===1?'':'s')+' · '+nt+' tópico'+(nt===1?'':'s')+'</span></div>'
+      +'<div class="mm2-body"><b>'+esc(m.topic)+selo+'</b></div>'
       +'<div class="mm2-pe"><span>'+esc(sub2)+'</span><span class="mm2-acoes">'+favStarHTML('mapa',m)+(extra||'')+'</span></div></div>';
   };
   var html=shF.map(function(m){
@@ -19861,7 +19902,9 @@ var pendingCrono=null;
 function initCrono(){
   var el=document.getElementById('crono-areas');
   if(el&&!el.dataset.init){
-    el.innerHTML=AREAS_CRONO.map(function(a){return'<div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.4rem"><span style="width:9px;height:9px;border-radius:2px;background:'+a.color+';flex-shrink:0"></span><span style="font-size:.77rem;flex:1">'+esc(rotuloSubesp(a.name))+'</span><input type="number" min="0" max="40" value="0" data-crono-area="'+esc(a.name)+'" style="width:62px;text-align:center" class="crono-h"></div>';}).join('');
+    el.innerHTML=AREAS_CRONO.map(function(a){var r=rotuloSubesp(a.name);
+      return'<label class="crono-area" title="'+esc(r)+'"><span class="crono-cor" style="background:'+a.color+'"></span><span class="crono-nome">'+esc(r)+'</span>'
+        +'<input type="number" min="0" max="40" value="0" inputmode="numeric" aria-label="Horas por semana em '+esc(r)+'" data-crono-area="'+esc(a.name)+'" class="crono-h"></label>';}).join('');
     el.dataset.init='1';
     el.addEventListener('input',function(){
       var t=0;el.querySelectorAll('.crono-h').forEach(function(i){t+=parseInt(i.value)||0;});
@@ -19882,7 +19925,7 @@ function genCrono(){
     var d=parseJ(raw);if(!d||!d.days)throw new Error('Resposta inválida.');
     pendingCrono=d;renderCronoPlan(d);
   }).catch(function(e){notify('Erro: '+e.message,'err');})
-  .then(function(){btn.disabled=false;btn.innerHTML='▶ Gerar plano com IA';});
+  .then(function(){btn.disabled=false;btn.innerHTML='▶ Gerar plano de estudos';});
 }
 function cronoDayHTML(day){
   return'<div class="crono-day"><div class="crono-day-title">'+esc(day.day)+'</div>'+(day.sessions||[]).map(function(s){return'<div class="crono-sess"><span style="font-family:monospace;color:var(--t2);min-width:46px">'+esc(s.time)+'</span><span style="flex:1"><strong>'+esc(s.area)+'</strong>'+(s.topic?' — '+esc(s.topic):'')+'</span><span class="tag tag-blue">'+s.duration+'h</span></div>';}).join('')+'</div>';
@@ -21103,7 +21146,8 @@ function renderPrescMemed(){
   var pnasc=pr.nascimento||'';
   tool.innerHTML=
     '<div class="card" style="margin-bottom:.7rem">'
-    +'<div style="font-size:.82rem;color:var(--t2);margin-bottom:.7rem">Prescrição digital via <b>Memed</b> — busca de medicamentos, posologia, impressão e assinatura digital, enviada ao paciente.</div>'
+    // 06/12/2026, pedido do professor com print: a linha que explicava a ferramenta saiu. Quem chega
+    // ao Consultório já sabe o que vai fazer, e o formulário diz o resto.
     +'<div class="g2" style="margin-bottom:.5rem">'
       +'<div class="fld2" style="margin:0"><label>Prescritor</label><input type="text" id="memed-nome" value="'+esc(pnome)+'" placeholder="Dr(a). Nome"></div>'
       +'<div class="fld2" style="margin:0"><label>CPF do prescritor</label><input type="text" inputmode="numeric" id="memed-cpf" value="'+esc(pcpf)+'" placeholder="000.000.000-00"></div>'
@@ -25106,15 +25150,15 @@ function sfDuracaoTxt(min){
   var h=Math.floor(min/60),m=min%60;
   return h+'h'+(m?('0'+m).slice(-2):'');
 }
-// O que a tela diz antes de começar: o tempo total e de onde ele vem.
+// O que a tela diz antes de começar: o tempo total.
+// 06/12/2026, pedido do professor com print da tela do Simulado: a conta que explicava o tempo
+// ("80 objetivas × 3 min", e o "arredondado para a meia hora" quando havia sobra) não precisa
+// aparecer. Fica o número que o aluno usa para se organizar. Os minutos por questão seguem em
+// `SF_MIN` e `sfTempoProva` continua calculando igual: mudou o que se mostra, não o cronômetro.
 function sfTempoHTML(nMc,nDisc){
   if(!(nMc+nDisc))return '';
-  var partes=[];
-  if(nMc)partes.push(nBR(nMc)+(nMc===1?' objetiva':' objetivas')+' × '+SF_MIN.mc+' min');
-  if(nDisc)partes.push(nBR(nDisc)+(nDisc===1?' discursiva':' discursivas')+' × '+SF_MIN.disc+' min');
   return '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg>'
-    +'<span>Tempo de prova: <b>'+sfDuracaoTxt(sfTempoProva(nMc,nDisc))+'</b></span><span class="sf-tempo-conta">'+partes.join(' + ')
-    +(sfTempoProva(nMc,nDisc)>sfTempoMin(nMc,nDisc)?' = '+sfDuracaoTxt(sfTempoMin(nMc,nDisc))+', arredondado para a meia hora':'')+'</span>';
+    +'<span>Tempo de prova: <b>'+sfDuracaoTxt(sfTempoProva(nMc,nDisc))+'</b></span>';
 }
 function sfQtdEscolhida(){return parseInt((document.getElementById('sf-qty')||{}).value,10)||SF_QTD_PADRAO[sfTipoEscolhido()];}
 // Ao trocar o tipo, a lista de quantidades acompanha; o número escolhido fica, se existir na lista nova.
