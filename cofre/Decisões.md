@@ -8,6 +8,31 @@ atualizado: 2026-12-05
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🔖 FAVICON DA ABA COM CANTOS ARREDONDADOS (2026-12-06, v580).** *"Acho que só precisa melhorar o
+  símbolozinho do Direct. Lá em cima da janela da página. Está quadrado."* Ele viu o que eu não tinha
+  visto: o favicon da aba era **o próprio ícone do PWA**, um quadrado duro de fundo azul-marinho, e a
+  marca ocupava só 70% da largura do ladrilho — em 16 px virava um borrão dentro de um bloco.
+
+  Entrou `/icons/favicon-192.png`: o mesmo ícone com **cantos arredondados em 22% e a marca 10% maior**.
+  Renderizei as quatro saídas (quadrado, 15%, 22% e círculo) no tamanho real, em aba escura e clara,
+  antes de escolher, e mostrei a ele.
+
+  **🧨 SÃO DOIS ARQUIVOS DE PROPÓSITO, E O DO MANIFEST NÃO PODE SER ARREDONDADO.** Android e iOS aplicam
+  a própria máscara no ícone do app e esperam um quadrado cheio; entregar cantos já cortados deixa a
+  borda estranha na tela inicial. O `icon-192.png` também é o ícone das notificações push. Só o
+  `<link rel="icon">` mudou.
+
+  **Por que o quadrado azul existia, e por que transparente não serve:** o "E" da marca é **branco**.
+  Sem o ladrilho, ele sumiria na aba clara do Chrome. O ladrilho não era descuido, era a solução para
+  um ícone de duas cores que precisa viver nos dois temas.
+
+  **🧨 "favicon-192.png" CONTÉM A CADEIA "icon-192.png".** A primeira versão do teste passava com o
+  arquivo errado por causa disso: a regex precisa do caminho inteiro (`/icons/icon-192.png`). O teste
+  pegou o meu erro antes de mim, na conferência por mutação.
+
+  O arquivo entrou também na lista de pré-cache do service worker. Conferido no ar: `200`, 11.715 bytes,
+  e o `<link rel="icon">` apontando para ele.
+
 - **🔠 ACERTO FINO DO HERÓI E DOS SUBTÍTULOS (2026-12-05/06, v578 e v579).** Três pedidos curtos dele,
   todos olhando o site no ar, um puxando o outro: *"Deixar numa frase so"* (com o print do "Quem ensina",
   cujo subtítulo quebrava em duas linhas), *"Reduzir um pouco a fonte de A maior plataforma de
