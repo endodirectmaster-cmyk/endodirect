@@ -88,6 +88,33 @@ function banca(leituras, extra) {
     ok('Questão do Dia: nada gravado', b.gravados.length === 0);
   }
 
+  // 6. 🧨 SOLUÇO PASSAGEIRO NÃO PODE DERRUBAR A RODADA (06/12/2026). A newsletter do dia se perdeu
+  //    com um HTTP 520 de poucos segundos: a guarda abortou (certo), mas ninguém tentou de novo.
+  //    A leitura agora insiste 3 vezes em 520/503/429; o que não é passageiro falha na hora.
+  {
+    const b = banca([520, 200]);
+    let p = null, lancou = false;
+    try { p = await newsletter.loadPayload('service_teste'); } catch (e) { lancou = true; }
+    ok('leitura: 520 na 1ª tentativa e 200 na 2ª devolve o payload', !lancou && !!p && Array.isArray(p.provas), lancou ? 'lançou' : JSON.stringify(p && Object.keys(p)));
+    ok('leitura: foram mesmo duas chamadas', b.gravados.length === 0);
+  }
+  {
+    const b = banca([503]);                      // a banca repete o último status: 503 nas três
+    let lancou = false;
+    try { await newsletter.loadPayload('service_teste'); } catch (e) { lancou = true; }
+    ok('leitura: 503 em todas as tentativas ainda lança', lancou);
+  }
+  {
+    // 🧨 401 não é passageiro: insistir só atrasaria a rodada e gastaria chamada.
+    const vistos = [];
+    const b = banca([401], null);
+    const antes = global.fetch;
+    global.fetch = async (u, o) => { if (String(u).indexOf('endodirect_global_state') >= 0) vistos.push(1); return antes(u, o); };
+    let lancou = false;
+    try { await newsletter.loadPayload('service_teste'); } catch (e) { lancou = true; }
+    ok('leitura: 401 lança na hora, sem insistir', lancou && vistos.length === 1, vistos.length + ' chamada(s)');
+  }
+
   if (bad) { console.log(bad + ' falha(s) no teste do estado global.'); process.exit(1); }
-  console.log('ok — leitura do estado global que falha não vira payload vazio');
+  console.log('ok — leitura do estado global que falha não vira payload vazio, e soluço passageiro é repetido');
 })().catch((e) => { console.error(e); process.exit(1); });

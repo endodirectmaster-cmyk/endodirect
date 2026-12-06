@@ -8,6 +8,43 @@ atualizado: 2026-12-06
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **📰 A NEWSLETTER DO DIA SE PERDEU POR UM SOLUÇO DE SEGUNDOS (2026-12-06, v583).** Dois e-mails de
+  alerta às 07:31 e 07:32: *"O radar atualizou o mural, mas o envio da newsletter do dia falhou. Erro:
+  estado global: leitura falhou (HTTP 520)"*.
+
+  **A guarda de 19/11 fez exatamente o que devia** — abortou em vez de gravar um payload montado do
+  nada, que foi o incidente daquele dia. O que faltava era o passo seguinte: **520, 503 e 429 são
+  passageiros**, e ninguém tentava de novo. A leitura do estado global agora insiste três vezes
+  (400 ms, 1.200 ms; 1,6 s a mais no pior caso) em `lib/estado-global.js` → `buscaPayload`, usada pela
+  newsletter, pelos e-mails de degustação, pelos podcasts, pelo Instagram, pelo aviso da aula ao vivo e
+  pelo lembrete da enquete. O radar ganhou o mesmo laço, mantendo o detalhe do corpo no erro (é o que
+  vai no e-mail de alerta): perder a rodada dele custa o mural do dia inteiro.
+
+  **🧨 O QUE NÃO GANHOU RETENTATIVA, DE PROPÓSITO: a gravação.** Repetir uma escrita que pode ter sido
+  aplicada é como se perde dado; ali o certo continua sendo abortar e deixar para a próxima rodada.
+  E status que não é passageiro (401, 403, 404) falha na primeira tentativa: insistir só atrasa.
+
+  `scripts/test-estado-global-leitura.js` ganhou três casos: 520 e depois 200 devolve o payload; 503
+  em todas as tentativas ainda lança; 401 lança na primeira, com **uma** chamada só. A banca do teste
+  repete o último status da fila, então os casos antigos continuam valendo sem mudança.
+
+  **O envio de 06/12 não foi refeito:** `newsletter_sent` ainda marcava 05/12, ou seja, o dia seguia
+  aberto, mas disparar para todos os alunos espera o "pode" do professor.
+
+- **🧬 "c.1189" VIRAVA "c0.1189" E ACUSAVA O REDATOR (2026-12-06, v583).** Na mesma rodada, um artigo
+  de síndrome 3-M por CUL7 saiu com `numeros_fora: ["1189"]`. O 1189 está no resumo, em
+  `COL11A2 c.1189 G > A`.
+
+  O culpado é o último passo de `fonteNormalizada`, que existe para `p<.001` virar `p<0.001`:
+  `[^\d.,]` aceita **qualquer** caractere antes do ponto, inclusive letra. Agora a classe exclui letra
+  (`[^\d.,\p{L}]`, com a bandeira `u`), e toda a nomenclatura do HGVS — c., g., p., m., n., r. —
+  atravessa inteira.
+
+  **🧨 ELE NÃO DERRUBAVA NADA, E É ISSO QUE O TORNA RUIM:** dentro da tolerância de `MAX_NUMEROS_FORA`
+  o artigo passa e ninguém vê; acima dela, um artigo correto é recusado e volta à fila todo dia. Nos
+  dois casos o sinal que existe para apontar número inventado aponta para o lugar errado.
+  `scripts/test-coordenada-genetica.js` (novo) guarda os dois lados: a coordenada sobrevive e o número
+  que não está na fonte continua sendo acusado.
 - **🖥️ ESTUDAR FLASHCARDS EM TELA CHEIA, E O MAPA MENTAL SEM "SALVAR" (2026-12-06, v582).** Dois
   pedidos numa frase só: *"esse botão de estudar dos mapas mentais, acho que pode ficar igual,
   semelhante ao dos mapas mentais, que abre em tela cheia. (...) não precisa esse botão salvar, porque
