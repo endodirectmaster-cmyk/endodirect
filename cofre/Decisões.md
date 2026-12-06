@@ -8,6 +8,21 @@ atualizado: 2026-12-06
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **♻️ AS TRÊS PÁGINAS SEM O CORTE CLÍNICO FORAM REFEITAS (2026-12-06).** Com o conserto da v582 no ar,
+  os resumos voltaram íntegros e as três páginas de 06/12 foram regravadas: o eixo grelina-LEAP2 na
+  bariátrica, o seguimento de 30 meses do ALERTT1 e o Imperial Satiety Protocol. Entraram os cortes que
+  tinham sido apagados — %EWL < 66%, meta de IMC < 27 kg/m², relação cintura-estatura < 0,53, tempo
+  < 3,0 mmol/L, os limiares de alarme de 3,3 / 3,9 / 4,4 mmol/L e os valores de p. A conferência do
+  backup mostrou preto no branco que a versão anterior do ALERTT1 não tinha nenhum desses sinais.
+
+  **🧨 E ISSO SÓ FOI POSSÍVEL PORQUE A FERRAMENTA GANHOU UMA SAÍDA.** `gravar.sql` nunca sobrescreve
+  página pronta — guarda certa, que protege o que o professor já revisou. Sem alternativa, a única
+  forma de corrigir seria editar o SQL à mão, que a skill proíbe (é onde se perde o backup e a
+  conferência por md5). Agora `artigo.js validar <pasta> --refazer` gera o SQL sem a guarda de status,
+  mantendo transação, backup e conferência, e o cabeçalho do arquivo diz que a guarda está desligada.
+  Vale só quando a FONTE melhorou: texto que chegou cortado, licença liberada. Refazer por gosto apaga
+  página revisada.
+
 - **📰 A NEWSLETTER DO DIA SE PERDEU POR UM SOLUÇO DE SEGUNDOS (2026-12-06, v583).** Dois e-mails de
   alerta às 07:31 e 07:32: *"O radar atualizou o mural, mas o envio da newsletter do dia falhou. Erro:
   estado global: leitura falhou (HTTP 520)"*.
