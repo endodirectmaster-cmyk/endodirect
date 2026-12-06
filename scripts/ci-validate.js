@@ -2980,5 +2980,28 @@ try {
   fail('regressão da hierarquia de títulos (mdToHtml, htmlToMd e o CSS do corpo da diretriz) falhou:\n' + out);
 }
 
+// ESTUDAR FLASHCARDS EM TELA CHEIA (06/12/2026). Pedido do professor: "esse botão de estudar dos
+// mapas mentais, acho que pode ficar igual, semelhante ao dos mapas mentais, que abre em tela
+// cheia". O #fc-study vai para o <body> e tem de VOLTAR ao sair, abaixo do login e dos avisos.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-flashcards-tela-cheia.js')], { stdio: 'pipe' });
+  ok('flashcards: estudar abre em tela cheia, volta ao lugar ao sair e fica abaixo do login e dos avisos');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão do estudo de flashcards em tela cheia falhou:\n' + out);
+}
+
+// MAPA MENTAL SEM BOTÃO "SALVAR" PARA O ALUNO (06/12/2026). Pedido do professor: "não precisa esse
+// botão salvar, porque automaticamente, quando o aluno editar, terminar de editar, automaticamente
+// já pode salvar". 🧨 O mesmo saveMM PUBLICA para todos no painel do professor: o botão fica lá, e
+// o automático não roda lá.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-mapa-mental-salva-sozinho.js')], { stdio: 'pipe' });
+  ok('mapa mental: o aluno não aperta Salvar (guarda ao concluir e ao fechar); o painel do professor segue com o botão');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão do salvamento automático do mapa mental falhou:\n' + out);
+}
+
 if (errors) { console.error(`\n${errors} verificação(ões) falharam.`); process.exit(1); }
 console.log('\nTodas as verificações passaram.');

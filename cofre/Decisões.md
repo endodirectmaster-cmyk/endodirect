@@ -1,6 +1,6 @@
 ---
 tags: [cofre, decisoes]
-atualizado: 2026-12-05
+atualizado: 2026-12-06
 ---
 
 # Decisões
@@ -8,6 +8,46 @@ atualizado: 2026-12-05
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🖥️ ESTUDAR FLASHCARDS EM TELA CHEIA, E O MAPA MENTAL SEM "SALVAR" (2026-12-06, v582).** Dois
+  pedidos numa frase só: *"esse botão de estudar dos mapas mentais, acho que pode ficar igual,
+  semelhante ao dos mapas mentais, que abre em tela cheia. (...) não precisa esse botão salvar, porque
+  automaticamente, quando o aluno editar, terminar de editar, automaticamente já pode salvar"*.
+
+  **Tela cheia do estudo.** O `#fc-study` passou a fazer o que o `#mm-live` já fazia: vai para o
+  `<body>`, cobre a tela (`position:fixed; inset:0`, z-index 850 — abaixo da janela de sessão, do login
+  e dos avisos), e volta ao lugar ao sair. O botão "Sair" vira "← Voltar" enquanto está aberto.
+
+  **🧨 QUARTA ARMADILHA DE CASCATA DO MESMO DIA, e a mais simples de todas:** o cartão tinha
+  `style="max-width:440px"` **no atributo do HTML**. Estilo em atributo vence qualquer regra da folha,
+  então a largura da tela cheia não valia nada — num monitor de 1440 px o cartão ficava com 440 px no
+  meio do vazio, e o CSS parecia certo. As medidas do cartão saíram do HTML e viraram regras
+  (`.fc-study-in`, `#study-front`, `#study-back`, `.study-dica`); na tela cheia ele vai a 760 px, com
+  texto maior. A lição vale para as outras três: **dentro de um bloco que muda de modo, a medida não
+  pode morar no atributo `style`.**
+
+  **🧨 E UM DEFEITO ANTIGO APARECEU NO CAMINHO:** `endStudy()` nunca devolvia a fileira de filtros
+  (`#fc-filter-row`), escondida ao começar o estudo. Depois do primeiro estudo o aluno perdia o filtro
+  por subespecialidade **para sempre**, sem mensagem nenhuma. Corrigido junto.
+
+  **Mapa mental sem "Salvar".** Terminar a edição ("✓ Concluir"), ou fechar o mapa com a edição aberta,
+  guarda sozinho. Quem abriu e não mexeu não gera cópia (retrato do mapa na entrada da edição); mapa novo
+  feito à mão é sempre guardado, mesmo sem uma letra digitada — senão fechar perderia o mapa inteiro.
+
+  **🧨 O MESMO BOTÃO FAZ TRÊS COISAS, e só uma é "salvar meu mapa".** No painel, `saveMM()` **publica
+  para todos os alunos** (`mmAdminEdit` → `sharedMM`) ou grava no capítulo (`mmCapAdmin` → `d.mapa`).
+  Tirar o botão de lá apagaria o "publicar"; dispará-lo sozinho publicaria rascunho para a plataforma
+  inteira. O botão some **só** no caminho do aluno.
+
+  **🧨 E A ORDEM ENGANA:** quem abre o mapa no painel liga `mmAdminEdit`/`mmCapAdmin` **depois** de
+  `mmAbreNoPainel` retornar — e é lá dentro que o botão é redesenhado. Perguntar por aqueles dois
+  naquele instante responde "é aluno", e o Salvar do professor sumiria logo na abertura. Daí
+  `mmNoPainel`, ligado dentro de `mmAbreNoPainel`, antes do redesenho.
+
+  Guardas novas: `scripts/test-flashcards-tela-cheia.js` e `scripts/test-mapa-mental-salva-sozinho.js`
+  (este roda as funções de verdade, recortadas do `index.html`, com dublês: confere que o aluno que não
+  mexeu não gera cópia, que o professor nunca dispara o automático e que o mapa novo é sempre guardado).
+  Conferido no navegador: abrir e fechar sem mexer não cria cópia; mexer e concluir guarda uma vez;
+  concluir de novo sem mudança não duplica; fechar com a edição aberta guarda.
 - **🃏 935 NO DASHBOARD CONTRA "MAIS DE 2.000" NA LANDING (2026-12-06, v581).** Ele viu a contradição
   que estava no ar havia meses: *"existe uma informação divergente aqui, fala que tem 935 flashcards,
   mas além de page fala mais de 2.000"*.
@@ -34,10 +74,13 @@ Log de decisões de produto e técnicas (mais recentes no topo).
   `index.html`, com um acervo de brinquedo: se alguém "simplificar" a conta de volta para só o baralho,
   o número cai pela metade sem quebrar nada na tela.
 
-  **Ficou pendente, por falta de permissão:** `supabase/flashcards-no-acervo-totais.sql` acrescenta a
-  chave `flashcards` em `endodirect_acervo_totais()`. Hoje a conta é feita no aparelho, com os capítulos
-  que ele carregou; com a migração o número viria pronto do servidor, igual para todo mundo. A política
-  de permissões da sessão recusou aplicar a migração — o arquivo está no repositório, pronto.
+  **A migração foi aplicada no mesmo dia** (`supabase/flashcards-no-acervo-totais.sql`), depois de o
+  professor dar a permissão que a política da sessão havia recusado: `endodirect_acervo_totais()` agora
+  devolve a chave `flashcards`, somando o baralho e os capítulos. O número vem pronto do servidor, igual
+  para todo mundo; a conta local fica de reserva enquanto a carga não termina. Conferido depois de
+  aplicar: flashcards 3.074 e **nenhum outro número mudou** (4.006 questões, 120 resumos, 74 diretrizes,
+  43 artigos, 82 mapas, 213 podcasts, 2.102 no mural, 14 subespecialidades com temas), com a mesma lista
+  de permissões de execução de antes (`postgres` e `service_role`; nem `anon` nem `authenticated`).
 
 - **🔑 LOGIN QUE O NAVEGADOR PREENCHE SOZINHO (2026-12-06, v581).** *"Dá para deixar apenas no meu
   computador login e a senha pré-salvo desse perfil de estudante do aluno Pro, para não ter que ficar
