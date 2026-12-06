@@ -33,7 +33,7 @@ ok('meta description existe, entre 120 e 160 caracteres', desc.length >= 120 && 
 const hero = (html.match(/<section class="lp-hero">[\s\S]*?<\/section>/) || [''])[0];
 const naLanding = (n, palavra) => new RegExp('(' + n + ' mil|' + n + '\\.000)[^<]{0,40}' + palavra, 'i').test(hero)
   || (new RegExp('>' + n + '\\.000\\+?<').test(hero) && new RegExp('>[^<]*' + palavra, 'i').test(hero));
-ok('números da description são os da landing', naLanding(3, 'quest') && naLanding(2, 'flashcard') && /3 mil questões/.test(desc) && /2 mil flashcards/.test(desc));
+ok('números da description são os da landing', naLanding(3, 'quest') && naLanding(3, 'flashcard') && /3 mil questões/.test(desc) && /3 mil flashcards/.test(desc));
 ok('canonical na raiz do domínio com www', /<link rel="canonical" href="https:\/\/www\.endodirect\.com\.br\/">/.test(head));
 ['og:type', 'og:site_name', 'og:locale', 'og:url', 'og:title', 'og:description', 'og:image'].forEach((p) => {
   ok('Open Graph: ' + p, new RegExp('<meta property="' + p + '" content="[^"]+">').test(head));

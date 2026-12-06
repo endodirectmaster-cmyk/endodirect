@@ -86,7 +86,13 @@ RETIRADOS.forEach((r) => {
 //   · 21/10/2026: 3.015 questões (`endodirect_acervo_totais().provas`) e 2.184
 //     flashcards (533 de `fc_shared` + 1.651 nos resumos). O professor pediu
 //     "mais de 3 mil"; vale para as questões, não para os flashcards.
-const TETO = { questoes: 3015, flashcards: 2184 };
+//   · 06/12/2026: 4.006 questões e 3.074 flashcards (935 de `fc_shared` + 2.139
+//     dentro dos capítulos). O anúncio dos flashcards subiu de 2 mil para 3 mil
+//     no mesmo dia, porque o Dashboard mostrava 935 e a landing prometia 2.000:
+//     os dois contavam lugares diferentes, e quem estava atrasado era o anúncio.
+//     🧨 A margem dos flashcards é de 74 cards: apagar um lote de capítulo derruba
+//     a promessa. Ao mexer em flashcards em bloco, reconte antes de publicar.
+const TETO = { questoes: 4006, flashcards: 3074 };
 [['questoes', /Mais de ([\d.]+) (?:mil )?quest[õo]es/gi, 'questões'], ['flashcards', /Mais de ([\d.]+) (?:mil )?flashcards/gi, 'flashcards']].forEach(([chave, re, nome]) => {
   const achados = [...LP.matchAll(re)];
   ok(achados.length > 0, 'a landing deixou de anunciar o tamanho do acervo de ' + nome);

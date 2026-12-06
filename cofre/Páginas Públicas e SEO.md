@@ -84,7 +84,11 @@ A **home nunca tinha sido tratada.**
   que serve a home inteira com 200.
 - Open Graph e Twitter card, por ora com o ícone de 512 px como imagem.
 - JSON-LD `Organization` + `WebSite`.
-- Favicon quadrado (`/icons/icon-192.png`). O antigo tinha 951×1064, e o Google só mostra ícone 1:1.
+- Favicon 1:1. O antigo tinha 951×1064, e o Google só mostra ícone 1:1.
+  Desde 06/12/2026 (v580) a **aba** usa `/icons/favicon-192.png`, com cantos arredondados e a marca
+  10% maior. 🧨 São dois arquivos de propósito: o `/icons/icon-192.png` é o do manifest e o das
+  notificações, e tem de seguir quadrado e cheio, porque Android e iOS aplicam a própria máscara.
+  E transparente não serve: o "E" da marca é branco e sumiria na aba clara do Chrome.
 - `descricao()` apagava qualquer `>`: a description da PBMAH dizia "nódulos bilaterais 1 cm" onde o
   texto é "> 1 cm". Agora só sai o `>` de citação no início da linha.
 - Sitemap só com `<loc>`: o Google ignora `changefreq` e `priority`, e `lastmod` exigiria uma data
