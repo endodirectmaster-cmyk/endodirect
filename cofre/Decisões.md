@@ -8,6 +8,11 @@ atualizado: 2026-12-07
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **⏰ CHECAGEM DO SENTRY: 2 VEZES AO DIA (2026-12-07).** Professor: *"Reduz essa checagem do Sentry para 2
+  vezes ao dia apenas."* A tarefa agendada `trig_01BxmVUuffV55SbFzJD7PmgE` passou de `27 */3 * * *` para
+  `CRON_TZ=America/Sao_Paulo 48 7,19 * * *` (07h48 e 19h48 de Brasília). Junto, a janela de busca do prompt
+  passou de `-200m` para `-12h`: com 2 corridas por dia, 200 minutos deixariam o erro da madrugada escapar.
+  O silêncio quando não há nada continua valendo.
 - **🌟 MURAL: REGRAS FINAIS DOS 3 MODELOS DE CARD (2026-12-07, v591).**
   Texto do professor com a imagem "Mural_3_modelos_de_card", que *"substituem todas as instruções anteriores
   sobre o mural"*. O que ficou valendo:
