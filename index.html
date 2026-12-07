@@ -25976,7 +25976,7 @@ function submitFeedback(){
 // e cai na caixa de Suporte do painel com a tag "Depoimento", de onde o professor copia.
 var DEPO_ADIA_DIAS=3;      // "agora não" = três dias de silêncio
 var DEPO_MAX=3;            // no máximo 3 convites por pessoa
-var DEPO_ATRASO_MS=25000;  // não cair em cima do splash/hydrate
+var DEPO_ATRASO_MS=8000;   // na entrada (professor, 07/12: "na janela inicial assim que eles entram"); o gatilho já é a chegada do payload, então o splash e o hydrate passaram
 var DEPO_MIN=25;           // depoimento de uma palavra não serve
 var depoSending=false,depoAuto=false,depoPedido=false;
 function depoEstado(){var s=lsGet('depo_ask');return (s&&typeof s==='object')?s:{n:0,ate:''};}
