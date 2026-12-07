@@ -63,15 +63,27 @@ ok('título clampa em 3 linhas sem reservar as 3', /\.mv3-card h3\{height:auto;m
 ok('com um card aberto na grade, o recolhido volta à altura do conteúdo',
   /\.mv-grade:has\(>\.mv-card\.mv-aberto\) \.mv-card\.mv-fechado\{align-self:start\}/.test(html));
 ok('card recolhido do v3 estica na linha', /\.mv-card\.mv-fechado:not\(\.mv3-card\)\{align-self:start\}/.test(html));
-ok('a caixa do conteúdo cresce e não sobra buraco', /\.mv-card\.mv-fechado \.mv3-vis>:is\(\.mv-esc,\.mv-gr,\.mv-tb,\.mv-lev,\.mv-mini,\.mv2-res\)\{flex:1 1 auto\}/.test(html));
-ok('conclusão até 3 linhas no recolhido', /\.mv-card\.mv-fechado \.mv3-conc-tx\{display:-webkit-box;-webkit-line-clamp:3/.test(html)
-  && /<span class="mv3-conc-tx">/.test(html));
+// 07/12/2026 (v2 do professor): os blocos NÃO crescem mais — espaço fixo de 10px entre eles e a sobra toda
+// antes da conclusão. Antes o bloco esticava e descolava o rótulo da sua lista (o buraco do card de revisão).
+ok('blocos com espaço fixo; a sobra fica antes da conclusão',
+  /\.mv-card\.mv-fechado \.mv3-vis>\*\{flex:0 0 auto\}/.test(html)
+  && /\.mv3-vis\{flex:0 0 auto;min-height:0;display:flex;flex-direction:column;gap:10px\}/.test(html)
+  && /\.mv-corpo>\.mv3\{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;gap:10px\}/.test(html)
+  && /\.mv-card\.mv-fechado \.mv3>\.mv3-conc\{margin-top:auto\}/.test(html));
+// 07/12/2026 (2ª leva): a conclusão é escrita curta e NÃO leva reticências — o teto de 3 linhas vira limite de
+// altura, sem -webkit-line-clamp (que acrescenta o "…").
+ok('conclusão inteira, sem corte e sem reticências',
+  /\.mv-card\.mv-fechado \.mv3-conc-tx\{display:block\}/.test(html)
+  && !/mv3-conc-tx\{[^}]*line-clamp/.test(html) && /<span class="mv3-conc-tx">/.test(html))
 
 // ── 3. TAMANHOS DE LETRA ────────────────────────────────────────────────────
 ok('título do card 17px', /\.mv-card h3\{margin:0;font-size:17px/.test(html));
 ok('corpo 13px (conclusão, escada e itens numerados)',
   /\.mv3-conc\{[^}]*font-size:13px/.test(html) && /\.mv-esc-l>span\{font-size:13px/.test(html) && /\.mv-lev li\{[^}]*font-size:13px/.test(html));
-ok('números grandes 24px', /\.mv-gr b\{display:block;font-size:24px/.test(html));
+// 07/12/2026 (2ª leva): "número de 22px em white-space: nowrap", em caixa de 84px, encolhendo se for comprido.
+ok('números grandes 22px, numa linha, em caixa de 84px',
+  /\.mv-gr b\{display:block;font-size:22px[^}]*white-space:nowrap/.test(html)
+  && /\.mv-gr>div\{min-height:84px/.test(html) && /\.mv-gr b\.mv-n10\{font-size:15px\}/.test(html));
 ok('notas 11px (legenda, nota do forest e da tabela, rótulo do número)',
   /\.mv-leg\{margin:0;font-size:11px/.test(html) && /\.mv-for-n\{font-size:11px/.test(html)
   && /\.mv-tb-n\{[^}]*font-size:11px/.test(html) && /\.mv-gr span\{display:block;font-size:11px/.test(html));
@@ -82,18 +94,24 @@ ok('🧨 o seletor da etiqueta é .mv-esc-t (filho certo): com .mv-esc-l>em o ve
 ok('título do degrau 13px e peso 700', /\.mv-esc-t>b\{font-size:13px;font-weight:700/.test(html));
 
 // ── 4. PRIMEIRO AUTOR NA LINHA DA REVISTA ───────────────────────────────────
-ok('autor entra antes da revista', /<div class="mv-meta"><span>'\+\(v3&&muralAutorTx\(c\)\?esc\(muralAutorTx\(c\)\)\+' · ':''\)/.test(html));
+// 07/12/2026 (2ª leva): "Primeiro autor em negrito (sobrenome + iniciais, 'et al.') + revista abreviada + data,
+// numa linha só."
+ok('cabeçalho: autor em negrito, revista abreviada e data numa linha só',
+  /<div class="mv-meta mv-meta1">'\+\(muralAutorTx\(c\)\?'<b>'\+esc\(muralAutorTx\(c\)\)\+'<\/b> · ':''\)\+esc\(muralRevistaTx\(a,c\)\)/.test(html)
+  && /\.mv3-card \.mv-meta1\{display:block;white-space:nowrap/.test(html));
 ok('"et al" ganha o ponto final', rodar('muralAutorTx({autor:"Wang Y, et al"})') === 'Wang Y, et al.');
 ok('autor de um só não vira "et al."', rodar('muralAutorTx({autor:"Wang Y"})') === 'Wang Y');
 ok('sem autor, nada aparece', rodar('muralAutorTx({})') === '' && rodar('muralAutorTx(null)') === '');
 
 // ── 5. VOCABULÁRIO E TIPO NOVOS ─────────────────────────────────────────────
-ok('tipo "Estudo qualitativo" existe, com humanos e nível 2',
-  /qualitativo:\{nome:'Estudo qualitativo',cls:'mvt-azu',nivel:2,humanos:true\}/.test(html));
+// 07/12/2026 (2ª leva): o qualitativo saiu do critério de inclusão do mural (`fora:true`), mas o tipo continua
+// no código para o acervo antigo continuar legível enquanto é arquivado.
+ok('tipo "Estudo qualitativo" existe, fora do critério de inclusão',
+  /qualitativo:\{nome:'Estudo qualitativo',cls:'mvt-azu',f:'rev',nivel:2,humanos:true,fora:true\}/.test(html));
 ok('entrevista e grupo focal caem em qualitativo',
   /if\(\/qualitativ\|entrevista\|semiestruturad\|grupo focal\|focus group\|analise tematica\|fenomenolog\|grounded theory\|teoria fundamentada\/\.test\(p\)\)return'qualitativo';/.test(html));
-ok('no qualitativo o bloco numerado vira "Temas encontrados"',
-  rodar('(function(){var t=muralTipoEstudo;muralTipoEstudo=function(){return "qualitativo";};var r=muralLevarRot(null,null);muralTipoEstudo=t;return r;})()') === 'Temas encontrados');
+// 07/12/2026 (2ª leva): "Pontos principais" no lugar de "O que levar para a prática", em todo tipo de estudo.
+ok('o bloco numerado se chama "Pontos principais"', rodar('muralLevarRot(null,null)') === 'Pontos principais');
 
 // ── 6. "MAIS RELEVANTES": ESTUDO CLÍNICO ANTES DE REVISÃO E DE BANCADA ──────
 ok('peso por tipo de estudo na ordenação',

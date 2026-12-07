@@ -221,7 +221,8 @@ const news = require(path.join(RAIZ, 'lib', 'news.js'));
   // ---- 2 + 1c. journalrss no artigo.js ------------------------------------------------------------------------------
   {
     const d = tmp('mural');
-    const it = (sigla, link, titulo, extra) => Object.assign({ source_id: 'journalrss:' + sigla + ':' + link, titulo, titulo_pt: titulo, fonte: sigla, publicationDate: '20/11/2026', tipo: 'Estudo Original', studyType: 'Coorte', link, pmid: null }, extra || {});
+    // fixtures dentro do critério de inclusão de 07/12/2026 (antes 'Coorte', hoje oculto pelo critério)
+    const it = (sigla, link, titulo, extra) => Object.assign({ source_id: 'journalrss:' + sigla + ':' + link, titulo, titulo_pt: titulo, fonte: sigla, publicationDate: '20/11/2026', tipo: 'Ensaio clínico', studyType: 'ECR', link, pmid: null }, extra || {});
     const dom = it('DOM', 'https://dom-pubs.onlinelibrary.wiley.com/doi/10.1111/dom.71543?af=R', 'Association Between Orforglipron and Blood Pressure');
     const cell = it('CellMetabolism', 'https://www.cell.com/cell-metabolism/fulltext/S1550-4131(26)00385-2?rss=yes', 'On the interpretation of weight loss');
     const metab = it('Metabolism', 'https://www.sciencedirect.com/science/article/pii/S0026049526003379?dgcid=rss_sd_all', 'Brain serotonin circuit reverses decline');
@@ -297,6 +298,28 @@ const news = require(path.join(RAIZ, 'lib', 'news.js'));
     [['pessoas diabéticas', true], ['os obesos', true], ['Pacientes diabéticos', true], ['em obesas', true], ['adultos obesos.', true],
       ['doença renal crônica não diabética', false], ['retinopatia diabética', false], ['cetoacidose diabética', false], ['não obesos', false], ['os obesogênicos', false]]
       .forEach(([t, esp]) => ok('temVetada("' + t + '") = ' + esp, M.temVetada(t) === esp));
+  }
+
+  // ---- CRITÉRIO DE INCLUSÃO (professor, 07/12/2026) -----------------------------------------------------------------
+  // "O mural é para artigos com aplicação clínica": ensaio randomizado, metanálise, revisão clínica, diretriz e
+  // consenso entram; pré-clínico, observacional (coorte, caso-controle, transversal, qualitativo) e fase 1 não.
+  {
+    const P = require(path.join(PASTA, 'ponte.js'));
+    const fc = (titulo, studyType) => P.foraDoCriterio({ titulo, studyType });
+    [['Effects of semaglutide: a randomized trial', 'Ensaio clínico randomizado', ''],
+     ['Meta-analysis of observational studies on vitamin D', 'Metanálise de estudos observacionais', ''],
+     ['Management of hypothyroidism: a clinical review', 'Revisão narrativa', ''],
+     ['2026 ESC guideline on diabetes', 'Diretriz', ''],
+     ['Gut microbiota in mice fed a high-fat diet', 'Estudo experimental com modelos animais', 'pré-clínico'],
+     ['Zebrafish models of osteogenesis imperfecta', '', 'pré-clínico'],
+     ['Association of X with Y: a prospective cohort study', 'Estudo de coorte', 'observacional'],
+     ['Experiences of diabetes burnout: a qualitative descriptive study', 'Estudo qualitativo', 'observacional'],
+     ['Phase 1 study of a novel GLP-1 agonist', 'Estudo de fase 1', 'fase 1']]
+      .forEach(([t, st, esp]) => ok('critério: "' + t.slice(0, 44) + '" → ' + (esp || 'entra'), fc(t, st) === esp, fc(t, st)));
+    // 🧨 A metanálise DE OBSERVACIONAIS entra: a regra de inclusão é conferida antes da de exclusão.
+    ok('🧨 metanálise de coortes entra, apesar da palavra "cohort"', P.foraDoCriterio({ titulo: 'Meta-analysis of cohort studies of statins', studyType: 'Metanálise' }) === '');
+    ok('as três categorias novas estão na lista de ocultos', ['pré-clínico', 'observacional', 'fase 1', 'ciência básica'].every((c) => P.CATEGORIAS_OCULTAS.indexOf(c) >= 0));
+    ok('tipoOculto aplica o critério', (P.tipoOculto({ titulo: 'A prospective cohort study of fractures' }) || {}).categoria === 'observacional');
   }
 
   // ---- SKILL.md -----------------------------------------------------------------------------------------------------

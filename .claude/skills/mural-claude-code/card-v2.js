@@ -32,7 +32,7 @@ for (const it of (entrada && entrada.itens) || []) {
   if (!v2.ok) { ruins.push([id, 'card incompleto (faltou título, objetivo, desfecho, resultado com gráfico/números ou prática)']); continue; }
   delete v2.ok;
   const textos = m.textosDe(v2);
-  const vet = textos.find((t) => m.temVetada(t));
+  const vet = textos.find((t) => m.temVetadaCard(t));
   if (vet) { ruins.push([id, 'palavra vetada em: ' + vet.slice(0, 80)]); continue; }
   const vistos = new Set();
   textos.forEach((s) => m.numerosDe(String(s).replace(/\bIC\s?9[05]\s?%/gi, 'IC')).forEach((tok) => {

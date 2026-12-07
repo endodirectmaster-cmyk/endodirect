@@ -8,6 +8,28 @@ atualizado: 2026-12-07
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🌟 MURAL: REGRAS FINAIS DOS 3 MODELOS DE CARD (2026-12-07, v591).**
+  Texto do professor com a imagem "Mural_3_modelos_de_card", que *"substituem todas as instruções anteriores
+  sobre o mural"*. O que ficou valendo:
+  - **Etiqueta = nome do filtro**, sempre (Ensaio clínico · Metanálise · Artigo de revisão · Diretriz · Consenso ·
+    Discussão clínica · Comunicado · Breaking News). O subtipo (revisão narrativa, metanálise de ECR, fase 3) só
+    no rodapé. **Metanálise só com cálculo que combina estudos**; revisão sistemática sem metanálise é
+    "Artigo de revisão" (`muralTipoEstudo` vê "sem metanálise"/"síntese narrativa"/"qualitativa" ANTES de /metanal/).
+  - **Bolinhas:** revisão narrativa 2, sistemática 3, ECR 4, extensão aberta 3, metanálise de ECR 4 — 5 só com
+    certeza alta, 2 com certeza baixa; diretriz e consenso sem bolinhas. Rodapé escreve "Evidência"/"Certeza".
+  - **Etiqueta EXTENSÃO** (azul, `resultado_tipo:"extensao"`) quando o dado é seguimento aberto antes × depois.
+  - **Metanálise com tabela ou forest não leva caixas de número** (`if(gr&&!fo&&!tb)`), e **p-valor só no card
+    completo** (`muralSemP`). **Artigo de revisão não leva chips** de desenho, escopo, bases nem busca — no card,
+    na página e no prompt.
+  - **Card de 1 coluna em todos os modelos** (`larga=false`): a tabela do card recolhido é curta, o detalhe fica
+    no card completo. Caixa de número sem rótulo solto; sem hifenização; área com nome curto (`MV_AREA_CURTA`).
+  - **Jargão de IA** da lista do professor + "o que muda na prática", "tradução clínica", "artigos comentados"
+    barra o CARD (`temVetadaCard`). A PÁGINA segue com a régua antiga (`temVetada`): "pede", "separa" e
+    "reconhecer" aparecem em qualquer parágrafo de discussão e barrariam o artigo inteiro.
+  - **Escopo da rodada (mensagem das 14h):** refazer conteúdo só dos artigos dos últimos 2 dias; os antigos
+    ganham o layout novo pelos componentes. Arquivar pelo critério também só nos 2 dias — para os antigos,
+    listar quantos seriam no Doc SYNC e esperar o "pode". Hoje: 843 itens antigos fora do critério (20 com
+    card) ficaram listados, sem arquivar.
 - **🌟 CARDS DO MURAL: ALTURA PAREADA, VEREDITO EM PÍLULA, AUTOR E LEGENDA DE UMA LINHA (2026-12-07, v590).**
   Professor, revendo os prints do dia: *"Texto dos cards alinhado à esquerda"*, *"Veredito da escada de evidência:
   etiqueta pequena… alinhada à direita do título da linha"*, *"ALTURA HOMOGÊNEA dos cards na mesma linha da grade"*,

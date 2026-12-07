@@ -86,7 +86,8 @@ const semDelete = (sql) => !/\bdelete\b/i.test(sql);
       { id: 'society:SBD:https://diabetes.org.br/x/', tituloPt: 'Outubro Rosa', resumo: 'A SBD discute alimentação e risco de câncer de mama.' },
       { id: 'pubmed:222', semAbstract: true, tituloPt: 'Errata', tipo: '', subespecialidade: '', tipoMural: '', resumo: '', porque: '', cautela: '' },
       { id: 'pubmed:444', semAbstract: true, tituloPt: '', tipo: '', subespecialidade: '', tipoMural: '', resumo: '', porque: '', cautela: '' },
-      { id: 'pubmed:333', semAbstract: false, tituloPt: 'Retirada da insulina', tipo: 'Coorte', subespecialidade: 'Diabetes', tipoMural: 'Estudo Original', resumo: 'O desmame da insulina foi avaliado.', porque: 'x', cautela: 'y' }
+      // Ensaio clínico desde 07/12/2026: com 'Coorte' o item sai antes pelo critério de inclusão e nunca chegava à palavra vetada.
+      { id: 'pubmed:333', semAbstract: false, tituloPt: 'Retirada da insulina', tipo: 'Ensaio clínico randomizado', subespecialidade: 'Diabetes', tipoMural: 'Ensaio clínico', resumo: 'O desmame da insulina foi avaliado.', porque: 'x', cautela: 'y' }
     ] };
     grava(path.join(d, 'itens.json'), itens);
     grava(path.join(d, 'respostas.json'), respostas);
