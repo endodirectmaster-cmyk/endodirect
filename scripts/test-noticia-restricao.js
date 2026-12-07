@@ -21,7 +21,10 @@ let bad = 0;
 const ok = (c, n) => { if (!c) { bad++; console.log('  ✗ ' + n); } };
 
 // ── 1. A categoria existe e é aceita ────────────────────────────────────────
-ok(/\['aprovacao', 'lancamento', 'restricao', 'fora'\]/.test(nt), 'a ferramenta aceita a categoria "restricao"');
+// 07/12/2026: entrou 'resultado' (ensaio de fase 3 divulgado pela empresa, ainda sem artigo) — ver o TRIUMPH-5.
+ok(/\['aprovacao', 'lancamento', 'restricao', 'resultado', 'fora'\]/.test(nt), 'a ferramenta aceita "restricao" e "resultado"');
+ok(/categoria === 'resultado' && news\.fonteOficial\(c\) !== 'empresa'/.test(nt), 'resultado de ensaio só entra do site oficial da empresa');
+ok(/Resultado de ensaio clínico divulgado pela empresa/.test(nt), 'o Comunicado de resultado diz que o dado é da empresa e sem artigo');
 ok(/categoria === 'lancamento' \|\| categoria === 'restricao'/.test(nt), 'restrição vira Comunicado, como o lançamento');
 ok(/🏷️ Tipo: Restrição ou alerta de medicamento/.test(nt), 'o card traz o tipo "Restrição ou alerta de medicamento"');
 
