@@ -201,7 +201,7 @@ ok('🧨 abrir o episódio filtra a área dele, vai à página certa, abre a aba
     /var abre=!a\.grupo&&\(a\.tipo==='video'\|\|a\.tipo==='emc'\|\|a\.tipo==='depoimento'\|\|!!a\.link\)/.test(rda)
     && /a\.tipo==='depoimento'\?'Escrever →':'Ver →'/.test(rda));
   ok('🧨 o botão abre a janela do depoimento', /if\(a\.tipo==='depoimento'\)\{depoAbrir\(false\);return;\}/.test(abrir));
-  ok('tipo "depoimento" com ícone 🌟 no mural', /depoimento:\{ico:'🌟',nome:'Convite do Dr\. Rodolpho'\}/.test(decl));
+  ok('tipo "depoimento" com ícone 🌟 no mural', /depoimento:\{ico:'🌟',nome:'Convite da equipe Endodirect'\}/.test(decl));
 }
 // A janela: campos, autorização obrigatória e o caminho do envio.
 {

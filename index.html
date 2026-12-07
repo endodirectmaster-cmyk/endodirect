@@ -4677,7 +4677,7 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
     <div id="depo-success" style="display:none;padding:2rem 1.3rem;text-align:center">
       <div style="font-size:2.2rem;margin-bottom:.6rem">🌟</div>
       <div style="font-size:.95rem;font-weight:700;margin-bottom:.4rem">Depoimento enviado. Obrigado!</div>
-      <div style="font-size:.82rem;color:var(--t2);margin-bottom:.9rem">O Dr. Rodolpho vai ler antes de publicar.</div>
+      <div style="font-size:.82rem;color:var(--t2);margin-bottom:.9rem">A equipe vai ler antes de publicar.</div>
       <button class="btn btn-primary btn-sm" id="depo-ok">Fechar</button>
     </div>
   </div>
@@ -16039,7 +16039,7 @@ var AVISO_TIPOS={
   aviso:{ico:'📢',nome:'Aviso'},edital:{ico:'📄',nome:'Edital'},prova:{ico:'📝',nome:'Prova'},
   video:{ico:'🎬',nome:'Videoaula nova'},emc:{ico:'🎓',nome:'Aula nova · Educação Médica Continuada'},
   congresso:{ico:'📅',nome:'Congresso'},podcast:{ico:'🎧',nome:'Podcast novo'},
-  depoimento:{ico:'🌟',nome:'Convite do Dr. Rodolpho'}
+  depoimento:{ico:'🌟',nome:'Convite da equipe Endodirect'}
 };
 // AVISO PARA ALGUNS ALUNOS (06/12/2026). `uids` é a lista das contas que recebem o aviso;
 // sem ela o aviso é de todos, como sempre foi. O corte de verdade é no servidor
@@ -26004,7 +26004,7 @@ function depoAbrir(auto){
   document.getElementById('depo-success').style.display='none';
   var intro=document.getElementById('depo-intro');
   if(intro)intro.textContent=String(c.convite||'').trim()
-    ||'O Dr. Rodolpho está montando a página inicial do Endodirect e quer mostrar ali o que os alunos acham da plataforma. Se você autorizar, o seu comentário entra lá com o seu nome.';
+    ||'A equipe do Endodirect está montando a página inicial do site e quer mostrar ali o que os alunos acham da plataforma. Se você autorizar, o seu comentário entra lá com o seu nome.';
   var tx=document.getElementById('depo-text');if(tx)tx.value='';
   var nm=document.getElementById('depo-nome');if(nm)nm.value=String((currentUser&&currentUser.name)||'').trim();
   var cg=document.getElementById('depo-cargo');if(cg)cg.value='';
