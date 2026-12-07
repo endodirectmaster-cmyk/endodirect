@@ -131,6 +131,10 @@ const CLIENTE = { id: 'cus_1', email: 'aluno@exemplo.com', name: 'Aluno' };
 const GOLD_PEDIDO_A = { id: 'a1', email: 'aluno@exemplo.com', scope: 'plano:gold', status: 'active', tipo: 'avulso', provider: 'pagarme', provider_order_id: 'or_PAGO_A', provider_subscription_id: null };
 const CORTESIA = { id: 'm1', email: 'aluno@exemplo.com', scope: 'curso:endoteem', status: 'active', tipo: 'avulso', provider: 'manual', provider_order_id: null, provider_subscription_id: null };
 const MENSAL = { id: 's1', email: 'aluno@exemplo.com', scope: 'plano:standard', status: 'active', tipo: 'recorrente', provider: 'pagarme', provider_order_id: null, provider_subscription_id: 'sub_1' };
+// 07/12/2026: assinatura mensal com o ciclo pago em dia (o campo que o checkout grava: expires_at = próxima cobrança).
+const DIA = 86400000;
+const MENSAL_ATE = { id: 's2', email: 'aluno@exemplo.com', scope: 'plano:gold', status: 'active', tipo: 'recorrente', provider: 'pagarme', provider_order_id: null, provider_subscription_id: 'sub_2', expires_at: new Date(Date.now() + 28 * DIA).toISOString(), notes: 'gold' };
+const MENSAL_VENCIDA = { id: 's3', email: 'aluno@exemplo.com', scope: 'plano:gold', status: 'active', tipo: 'recorrente', provider: 'pagarme', provider_order_id: null, provider_subscription_id: 'sub_3', expires_at: new Date(Date.now() - 2 * DIA).toISOString(), notes: 'gold' };
 
 function estornoDoPedido(orderId, extra) {
   return Object.assign({
@@ -170,6 +174,27 @@ function estornoDoPedido(orderId, extra) {
   r = await chama({ type: 'subscription.canceled', data: { id: 'sub_1', status: 'canceled', customer: CLIENTE } });
   ok(linha('s1').status === 'canceled', '(5) cancelamento da assinatura cancela o acesso dela (ficou ' + linha('s1').status + ')');
   ok(linha('a1').status === 'active', '(5) o anual pago à parte não cai junto');
+
+  // (5b) 🧨 CANCELAR A ASSINATURA NÃO CORTA O PERÍODO JÁ PAGO (07/12/2026, pedido de cancelamento três dias depois
+  // da cobrança do ciclo). Com data de fim no futuro, a linha fica ativa e expira sozinha; a renovação não acontece
+  // porque quem cobra é o pagar.me. A plataforma promete isso nas perguntas frequentes e no cartão da conta.
+  preparar([MENSAL_ATE, CORTESIA]);
+  r = await chama({ type: 'subscription.canceled', data: { id: 'sub_2', status: 'canceled', customer: CLIENTE } });
+  ok(linha('s2').status === 'active', '(5b) cancelamento da mensal NÃO derruba o período já pago (ficou ' + linha('s2').status + ')');
+  ok(/assinatura cancelada em \d{4}-\d{2}-\d{2}/.test(String(linha('s2').notes || '')), '(5b) a linha fica marcada com o dia do cancelamento (notes ' + linha('s2').notes + ')');
+  ok(/^gold/.test(String(linha('s2').notes || '')), '(5b) a nota do plano continua na frente (lib/founder.js procura :fundador nela)');
+  ok(r.dados.action === 'renovacao_cancelada' && String(r.dados.ate) === String(MENSAL_ATE.expires_at), '(5b) a resposta diz até quando o acesso vale (action ' + r.dados.action + ')');
+
+  // (5c) Evento reenviado pelo pagar.me: a marca não se repete e o acesso segue de pé.
+  r = await chama({ type: 'subscription.canceled', data: { id: 'sub_2', status: 'canceled', customer: CLIENTE } });
+  ok(linha('s2').status === 'active' && (String(linha('s2').notes || '').match(/assinatura cancelada em/g) || []).length === 1,
+    '(5c) evento reenviado não repete a marca nem derruba o acesso (notes ' + linha('s2').notes + ')');
+
+  // (5d) Período já vencido (ou sem data): aí o cancelamento desliga mesmo.
+  preparar([MENSAL_VENCIDA]);
+  r = await chama({ type: 'subscription.canceled', data: { id: 'sub_3', status: 'canceled', customer: CLIENTE } });
+  ok(linha('s3').status === 'canceled', '(5d) com o período já vencido, o cancelamento desliga o acesso (ficou ' + linha('s3').status + ')');
+  ok(r.dados.action === 'revoked', '(5d) a resposta diz revoked (action ' + r.dados.action + ')');
 
   // (6) Tentativa de compra recusada não deixa em atraso o plano já pago.
   preparar([GOLD_PEDIDO_A]);
