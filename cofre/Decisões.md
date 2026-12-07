@@ -8,6 +8,13 @@ atualizado: 2026-12-07
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🧨 RODAPÉ DO CARD NÃO PODE SER `nowrap` (2026-12-07, v593).** Professor, com os prints do painel: *"O nome
+  ver card completo está passando de cada um desses cards."* A régua "rodapé numa linha só" foi desenhada na
+  imagem dele, de card largo; no painel a coluna tem ~316 px e a linha não cabe — com `flex-wrap:nowrap` o
+  botão passava por cima da borda. Agora o rodapé QUEBRA quando não cabe e o botão desce inteiro, à direita.
+  Junto: a nota cinza do recolhido é só a legenda de sigla (1 linha; "Números de…" e "Seguimento…" vão para o
+  card completo) e o título do card novo não clampa mais em 3 linhas, porque na coluna estreita saía com "…".
+  🧨 Toda régua de largura tem de ser conferida na COLUNA DO PAINEL, não só na prévia larga.
 - **✍️ MURAL: LINGUAGEM CLÍNICA NOS CARDS E BLOCOS DE CONDUTA (2026-12-07, v592).**
   Professor, revendo os cards publicados: *"ainda há jargão de IA nos cards [...] Prioridade: linguagem."*
   - **2ª lista de vetados** (soma à de antes): gargalo, "entregar/entrega" como resultado, fator limitante,
