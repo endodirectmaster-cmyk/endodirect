@@ -148,7 +148,7 @@ ok('sem data de publicação, a hora do radar serve de reserva', dp({ at: 1 }) =
     (html.match(/\nvar MV_VERED_ESC=\{[\s\S]*?\n\};/) || [''])[0],
     (html.match(/\nvar MV_HETER=\{[^\n]*\};/) || [''])[0],
     corpo('muralCertezaChip'), corpo('muralEscalaZero'), corpo('muralBarraEstilo'), corpo('muralBarrasZeroHTML'),
-    corpo('muralForestHTML'), corpo('muralTabelaCardHTML'), corpo('muralEscadaHTML'), corpo('muralPraticaNumHTML'),
+    corpo('muralForestHTML'), corpo('muralTbSig'), corpo('muralTabelaCardHTML'), corpo('muralEscadaHTML'), corpo('muralPraticaNumHTML'),
     corpo('muralNaoMostrouHTML'), corpo('muralChipsHTML'), corpo('muralHeterogHTML'), corpo('muralEstudosCitadosHTML'),
     corpo('muralCardV3')
   ].join('\n'), ctxm);

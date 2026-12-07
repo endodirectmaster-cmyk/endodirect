@@ -63,7 +63,13 @@ ok('título clampa em 3 linhas sem reservar as 3', /\.mv3-card h3\{height:auto;m
 ok('com um card aberto na grade, o recolhido volta à altura do conteúdo',
   /\.mv-grade:has\(>\.mv-card\.mv-aberto\) \.mv-card\.mv-fechado\{align-self:start\}/.test(html));
 ok('card recolhido do v3 estica na linha', /\.mv-card\.mv-fechado:not\(\.mv3-card\)\{align-self:start\}/.test(html));
-ok('a caixa do conteúdo cresce e não sobra buraco', /\.mv-card\.mv-fechado \.mv3-vis>:is\(\.mv-esc,\.mv-gr,\.mv-tb,\.mv-lev,\.mv-mini,\.mv2-res\)\{flex:1 1 auto\}/.test(html));
+// 07/12/2026 (v2 do professor): os blocos NÃO crescem mais — espaço fixo de 10px entre eles e a sobra toda
+// antes da conclusão. Antes o bloco esticava e descolava o rótulo da sua lista (o buraco do card de revisão).
+ok('blocos com espaço fixo; a sobra fica antes da conclusão',
+  /\.mv-card\.mv-fechado \.mv3-vis>\*\{flex:0 0 auto\}/.test(html)
+  && /\.mv3-vis\{flex:0 0 auto;min-height:0;display:flex;flex-direction:column;gap:10px\}/.test(html)
+  && /\.mv-corpo>\.mv3\{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;gap:10px\}/.test(html)
+  && /\.mv-card\.mv-fechado \.mv3>\.mv3-conc\{margin-top:auto\}/.test(html));
 // 07/12/2026 (2ª leva): a conclusão é escrita curta e NÃO leva reticências — o teto de 3 linhas vira limite de
 // altura, sem -webkit-line-clamp (que acrescenta o "…").
 ok('conclusão inteira, sem corte e sem reticências',
