@@ -36793,8 +36793,10 @@ function muralGradeHTML(admin){
   // Metanálise · Artigo de revisão · Diretriz · Consenso · Discussão clínica · Comunicado · Breaking News —, na
   // ordem em que ele os escreveu, e só aparece o que existe na lista.
   var tiposSet={};lista.forEach(function(a){tiposSet[muralTipoNome(a)]=1;});
-  var tipoList=MV_TIPO_ORDEM.filter(function(t){return tiposSet[t];})
-    .concat(Object.keys(tiposSet).filter(function(t){return MV_TIPO_ORDEM.indexOf(t)<0;}).sort(function(x,y){return x.localeCompare(y,'pt-BR');}));
+  // 🧨 Só os nomes da lista do professor (mais "Evento", que é aviso dele, não desenho de estudo): nada de
+  // "Revisão sistemática", "Estudo original", "Estudo observacional" nem "Estudo experimental" no filtro
+  // (professor, 07/12/2026, regras finais). O card do acervo antigo continua com a etiqueta que tem.
+  var tipoList=MV_TIPO_ORDEM.concat(['Evento']).filter(function(t){return tiposSet[t];});
   if(e.t&&tipoList.indexOf(e.t)<0){muralMudar(admin,'t','');e.t='';}
   var perOpt=muralPeriodicoOptions(lista,e.p);if(perOpt.current!==e.p){muralMudar(admin,'p',perOpt.current);e.p=perOpt.current;}
   var destaque=muralDestaqueItem(lista);

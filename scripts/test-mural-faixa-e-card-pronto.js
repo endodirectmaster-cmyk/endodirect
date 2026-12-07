@@ -103,7 +103,7 @@ const card = (titulo, grafico) => ({ titulo_card: titulo, objetivo: 'Objetivo do
   conclusao: 'o risco caiu no grupo que recebeu a intervenção',
   resultado: { subtitulo: 'achado', grafico: grafico === null ? undefined : (grafico || { tipo: 'barras', itens: [{ rotulo: 'A', valor: 40, texto: '40%' }, { rotulo: 'B', valor: 20, texto: '20%' }] }), numeros: [{ valor: '40%', rotulo: 'no grupo A' }], fonte: 'Fonte' },
   pratica: [{ icone: 'check', titulo: 'Ação', detalhe: 'curta' }, { icone: 'alerta', titulo: 'Cuidado', detalhe: 'curto' }] });
-const art = (id, dias, extra) => Object.assign({ sourceId: 'pubmed:' + id, pmid: String(id), auto: true, aiSummary: true, tipo: 'Estudo Original', fonte: 'Diabetes', titulo: 'Article ' + id, titulo_pt: 'Artigo ' + id, texto: '📝 Resumo: resumo do artigo ' + id + '.', subespecialidade: 'Diabetes', at: HOJE - dias * D, link: 'https://doi.org/10/' + id }, extra || {});
+const art = (id, dias, extra) => Object.assign({ sourceId: 'pubmed:' + id, pmid: String(id), auto: true, aiSummary: true, tipo: 'Estudo Original', studyType: 'Ensaio clínico randomizado', fonte: 'Diabetes', titulo: 'Article ' + id, titulo_pt: 'Artigo ' + id, texto: '📝 Resumo: resumo do artigo ' + id + '.', subespecialidade: 'Diabetes', at: HOJE - dias * D, link: 'https://doi.org/10/' + id }, extra || {});
 const com = (n, dias, extra) => Object.assign({ sourceId: 'society:SBD:https://diabetes.org.br/c' + n, society: 'SBD', tipo: 'Comunicado', fonte: 'SBD', titulo: 'Comunicado número ' + n + ' da SBD', texto: 'Publicado em: 27/11/2026\nFonte: SBD (Sociedade Brasileira de Diabetes)\n\nTexto do comunicado ' + n + ' sobre enfermagem e diabetes.', at: HOJE - dias * D }, extra || {});
 const bn = { tipo: 'Breaking News', fonte: 'Anvisa (gov.br)', titulo: 'Anvisa aprova semaglutida sintética', texto: 'Anvisa aprova semaglutida sintética. Em 30/11/2026...', at: HOJE - 0.2 * D, link: 'https://www.gov.br/anvisa/x' };
 const BASE = [bn,
@@ -155,10 +155,10 @@ const flush = () => new Promise((r) => setTimeout(r, 0));
   run("muralTipoFilter='Comunicado';"); g = grade(false); naGrade = chaves(g, '.mv-grade [data-mural-abrir]');
   ok('🧨 Tipo = Comunicado: sem faixa e os 5 comunicados na grade (o número do link bate)', !g.querySelector('.mv-coms') && naGrade.filter((k) => /society:SBD/.test(k)).length === 5 && naGrade.length === 5, JSON.stringify(naGrade));
   // Outro tipo: a grade só com ele; a faixa segue (respeita área/periódico/busca, não o tipo).
-  // 07/12/2026: "Estudo original" saiu do filtro; o filtro passou a usar o nome do tipo. Os cards deste teste
-  // dizem "Coorte" no rodapé, então caem em Observacional — o que importa aqui é a mecânica do filtro.
-  run("muralTipoFilter='Observacional';"); g = grade(false);
-  ok('Tipo = Observacional: grade só com artigo, faixa continua', !!g.querySelector('.mv-coms') && chaves(g, '.mv-grade [data-mural-abrir]').every((k) => /pubmed:/.test(k)));
+  // 07/12/2026: "Estudo original" saiu do filtro; o filtro passou a usar o nome do tipo do estudo.
+  // 07/12/2026 (regras finais): o filtro só tem os 8 nomes do professor, então o teste usa "Ensaio clínico".
+  run("muralTipoFilter='Ensaio clínico';"); g = grade(false);
+  ok('Tipo = Ensaio clínico: grade só com artigo, faixa continua', !!g.querySelector('.mv-coms') && chaves(g, '.mv-grade [data-mural-abrir]').every((k) => /pubmed:/.test(k)));
   run("muralTipoFilter='';muralBusca='comunicado número 4';"); g = grade(false);
   ok('busca: a faixa só com o comunicado que casa, e "(1)"', JSON.stringify(chaves(g, '.mv-com')) === JSON.stringify([keyCom(4)]) && /\(1\)/.test(g.querySelector('[data-mv-coms-todos]').textContent));
   run("muralBusca='';muralFilter='Diabetes';"); g = grade(false);
