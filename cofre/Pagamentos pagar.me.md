@@ -1,9 +1,33 @@
 ---
 tags: [cofre, pagamentos, area/pagamentos]
-atualizado: 2026-12-01
+atualizado: 2026-12-07
 ---
 
 # Pagamentos pagar.me
+
+## 🧨 CANCELAR A ASSINATURA NÃO CORTA O PERÍODO JÁ PAGO (2026-12-07, v590)
+
+**Por quê:** uma aluna pediu o cancelamento da mensal três dias depois da cobrança do ciclo. O evento
+`subscription.canceled` estava junto do estorno em `REVOKE_EVENTS` (`api/webhooks/pagarme.js`): o acesso virava
+`canceled` na hora e ela perderia o plano 28 dias antes do fim do período pago — o contrário do que a plataforma
+promete nas perguntas frequentes (*"a assinatura mensal pode ser cancelada a qualquer momento; o acesso vale até o
+fim do período já pago, sem renovação no ciclo seguinte"*) e no cartão da conta.
+
+**Como ficou:** `CANCEL_ASSINATURA_EVENTS` tratado à parte de `REVOKE_EVENTS`.
+- acesso com `expires_at` no futuro → continua `active`, ganha no `notes` a marca `assinatura cancelada em AAAA-MM-DD`
+  (não se repete se o evento for reenviado) e **expira sozinho**: `endodirect_acessos_ativos()` exige `expires_at > now()`;
+- acesso sem data de fim ou com a data vencida → `canceled`, como antes;
+- estorno (`charge.refunded`) e contestação (`charge.chargedback`) seguem cortando na hora, e **só eles** tiram a venda
+  da comissão do cupom: ali o dinheiro voltou.
+
+**Como cancelar:** não existe rota de cancelamento no site (o botão "Cancelar assinatura" do perfil abre um e-mail para
+o suporte) e a sessão não tem a chave do gateway. Quem cancela é o professor, no painel do pagar.me, pela assinatura
+(`provider_subscription_id` da linha em `endodirect_acessos`). Depois do cancelamento, conferir que a linha continua
+`active` até a data de `expires_at`.
+
+**Teste:** `scripts/test-estorno-so-do-pedido.js`, cenários (5b) período em dia, (5c) evento reenviado e (5d) período
+vencido — provados contra a versão anterior do arquivo com `WEBHOOK_ARQ`.
+
 
 ## 🌍 ALUNO ESTRANGEIRO SEM CPF E VAGA RESERVADA DE SÓCIO-FUNDADOR (2026-12-01, v558)
 
