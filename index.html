@@ -4660,13 +4660,12 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
     <div id="depo-body" class="modal-body">
       <div id="depo-intro" style="font-size:.83rem;line-height:1.5;color:var(--t2);background:var(--s2,#f6f8fc);border-radius:9px;padding:.6rem .7rem;margin-bottom:.9rem;text-align:justify;text-align-last:left"></div>
       <div style="margin-bottom:.85rem"><div class="flbl" style="margin-bottom:.4rem">O seu depoimento</div>
-        <textarea id="depo-text" rows="5" placeholder="O que a plataforma mudou no seu estudo? O que você mais usa no dia a dia?" style="width:100%;font-size:.81rem;resize:vertical"></textarea>
+        <textarea id="depo-text" rows="5" placeholder="Qual a sua opinião sobre a plataforma? Você recomendaria para outras pessoas?" style="width:100%;font-size:.81rem;resize:vertical"></textarea>
         <div id="depo-conta" style="font-size:.72rem;color:var(--t2);margin-top:.25rem">Duas ou três frases bastam.</div>
       </div>
       <div style="margin-bottom:.8rem"><div class="flbl" style="margin-bottom:.4rem">Como quer aparecer</div>
         <input id="depo-nome" type="text" maxlength="60" placeholder="Seu nome" style="width:100%;font-size:.81rem"></div>
-      <div style="margin-bottom:.85rem"><div class="flbl" style="margin-bottom:.4rem">Formação e cidade <span style="font-weight:400;color:var(--t2)">(opcional)</span></div>
-        <input id="depo-cargo" type="text" maxlength="70" placeholder="R3 de Endocrinologia · Vitória (ES)" style="width:100%;font-size:.81rem"></div>
+      <div id="depo-perfil" style="font-size:.74rem;color:var(--t3);margin:-.35rem 0 .85rem;line-height:1.45"></div>
       <label for="depo-aut" style="display:flex;gap:.5rem;align-items:flex-start;font-size:.79rem;line-height:1.45;color:var(--t1);background:var(--s2,#f6f8fc);border-radius:9px;padding:.6rem .7rem;margin-bottom:.9rem;cursor:pointer">
         <input type="checkbox" id="depo-aut" style="margin:.15rem 0 0;flex:0 0 auto">
         <span>Autorizo o Endodirect a publicar este depoimento, com o nome acima, na página inicial do site.</span>
@@ -26004,6 +26003,19 @@ function depoSaudacao(){
   if(!p)return 'Olá!';
   return 'Olá, '+p.charAt(0).toUpperCase()+p.slice(1)+'!';
 }
+// Formação e local NÃO são digitados: vêm do cadastro (professor, 07/12/2026: "formação e cidade
+// não precisa, porque a gente consegue puxar isso do seu perfil"). O perfil guarda o tipo (residente,
+// estudante, outro profissional), a instituição e a UF do CRM — não a cidade.
+function depoPerfilTxt(){
+  var p=(currentUser&&currentUser.profile)||lsGet('user_profile')||{};
+  var partes=[],lbl='';
+  try{lbl=profileDisplayLabel(p)||'';}catch(e){}
+  if(lbl)partes.push(lbl);
+  var inst=p.residencia||p.graduacao||p.especialidade||'';
+  if(inst&&lbl.indexOf(inst)<0)partes.push(inst);
+  if(p.uf)partes.push(String(p.uf).toUpperCase());
+  return partes.join(' · ');
+}
 function depoSetStatus(m,cor){var s=document.getElementById('depo-status');if(s){s.textContent=m||'';s.style.color=cor||'var(--t2)';}}
 function depoAbrir(auto){
   var c=depoConvite();if(!c)return;
@@ -26014,10 +26026,11 @@ function depoAbrir(auto){
   // Saudação pelo PRIMEIRO NOME da conta (pedido do professor, 07/12/2026): o convite chega a três
   // pessoas, não a uma lista. Sem nome na conta, só "Olá!".
   if(intro)intro.innerHTML='<b>'+esc(depoSaudacao())+'</b> '+esc(String(c.convite||'').trim()
-    ||'A equipe do Endodirect está montando a página inicial do site e quer mostrar ali o que os alunos acham da plataforma. O seu depoimento é muito importante para nós e para o nosso crescimento. Se você autorizar, o seu comentário entra lá com o seu nome.');
+    ||'A equipe do Endodirect está montando a página inicial do site e quer mostrar ali o que os alunos estão achando da plataforma. O seu depoimento é muito importante para nós e para o nosso crescimento. Se você autorizar, o seu comentário estará disponível na página inicial.');
   var tx=document.getElementById('depo-text');if(tx)tx.value='';
   var nm=document.getElementById('depo-nome');if(nm)nm.value=String((currentUser&&currentUser.name)||'').trim();
-  var cg=document.getElementById('depo-cargo');if(cg)cg.value='';
+  var pf=document.getElementById('depo-perfil'),pt=depoPerfilTxt();
+  if(pf){pf.textContent=pt?'Aparece como: '+pt+'. Vem do seu cadastro.':'';pf.style.display=pt?'':'none';}
   var ok=document.getElementById('depo-aut');if(ok)ok.checked=false;
   var bt=document.getElementById('depo-send');if(bt){bt.disabled=false;bt.textContent='📤 Enviar';}
   var cn=document.getElementById('depo-cancel');if(cn)cn.textContent=depoAuto?'Agora não':'Fechar';
@@ -26033,7 +26046,7 @@ function depoEnviar(){
   if(depoSending)return;
   var txt=String(((document.getElementById('depo-text')||{}).value)||'').trim();
   var nome=String(((document.getElementById('depo-nome')||{}).value)||'').trim();
-  var cargo=String(((document.getElementById('depo-cargo')||{}).value)||'').trim();
+  var cargo=depoPerfilTxt();
   var aut=!!((document.getElementById('depo-aut')||{}).checked);
   if(txt.length<DEPO_MIN){depoSetStatus('Escreva um pouco mais: duas ou três frases.','var(--red)');return;}
   if(!nome){depoSetStatus('Diga como quer aparecer na página.','var(--red)');return;}
