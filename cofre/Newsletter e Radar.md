@@ -1,9 +1,28 @@
 ---
 tags: [cofre, newsletter, radar]
-atualizado: 2026-12-05
+atualizado: 2026-12-07
 ---
 
 # Newsletter e Radar
+
+## 🏷️ CRITÉRIO DE INCLUSÃO DO MURAL (2026-12-07)
+
+Professor: *"O mural é para artigos com aplicação clínica."* **Entram** ensaio clínico de fase 2 a 4, metanálise,
+artigo de revisão com foco clínico, diretriz, consenso, discussão clínica, comunicado e Breaking News.
+**Não entram** relato e série de casos, estudo pré-clínico ou experimental, estudo observacional (coorte,
+caso-controle, transversal, qualitativo), fase 1, revisão de mecanismo sem aplicação clínica e síntese de
+estudos qualitativos.
+
+- O radar diário aplica o critério na importação: `foraDoCriterio()` em `.claude/skills/mural-claude-code/ponte.js`,
+  que olha `INCLUI_SEMPRE` (metanálise, revisão sistemática, randomizado, diretriz, consenso) ANTES de barrar, e
+  depois o título + o `studyType`. O que fica de fora vai para `radar_hidden`, com backup em
+  `endodirect_tarefa_cc_bkp` (etapa `radar_oculto`). Arquivar, nunca apagar.
+- **Acervo antigo:** o professor limitou o pente-fino aos artigos dos ÚLTIMOS 2 DIAS. Para os mais antigos, listar
+  no Doc SYNC quantos seriam e esperar a aprovação dele. Em 07/12/2026 ficaram listados 843 itens antigos fora do
+  critério (só 20 com card, que é o que aparece na grade).
+- 🧨 Revisão narrativa com aplicação clínica ENTRA: o pente-fino de 07/12 tirou por engano a revisão de selênio e
+  diabetes tipo 2, e ela teve de voltar. "Ciência básica" é mecanismo sem conduta, não qualquer revisão.
+
 
 ## 🏷️ APROVAÇÃO DE MEDICAÇÃO PASSA A SE CHAMAR "BREAKING NEWS" (2026-12-05)
 

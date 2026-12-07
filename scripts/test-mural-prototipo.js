@@ -58,7 +58,7 @@ function corpo(nome) {
     /const RESULTADOS_ECR = \['beneficio', 'sem_beneficio', 'nao_inferior', 'dano', 'extensao'\];/.test(lib)
     && /const BASES_META = \['ecr', 'observacional', 'rede'\];/.test(lib)
     && /const CERTEZAS = \['alta', 'moderada', 'baixa', 'muito_baixa'\];/.test(lib)
-    && /const VEREDITOS_ESCADA = \['associacao', 'sem_associacao', 'sem_associacao_clara', 'sinal_fraco', 'incerto'\];/.test(lib));
+    && /const VEREDITOS_ESCADA = \['associacao', 'sem_associacao', 'sem_associacao_clara', 'sinal_fraco', 'incerto', 'beneficio', 'sem_efeito', 'dano', 'risco'\];/.test(lib));
   ok('o prompt pede os modelos novos e as regras do professor',
     ['- resultado_tipo (SÓ quando', '- estudo_nome:', '- chips:', '- metanalise_base (SÓ quando', '- certeza (SÓ em',
      '- forest (metanálise que compara', '- tabela (comparação entre', '- escada (revisão que COMPARA',
