@@ -198,7 +198,7 @@ ok('🧨 abrir o episódio filtra a área dele, vai à página certa, abre a aba
   ok('o corte de verdade é no servidor (a cópia deste aparelho pode ser velha)',
     /\(v->'uids'\)/.test(fs.readFileSync(path.join(raiz, 'supabase', 'aviso-para-alunos-escolhidos.sql'), 'utf8')));
   ok('🧨 o convite ganha botão "Escrever →" no cartão (e não "Ver →")',
-    /var abre=!a\.grupo&&\(a\.tipo==='video'\|\|a\.tipo==='emc'\|\|a\.tipo==='depoimento'\|\|!!a\.link\)/.test(rda)
+    /var abre=!a\.grupo&&\(a\.tipo==='video'\|\|a\.tipo==='emc'\|\|a\.tipo==='depoimento'\|\|!!a\.art\|\|!!a\.link\)/.test(rda)
     && /a\.tipo==='depoimento'\?'Escrever →':'Ver →'/.test(rda));
   ok('🧨 o botão abre a janela do depoimento', /if\(a\.tipo==='depoimento'\)\{depoAbrir\(false\);return;\}/.test(abrir));
   ok('tipo "depoimento" com ícone 🌟 no mural', /depoimento:\{ico:'🌟',nome:'Convite da equipe Endodirect'\}/.test(decl));
@@ -228,6 +228,65 @@ ok('🧨 abrir o episódio filtra a área dele, vai à página certa, abre a aba
   ok('o convite é disparado quando os avisos chegam do servidor',
     /if\(Array\.isArray\(payload\.avisos_alunos\)\)\{[^\n]*maybePedirDepoimento\(\)/.test(html));
   ok('respondido, não volta a pedir', /function depoRegistrarEnvio\(\)\{lsSet\('depo_ask',\{n:DEPO_MAX/.test(html) && /depoRegistrarEnvio\(\);/.test(env));
+}
+
+// ── 8. BREAKING NEWS E COMUNICADO NO MURAL DE AVISOS (07/12/2026) ───────────────────────
+// Professor, com print do Dashboard: "teve a aprovação dessa medicação, dessas novas 2 canetas ... e
+// mesmo assim no mural ainda está a notícia antiga ... Sempre que tiver algum novo breaking news,
+// automaticamente já substitui o anterior ... não precisa estar a notícia toda ... só deixar o título
+// mesmo ... teve um breaking news e teve esse comunicado da Lilly, vale a pena deixar um abaixo do outro."
+// 🧨 Modos de quebrar em silêncio: a notícia velha continuar no mural depois de entrar uma nova; o
+// texto inteiro voltar para o cartão; o botão abrir o link da fonte em vez da página do Mural; a
+// mesma notícia aparecer duas vezes no sininho; quem não tem o Mural de artigos receber a notícia.
+{
+  const AG = Date.UTC(2026, 11, 7, 20, 30, 0);
+  const art = (tipo, titulo, dias, extra) => Object.assign({ tipo: tipo, titulo: titulo, at: AG - dias * D }, extra || {});
+  const base = {
+    Date, Math, String, Array, Number, Object, JSON, EMC_SLUG: 'emc',
+    avisosAlunos: [{ id: 'm1', tipo: 'aviso', titulo: 'Aviso do professor', texto: 'corpo', at: AG - 4 * D }],
+    diretrizes: [{ sub: 'Tireoide', tema: 'Hipotireoidismo', privado: true, videos: [{ titulo: 'Vídeo novo', src: 'v1', at: AG - 2 * D }] }],
+    admCursos: [], podcasts: [],
+    dirIsVisibleAnyTipo: () => false, dirIsRascunho: (d) => !!(d && d.rascunho), dirTemaOf: (d) => d.tema || 'Geral',
+    currentUser: { id: 'uid-eu', role: 'aluno' },
+    // o item "pendente" (resumo da IA ainda não escrito) não é visível ao aluno
+    muralVisivelAoAluno: (a) => !a.pendente,
+    muralDisplayType: (a) => a.tipo,
+    admAvisos: [
+      art('Breaking News', 'Anvisa aprova duas novas canetas de semaglutida', 0.7),
+      art('Breaking News', 'Anvisa aprova o primeiro GLP-1 oral para obesidade', 2),
+      art('Breaking News', 'Notícia de dois meses', 60),
+      art('Comunicado', 'Lilly: retatrutida supera a tirzepatida (TRIUMPH-5)', 0.1),
+      art('Comunicado', 'Comunicado antigo da SBEM', 5),
+      art('Breaking News', 'Notícia ainda sem resumo', 0.2, { pendente: true }),
+      art('Ensaio Clínico', 'Artigo comum do Mural', 0.3),
+    ],
+  };
+  const roda = (canSee) => {
+    const c = Object.assign({}, base, { canSeePanel: canSee });
+    vm.createContext(c);
+    vm.runInContext(decl + '\n' + ['avisoLinkSeguro', 'avisoEhPraMim', 'muralTitulo', 'avisosDoMural'].map(corpo).join('\n'), c);
+    return JSON.parse(vm.runInContext('JSON.stringify(avisosDoMural(' + AG + ').map(function(a){return [a.tipo,a.titulo,a.texto||"",a.art?1:0]}))', c));
+  };
+  const lista = roda(() => true);
+  ok('🧨 a notícia de hoje entra sozinha: a Breaking News anterior é substituída, não empilha — veio ' + JSON.stringify(lista.map((x) => x[1])),
+    lista.filter((x) => x[0] === 'news').length === 1
+    && lista.filter((x) => x[0] === 'news')[0][1] === 'Anvisa aprova duas novas canetas de semaglutida');
+  ok('🧨 Breaking News em cima, Comunicado logo abaixo, depois do aviso do professor e antes das videoaulas',
+    JSON.stringify(lista.map((x) => x[0])) === JSON.stringify(['aviso', 'news', 'comunicado', 'video']));
+  ok('🧨 só o título no cartão (o resto o aluno lê abrindo)', lista.filter((x) => x[0] === 'news' || x[0] === 'comunicado').every((x) => x[2] === ''));
+  ok('🧨 o cartão guarda o artigo, para abrir a notícia inteira no Mural', lista.filter((x) => x[0] === 'news' || x[0] === 'comunicado').every((x) => x[3] === 1));
+  ok('o Comunicado também é o mais recente', lista.filter((x) => x[0] === 'comunicado')[0][1] === 'Lilly: retatrutida supera a tirzepatida (TRIUMPH-5)');
+  ok('🧨 notícia de mais de 30 dias não entra', !JSON.stringify(lista).includes('Notícia de dois meses'));
+  ok('🧨 notícia ainda sem resumo (invisível ao aluno) não entra', !JSON.stringify(lista).includes('Notícia ainda sem resumo'));
+  ok('artigo comum do Mural não vira aviso', !JSON.stringify(lista).includes('Artigo comum do Mural'));
+  const semMural = roda((id) => id !== 'mural');
+  ok('🧨 quem não tem o Mural de artigos não recebe a notícia', !semMural.some((x) => x[0] === 'news' || x[0] === 'comunicado'));
+  ok('tipos no mural com ícone próprio', /news:\{ico:'🚨',nome:'Breaking News'\},comunicado:\{ico:'📢',nome:'Comunicado'\}/.test(decl));
+  ok('🧨 o botão abre a notícia no Mural de artigos, não o link da fonte',
+    /if\(a\.art\)\{try\{sinoAbrirArtigo\(a\.art\);\}catch\(e\)\{\}return;\}/.test(abrir)
+    && abrir.indexOf('if(a.art)') < abrir.indexOf('if(a.link)'));
+  ok('o cartão ganha botão "Ler →"', /a\.art\?'Ler →':a\.link\?'Abrir ↗'/.test(rda));
+  ok('🧨 a mesma notícia não aparece duas vezes no sininho', /if\(a\.art\)return;/.test(corpo('sinoLista')));
 }
 
 if (bad) { console.log('✗ mural de avisos: ' + bad + ' falha(s)'); process.exit(1); }

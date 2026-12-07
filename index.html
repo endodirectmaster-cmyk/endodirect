@@ -16285,7 +16285,8 @@ var AVISO_TIPOS={
   aviso:{ico:'📢',nome:'Aviso'},edital:{ico:'📄',nome:'Edital'},prova:{ico:'📝',nome:'Prova'},
   video:{ico:'🎬',nome:'Videoaula nova'},emc:{ico:'🎓',nome:'Aula nova · Educação Médica Continuada'},
   congresso:{ico:'📅',nome:'Congresso'},podcast:{ico:'🎧',nome:'Podcast novo'},
-  depoimento:{ico:'🌟',nome:'Convite da equipe Endodirect'}
+  depoimento:{ico:'🌟',nome:'Convite da equipe Endodirect'},
+  news:{ico:'🚨',nome:'Breaking News'},comunicado:{ico:'📢',nome:'Comunicado'}
 };
 // AVISO PARA ALGUNS ALUNOS (06/12/2026). `uids` é a lista das contas que recebem o aviso;
 // sem ela o aviso é de todos, como sempre foi. O corte de verdade é no servidor
@@ -16309,6 +16310,31 @@ function avisosDoMural(agora){
     if(!avisoEhPraMim(a))return;             // aviso de contas escolhidas
     manuais.push({tipo:AVISO_TIPOS[a.tipo]&&a.tipo!=='video'&&a.tipo!=='emc'?a.tipo:'aviso',titulo:String(a.titulo),texto:String(a.texto||''),link:avisoLinkSeguro(a.link),at:+a.at||0,manual:true});
   });
+  // BREAKING NEWS E COMUNICADO NO MURAL DE AVISOS (07/12/2026). Professor, com print do Dashboard:
+  // "teve a aprovação dessa medicação, dessas novas 2 canetas ... e mesmo assim no mural ainda está a
+  // notícia antiga ... Sempre que tiver algum novo breaking news, automaticamente já substitui o
+  // anterior ... não precisa estar a notícia toda ... só deixar o título mesmo. E se a pessoa quiser
+  // abrir, aí depois ela confere o restante ... teve um breaking news e teve esse comunicado da
+  // Lilly, acho que vale a pena deixar um abaixo do outro."
+  // O mural de avisos não guarda mais uma cópia escrita à mão da notícia: ele lê o Mural de artigos
+  // (admAvisos = adm_avisos + radar_avisos, já sem o que o professor ocultou) e mostra A MAIS RECENTE
+  // de cada um dos dois tipos, SÓ COM O TÍTULO. Tocar abre a notícia inteira no Mural de artigos.
+  // Breaking News em cima do Comunicado: o pedido foi pôr a notícia de hoje no lugar do aviso antigo,
+  // que era o primeiro da lista. Entram no sininho pela lista de artigos do Mural, não por aqui.
+  var noticias=[],ultimaNot={};
+  if(typeof canSeePanel!=='function'||canSeePanel('mural')){
+    (typeof admAvisos!=='undefined'&&Array.isArray(admAvisos)?admAvisos:[]).forEach(function(a){
+      if(!a||!muralVisivelAoAluno(a))return;
+      var at=Number(a.at)||0;if(at<limite||at>agora+60000)return;
+      var tp=muralDisplayType(a),k=tp==='Breaking News'?'news':(tp==='Comunicado'?'comunicado':'');
+      if(!k||!String(muralTitulo(a)||'').trim())return;
+      if(!ultimaNot[k]||at>ultimaNot[k].at)ultimaNot[k]={at:at,art:a};
+    });
+    ['news','comunicado'].forEach(function(k){
+      var u=ultimaNot[k];if(!u)return;
+      noticias.push({tipo:k,titulo:muralTitulo(u.art),texto:'',at:u.at,art:u.art});
+    });
+  }
   // Videoaulas (dos Resumos e das Diretrizes). ⚠️🐛 (14/11/2026) O filtro era dirIsVisibleAnyTipo,
   // que é a visibilidade da ABA ativa: fora dos Resumos (no Dashboard) ela só aceita capítulo
   // público, e TODA videoaula dos Resumos (capítulo privado) sumia do mural. O servidor já entrega
@@ -16362,7 +16388,7 @@ function avisosDoMural(agora){
   var congs=(typeof congressosMural!=='undefined'&&Array.isArray(congressosMural)?congressosMural:[]).map(function(c){return congressoParaMural(c,agora);}).filter(Boolean)
     .sort(function(a,b){return String(a.inicio).localeCompare(String(b.inicio));});
   var porData=function(a,b){return b.at-a.at;};
-  return manuais.sort(porData).concat(congs,autos.sort(porData));
+  return manuais.sort(porData).concat(noticias,congs,autos.sort(porData));
 }
 // ── DESTAQUES NEJM E LANCET NO DASHBOARD (18/11/2026) ───────────────────────────────────────────
 // Professor: "principais artigos publicados no dashboard do painel do aluno/professor (NEJM / Lancet)".
@@ -16453,7 +16479,7 @@ function renderDashAvisos(){
   el.innerHTML='<div class="card dash-avisos"><div class="card-head"><span class="card-title">📌 Mural de avisos</span></div>'
     +'<div class="dav-lista">'+mostra.map(function(a,k){
       var t=AVISO_TIPOS[a.tipo]||AVISO_TIPOS.aviso,novo=ref&&a.at>ref;
-      var abre=!a.grupo&&(a.tipo==='video'||a.tipo==='emc'||a.tipo==='depoimento'||!!a.link);
+      var abre=!a.grupo&&(a.tipo==='video'||a.tipo==='emc'||a.tipo==='depoimento'||!!a.art||!!a.link);
       var data=a.quando||(a.at?new Date(a.at).toLocaleDateString('pt-BR'):'');
       return '<div class="dav-item'+(a.manual?' dav-manual':'')+'">'
         +'<span class="dav-ico" aria-hidden="true">'+t.ico+'</span>'
@@ -16463,7 +16489,7 @@ function renderDashAvisos(){
         +(a.credito?'<div class="dav-cred">Divulgação: '+esc(a.credito)+'</div>':'')
         +(a.grupo?'<div class="dav-videos">'+a.grupo.map(function(v,j){var ti=String(v.titulo).toLowerCase(),te=String(v.tema||'').toLowerCase(),comTema=te&&te.indexOf(ti)<0&&ti.indexOf(te)<0;return '<button type="button" class="dav-video" data-aviso-abrir="'+k+':'+j+'"><span class="dav-video-play" aria-hidden="true">▶</span><span><b>'+esc(v.titulo)+'</b>'+(comTema?' · '+esc(v.tema):'')+'</span></button>';}).join('')+'</div>':'')
         +'</div>'
-        +(abre?'<button type="button" class="btn btn-outline btn-sm dav-abrir" data-aviso-abrir="'+k+'">'+(a.link?'Abrir ↗':a.tipo==='depoimento'?'Escrever →':'Ver →')+'</button>':'')
+        +(abre?'<button type="button" class="btn btn-outline btn-sm dav-abrir" data-aviso-abrir="'+k+'">'+(a.art?'Ler →':a.link?'Abrir ↗':a.tipo==='depoimento'?'Escrever →':'Ver →')+'</button>':'')
         +'</div>';
     }).join('')+'</div>'
     +(itens.length>AVISOS_VISIVEIS?'<button type="button" class="dav-mais" id="dav-mais">'+(dashAvisosTodos?'Mostrar menos':'Ver todos os avisos ('+itens.length+')')+'</button>':'')
@@ -16479,6 +16505,9 @@ function renderDashAvisos(){
 function avisoAbrir(a){
   if(!a)return;
   if(a.tipo==='depoimento'){depoAbrir(false);return;}
+  // Breaking News e Comunicado do Mural de artigos: abre a notícia inteira lá dentro, não o link da
+  // fonte — o aviso só traz o título, e o resto o aluno lê na página do artigo.
+  if(a.art){try{sinoAbrirArtigo(a.art);}catch(e){}return;}
   if(a.link){try{window.open(a.link,'_blank','noopener');}catch(e){}return;}
   if(a.tipo==='emc'){cursoLinkPendente={slug:EMC_SLUG,at:a.emcAt||0};goPanel('cursos');return;}
   if(a.tipo==='podcast'&&a.pod){podcastAbrirEpisodio(a.pod);return;}
@@ -16628,6 +16657,7 @@ function sinoLista(agora){
       });
       return;
     }
+    if(a.art)return; // Breaking News e Comunicado já entraram acima, pela lista de artigos do Mural
     if(!novo(a.at))return;
     var t=AVISO_TIPOS[a.tipo]||AVISO_TIPOS.aviso,abre=a.link||a.tipo==='emc'||a.tipo==='video';
     itens.push({tipo:a.tipo,rotulo:a.tipo==='emc'?'Aula nova · EMC':t.nome,titulo:a.titulo,at:Number(a.at),abrir:function(){if(abre)avisoAbrir(a);else goPanel('dash');}});

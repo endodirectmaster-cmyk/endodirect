@@ -8,6 +8,19 @@ atualizado: 2026-12-07
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **BREAKING NEWS E COMUNICADO NO MURAL DE AVISOS DO DASHBOARD (2026-12-07, v594).** Professor, com print:
+  *"teve a aprovação dessa medicação, dessas novas 2 canetas ... e mesmo assim no mural ainda está a notícia
+  antiga ... Sempre que tiver algum novo breaking news, automaticamente já substitui o anterior ... não precisa
+  estar a notícia toda ... só deixar o título mesmo. E se a pessoa quiser abrir, aí depois ela confere o
+  restante ... teve um breaking news e teve esse comunicado da Lilly, vale a pena deixar um abaixo do outro."*
+  O mural de avisos não guarda mais cópia escrita à mão da notícia: `avisosDoMural` lê `admAvisos`
+  (adm_avisos + radar_avisos, já sem o que o professor ocultou) e monta **A MAIS RECENTE de cada tipo** —
+  Breaking News em cima, Comunicado abaixo —, **só com o título**. O botão "Ler →" abre a notícia inteira no
+  Mural de artigos (`sinoAbrirArtigo`), nunca o link da fonte. Janela de 30 dias, a mesma dos outros avisos
+  automáticos; quem não tem o Mural de artigos não recebe nenhuma das duas. 🧨 Entram **antes** do link
+  externo em `avisoAbrir` e são **puladas** em `sinoLista` (já entram lá pela lista de artigos do Mural, e
+  sem isso a mesma notícia aparecia duas vezes no sininho). Ordem final:
+  `manuais.concat(noticias, congs, autos)`. Teste: `test-mural-avisos.js`, seção 8.
 - **🧨 RODAPÉ DO CARD NÃO PODE SER `nowrap` (2026-12-07, v593).** Professor, com os prints do painel: *"O nome
   ver card completo está passando de cada um desses cards."* A régua "rodapé numa linha só" foi desenhada na
   imagem dele, de card largo; no painel a coluna tem ~316 px e a linha não cabe — com `flex-wrap:nowrap` o
