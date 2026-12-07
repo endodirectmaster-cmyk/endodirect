@@ -4666,6 +4666,8 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
       <div style="margin-bottom:.8rem"><div class="flbl" style="margin-bottom:.4rem">Como quer aparecer</div>
         <input id="depo-nome" type="text" maxlength="60" placeholder="Seu nome" style="width:100%;font-size:.81rem"></div>
       <div id="depo-perfil" style="font-size:.74rem;color:var(--t3);margin:-.35rem 0 .85rem;line-height:1.45"></div>
+      <div id="depo-cargo-wrap" style="display:none;margin-bottom:.85rem"><div class="flbl" style="margin-bottom:.4rem">Como quer ser identificado</div>
+        <input id="depo-cargo" type="text" maxlength="70" placeholder="Médico(a) Residente · Hospital · UF" style="width:100%;font-size:.81rem"></div>
       <label for="depo-aut" style="display:flex;gap:.5rem;align-items:flex-start;font-size:.79rem;line-height:1.45;color:var(--t1);background:var(--s2,#f6f8fc);border-radius:9px;padding:.6rem .7rem;margin-bottom:.9rem;cursor:pointer">
         <input type="checkbox" id="depo-aut" style="margin:.15rem 0 0;flex:0 0 auto">
         <span>Autorizo o Endodirect a publicar este depoimento, com o nome acima, na página inicial do site.</span>
@@ -26030,7 +26032,15 @@ function depoAbrir(auto){
   var tx=document.getElementById('depo-text');if(tx)tx.value='';
   var nm=document.getElementById('depo-nome');if(nm)nm.value=String((currentUser&&currentUser.name)||'').trim();
   var pf=document.getElementById('depo-perfil'),pt=depoPerfilTxt();
-  if(pf){pf.textContent=pt?'Aparece como: '+pt+'. Vem do seu cadastro.':'';pf.style.display=pt?'':'none';}
+  var cw=document.getElementById('depo-cargo-wrap'),cg=document.getElementById('depo-cargo');
+  if(cg)cg.value=pt;
+  if(cw)cw.style.display=pt?'none':'block';   // sem nada no cadastro, o campo já abre
+  if(pf){
+    pf.innerHTML=pt?('Aparece como: <b>'+esc(pt)+'</b>, do seu cadastro. <button type="button" id="depo-trocar" style="background:none;border:0;padding:0;color:var(--blue2);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline">alterar</button>'):'';
+    pf.style.display=pt?'':'none';
+    var bt2=document.getElementById('depo-trocar');
+    if(bt2)bt2.addEventListener('click',function(){pf.style.display='none';if(cw)cw.style.display='block';if(cg)cg.focus();});
+  }
   var ok=document.getElementById('depo-aut');if(ok)ok.checked=false;
   var bt=document.getElementById('depo-send');if(bt){bt.disabled=false;bt.textContent='📤 Enviar';}
   var cn=document.getElementById('depo-cancel');if(cn)cn.textContent=depoAuto?'Agora não':'Fechar';
@@ -26046,7 +26056,8 @@ function depoEnviar(){
   if(depoSending)return;
   var txt=String(((document.getElementById('depo-text')||{}).value)||'').trim();
   var nome=String(((document.getElementById('depo-nome')||{}).value)||'').trim();
-  var cargo=depoPerfilTxt();
+  var cw=document.getElementById('depo-cargo-wrap'),cgi=document.getElementById('depo-cargo');
+  var cargo=(cw&&cw.style.display!=='none'&&cgi)?String(cgi.value||'').trim():depoPerfilTxt();
   var aut=!!((document.getElementById('depo-aut')||{}).checked);
   if(txt.length<DEPO_MIN){depoSetStatus('Escreva um pouco mais: duas ou três frases.','var(--red)');return;}
   if(!nome){depoSetStatus('Diga como quer aparecer na página.','var(--red)');return;}

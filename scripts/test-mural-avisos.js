@@ -214,10 +214,12 @@ ok('🧨 abrir o episódio filtra a área dele, vai à página certa, abre a aba
   ok('o "Obrigado" só aparece depois de o servidor confirmar',
     /if\(!r\.ok\|\|!d\.ok\)throw new Error/.test(env) && env.indexOf("depo-success'\).style.display='block'") > env.indexOf('fetch(AI_API_ENDPOINT'));
   ok('o texto, o nome e a autorização vão na mensagem', /DEPOIMENTO PARA A PÁGINA INICIAL/.test(env) && /Autorização para publicar: SIM/.test(env));
-  ok('🧨 a formação não é digitada: vem do cadastro (perfil, instituição e UF)',
-    /function depoPerfilTxt\(\)/.test(html) && /var cargo=depoPerfilTxt\(\);/.test(env) && !/id="depo-cargo"/.test(html));
+  const abr = corpo('depoAbrir');
+  ok('🧨 a formação vem do cadastro, e o aluno pode trocar como vai aparecer',
+    /function depoPerfilTxt\(\)/.test(html) && /depoPerfilTxt\(\)/.test(env) && /id="depo-trocar"/.test(abr)
+    && /if\(cw\)cw\.style\.display=pt\?'none':'block';/.test(abr) && /if\(cg\)cg\.value=pt;/.test(abr));
   ok('campos na tela: depoimento, nome, a formação do cadastro e a caixa de autorização',
-    ['depo-text', 'depo-nome', 'depo-perfil', 'depo-aut', 'depo-send', 'depo-cancel'].every((id) => html.includes('id="' + id + '"')));
+    ['depo-text', 'depo-nome', 'depo-perfil', 'depo-cargo', 'depo-aut', 'depo-send', 'depo-cancel'].every((id) => html.includes('id="' + id + '"')));
   const ab = corpo('depoAbrir'), mb = corpo('maybePedirDepoimento');
   ok('🧨 a janela só abre para quem foi convidado', /var c=depoConvite\(\);if\(!c\)return;/.test(ab) && /if\(!depoConvite\(\)\)return;/.test(mb));
   ok('o convite automático respeita "agora não" e o limite de 3', /if\(\(parseInt\(s\.n,10\)\|\|0\)>=DEPO_MAX\)return;/.test(mb)
