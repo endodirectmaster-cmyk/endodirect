@@ -159,7 +159,7 @@ const semDelete = (sql) => !/\bdelete\b/i.test(sql);
     ok('notícias: lançamento comercial vira Comunicado comum (sem breaking, sem push, texto próprio, DCB)', lanc && lanc.tipo === 'Comunicado' && !('breaking' in lanc) && !('pushPendente' in lanc)
       && /^🏷️ Tipo: Lançamento comercial de medicamento\n📝 Resumo: A Novo Nordisk iniciou a venda da semaglutida oral/.test(lanc.texto), JSON.stringify(lanc));
     const it = todos.find((x) => x.sourceId === cands[0].id);
-    ok('notícias: item do buildBreakingItem (breaking, Breaking News, texto "🏷️ Tipo")', it.breaking === true && it.tipo === 'Breaking News' && /^🏷️ Tipo: Lancamento\/Aprovacao de medicamento\n📝 Resumo: A FDA aprovou/.test(it.texto) && it.aiSummary === true, it.texto);
+    ok('notícias: item do buildBreakingItem (breaking, Breaking News, texto "🏷️ Tipo")', it.breaking === true && it.tipo === 'Breaking News' && /^🏷️ Tipo: Lançamento\/Aprovação de medicamento\n📝 Resumo: A FDA aprovou/.test(it.texto) && it.aiSummary === true, it.texto);
     ok('notícias: fonte oficial → pushPendente:true (o radar manda o push na rodada seguinte)', it.pushPendente === true && it.official === true);
     ok('notícias/SQL: guarda de duplicata, jsonb_insert no topo, backup e janela', /jsonb_insert\(p, '\{radar_avisos,0\}', r\.it\)/.test(sql) && /v->>'sourceId' = r\.it->>'sourceId'/.test(sql) && /'noticia'/.test(sql) && sql.indexOf(P.JANELA_RADAR_SQL) > 0);
     ok('notícias/SQL: conferência por md5 do item inteiro', sql.indexOf(P.md5(P.jsonbTexto(it))) > 0);

@@ -54,6 +54,12 @@ ok(/item\.tipo = 'Comunicado';/.test(bloco), 'lançamento e restrição voltam a
 ok(/tipo: 'Breaking News',/.test(fs.readFileSync(path.join(raiz, 'lib', 'news.js'), 'utf8')),
   'aprovação sai do buildBreakingItem rotulada Breaking News');
 
+// 07/12/2026: a etiqueta do texto saía sem acento ("Lancamento/Aprovacao") desde a primeira versão, e é texto
+// que o aluno lê. Corrigida com o "pode" do professor; os itens já gravados guardam a grafia antiga.
+{ const n = fs.readFileSync(path.join(raiz, 'lib', 'news.js'), 'utf8');
+  ok(n.indexOf('Tipo: Lançamento/Aprovação de medicamento') > 0, 'a etiqueta do item leva acento');
+  ok(n.indexOf('Tipo: Lancamento/Aprovacao') < 0, 'não sobrou a grafia sem acento'); }
+
 // ── 4. A skill documenta a regra ────────────────────────────────────────────
 ok(sk.indexOf('`restricao`') > 0 && /PROIBIÇÃO, SUSPENSÃO, RECOLHIMENTO ou ALERTA/.test(sk), 'SKILL.md descreve a categoria');
 ok(/no site da própria agência/.test(sk), 'SKILL.md diz que a fonte é a agência');
