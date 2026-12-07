@@ -61,6 +61,21 @@ ok('texto sem JSON → null', M.extrairJson('não consegui') === null);
 const n = M.normalizar(JSON.parse(JSON.stringify(SAIDA)));
 ok('normaliza a saída completa', !!n);
 ok('tira HTML', n && n.pagina.introducao.indexOf('<b>') < 0);
+// 🧨 07/12/2026: o 1º grupo do ensaio clínico é a DIFERENÇA entre os grupos e leva "rotulo_topo" + "destaque"
+// (fundo navy, número amarelo, muralGruposHTML no index.html). A normalização descartava os dois campos, e o
+// realce nunca chegava ao banco.
+{ const j = JSON.parse(JSON.stringify(SAIDA));
+  j.card.grupos = [{ rotulo_topo: 'Diferença', valor: '−16,2%', rotulo: 'no IMC, semaglutida × placebo', destaque: true },
+    { valor: '9,4%', rotulo: 'desfecho secundário' }, { valor: '2,1%', rotulo: 'eventos graves' }];
+  const g = (M.normalizar(j) || {}).card;
+  ok('🧨 grupos: "rotulo_topo" e "destaque" do 1º grupo sobrevivem à normalização',
+    !!g && g.grupos && g.grupos.length === 3 && g.grupos[0].rotulo_topo === 'Diferença' && g.grupos[0].destaque === true
+    && !g.grupos[1].rotulo_topo && !g.grupos[1].destaque, g && JSON.stringify(g.grupos));
+  ok('grupos: "rotulo_topo" cortado em 20 caracteres e "destaque" só booleano',
+    (function(){ const k = JSON.parse(JSON.stringify(SAIDA));
+      k.card.grupos = [{ rotulo_topo: 'Diferença entre os grupos no fim do estudo', valor: '1', rotulo: 'a', destaque: 'sim' }, { valor: '2', rotulo: 'b' }];
+      const q = (M.normalizar(k) || {}).card;
+      return !!q && q.grupos[0].rotulo_topo.length <= 20 && q.grupos[0].destaque === true; })()); }
 ok('"imitar" vira "mimetizar"', n && /mimetizar/.test(n.pagina.introducao) && !/\bimitar\b/.test(n.pagina.introducao), n && n.pagina.introducao);
 ok('fármaco em DCB (semaglutida)', n && /semaglutida/.test(JSON.stringify(n.pagina.metodologia)));
 ok('Destaque mantém itens', n && n.pagina.metodologia.some((m) => m.rotulo === 'Destaque' && Array.isArray(m.itens) && m.itens.length === 1));

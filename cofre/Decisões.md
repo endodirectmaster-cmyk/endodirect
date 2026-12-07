@@ -23,6 +23,31 @@ Log de decisões de produto e técnicas (mais recentes no topo).
   professor o aviso de lista aparece marcado "só para N alunos". Conferido no banco: conta convidada recebe 2
   avisos, conta de fora recebe 1. Backups `bkp_rpc_member_content_20261207` e
   `main-antes-convite-depoimento-20261207`; md5 do resto do payload intacto. Testes em `test-mural-avisos.js`.
+- **🃏 UM MODELO DE CARD POR TIPO DE ESTUDO NO MURAL (2026-12-07, v589).** Quatro protótipos do professor,
+  um por mensagem: *"Ajuste os demais cards do mural de artigos seguindo a imagem"*, depois ECR e revisão,
+  depois metanálise, depois *"Agora o CARD COMPLETO (o que abre em 'Ver card completo')"*. O card deixa de
+  ter uma forma só: **ECR** tem etiqueta de veredito (BENEFÍCIO / SEM BENEFÍCIO, faixa vermelha quando o
+  ensaio é negativo) e os três grupos, o primeiro deles a diferença; **metanálise** tem forest plot ou
+  tabela de desfechos, com heterogeneidade e estudos incluídos; **revisão** tem escada de evidência e "o que
+  levar para a prática"; **comparação de condutas** tem tabela; **diretriz** não tem bolinhas de evidência.
+  Com GRADE, as bolinhas passam a ser a **certeza** e o rótulo do pé vira "Certeza da evidência".
+  🧨 **Três armadilhas pagas.** (1) `muralCardV3(c)` decidia "formato novo" por `resultado||pratica`: os
+  modelos novos caíam no texto "Página completa do artigo" e só o primeiro card aparecia. Passou a aceitar
+  `grupos||forest||tabela||escada||mecanismo||conclusao_frase`. (2) O **eixo do zero** ficava fixo em 50%, então
+  −13,5% e +2,7% desenhavam para o mesmo lado; `muralEscalaZero` monta a escala linear sobre
+  `[min(0,menor), max(0,maior)]` e vale também no card completo e na página. (3) Tabela de 4 colunas em 1/3 da
+  grade **quebra palavra no meio** ("complicaçõe s"): card com `tabela` ou `forest` ocupa duas colunas
+  (`.mv-card-larga`) e a grade virou `align-items:start` + `grid-auto-flow:dense`. Prosa de card e de página
+  **justificada**, como o professor pediu. Provas: `test-mural-prototipo.js` (13 conferências) e harness de
+  pré-visualização com os cards reais.
+- **🧨 O REALCE DO 1º GRUPO DO ENSAIO CLÍNICO NÃO CHEGAVA AO BANCO (2026-12-07, PR #1301).** O protótipo pede
+  que o primeiro grupo do card de ECR seja a **diferença** entre os grupos, de fundo navy e número amarelo
+  (`rotulo_topo` + `destaque`). A regra estava no pedido à IA e o `index.html` já desenhava, mas `normCardV3`
+  montava cada grupo só com `{valor, rotulo, nota}` e **descartava os dois campos** — os cards saíam com os
+  três grupos iguais. Achado por um subagente que notou que mandava os campos e eles não chegavam.
+  **Lição:** campo novo no protótipo pede sempre as duas pontas — o desenho no `index.html` **e** o
+  normalizador em `lib/mural-artigo.js`; o pedido à IA sozinho não grava nada. Seis cards de ECR já gravados
+  foram regravados das respostas que já traziam os campos. Dois testes em `test-mural-artigo.js`.
 - **📐 PÁGINA DO ARTIGO DO MURAL COM TEXTO JUSTIFICADO (2026-12-07, v588).** Professor: *"Deixe todos os textos
   no modo justificado"*. 🧨 Em 06/12 ele havia recusado **a hifenização** (*"blocos longos de texto justificado
   com hifenização (de-gradação)"*), e a correção da época desligou as duas coisas. Agora `.mv-pag :is(p,li,dd,summary)`
