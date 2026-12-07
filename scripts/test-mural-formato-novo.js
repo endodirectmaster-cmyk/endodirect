@@ -33,11 +33,13 @@ ok(faixa.length > 50 && /<b>'\+esc\(muralTitulo\(destaque\)/.test(faixa) && !/mu
 ok(/if\(!admin\)\{try\{var _mt=Number\(acervoTotais&&acervoTotais\.mural\)-semCard\.length;if\(isFinite\(_mt\)&&_mt>total\)total=_mt;\}catch\(e\)\{\}\}/.test(grade), 'aluno: total do Mural vem do servidor (o mesmo do painel do professor), sem os artigos ainda sem infográfico');
 const sqlMural = require('fs').readFileSync(require('path').join(__dirname, '..', 'supabase', 'mural-total-no-acervo.sql'), 'utf8');
 ok(/'mural',\s+coalesce\(\(select n from mural\), 0\)/.test(sqlMural) && /ocultos as materialized/.test(sqlMural) && !/where not \(coalesce\(g\.p->'radar_hidden'/.test(sqlMural), 'SQL: total do Mural com os ocultos lidos uma vez (a 1ª versão relia o payload por item e passou de 60 s)');
-// 🧨 07/12/2026 INVERTEU a regra de 30/11: o professor viu o espaço vazio que a altura do maior card deixava
-// no meio dos outros e pediu "grade alinhada pelo topo e altura do card de acordo com o conteúdo".
-ok(/\n\.mv-grade\{align-items:start\}/.test(html) && /\n\.mv-card>\.mv-pe\{margin-top:auto\}/.test(html)
-  && /\n\.mv-card\.mv-fechado \.mv-corpo\.mv-corpo3\{height:auto\}/.test(html),
-  '🧨 grade alinhada pelo topo, cada card com a altura do seu conteúdo (professor, 07/12: sem espaço vazio no meio)');
+// 🧨 TERCEIRA VOLTA desta regra (07/12/2026, à tarde): a linha pareia de novo (`stretch`), mas agora com
+// tetos no recolhido, e a sobra de altura fica ENTRE o conteúdo e a conclusão — nunca no meio do card.
+// Em 30/11 era stretch com altura fixa no corpo; de manhã virou start (cada card com a sua altura).
+ok(/\n\.mv-grade\{align-items:stretch\}/.test(html) && /\n\.mv-card>\.mv-pe\{margin-top:auto\}/.test(html)
+  && /\.mv-card\.mv-fechado \.mv3>\.mv3-conc\{margin-top:auto\}/.test(html)
+  && /\.mv3-card\{gap:\.6rem;align-self:stretch;display:flex;flex-direction:column\}/.test(html),
+  '🧨 altura pareada na linha, conclusão e rodapé embaixo (professor, 07/12 à tarde)');
 ok(/if\(v\.tipo==='esquema'\)return '<div class="mv-esq">'/.test(js) && /v\.tipo==='barras'\|\|v\.tipo==='esquema'/.test(js), 'esquema desenhado no card e no topo da página do artigo');
 // Professor, 30/11/2026: "só permite subir para o site aqueles que já estão prontos" → sem o aviso "Infográfico em preparo";
 // o aviso que ocupa o espaço fica só no artigo de antes do formato novo (ver test-mural-faixa-e-card-pronto.js).
@@ -82,10 +84,10 @@ ok(!/<b>Limitação:<\/b>/.test(js) && !/Cautela:/.test(js) && /<h3>Limitações
     && /var mec=muralMecanismoHTML\(c\.mecanismo\),mini=muralMiniHTML\(c\.mini\);/.test(v3) && /if\(mec\)return/.test(v3)
     && /var blocos=\[\],gr=muralGruposHTML\(c\.grupos\);/.test(v3) && /if\(gr\)blocos\.push\(gr\);/.test(v3)
     && /muralForestHTML\(c\.forest\)/.test(v3) && /muralTabelaCardHTML\(c\.tabela\)/.test(v3)
-    && /muralEscadaHTML\(c\.escada\)/.test(v3) && /muralBarrasZeroHTML\(r\.grafico/.test(v3)
-    && /muralPraticaNumHTML\(c\.levar\|\|c\.pratica\)/.test(v3) && /muralNaoMostrouHTML\(c\.nao_mostrou\)/.test(v3)
+    && /muralEscadaHTML\(c\.escada,3\)/.test(v3) && /muralBarrasZeroHTML\(r\.grafico/.test(v3)
+    && /muralPraticaNumHTML\(c\.levar\|\|c\.pratica,3,0,muralLevarRot\(a,c\)\)/.test(v3) && /muralNaoMostrouHTML\(c\.nao_mostrou\)/.test(v3)
     && /class="mv2-res"><small>Resultado/.test(v3)
-    && /class="mv3-conc"><b>Conclusão:<\/b>/.test(v3)
+    && /class="mv3-conc"><span class="mv3-conc-tx"><b>Conclusão:<\/b>/.test(v3)  // 07/12: o corte de 3 linhas foi para o <span>
     && /g\.tipo==='sequencia'/.test(js) && /g\.tipo==='proporcao'/.test(js) && /var MV_ICO=\{/.test(js)
     && /if\(muralCardV3\(c\)\)\{\s*corpo=muralCardV3HTML\(a,c\);/.test(js)
     && /function muralCardV3\(c\)\{\s*return !!\(c&&\(c\.resultado\|\|c\.pratica\|\|c\.grupos\|\|c\.forest\|\|c\.tabela\|\|c\.escada\|\|c\.mecanismo\|\|c\.conclusao_frase\)\);/.test(js),

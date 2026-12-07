@@ -56,7 +56,17 @@ const BASIC_PASS = (process.env.PAGARME_WEBHOOK_BASIC_PASS || '').trim();
 const AVULSO_DIAS = Number(process.env.ENDODIRECT_AVULSO_DIAS || 365);
 
 const PAID_EVENTS = ['order.paid', 'charge.paid', 'subscription.charged', 'invoice.paid'];
-const REVOKE_EVENTS = ['charge.refunded', 'charge.chargedback', 'subscription.canceled', 'subscription.cancelled'];
+// 🧨 CANCELAR A ASSINATURA NÃO CORTA O PERÍODO JÁ PAGO (07/12/2026). Uma aluna pediu o cancelamento da mensal três
+// dias depois da cobrança do ciclo. O cancelamento da assinatura estava junto do estorno em REVOKE_EVENTS: o acesso
+// virava 'canceled' na hora e ela perderia o plano 28 dias antes do fim do período que já tinha pago — o contrário
+// do que a plataforma promete nas perguntas frequentes ("a assinatura mensal pode ser cancelada a qualquer momento;
+// o acesso vale até o fim do período já pago, sem renovação no ciclo seguinte") e no cartão da conta. Agora o
+// cancelamento da assinatura desliga na hora só o acesso SEM data de fim ou com a data já vencida; com data no
+// futuro a linha continua ativa e expira sozinha (endodirect_acessos_ativos() exige expires_at > now()), e a
+// renovação não acontece porque quem cobra é o pagar.me. Estorno e contestação seguem cortando na hora: ali o
+// dinheiro voltou — e só ali a venda sai da comissão do cupom.
+const CANCEL_ASSINATURA_EVENTS = ['subscription.canceled', 'subscription.cancelled'];
+const REVOKE_EVENTS = ['charge.refunded', 'charge.chargedback'];
 const PASTDUE_EVENTS = ['charge.payment_failed', 'invoice.payment_failed'];
 
 function json(res, status, body) {
@@ -206,7 +216,7 @@ async function acessosDoEvento(info) {
   const vistos = {};
   const linhas = [];
   for (const filtro of filtros) {
-    const r = await fetch(`${SUPABASE_URL}/rest/v1/endodirect_acessos?${filtro}&select=id,scope,status`, { headers: sbHeaders() });
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/endodirect_acessos?${filtro}&select=id,scope,status,expires_at,notes`, { headers: sbHeaders() });
     // Falha ao ler o banco vira 500: o pagar.me reenvia o evento depois.
     if (!r.ok) throw new Error(`GET acessos ${r.status}`);
     const rows = await r.json();
@@ -216,6 +226,37 @@ async function acessosDoEvento(info) {
     }
   }
   return linhas;
+}
+
+// Marca na linha o dia em que a assinatura foi cancelada, sem repetir se o pagar.me reenviar o evento.
+// A nota é informativa (o `notes` guarda o plano, e `lib/founder.js` procura ':fundador' nele).
+function notaCancelamento(notes) {
+  const atual = String(notes || '').trim();
+  if (atual.indexOf('assinatura cancelada em ') >= 0) return atual;
+  const marca = 'assinatura cancelada em ' + new Date().toISOString().slice(0, 10);
+  return atual ? atual + ' · ' + marca : marca;
+}
+
+// Cancelamento da assinatura: quem já pagou o ciclo fica até o fim dele.
+async function cancelarRenovacao(info, agoraMs) {
+  const linhas = await acessosDoEvento(info);
+  const agora = typeof agoraMs === 'number' ? agoraMs : Date.now();
+  const mantidos = [], cortados = [];
+  for (const row of linhas) {
+    const fim = row.expires_at ? Date.parse(row.expires_at) : NaN;
+    const quando = new Date().toISOString();
+    if (row.expires_at && !isNaN(fim) && fim > agora) {
+      await patchById(row.id, { notes: notaCancelamento(row.notes), updated_at: quando });
+      mantidos.push(row);
+    } else {
+      await patchById(row.id, { status: 'canceled', notes: notaCancelamento(row.notes), updated_at: quando });
+      cortados.push(row);
+    }
+  }
+  if (!linhas.length) {
+    console.warn('[webhook] nenhum acesso ligado ao cancelamento (assinatura=' + (info.subscriptionId || '-') + ')');
+  }
+  return { linhas, mantidos, cortados };
 }
 
 async function setStatusDoEvento(info, status) {
@@ -402,6 +443,19 @@ module.exports = async function handler(req, res) {
       }
       await sendSetPasswordEmail(info.email);
       return json(res, 200, { ok: true, action: 'activated', email: info.email, scopes: scopes, authConfigured: auth !== null });
+    }
+
+    if (CANCEL_ASSINATURA_EVENTS.indexOf(type) >= 0) {
+      const { linhas, mantidos, cortados } = await cancelarRenovacao(info);
+      return json(res, 200, {
+        ok: true,
+        action: linhas.length ? (mantidos.length ? 'renovacao_cancelada' : 'revoked') : 'nenhum_acesso_do_pedido',
+        email: info.email, pedido: info.orderId || null, assinatura: info.subscriptionId || null,
+        scopes: linhas.map((l) => l.scope),
+        ate: mantidos.map((l) => l.expires_at),
+        revogados: cortados.map((l) => l.scope),
+        authConfigured: auth !== null
+      });
     }
 
     if (REVOKE_EVENTS.indexOf(type) >= 0 || PASTDUE_EVENTS.indexOf(type) >= 0) {

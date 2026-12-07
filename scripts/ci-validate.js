@@ -2903,6 +2903,7 @@ try {
 // MURAL NOS PROTÓTIPOS APROVADOS (06/12/2026): card recolhido e completo, e a página do artigo em duas colunas.
 try {
   execFileSync(process.execPath, [path.join('scripts', 'test-mural-prototipo.js')], { stdio: 'pipe' });
+  execFileSync(process.execPath, [path.join('scripts', 'test-mural-card-altura.js')], { stdio: 'pipe' });
   ok('Mural nos protótipos: tipo de estudo colorido, mecanismo, nível em bolinhas, página em 2 colunas com ficha e "Na prática"');
 } catch (e) {
   const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
