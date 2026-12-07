@@ -4099,14 +4099,16 @@ html[data-theme="dark"] .mvt-nav{background:rgba(125,160,220,.16);color:#9db8e8;
 .mv-niv small{font-size:.66rem;color:var(--t3);line-height:1.3}
 .mv3-pe{flex-wrap:wrap;row-gap:.3rem}
 /* Nível · subtipo · acesso aberto juntos à esquerda; "Ver card completo" à direita. */
-/* Rodapé numa linha só, sem reticências: com "acesso aberto" a linha fica no limite, então o rótulo e o selo
-   usam um corpo um pouco menor (professor, 07/12/2026). */
-.mv-card .mv3-pe{justify-content:flex-start;gap:.3rem;flex-wrap:nowrap}
+/* Rodapé: nível · subtipo · acesso aberto à esquerda e "Ver card completo" à direita, sem reticências.
+   🧨 Com `nowrap` o texto passava da borda do card e saía cortado no painel do professor, onde a coluna é
+   estreita (07/12/2026): agora a linha QUEBRA quando não cabe, e o botão desce inteiro, à direita. */
+.mv-card .mv3-pe{justify-content:flex-start;gap:.3rem;flex-wrap:wrap;row-gap:.25rem}
 .mv-card .mv3-pe .mv-niv>em{font-size:.6rem}
 .mv-card .mv3-pe .mv-oa{font-size:.62rem}
-.mv-card .mv3-pe .mv-niv{flex-wrap:nowrap;min-width:0}
-.mv-card .mv3-pe .mv-niv small{white-space:nowrap}
-.mv-card .mv3-pe>*{flex:0 0 auto}
+.mv-card .mv3-pe .mv-niv{flex-wrap:wrap;min-width:0}
+.mv-card .mv3-pe .mv-niv small{white-space:normal}
+.mv-card .mv3-pe>*{flex:0 1 auto;max-width:100%}
+.mv-card .mv3-pe>.mv-tg{flex:0 0 auto}
 .mv3-pe>.mv-tg{width:auto;margin-left:auto;padding-top:0;border-top:0;color:var(--blue);font-weight:700}
 /* ── MODELOS DE CARD POR TIPO DE ESTUDO (protótipos de 07/12/2026) ───────────────────────────────────
    Etiqueta de resultado, nome do estudo, chips de desenho/inclusão, gráfico com eixo no zero, mini forest
@@ -4261,7 +4263,9 @@ html[data-theme="dark"] .mv3-lim h4{color:#fbbf24}
    folga; antes ela virava dois vazios (o bloco visual era centralizado). Agora quem cresce é a caixa do conteúdo
    — a escada, os cards de número, a tabela, os itens numerados —, e a sobra some. A legenda e o aviso não crescem.
    O título deixa de reservar 3 linhas (`.mv-card h3` tem altura fixa, do card anterior): clampa em 3, sem reservar. */
-.mv3-card h3{height:auto;max-height:4.05em}
+/* 🧨 Sem reticências no título (professor, 07/12/2026): na coluna estreita do painel um título de 4 linhas
+   era cortado com "…". O card do formato novo não clampa o título — a linha da grade acomoda. */
+.mv3-card h3{display:block;height:auto;max-height:none;overflow:visible}
 /* A linha da revista passou a levar o PRIMEIRO AUTOR (07/12/2026), e com ele estourava a largura: o nome da
    revista saía cortado ("Diabetes, Obesity and Metaboli…"). Aqui ela quebra em duas linhas, sem reticências. */
 .mv3-card .mv-meta{white-space:normal;flex-wrap:wrap}
@@ -36195,12 +36199,18 @@ function muralNaoMostrouHTML(t){
   t=String(t||'').trim();
   return t?'<div class="mv-nao"><b>⚠ O que a metanálise não mostrou:</b> '+esc(t)+'</div>':'';
 }
+// NOTA CINZA do card recolhido: só a legenda, que explica sigla ou termo, em 1 linha (professor, 07/12/2026:
+// "remover 'Seguimento: não informado…', 'Números de estudos citados na revisão…' e afins"). De onde vêm os
+// números e o seguimento passam para o card completo.
 function muralLegendaHTML(c){
+  var t=String((c&&c.legenda)||'').trim();
+  return t?'<p class="mv-leg">'+esc(t)+'</p>':'';
+}
+function muralFonteNumHTML(c){
   var ps=[];
-  if(c.legenda)ps.push(String(c.legenda).trim());
-  if(c.fonte_numeros)ps.push('Números de '+String(c.fonte_numeros).trim()+'.');
-  if(c.seguimento)ps.push('Seguimento: '+String(c.seguimento).trim()+'.');
-  return ps.length?'<p class="mv-leg">'+esc(ps.join(' '))+'</p>':'';
+  if(c&&c.fonte_numeros)ps.push('Números de '+String(c.fonte_numeros).trim()+'.');
+  if(c&&c.seguimento)ps.push('Seguimento: '+String(c.seguimento).trim()+'.');
+  return ps.length?'<p class="mv3-p mv-leg">'+esc(ps.join(' '))+'</p>':'';
 }
 // Número comprido (101.736, +9,41%) encolhe para caber numa linha só dentro da caixa de 84px (07/12/2026).
 function muralNumCls(v){
@@ -36309,7 +36319,7 @@ function muralCardMaisHTML(a,c){
   // O que não coube no recolhido (teto de 3): os degraus e os itens numerados seguintes abrem aqui, logo
   // abaixo dos três primeiros, sem repetir o que já está na tela (professor, 07/12/2026).
   var sobra=muralEscadaHTML(c.escada,0,3)+muralPraticaNumHTML(c.levar||c.pratica,0,3,muralLevarRot(a,c)+' (continuação)')
-    +muralTabelaCardHTML(c.tabela,0,4);
+    +muralTabelaCardHTML(c.tabela,0,4)+muralFonteNumHTML(c);
   var res='';
   if(c.resultados&&c.resultados.length)res='<ul class="mv3-li">'+c.resultados.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>';
   else{
