@@ -89,8 +89,16 @@ ok('números grandes 22px, numa linha, em caixa de 84px',
 ok('notas 11px (legenda, nota do forest e da tabela, rótulo do número)',
   /\.mv-leg\{margin:0;font-size:11px/.test(html) && /\.mv-for-n\{font-size:11px/.test(html)
   && /\.mv-tb-n\{[^}]*font-size:11px/.test(html) && /\.mv-gr span\{display:block;font-size:11px/.test(html));
-ok('🧨 etiqueta do veredito: 11px, peso 700, sem itálico, numa linha, em pílula',
-  /\.mv-esc-t>em\{font-style:normal;font-size:11px;font-weight:700;[^}]*border-radius:999px;[^}]*white-space:nowrap/.test(html));
+// Professor (07/12/2026), com print do app: "dá para diminuir um pouco a fonte dessas palavras de
+// associação, não associado. Ficou muito grande." A etiqueta caiu de 11px para 10px, com a pílula mais
+// justa; o título do degrau segue em 13px, então o veredito fica sempre menor que o nome do estudo.
+ok('🧨 etiqueta do veredito: 10px, peso 700, sem itálico, numa linha, em pílula',
+  /\.mv-esc-t>em\{font-style:normal;font-size:10px;font-weight:700;[^}]*border-radius:999px;[^}]*white-space:nowrap/.test(html));
+ok('🧨 a etiqueta do veredito é menor que o título do degrau', (function(){
+  var e=(html.match(/\.mv-esc-t>em\{[^}]*font-size:(\d+)px/)||[])[1];
+  var b=(html.match(/\.mv-esc-t>b\{font-size:(\d+)px/)||[])[1];
+  return e&&b&&Number(e)<Number(b);
+})());
 ok('🧨 o seletor da etiqueta é .mv-esc-t (filho certo): com .mv-esc-l>em o veredito caía no <em> padrão',
   /\.mv-esc-t>em\{/.test(html) && !/\.mv-esc-l>em\{/.test(html));
 ok('título do degrau 13px e peso 700', /\.mv-esc-t>b\{font-size:13px;font-weight:700/.test(html));

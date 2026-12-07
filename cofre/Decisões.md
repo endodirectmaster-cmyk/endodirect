@@ -8,6 +8,14 @@ atualizado: 2026-12-07
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **ETIQUETA DO VEREDITO NA ESCADA: 10px (2026-12-07, v595).** Professor, com print do aplicativo: *"Acho que
+  dá para diminuir um pouco a fonte dessas palavras de associação, não associado. Ficou muito grande."*
+  `.mv-esc-t>em` caiu de 11px para 10px, com a pílula mais justa (`padding:.13rem .4rem`). O título do degrau
+  segue em 13px, então o veredito fica sempre menor que o nome do estudo — regra conferida no teste. ⚠️ No print
+  dele as palavras saíam em itálico, sem pílula e quebrando em duas linhas, e com cores que não batem com o
+  código: era o aplicativo servindo uma versão em cache anterior ao PR #1303. Vale lembrar disto antes de
+  perseguir um defeito de layout que não se reproduz aqui: conferir a versão do `sw.js` que o aparelho carregou.
+  Teste: `test-mural-card-altura.js`.
 - **BREAKING NEWS E COMUNICADO NO MURAL DE AVISOS DO DASHBOARD (2026-12-07, v594).** Professor, com print:
   *"teve a aprovação dessa medicação, dessas novas 2 canetas ... e mesmo assim no mural ainda está a notícia
   antiga ... Sempre que tiver algum novo breaking news, automaticamente já substitui o anterior ... não precisa
