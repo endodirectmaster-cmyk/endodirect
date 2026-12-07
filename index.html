@@ -4150,6 +4150,13 @@ html[data-theme="dark"] .mv3-lim h4{color:#fbbf24}
 .mv3-bt-doi{background:#f59e0b;color:#3d2e05}
 .mv3-bt-doi:hover{background:#d97706;color:#fff}
 @media(max-width:520px){.mv3-bts{grid-template-columns:1fr}}
+/* 🧨 TODO TEXTO CORRIDO DO CARD JUSTIFICADO (professor, 07/12/2026: "lembrando que todos os textos devem
+   sair em modo justificado"), sem hifenização e com a última linha à esquerda — a mesma regra da página do
+   artigo e do resto da plataforma. Fora: números, etiquetas, chips e cabeçalho de tabela, que não são texto
+   corrido; e as células da tabela, estreitas demais para justificar sem abrir buraco entre as palavras. */
+.mv3-card :is(.mv3-conc,.mv-leg,.mv-nao,.mv-for-n,.mv-tb-n,.mv3-p,.mv3-cab p,.mv-het p),
+.mv3-card :is(.mv-esc-l>span,.mv-lev li,.mv3-top li,.mv3-li li,.mv3-np span,.mv-mini span)
+{text-align:justify;text-align-last:left;-webkit-hyphens:none;hyphens:none}
 /* 🧨 NENHUM TEXTO CORTADO no card novo (professor, 07/12/2026). Os cortes de 30/11 valiam para a altura fixa,
    que não existe mais aqui. */
 .mv3-card .mv2-chips b,.mv3-card .mv2-chips em,.mv3-card .mv2-seq li>b,.mv3-card .mv2-seq li>em,
