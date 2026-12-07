@@ -164,8 +164,10 @@ ok('sem data de publicação, a hora do radar serve de reserva', dp({ at: 1 }) =
 }
 
 // ── 4. CSS: sem hifenização, coluna fixa e a ordem do celular ────────────────
-ok('🧨 texto da página à esquerda e sem hifenização',
-  /\.mv-pag :is\(p,li,dd,summary\)\{text-align:left!important;text-align-last:auto!important;-webkit-hyphens:none!important;hyphens:none!important\}/.test(html));
+// 07/12/2026: justificado, mas SEM hifenização — o que o professor recusou em 06/12 foi a palavra
+// partida ("de-gradação"), não a justificação. A última linha fica à esquerda.
+ok('🧨 texto da página justificado e sem hifenização, última linha à esquerda',
+  /\.mv-pag :is\(p,li,dd,summary\)\{text-align:justify!important;text-align-last:left!important;-webkit-hyphens:none!important;hyphens:none!important\}/.test(html));
 ok('coluna da direita fixa ao rolar', /\.mv-lado\{[^}]*position:sticky/.test(html));
 ok('🧨 no celular, Ficha rápida e "Na prática" vêm DEPOIS do título, não antes',
   /\.mv-pag-main,\.mv-lado\{display:contents\}/.test(html)

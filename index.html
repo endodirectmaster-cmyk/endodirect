@@ -4127,9 +4127,12 @@ html[data-theme="dark"] .mv-vd-sem b{color:#fbbf24}
 .mv-sec3{margin:0 0 1.3rem;padding-top:1rem;scroll-margin-top:1rem}
 .mv-sec3 h2{font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin:0 0 .55rem}
 .mv-sec3 h3{font-size:.84rem;font-weight:700;color:var(--tx);margin:.9rem 0 .3rem}
-/* 🧨 Texto à ESQUERDA e SEM hifenização (professor, 06/12/2026: "Blocos longos de texto justificado com
-   hifenização (de-gradação)"). A regra geral do Mural justifica e hifeniza: aqui ela é desfeita. */
-.mv-pag :is(p,li,dd,summary){text-align:left!important;text-align-last:auto!important;-webkit-hyphens:none!important;hyphens:none!important}
+/* 🧨 Texto JUSTIFICADO e SEM HIFENIZAÇÃO (professor, 07/12/2026: "Deixe todos os textos no modo
+   justificado"). O que o incomodou em 06/12 foi a hifenização ("de-gradação"), não a justificação —
+   por isso aqui justifica com `hyphens:none` e a ÚLTIMA LINHA à esquerda, como no resto da plataforma
+   (.mural-text, .q-stem, .rsm). Vale para todo o texto corrido da página: contexto, desenho do estudo,
+   resultados, limitações, conclusão, ficha rápida e "Na prática". */
+.mv-pag :is(p,li,dd,summary){text-align:justify!important;text-align-last:left!important;-webkit-hyphens:none!important;hyphens:none!important}
 .mv-sec3 p,.mv-sec3 li{font-size:.86rem;line-height:1.65;color:var(--t2)}
 .mv-sec3 p{margin:0 0 .55rem;max-width:66ch}
 .mv-sec3 ul{margin:.1rem 0 0;padding-left:1.1rem}
@@ -4655,7 +4658,7 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
   <div class="modal-box">
     <div class="modal-hdr"><span class="modal-hdr-title">🌟 Seu depoimento</span><button class="modal-close" id="depo-close">✕</button></div>
     <div id="depo-body" class="modal-body">
-      <div id="depo-intro" style="font-size:.83rem;line-height:1.5;color:var(--t2);background:var(--s2,#f6f8fc);border-radius:9px;padding:.6rem .7rem;margin-bottom:.9rem"></div>
+      <div id="depo-intro" style="font-size:.83rem;line-height:1.5;color:var(--t2);background:var(--s2,#f6f8fc);border-radius:9px;padding:.6rem .7rem;margin-bottom:.9rem;text-align:justify;text-align-last:left"></div>
       <div style="margin-bottom:.85rem"><div class="flbl" style="margin-bottom:.4rem">O seu depoimento</div>
         <textarea id="depo-text" rows="5" placeholder="O que a plataforma mudou no seu estudo? O que você mais usa no dia a dia?" style="width:100%;font-size:.81rem;resize:vertical"></textarea>
         <div id="depo-conta" style="font-size:.72rem;color:var(--t2);margin-top:.25rem">Duas ou três frases bastam.</div>
@@ -25996,6 +25999,11 @@ function depoConvite(){
   });
   return achado;
 }
+function depoSaudacao(){
+  var p=String((currentUser&&currentUser.name)||'').trim().split(/\s+/)[0]||'';
+  if(!p)return 'Olá!';
+  return 'Olá, '+p.charAt(0).toUpperCase()+p.slice(1)+'!';
+}
 function depoSetStatus(m,cor){var s=document.getElementById('depo-status');if(s){s.textContent=m||'';s.style.color=cor||'var(--t2)';}}
 function depoAbrir(auto){
   var c=depoConvite();if(!c)return;
@@ -26003,8 +26011,10 @@ function depoAbrir(auto){
   document.getElementById('depo-body').style.display='block';
   document.getElementById('depo-success').style.display='none';
   var intro=document.getElementById('depo-intro');
-  if(intro)intro.textContent=String(c.convite||'').trim()
-    ||'A equipe do Endodirect está montando a página inicial do site e quer mostrar ali o que os alunos acham da plataforma. Se você autorizar, o seu comentário entra lá com o seu nome.';
+  // Saudação pelo PRIMEIRO NOME da conta (pedido do professor, 07/12/2026): o convite chega a três
+  // pessoas, não a uma lista. Sem nome na conta, só "Olá!".
+  if(intro)intro.innerHTML='<b>'+esc(depoSaudacao())+'</b> '+esc(String(c.convite||'').trim()
+    ||'A equipe do Endodirect está montando a página inicial do site e quer mostrar ali o que os alunos acham da plataforma. O seu depoimento é muito importante para nós e para o nosso crescimento. Se você autorizar, o seu comentário entra lá com o seu nome.');
   var tx=document.getElementById('depo-text');if(tx)tx.value='';
   var nm=document.getElementById('depo-nome');if(nm)nm.value=String((currentUser&&currentUser.name)||'').trim();
   var cg=document.getElementById('depo-cargo');if(cg)cg.value='';
