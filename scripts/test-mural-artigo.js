@@ -76,6 +76,15 @@ ok('tira HTML', n && n.pagina.introducao.indexOf('<b>') < 0);
       k.card.grupos = [{ rotulo_topo: 'Diferença entre os grupos no fim do estudo', valor: '1', rotulo: 'a', destaque: 'sim' }, { valor: '2', rotulo: 'b' }];
       const q = (M.normalizar(k) || {}).card;
       return !!q && q.grupos[0].rotulo_topo.length <= 20 && q.grupos[0].destaque === true; })()); }
+// 🧨 07/12/2026, o professor revendo os prints: "Notas cinza abaixo dos números: no máximo 1 linha, só para explicar
+// sigla que aparece no card." A legenda era cortada em 260 caracteres (três linhas de cinza no card estreito).
+{ const j = JSON.parse(JSON.stringify(SAIDA));
+  j.card.legenda = 'SF-36: questionário geral de qualidade de vida. ' + 'x'.repeat(200);
+  const g = (M.normalizar(j) || {}).card;
+  ok('legenda cortada em 120 caracteres (1 linha)', !!g && g.legenda && g.legenda.length <= 120, g && String(g.legenda || '').length); }
+{ const prompt = String(M.PROMPT || M.prompt || require('fs').readFileSync(require('path').join(__dirname, '..', 'lib', 'mural-artigo.js'), 'utf8'));
+  ok('o contrato da legenda proíbe descrever os números e o gráfico',
+    /NUNCA diga o que os números grandes são/.test(prompt) && /as barras mostram/.test(prompt) && /até 120 caracteres/.test(prompt)); }
 ok('"imitar" vira "mimetizar"', n && /mimetizar/.test(n.pagina.introducao) && !/\bimitar\b/.test(n.pagina.introducao), n && n.pagina.introducao);
 ok('fármaco em DCB (semaglutida)', n && /semaglutida/.test(JSON.stringify(n.pagina.metodologia)));
 ok('Destaque mantém itens', n && n.pagina.metodologia.some((m) => m.rotulo === 'Destaque' && Array.isArray(m.itens) && m.itens.length === 1));

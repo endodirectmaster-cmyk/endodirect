@@ -8,6 +8,30 @@ atualizado: 2026-12-07
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🌟 CARDS DO MURAL: ALTURA PAREADA, VEREDITO EM PÍLULA, AUTOR E LEGENDA DE UMA LINHA (2026-12-07, v590).**
+  Professor, revendo os prints do dia: *"Texto dos cards alinhado à esquerda"*, *"Veredito da escada de evidência:
+  etiqueta pequena… alinhada à direita do título da linha"*, *"ALTURA HOMOGÊNEA dos cards na mesma linha da grade"*,
+  *"Sem espaço vazio no meio"*, *"PRIMEIRO AUTOR em todos os cards, na linha da revista"*, *"Notas cinza abaixo dos
+  números: no máximo 1 linha, só para explicar sigla que aparece no card"*.
+  **Vocabulário do veredito pelo tipo de estudo:** observacional → Associação / Sem associação / Incerto; ensaio →
+  Benefício / Sem efeito / Dano. Verde favorável, cinza nulo, âmbar incerto, vermelho só em risco ou dano.
+  **Tipo novo "Estudo qualitativo"** (nível 2), e nele o bloco numerado vira "Temas encontrados".
+  **Limites do card recolhido:** título 3 linhas, 3 chips, escada 3 linhas, 3 itens de prática, 3 números, conclusão
+  3 linhas; o que passa abre no card completo.
+  **Ordem "Mais relevantes":** estudo clínico (ECR, metanálise, coorte, diretriz, qualitativo) acima de revisão
+  narrativa, e esta acima de pré-clínico.
+  - 🧨 **`.mv-esc-l>em` nunca casou:** a etiqueta do veredito fica em `.mv-esc-t`, e o seletor errado deixava o
+    veredito em itálico, no tamanho herdado, quebrando em duas linhas. Lição: conferir o seletor contra a marcação
+    que a função realmente gera, não contra a que se imagina.
+  - 🧨 **Com um card ABERTO na grade, o recolhido volta à altura do conteúdo** (`.mv-grade:has(>.mv-card.mv-aberto)`):
+    senão ele estica até a altura do card completo do vizinho e as caixas da escada viram tiras vazias.
+  - 🧨 **O corte da conclusão foi para um `<span>`:** `overflow:hidden` recorta no limite do PADDING, e a 4ª linha
+    aparecia pela metade dentro do respiro de baixo.
+  - 🧨 **O autor vem do PubMed, não do texto:** o full text quase nunca traz a lista de autores, e 757 dos 762 cards
+    estavam sem. `fetchArticles` passou a devolver "Zeng L, et al" na mesma chamada que já trazia o tipo de
+    publicação. O PubMed devolve a letra acentuada como entidade numérica (`&#xe1;`), que agora é decodificada.
+  - **Legenda:** 120 caracteres (era 260) e só para abrir sigla que aparece no card.
+
 - **🌟 PEDIDO DE DEPOIMENTO DENTRO DA PLATAFORMA, SÓ PARA AS CONTAS CONVIDADAS (2026-12-07, v588).**
   Professor: *"Pede dentro da plataforma. Pede para os 3 um feedback para postar na landing page"* e, depois,
   *"Mande na janela inicial assim que eles entram"*. O convite é um **aviso do Mural do Dashboard** com
