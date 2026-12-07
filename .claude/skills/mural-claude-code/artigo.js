@@ -102,10 +102,12 @@ async function texto(fila, pasta, opts) {
   const pts = {};
   // Primeiro autor do PubMed, na mesma chamada: a linha da revista do card leva "Zeng L, et al" (07/12/2026).
   const aut = {};
+  // Revista ABREVIADA (ISOAbbreviation), na mesma chamada: o cabeçalho do card leva "Metabolism", não o nome inteiro.
+  const rev = {};
   const pmids = lista.map((x) => String(x.pmid || '')).filter((x) => /^\d+$/.test(x));
   if (pmids.length) {
     const { fetchArticles } = P.lib('pubmed.js');
-    for (let i = 0; i < pmids.length; i += 50) ((await fetchArticles(pmids.slice(i, i + 50)).catch(() => [])) || []).forEach((a) => { pts[a.pmid] = a.publicationTypes || []; aut[a.pmid] = a.autor || ''; });
+    for (let i = 0; i < pmids.length; i += 50) ((await fetchArticles(pmids.slice(i, i + 50)).catch(() => [])) || []).forEach((a) => { pts[a.pmid] = a.publicationTypes || []; aut[a.pmid] = a.autor || ''; rev[a.pmid] = a.journal || ''; });
   }
   const prontos = [], semTexto = [], semResumo = [], ocultar = [], depois = [];
   const oculta = (it, r) => ocultar.push({ sid: it.source_id, motivo: 'regra do professor (30/11): ' + r.categoria + ' (' + r.por + ')', titulo: String(it.titulo || '').slice(0, 140) });
@@ -115,6 +117,7 @@ async function texto(fila, pasta, opts) {
     const regra = P.tipoOculto({ titulo: it.titulo, link: it.link, studyType: it.studyType, pubTypes: pts[String(it.pmid || '')] });
     if (regra) { oculta(it, regra); continue; }
     if (aut[String(it.pmid || '')] && !it.autor) it.autor = aut[String(it.pmid || '')];
+    if (rev[String(it.pmid || '')] && !it.revista_abrev) it.revista_abrev = rev[String(it.pmid || '')];
     if (prontos.length >= teto) { depois.push(it.source_id); continue; }
     let fonte = await M.obterTexto(it).catch(() => null);
     let motivo = 'sem_texto';
@@ -219,6 +222,8 @@ async function validar(pasta, opts) {
     }
     // O autor vem do PubMed (item.autor), não da leitura do texto: o full text quase nunca traz a lista de autores.
     if (!out.card.autor && item.autor) out.card.autor = String(item.autor).slice(0, 70);
+    // A revista abreviada também vem do PubMed (ISOAbbreviation), nunca da leitura do texto.
+    if (!out.card.revista_abrev && item.revista_abrev) out.card.revista_abrev = String(item.revista_abrev).slice(0, 40);
     const meta = Object.assign({}, out.meta, { modelo: 'claude-code', origem });
     ok.push({ sid, arq: f, card: out.card, pagina: out.pagina, base: out.base, meta,
       md5_card: P.md5(P.jsonbTexto(out.card)), md5_pagina: P.md5(P.jsonbTexto(out.pagina)), numeros_fora: out.meta.numeros_fora || [] });

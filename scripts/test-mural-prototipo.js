@@ -39,13 +39,15 @@ function corpo(nome) {
   ok('🧨 os campos do protótipo são opcionais no normalizador (o card vale pelos campos de sempre)',
     /Object\.assign\(card, normCardV3\(c\), normCardV4\(c\)\);/.test(lib) && /const o = c \|\| \{\}, out = \{\};[\s\S]{0,200}if \(TIPOS_ESTUDO\.indexOf\(t\) >= 0\) out\.tipo_estudo = t;/.test(lib)
     && !/faltou\.push\('(tipo_estudo|mecanismo|na_pratica|conclusao_frase)'\)/.test(lib));
-  ok('o prompt pede tipo de estudo, mecanismo, mini-cards, grupos, conclusão em uma frase, desenho, na prática e referência',
-    ['tipo_estudo:', 'mecanismo (SÓ quando', 'mini (SÓ quando', 'grupos (SÓ quando', 'conclusao_frase:', '- desenho:', 'na_pratica:', 'referencia:']
-      .every((x) => lib.indexOf(x) > 0));
+  // 07/12/2026: o fluxograma pré-clínico ("mecanismo"/"mini") saiu do prompt com o critério de inclusão — estudo de
+  // célula, animal ou bancada não entra mais no Mural. O normalizador segue aceitando os campos nos cards antigos.
+  ok('o prompt pede tipo de estudo, grupos, conclusão em uma frase, desenho, na prática e referência, e não pede mais o fluxograma pré-clínico',
+    ['tipo_estudo:', '- grupos (', 'conclusao_frase:', '- desenho:', 'na_pratica:', 'referencia:'].every((x) => lib.indexOf(x) > 0)
+    && lib.indexOf('- mecanismo (') < 0 && lib.indexOf('- mini (') < 0);
   ok('a página pede contexto em tópicos, desenho em 3 cartões, detalhe de bancada recolhido e resultados agrupados',
     ['- contexto:', '- desenho: EXATAMENTE 3 cartões', '- desenho_mais:', '- resultados.grupos:'].every((x) => lib.indexOf(x) > 0));
-  ok('🧨 nível de evidência: pré-clínico 1, observacional 3, ECR 4, metanálise 5 (a régua que o professor deu)',
-    /NIVEL_EVIDENCIA = \{ preclinico: 1, caso: 1, revisao: 2, observacional: 3, sistematica: 4, ecr: 4, metanalise: 5, diretriz: 5 \}/.test(lib));
+  ok('🧨 nível de evidência: revisão narrativa 2, sistemática 3, ECR 4, metanálise 5 (a régua final de 07/12/2026)',
+    /NIVEL_EVIDENCIA = \{ preclinico: 1, caso: 1, revisao: 2, observacional: 3, sistematica: 3, ecr: 4, metanalise: 5, diretriz: 5 \}/.test(lib));
   ok('veredito de "Na prática" só nos três valores combinados',
     /const VEREDITOS = \['muda', 'reforca', 'sem_aplicacao'\];/.test(lib));
   // 07/12/2026: os modelos por tipo de estudo. Também TODOS opcionais.
@@ -53,7 +55,7 @@ function corpo(nome) {
     /function normCardV4\(c\) \{\s*const o = c \|\| \{\}, out = \{\};/.test(lib)
     && !/out\.ok = [^\n]*(forest|escada|tabela|resultado_tipo)/.test(lib));
   ok('listas fechadas: resultado do ensaio, base da metanálise, certeza (GRADE) e veredito da escada',
-    /const RESULTADOS_ECR = \['beneficio', 'sem_beneficio', 'nao_inferior', 'dano'\];/.test(lib)
+    /const RESULTADOS_ECR = \['beneficio', 'sem_beneficio', 'nao_inferior', 'dano', 'extensao'\];/.test(lib)
     && /const BASES_META = \['ecr', 'observacional', 'rede'\];/.test(lib)
     && /const CERTEZAS = \['alta', 'moderada', 'baixa', 'muito_baixa'\];/.test(lib)
     && /const VEREDITOS_ESCADA = \['associacao', 'sem_associacao', 'sem_associacao_clara', 'sinal_fraco', 'incerto'\];/.test(lib));
@@ -99,8 +101,10 @@ ok('revisão narrativa', tipo({ studyType: 'Revisão narrativa' }) === 'revisao'
 ok('🧨 nada casa: observacional (nunca fica sem etiqueta)', tipo({ studyType: '' }) === 'observacional');
 const niv = (t) => vm.runInContext('muralTipoMeta({},{tipo_estudo:"' + t + '"}).nivel', ctxc);
 const meta = (c) => JSON.parse(vm.runInContext('JSON.stringify(muralTipoMeta({},' + JSON.stringify(c) + '))', ctxc));
-ok('bolinhas: 1 pré-clínico, 3 observacional, 4 ECR, 5 metanálise de ensaios',
-  niv('preclinico') === 1 && niv('observacional') === 3 && niv('ecr') === 4 && niv('metanalise') === 5);
+// 07/12/2026 (regras finais): metanálise de ECR vale 4 e só chega a 5 com certeza alta (GRADE).
+ok('bolinhas: 1 pré-clínico, 3 observacional, 4 ECR, 4 metanálise de ensaios (5 só com certeza alta)',
+  niv('preclinico') === 1 && niv('observacional') === 3 && niv('ecr') === 4 && niv('metanalise') === 4
+  && meta({ tipo_estudo: 'metanalise', certeza: 'alta' }).nivel === 5);
 // 🧨 07/12/2026: a metanálise diz de QUE estudos é feita, e as bolinhas passam a ser a CERTEZA (GRADE) da
 // própria metanálise — "metanálise com certeza baixa = 2 bolinhas", não 5.
 ok('🧨 metanálise de observacionais vale 3, não 5',
@@ -120,7 +124,8 @@ ok('etiqueta de resultado do ensaio clínico, com a cor de cada caso',
   && /mvr-dano/.test(selo('dano')) && selo('') === '');
 const bolas = vm.runInContext('muralNivelHTML(4,"ECR")', ctxc);
 ok('o HTML das bolinhas tem 5, com 4 acesas e o nível escrito para quem lê por leitor de tela',
-  (bolas.match(/<i/g) || []).length === 5 && (bolas.match(/class="on"/g) || []).length === 4 && /Nível de evidência 4 de 5/.test(bolas));
+  // 07/12/2026 (regras finais): o rodapé escreve "Evidência" (ou "Certeza"); o leitor de tela ouve a frase inteira.
+  (bolas.match(/<i/g) || []).length === 5 && (bolas.match(/class="on"/g) || []).length === 4 && /Nível de evidência 4 de 5/.test(bolas) && /<em>Evidência<\/em>/.test(bolas));
 const dp = (a) => vm.runInContext('muralDataPub(' + JSON.stringify(a) + ')', ctxc);
 ok('🧨 a data é a da publicação no PubMed', dp({ publicationDate: '04/12/2026', at: 1 }) === '04/12/2026');
 ok('só mês e ano também valem', dp({ publicationDate: '12/2026' }) === '12/2026' && dp({ publicationDate: '2026' }) === '2026');

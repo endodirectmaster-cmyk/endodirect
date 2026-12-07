@@ -84,7 +84,8 @@ ok(!/<b>Limitação:<\/b>/.test(js) && !/Cautela:/.test(js) && /<h3>Limitações
 { const v3 = js.slice(js.indexOf('function muralVisualCardHTML(a,c){'), js.indexOf('muralNoticeCardHTML=function(a,admin){'));
   ok(v3.length > 2000
     && /var mec=muralMecanismoHTML\(c\.mecanismo\),mini=muralMiniHTML\(c\.mini\);/.test(v3) && /if\(mec\)return/.test(v3)
-    && /var blocos=\[\],gr=muralGruposHTML\(c\.grupos\);/.test(v3) && /if\(gr\)blocos\.push\(gr\);/.test(v3)
+    // 07/12/2026 (regras finais): com tabela ou forest plot, os números grandes não entram — o card não repete a tabela.
+    && /var blocos=\[\],gr=muralGruposHTML\(c\.grupos\);/.test(v3) && /if\(gr&&!fo&&!tb\)blocos\.push\(gr\);/.test(v3)
     && /muralForestHTML\(c\.forest\)/.test(v3) && /muralTabelaCardHTML\(c\.tabela\)/.test(v3)
     && /muralEscadaHTML\(c\.escada,3\)/.test(v3) && /muralBarrasZeroHTML\(r\.grafico/.test(v3)
     && /muralPraticaNumHTML\(c\.levar\|\|c\.pratica,3,0,muralLevarRot\(a,c\)\)/.test(v3) && /muralNaoMostrouHTML\(c\.nao_mostrou\)/.test(v3)

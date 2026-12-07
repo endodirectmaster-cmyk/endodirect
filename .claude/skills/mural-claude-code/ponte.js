@@ -168,8 +168,13 @@ function textos(o, acc) {
   return a;
 }
 function vetadaEm(o) {
-  const { temVetada } = lib('mural-artigo.js');
-  const t = textos(o).find((s) => temVetada(s) || /\bF\s?T[34]\b/.test(s));
+  const { temVetada, temVetadaCard } = lib('mural-artigo.js');
+  const ft4 = (s) => /\bF\s?T[34]\b/.test(s);
+  // O jargão de IA de 07/12/2026 vale no card (o que o professor lê); na página, a régua é a de sempre.
+  const card = o && typeof o === 'object' && !Array.isArray(o) && o.card ? o.card : null;
+  const resto = card ? Object.assign({}, o, { card: null }) : o;
+  const t = (card ? textos(card).find((s) => temVetadaCard(s) || ft4(s)) : '')
+    || textos(resto).find((s) => temVetada(s) || ft4(s));
   return t ? t.slice(0, 100) : '';
 }
 // ---------------------------------------------------------------------------------------------------------------------
@@ -182,7 +187,14 @@ function vetadaEm(o) {
 // ---------------------------------------------------------------------------------------------------------------------
 // Perspectiva clínica e relato/série de casos entram na regra em 01/12/2026 (professor: "retirar os artigos de
 // perspectiva clínica, este relato e série de casos, tanto do filtro como também do nosso radar diário").
-const CATEGORIAS_OCULTAS = ['carta', 'resposta a carta', 'editorial', 'comentário', 'perspectiva', 'errata', 'relato de caso', 'série de casos', 'estudo genético'];
+// CRITÉRIO DE INCLUSÃO (professor, 07/12/2026): "O mural é para artigos com aplicação clínica. Entram apenas:
+// ensaio clínico randomizado (fase 2, 3 ou 4); metanálise (de ensaios clínicos ou de estudos observacionais);
+// artigo de revisão com foco clínico (diagnóstico, tratamento, conduta); diretriz e consenso; discussão clínica,
+// comunicado e Breaking News. NÃO entram: estudo experimental/pré-clínico (células, animais), relato de caso,
+// série de casos, estudo observacional (coorte, caso-controle, transversal, qualitativo), estudo de fase 1 e
+// revisão de ciência básica sem aplicação clínica (mecanismo molecular, biomarcador ainda sem uso clínico)."
+// As três novas categorias entram na mesma regra que já ocultava carta, editorial e errata.
+const CATEGORIAS_OCULTAS = ['carta', 'resposta a carta', 'editorial', 'comentário', 'perspectiva', 'errata', 'relato de caso', 'série de casos', 'estudo genético', 'pré-clínico', 'observacional', 'fase 1', 'ciência básica'];
 const PUBTYPE_OCULTO = [
   ['carta', /^(?:letter|correspondence)$/],
   ['resposta a carta', /^(?:reply|response|author'?s? reply)$/],
@@ -216,6 +228,28 @@ const TITULO_OCULTO = [
   ['estudo genético', /\bmendelian\s+randomi[sz]ation\b|\brandomiza[cç][aã]o\s+mendeliana\b|\bgenome[-\s]?wide\s+association\b|\bGWAS\b|\bestudo\s+gen[ée]tico\b|\bgenetically\s+proxied\b/i],
   ['errata', /^(?:erratum|errata|corrigend(?:um|a))\b|^corrections?\s*(?::|–|—|-\s|to\b|$)|^(?:notice\s+of\s+)?retraction(?:\s+(?:note|notice|statement))?\s*(?::|–|—|-\s|to\b|$)|^expression\s+of\s+concern\b|\b(?:erratum|corrigendum)\b/i]
 ];
+// O que SEMPRE entra, mesmo que o título cite coorte ou camundongo (a metanálise de observacionais entra; o ensaio
+// clínico que cita o modelo animal na introdução também). Conferido ANTES das regras de exclusão.
+const INCLUI_SEMPRE = /\bmeta-?anal|\bmetanalis|systematic review|revisao sistematica|randomi[sz]ed|randomizad|controlled trial|ensaio clinico|\brct\b|guideline|diretriz|consensus|consenso|position statement|posicionament/i;
+// Exclusão pelo TÍTULO ou pelo "tipo de estudo" do radar (nunca pelo resumo: lá a palavra aparece de passagem).
+const FORA_DO_CRITERIO = [
+  ['fase 1', /\bphase\s*(?:1|i)\b|\bfase\s*(?:1|i)\b|first[-\s]in[-\s]human/i],
+  ['pré-clínico', /\bin\s+vitro\b|\bin\s+vivo\b|\bex\s+vivo\b|\bmice\b|\bmouse\b|\bmurine\b|\brats?\b|\brodent/i],
+  ['pré-clínico', /\bzebrafish\b|\bdrosophila\b|\bcell\s+lines?\b|\bcultured\s+cells\b|\bknock(?:out|in)\b|\btransgenic\b|\borganoid/i],
+  ['pré-clínico', /camundong|\bmurino\b|\bratos?\b|linhagem celular|cultura de celulas?|\bknockout\b|modelo animal|pre-?clinic|experimental com modelos/i],
+  ['observacional', /\bcohort\s+(?:study|analysis|of)\b|\bcase[-\s]control\b|\bcross[-\s]sectional\b|\bregistry[-\s]based\b|\bretrospective\s+(?:cohort|study|analysis|review)\b|\bprospective\s+cohort\b/i],
+  ['observacional', /\bqualitative\s+(?:study|descriptive|analysis)\b|semi[-\s]?structured\s+interviews?|\bfocus\s+groups?\b|\bthematic\s+analysis\b/i],
+  ['observacional', /\bcoorte\b|caso-controle|\btransversal\b|estudo observacional|estudo qualitativo|entrevistas? semiestruturad|grupo focal|analise tematica|estudo ecologico/i]
+];
+// Devolve a categoria fora do critério, ou '' quando o item entra. `titulo` e `studyType` só; nunca o resumo.
+function foraDoCriterio(d) {
+  const o = d || {};
+  const alvo = [String(o.titulo || ''), String(o.studyType || '')].join(' ');
+  if (INCLUI_SEMPRE.test(alvo)) return '';
+  const semAc = semAcento(alvo);
+  for (const [cat, re] of FORA_DO_CRITERIO) if (re.test(alvo) || re.test(semAc)) return cat;
+  return '';
+}
 const ESTUDO_OCULTO = { carta: 'carta', resposta: 'resposta a carta', errata: 'errata', editorial: 'editorial', comentario: 'comentário',
   perspectiva: 'perspectiva', correspondencia: 'carta', correcao: 'errata', relato: 'relato de caso', serie: 'série de casos' };
 const semAcento = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -235,6 +269,10 @@ function tipoOculto(d) {
   const gen = TITULO_OCULTO.find((x) => x[0] === 'estudo genético');
   if (gen && gen[1].test(String(o.studyType || ''))) return { categoria: 'estudo genético', por: 'tipo de estudo: ' + String(o.studyType).slice(0, 60) };
   if (String(o.tipoMural || '').trim() === 'Estudo Genético') return { categoria: 'estudo genético', por: 'tipoMural: Estudo Genético' };
+  // Critério de inclusão de 07/12/2026: pré-clínico, observacional (coorte, caso-controle, transversal,
+  // qualitativo) e fase 1 não entram no mural.
+  const fc = foraDoCriterio(o);
+  if (fc) return { categoria: fc, por: 'critério de inclusão (07/12/2026): ' + fc };
   const m = semAcento(o.studyType).trim().toLowerCase().match(/^([a-z]+)/);
   if (m && ESTUDO_OCULTO[m[1]]) return { categoria: ESTUDO_OCULTO[m[1]], por: 'tipo de estudo: ' + String(o.studyType).slice(0, 60) };
   return null;
@@ -307,5 +345,5 @@ function jsonDaResposta(txt) {
 module.exports = {
   RAIZ, lib, garantirProxy, dormir, comIA, capturarPedido, lerJsonSql, lerJson, lerRespostas, arquivosFonte, gravar, gravarSql, slug, entidades,
   q, jb, jsonbTexto, md5, JANELA_RADAR_SQL, textos, vetadaEm, jsonDaResposta,
-  CATEGORIAS_OCULTAS, tipoOculto, categoriaOcultar, sqlOcultarBloco, sqlOcultarConf, sqlOcultar
+  CATEGORIAS_OCULTAS, tipoOculto, foraDoCriterio, categoriaOcultar, sqlOcultarBloco, sqlOcultarConf, sqlOcultar
 };
