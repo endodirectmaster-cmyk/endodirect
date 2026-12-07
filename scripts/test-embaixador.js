@@ -78,7 +78,7 @@ const DIA = 86400000;
   ok(item({ titulo: 'Acabou', inicio: '2027-03-01', fim: '2027-03-10' }) === null, 'congresso que já acabou não aparece');
   ok(item({ titulo: 'Hoje é o último dia', inicio: '2027-03-09', fim: '2027-03-11' }) !== null, 'no último dia do evento ainda aparece');
   ok(item({ titulo: 'Link ruim', inicio: '2027-03-10', fim: '2027-03-12', link: 'javascript:alert(1)' }).link === '', 'link que não é http(s) não vira botão');
-  ok(/manuais\.sort\(porData\)\.concat\(congs,autos\.sort\(porData\)\)/.test(corpo('avisosDoMural')), 'mural: avisos do professor primeiro, depois congressos, depois videoaulas e aulas');
+  ok(/manuais\.sort\(porData\)\.concat\(noticias,congs,autos\.sort\(porData\)\)/.test(corpo('avisosDoMural')), 'mural: avisos do professor primeiro, depois a notícia do Mural, depois congressos, depois videoaulas e aulas');
   ok(/a\.credito\?'<div class="dav-cred">Divulgação: '\+esc\(a\.credito\)/.test(corpo('renderDashAvisos')) && /var data=a\.quando\|\|/.test(corpo('renderDashAvisos')), 'mural mostra o período do evento e "Divulgação: …"');
 }
 
