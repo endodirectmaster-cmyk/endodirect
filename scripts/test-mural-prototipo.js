@@ -37,7 +37,7 @@ function corpo(nome) {
   const m = require(path.join(raiz, 'lib', 'mural-artigo.js'));
   ok('lib/mural-artigo exporta o que o teste precisa', typeof m === 'object');
   ok('🧨 os campos do protótipo são opcionais no normalizador (o card vale pelos campos de sempre)',
-    /Object\.assign\(card, normCardV3\(c\)\);/.test(lib) && /const o = c \|\| \{\}, out = \{\};[\s\S]{0,200}if \(TIPOS_ESTUDO\.indexOf\(t\) >= 0\) out\.tipo_estudo = t;/.test(lib)
+    /Object\.assign\(card, normCardV3\(c\), normCardV4\(c\)\);/.test(lib) && /const o = c \|\| \{\}, out = \{\};[\s\S]{0,200}if \(TIPOS_ESTUDO\.indexOf\(t\) >= 0\) out\.tipo_estudo = t;/.test(lib)
     && !/faltou\.push\('(tipo_estudo|mecanismo|na_pratica|conclusao_frase)'\)/.test(lib));
   ok('o prompt pede tipo de estudo, mecanismo, mini-cards, grupos, conclusão em uma frase, desenho, na prática e referência',
     ['tipo_estudo:', 'mecanismo (SÓ quando', 'mini (SÓ quando', 'grupos (SÓ quando', 'conclusao_frase:', '- desenho:', 'na_pratica:', 'referencia:']
@@ -48,6 +48,22 @@ function corpo(nome) {
     /NIVEL_EVIDENCIA = \{ preclinico: 1, caso: 1, revisao: 2, observacional: 3, sistematica: 4, ecr: 4, metanalise: 5, diretriz: 5 \}/.test(lib));
   ok('veredito de "Na prática" só nos três valores combinados',
     /const VEREDITOS = \['muda', 'reforca', 'sem_aplicacao'\];/.test(lib));
+  // 07/12/2026: os modelos por tipo de estudo. Também TODOS opcionais.
+  ok('🧨 os campos dos modelos de 07/12 também são opcionais (nenhum entra na conta do card válido)',
+    /function normCardV4\(c\) \{\s*const o = c \|\| \{\}, out = \{\};/.test(lib)
+    && !/out\.ok = [^\n]*(forest|escada|tabela|resultado_tipo)/.test(lib));
+  ok('listas fechadas: resultado do ensaio, base da metanálise, certeza (GRADE) e veredito da escada',
+    /const RESULTADOS_ECR = \['beneficio', 'sem_beneficio', 'nao_inferior', 'dano'\];/.test(lib)
+    && /const BASES_META = \['ecr', 'observacional', 'rede'\];/.test(lib)
+    && /const CERTEZAS = \['alta', 'moderada', 'baixa', 'muito_baixa'\];/.test(lib)
+    && /const VEREDITOS_ESCADA = \['associacao', 'sem_associacao', 'sem_associacao_clara', 'sinal_fraco', 'incerto'\];/.test(lib));
+  ok('o prompt pede os modelos novos e as regras do professor',
+    ['- resultado_tipo (SÓ quando', '- estudo_nome:', '- chips:', '- metanalise_base (SÓ quando', '- certeza (SÓ em',
+     '- forest (metanálise que compara', '- tabela (comparação entre', '- escada (revisão que COMPARA',
+     '- levar (revisão SEM escada)', '- nao_mostrou (metanálise)', '- legenda:', '- fonte_numeros e seguimento',
+     '- outros_desfechos e seguranca', '- heterogeneidade (metanálise', '- estudos_citados (revisão'].every((x) => lib.indexOf(x) > 0));
+  ok('🧨 nada de "pontos percentuais" e nada de I² no texto da heterogeneidade',
+    /nunca "pontos percentuais" ou "pp"/.test(lib) && /NUNCA escreva I² no texto/.test(lib));
   // Regras de texto do protótipo que o prompt tem de carregar.
   ok('regras de texto do protótipo no prompt (sigla explicada, sem AUC/HR/OR, "solicitar")',
     /NADA de sigla sem explicação/.test(lib) && /AUC, HR, OR, NNT/.test(lib) && /"Solicitar", nunca "pedir"/.test(lib));

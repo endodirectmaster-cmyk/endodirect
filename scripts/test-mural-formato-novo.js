@@ -83,7 +83,7 @@ ok(!/<b>Limitação:<\/b>/.test(js) && !/Cautela:/.test(js) && /<h3>Limitações
     && /var blocos=\[\],gr=muralGruposHTML\(c\.grupos\);/.test(v3) && /if\(gr\)blocos\.push\(gr\);/.test(v3)
     && /muralForestHTML\(c\.forest\)/.test(v3) && /muralTabelaCardHTML\(c\.tabela\)/.test(v3)
     && /muralEscadaHTML\(c\.escada\)/.test(v3) && /muralBarrasZeroHTML\(r\.grafico/.test(v3)
-    && /muralPraticaNumHTML\(c\.pratica\)/.test(v3) && /muralNaoMostrouHTML\(c\.nao_mostrou\)/.test(v3)
+    && /muralPraticaNumHTML\(c\.levar\|\|c\.pratica\)/.test(v3) && /muralNaoMostrouHTML\(c\.nao_mostrou\)/.test(v3)
     && /class="mv2-res"><small>Resultado/.test(v3)
     && /class="mv3-conc"><b>Conclusão:<\/b>/.test(v3)
     && /g\.tipo==='sequencia'/.test(js) && /g\.tipo==='proporcao'/.test(js) && /var MV_ICO=\{/.test(js)

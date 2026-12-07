@@ -35996,7 +35996,7 @@ function muralVisualCardHTML(a,c){
   // Com os três números grandes, o gráfico SEM negativo fica só no card completo ("Figura principal"): no
   // recolhido ele repetiria os mesmos valores logo abaixo deles.
   if(gr)blocos.push(gr);
-  if(!blocos.length){var pn=muralPraticaNumHTML(c.pratica);if(pn)blocos.push(pn);}
+  if(!blocos.length){var pn=muralPraticaNumHTML(c.levar||c.pratica);if(pn)blocos.push(pn);}
   if(blocos.length)return '<div class="mv3-vis">'+blocos.join('')+muralLegendaHTML(c)+muralNaoMostrouHTML(c.nao_mostrou)+'</div>';
   var nums=(r.numeros||[]).slice(0,3);
   if(!graf&&!nums.length)return '';
