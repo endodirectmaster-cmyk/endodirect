@@ -52,11 +52,12 @@ const AGORA = Date.UTC(2026, 10, 13, 15, 0, 0), D = 86400000;
 // ⚠️ dirIsVisibleAnyTipo de propósito "quebrada" (recusa tudo): o mural NÃO pode depender da aba
 // ativa (no Dashboard ela só aceitava capítulo público, e toda videoaula dos Resumos sumia).
 const ctx = { Date, Math, String, Array, Number, Object, EMC_SLUG: 'emc',
-  dirIsVisibleAnyTipo: () => false, dirIsRascunho: (d) => !!(d && d.rascunho), dirTemaOf: (d) => d.tema || d.titulo || 'Geral' };
+  dirIsVisibleAnyTipo: () => false, dirIsRascunho: (d) => !!(d && d.rascunho), dirTemaOf: (d) => d.tema || d.titulo || 'Geral',
+  currentUser: { id: 'uid-eu', role: 'aluno', name: 'Aluna Teste', email: 'aluna@exemplo.com' } };
 vm.createContext(ctx);
 const decl = (html.match(/var AVISOS_AUTO_DIAS=\d+,AVISOS_VISIVEIS=\d+,dashAvisosTodos=false,dashAvisosItens=\[\];\nvar AVISO_TIPOS=\{[\s\S]*?\n\};/) || [''])[0];
 ok('constantes do mural declaradas (30 dias)', /AVISOS_AUTO_DIAS=30/.test(decl));
-vm.runInContext(decl + '\n' + ['avisoLinkSeguro', 'avisosDoMural'].map(corpo).join('\n'), ctx);
+vm.runInContext(decl + '\n' + ['avisoLinkSeguro', 'avisoEhPraMim', 'avisosDoMural'].map(corpo).join('\n'), ctx);
 ctx.avisosAlunos = [
   { id: 'a1', tipo: 'edital', titulo: 'Edital publicado', texto: 'Inscrições até 15/12', link: 'https://sbem.org.br/x', at: AGORA - 5 * D },
   { id: 'a2', tipo: 'prova', titulo: 'Simulado sábado', at: AGORA - 1 * D, ate: AGORA + 2 * D },
@@ -127,7 +128,8 @@ ok('excluir pede confirmação', /if\(!confirm\('Excluir o aviso "/.test(bind));
 // o botão do aviso não levar ao episódio.
 {
   const ctxP = { Date, Math, String, Array, Number, Object, EMC_SLUG: 'emc', avisosAlunos: [], diretrizes: [], admCursos: [],
-    dirIsRascunho: () => false, dirTemaOf: () => 'Geral', verPodcast: true };
+    dirIsRascunho: () => false, dirTemaOf: () => 'Geral', verPodcast: true,
+    currentUser: { id: 'uid-eu', role: 'aluno' } };
   ctxP.canSeePanel = (id) => (id === 'podcast' ? ctxP.verPodcast : true);
   ctxP.podcasts = [
     { title: 'FD 111 - Episódio novo', area: 'Diabetes', at: AGORA - 2 * D, tipo: 'rss' },
@@ -138,7 +140,7 @@ ok('excluir pede confirmação', /if\(!confirm\('Excluir o aviso "/.test(bind));
     { title: '   ', area: 'Diabetes', at: AGORA - 1 * D },
   ];
   vm.createContext(ctxP);
-  vm.runInContext(decl + '\n' + ['avisoLinkSeguro', 'avisosDoMural'].map(corpo).join('\n'), ctxP);
+  vm.runInContext(decl + '\n' + ['avisoLinkSeguro', 'avisoEhPraMim', 'avisosDoMural'].map(corpo).join('\n'), ctxP);
   const run = () => JSON.parse(vm.runInContext('JSON.stringify(avisosDoMural(' + AGORA + ').filter(function(a){return a.tipo==="podcast"}).map(function(a){return [a.titulo,a.texto,(a.grupo||[]).map(function(p){return p.titulo+"|"+(p.tipo)+"|"+(!!p.pod)})]}))', ctxP));
   const pods = run();
   ok('🧨 podcast no formato das videoaulas: "N podcast(s) novo(s)", áreas no texto e um botão por episódio (mais novo primeiro); os do mesmo dia num aviso só — veio ' + JSON.stringify(pods),
@@ -171,5 +173,62 @@ ok('🧨 abrir o episódio filtra a área dele, vai à página certa, abre a aba
   && /'<article class="pod-card'\+\(ok\?' pod-ouvido':''\)\+'" data-pod-at="'\+\(\+p\.at\|\|0\)\+'" data-pod-key="'\+esc\(podKey\(p\)\)\+'">/.test(html)
   && /var lista=podOrdenada\(podcasts\.filter/.test(abreEp));
 
+// ── 7. AVISO DE CONTAS ESCOLHIDAS E CONVITE DE DEPOIMENTO (06/12/2026) ──────────────────
+// Professor: "Pede dentro da plataforma. Pede para os 3 um feedback para postar na landing page."
+// 🧨 Modos de quebrar em silêncio:
+//  - o aviso de 3 contas aparecer para a turma toda (o pedido vira constrangimento público);
+//  - o convite não chegar a quem foi convidado;
+//  - a janela enviar sem a autorização marcada (o texto vai para uma página PÚBLICA);
+//  - o depoimento ser descartado no envio, como o feedback era antes de 20/11.
+{
+  const uids = ['uid-eu', 'uid-outra'];
+  ctx.avisosAlunos = [
+    { id: 'd1', tipo: 'depoimento', titulo: 'Seu depoimento na página inicial', texto: 'Duas ou três frases.', uids: uids, at: AGORA - 1 * D },
+    { id: 'd2', tipo: 'depoimento', titulo: 'Convite de outra turma', uids: ['uid-alguem'], at: AGORA - 1 * D },
+    { id: 'd3', tipo: 'aviso', titulo: 'Aviso de todos', at: AGORA - 1 * D },
+  ];
+  ctx.diretrizes = []; ctx.admCursos = [];
+  const meus = () => JSON.parse(vm.runInContext('JSON.stringify(avisosDoMural(' + AGORA + ').map(function(a){return [a.tipo,a.titulo]}))', ctx));
+  ok('🧨 o convite chega a quem está na lista, e o aviso sem lista continua de todos — veio ' + JSON.stringify(meus()),
+    JSON.stringify(meus()) === JSON.stringify([['depoimento', 'Seu depoimento na página inicial'], ['aviso', 'Aviso de todos']]));
+  vm.runInContext("currentUser={id:'uid-ninguem',role:'aluno'}", ctx);
+  ok('🧨 quem não foi convidado não vê convite nenhum', JSON.stringify(meus()) === JSON.stringify([['aviso', 'Aviso de todos']]));
+  vm.runInContext("currentUser=null", ctx);
+  ok('🧨 sem conta (visitante/degustação) o convite não aparece', JSON.stringify(meus()) === JSON.stringify([['aviso', 'Aviso de todos']]));
+  ok('o corte de verdade é no servidor (a cópia deste aparelho pode ser velha)',
+    /\(v->'uids'\)/.test(fs.readFileSync(path.join(raiz, 'supabase', 'aviso-para-alunos-escolhidos.sql'), 'utf8')));
+  ok('🧨 o convite ganha botão "Escrever →" no cartão (e não "Ver →")',
+    /var abre=!a\.grupo&&\(a\.tipo==='video'\|\|a\.tipo==='emc'\|\|a\.tipo==='depoimento'\|\|!!a\.link\)/.test(rda)
+    && /a\.tipo==='depoimento'\?'Escrever →':'Ver →'/.test(rda));
+  ok('🧨 o botão abre a janela do depoimento', /if\(a\.tipo==='depoimento'\)\{depoAbrir\(false\);return;\}/.test(abrir));
+  ok('tipo "depoimento" com ícone 🌟 no mural', /depoimento:\{ico:'🌟',nome:'Convite da equipe Endodirect'\}/.test(decl));
+}
+// A janela: campos, autorização obrigatória e o caminho do envio.
+{
+  const env = corpo('depoEnviar');
+  ok('🧨 sem a autorização marcada o depoimento NÃO é enviado (vai para uma página pública)',
+    /if\(!aut\)\{depoSetStatus\('Marque a autorização para publicar\.'/.test(env) && /var aut=!!\(\(document\.getElementById\('depo-aut'\)\|\|\{\}\)\.checked\)/.test(env));
+  ok('🧨 recusa depoimento curto demais e sem nome', /if\(txt\.length<DEPO_MIN\)/.test(env) && /if\(!nome\)\{depoSetStatus/.test(env));
+  ok('🧨 o depoimento é ENVIADO de verdade (mesmo caminho do suporte) e com a tag "Depoimento"',
+    /fetch\(AI_API_ENDPOINT,\{method:'POST'/.test(env) && /kind:'support'/.test(env) && /category:'Depoimento'/.test(env));
+  ok('o "Obrigado" só aparece depois de o servidor confirmar',
+    /if\(!r\.ok\|\|!d\.ok\)throw new Error/.test(env) && env.indexOf("depo-success'\).style.display='block'") > env.indexOf('fetch(AI_API_ENDPOINT'));
+  ok('o texto, o nome e a autorização vão na mensagem', /DEPOIMENTO PARA A PÁGINA INICIAL/.test(env) && /Autorização para publicar: SIM/.test(env));
+  const abr = corpo('depoAbrir');
+  ok('🧨 a formação vem do cadastro, e o aluno pode trocar como vai aparecer',
+    /function depoPerfilTxt\(\)/.test(html) && /depoPerfilTxt\(\)/.test(env) && /id="depo-trocar"/.test(abr)
+    && /if\(cw\)cw\.style\.display=pt\?'none':'block';/.test(abr) && /if\(cg\)cg\.value=pt;/.test(abr));
+  ok('campos na tela: depoimento, nome, a formação do cadastro e a caixa de autorização',
+    ['depo-text', 'depo-nome', 'depo-perfil', 'depo-cargo', 'depo-aut', 'depo-send', 'depo-cancel'].every((id) => html.includes('id="' + id + '"')));
+  const ab = corpo('depoAbrir'), mb = corpo('maybePedirDepoimento');
+  ok('🧨 a janela só abre para quem foi convidado', /var c=depoConvite\(\);if\(!c\)return;/.test(ab) && /if\(!depoConvite\(\)\)return;/.test(mb));
+  ok('o convite automático respeita "agora não" e o limite de 3', /if\(\(parseInt\(s\.n,10\)\|\|0\)>=DEPO_MAX\)return;/.test(mb)
+    && /if\(s\.ate&&new Date\(s\.ate\)\.getTime\(\)>Date\.now\(\)\)return;/.test(mb) && /if\(depoAuto\)\{depoAdiar\(\);/.test(corpo('depoFechar')));
+  ok('🧨 nunca empilha em cima de outra janela', /if\(anyModalOpen\(\)\)\{setTimeout\(function\(\)\{depoTentar\(n\+1\);\},60000\);return;\}/.test(corpo('depoTentar')));
+  ok('o convite é disparado quando os avisos chegam do servidor',
+    /if\(Array\.isArray\(payload\.avisos_alunos\)\)\{[^\n]*maybePedirDepoimento\(\)/.test(html));
+  ok('respondido, não volta a pedir', /function depoRegistrarEnvio\(\)\{lsSet\('depo_ask',\{n:DEPO_MAX/.test(html) && /depoRegistrarEnvio\(\);/.test(env));
+}
+
 if (bad) { console.log('✗ mural de avisos: ' + bad + ' falha(s)'); process.exit(1); }
-console.log('✓ mural de avisos: chega ao aluno, só o que vale (sem vencidos nem antigos), abre o que anuncia, e o professor escreve no painel; podcasts novos também');
+console.log('✓ mural de avisos: chega ao aluno, só o que vale (sem vencidos nem antigos), abre o que anuncia, e o professor escreve no painel; podcasts novos também; convite de depoimento só para as contas escolhidas');

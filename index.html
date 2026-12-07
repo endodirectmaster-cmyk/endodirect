@@ -4127,9 +4127,12 @@ html[data-theme="dark"] .mv-vd-sem b{color:#fbbf24}
 .mv-sec3{margin:0 0 1.3rem;padding-top:1rem;scroll-margin-top:1rem}
 .mv-sec3 h2{font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin:0 0 .55rem}
 .mv-sec3 h3{font-size:.84rem;font-weight:700;color:var(--tx);margin:.9rem 0 .3rem}
-/* 🧨 Texto à ESQUERDA e SEM hifenização (professor, 06/12/2026: "Blocos longos de texto justificado com
-   hifenização (de-gradação)"). A regra geral do Mural justifica e hifeniza: aqui ela é desfeita. */
-.mv-pag :is(p,li,dd,summary){text-align:left!important;text-align-last:auto!important;-webkit-hyphens:none!important;hyphens:none!important}
+/* 🧨 Texto JUSTIFICADO e SEM HIFENIZAÇÃO (professor, 07/12/2026: "Deixe todos os textos no modo
+   justificado"). O que o incomodou em 06/12 foi a hifenização ("de-gradação"), não a justificação —
+   por isso aqui justifica com `hyphens:none` e a ÚLTIMA LINHA à esquerda, como no resto da plataforma
+   (.mural-text, .q-stem, .rsm). Vale para todo o texto corrido da página: contexto, desenho do estudo,
+   resultados, limitações, conclusão, ficha rápida e "Na prática". */
+.mv-pag :is(p,li,dd,summary){text-align:justify!important;text-align-last:left!important;-webkit-hyphens:none!important;hyphens:none!important}
 .mv-sec3 p,.mv-sec3 li{font-size:.86rem;line-height:1.65;color:var(--t2)}
 .mv-sec3 p{margin:0 0 .55rem;max-width:66ch}
 .mv-sec3 ul{margin:.1rem 0 0;padding-left:1.1rem}
@@ -4645,6 +4648,41 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
       <div style="font-size:2.2rem;margin-bottom:.6rem">🎉</div>
       <div style="font-size:.95rem;font-weight:700;margin-bottom:.8rem">Obrigado pelo feedback!</div>
       <button class="btn btn-primary btn-sm" id="fb-close-ok">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- DEPOIMENTO PARA A PÁGINA INICIAL (06/12/2026). Só abre para a conta convidada
+     (aviso com tipo:'depoimento'); ver depoAbrir e avisoEhPraMim. -->
+<div class="modal-bg" id="depo-modal">
+  <div class="modal-box">
+    <div class="modal-hdr"><span class="modal-hdr-title">🌟 Seu depoimento</span><button class="modal-close" id="depo-close">✕</button></div>
+    <div id="depo-body" class="modal-body">
+      <div id="depo-intro" style="font-size:.83rem;line-height:1.5;color:var(--t2);background:var(--s2,#f6f8fc);border-radius:9px;padding:.6rem .7rem;margin-bottom:.9rem;text-align:justify;text-align-last:left"></div>
+      <div style="margin-bottom:.85rem"><div class="flbl" style="margin-bottom:.4rem">O seu depoimento</div>
+        <textarea id="depo-text" rows="5" placeholder="Qual a sua opinião sobre a plataforma? Você recomendaria para outras pessoas?" style="width:100%;font-size:.81rem;resize:vertical"></textarea>
+        <div id="depo-conta" style="font-size:.72rem;color:var(--t2);margin-top:.25rem">Duas ou três frases bastam.</div>
+      </div>
+      <div style="margin-bottom:.8rem"><div class="flbl" style="margin-bottom:.4rem">Como quer aparecer</div>
+        <input id="depo-nome" type="text" maxlength="60" placeholder="Seu nome" style="width:100%;font-size:.81rem"></div>
+      <div id="depo-perfil" style="font-size:.74rem;color:var(--t3);margin:-.35rem 0 .85rem;line-height:1.45"></div>
+      <div id="depo-cargo-wrap" style="display:none;margin-bottom:.85rem"><div class="flbl" style="margin-bottom:.4rem">Como quer ser identificado</div>
+        <input id="depo-cargo" type="text" maxlength="70" placeholder="Médico(a) Residente · Hospital · UF" style="width:100%;font-size:.81rem"></div>
+      <label for="depo-aut" style="display:flex;gap:.5rem;align-items:flex-start;font-size:.79rem;line-height:1.45;color:var(--t1);background:var(--s2,#f6f8fc);border-radius:9px;padding:.6rem .7rem;margin-bottom:.9rem;cursor:pointer">
+        <input type="checkbox" id="depo-aut" style="margin:.15rem 0 0;flex:0 0 auto">
+        <span>Autorizo o Endodirect a publicar este depoimento, com o nome acima, na página inicial do site.</span>
+      </label>
+      <div style="display:flex;gap:.55rem;justify-content:flex-end;align-items:center">
+        <span id="depo-status" style="flex:1;font-size:.78rem;color:var(--t2)"></span>
+        <button class="btn btn-outline" id="depo-cancel">Agora não</button>
+        <button class="btn btn-primary" id="depo-send">📤 Enviar</button>
+      </div>
+    </div>
+    <div id="depo-success" style="display:none;padding:2rem 1.3rem;text-align:center">
+      <div style="font-size:2.2rem;margin-bottom:.6rem">🌟</div>
+      <div style="font-size:.95rem;font-weight:700;margin-bottom:.4rem">Depoimento enviado. Obrigado!</div>
+      <div style="font-size:.82rem;color:var(--t2);margin-bottom:.9rem">A equipe vai ler antes de publicar.</div>
+      <button class="btn btn-primary btn-sm" id="depo-ok">Fechar</button>
     </div>
   </div>
 </div>
@@ -11115,7 +11153,7 @@ function applyStatePayload(payload,personalOnly){
       try{renderDashDestaques();}catch(e){} // destaques NEJM e Lancet no Dashboard
     }
     if(Array.isArray(payload.adm_questoes))admQuestoes=payload.adm_questoes;
-    if(Array.isArray(payload.avisos_alunos)){avisosAlunos=payload.avisos_alunos;try{lsSet('avisos_alunos',avisosAlunos);}catch(e){}try{renderDashAvisos();}catch(e){}}
+    if(Array.isArray(payload.avisos_alunos)){avisosAlunos=payload.avisos_alunos;try{lsSet('avisos_alunos',avisosAlunos);}catch(e){}try{renderDashAvisos();}catch(e){}try{maybePedirDepoimento();}catch(e){}}
     if(Array.isArray(payload.podcasts))podcasts=payload.podcasts;
     if(Array.isArray(payload.adm_cursos)){admCursos=payload.adm_cursos;try{renderDashAvisos();}catch(e){}} // aulas novas da EMC entram no mural
     if(Array.isArray(payload.adm_estudantes))admEstudantes=normalizeAdmEstudantes(payload.adm_estudantes);
@@ -16004,8 +16042,20 @@ var AVISOS_AUTO_DIAS=30,AVISOS_VISIVEIS=4,dashAvisosTodos=false,dashAvisosItens=
 var AVISO_TIPOS={
   aviso:{ico:'📢',nome:'Aviso'},edital:{ico:'📄',nome:'Edital'},prova:{ico:'📝',nome:'Prova'},
   video:{ico:'🎬',nome:'Videoaula nova'},emc:{ico:'🎓',nome:'Aula nova · Educação Médica Continuada'},
-  congresso:{ico:'📅',nome:'Congresso'},podcast:{ico:'🎧',nome:'Podcast novo'}
+  congresso:{ico:'📅',nome:'Congresso'},podcast:{ico:'🎧',nome:'Podcast novo'},
+  depoimento:{ico:'🌟',nome:'Convite da equipe Endodirect'}
 };
+// AVISO PARA ALGUNS ALUNOS (06/12/2026). `uids` é a lista das contas que recebem o aviso;
+// sem ela o aviso é de todos, como sempre foi. O corte de verdade é no servidor
+// (endodirect_member_content_sem_provas só entrega o aviso a quem está na lista — ver
+// supabase/aviso-para-alunos-escolhidos.sql): aqui a mesma regra vale de novo, porque a
+// cópia guardada neste aparelho pode ser de antes do aviso existir.
+function avisoEhPraMim(a){
+  var u=a&&a.uids;
+  if(!Array.isArray(u)||!u.length)return true;
+  var meu=String((currentUser&&currentUser.id)||'');
+  return !!meu&&u.indexOf(meu)>=0;
+}
 function avisoLinkSeguro(u){u=String(u||'').trim();return /^https?:\/\/[^\s"'<>]+$/i.test(u)?u:'';}
 function avisosDoMural(agora){
   agora=agora||Date.now();
@@ -16014,6 +16064,7 @@ function avisosDoMural(agora){
   (Array.isArray(avisosAlunos)?avisosAlunos:[]).forEach(function(a){
     if(!a||!String(a.titulo||'').trim())return;
     if(a.ate&&+a.ate<hoje0.getTime())return; // venceu
+    if(!avisoEhPraMim(a))return;             // aviso de contas escolhidas
     manuais.push({tipo:AVISO_TIPOS[a.tipo]&&a.tipo!=='video'&&a.tipo!=='emc'?a.tipo:'aviso',titulo:String(a.titulo),texto:String(a.texto||''),link:avisoLinkSeguro(a.link),at:+a.at||0,manual:true});
   });
   // Videoaulas (dos Resumos e das Diretrizes). ⚠️🐛 (14/11/2026) O filtro era dirIsVisibleAnyTipo,
@@ -16160,7 +16211,7 @@ function renderDashAvisos(){
   el.innerHTML='<div class="card dash-avisos"><div class="card-head"><span class="card-title">📌 Mural de avisos</span></div>'
     +'<div class="dav-lista">'+mostra.map(function(a,k){
       var t=AVISO_TIPOS[a.tipo]||AVISO_TIPOS.aviso,novo=ref&&a.at>ref;
-      var abre=!a.grupo&&(a.tipo==='video'||a.tipo==='emc'||!!a.link);
+      var abre=!a.grupo&&(a.tipo==='video'||a.tipo==='emc'||a.tipo==='depoimento'||!!a.link);
       var data=a.quando||(a.at?new Date(a.at).toLocaleDateString('pt-BR'):'');
       return '<div class="dav-item'+(a.manual?' dav-manual':'')+'">'
         +'<span class="dav-ico" aria-hidden="true">'+t.ico+'</span>'
@@ -16170,7 +16221,7 @@ function renderDashAvisos(){
         +(a.credito?'<div class="dav-cred">Divulgação: '+esc(a.credito)+'</div>':'')
         +(a.grupo?'<div class="dav-videos">'+a.grupo.map(function(v,j){var ti=String(v.titulo).toLowerCase(),te=String(v.tema||'').toLowerCase(),comTema=te&&te.indexOf(ti)<0&&ti.indexOf(te)<0;return '<button type="button" class="dav-video" data-aviso-abrir="'+k+':'+j+'"><span class="dav-video-play" aria-hidden="true">▶</span><span><b>'+esc(v.titulo)+'</b>'+(comTema?' · '+esc(v.tema):'')+'</span></button>';}).join('')+'</div>':'')
         +'</div>'
-        +(abre?'<button type="button" class="btn btn-outline btn-sm dav-abrir" data-aviso-abrir="'+k+'">'+(a.link?'Abrir ↗':'Ver →')+'</button>':'')
+        +(abre?'<button type="button" class="btn btn-outline btn-sm dav-abrir" data-aviso-abrir="'+k+'">'+(a.link?'Abrir ↗':a.tipo==='depoimento'?'Escrever →':'Ver →')+'</button>':'')
         +'</div>';
     }).join('')+'</div>'
     +(itens.length>AVISOS_VISIVEIS?'<button type="button" class="dav-mais" id="dav-mais">'+(dashAvisosTodos?'Mostrar menos':'Ver todos os avisos ('+itens.length+')')+'</button>':'')
@@ -16185,6 +16236,7 @@ function renderDashAvisos(){
 // curso da Educação Médica Continuada na subespecialidade da aula (o mesmo caminho da notificação).
 function avisoAbrir(a){
   if(!a)return;
+  if(a.tipo==='depoimento'){depoAbrir(false);return;}
   if(a.link){try{window.open(a.link,'_blank','noopener');}catch(e){}return;}
   if(a.tipo==='emc'){cursoLinkPendente={slug:EMC_SLUG,at:a.emcAt||0};goPanel('cursos');return;}
   if(a.tipo==='podcast'&&a.pod){podcastAbrirEpisodio(a.pod);return;}
@@ -25915,6 +25967,142 @@ function submitFeedback(){
     .then(function(){fbSending=false;if(btn){btn.disabled=false;btn.textContent=antes||'📤 Enviar';}});
 }
 
+// ── DEPOIMENTO PARA A PÁGINA INICIAL (06/12/2026) ──────────────────────────────────────────────
+// Professor: "Pede dentro da plataforma. Pede para os 3 um feedback para postar na landing page."
+// O convite é um aviso do Mural do Dashboard com tipo:'depoimento' e a lista `uids` das contas
+// convidadas — mais ninguém vê o aviso nem a janela. O aluno escreve, diz como quer aparecer e
+// MARCA a autorização: sem a marca o envio não sai, porque o texto vai para uma página pública.
+// A resposta segue o caminho já provado do feedback (POST /api/ai kind:'support' → lib/support.js)
+// e cai na caixa de Suporte do painel com a tag "Depoimento", de onde o professor copia.
+var DEPO_ADIA_DIAS=3;      // "agora não" = três dias de silêncio
+var DEPO_MAX=3;            // no máximo 3 convites por pessoa
+var DEPO_ATRASO_MS=8000;   // na entrada (professor, 07/12: "na janela inicial assim que eles entram"); o gatilho já é a chegada do payload, então o splash e o hydrate passaram
+var DEPO_MIN=25;           // depoimento de uma palavra não serve
+var depoSending=false,depoAuto=false,depoPedido=false;
+function depoEstado(){var s=lsGet('depo_ask');return (s&&typeof s==='object')?s:{n:0,ate:''};}
+function depoAdiar(){
+  var s=depoEstado();
+  s.n=(parseInt(s.n,10)||0)+1;
+  s.ate=new Date(Date.now()+DEPO_ADIA_DIAS*864e5).toISOString();
+  lsSet('depo_ask',s);
+}
+function depoRegistrarEnvio(){lsSet('depo_ask',{n:DEPO_MAX,ate:'',enviado:new Date().toISOString()});}
+// O convite desta conta, se houver (aviso de depoimento ainda no prazo e com o meu uid).
+function depoConvite(){
+  var meu=String((currentUser&&currentUser.id)||'');if(!meu)return null;
+  var hoje0=new Date();hoje0.setHours(0,0,0,0);
+  var achado=null;
+  (Array.isArray(avisosAlunos)?avisosAlunos:[]).forEach(function(a){
+    if(achado||!a||a.tipo!=='depoimento')return;
+    if(a.ate&&+a.ate<hoje0.getTime())return;
+    if(!Array.isArray(a.uids)||a.uids.indexOf(meu)<0)return;
+    achado=a;
+  });
+  return achado;
+}
+function depoSaudacao(){
+  var p=String((currentUser&&currentUser.name)||'').trim().split(/\s+/)[0]||'';
+  if(!p)return 'Olá!';
+  return 'Olá, '+p.charAt(0).toUpperCase()+p.slice(1)+'!';
+}
+// Formação e local NÃO são digitados: vêm do cadastro (professor, 07/12/2026: "formação e cidade
+// não precisa, porque a gente consegue puxar isso do seu perfil"). O perfil guarda o tipo (residente,
+// estudante, outro profissional), a instituição e a UF do CRM — não a cidade.
+function depoPerfilTxt(){
+  var p=(currentUser&&currentUser.profile)||lsGet('user_profile')||{};
+  var partes=[],lbl='';
+  try{lbl=profileDisplayLabel(p)||'';}catch(e){}
+  if(lbl)partes.push(lbl);
+  var inst=p.residencia||p.graduacao||p.especialidade||'';
+  if(inst&&lbl.indexOf(inst)<0)partes.push(inst);
+  if(p.uf)partes.push(String(p.uf).toUpperCase());
+  return partes.join(' · ');
+}
+function depoSetStatus(m,cor){var s=document.getElementById('depo-status');if(s){s.textContent=m||'';s.style.color=cor||'var(--t2)';}}
+function depoAbrir(auto){
+  var c=depoConvite();if(!c)return;
+  depoAuto=!!auto;depoSending=false;
+  document.getElementById('depo-body').style.display='block';
+  document.getElementById('depo-success').style.display='none';
+  var intro=document.getElementById('depo-intro');
+  // Saudação pelo PRIMEIRO NOME da conta (pedido do professor, 07/12/2026): o convite chega a três
+  // pessoas, não a uma lista. Sem nome na conta, só "Olá!".
+  if(intro)intro.innerHTML='<b>'+esc(depoSaudacao())+'</b> '+esc(String(c.convite||'').trim()
+    ||'A equipe do Endodirect está montando a página inicial do site e quer mostrar ali o que os alunos estão achando da plataforma. O seu depoimento é muito importante para nós e para o nosso crescimento. Se você autorizar, o seu comentário estará disponível na página inicial.');
+  var tx=document.getElementById('depo-text');if(tx)tx.value='';
+  var nm=document.getElementById('depo-nome');if(nm)nm.value=String((currentUser&&currentUser.name)||'').trim();
+  var pf=document.getElementById('depo-perfil'),pt=depoPerfilTxt();
+  var cw=document.getElementById('depo-cargo-wrap'),cg=document.getElementById('depo-cargo');
+  if(cg)cg.value=pt;
+  if(cw)cw.style.display=pt?'none':'block';   // sem nada no cadastro, o campo já abre
+  if(pf){
+    pf.innerHTML=pt?('Aparece como: <b>'+esc(pt)+'</b>, do seu cadastro. <button type="button" id="depo-trocar" style="background:none;border:0;padding:0;color:var(--blue2);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline">alterar</button>'):'';
+    pf.style.display=pt?'':'none';
+    var bt2=document.getElementById('depo-trocar');
+    if(bt2)bt2.addEventListener('click',function(){pf.style.display='none';if(cw)cw.style.display='block';if(cg)cg.focus();});
+  }
+  var ok=document.getElementById('depo-aut');if(ok)ok.checked=false;
+  var bt=document.getElementById('depo-send');if(bt){bt.disabled=false;bt.textContent='📤 Enviar';}
+  var cn=document.getElementById('depo-cancel');if(cn)cn.textContent=depoAuto?'Agora não':'Fechar';
+  depoSetStatus('');
+  document.getElementById('depo-modal').style.display='flex';
+}
+function depoFechar(){
+  // Fechar um convite AUTOMÁTICO é "agora não": conta a tentativa e adia.
+  if(depoAuto){depoAdiar();depoAuto=false;}
+  document.getElementById('depo-modal').style.display='none';
+}
+function depoEnviar(){
+  if(depoSending)return;
+  var txt=String(((document.getElementById('depo-text')||{}).value)||'').trim();
+  var nome=String(((document.getElementById('depo-nome')||{}).value)||'').trim();
+  var cw=document.getElementById('depo-cargo-wrap'),cgi=document.getElementById('depo-cargo');
+  var cargo=(cw&&cw.style.display!=='none'&&cgi)?String(cgi.value||'').trim():depoPerfilTxt();
+  var aut=!!((document.getElementById('depo-aut')||{}).checked);
+  if(txt.length<DEPO_MIN){depoSetStatus('Escreva um pouco mais: duas ou três frases.','var(--red)');return;}
+  if(!nome){depoSetStatus('Diga como quer aparecer na página.','var(--red)');return;}
+  if(!aut){depoSetStatus('Marque a autorização para publicar.','var(--red)');return;}
+  var email=fbSessionEmail();
+  if(!email){depoSetStatus('Entre na sua conta para enviar.','var(--red)');return;}
+  var msg='DEPOIMENTO PARA A PÁGINA INICIAL\n\n"'+txt+'"\n\n— '+nome+(cargo?' · '+cargo:'')
+    +'\n\nAutorização para publicar: SIM, marcada pelo aluno em '+new Date().toLocaleString('pt-BR')+'.';
+  var btn=document.getElementById('depo-send'),antes=btn?btn.textContent:'';
+  depoSending=true;if(btn){btn.disabled=true;btn.textContent='Enviando…';}
+  depoSetStatus('');
+  fetch(AI_API_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',
+    body:JSON.stringify({kind:'support',name:(currentUser&&currentUser.name)||'',email:email,category:'Depoimento',message:msg,
+      context:'depoimento · página inicial · '+((currentUser&&currentUser.role)||'visitante')})})
+    .then(function(r){return r.json().catch(function(){return{};}).then(function(d){if(!r.ok||!d.ok)throw new Error((d&&d.error)||'Falha ao enviar.');return d;});})
+    .then(function(){
+      depoRegistrarEnvio();
+      depoAuto=false;
+      document.getElementById('depo-body').style.display='none';
+      document.getElementById('depo-success').style.display='block';
+    })
+    .catch(function(e){depoSetStatus((e&&e.message)||'Falha ao enviar. Tente de novo.','var(--red)');})
+    .then(function(){depoSending=false;if(btn){btn.disabled=false;btn.textContent=antes||'📤 Enviar';}});
+}
+function depoTentar(n){
+  if(n>=5)return;
+  if(anyModalOpen()){setTimeout(function(){depoTentar(n+1);},60000);return;} // nunca empilhar janelas
+  depoAbrir(true);
+}
+// Chamado quando os avisos chegam do servidor: se esta conta foi convidada e ainda não
+// respondeu nem disse "agora não", a janela abre sozinha depois do hydrate.
+function maybePedirDepoimento(){
+  try{
+    if(depoPedido)return;
+    if(!canUseRemoteState())return;                 // só sessão real
+    if(!currentUser||currentUser.role!=='aluno')return;
+    if(!depoConvite())return;
+    var s=depoEstado();
+    if((parseInt(s.n,10)||0)>=DEPO_MAX)return;
+    if(s.ate&&new Date(s.ate).getTime()>Date.now())return;
+    depoPedido=true;
+    setTimeout(function(){depoTentar(0);},DEPO_ATRASO_MS);
+  }catch(e){}
+}
+
 // ── PEDIDO PONTUAL DE FEEDBACK NO FIM DO SIMULADO (17/11/2026; professor: "Concordo com tudo") ──
 // Uma linha no resultado: "Este simulado ajudou? 👍 👎". 👍 envia na hora; 👎 abre "O que faltou?" (opcional).
 // Respondido, não volta por FB_PONTUAL_DIAS neste aparelho (ignorado, aparece no próximo simulado; não é janela).
@@ -30975,7 +31163,9 @@ function admAvisosAlunosHTML(){
     return '<div class="card" style="margin-bottom:.55rem;display:flex;gap:.75rem;align-items:flex-start'+(venceu?';opacity:.6':'')+'">'
       +'<div style="font-size:1.2rem">'+t.ico+'</div><div style="flex:1;min-width:0">'
       +'<div style="font-size:.66rem;color:var(--t3);font-weight:700;text-transform:uppercase;letter-spacing:.05em">'+esc(t.nome)+' · publicado em '+esc(new Date(+a.at||Date.now()).toLocaleDateString('pt-BR'))
-      +(a.ate?(venceu?' · <span style="color:var(--red)">saiu do mural em '+esc(new Date(+a.ate).toLocaleDateString('pt-BR'))+'</span>':' · até '+esc(new Date(+a.ate).toLocaleDateString('pt-BR'))):'')+(a.pushAt?' · 🔔 notificado':'')+'</div>'
+      +(a.ate?(venceu?' · <span style="color:var(--red)">saiu do mural em '+esc(new Date(+a.ate).toLocaleDateString('pt-BR'))+'</span>':' · até '+esc(new Date(+a.ate).toLocaleDateString('pt-BR'))):'')+(a.pushAt?' · 🔔 notificado':'')
+      // Aviso de contas escolhidas (`uids`): o professor precisa ver que este NÃO é da turma toda.
+      +(Array.isArray(a.uids)&&a.uids.length?' · <span style="color:var(--amb,#f5b32c)">só para '+a.uids.length+(a.uids.length===1?' aluno':' alunos')+'</span>':'')+'</div>'
       +'<div style="font-size:.9rem;font-weight:700;color:var(--tx);margin:.15rem 0">'+esc(a.titulo||'')+'</div>'
       +(a.texto?'<div style="font-size:.78rem;color:var(--t2);white-space:pre-wrap">'+esc(a.texto)+'</div>':'')
       +(a.link?'<div style="font-size:.72rem;margin-top:.2rem"><a href="'+esc(avisoLinkSeguro(a.link)||'#')+'" target="_blank" rel="noopener">'+esc(a.link)+'</a></div>':'')
@@ -36623,6 +36813,12 @@ document.addEventListener('DOMContentLoaded',function(){
   document.getElementById('fb-cancel').addEventListener('click',closeFeedback);
   document.getElementById('fb-close-ok').addEventListener('click',closeFeedback);
   document.getElementById('fb-submit').addEventListener('click',submitFeedback);
+
+  // DEPOIMENTO
+  document.getElementById('depo-close').addEventListener('click',depoFechar);
+  document.getElementById('depo-cancel').addEventListener('click',depoFechar);
+  document.getElementById('depo-ok').addEventListener('click',depoFechar);
+  document.getElementById('depo-send').addEventListener('click',depoEnviar);
 });
 })();
 </script>

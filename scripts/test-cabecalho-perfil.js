@@ -126,7 +126,7 @@ w.eval(`
   function setText(id,v){var e=document.getElementById(id);if(e)e.textContent=v;}
 `);
 [decl('var MURAL_RESUMO_PENDENTE_DESDE='), decl('var MURAL_TIPOS_RETIRADOS='), decl('var acervoVistoRef='), decl('var AVISOS_AUTO_DIAS='), decl('var AVISO_TIPOS='), decl('var ACERVO_NOVO_DIAS='), decl('var EMC_SLUG=')].forEach((s) => w.eval(s));
-['esc', 'nBR', 'hojeBR', 'muralResumoPendente', 'muralTipoRetirado', 'muralVisivelAoAluno', 'muralTitulo', 'avisoKeyStr', 'avisoLinkSeguro', 'avisosDoMural', 'acervoRefVisita', 'acervoEhNovo',
+['esc', 'nBR', 'hojeBR', 'muralResumoPendente', 'muralTipoRetirado', 'muralVisivelAoAluno', 'muralTitulo', 'avisoKeyStr', 'avisoLinkSeguro', 'avisoEhPraMim', 'avisosDoMural', 'acervoRefVisita', 'acervoEhNovo',
   'dirTipoOf', 'dirIsRascunho', 'dirTemaOf', 'dirSoNosResumos', 'estSubDe', 'updatePlanBadge',
   'iniciaisDe', 'tbPopFechar', 'tbPopLigar', 'tbMenuItens', 'tbMenuTeclas', 'tbTemaSync', 'tbMenuAcao', 'tbMenuCabSync', 'tbMenuLigar',
   'sinoAbrirCapitulo', 'sinoAbrirArtigo', 'sinoLista', 'sinoNaoLidos', 'sinoAtualizar', 'sinoAgendar', 'sinoRender', 'sinoMarcarLido', 'tbTopoIniciar'].forEach((n) => w.eval(corpo(n)));
