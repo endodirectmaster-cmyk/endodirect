@@ -45,7 +45,8 @@ ok(/if\(v\.tipo==='esquema'\)return '<div class="mv-esq">'/.test(js) && /v\.tipo
 // o aviso que ocupa o espaço fica só no artigo de antes do formato novo (ver test-mural-faixa-e-card-pronto.js).
 ok(/<div class="mv-prep">/.test(js) && !/Infográfico em preparo/.test(js) && /\n\.mv-prep\{flex:1 1 auto/.test(html), 'card antigo sem infográfico não fica vazio (aviso que ocupa o espaço); nenhum "Infográfico em preparo"');
 // Professor, 30/11/2026 (print): Breaking News só na faixa do topo; na grade, só com o filtro Tipo = Breaking News.
-ok(/var soNews=e\.t==='Breaking News';/.test(grade) && /var tp=muralDisplayType\(a\);\s*return \(soNews\|\|tp!=='Breaking News'\)&&\(!comFaixa\|\|tp!=='Comunicado'\)&&\(admin\|\|e\.t\|\|a!==destaque\)&&/.test(grade), 'Breaking News fora da grade (só a mais recente na faixa); com o filtro Tipo = Breaking News, todas em cards');
+// 07/12/2026: o filtro passou a usar o NOME do tipo (o mesmo da etiqueta), não mais o tipo cru do aviso.
+ok(/var soNews=e\.t==='Breaking News';/.test(grade) && /var tp=muralTipoNome\(a\);\s*return \(soNews\|\|tp!=='Breaking News'\)&&\(!comFaixa\|\|tp!=='Comunicado'\)&&\(admin\|\|e\.t\|\|a!==destaque\)&&/.test(grade), 'Breaking News fora da grade (só a mais recente na faixa); com o filtro Tipo = Breaking News, todas em cards');
 // Professor, 30/11/2026 (prints das listas abertas): "Reduza um pouco mais a fonte" → 13px no computador; o celular segue com 16px.
 ok(/\n@media \(hover:hover\) and \(pointer:fine\)\{\.mv-sel select\{font-size:13px\}\}/.test(html), 'lista aberta dos filtros com fonte menor no computador (13px)');
 // Professor, 30/11/2026 (print): "A ideia é que todos eles têm o mesmo formato e o mesmo tamanho" → faixas de altura fixa.
@@ -58,7 +59,8 @@ ok(/\n\.mv-vis \.mv-esq-t span\{display:-webkit-box/.test(html) && !/mv-esq-n/.t
 ok(/\n\.mv-card>\.mv-acoes\{display:grid;grid-template-columns:1fr 1fr\}/.test(html), 'botões do professor em 2×2 (mesma altura em todo card)');
 // Professor, 30/11/2026: relato de caso aparecia como "Estudo Original"; "inserir filtro 'Relato de caso/Série de casos'".
 ok(/'Relato de Caso','Evento','Breaking News'\]/.test(html) && /return'Relato de Caso';/.test(html) && /t==='Relato de Caso'\?'Relato de caso\/Série de casos':t/.test(js) && /tipo='Série de Casos'/.test(js), 'tipo Relato de Caso (título/"Tipo de estudo") e filtro "Relato de caso/Série de casos"');
-ok(/MURAL_PER_PAGE=9;/.test(js), '9 artigos por página (professor: "não deixar muitos artigos numa página só")');
+// 07/12/2026: de 9 para 6, e a paginação numerada passou a ser a única (sem "Carregar artigos mais antigos").
+ok(/MURAL_PER_PAGE=6;/.test(js), '6 artigos por página, só com paginação numerada');
 ok(/admMuralSecHTML=function\(\)\{[\s\S]*?muralGradeHTML\(true\)/.test(js) && /initMural=function\(\)\{[\s\S]*?muralGradeHTML\(false\)/.test(js), 'a mesma grade no painel do aluno e no do professor');
 ok(/function muralPodeGerar\(a\)\{return !!\(a&&a\.sourceId&&!muralEhComunicado\(a\)/.test(js), 'página completa nunca é pedida para comunicado/Breaking News');
 ok(/rpc\('endodirect_mural_artigos_cards'/.test(js) && /rpc\('endodirect_mural_artigo'/.test(js), 'card e página vêm das RPCs (fora do payload)');
@@ -95,8 +97,11 @@ ok(!/<b>Limitação:<\/b>/.test(js) && !/Cautela:/.test(js) && /<h3>Limitações
 // 🧨 Sem o campo novo, nada pode sumir: o tipo de estudo e o nível de evidência são DERIVADOS do que já existe.
 { const t = js.slice(js.indexOf('function muralTipoEstudo(a,c){'), js.indexOf('function muralTipoMeta('));
   ok(/if\(MV_TIPOS\[t\]\)return t;/.test(t) && /muralDisplayType\(a\)/.test(t) && /a&&a\.studyType/.test(t) && /c&&c\.pe/.test(t)
-    && /preclinico:\{nome:'Pré-clínico',cls:'mvt-amb',nivel:1/.test(js) && /ecr:\{nome:'Ensaio clínico randomizado',cls:'mvt-ver',nivel:4/.test(js)
-    && /metanalise:\{nome:'Metanálise',cls:'mvt-rox',nivel:5/.test(js) && /observacional:\{nome:'Observacional',cls:'mvt-azu',nivel:3/.test(js),
+    // 07/12/2026: a etiqueta passou a usar os nomes do filtro ("Ensaio clínico", "Artigo de revisão"), cada tipo
+    // com a cor da faixa do topo (`f`), e o subtipo foi para o rodapé (`sub`).
+    && /preclinico:\{nome:'Pré-clínico',cls:'mvt-amb',f:'pre',nivel:1/.test(js) && /ecr:\{nome:'Ensaio clínico',cls:'mvt-ver',f:'ecr',nivel:4/.test(js)
+    && /metanalise:\{nome:'Metanálise',cls:'mvt-rox',f:'met',nivel:5/.test(js) && /observacional:\{nome:'Observacional',cls:'mvt-azu',f:'rev',nivel:3/.test(js)
+    && /revisao:\{nome:'Artigo de revisão'[^}]*sub:'revisão narrativa'/.test(js) && /sistematica:\{nome:'Artigo de revisão'[^}]*sub:'revisão sistemática'/.test(js),
     '🧨 tipo de estudo e nível de evidência derivados: o artigo antigo ganha etiqueta e bolinhas sem ser refeito'); }
 // Data do PubMed, e não a hora em que o radar viu o artigo (professor, 06/12/2026: "Data 05/12, mas a publicação
 // no PubMed é de 04/12").

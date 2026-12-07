@@ -3998,7 +3998,11 @@ html[data-theme="light"] .rv-est-hoje{color:#b91c1c}
 .mv2-nums.mv2-n3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .mv2-nums.mv2-n1{grid-template-columns:1fr}
 .mv2-nums>div{background:var(--surface);border:1px solid var(--bd);border-radius:11px;padding:.65rem .45rem;text-align:center;min-width:0}
-.mv2-nums b{display:block;font-size:1.25rem;font-weight:800;color:var(--tx);font-variant-numeric:tabular-nums;line-height:1.15}
+.mv2-nums b{display:block;font-size:22px;font-weight:800;color:var(--tx);font-variant-numeric:tabular-nums;line-height:1.15;white-space:nowrap}
+.mv3-card .mv2-nums>div{min-height:84px;display:flex;flex-direction:column;justify-content:center}
+.mv2-nums b.mv-n6{font-size:19px}
+.mv2-nums b.mv-n8{font-size:17px}
+.mv2-nums b.mv-n10{font-size:15px}
 .mv2-nums span{display:block;font-size:.66rem;line-height:1.3;color:var(--t2);margin-top:.15rem}
 .mv2-res .mv-barras{gap:.4rem}
 .mv2-res .mv-barra{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"r r" "i b";row-gap:.12rem;column-gap:.6rem;font-size:.72rem}
@@ -4037,6 +4041,38 @@ html[data-theme="light"] .rv-est-hoje{color:#b91c1c}
 .mvt-rox{background:rgba(139,92,246,.14);color:#6d28d9;border-color:rgba(139,92,246,.38)}
 .mvt-nav{background:rgba(30,58,99,.14);color:#1e3a63;border-color:rgba(30,58,99,.4)}
 .mvt-cin{background:var(--s2);color:var(--t2);border-color:var(--bd2)}
+.mvt-tea{background:rgba(15,118,110,.14);color:#0f766e;border-color:rgba(15,118,110,.38)}
+.mvt-vrm{background:rgba(220,38,38,.14);color:#b91c1c;border-color:rgba(220,38,38,.38)}
+html[data-theme="dark"] .mvt-tea{color:#5eead4}
+html[data-theme="dark"] .mvt-vrm{color:#fca5a5}
+/* FAIXA DE 5px NO TOPO DO CARD, na cor do tipo (professor, 07/12/2026). */
+.mv3-card{--mvf:var(--bd2);border-top:5px solid var(--mvf)}
+.mv3-card.mvf-ecr{--mvf:#22c55e}
+.mv3-card.mvf-met{--mvf:#8b5cf6}
+.mv3-card.mvf-rev{--mvf:#3b82f6}
+.mv3-card.mvf-dir{--mvf:#1e3a63}
+.mv3-card.mvf-con{--mvf:#0f766e}
+.mv3-card.mvf-dis{--mvf:#f59e0b}
+.mv3-card.mvf-com{--mvf:#64748b}
+.mv3-card.mvf-bn{--mvf:#dc2626}
+.mv3-card.mvf-pre{--mvf:#f59e0b}
+html[data-theme="dark"] .mv3-card.mvf-dir{--mvf:#7da0dc}
+/* Selo verde "Acesso aberto", à direita da linha das etiquetas. */
+.mv-oa{margin-left:auto;flex:0 0 auto;font-size:10px;font-weight:800;letter-spacing:.02em;color:#15803d;background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.38);border-radius:999px;padding:.1rem .45rem;white-space:nowrap}
+html[data-theme="dark"] .mv-oa{color:#4ade80}
+/* Cabeçalho numa linha só: autor em negrito · revista abreviada · data. */
+.mv3-card .mv-meta1{display:block;white-space:nowrap;overflow:hidden;font-size:11px}
+.mv3-card .mv-meta1 b{font-weight:800;color:var(--t2)}
+/* Menu "⋯" dos botões do professor, no canto superior direito do card. */
+.mv-menu{position:absolute;top:8px;right:10px;z-index:4}
+.mv-card{position:relative}
+.mv-tags:has(.mv-menu){padding-right:36px}
+.mv-menu-b{border:1px solid var(--bd2);background:var(--surface);color:var(--t2);border-radius:8px;width:28px;height:22px;line-height:1;font-size:15px;cursor:pointer;padding:0}
+.mv-menu-l{position:absolute;right:0;top:26px;z-index:60;background:var(--surface);border:1px solid var(--bd2);border-radius:10px;box-shadow:0 10px 26px rgba(0,0,0,.18);padding:.25rem;min-width:170px;display:flex;flex-direction:column;gap:.1rem}
+.mv-menu-l[hidden]{display:none}   /* 🧨 sem isto, o display:flex vence o atributo hidden e o menu nasce aberto */
+.mv-menu-i{text-align:left;background:none;border:0;padding:.38rem .5rem;border-radius:8px;font:600 .78rem var(--font);color:var(--tx);cursor:pointer}
+.mv-menu-i:hover{background:var(--s2)}
+.mv-menu-x{color:var(--red)}
 html[data-theme="dark"] .mvt-amb{color:#fbbf24}
 html[data-theme="dark"] .mvt-ver{color:#4ade80}
 html[data-theme="dark"] .mvt-azu{color:#7aa0ff}
@@ -4170,11 +4206,17 @@ html[data-theme="dark"] .mv3-lim h4{color:#fbbf24}
 .mv3-pe .mv-tg{width:auto;margin:0;padding:0;border:0;white-space:nowrap;flex:none}
 .mv3-pe .mv-ler{font-size:.72rem;color:var(--blue2);font-weight:700;white-space:nowrap}
 /* corpo do card novo */
-.mv-corpo>.mv3{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:.7rem}
+/* ALTURA HOMOGÊNEA (professor, 07/12/2026): "Dentro do card, a sobra de espaço é dividida entre os blocos
+   (flex column, justify-content: space-between, gap mínimo de 8px), sem buraco no meio. Conclusão e rodapé
+   alinhados no fim do card." */
+.mv-corpo>.mv3{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
 /* A conclusão e o rodapé descem: a sobra de altura fica entre o conteúdo e eles, nunca no meio do card. */
 .mv-card.mv-fechado .mv-corpo.mv-corpo3{flex:1 1 auto;display:flex;flex-direction:column}
 .mv-card.mv-fechado .mv3>.mv3-conc{margin-top:auto}
-.mv-card.mv-fechado .mv3-conc-tx{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* 🧨 A conclusão NÃO É CORTADA (professor, 07/12/2026: "Conclusão com no máximo 2–3 linhas, escrita curta, sem
+   cortar com '…'"). Ela cabe em 2–3 linhas porque é ESCRITA curta — o gerador a limita a 200 caracteres —, e não
+   porque a tela a corta: cortar por altura deixava a frase pela metade, pior que o "…". */
+.mv-card.mv-fechado .mv3-conc-tx{display:block}
 /* 🧨 O corte vai no <span>, não na caixa amarela: `overflow:hidden` recorta no limite do PADDING, e a 4ª linha
    aparecia pela metade dentro do respiro de baixo. No span, sem padding, o corte é limpo. */
 /* SEM BURACO NO MEIO (professor, 07/12/2026: "Sem espaço vazio no meio"). Com a linha pareada, o card curto tem
@@ -4217,7 +4259,13 @@ html[data-theme="dark"] .mv-mec-com small{color:#4ade80}
 .mv-gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}
 .mv-gr-2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .mv-gr>div{background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:.6rem .5rem;text-align:center;min-width:0}
-.mv-gr b{display:block;font-size:24px;font-weight:800;color:var(--tx);font-variant-numeric:tabular-nums;line-height:1.1}
+/* CAIXA DE NÚMERO (professor, 07/12/2026): "altura fixa (84px), número de 22px em white-space: nowrap, sem passar
+   da borda (reduzir a fonte se o número for longo, ex.: 101.736)". A classe do tamanho vem de muralGruposHTML. */
+.mv-gr>div{min-height:84px;display:flex;flex-direction:column;justify-content:center}
+.mv-gr b{display:block;font-size:22px;font-weight:800;color:var(--tx);font-variant-numeric:tabular-nums;line-height:1.1;white-space:nowrap;max-width:100%}
+.mv-gr b.mv-n6{font-size:19px}
+.mv-gr b.mv-n8{font-size:17px}
+.mv-gr b.mv-n10{font-size:15px}
 .mv-gr span{display:block;font-size:11px;line-height:1.3;color:var(--t2);margin-top:.15rem}
 .mv-gr em{display:block;font-style:normal;font-size:.6rem;color:var(--t3);margin-top:.1rem}
 .mv3-fig{background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:.6rem .65rem}
@@ -35750,18 +35798,31 @@ function muralGraficoV2HTML(g){
 // aqui pode depender deles: o tipo de estudo e o nível de evidência são DERIVADOS do que já existe (tipo do Mural,
 // studyType do radar, "pe" do card), e cada bloco novo cai no bloco antigo equivalente quando o campo falta. Assim
 // o artigo de ontem ganha etiqueta, data do PubMed, bolinhas e faixa de conclusão sem ser refeito.
+// TIPOS DO MURAL (professor, 07/12/2026, com a imagem "Mural_pagina_6_cards": "As etiquetas dos cards usam
+// exatamente esses nomes, cada tipo com uma cor própria, usada na etiqueta e numa faixa de 5px no topo do card. O
+// subtipo (fase 2, revisão sistemática, revisão narrativa, metanálise de observacionais) aparece só no rodapé").
+// `nome` é a etiqueta E a opção do filtro; `sub` é o subtipo do rodapé; `f` é a cor da faixa do topo.
+// Os tipos fora do critério de inclusão (pré-clínico, relato de caso, observacional, qualitativo) ficam aqui só
+// para o acervo antigo continuar legível: artigo desses tipos não entra mais no mural.
 var MV_TIPOS={
-  preclinico:{nome:'Pré-clínico',cls:'mvt-amb',nivel:1,humanos:false},
-  caso:{nome:'Relato de caso',cls:'mvt-cin',nivel:1,humanos:true},
-  revisao:{nome:'Revisão narrativa',cls:'mvt-cin',nivel:2,humanos:true},
-  observacional:{nome:'Observacional',cls:'mvt-azu',nivel:3,humanos:true},
-  // Entrevistas, grupo focal, análise temática: pesquisa com gente, sem medida quantitativa de efeito
-  // (professor, 07/12/2026, sobre o burnout no diabetes tipo 2).
-  qualitativo:{nome:'Estudo qualitativo',cls:'mvt-azu',nivel:2,humanos:true},
-  sistematica:{nome:'Revisão sistemática',cls:'mvt-rox',nivel:4,humanos:true},
-  ecr:{nome:'Ensaio clínico randomizado',cls:'mvt-ver',nivel:4,humanos:true},
-  metanalise:{nome:'Metanálise',cls:'mvt-rox',nivel:5,humanos:true},
-  diretriz:{nome:'Diretriz',cls:'mvt-nav',nivel:5,humanos:true}
+  preclinico:{nome:'Pré-clínico',cls:'mvt-amb',f:'pre',nivel:1,humanos:false,fora:true},
+  caso:{nome:'Relato de caso',cls:'mvt-cin',f:'com',nivel:1,humanos:true,fora:true},
+  observacional:{nome:'Observacional',cls:'mvt-azu',f:'rev',nivel:3,humanos:true,fora:true},
+  qualitativo:{nome:'Estudo qualitativo',cls:'mvt-azu',f:'rev',nivel:2,humanos:true,fora:true},
+  revisao:{nome:'Artigo de revisão',cls:'mvt-azu',f:'rev',nivel:2,humanos:true,sub:'revisão narrativa'},
+  sistematica:{nome:'Artigo de revisão',cls:'mvt-azu',f:'rev',nivel:4,humanos:true,sub:'revisão sistemática'},
+  ecr:{nome:'Ensaio clínico',cls:'mvt-ver',f:'ecr',nivel:4,humanos:true,sub:'randomizado'},
+  metanalise:{nome:'Metanálise',cls:'mvt-rox',f:'met',nivel:5,humanos:true},
+  consenso:{nome:'Consenso',cls:'mvt-tea',f:'con',nivel:5,humanos:true},
+  diretriz:{nome:'Diretriz',cls:'mvt-nav',f:'dir',nivel:5,humanos:true}
+};
+// Os três tipos que não vêm do desenho do estudo, e sim do que o aviso é (o professor os quer no mesmo filtro).
+var MV_TIPOS_AVISO={
+  'Breaking News':{nome:'Breaking News',cls:'mvt-vrm',f:'bn',nivel:0},
+  'Comunicado':{nome:'Comunicado',cls:'mvt-cin',f:'com',nivel:0},
+  'Evento':{nome:'Evento',cls:'mvt-cin',f:'com',nivel:0},
+  'Discussão Clínica':{nome:'Discussão clínica',cls:'mvt-amb',f:'dis',nivel:0},
+  'Perspectiva Clínica':{nome:'Discussão clínica',cls:'mvt-amb',f:'dis',nivel:0}
 };
 // Classificação derivada, para o artigo sem `tipo_estudo`. A ordem importa: metanálise antes de revisão
 // sistemática, diretriz antes de revisão, e bancada antes de observacional (um estudo genético em linhagem
@@ -35819,18 +35880,38 @@ function muralCertezaChip(v){
 }
 // Nome da etiqueta, nome do rodapé e número de bolinhas. A metanálise diz de QUE estudos é feita; a diretriz
 // não entra na escala de evidência (professor: "só a etiqueta Diretriz").
+// Ordem do filtro "Tipo", como o professor a escreveu (07/12/2026).
+var MV_TIPO_ORDEM=['Ensaio clínico','Metanálise','Artigo de revisão','Diretriz','Consenso','Discussão clínica','Comunicado','Breaking News'];
+// O nome do tipo de um item do mural: é o que vai na etiqueta do card e no filtro.
+function muralTipoNome(a){
+  var c=(a&&a.sourceId&&typeof muralCards!=='undefined')?muralCards[a.sourceId]:null;
+  return muralTipoMeta(a,c).nome;
+}
+// A etiqueta do card e a opção do filtro são o MESMO nome (professor, 07/12/2026). O subtipo (`rot`) é o que
+// aparece no rodapé, ao lado das bolinhas: "fase 3", "revisão sistemática", "metanálise de observacionais".
 function muralTipoMeta(a,c){
-  var t=muralTipoEstudo(a,c),base=MV_TIPOS[t]||MV_TIPOS.observacional;
-  var m={nome:base.nome,cls:base.cls,nivel:base.nivel,rot:base.nome,humanos:base.humanos,tipo:t,cert:false};
+  // Comunicado, Breaking News e Discussão clínica vêm do que o aviso é, não do desenho do estudo.
+  var disp=muralDisplayType(a),av=MV_TIPOS_AVISO[disp];
+  if(av)return {nome:av.nome,cls:av.cls,f:av.f,nivel:0,rot:av.nome,humanos:true,tipo:'aviso',cert:false};
+  var t=muralTipoEstudo(a,c),base=MV_TIPOS[t]||MV_TIPOS.revisao;
+  // Consenso é um tipo próprio desde 07/12/2026 (antes vinha junto de Diretriz).
+  if(t==='diretriz'&&/consens/i.test(muralPlain([(c&&c.titulo_card)||'',(a&&a.titulo)||'',(a&&a.titulo_pt)||'',disp].join(' '))))
+    { t='consenso'; base=MV_TIPOS.consenso; }
+  var m={nome:base.nome,cls:base.cls,f:base.f,nivel:base.nivel,rot:base.sub||base.nome,humanos:base.humanos,tipo:t,cert:false};
+  // Fase do ensaio clínico no subtipo, quando o card a declara ("fase 3").
+  if(t==='ecr'){
+    var fase=String((c&&(c.fase||c.fase_ensaio))||'').replace(/[^0-9]/g,'');
+    m.rot=fase?('fase '+fase):'randomizado';
+  }
   if(t==='metanalise'){
     var b=muralPlain(String((c&&c.metanalise_base)||''));
-    if(b==='observacional'){m.nome='Metanálise de estudos observacionais';m.rot='Metanálise de estudos observacionais';m.nivel=3;}
-    else if(b==='rede'){m.nome='Metanálise em rede de ensaios clínicos';m.rot='Metanálise em rede de ECR';m.nivel=5;}
-    else{m.nome='Metanálise de ensaios clínicos';m.rot='Metanálise de ECR';m.nivel=5;}
+    if(b==='observacional'){m.rot='metanálise de estudos observacionais';m.nivel=3;}
+    else if(b==='rede'){m.rot='metanálise em rede de ensaios clínicos';m.nivel=5;}
+    else{m.rot='metanálise de ensaios clínicos';m.nivel=5;}
   }
   var cz=MV_CERTEZA[String((c&&c.certeza)||'').trim()];
   if(cz&&(t==='metanalise'||t==='sistematica')){m.nivel=cz.n;m.rot=m.rot+' · certeza '+cz.rot;m.cert=true;}
-  if(t==='diretriz')m.nivel=0;
+  if(t==='diretriz'||t==='consenso')m.nivel=0;
   return m;
 }
 // Nível de evidência em bolinhas (professor: pré-clínico 1/5; observacional 2–3/5; ECR 4/5; metanálise de ECR 5/5).
@@ -36002,7 +36083,9 @@ function muralEscadaHTML(e,lim,de){
   if(de>0)l=l.slice(de);
   if(lim>0)l=l.slice(0,lim);
   if(!l.length)return '';
-  return '<div class="mv-esc">'+l.map(function(x){
+  // Rótulo do bloco (professor, 07/12/2026): "Na escada de evidência, 'O que cada tipo de estudo mostrou'".
+  // Só no primeiro bloco; a continuação, no card completo, já vem rotulada por quem a chama.
+  return '<div class="mv-esc">'+(de>0?'':'<small class="mv-rot">O que cada tipo de estudo mostrou</small>')+l.map(function(x){
     var v=MV_VERED_ESC[String(x.veredito||'').trim()];
     return '<div class="mv-esc-l"><div class="mv-esc-t"><b>'+esc(x.nivel)+'</b>'
       +(v?'<em class="'+v.cls+'">'+esc(v.rot)+'</em>':'')+'</div><span>'+esc(x.achado||'')+'</span></div>';
@@ -36012,20 +36095,25 @@ function muralEscadaHTML(e,lim,de){
 // (professor, 07/12/2026, sobre o burnout no diabetes tipo 2).
 // Primeiro autor na linha da revista: "Wang Y, et al. · Metabolism · 04/12/2026" (professor, 07/12/2026).
 // O campo vem do PubMed na geração; aqui só garantimos o ponto final de "et al.".
+// Revista ABREVIADA no cabeçalho do card (professor, 07/12/2026: "primeiro autor em negrito + revista abreviada +
+// data, numa linha só"). A abreviação é a do PubMed (ISOAbbreviation), guardada no card; sem ela, o nome como veio.
+function muralRevistaTx(a,c){
+  var r=String((c&&c.revista_abrev)||'').trim();
+  return r||muralFonteDe(a);
+}
 function muralAutorTx(c){
   var t=String((c&&c.autor)||'').trim().replace(/[.,;\s]+$/,'');
   if(!t)return '';
   return /\bet al$/i.test(t)?t+'.':t;
 }
-function muralLevarRot(a,c){
-  return muralTipoEstudo(a,c)==='qualitativo'?'Temas encontrados':'O que levar para a prática';
-}
-// "O que levar para a prática": 3 a 4 itens numerados, cada um com rótulo em negrito e frase completa.
+// "Pontos principais" no lugar de "O que levar para a prática" (professor, 07/12/2026).
+function muralLevarRot(a,c){ return 'Pontos principais'; }
+// "Pontos principais": 3 a 4 itens numerados, cada um com rótulo em negrito e frase completa.
 function muralPraticaNumHTML(p,lim,de,rot){
   var l=(p||[]).filter(function(x){return x&&String(x.texto||'').trim()&&String(x.rotulo||x.titulo||'').trim();});
   if(de>0)l=l.slice(de);
   if(!l.length)return '';
-  return '<div class="mv-lev"><small class="mv-rot">'+esc(rot||'O que levar para a prática')+'</small>'
+  return '<div class="mv-lev"><small class="mv-rot">'+esc(rot||'Pontos principais')+'</small>'
     +'<ol>'+l.slice(0,lim>0?lim:4).map(function(x){
       return '<li><span>'+esc(x.rotulo||x.titulo)+':</span> '+esc(x.texto)+'</li>';
     }).join('')+'</ol></div>';
@@ -36042,12 +36130,17 @@ function muralLegendaHTML(c){
   if(c.seguimento)ps.push('Seguimento: '+String(c.seguimento).trim()+'.');
   return ps.length?'<p class="mv-leg">'+esc(ps.join(' '))+'</p>':'';
 }
+// Número comprido (101.736, +9,41%) encolhe para caber numa linha só dentro da caixa de 84px (07/12/2026).
+function muralNumCls(v){
+  var n=String(v==null?'':v).trim().length;
+  return n>=10?' class="mv-n10"':n>=8?' class="mv-n8"':n>=6?' class="mv-n6"':'';
+}
 function muralGruposHTML(g){
   if(!g||!g.length)return '';
   return '<div class="mv-gr mv-gr-'+g.length+'">'+g.map(function(x){
     // O 1º card do ensaio clínico é a DIFERENÇA entre os grupos: fundo navy e número amarelo (protótipo 07/12).
     return '<div'+(x.destaque?' class="mv-gr-d"':'')+'>'+(x.rotulo_topo?'<i>'+esc(x.rotulo_topo)+'</i>':'')
-      +'<b>'+esc(x.valor)+'</b><span>'+esc(x.rotulo)+'</span>'+(x.nota?'<em>'+esc(x.nota)+'</em>':'')+'</div>';
+      +'<b'+muralNumCls(x.valor)+'>'+esc(x.valor)+'</b><span>'+esc(x.rotulo)+'</span>'+(x.nota?'<em>'+esc(x.nota)+'</em>':'')+'</div>';
   }).join('')+'</div>';
 }
 // Bloco visual do card recolhido, conforme o tipo (protótipo de 06/12/2026):
@@ -36074,7 +36167,7 @@ function muralVisualCardHTML(a,c){
   var nums=(r.numeros||[]).slice(0,3);
   if(!graf&&!nums.length)return '';
   return '<div class="mv3-vis"><div class="mv2-res"><small>Resultado'+(r.subtitulo?' · '+esc(r.subtitulo):'')+'</small><div class="mv2-res-c">'
-    +graf+(nums.length?'<div class="mv2-nums mv2-n'+nums.length+'">'+nums.map(function(n){return '<div><b>'+esc(n.valor)+'</b><span>'+esc(n.rotulo)+'</span></div>';}).join('')+'</div>':'')
+    +graf+(nums.length?'<div class="mv2-nums mv2-n'+nums.length+'">'+nums.map(function(n){return '<div><b'+muralNumCls(n.valor)+'>'+esc(n.valor)+'</b><span>'+esc(n.rotulo)+'</span></div>';}).join('')+'</div>':'')
     +'</div>'+(r.fonte?'<em>'+esc(r.fonte)+'</em>':'')+'</div></div>';
 }
 // ── CARD COMPLETO (protótipo "Mural de artigos: card completo", professor 07/12/2026) ─────────────────
@@ -36212,9 +36305,11 @@ muralNoticeCardHTML=function(a,admin){
           :'<b>Resumo do artigo</b><small>Toque para abrir.</small>')+'</div></div>');
   }
   var i=admAvisos.indexOf(a);
-  var acoes=admin?('<div class="mv-acoes"><button class="btn btn-outline btn-sm" data-adm-pushav="'+esc(avisoKeyStr(a))+'">📲 Notificar</button><button class="btn btn-outline btn-sm" data-adm-editav="'+i+'">✏️ Editar</button>'
-    +(muralPodeGerar(a)?'<button class="btn btn-outline btn-sm" data-adm-artigo="'+esc(sid)+'">'+(c?'🔁 Refazer página':'📄 Gerar página')+'</button>':'')
-    +(isRadarAuto(a)?'<button class="btn btn-outline btn-sm" data-adm-hideradar="'+esc(avisoKeyStr(a))+'" style="color:var(--red);border-color:var(--red)">🗑 Excluir</button>':'<button class="btn btn-outline btn-sm" data-adm-delav="'+i+'" style="color:var(--red);border-color:var(--red)">🗑 Excluir</button>')+'</div>'):'';
+  // Botões do professor num menu "⋯" no canto superior direito, fora do corpo do card (professor, 07/12/2026).
+  var acoes=admin?('<div class="mv-menu"><button type="button" class="mv-menu-b" data-mv-menu aria-haspopup="true" aria-expanded="false" aria-label="Ações deste artigo">⋯</button>'
+    +'<div class="mv-menu-l" hidden><button class="mv-menu-i" data-adm-pushav="'+esc(avisoKeyStr(a))+'">📲 Notificar</button><button class="mv-menu-i" data-adm-editav="'+i+'">✏️ Editar</button>'
+    +(muralPodeGerar(a)?'<button class="mv-menu-i" data-adm-artigo="'+esc(sid)+'">'+(c?'🔁 Refazer página':'📄 Gerar página')+'</button>':'')
+    +(isRadarAuto(a)?'<button class="mv-menu-i mv-menu-x" data-adm-hideradar="'+esc(avisoKeyStr(a))+'">🗑 Excluir</button>':'<button class="mv-menu-i mv-menu-x" data-adm-delav="'+i+'">🗑 Excluir</button>')+'</div></div>'):'';
   // CARD RECOLHIDO (professor, 30/11/2026: "para despoluir um pouco cada página, tem como deixar apenas uma parte do
   // card aparecendo? E aí, se o aluno clicar, aparece todo o card"). O card-infográfico (com `resultado`) nasce
   // recolhido, nos dois painéis: etiquetas, revista · data, título e só o quadro do Resultado com o gráfico, todos da
@@ -36238,12 +36333,13 @@ muralNoticeCardHTML=function(a,admin){
   // 🧨 Tabela e forest plot não cabem em 1/3 da grade: a palavra quebra no meio ("complicaçõe s"). O card
   // desses dois modelos ocupa DUAS colunas, como no protótipo do professor, e a grade preenche os buracos.
   var larga=v3&&!!(c&&(c.tabela||c.forest));
-  return '<article class="mv-card'+(com?' mv-card-com':'')+(v3?' mv3-card':'')+(larga?' mv-card-larga':'')+(rec?' mv-rec '+(aberto?'mv-aberto':'mv-fechado')+(semGraf?' mv-sem-graf':''):'')+'" data-mural-card data-mural-abrir="'+esc(key)+'"'+(sid?' data-mural-sid="'+esc(sid)+'"':'')+' tabindex="0" role="button" aria-label="'+esc('Abrir: '+(muralTitulo(a)||'aviso'))+'">'
-    +'<div class="mv-tags"><span class="mv-tags-g">'+etqTipo+(sub?'<span class="tag '+meta.tag+'">'+esc(sub)+'</span>':'')+'</span>'+badge+'</div>'
-    +'<div class="mv-meta"><span>'+(v3&&muralAutorTx(c)?esc(muralAutorTx(c))+' · ':'')+esc(muralFonteDe(a))+'</span>'+((dataTx||a.oa)?'<span>'+(dataTx?'· '+esc(dataTx):'')+(a.oa?' · acesso aberto':'')+'</span>':'')+'</div>'
+  return '<article class="mv-card'+(com?' mv-card-com':'')+(v3?' mv3-card':'')+(v3&&tm&&tm.f?' mvf-'+tm.f:'')+(larga?' mv-card-larga':'')+(rec?' mv-rec '+(aberto?'mv-aberto':'mv-fechado')+(semGraf?' mv-sem-graf':''):'')+'" data-mural-card data-mural-abrir="'+esc(key)+'"'+(sid?' data-mural-sid="'+esc(sid)+'"':'')+' tabindex="0" role="button" aria-label="'+esc('Abrir: '+(muralTitulo(a)||'aviso'))+'">'
+    +'<div class="mv-tags"><span class="mv-tags-g">'+etqTipo+(sub?'<span class="tag '+meta.tag+'">'+esc(sub)+'</span>':'')+'</span>'+badge+(a.oa?'<span class="mv-oa">Acesso aberto</span>':'')+acoes+'</div>'
+    +(v3?('<div class="mv-meta mv-meta1">'+(muralAutorTx(c)?'<b>'+esc(muralAutorTx(c))+'</b> · ':'')+esc(muralRevistaTx(a,c))+(dataTx?' · '+esc(dataTx):'')+'</div>')
+       :('<div class="mv-meta"><span>'+esc(muralFonteDe(a))+'</span>'+(dataTx?'<span>· '+esc(dataTx)+'</span>':'')+'</div>'))
     +(estNome?'<div class="mv-est">'+esc(estNome)+'</div>':'')
     +'<h3 title="'+esc(muralTitulo(a)||'')+'">'+esc((c&&c.titulo_card)||muralTitulo(a)||'Aviso aos alunos')+'</h3><div class="mv-corpo'+(v3?' mv-corpo3':'')+'"'+(idc?' id="'+esc(idc)+'"':'')+'>'+img+corpo+'</div>'
-    +pe+acoes+'</article>';
+    +pe+'</article>';
 };
 var muralCardsAbertos={};
 function muralTgRotulo(aberto){return aberto?'Recolher <span aria-hidden="true">▴</span>':'Ver card completo <span aria-hidden="true">▾</span>';}
@@ -36603,6 +36699,18 @@ function muralAdmGerarPagina(sid,btn){
     var df=t.closest('[data-mural-disc-fechar]');if(df){ev.preventDefault();muralDiscFechar(!df.closest('#mural-pc'));return;}
     var g=t.closest('[data-adm-artigo]');if(g){ev.preventDefault();ev.stopPropagation();muralAdmGerarPagina(g.getAttribute('data-adm-artigo'),g);return;}
     var m=t.closest('[data-mural-met]');if(m&&(window.innerWidth<=700||t.closest('.mv-met-ver'))){ev.preventDefault();muralMetAbrir(m);return;}
+    // Menu "⋯" dos botões do professor (07/12/2026): abre e fecha sem abrir o card; clicar fora fecha.
+    var mb=t.closest('[data-mv-menu]');
+    if(mb){
+      ev.preventDefault();ev.stopPropagation();
+      var lst=mb.parentNode.querySelector('.mv-menu-l'),ab=lst&&lst.hidden;
+      document.querySelectorAll('.mv-menu-l').forEach(function(x){x.hidden=true;});
+      document.querySelectorAll('[data-mv-menu]').forEach(function(x){x.setAttribute('aria-expanded','false');});
+      if(lst&&ab){lst.hidden=false;mb.setAttribute('aria-expanded','true');}
+      return;
+    }
+    if(!t.closest('.mv-menu-l')){document.querySelectorAll('.mv-menu-l').forEach(function(x){x.hidden=true;});
+      document.querySelectorAll('[data-mv-menu]').forEach(function(x){x.setAttribute('aria-expanded','false');});}
     var tg=t.closest('[data-mv-expandir]');if(tg){ev.preventDefault();ev.stopPropagation();muralCardAlternar(tg.closest('.mv-card'));return;}
     var ir=t.closest('[data-mv-ir]');if(ir){ev.preventDefault();ev.stopPropagation();var al=document.getElementById(ir.getAttribute('data-mv-ir'));if(al)try{al.scrollIntoView({block:'start',behavior:'smooth'});}catch(e2){al.scrollIntoView();}return;}
     var rl=t.closest('[data-mv-rel]');if(rl){ev.preventDefault();ev.stopPropagation();muralIrRelacionado(rl);return;}
@@ -36636,7 +36744,7 @@ function muralChipSelHTML(rot,f,opts,atual,ativo){
 }
 // Professor, 30/11/2026: "não deixar muitos artigos numa página só, para também não ficar muito
 // poluído" → 9 por página (três linhas de três no computador), nos dois painéis.
-MURAL_PER_PAGE=9;
+MURAL_PER_PAGE=6;   // 07/12/2026: 6 artigos por página, só com paginação numerada (professor)
 var muralBuscaAdm='';
 // Estado dos filtros de cada painel (aluno e professor têm os seus, como antes).
 function muralEstado(admin){return admin?{f:admMuralFilter,t:admMuralTipoFilter,p:admMuralPeriodicoFilter,s:admMuralSort,pg:admMuralPage,q:muralBuscaAdm}:{f:muralFilter,t:muralTipoFilter,p:muralPeriodicoFilter,s:muralSort,pg:muralPage,q:muralBusca};}
@@ -36658,8 +36766,12 @@ function muralGradeHTML(admin){
   var semCard=[],cardPend=0;
   lista=lista.filter(function(a){var s=muralCardSituacao(a);if(s==='ok')return true;semCard.push(a.sourceId);if(s==='pend')cardPend++;return false;});
   var opt=muralFilterOptions(lista,e.f);if(opt.current!==e.f){muralMudar(admin,'f',opt.current);e.f=opt.current;}
-  var tiposSet={};lista.forEach(function(a){tiposSet[muralDisplayType(a)]=1;});
-  var tipoList=Object.keys(tiposSet).sort(function(a,b){return a.localeCompare(b,'pt-BR');});
+  // FILTRO "TIPO" (professor, 07/12/2026): as opções são exatamente os nomes das etiquetas — Ensaio clínico ·
+  // Metanálise · Artigo de revisão · Diretriz · Consenso · Discussão clínica · Comunicado · Breaking News —, na
+  // ordem em que ele os escreveu, e só aparece o que existe na lista.
+  var tiposSet={};lista.forEach(function(a){tiposSet[muralTipoNome(a)]=1;});
+  var tipoList=MV_TIPO_ORDEM.filter(function(t){return tiposSet[t];})
+    .concat(Object.keys(tiposSet).filter(function(t){return MV_TIPO_ORDEM.indexOf(t)<0;}).sort(function(x,y){return x.localeCompare(y,'pt-BR');}));
   if(e.t&&tipoList.indexOf(e.t)<0){muralMudar(admin,'t','');e.t='';}
   var perOpt=muralPeriodicoOptions(lista,e.p);if(perOpt.current!==e.p){muralMudar(admin,'p',perOpt.current);e.p=perOpt.current;}
   var destaque=muralDestaqueItem(lista);
@@ -36675,13 +36787,13 @@ function muralGradeHTML(admin){
   // como antes, e a faixa some. O painel do professor segue com tudo na grade.
   var comFaixa=!admin&&e.t!=='Comunicado';
   var avisos=muralSortList(lista,e.s).filter(function(a){
-    var tp=muralDisplayType(a);
+    var tp=muralTipoNome(a);
     return (soNews||tp!=='Breaking News')&&(!comFaixa||tp!=='Comunicado')&&(admin||e.t||a!==destaque)&&(!e.f||muralSubspecialty(a)===e.f)&&(!e.t||tp===e.t)&&(!e.p||muralPeriodicoKey(a)===e.p)&&(!q||muralCasaBusca(a,q));
   });
   // Os comunicados do recorte (mesma área, periódico e busca; o Tipo é o que a faixa substitui). O mais recente pode
   // já estar no destaque do topo: não se repete na faixa. O número do link é o que a grade mostra com Tipo = Comunicado.
   var comunicados=comFaixa?muralSortList(lista,'novos').filter(function(a){
-    return muralDisplayType(a)==='Comunicado'&&(!e.f||muralSubspecialty(a)===e.f)&&(!e.p||muralPeriodicoKey(a)===e.p)&&(!q||muralCasaBusca(a,q));
+    return muralTipoNome(a)==='Comunicado'&&(!e.f||muralSubspecialty(a)===e.f)&&(!e.p||muralPeriodicoKey(a)===e.p)&&(!q||muralCasaBusca(a,q));
   }):[];
   var faixaCom=muralFaixaComunicadosHTML(comunicados.filter(function(a){return a!==destaque;}).slice(0,3),comunicados.length);
   if(!admin&&!e.f&&!q){
@@ -36765,15 +36877,15 @@ initMural=function(){
     muralDetalhe=null;
   }
   var g=muralGradeHTML(false);
-  el.innerHTML='<div class="mural-shell">'+muralPushCtaHTML()+g.html
-    +((muralHasMore&&admAvisos.filter(function(a){return isRadarAuto(a);}).length>=MURAL_RADAR_WINDOW)?'<section style="text-align:center;margin-top:.8rem"><button type="button" class="btn btn-outline" id="mural-loadmore"'+(muralLoadingMore?' disabled':'')+'>'+(muralLoadingMore?ldHTML('Carregando…'):'⤓ Carregar artigos mais antigos')+'</button><div style="font-size:.72rem;color:var(--t3);margin-top:.4rem">Mostrando os mais recentes — carregue o histórico dos últimos ~90 dias.</div></section>':'')
-    +'</div>';
+  // Só paginação numerada (professor, 07/12/2026: "6 artigos por página, só com paginação numerada (tirar
+  // 'Carregar artigos mais antigos')"). O histórico não se perde: ao chegar à última página, o resto vem sozinho.
+  el.innerHTML='<div class="mural-shell">'+muralPushCtaHTML()+g.html+'</div>';
   muralGradeBind(el,false,g.pages);
-  var mlm=document.getElementById('mural-loadmore');if(mlm)mlm.addEventListener('click',function(){
-    if(muralLoadingMore)return;muralLoadingMore=true;mlm.disabled=true;mlm.innerHTML=ldHTML('Carregando…');
-    muralLoadMore().then(function(n){muralLoadingMore=false;initMural();if(!n)notify('Não há mais artigos antigos.','info');})
-      .catch(function(e){muralLoadingMore=false;initMural();notify('Não foi possível carregar mais agora.','err');});
-  });
+  if(muralHasMore&&!muralLoadingMore&&muralEstado(false).pg>=g.pages-1&&admAvisos.filter(function(a){return isRadarAuto(a);}).length>=MURAL_RADAR_WINDOW){
+    muralLoadingMore=true;
+    muralLoadMore().then(function(n){muralLoadingMore=false;if(n)initMural();})
+      .catch(function(e){muralLoadingMore=false;});
+  }
   bindMuralPushCta();
   // Cards da página e, de uma vez, os dos artigos do formato novo ainda sem resposta (a grade só os mostra com card).
   muralCarregarCardsIds(g.pageAvisos.map(function(a){return a.sourceId;}).concat(g.semCard),function(){if(!muralDetalhe&&document.getElementById('mural-pc')&&document.activeElement&&document.activeElement.id!=='mural-busca')initMural();});

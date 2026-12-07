@@ -155,8 +155,10 @@ const flush = () => new Promise((r) => setTimeout(r, 0));
   run("muralTipoFilter='Comunicado';"); g = grade(false); naGrade = chaves(g, '.mv-grade [data-mural-abrir]');
   ok('🧨 Tipo = Comunicado: sem faixa e os 5 comunicados na grade (o número do link bate)', !g.querySelector('.mv-coms') && naGrade.filter((k) => /society:SBD/.test(k)).length === 5 && naGrade.length === 5, JSON.stringify(naGrade));
   // Outro tipo: a grade só com ele; a faixa segue (respeita área/periódico/busca, não o tipo).
-  run("muralTipoFilter='Estudo Original';"); g = grade(false);
-  ok('Tipo = Estudo Original: grade só com ele, faixa continua', !!g.querySelector('.mv-coms') && chaves(g, '.mv-grade [data-mural-abrir]').every((k) => /pubmed:/.test(k)));
+  // 07/12/2026: "Estudo original" saiu do filtro; o filtro passou a usar o nome do tipo. Os cards deste teste
+  // dizem "Coorte" no rodapé, então caem em Observacional — o que importa aqui é a mecânica do filtro.
+  run("muralTipoFilter='Observacional';"); g = grade(false);
+  ok('Tipo = Observacional: grade só com artigo, faixa continua', !!g.querySelector('.mv-coms') && chaves(g, '.mv-grade [data-mural-abrir]').every((k) => /pubmed:/.test(k)));
   run("muralTipoFilter='';muralBusca='comunicado número 4';"); g = grade(false);
   ok('busca: a faixa só com o comunicado que casa, e "(1)"', JSON.stringify(chaves(g, '.mv-com')) === JSON.stringify([keyCom(4)]) && /\(1\)/.test(g.querySelector('[data-mv-coms-todos]').textContent));
   run("muralBusca='';muralFilter='Diabetes';"); g = grade(false);
@@ -202,8 +204,11 @@ const flush = () => new Promise((r) => setTimeout(r, 0));
   // Contagem e paginação só com o que aparece: 9 por página.
   const muitos = BASE.slice(); const bancoMuitos = Object.assign({}, BANCO);
   for (let i = 0; i < 12; i++) { muitos.push(art(300 + i, 3 + i * 0.1, { subespecialidade: 'Obesidade', fonte: 'Obesity' })); if (i < 5) bancoMuitos['pubmed:' + (300 + i)] = card('C' + i); }
-  carregar(muitos, bancoMuitos); responderTudo(); run("MURAL_PER_PAGE=9;muralBusca='artigo 30';"); g = grade(false);
-  ok('9 por página no Mural (a regra do professor continua)', /\nMURAL_PER_PAGE=9;/.test(html));
+  carregar(muitos, bancoMuitos); responderTudo(); run("MURAL_PER_PAGE=6;muralBusca='artigo 30';"); g = grade(false);
+  // 07/12/2026: o professor passou para 6 por página, só com paginação numerada.
+  // O botão "Carregar artigos mais antigos" saiu do painel do ALUNO; o do professor continua.
+  ok('6 por página no Mural, e o aluno só com paginação numerada',
+    /\nMURAL_PER_PAGE=6;/.test(html) && /Só paginação numerada \(professor, 07\/12\/2026/.test(html));
   ok('🧨 "N com estes filtros" conta só os 5 que têm card (dos 12)', /<b>5<\/b> com estes filtros/.test(g.innerHTML) && g.querySelectorAll('.mv-grade .mv-card').length === 5);
   run("muralBusca='';muralFilter='Obesidade';"); g = grade(false);
   ok('🧨 paginação conta só o que aparece (Obesidade: 6 com card → 1 página, sem paginador)', g.__g.pages === 1 && !g.querySelector('.mural-pager') && g.querySelectorAll('.mv-grade .mv-card').length === 6);

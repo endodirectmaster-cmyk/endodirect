@@ -80,6 +80,7 @@ const ctxc = {
 vm.createContext(ctxc);
 vm.runInContext([
   (html.match(/\nvar MV_TIPOS=\{[\s\S]*?\n\};/) || [''])[0],
+    (html.match(/\nvar MV_TIPOS_AVISO=\{[\s\S]*?\n\};/) || [''])[0],
   (html.match(/\nvar MV_CERTEZA=\{[\s\S]*?\n\};/) || [''])[0],
   (html.match(/\nvar MV_RESULTADO=\{[\s\S]*?\n\};/) || [''])[0],
   corpo('muralCertezaChip'), corpo('muralResultadoBadge'),
@@ -106,10 +107,11 @@ ok('🧨 metanálise de observacionais vale 3, não 5',
   meta({ tipo_estudo: 'metanalise', metanalise_base: 'observacional' }).nivel === 3);
 ok('🧨 metanálise de ECR com certeza baixa vale 2 e o rodapé escreve a certeza',
   meta({ tipo_estudo: 'metanalise', certeza: 'baixa' }).nivel === 2
-  && meta({ tipo_estudo: 'metanalise', certeza: 'baixa' }).rot === 'Metanálise de ECR · certeza baixa'
+  && meta({ tipo_estudo: 'metanalise', certeza: 'baixa' }).rot === 'metanálise de ensaios clínicos · certeza baixa'  // 07/12: o rodapé leva o subtipo
   && meta({ tipo_estudo: 'metanalise', certeza: 'baixa' }).cert === true);
-ok('metanálise em rede tem rótulo próprio',
-  meta({ tipo_estudo: 'metanalise', metanalise_base: 'rede' }).rot === 'Metanálise em rede de ECR');
+ok('metanálise em rede tem rótulo próprio',  // 07/12/2026: a etiqueta é "Metanálise"; o subtipo vai no rodapé
+  meta({ tipo_estudo: 'metanalise', metanalise_base: 'rede' }).rot === 'metanálise em rede de ensaios clínicos'
+  && meta({ tipo_estudo: 'metanalise', metanalise_base: 'rede' }).nome === 'Metanálise');
 ok('🧨 diretriz não entra na escala de evidência (nível 0, sem bolinhas)',
   niv('diretriz') === 0 && !/<i/.test(vm.runInContext('muralNivelHTML(0,"Diretriz")', ctxc)));
 const selo = (v) => vm.runInContext('muralResultadoBadge(' + JSON.stringify({ resultado_tipo: v }) + ')', ctxc);
@@ -187,8 +189,9 @@ ok('sem data de publicação, a hora do radar serve de reserva', dp({ at: 1 }) =
   ok('veredito do ensaio clínico fala em efeito, não em associação',
     /Sem efeito/.test(rodar('muralEscadaHTML([{nivel:"ECR",achado:"Nada",veredito:"sem_efeito"}])')));
   const pr = rodar('muralPraticaNumHTML([{rotulo:"Maior benefício",texto:"sensor contínuo de glicose."},{rotulo:"Barreiras",texto:"preparo da família."}])');
-  ok('"o que levar para a prática": itens numerados com rótulo em negrito e frase completa',
-    /O que levar para a prática/.test(pr) && (pr.match(/<li>/g) || []).length === 2 && /<span>Maior benefício:<\/span> sensor/.test(pr));
+  // 07/12/2026: o professor trocou o rótulo por "Pontos principais".
+  ok('"Pontos principais": itens numerados com rótulo em negrito e frase completa',
+    /Pontos principais/.test(pr) && (pr.match(/<li>/g) || []).length === 2 && /<span>Maior benefício:<\/span> sensor/.test(pr));
   ok('faixa vermelha do que a metanálise não mostrou', /mv-nao/.test(rodar('muralNaoMostrouHTML("nenhum ensaio mostrou redução de eventos")'))
     && rodar('muralNaoMostrouHTML("")') === '');
   ok('régua da concordância entre os estudos, sem I² no texto',
@@ -216,6 +219,7 @@ ok('sem data de publicação, a hora do radar serve de reserva', dp({ at: 1 }) =
   });
   vm.runInContext([
     (html.match(/\nvar MV_TIPOS=\{[\s\S]*?\n\};/) || [''])[0],
+    (html.match(/\nvar MV_TIPOS_AVISO=\{[\s\S]*?\n\};/) || [''])[0],
     (html.match(/\nvar MV_CERTEZA=\{[\s\S]*?\n\};/) || [''])[0],
     (html.match(/\nvar MV_VEREDITO=\{[^\n]*\};/) || [''])[0],
     corpo('muralTipoEstudo'), corpo('muralTipoMeta'), corpo('muralNivelHTML'), corpo('muralDataPub'), corpo('muralAnoDe'),
