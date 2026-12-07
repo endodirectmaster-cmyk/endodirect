@@ -81,12 +81,15 @@ ok(!/<b>Limitação:<\/b>/.test(js) && !/Cautela:/.test(js) && /<h3>Limitações
     'card: etapas no formato anterior; no card novo, tipo de estudo colorido, data do PubMed e nível em bolinhas, sem frase nem limitação'); }
 // CARD DO PROTÓTIPO (06/12/2026). O bloco visual muda com o tipo: fluxograma do mecanismo no estudo básico, três
 // números grandes no clínico e, sem os campos novos (os ~2.000 artigos já prontos), o quadro de Resultado de antes.
-{ const v3 = js.slice(js.indexOf('function muralVisualCardHTML(a,c){'), js.indexOf('muralNoticeCardHTML=function(a,admin){'));
+{ const v3 = js.slice(js.indexOf('function muralVisualCardHTML(a,c0){'), js.indexOf('muralNoticeCardHTML=function(a,admin){'));
   ok(v3.length > 2000
     && /var mec=muralMecanismoHTML\(c\.mecanismo\),mini=muralMiniHTML\(c\.mini\);/.test(v3) && /if\(mec\)return/.test(v3)
     // 07/12/2026 (regras finais): com tabela ou forest plot, os números grandes não entram — o card não repete a tabela.
-    && /var blocos=\[\],gr=muralGruposHTML\(c\.grupos\);/.test(v3) && /if\(gr&&!fo&&!tb\)blocos\.push\(gr\);/.test(v3)
-    && /muralForestHTML\(c\.forest\)/.test(v3) && /muralTabelaCardHTML\(c\.tabela\)/.test(v3)
+    // 07/12/2026 (2ª revisão): artigo de revisão não leva caixas de número — o dado entra na frase do ponto.
+    && /var blocos=\[\],gr=revisao\?'':muralGruposHTML\(c\.grupos\);/.test(v3) && /if\(gr&&!fo&&!tb\)blocos\.push\(gr\);/.test(v3)
+    && /var tb=muralTabelaCardHTML\(c\.tabela,4\);/.test(v3) && /muralCondutasHTML\(c\.condutas\)/.test(v3)
+    && /function muralVisualCardHTML\(a,c0\)\{\s*var c=muralSemPObj\(c0\);/.test(v3)
+    && /muralForestHTML\(c\.forest\)/.test(v3)
     && /muralEscadaHTML\(c\.escada,3\)/.test(v3) && /muralBarrasZeroHTML\(r\.grafico/.test(v3)
     && /muralPraticaNumHTML\(c\.levar\|\|c\.pratica,3,0,muralLevarRot\(a,c\)\)/.test(v3) && /muralNaoMostrouHTML\(c\.nao_mostrou\)/.test(v3)
     && /class="mv2-res"><small>Resultado/.test(v3)
