@@ -284,7 +284,9 @@ const flush = () => new Promise((r) => setTimeout(r, 0));
     && /\n\.mv-card\.mv-fechado \.mv2-et-mais,\.mv-card\.mv-fechado \.mv2-pra,\.mv-card\.mv-fechado>\.mv-pe,\.mv-card\.mv-fechado \.mv-img,\.mv-card\.mv-fechado \.mv2-res>em\{display:none\}/.test(html)
     && !/\.mv-card\.mv-fechado \.mv2-et,/.test(html)
     && /\n\.mv-card\.mv-fechado:not\(\.mv-sem-graf\) \.mv2-nums\{display:none\}/.test(html));
-  ok('card recolhido não estica com o vizinho aberto', /\n\.mv-card\.mv-fechado\{align-self:start\}/.test(html));
+  // 07/12/2026: no card v3 a linha pareia (professor: "ALTURA HOMOGÊNEA dos cards na mesma linha da grade"), então
+  // a regra de não esticar vale só para o card anterior.
+  ok('card recolhido anterior não estica com o vizinho aberto', /\n\.mv-card\.mv-fechado:not\(\.mv3-card\)\{align-self:start\}/.test(html));
   ok('faixa: 3 lado a lado no computador; no celular rola só dentro da faixa', /\n\.mv-coms-lista\{display:grid;grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/.test(html)
     && /@media\(max-width:700px\)\{\n  \.mv-coms-lista\{display:flex;overflow-x:auto;/.test(html) && /\n\.mv-coms\{margin:0 0 1\.1rem;min-width:0\}/.test(html));
   const css = html.slice(html.indexOf('/* COMUNICADOS NUMA FAIXA PRÓPRIA'), html.indexOf('</style>', html.indexOf('/* COMUNICADOS NUMA FAIXA PRÓPRIA')));

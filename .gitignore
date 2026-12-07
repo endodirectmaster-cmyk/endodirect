@@ -96,3 +96,6 @@ scratchpad/aula-massa-magra/conteudo.md
 # Ilustrações no meio dos capítulos: lista da última geração (regenerável por build.js)
 scratchpad/ilustracoes/.ultimos.txt
 .claude/skills/**/__pycache__/
+
+# prévia local dos cards do Mural (gerada por scripts fora do repositório)
+_prev.html

@@ -3695,7 +3695,7 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 .mv-tags-g{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;min-width:0;flex:1 1 auto}
 .mv-tags .tag{font-size:.62rem}
 .mv-meta{font-size:.7rem;color:var(--t3);font-weight:600}
-.mv-card h3{margin:0;font-size:.98rem;line-height:1.35;color:var(--tx);font-weight:700;text-wrap:balance;overflow-wrap:anywhere}
+.mv-card h3{margin:0;font-size:17px;line-height:1.35;color:var(--tx);font-weight:700;text-wrap:balance;overflow-wrap:anywhere}
 .mv-img{margin:0;border-radius:12px;overflow:hidden;background:var(--s2)}
 .mv-img img{display:block;width:100%;max-height:170px;object-fit:cover}
 .mv-frase{font-size:.84rem;line-height:1.5;color:var(--tx);background:var(--s2);border-left:3px solid var(--blue);border-radius:0 10px 10px 0;padding:.55rem .7rem}
@@ -3939,12 +3939,13 @@ html[data-theme="light"] .rv-est-hoje{color:#b91c1c}
 .seg.seg-comp{display:inline-flex;width:auto;max-width:100%;border-radius:9px}
 .seg.seg-comp>label{flex:0 0 auto;min-height:32px;padding:.3rem .9rem;font-size:.76rem!important}
 @media(max-width:700px){.bq-rodape .qz-estudar{flex:1 1 100%}}
-/* Mural: cada card com a ALTURA DO SEU CONTEÚDO, todos alinhados pelo topo (professor, 07/12/2026: "grade
-   alinhada pelo topo e altura do card de acordo com o conteúdo. Hoje todos os cards da linha ficam com a
-   altura do maior e sobra espaço vazio no meio"). 🧨 Em 30/11 valia o contrário ("uniformizar"), e era
-   `align-items:stretch` com altura fixa no corpo: a conclusão de um card de 3 linhas ficava a meia tela do
-   vizinho de 12. O rodapé alinhado embaixo continua (margin-top:auto), agora dentro da altura de cada um. */
-.mv-grade{align-items:start}
+/* 🧨 ALTURA HOMOGÊNEA NA LINHA (professor, 07/12/2026, à tarde). Terceira volta desta regra, e desta vez com
+   o que faltava nas outras duas: TETOS no card recolhido (título 3 linhas, 3 chips, 3 degraus da escada, 3
+   itens de "o que levar", 3 números, conclusão 3 linhas). Em 30/11 era `stretch` com altura fixa no corpo e a
+   conclusão de um card curto boiava a meia tela do vizinho longo; de manhã virou `start`, e aí a linha ficou
+   com cards de alturas diferentes. Agora a linha pareia, a sobra fica ENTRE o conteúdo e a conclusão (ela e o
+   rodapé descem com margin-top:auto), e o que passa do teto vai para o card completo. */
+.mv-grade{align-items:stretch}
 .mv-card>.mv-pe{margin-top:auto}
 .mv-card>.mv-acoes:not(.mv-pe ~ .mv-acoes){margin-top:auto}
 /* Mural: esquema (artigos sem números) e aviso do card ainda sem infográfico (30/11/2026). */
@@ -4078,7 +4079,7 @@ html[data-theme="dark"] .mvt-nav{background:rgba(125,160,220,.16);color:#9db8e8;
 .mv-bz-t u{position:absolute;top:50%;height:2px;background:var(--t3);transform:translateY(-50%);opacity:.75;text-decoration:none}
 .mv-bz-l>em,.mv-for-l>em{font-style:normal;font-weight:800;font-size:.76rem;color:var(--tx);font-variant-numeric:tabular-nums;white-space:nowrap}
 .mv-for-cab{display:grid;grid-template-columns:minmax(5.5rem,auto) minmax(0,1fr) auto;gap:.5rem;font-size:.58rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--t3)}
-.mv-for-n{font-size:.65rem;color:var(--t3);line-height:1.4}
+.mv-for-n{font-size:11px;color:var(--t3);line-height:1.4}
 .mv-cert{display:inline-block;font-size:.62rem;font-weight:800;padding:.14rem .45rem;border-radius:6px;white-space:nowrap}
 .mvz-alta{background:rgba(34,197,94,.16);color:#15803d}
 .mvz-mod{background:rgba(59,130,246,.16);color:#1d4ed8}
@@ -4097,7 +4098,7 @@ html[data-theme="dark"] .mvz-mb{color:#fca5a5}
 .mv-tb td{color:var(--t2)}
 .mv-tb td small{display:block;font-size:.64rem;color:var(--t3)}
 .mv-tb-d{display:inline-block;background:#13213d;color:#e4ecfa;font-weight:700;font-size:.68rem;padding:.14rem .5rem;border-radius:6px}
-.mv-tb-n{display:block;padding:.35rem .55rem .45rem;font-size:.65rem;color:var(--t3);line-height:1.4;font-style:italic}
+.mv-tb-n{display:block;padding:.35rem .55rem .45rem;font-size:11px;color:var(--t3);line-height:1.4;font-style:italic}
 .mv-tb-cond thead th:nth-child(2){background:rgba(34,197,94,.12)}
 .mv-tb-cond thead th:nth-child(3){background:rgba(59,130,246,.12)}
 .mv-tb-cond thead th:nth-child(4){background:rgba(245,158,11,.14)}
@@ -4105,25 +4106,30 @@ html[data-theme="dark"] .mvz-mb{color:#fca5a5}
 .mv-esc{display:flex;flex-direction:column;gap:.3rem}
 .mv-esc-l{display:flex;flex-direction:column;gap:.2rem;background:var(--surface);border:1px solid var(--bd);border-radius:9px;padding:.4rem .55rem}
 .mv-esc-t{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
-.mv-esc-l>b{font-size:.72rem;color:var(--tx);line-height:1.3}
-.mv-esc-l>span{font-size:.72rem;color:var(--t2);line-height:1.4}
-.mv-esc-l>em{font-style:normal;font-size:.64rem;font-weight:800;padding:.18rem .5rem;border-radius:6px;text-align:center;line-height:1.25}
-.mve-ass{background:rgba(239,68,68,.14);color:#b91c1c}
-.mve-sem{background:rgba(34,197,94,.14);color:#15803d}
-.mve-fraco{background:rgba(245,158,11,.18);color:#b45309}
-html[data-theme="dark"] .mve-ass{color:#fca5a5}
-html[data-theme="dark"] .mve-sem{color:#4ade80}
-html[data-theme="dark"] .mve-fraco{color:#fbbf24}
+/* 🧨 O título e a etiqueta são filhos de .mv-esc-t, não de .mv-esc-l: com o seletor filho errado (07/12/2026)
+   o veredito caía no <em> padrão — grande, em itálico e quebrando em 2 ou 3 linhas. */
+.mv-esc-t>b{font-size:13px;font-weight:700;color:var(--tx);line-height:1.3}
+.mv-esc-l>span{font-size:13px;color:var(--t2);line-height:1.4}
+.mv-esc-t>em{font-style:normal;font-size:11px;font-weight:700;padding:.16rem .45rem;border-radius:999px;line-height:1.25;white-space:nowrap;flex:0 0 auto}
+/* Cor pelo SENTIDO do achado (professor, 07/12/2026): verde favorável, cinza nulo, âmbar incerto, vermelho
+   só em risco ou dano. "Associação" sozinha não diz a direção, então fica em âmbar, não em vermelho. */
+.mve-bom{background:rgba(34,197,94,.14);color:#15803d}
+.mve-nulo{background:var(--bd);color:var(--t2)}
+.mve-incerto{background:rgba(245,158,11,.18);color:#b45309}
+.mve-risco{background:rgba(239,68,68,.14);color:#b91c1c}
+html[data-theme="dark"] .mve-bom{color:#4ade80}
+html[data-theme="dark"] .mve-incerto{color:#fbbf24}
+html[data-theme="dark"] .mve-risco{color:#fca5a5}
 /* o que levar para a prática */
 .mv-lev ol{list-style:none;margin:.3rem 0 0;padding:0;counter-reset:lev;display:flex;flex-direction:column;gap:.3rem}
-.mv-lev li{counter-increment:lev;position:relative;padding:.4rem .55rem .4rem 2.1rem;background:var(--surface);border:1px solid var(--bd);border-radius:9px;font-size:.73rem;line-height:1.45;color:var(--t2)}
+.mv-lev li{counter-increment:lev;position:relative;padding:.4rem .55rem .4rem 2.1rem;background:var(--surface);border:1px solid var(--bd);border-radius:9px;font-size:13px;line-height:1.45;color:var(--t2)}
 .mv-lev li::before{content:counter(lev);position:absolute;left:.5rem;top:.42rem;width:1.2rem;height:1.2rem;border-radius:50%;background:#13213d;color:#fff;font-size:.65rem;font-weight:800;display:grid;place-items:center}
 .mv-lev li span{color:var(--tx);font-weight:700}
 /* o que a metanálise não mostrou */
 .mv-nao{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.32);border-radius:9px;padding:.45rem .6rem;font-size:.72rem;line-height:1.45;color:var(--tx)}
 .mv-nao b{color:#b91c1c;font-weight:800}
 html[data-theme="dark"] .mv-nao b{color:#fca5a5}
-.mv-leg{margin:0;font-size:.66rem;line-height:1.45;color:var(--t3)}
+.mv-leg{margin:0;font-size:11px;line-height:1.45;color:var(--t3)}
 /* card de número em destaque: a diferença entre os grupos */
 .mv-gr>div.mv-gr-d{background:#13213d;border-color:#1e3a63}
 .mv-gr>div.mv-gr-d b{color:#f5b32c}
@@ -4150,13 +4156,12 @@ html[data-theme="dark"] .mv3-lim h4{color:#fbbf24}
 .mv3-bt-doi{background:#f59e0b;color:#3d2e05}
 .mv3-bt-doi:hover{background:#d97706;color:#fff}
 @media(max-width:520px){.mv3-bts{grid-template-columns:1fr}}
-/* 🧨 TODO TEXTO CORRIDO DO CARD JUSTIFICADO (professor, 07/12/2026: "lembrando que todos os textos devem
-   sair em modo justificado"), sem hifenização e com a última linha à esquerda — a mesma regra da página do
-   artigo e do resto da plataforma. Fora: números, etiquetas, chips e cabeçalho de tabela, que não são texto
-   corrido; e as células da tabela, estreitas demais para justificar sem abrir buraco entre as palavras. */
+/* 🧨 CARD ALINHADO À ESQUERDA (professor, 07/12/2026, revendo os prints: "em coluna estreita o justificado
+   abre buracos entre palavras"). Revoga, SÓ NO CARD, o justificado pedido mais cedo no mesmo dia; a PÁGINA do
+   artigo (.mv-pag) continua justificada, porque lá a linha é larga o bastante. */
 .mv3-card :is(.mv3-conc,.mv-leg,.mv-nao,.mv-for-n,.mv-tb-n,.mv3-p,.mv3-cab p,.mv-het p),
 .mv3-card :is(.mv-esc-l>span,.mv-lev li,.mv3-top li,.mv3-li li,.mv3-np span,.mv-mini span)
-{text-align:justify;text-align-last:left;-webkit-hyphens:none;hyphens:none}
+{text-align:left;text-align-last:left;-webkit-hyphens:none;hyphens:none}
 /* 🧨 NENHUM TEXTO CORTADO no card novo (professor, 07/12/2026). Os cortes de 30/11 valiam para a altura fixa,
    que não existe mais aqui. */
 .mv3-card .mv2-chips b,.mv3-card .mv2-chips em,.mv3-card .mv2-seq li>b,.mv3-card .mv2-seq li>em,
@@ -4166,6 +4171,28 @@ html[data-theme="dark"] .mv3-lim h4{color:#fbbf24}
 .mv3-pe .mv-ler{font-size:.72rem;color:var(--blue2);font-weight:700;white-space:nowrap}
 /* corpo do card novo */
 .mv-corpo>.mv3{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:.7rem}
+/* A conclusão e o rodapé descem: a sobra de altura fica entre o conteúdo e eles, nunca no meio do card. */
+.mv-card.mv-fechado .mv-corpo.mv-corpo3{flex:1 1 auto;display:flex;flex-direction:column}
+.mv-card.mv-fechado .mv3>.mv3-conc{margin-top:auto}
+.mv-card.mv-fechado .mv3-conc-tx{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* 🧨 O corte vai no <span>, não na caixa amarela: `overflow:hidden` recorta no limite do PADDING, e a 4ª linha
+   aparecia pela metade dentro do respiro de baixo. No span, sem padding, o corte é limpo. */
+/* SEM BURACO NO MEIO (professor, 07/12/2026: "Sem espaço vazio no meio"). Com a linha pareada, o card curto tem
+   folga; antes ela virava dois vazios (o bloco visual era centralizado). Agora quem cresce é a caixa do conteúdo
+   — a escada, os cards de número, a tabela, os itens numerados —, e a sobra some. A legenda e o aviso não crescem.
+   O título deixa de reservar 3 linhas (`.mv-card h3` tem altura fixa, do card anterior): clampa em 3, sem reservar. */
+.mv3-card h3{height:auto;max-height:4.05em}
+/* A linha da revista passou a levar o PRIMEIRO AUTOR (07/12/2026), e com ele estourava a largura: o nome da
+   revista saía cortado ("Diabetes, Obesity and Metaboli…"). Aqui ela quebra em duas linhas, sem reticências. */
+.mv3-card .mv-meta{white-space:normal;flex-wrap:wrap}
+.mv3-card .mv-meta>span:first-child{overflow:visible;text-overflow:clip}
+.mv-card.mv-fechado .mv3-vis>:is(.mv-esc,.mv-gr,.mv-tb,.mv-lev,.mv-mini,.mv2-res){flex:1 1 auto}
+.mv-card.mv-fechado .mv3-vis>:is(.mv-leg,.mv-nao,.mv-for-n){flex:0 0 auto}
+.mv-card.mv-fechado .mv-esc{display:flex;flex-direction:column}
+.mv-card.mv-fechado .mv-esc>.mv-esc-l{flex:1 1 auto;justify-content:center}
+.mv-card.mv-fechado .mv-gr{max-height:11.5rem}
+.mv-card.mv-fechado .mv-gr>*{display:flex;flex-direction:column;justify-content:center}
+.mv-card.mv-fechado .mv-lev{display:flex;flex-direction:column;justify-content:space-between}
 .mv3-vis{flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:.5rem;justify-content:safe center}
 /* fluxograma do mecanismo, em 2 linhas com setas */
 .mv-mec{display:flex;flex-direction:column;gap:.45rem}
@@ -4190,13 +4217,13 @@ html[data-theme="dark"] .mv-mec-com small{color:#4ade80}
 .mv-gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}
 .mv-gr-2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .mv-gr>div{background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:.6rem .5rem;text-align:center;min-width:0}
-.mv-gr b{display:block;font-size:1.3rem;font-weight:800;color:var(--tx);font-variant-numeric:tabular-nums;line-height:1.1}
-.mv-gr span{display:block;font-size:.66rem;line-height:1.3;color:var(--t2);margin-top:.15rem}
+.mv-gr b{display:block;font-size:24px;font-weight:800;color:var(--tx);font-variant-numeric:tabular-nums;line-height:1.1}
+.mv-gr span{display:block;font-size:11px;line-height:1.3;color:var(--t2);margin-top:.15rem}
 .mv-gr em{display:block;font-style:normal;font-size:.6rem;color:var(--t3);margin-top:.1rem}
 .mv3-fig{background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:.6rem .65rem}
 .mv3-fig>em{display:block;font-style:normal;font-size:.66rem;color:var(--t3);text-align:center;margin-top:.35rem}
 /* faixa amarela da conclusão */
-.mv3-conc{flex:0 0 auto;background:rgba(245,158,11,.13);border-left:3px solid #f59e0b;border-radius:0 10px 10px 0;padding:.55rem .7rem;font-size:.78rem;line-height:1.45;color:var(--tx)}
+.mv3-conc{flex:0 0 auto;background:rgba(245,158,11,.13);border-left:3px solid #f59e0b;border-radius:0 10px 10px 0;padding:.55rem .7rem;font-size:13px;line-height:1.45;color:var(--tx)}
 .mv3-conc b{color:#b45309;font-weight:800}
 html[data-theme="dark"] .mv3-conc b{color:#fbbf24}
 /* card completo */
@@ -4337,7 +4364,7 @@ html[data-theme="dark"] .mv-ficha-nao{color:#fbbf24}
    até sumir (o gráfico do artigo antigo virava uma tira vazia). Aberto ele passa a ocupar o que precisa. */
 .mv-card.mv-aberto .mv3-vis{flex:0 0 auto;overflow:visible}
 .mv-card.mv-aberto .mv3-vis .mv2-res,.mv-card.mv-aberto .mv3-vis .mv2-res-c{flex:0 0 auto;min-height:0;overflow:visible}
-.mv3-card{gap:.6rem;align-self:start}
+.mv3-card{gap:.6rem;align-self:stretch;display:flex;flex-direction:column}
 @media(max-width:700px){
   /* Uma coluna só: não há altura para parear, e o recolhido cortava os mini-cards. */
   .mv-card.mv-fechado .mv-corpo.mv-corpo3{height:auto}
@@ -4430,8 +4457,12 @@ html[data-theme="dark"] .mv-ficha-nao{color:#fbbf24}
 /* CARD-INFOGRÁFICO RECOLHIDO (professor, 30/11/2026: "para despoluir um pouco cada página, tem como deixar apenas uma
    parte do card aparecendo? E aí, se o aluno clicar, aparece todo o card"). Recolhido: etiquetas, revista · data,
    título e só o quadro do Resultado com o gráfico, todos da mesma altura; aberto, o card inteiro como antes. O card
-   recolhido não estica com o vizinho aberto da mesma linha. */
-.mv-card.mv-fechado{align-self:start}
+   recolhido não estica com o vizinho aberto da mesma linha. No card v3 (07/12/2026) a linha pareia: ele estica, e o
+   que passa do teto vai para o card completo — por isso o `:not(.mv3-card)`. */
+.mv-card.mv-fechado:not(.mv3-card){align-self:start}
+/* 🧨 Com um card ABERTO na grade, o recolhido volta a ter a altura do seu conteúdo: senão ele estica até a altura
+   do card completo do vizinho e as caixas da escada viram tiras vazias (07/12/2026). */
+.mv-grade:has(>.mv-card.mv-aberto) .mv-card.mv-fechado{align-self:start}
 .mv-card.mv-fechado .mv-corpo.mv-corpo2{height:18.3rem}
 /* sequência recolhida: uma linha por passo (até 5 passos cabem no quadro); o texto inteiro aparece no card aberto */
 .mv-card.mv-fechado .mv2-seq{gap:.25rem}
@@ -25493,10 +25524,22 @@ function muralJournalRank(a){
 }
 // Breaking/urgente fica FIXADO no topo (é comunicado sensível ao tempo); o resto
 // segue a prioridade de periódico e, no empate, o mais recente primeiro.
+// Peso do TIPO DE ESTUDO em "Mais relevantes" (professor, 07/12/2026): estudo clínico — ensaio, metanálise,
+// revisão sistemática, coorte, diretriz e qualitativo — vem acima de revisão narrativa e de bancada. A revista
+// continua desempatando dentro de cada faixa, e a data desempata por último.
+var MV_PESO_TIPO={ecr:0,metanalise:0,sistematica:0,diretriz:0,observacional:0,qualitativo:0,revisao:1,caso:1,preclinico:2};
+function muralPesoTipo(a){
+  try{
+    var c=(typeof muralCards!=='undefined'&&a&&a.sourceId)?muralCards[a.sourceId]:null;
+    var t=muralTipoEstudo(a,c);
+    return MV_PESO_TIPO[t]===undefined?1:MV_PESO_TIPO[t];
+  }catch(e){return 1;}
+}
 function muralPrioridade(a){
   var t=String((a&&a.tipo)||'').toLowerCase();
   if(t.indexOf('breaking')>=0||t.indexOf('urgent')>=0)return 0;
-  return muralJournalRank(a);
+  // 1 a 9 para o estudo clínico, 11 a 19 para a revisão narrativa, 21 a 29 para a bancada.
+  return 1+muralPesoTipo(a)*10+muralJournalRank(a)-1;
 }
 function muralSortCmp(a,b){
   var ra=muralPrioridade(a),rb=muralPrioridade(b);
@@ -35712,6 +35755,9 @@ var MV_TIPOS={
   caso:{nome:'Relato de caso',cls:'mvt-cin',nivel:1,humanos:true},
   revisao:{nome:'Revisão narrativa',cls:'mvt-cin',nivel:2,humanos:true},
   observacional:{nome:'Observacional',cls:'mvt-azu',nivel:3,humanos:true},
+  // Entrevistas, grupo focal, análise temática: pesquisa com gente, sem medida quantitativa de efeito
+  // (professor, 07/12/2026, sobre o burnout no diabetes tipo 2).
+  qualitativo:{nome:'Estudo qualitativo',cls:'mvt-azu',nivel:2,humanos:true},
   sistematica:{nome:'Revisão sistemática',cls:'mvt-rox',nivel:4,humanos:true},
   ecr:{nome:'Ensaio clínico randomizado',cls:'mvt-ver',nivel:4,humanos:true},
   metanalise:{nome:'Metanálise',cls:'mvt-rox',nivel:5,humanos:true},
@@ -35731,6 +35777,7 @@ function muralTipoEstudo(a,c){
   if(disp==='Relato de Caso'||/relato de caso|serie de casos|case report|case series/.test(p))return'caso';
   if(/camundong|murino|\brato\b|\bratos\b|in vitro|in vivo|linhagem celular|hepatocito|cultura de celula|bancada|pre-clinic|preclinic|modelo animal|knockout|translacional/.test(p))return'preclinico';
   if(disp==='Ensaio Clínico'||/ensaio clinico|randomiz|\becr\b|\brct\b|controlled trial|crossover|cruzado|fase 2|fase 3/.test(p))return'ecr';
+  if(/qualitativ|entrevista|semiestruturad|grupo focal|focus group|analise tematica|fenomenolog|grounded theory|teoria fundamentada/.test(p))return'qualitativo';
   if(/coorte|cohort|caso-controle|case-control|transversal|cross-sectional|registro|observacional|prospectiv|retrospectiv/.test(p))return'observacional';
   if(disp==='Artigo de Revisão'||disp==='Perspectiva Clínica'||/revisao|review|perspectiva|editorial/.test(p))return'revisao';
   if(disp==='Estudo Genético')return'preclinico';
@@ -35845,8 +35892,9 @@ function muralMiniHTML(mini){
 // Chips de uma linha: desenho do ensaio (População · Intervenção × comparação · Duração) e números de
 // inclusão da metanálise (nº de ensaios, participantes, comparação). Os números de inclusão saem dos cards
 // grandes, que ficam só para o RESULTADO (professor, 07/12/2026).
-function muralChipsHTML(ch,cls){
+function muralChipsHTML(ch,cls,lim){
   var l=(ch||[]).filter(function(x){return x&&String(x.texto||x.rotulo||'').trim();});
+  if(lim>0)l=l.slice(0,lim);
   if(!l.length)return '';
   return '<div class="mv-chips'+(cls?' '+cls:'')+'">'+l.map(function(x){
     var r=String(x.rotulo||'').trim(),t=String(x.texto||'').trim();
@@ -35932,15 +35980,27 @@ function muralTabelaCardHTML(t){
 }
 // Escada de evidência da revisão: uma linha por nível (animal → ensaio clínico → metanálise/coorte →
 // farmacovigilância), com o achado em frase completa e o veredito colorido.
+// 🧨 O VOCABULÁRIO SEGUE O TIPO DE ESTUDO DO DEGRAU (professor, 07/12/2026): observacional fala em
+// associação; ensaio clínico fala em efeito. E a COR segue o sentido do achado, não a palavra: verde
+// favorável, cinza nulo, âmbar incerto, vermelho só em risco ou dano.
 var MV_VERED_ESC={
-  associacao:{rot:'Associação',cls:'mve-ass'},
-  sem_associacao:{rot:'Sem associação',cls:'mve-sem'},
-  sem_associacao_clara:{rot:'Sem associação clara',cls:'mve-sem'},
-  sinal_fraco:{rot:'Sinal fraco',cls:'mve-fraco'},
-  incerto:{rot:'Incerto',cls:'mve-fraco'}
+  // observacional
+  associacao:{rot:'Associação',cls:'mve-incerto'},
+  sem_associacao:{rot:'Sem associação',cls:'mve-nulo'},
+  sem_associacao_clara:{rot:'Sem associação clara',cls:'mve-incerto'},
+  risco:{rot:'Risco',cls:'mve-risco'},
+  // ensaio clínico
+  beneficio:{rot:'Benefício',cls:'mve-bom'},
+  sem_efeito:{rot:'Sem efeito',cls:'mve-nulo'},
+  dano:{rot:'Dano',cls:'mve-risco'},
+  // dos dois
+  sinal_fraco:{rot:'Sinal fraco',cls:'mve-incerto'},
+  incerto:{rot:'Incerto',cls:'mve-incerto'}
 };
-function muralEscadaHTML(e){
+function muralEscadaHTML(e,lim,de){
   var l=(e||[]).filter(function(x){return x&&String(x.nivel||'').trim();});
+  if(de>0)l=l.slice(de);
+  if(lim>0)l=l.slice(0,lim);
   if(!l.length)return '';
   return '<div class="mv-esc">'+l.map(function(x){
     var v=MV_VERED_ESC[String(x.veredito||'').trim()];
@@ -35948,12 +36008,25 @@ function muralEscadaHTML(e){
       +(v?'<em class="'+v.cls+'">'+esc(v.rot)+'</em>':'')+'</div><span>'+esc(x.achado||'')+'</span></div>';
   }).join('')+'</div>';
 }
+// No estudo qualitativo o bloco numerado não traz conduta, e sim os TEMAS que as entrevistas acharam
+// (professor, 07/12/2026, sobre o burnout no diabetes tipo 2).
+// Primeiro autor na linha da revista: "Wang Y, et al. · Metabolism · 04/12/2026" (professor, 07/12/2026).
+// O campo vem do PubMed na geração; aqui só garantimos o ponto final de "et al.".
+function muralAutorTx(c){
+  var t=String((c&&c.autor)||'').trim().replace(/[.,;\s]+$/,'');
+  if(!t)return '';
+  return /\bet al$/i.test(t)?t+'.':t;
+}
+function muralLevarRot(a,c){
+  return muralTipoEstudo(a,c)==='qualitativo'?'Temas encontrados':'O que levar para a prática';
+}
 // "O que levar para a prática": 3 a 4 itens numerados, cada um com rótulo em negrito e frase completa.
-function muralPraticaNumHTML(p){
+function muralPraticaNumHTML(p,lim,de,rot){
   var l=(p||[]).filter(function(x){return x&&String(x.texto||'').trim()&&String(x.rotulo||x.titulo||'').trim();});
+  if(de>0)l=l.slice(de);
   if(!l.length)return '';
-  return '<div class="mv-lev"><small class="mv-rot">O que levar para a prática</small>'
-    +'<ol>'+l.slice(0,4).map(function(x){
+  return '<div class="mv-lev"><small class="mv-rot">'+esc(rot||'O que levar para a prática')+'</small>'
+    +'<ol>'+l.slice(0,lim>0?lim:4).map(function(x){
       return '<li><span>'+esc(x.rotulo||x.titulo)+':</span> '+esc(x.texto)+'</li>';
     }).join('')+'</ol></div>';
 }
@@ -35991,12 +36064,12 @@ function muralVisualCardHTML(a,c){
   var blocos=[],gr=muralGruposHTML(c.grupos);
   var fo=muralForestHTML(c.forest);if(fo)blocos.push(fo);
   var tb=muralTabelaCardHTML(c.tabela);if(tb)blocos.push(tb);
-  var ec=muralEscadaHTML(c.escada);if(ec)blocos.push(ec);
+  var ec=muralEscadaHTML(c.escada,3);if(ec)blocos.push(ec);
   if(!blocos.length){var bz=muralBarrasZeroHTML(r.grafico,r.grafico&&r.grafico.rotulo);if(bz)blocos.push(bz);}
   // Com os três números grandes, o gráfico SEM negativo fica só no card completo ("Figura principal"): no
   // recolhido ele repetiria os mesmos valores logo abaixo deles.
   if(gr)blocos.push(gr);
-  if(!blocos.length){var pn=muralPraticaNumHTML(c.levar||c.pratica);if(pn)blocos.push(pn);}
+  if(!blocos.length){var pn=muralPraticaNumHTML(c.levar||c.pratica,3,0,muralLevarRot(a,c));if(pn)blocos.push(pn);}
   if(blocos.length)return '<div class="mv3-vis">'+blocos.join('')+muralLegendaHTML(c)+muralNaoMostrouHTML(c.nao_mostrou)+'</div>';
   var nums=(r.numeros||[]).slice(0,3);
   if(!graf&&!nums.length)return '';
@@ -36052,6 +36125,9 @@ function muralCardMaisHTML(a,c){
   }else if(tipo==='revisao'){
     det=bl('Principais estudos citados',muralEstudosCitadosHTML(c.estudos_citados));
   }
+  // O que não coube no recolhido (teto de 3): os degraus e os itens numerados seguintes abrem aqui, logo
+  // abaixo dos três primeiros, sem repetir o que já está na tela (professor, 07/12/2026).
+  var sobra=muralEscadaHTML(c.escada,0,3)+muralPraticaNumHTML(c.levar||c.pratica,0,3,muralLevarRot(a,c)+' (continuação)');
   var res='';
   if(c.resultados&&c.resultados.length)res='<ul class="mv3-li">'+c.resultados.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>';
   else{
@@ -36070,7 +36146,7 @@ function muralCardMaisHTML(a,c){
   // Dois botões: "Página completa" (a página do artigo, aberta pelo clique no card) e "Artigo original" (DOI).
   var botoes='<div class="mv3-bts"><span class="mv3-bt mv3-bt-pag">Página completa</span>'
     +(link?'<a class="mv3-bt mv3-bt-doi" href="'+esc(link)+'" target="_blank" rel="noopener">Artigo original ↗</a>':'')+'</div>';
-  return '<div class="mv3-mais">'+cab
+  return '<div class="mv3-mais">'+(sobra?'<div class="mv3-sobra">'+sobra+'</div>':'')+cab
     +bl('Desenho do estudo',des)+extra
     +bl('Contexto',ctx)
     +bl('Figura principal',fig+img)
@@ -36098,8 +36174,8 @@ function muralHeterogHTML(h){
 }
 function muralCardV3HTML(a,c){
   var conc=String(c.conclusao_frase||c.conclusao||'').trim();
-  return '<div class="mv3">'+muralChipsHTML(c.chips)+muralVisualCardHTML(a,c)
-    +(conc?'<div class="mv3-conc"><b>Conclusão:</b> '+esc(conc)+'</div>':'')
+  return '<div class="mv3">'+muralChipsHTML(c.chips,'',3)+muralVisualCardHTML(a,c)
+    +(conc?'<div class="mv3-conc"><span class="mv3-conc-tx"><b>Conclusão:</b> '+esc(conc)+'</span></div>':'')
     +muralCardMaisHTML(a,c)+'</div>';
 }
 muralNoticeCardHTML=function(a,admin){
@@ -36164,7 +36240,7 @@ muralNoticeCardHTML=function(a,admin){
   var larga=v3&&!!(c&&(c.tabela||c.forest));
   return '<article class="mv-card'+(com?' mv-card-com':'')+(v3?' mv3-card':'')+(larga?' mv-card-larga':'')+(rec?' mv-rec '+(aberto?'mv-aberto':'mv-fechado')+(semGraf?' mv-sem-graf':''):'')+'" data-mural-card data-mural-abrir="'+esc(key)+'"'+(sid?' data-mural-sid="'+esc(sid)+'"':'')+' tabindex="0" role="button" aria-label="'+esc('Abrir: '+(muralTitulo(a)||'aviso'))+'">'
     +'<div class="mv-tags"><span class="mv-tags-g">'+etqTipo+(sub?'<span class="tag '+meta.tag+'">'+esc(sub)+'</span>':'')+'</span>'+badge+'</div>'
-    +'<div class="mv-meta"><span>'+esc(muralFonteDe(a))+'</span>'+((dataTx||a.oa)?'<span>'+(dataTx?'· '+esc(dataTx):'')+(a.oa?' · acesso aberto':'')+'</span>':'')+'</div>'
+    +'<div class="mv-meta"><span>'+(v3&&muralAutorTx(c)?esc(muralAutorTx(c))+' · ':'')+esc(muralFonteDe(a))+'</span>'+((dataTx||a.oa)?'<span>'+(dataTx?'· '+esc(dataTx):'')+(a.oa?' · acesso aberto':'')+'</span>':'')+'</div>'
     +(estNome?'<div class="mv-est">'+esc(estNome)+'</div>':'')
     +'<h3 title="'+esc(muralTitulo(a)||'')+'">'+esc((c&&c.titulo_card)||muralTitulo(a)||'Aviso aos alunos')+'</h3><div class="mv-corpo'+(v3?' mv-corpo3':'')+'"'+(idc?' id="'+esc(idc)+'"':'')+'>'+img+corpo+'</div>'
     +pe+acoes+'</article>';

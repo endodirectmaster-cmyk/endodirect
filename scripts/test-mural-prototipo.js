@@ -175,7 +175,17 @@ ok('sem data de publicação, a hora do radar serve de reserva', dp({ at: 1 }) =
   // Escada de evidência e "o que levar para a prática".
   const es = rodar('muralEscadaHTML([{nivel:"Roedores",achado:"Hiperplasia de células C",veredito:"associacao"},{nivel:"Coortes",achado:"Sem associação clara",veredito:"sem_associacao_clara"}])');
   ok('escada de evidência: nível, achado em frase completa e veredito colorido',
-    /mve-ass/.test(es) && /mve-sem/.test(es) && /Hiperplasia de células C/.test(es) && /Sem associação clara/.test(es));
+    /mve-incerto/.test(es) && /Hiperplasia de células C/.test(es) && /Sem associação clara/.test(es));
+  // 🧨 A COR SEGUE O SENTIDO DO ACHADO (professor, 07/12/2026): vermelho só em risco ou dano; "sem associação"
+  // e "sem efeito" são nulos (cinza); "associação", sozinha, não diz a direção, então fica em âmbar.
+  { const sent = rodar('muralEscadaHTML([{nivel:"Ensaios",achado:"Menos eventos",veredito:"beneficio"},'
+      + '{nivel:"Coortes",achado:"Nada",veredito:"sem_associacao"},{nivel:"Registro",achado:"Mais fraturas",veredito:"dano"}])');
+    ok('🧨 veredito: verde no benefício, cinza no nulo, vermelho só no dano',
+      /mve-bom">Benefício/.test(sent) && /mve-nulo">Sem associação/.test(sent) && /mve-risco">Dano/.test(sent)
+      && !/mve-risco">Associação/.test(sent)); }
+  // Vocabulário do ensaio clínico ao lado do observacional (mesma escada, palavras diferentes).
+  ok('veredito do ensaio clínico fala em efeito, não em associação',
+    /Sem efeito/.test(rodar('muralEscadaHTML([{nivel:"ECR",achado:"Nada",veredito:"sem_efeito"}])')));
   const pr = rodar('muralPraticaNumHTML([{rotulo:"Maior benefício",texto:"sensor contínuo de glicose."},{rotulo:"Barreiras",texto:"preparo da família."}])');
   ok('"o que levar para a prática": itens numerados com rótulo em negrito e frase completa',
     /O que levar para a prática/.test(pr) && (pr.match(/<li>/g) || []).length === 2 && /<span>Maior benefício:<\/span> sensor/.test(pr));
@@ -269,8 +279,10 @@ ok('sem data de publicação, a hora do radar serve de reserva', dp({ at: 1 }) =
 // ── 4. CSS: sem hifenização, coluna fixa e a ordem do celular ────────────────
 // 07/12/2026: justificado, mas SEM hifenização — o que o professor recusou em 06/12 foi a palavra
 // partida ("de-gradação"), não a justificação. A última linha fica à esquerda.
-ok('🧨 todo o texto corrido do CARD também justificado (professor, 07/12/2026)',
-  /\.mv3-card :is\(\.mv3-conc,\.mv-leg,\.mv-nao,\.mv-for-n,\.mv-tb-n,\.mv3-p,\.mv3-cab p,\.mv-het p\),\n\.mv3-card :is\(\.mv-esc-l>span,\.mv-lev li,\.mv3-top li,\.mv3-li li,\.mv3-np span,\.mv-mini span\)\n\{text-align:justify;text-align-last:left;-webkit-hyphens:none;hyphens:none\}/.test(html));
+// 🧨 07/12/2026, à tarde: o CARD voltou a ser alinhado à esquerda ("em coluna estreita o justificado abre
+// buracos entre palavras"). A PÁGINA do artigo continua justificada — lá a linha é larga.
+ok('🧨 texto do CARD alinhado à esquerda (professor, 07/12/2026, revendo os prints)',
+  /\.mv3-card :is\(\.mv3-conc,\.mv-leg,\.mv-nao,\.mv-for-n,\.mv-tb-n,\.mv3-p,\.mv3-cab p,\.mv-het p\),\n\.mv3-card :is\(\.mv-esc-l>span,\.mv-lev li,\.mv3-top li,\.mv3-li li,\.mv3-np span,\.mv-mini span\)\n\{text-align:left;text-align-last:left;-webkit-hyphens:none;hyphens:none\}/.test(html));
 ok('🧨 texto da página justificado e sem hifenização, última linha à esquerda',
   /\.mv-pag :is\(p,li,dd,summary\)\{text-align:justify!important;text-align-last:left!important;-webkit-hyphens:none!important;hyphens:none!important\}/.test(html));
 ok('coluna da direita fixa ao rolar', /\.mv-lado\{[^}]*position:sticky/.test(html));
