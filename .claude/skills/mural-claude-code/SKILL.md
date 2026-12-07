@@ -266,9 +266,13 @@ corte é da ferramenta.
    juntas, nesta ordem, sem repetir; `--teto N` muda o teto de 25 só a pedido) → `obterTexto` (texto integral do PMC;
    senão o resumo do PubMed; journalrss: o resumo publicado pelo DOI/título no Europe PMC, ou no PubMed pelo PMID que o
    Europe PMC achar) → uma subpasta `lote-N/` por lote (até 5 artigos da mesma base), com `lote.md` (o sistema e o
-   pedido do `montarPrompt`, com as `REGRAS_CARD_V2` e as `REGRAS_CARD_V3` — estas são os campos do protótipo de
-   06/12/2026: tipo de estudo, mecanismo em 2 linhas, mini-cards, 3 números grandes, conclusão em uma frase,
-   desenho, limitações, "Na prática" com veredito e referência curta —, uma vez e o ARTIGO de cada um) e os
+   pedido do `montarPrompt`, com as `REGRAS_CARD_V2`, as `REGRAS_CARD_V3` — campos do protótipo de 06/12/2026:
+   tipo de estudo, mecanismo em 2 linhas, mini-cards, 3 números grandes, conclusão em uma frase, desenho,
+   limitações, "Na prática" com veredito e referência curta — e as `REGRAS_CARD_V4` — modelos por tipo de
+   estudo, de 07/12/2026: etiqueta de resultado e nome do ensaio, chips de desenho e de inclusão, base e
+   certeza (GRADE) da metanálise, forest plot, tabela de condutas e por desfecho, escada de evidência, "o que
+   levar para a prática", o que a metanálise não mostrou, legenda das escalas e os blocos do card completo —,
+   uma vez e o ARTIGO de cada um) e os
    `<slug>.fonte.json`. Artigo sem texto fica em `$T/mural/<slug>.fonte.json` (vira falha `sem_texto`, como no
    servidor); journalrss sem resumo publicado, falha `sem_resumo` (tentativas +1; volta em 3 dias, porque o PubMed indexa
    depois do RSS).
