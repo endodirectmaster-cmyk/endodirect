@@ -111,10 +111,10 @@ ok('🧨 metanálise de observacionais vale 3, não 5',
   meta({ tipo_estudo: 'metanalise', metanalise_base: 'observacional' }).nivel === 3);
 ok('🧨 metanálise de ECR com certeza baixa vale 2 e o rodapé escreve a certeza',
   meta({ tipo_estudo: 'metanalise', certeza: 'baixa' }).nivel === 2
-  && meta({ tipo_estudo: 'metanalise', certeza: 'baixa' }).rot === 'metanálise de ensaios clínicos · certeza baixa'  // 07/12: o rodapé leva o subtipo
+  && meta({ tipo_estudo: 'metanalise', certeza: 'baixa' }).rot === 'metanálise de ECR · certeza baixa'  // 07/12: subtipo abreviado no rodapé
   && meta({ tipo_estudo: 'metanalise', certeza: 'baixa' }).cert === true);
 ok('metanálise em rede tem rótulo próprio',  // 07/12/2026: a etiqueta é "Metanálise"; o subtipo vai no rodapé
-  meta({ tipo_estudo: 'metanalise', metanalise_base: 'rede' }).rot === 'metanálise em rede de ensaios clínicos'
+  meta({ tipo_estudo: 'metanalise', metanalise_base: 'rede' }).rot === 'metanálise em rede de ECR'
   && meta({ tipo_estudo: 'metanalise', metanalise_base: 'rede' }).nome === 'Metanálise');
 ok('🧨 diretriz não entra na escala de evidência (nível 0, sem bolinhas)',
   niv('diretriz') === 0 && !/<i/.test(vm.runInContext('muralNivelHTML(0,"Diretriz")', ctxc)));

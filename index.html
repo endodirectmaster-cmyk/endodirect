@@ -4223,7 +4223,7 @@ html[data-theme="dark"] .mv3-lim h4{color:#fbbf24}
 .mv3-card .mv2-chips b,.mv3-card .mv2-chips em,.mv3-card .mv2-seq li>b,.mv3-card .mv2-seq li>em,
 .mv3-card .mv-esq-t span,.mv3-card .mv-mini span{display:block;-webkit-line-clamp:unset;white-space:normal;overflow:visible;text-overflow:clip}
 .mv3-pe{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding-top:.55rem;margin-top:auto;border-top:1px solid var(--bd);min-width:0}
-.mv3-pe .mv-tg{width:auto;margin:0;padding:0;border:0;white-space:nowrap;flex:none}
+.mv3-pe .mv-tg{width:auto;margin:0 0 0 auto;padding:0;border:0;white-space:nowrap;flex:none}
 .mv3-pe .mv-ler{font-size:.72rem;color:var(--blue2);font-weight:700;white-space:nowrap}
 /* corpo do card novo */
 /* ALTURA HOMOGÊNEA (professor, 07/12/2026): "Dentro do card, a sobra de espaço é dividida entre os blocos
@@ -35939,9 +35939,10 @@ function muralTipoMeta(a,c){
   }
   if(t==='metanalise'){
     var b=muralPlain(String((c&&c.metanalise_base)||''));
-    if(b==='observacional'){m.rot='metanálise de estudos observacionais';m.nivel=3;}
-    else if(b==='rede'){m.rot='metanálise em rede de ensaios clínicos';m.nivel=4;}
-    else{m.rot='metanálise de ensaios clínicos';m.nivel=4;}
+    // Subtipo curto no rodapé, para caber numa linha ao lado das bolinhas (professor, 07/12/2026).
+    if(b==='observacional'){m.rot='metanálise de observacionais';m.nivel=3;}
+    else if(b==='rede'){m.rot='metanálise em rede de ECR';m.nivel=4;}
+    else{m.rot='metanálise de ECR';m.nivel=4;}
   }
   var cz=MV_CERTEZA[String((c&&c.certeza)||'').trim()];
   if(cz&&(t==='metanalise'||t==='sistematica')){m.nivel=cz.n;m.rot=m.rot+' · certeza '+cz.rot;m.cert=true;}
