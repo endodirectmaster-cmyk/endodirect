@@ -59,7 +59,9 @@ ok('a sobra do recolhido abre no começo do card completo',
 ok('título até 3 linhas no recolhido', /\.mv-card h3\{display:-webkit-box;-webkit-line-clamp:3/.test(html));
 ok('linha da revista quebra em vez de cortar o nome', /\.mv3-card \.mv-meta\{white-space:normal/.test(html)
   && /\.mv3-card \.mv-meta>span:first-child\{overflow:visible/.test(html));
-ok('título clampa em 3 linhas sem reservar as 3', /\.mv3-card h3\{height:auto;max-height:4\.05em\}/.test(html));
+// 07/12/2026 (2ª revisão): o título não clampa mais — na coluna estreita do painel um título de 4 linhas
+// saía cortado com "…", e o professor não aceita reticências. A grade acomoda a altura.
+ok('título do card novo sem corte e sem reticências', /\.mv3-card h3\{display:block;height:auto;max-height:none;overflow:visible\}/.test(html));
 ok('com um card aberto na grade, o recolhido volta à altura do conteúdo',
   /\.mv-grade:has\(>\.mv-card\.mv-aberto\) \.mv-card\.mv-fechado\{align-self:start\}/.test(html));
 ok('card recolhido do v3 estica na linha', /\.mv-card\.mv-fechado:not\(\.mv3-card\)\{align-self:start\}/.test(html));

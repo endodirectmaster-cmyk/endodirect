@@ -8,6 +8,21 @@ atualizado: 2026-12-07
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **✍️ MURAL: LINGUAGEM CLÍNICA NOS CARDS E BLOCOS DE CONDUTA (2026-12-07, v592).**
+  Professor, revendo os cards publicados: *"ainda há jargão de IA nos cards [...] Prioridade: linguagem."*
+  - **2ª lista de vetados** (soma à de antes): gargalo, "entregar/entrega" como resultado, fator limitante,
+    "a pergunta deixou de ser…", "o ganho veio de…", capturar, pedem, "não chegou a…", "em escala", "antes de
+    comprar", virou/a virada, "o que importa é…", "na prática" como bordão, dois-pontos dramáticos.
+  - **Rótulo de ponto principal é SUBSTANTIVO** ("Limites do IMC", nunca "IMC não basta") e título em pergunta
+    clínica simples. Está no prompt (SISTEMA) e barrado em `temVetadaCard`.
+  - **`scripts/checa-card-mural.js`**: o mesmo filtro aplicado ao texto escrito à mão, dizendo o CAMPO. Rodar
+    em todo card corrigido antes de gravar.
+  - **Layout:** tabela do recolhido com teto de 4 linhas (`muralTabelaCardHTML(t,teto,de)`), o resto no card
+    completo; revisão sem caixas de número e sem chips; p-valor só no card completo (`muralSemPObj`, numa
+    CÓPIA do card); comparação entre condutas em 3 blocos (`condutas`, com Vantagem/Atenção); consenso com o
+    nome do documento no rodapé e detecção pelo `studyType`; rodapé numa linha só.
+  - 🧨 O card do microcarcinoma perdeu a tabela no banco ANTES de a v592 subir e ficou mostrando os ícones de
+    prática: dado e renderizador novos têm de subir juntos.
 - **⏰ CHECAGEM DO SENTRY: 2 VEZES AO DIA (2026-12-07).** Professor: *"Reduz essa checagem do Sentry para 2
   vezes ao dia apenas."* A tarefa agendada `trig_01BxmVUuffV55SbFzJD7PmgE` passou de `27 */3 * * *` para
   `CRON_TZ=America/Sao_Paulo 48 7,19 * * *` (07h48 e 19h48 de Brasília). Junto, a janela de busca do prompt
