@@ -33,7 +33,11 @@ ok(faixa.length > 50 && /<b>'\+esc\(muralTitulo\(destaque\)/.test(faixa) && !/mu
 ok(/if\(!admin\)\{try\{var _mt=Number\(acervoTotais&&acervoTotais\.mural\)-semCard\.length;if\(isFinite\(_mt\)&&_mt>total\)total=_mt;\}catch\(e\)\{\}\}/.test(grade), 'aluno: total do Mural vem do servidor (o mesmo do painel do professor), sem os artigos ainda sem infográfico');
 const sqlMural = require('fs').readFileSync(require('path').join(__dirname, '..', 'supabase', 'mural-total-no-acervo.sql'), 'utf8');
 ok(/'mural',\s+coalesce\(\(select n from mural\), 0\)/.test(sqlMural) && /ocultos as materialized/.test(sqlMural) && !/where not \(coalesce\(g\.p->'radar_hidden'/.test(sqlMural), 'SQL: total do Mural com os ocultos lidos uma vez (a 1ª versão relia o payload por item e passou de 60 s)');
-ok(/\n\.mv-grade\{align-items:stretch\}/.test(html) && /\n\.mv-card>\.mv-pe\{margin-top:auto\}/.test(html), 'cards da mesma linha com a mesma altura e o rodapé embaixo (professor: "Uniformizar")');
+// 🧨 07/12/2026 INVERTEU a regra de 30/11: o professor viu o espaço vazio que a altura do maior card deixava
+// no meio dos outros e pediu "grade alinhada pelo topo e altura do card de acordo com o conteúdo".
+ok(/\n\.mv-grade\{align-items:start\}/.test(html) && /\n\.mv-card>\.mv-pe\{margin-top:auto\}/.test(html)
+  && /\n\.mv-card\.mv-fechado \.mv-corpo\.mv-corpo3\{height:auto\}/.test(html),
+  '🧨 grade alinhada pelo topo, cada card com a altura do seu conteúdo (professor, 07/12: sem espaço vazio no meio)');
 ok(/if\(v\.tipo==='esquema'\)return '<div class="mv-esq">'/.test(js) && /v\.tipo==='barras'\|\|v\.tipo==='esquema'/.test(js), 'esquema desenhado no card e no topo da página do artigo');
 // Professor, 30/11/2026: "só permite subir para o site aqueles que já estão prontos" → sem o aviso "Infográfico em preparo";
 // o aviso que ocupa o espaço fica só no artigo de antes do formato novo (ver test-mural-faixa-e-card-pronto.js).
@@ -66,20 +70,25 @@ ok(!/<b>Limitação:<\/b>/.test(js) && !/Cautela:/.test(js) && /<h3>Limitações
   // tem etiqueta do tipo de estudo, data do PubMed e rodapé com as bolinhas do nível, e continua sem frase nem nota.
   ok(/bl\('obj','Objetivo'/.test(cardFn) && /bl\('desf',esc\(c\.desfecho_rotulo\|\|'Desfecho primário'\)/.test(cardFn) && /bl\('res',/.test(cardFn) && /bl\('conc','Conclusão'/.test(cardFn)
     && !/mv-cautela|c\.nota|c\.frase/.test(cardFn)
-    && /var v3=!!\(c&&\(c\.resultado\|\|c\.pratica\)\),tm=v3\?muralTipoMeta\(a,c\):null;/.test(cardFn)
+    && /var v3=muralCardV3\(c\),tm=v3\?muralTipoMeta\(a,c\):null;/.test(cardFn)
     && /etqTipo=v3\?\('<span class="tag mv-tipo '\+tm\.cls/.test(cardFn) && /dataTx=v3\?muralDataPub\(a\)/.test(cardFn)
-    && /muralNivelHTML\(tm\.nivel,tm\.nome\)/.test(cardFn),
+    && /muralNivelHTML\(tm\.nivel,tm\.rot,tm\.cert\)/.test(cardFn)
+    && /var badge=v3\?muralResultadoBadge\(c\):'';/.test(cardFn) && /estNome\?'<div class="mv-est">'/.test(cardFn),
     'card: etapas no formato anterior; no card novo, tipo de estudo colorido, data do PubMed e nível em bolinhas, sem frase nem limitação'); }
 // CARD DO PROTÓTIPO (06/12/2026). O bloco visual muda com o tipo: fluxograma do mecanismo no estudo básico, três
 // números grandes no clínico e, sem os campos novos (os ~2.000 artigos já prontos), o quadro de Resultado de antes.
 { const v3 = js.slice(js.indexOf('function muralVisualCardHTML(a,c){'), js.indexOf('muralNoticeCardHTML=function(a,admin){'));
   ok(v3.length > 2000
     && /var mec=muralMecanismoHTML\(c\.mecanismo\),mini=muralMiniHTML\(c\.mini\);/.test(v3) && /if\(mec\)return/.test(v3)
-    && /var gr=muralGruposHTML\(c\.grupos\)/.test(v3) && /if\(gr\)return/.test(v3)
+    && /var blocos=\[\],gr=muralGruposHTML\(c\.grupos\);/.test(v3) && /if\(gr\)blocos\.push\(gr\);/.test(v3)
+    && /muralForestHTML\(c\.forest\)/.test(v3) && /muralTabelaCardHTML\(c\.tabela\)/.test(v3)
+    && /muralEscadaHTML\(c\.escada\)/.test(v3) && /muralBarrasZeroHTML\(r\.grafico/.test(v3)
+    && /muralPraticaNumHTML\(c\.levar\|\|c\.pratica\)/.test(v3) && /muralNaoMostrouHTML\(c\.nao_mostrou\)/.test(v3)
     && /class="mv2-res"><small>Resultado/.test(v3)
     && /class="mv3-conc"><b>Conclusão:<\/b>/.test(v3)
     && /g\.tipo==='sequencia'/.test(js) && /g\.tipo==='proporcao'/.test(js) && /var MV_ICO=\{/.test(js)
-    && /if\(c&&\(c\.resultado\|\|c\.pratica\)\)\{\s*corpo=muralCardV3HTML\(a,c\);/.test(js),
+    && /if\(muralCardV3\(c\)\)\{\s*corpo=muralCardV3HTML\(a,c\);/.test(js)
+    && /function muralCardV3\(c\)\{\s*return !!\(c&&\(c\.resultado\|\|c\.pratica\|\|c\.grupos\|\|c\.forest\|\|c\.tabela\|\|c\.escada\|\|c\.mecanismo\|\|c\.conclusao_frase\)\);/.test(js),
     'card do protótipo: mecanismo em 2 linhas (básico), 3 números grandes (clínico), quadro de Resultado como reserva e faixa de conclusão'); }
 // 🧨 Sem o campo novo, nada pode sumir: o tipo de estudo e o nível de evidência são DERIVADOS do que já existe.
 { const t = js.slice(js.indexOf('function muralTipoEstudo(a,c){'), js.indexOf('function muralTipoMeta('));

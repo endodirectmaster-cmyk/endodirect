@@ -37,7 +37,7 @@ function corpo(nome) {
   const m = require(path.join(raiz, 'lib', 'mural-artigo.js'));
   ok('lib/mural-artigo exporta o que o teste precisa', typeof m === 'object');
   ok('🧨 os campos do protótipo são opcionais no normalizador (o card vale pelos campos de sempre)',
-    /Object\.assign\(card, normCardV3\(c\)\);/.test(lib) && /const o = c \|\| \{\}, out = \{\};[\s\S]{0,200}if \(TIPOS_ESTUDO\.indexOf\(t\) >= 0\) out\.tipo_estudo = t;/.test(lib)
+    /Object\.assign\(card, normCardV3\(c\), normCardV4\(c\)\);/.test(lib) && /const o = c \|\| \{\}, out = \{\};[\s\S]{0,200}if \(TIPOS_ESTUDO\.indexOf\(t\) >= 0\) out\.tipo_estudo = t;/.test(lib)
     && !/faltou\.push\('(tipo_estudo|mecanismo|na_pratica|conclusao_frase)'\)/.test(lib));
   ok('o prompt pede tipo de estudo, mecanismo, mini-cards, grupos, conclusão em uma frase, desenho, na prática e referência',
     ['tipo_estudo:', 'mecanismo (SÓ quando', 'mini (SÓ quando', 'grupos (SÓ quando', 'conclusao_frase:', '- desenho:', 'na_pratica:', 'referencia:']
@@ -48,6 +48,22 @@ function corpo(nome) {
     /NIVEL_EVIDENCIA = \{ preclinico: 1, caso: 1, revisao: 2, observacional: 3, sistematica: 4, ecr: 4, metanalise: 5, diretriz: 5 \}/.test(lib));
   ok('veredito de "Na prática" só nos três valores combinados',
     /const VEREDITOS = \['muda', 'reforca', 'sem_aplicacao'\];/.test(lib));
+  // 07/12/2026: os modelos por tipo de estudo. Também TODOS opcionais.
+  ok('🧨 os campos dos modelos de 07/12 também são opcionais (nenhum entra na conta do card válido)',
+    /function normCardV4\(c\) \{\s*const o = c \|\| \{\}, out = \{\};/.test(lib)
+    && !/out\.ok = [^\n]*(forest|escada|tabela|resultado_tipo)/.test(lib));
+  ok('listas fechadas: resultado do ensaio, base da metanálise, certeza (GRADE) e veredito da escada',
+    /const RESULTADOS_ECR = \['beneficio', 'sem_beneficio', 'nao_inferior', 'dano'\];/.test(lib)
+    && /const BASES_META = \['ecr', 'observacional', 'rede'\];/.test(lib)
+    && /const CERTEZAS = \['alta', 'moderada', 'baixa', 'muito_baixa'\];/.test(lib)
+    && /const VEREDITOS_ESCADA = \['associacao', 'sem_associacao', 'sem_associacao_clara', 'sinal_fraco', 'incerto'\];/.test(lib));
+  ok('o prompt pede os modelos novos e as regras do professor',
+    ['- resultado_tipo (SÓ quando', '- estudo_nome:', '- chips:', '- metanalise_base (SÓ quando', '- certeza (SÓ em',
+     '- forest (metanálise que compara', '- tabela (comparação entre', '- escada (revisão que COMPARA',
+     '- levar (revisão SEM escada)', '- nao_mostrou (metanálise)', '- legenda:', '- fonte_numeros e seguimento',
+     '- outros_desfechos e seguranca', '- heterogeneidade (metanálise', '- estudos_citados (revisão'].every((x) => lib.indexOf(x) > 0));
+  ok('🧨 nada de "pontos percentuais" e nada de I² no texto da heterogeneidade',
+    /nunca "pontos percentuais" ou "pp"/.test(lib) && /NUNCA escreva I² no texto/.test(lib));
   // Regras de texto do protótipo que o prompt tem de carregar.
   ok('regras de texto do protótipo no prompt (sigla explicada, sem AUC/HR/OR, "solicitar")',
     /NADA de sigla sem explicação/.test(lib) && /AUC, HR, OR, NNT/.test(lib) && /"Solicitar", nunca "pedir"/.test(lib));
@@ -64,6 +80,9 @@ const ctxc = {
 vm.createContext(ctxc);
 vm.runInContext([
   (html.match(/\nvar MV_TIPOS=\{[\s\S]*?\n\};/) || [''])[0],
+  (html.match(/\nvar MV_CERTEZA=\{[\s\S]*?\n\};/) || [''])[0],
+  (html.match(/\nvar MV_RESULTADO=\{[\s\S]*?\n\};/) || [''])[0],
+  corpo('muralCertezaChip'), corpo('muralResultadoBadge'),
   corpo('muralTipoEstudo'), corpo('muralTipoMeta'), corpo('muralNivelHTML'), corpo('muralDataPub'), corpo('muralAnoDe'), corpo('muralRefCurta')
 ].join('\n'), ctxc);
 const tipo = (a, c) => vm.runInContext('muralTipoEstudo(' + JSON.stringify(a) + ',' + JSON.stringify(c || null) + ')', ctxc);
@@ -78,8 +97,25 @@ ok('relato de caso pelo tipo do Mural', tipo({ __disp: 'Relato de Caso' }) === '
 ok('revisão narrativa', tipo({ studyType: 'Revisão narrativa' }) === 'revisao');
 ok('🧨 nada casa: observacional (nunca fica sem etiqueta)', tipo({ studyType: '' }) === 'observacional');
 const niv = (t) => vm.runInContext('muralTipoMeta({},{tipo_estudo:"' + t + '"}).nivel', ctxc);
-ok('bolinhas: 1 pré-clínico, 3 observacional, 4 ECR, 5 metanálise',
+const meta = (c) => JSON.parse(vm.runInContext('JSON.stringify(muralTipoMeta({},' + JSON.stringify(c) + '))', ctxc));
+ok('bolinhas: 1 pré-clínico, 3 observacional, 4 ECR, 5 metanálise de ensaios',
   niv('preclinico') === 1 && niv('observacional') === 3 && niv('ecr') === 4 && niv('metanalise') === 5);
+// 🧨 07/12/2026: a metanálise diz de QUE estudos é feita, e as bolinhas passam a ser a CERTEZA (GRADE) da
+// própria metanálise — "metanálise com certeza baixa = 2 bolinhas", não 5.
+ok('🧨 metanálise de observacionais vale 3, não 5',
+  meta({ tipo_estudo: 'metanalise', metanalise_base: 'observacional' }).nivel === 3);
+ok('🧨 metanálise de ECR com certeza baixa vale 2 e o rodapé escreve a certeza',
+  meta({ tipo_estudo: 'metanalise', certeza: 'baixa' }).nivel === 2
+  && meta({ tipo_estudo: 'metanalise', certeza: 'baixa' }).rot === 'Metanálise de ECR · certeza baixa'
+  && meta({ tipo_estudo: 'metanalise', certeza: 'baixa' }).cert === true);
+ok('metanálise em rede tem rótulo próprio',
+  meta({ tipo_estudo: 'metanalise', metanalise_base: 'rede' }).rot === 'Metanálise em rede de ECR');
+ok('🧨 diretriz não entra na escala de evidência (nível 0, sem bolinhas)',
+  niv('diretriz') === 0 && !/<i/.test(vm.runInContext('muralNivelHTML(0,"Diretriz")', ctxc)));
+const selo = (v) => vm.runInContext('muralResultadoBadge(' + JSON.stringify({ resultado_tipo: v }) + ')', ctxc);
+ok('etiqueta de resultado do ensaio clínico, com a cor de cada caso',
+  /mvr-ben/.test(selo('beneficio')) && /mvr-sem/.test(selo('sem_beneficio')) && /mvr-ni/.test(selo('nao_inferior'))
+  && /mvr-dano/.test(selo('dano')) && selo('') === '');
 const bolas = vm.runInContext('muralNivelHTML(4,"ECR")', ctxc);
 ok('o HTML das bolinhas tem 5, com 4 acesas e o nível escrito para quem lê por leitor de tela',
   (bolas.match(/<i/g) || []).length === 5 && (bolas.match(/class="on"/g) || []).length === 4 && /Nível de evidência 4 de 5/.test(bolas));
@@ -87,6 +123,72 @@ const dp = (a) => vm.runInContext('muralDataPub(' + JSON.stringify(a) + ')', ctx
 ok('🧨 a data é a da publicação no PubMed', dp({ publicationDate: '04/12/2026', at: 1 }) === '04/12/2026');
 ok('só mês e ano também valem', dp({ publicationDate: '12/2026' }) === '12/2026' && dp({ publicationDate: '2026' }) === '2026');
 ok('sem data de publicação, a hora do radar serve de reserva', dp({ at: 1 }) === '31/12/2025');
+
+// ── 2b. OS MODELOS DE CARD POR TIPO DE ESTUDO (protótipos de 07/12/2026) ──────
+// 🧨 Os modos de quebrar isto em silêncio:
+//  - barra de valor negativo desenhada para o mesmo lado da positiva (o card diz o contrário do artigo);
+//  - tabela de condutas ou forest plot espremidos em 1/3 da grade, quebrando a palavra ao meio;
+//  - a certeza (GRADE) sumir e a metanálise de certeza baixa aparecer com 5 bolinhas;
+//  - o card do modelo novo cair no aviso "Página completa do artigo" por depender de `resultado`.
+{
+  const ctxm = {
+    esc: ctxc.esc, muralPlain: ctxc.muralPlain, Math, String, Number, Array, Object, JSON,
+    MV_CERTEZA: null
+  };
+  vm.createContext(ctxm);
+  vm.runInContext([
+    (html.match(/\nvar MV_CERTEZA=\{[\s\S]*?\n\};/) || [''])[0],
+    (html.match(/\nvar MV_VERED_ESC=\{[\s\S]*?\n\};/) || [''])[0],
+    (html.match(/\nvar MV_HETER=\{[^\n]*\};/) || [''])[0],
+    corpo('muralCertezaChip'), corpo('muralEscalaZero'), corpo('muralBarraEstilo'), corpo('muralBarrasZeroHTML'),
+    corpo('muralForestHTML'), corpo('muralTabelaCardHTML'), corpo('muralEscadaHTML'), corpo('muralPraticaNumHTML'),
+    corpo('muralNaoMostrouHTML'), corpo('muralChipsHTML'), corpo('muralHeterogHTML'), corpo('muralEstudosCitadosHTML'),
+    corpo('muralCardV3')
+  ].join('\n'), ctxm);
+  const rodar = (expr) => vm.runInContext(expr, ctxm);
+  // Eixo no zero: escala linear sobre [menor, maior], o zero onde ele está.
+  const e1 = JSON.parse(rodar('JSON.stringify((function(){var e=muralEscalaZero([{valor:-13.5},{valor:2.7}]);return [e.zero,e.pos(-13.5),e.pos(2.7),e.neg];})())'));
+  ok('🧨 eixo no zero na posição real do zero (−13,5% e +2,7% → zero a 83%)',
+    Math.round(e1[0]) === 83 && Math.round(e1[1]) === 0 && Math.round(e1[2]) === 100 && e1[3] === true);
+  const e2 = JSON.parse(rodar('JSON.stringify((function(){var e=muralEscalaZero([{valor:-92},{valor:-23}]);return [e.zero,e.pos(-92)];})())'));
+  ok('tudo negativo: o zero vai para a direita e as barras crescem para a esquerda',
+    Math.round(e2[0]) === 100 && Math.round(e2[1]) === 0);
+  ok('tudo positivo não vira eixo (segue o gráfico de barras de sempre)',
+    rodar('muralBarrasZeroHTML({itens:[{valor:5,rotulo:"a",texto:"5"},{valor:9,rotulo:"b",texto:"9"}]},"")') === '');
+  const bz = rodar('muralBarrasZeroHTML({itens:[{valor:-13.5,rotulo:"Semaglutida",texto:"−13,5%",destaque:true},{valor:2.7,rotulo:"Placebo",texto:"+2,7%"}]},"Variação do IMC")');
+  ok('🧨 a barra negativa fica à ESQUERDA do zero e a positiva à direita',
+    /--mv-z:83/.test(bz) && /mv-bz-neg[^"]*" style="left:0%/.test(bz) && /mv-bz-pos" style="left:83/.test(bz)
+    && /Variação do IMC/.test(bz) && /−13,5%/.test(bz));
+  // Forest plot: uma linha por terapia, IC em traço e a certeza na ponta.
+  const fo = rodar('muralForestHTML({coluna:"Terapia",rotulo:"Redução",itens:[{rotulo:"Olpasirana",valor:-92,texto:"−92%",ic:[-95,-88],certeza:"baixa"},{rotulo:"Alirocumabe",valor:-23,texto:"−23%",certeza:"muito_baixa"}],nota:"n"})');
+  ok('forest plot: linha por terapia, valor ao lado, IC 95% em traço e a certeza colorida',
+    (fo.match(/mv-for-l/g) || []).length === 2 && /<u style="left:/.test(fo) && /mvz-baixa/.test(fo) && /mvz-mb/.test(fo) && /Certeza/.test(fo));
+  ok('sem GRADE no artigo, a coluna de certeza some',
+    !/Certeza/.test(rodar('muralForestHTML({itens:[{rotulo:"a",valor:-1,texto:"−1%"}]})')));
+  // Tabela de condutas e tabela por desfecho.
+  const tb = rodar('muralTabelaCardHTML({tipo:"condutas",colunas:["","Ablação","Cirurgia"],linhas:[{rotulo:"Vantagem",celulas:["menos complicações","retira o tumor"]}],nota:"Baixo risco = até 1 cm"})');
+  ok('tabela de condutas: uma coluna por conduta, linha com rótulo e a nota do estadiamento',
+    /mv-tb-cond/.test(tb) && /<th scope="row">Vantagem<\/th>/.test(tb) && /menos complicações/.test(tb) && /Baixo risco = até 1 cm/.test(tb));
+  const td = rodar('muralTabelaCardHTML({colunas:["Desfecho","Efeito","Melhor","Certeza"],linhas:[{celulas:["Resistência à insulina","−1",{texto:"aeróbico",destaque:true},{certeza:"moderada"}]}]})');
+  ok('tabela por desfecho: a melhor modalidade em etiqueta escura e a certeza colorida',
+    /mv-tb-d">aeróbico/.test(td) && /mvz-mod/.test(td));
+  // Escada de evidência e "o que levar para a prática".
+  const es = rodar('muralEscadaHTML([{nivel:"Roedores",achado:"Hiperplasia de células C",veredito:"associacao"},{nivel:"Coortes",achado:"Sem associação clara",veredito:"sem_associacao_clara"}])');
+  ok('escada de evidência: nível, achado em frase completa e veredito colorido',
+    /mve-ass/.test(es) && /mve-sem/.test(es) && /Hiperplasia de células C/.test(es) && /Sem associação clara/.test(es));
+  const pr = rodar('muralPraticaNumHTML([{rotulo:"Maior benefício",texto:"sensor contínuo de glicose."},{rotulo:"Barreiras",texto:"preparo da família."}])');
+  ok('"o que levar para a prática": itens numerados com rótulo em negrito e frase completa',
+    /O que levar para a prática/.test(pr) && (pr.match(/<li>/g) || []).length === 2 && /<span>Maior benefício:<\/span> sensor/.test(pr));
+  ok('faixa vermelha do que a metanálise não mostrou', /mv-nao/.test(rodar('muralNaoMostrouHTML("nenhum ensaio mostrou redução de eventos")'))
+    && rodar('muralNaoMostrouHTML("")') === '');
+  ok('régua da concordância entre os estudos, sem I² no texto',
+    /mv-het-r/.test(rodar('muralHeterogHTML({nivel:"alta",texto:"resultados diferentes conforme a dose"})'))
+    && !/I²|I2/.test(rodar('muralHeterogHTML({nivel:"alta",texto:"resultados diferentes conforme a dose"})')));
+  // 🧨 O card do modelo novo não pode depender de `resultado`.
+  ok('🧨 card novo reconhecido por QUALQUER bloco do protótipo (forest, tabela, escada, grupos)',
+    rodar('[muralCardV3({forest:{}}),muralCardV3({tabela:{}}),muralCardV3({escada:[]}),muralCardV3({grupos:[]}),muralCardV3({}),muralCardV3(null)].join(",")')
+    === 'true,true,true,true,false,false');
+}
 
 // ── 3. A página de verdade, no navegador ─────────────────────────────────────
 {
@@ -104,6 +206,7 @@ ok('sem data de publicação, a hora do radar serve de reserva', dp({ at: 1 }) =
   });
   vm.runInContext([
     (html.match(/\nvar MV_TIPOS=\{[\s\S]*?\n\};/) || [''])[0],
+    (html.match(/\nvar MV_CERTEZA=\{[\s\S]*?\n\};/) || [''])[0],
     (html.match(/\nvar MV_VEREDITO=\{[^\n]*\};/) || [''])[0],
     corpo('muralTipoEstudo'), corpo('muralTipoMeta'), corpo('muralNivelHTML'), corpo('muralDataPub'), corpo('muralAnoDe'),
     corpo('muralRefCurta'), corpo('muralDoiDe'), corpo('muralNaPratica'), corpo('muralMecanismoHTML'), corpo('muralMiniHTML'),
@@ -166,6 +269,8 @@ ok('sem data de publicação, a hora do radar serve de reserva', dp({ at: 1 }) =
 // ── 4. CSS: sem hifenização, coluna fixa e a ordem do celular ────────────────
 // 07/12/2026: justificado, mas SEM hifenização — o que o professor recusou em 06/12 foi a palavra
 // partida ("de-gradação"), não a justificação. A última linha fica à esquerda.
+ok('🧨 todo o texto corrido do CARD também justificado (professor, 07/12/2026)',
+  /\.mv3-card :is\(\.mv3-conc,\.mv-leg,\.mv-nao,\.mv-for-n,\.mv-tb-n,\.mv3-p,\.mv3-cab p,\.mv-het p\),\n\.mv3-card :is\(\.mv-esc-l>span,\.mv-lev li,\.mv3-top li,\.mv3-li li,\.mv3-np span,\.mv-mini span\)\n\{text-align:justify;text-align-last:left;-webkit-hyphens:none;hyphens:none\}/.test(html));
 ok('🧨 texto da página justificado e sem hifenização, última linha à esquerda',
   /\.mv-pag :is\(p,li,dd,summary\)\{text-align:justify!important;text-align-last:left!important;-webkit-hyphens:none!important;hyphens:none!important\}/.test(html));
 ok('coluna da direita fixa ao rolar', /\.mv-lado\{[^}]*position:sticky/.test(html));

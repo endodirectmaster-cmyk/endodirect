@@ -1,6 +1,6 @@
 ---
 tags: [cofre, decisoes]
-atualizado: 2026-12-06
+atualizado: 2026-12-07
 ---
 
 # Decisões
@@ -8,6 +8,25 @@ atualizado: 2026-12-06
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🌟 PEDIDO DE DEPOIMENTO DENTRO DA PLATAFORMA, SÓ PARA AS CONTAS CONVIDADAS (2026-12-07, v588).**
+  Professor: *"Pede dentro da plataforma. Pede para os 3 um feedback para postar na landing page"* e, depois,
+  *"Mande na janela inicial assim que eles entram"*. O convite é um **aviso do Mural do Dashboard** com
+  `tipo:'depoimento'` e a lista `uids` das contas convidadas; a janela abre sozinha 8 s depois de o payload
+  chegar (o splash e o hydrate já passaram), com "Agora não" de 3 dias e no máximo 3 convites. Pede o texto,
+  "Como quer aparecer" (o nome da conta, editável), mostra o crédito **vindo do cadastro** (tipo de perfil,
+  instituição e UF, com "alterar") e exige a **autorização** para publicar — sem a marca o envio não sai,
+  porque o texto vai para uma página pública. A resposta segue o caminho já provado do feedback
+  (`kind:'support'` → `lib/support.js`) e cai na caixa de Suporte com a tag "Depoimento".
+  **🧨 O corte é no SERVIDOR** (`supabase/aviso-para-alunos-escolhidos.sql`): `endodirect_member_content_sem_provas`
+  entrega o aviso com `uids` só a quem está na lista — sem isso, um pedido feito a três pessoas apareceria para
+  a turma toda e os uids viajariam para o navegador de todos. Aviso sem `uids` continua de todos. No painel do
+  professor o aviso de lista aparece marcado "só para N alunos". Conferido no banco: conta convidada recebe 2
+  avisos, conta de fora recebe 1. Backups `bkp_rpc_member_content_20261207` e
+  `main-antes-convite-depoimento-20261207`; md5 do resto do payload intacto. Testes em `test-mural-avisos.js`.
+- **📐 PÁGINA DO ARTIGO DO MURAL COM TEXTO JUSTIFICADO (2026-12-07, v588).** Professor: *"Deixe todos os textos
+  no modo justificado"*. 🧨 Em 06/12 ele havia recusado **a hifenização** (*"blocos longos de texto justificado
+  com hifenização (de-gradação)"*), e a correção da época desligou as duas coisas. Agora `.mv-pag :is(p,li,dd,summary)`
+  justifica com `hyphens:none` e `text-align-last:left`, como o resto da plataforma (`.mural-text`, `.q-stem`, `.rsm`).
 - **🧹 CINCO LIMPEZAS DE TELA, E UM REDESENHO (2026-12-06, v585).** Uma série de prints do professor
   marcando o que estava sobrando. O padrão é o mesmo nos cinco: **informação que descreve a
   ferramenta, em vez de servir ao aluno.**
