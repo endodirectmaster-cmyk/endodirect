@@ -64,6 +64,9 @@ const ctxc = {
 vm.createContext(ctxc);
 vm.runInContext([
   (html.match(/\nvar MV_TIPOS=\{[\s\S]*?\n\};/) || [''])[0],
+  (html.match(/\nvar MV_CERTEZA=\{[\s\S]*?\n\};/) || [''])[0],
+  (html.match(/\nvar MV_RESULTADO=\{[\s\S]*?\n\};/) || [''])[0],
+  corpo('muralCertezaChip'), corpo('muralResultadoBadge'),
   corpo('muralTipoEstudo'), corpo('muralTipoMeta'), corpo('muralNivelHTML'), corpo('muralDataPub'), corpo('muralAnoDe'), corpo('muralRefCurta')
 ].join('\n'), ctxc);
 const tipo = (a, c) => vm.runInContext('muralTipoEstudo(' + JSON.stringify(a) + ',' + JSON.stringify(c || null) + ')', ctxc);
@@ -78,8 +81,25 @@ ok('relato de caso pelo tipo do Mural', tipo({ __disp: 'Relato de Caso' }) === '
 ok('revisão narrativa', tipo({ studyType: 'Revisão narrativa' }) === 'revisao');
 ok('🧨 nada casa: observacional (nunca fica sem etiqueta)', tipo({ studyType: '' }) === 'observacional');
 const niv = (t) => vm.runInContext('muralTipoMeta({},{tipo_estudo:"' + t + '"}).nivel', ctxc);
-ok('bolinhas: 1 pré-clínico, 3 observacional, 4 ECR, 5 metanálise',
+const meta = (c) => JSON.parse(vm.runInContext('JSON.stringify(muralTipoMeta({},' + JSON.stringify(c) + '))', ctxc));
+ok('bolinhas: 1 pré-clínico, 3 observacional, 4 ECR, 5 metanálise de ensaios',
   niv('preclinico') === 1 && niv('observacional') === 3 && niv('ecr') === 4 && niv('metanalise') === 5);
+// 🧨 07/12/2026: a metanálise diz de QUE estudos é feita, e as bolinhas passam a ser a CERTEZA (GRADE) da
+// própria metanálise — "metanálise com certeza baixa = 2 bolinhas", não 5.
+ok('🧨 metanálise de observacionais vale 3, não 5',
+  meta({ tipo_estudo: 'metanalise', metanalise_base: 'observacional' }).nivel === 3);
+ok('🧨 metanálise de ECR com certeza baixa vale 2 e o rodapé escreve a certeza',
+  meta({ tipo_estudo: 'metanalise', certeza: 'baixa' }).nivel === 2
+  && meta({ tipo_estudo: 'metanalise', certeza: 'baixa' }).rot === 'Metanálise de ECR · certeza baixa'
+  && meta({ tipo_estudo: 'metanalise', certeza: 'baixa' }).cert === true);
+ok('metanálise em rede tem rótulo próprio',
+  meta({ tipo_estudo: 'metanalise', metanalise_base: 'rede' }).rot === 'Metanálise em rede de ECR');
+ok('🧨 diretriz não entra na escala de evidência (nível 0, sem bolinhas)',
+  niv('diretriz') === 0 && !/<i/.test(vm.runInContext('muralNivelHTML(0,"Diretriz")', ctxc)));
+const selo = (v) => vm.runInContext('muralResultadoBadge(' + JSON.stringify({ resultado_tipo: v }) + ')', ctxc);
+ok('etiqueta de resultado do ensaio clínico, com a cor de cada caso',
+  /mvr-ben/.test(selo('beneficio')) && /mvr-sem/.test(selo('sem_beneficio')) && /mvr-ni/.test(selo('nao_inferior'))
+  && /mvr-dano/.test(selo('dano')) && selo('') === '');
 const bolas = vm.runInContext('muralNivelHTML(4,"ECR")', ctxc);
 ok('o HTML das bolinhas tem 5, com 4 acesas e o nível escrito para quem lê por leitor de tela',
   (bolas.match(/<i/g) || []).length === 5 && (bolas.match(/class="on"/g) || []).length === 4 && /Nível de evidência 4 de 5/.test(bolas));
@@ -104,6 +124,7 @@ ok('sem data de publicação, a hora do radar serve de reserva', dp({ at: 1 }) =
   });
   vm.runInContext([
     (html.match(/\nvar MV_TIPOS=\{[\s\S]*?\n\};/) || [''])[0],
+    (html.match(/\nvar MV_CERTEZA=\{[\s\S]*?\n\};/) || [''])[0],
     (html.match(/\nvar MV_VEREDITO=\{[^\n]*\};/) || [''])[0],
     corpo('muralTipoEstudo'), corpo('muralTipoMeta'), corpo('muralNivelHTML'), corpo('muralDataPub'), corpo('muralAnoDe'),
     corpo('muralRefCurta'), corpo('muralDoiDe'), corpo('muralNaPratica'), corpo('muralMecanismoHTML'), corpo('muralMiniHTML'),

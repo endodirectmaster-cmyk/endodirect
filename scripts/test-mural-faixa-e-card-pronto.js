@@ -245,9 +245,11 @@ const flush = () => new Promise((r) => setTimeout(r, 0));
   // 06/12/2026: o card passou ao formato do protótipo. Recolhido mostra o bloco visual e a faixa de conclusão; o
   // card completo (cabeçalho do artigo, desenho, resultados, limitações, na prática, botão do DOI) já vem no HTML
   // e a folha o esconde — assim abrir não refaz nada e o estado sobrevive ao redesenho da grade.
-  ok('o card recolhido já traz o card completo no HTML (desenho, resultados, DOI, "Ler a análise completa")', c
-    && c.querySelector('.mv3-mais') && c.querySelector('.mv3-des') && c.querySelector('.mv3-acao a.mv3-doi')
-    && /Ler a análise completa/.test(c.textContent));
+  // 07/12/2026: o card completo passou ao protótipo novo — tópicos no desenho e DOIS BOTÕES no fim
+  // ("Página completa" e "Artigo original"), no lugar do link "Ler a análise completa".
+  ok('o card recolhido já traz o card completo no HTML (desenho em tópicos, resultados e os dois botões)', c
+    && c.querySelector('.mv3-mais') && c.querySelector('.mv3-top') && c.querySelector('.mv3-bts a.mv3-bt-doi')
+    && /Página completa/.test(c.textContent) && /Artigo original/.test(c.textContent));
   // 🧨 O que o protótipo manda ver recolhido: etiqueta do tipo de estudo, título, bloco visual, faixa de conclusão
   // e as bolinhas do nível — e NADA de texto descritivo solto.
   ok('🧨 recolhido: tipo de estudo colorido, bloco visual, faixa de conclusão e nível em bolinhas', c
@@ -263,8 +265,8 @@ const flush = () => new Promise((r) => setTimeout(r, 0));
   ok('"Recolher ▴" fecha', c.classList.contains('mv-fechado') && !run('muralCardsAbertos["pubmed:101"]'));
   c.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); c = cardEl();
   ok('Enter no card recolhido abre o card inteiro', c.classList.contains('mv-aberto') && run('muralDetalhe') === null);
-  c.querySelector('.mv-ler').dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true }));
-  ok('🧨 com o card aberto, "Ler a análise completa →" abre a página do artigo', run('muralDetalhe') === 'pubmed:101' && !!pc.querySelector('.mv-det'));
+  c.querySelector('.mv3-bt-pag').dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true }));
+  ok('🧨 com o card aberto, "Página completa" abre a página do artigo', run('muralDetalhe') === 'pubmed:101' && !!pc.querySelector('.mv-det'));
   run('muralDetalhe=null;initMural();');
   ok('card sem gráfico marca "mv-sem-graf" (os números ficam no recolhido para o card não sair vazio)', pc.querySelector('[data-mural-abrir="pubmed:106"]').classList.contains('mv-sem-graf'));
   ok('artigo antigo (sem card-infográfico) e comunicado não ganham o botão de recolher', !pc.querySelector('[data-mural-abrir="pubmed:201"] [data-mv-expandir]') && !pc.querySelector('[data-mural-abrir="Congresso de endocrinologia"] [data-mv-expandir]')
