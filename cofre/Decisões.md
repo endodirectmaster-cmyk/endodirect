@@ -8,6 +8,14 @@ atualizado: 2026-12-07
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🧨 TEXTO DO CARD VOLTOU A SER JUSTIFICADO (2026-12-07, noite, v595).** Professor: *"ficou melhor,
+  lembrar de deixar o texto no modo justificado."* Terceira posição do MESMO DIA sobre o mesmo CSS: de manhã
+  ele pediu justificado; à tarde, vendo os prints da coluna estreita do painel, pediu alinhado à esquerda
+  (*"em coluna estreita o justificado abre buracos entre palavras"*); à noite, vendo o card no celular, onde
+  ele ocupa a tela inteira e a linha é larga, pediu o justificado de volta. Lição: antes de mexer em
+  alinhamento, perguntar em QUE TELA ele está olhando — a mesma regra parece certa no celular e errada na
+  coluna de ~316 px do painel. A hifenização continua recusada (06/12, *"de-gradação"*), então o buraco entre
+  palavras na coluna estreita é o preço aceito; a última linha fica à esquerda.
 - **ETIQUETA DO VEREDITO NA ESCADA: 10px (2026-12-07, v595).** Professor, com print do aplicativo: *"Acho que
   dá para diminuir um pouco a fonte dessas palavras de associação, não associado. Ficou muito grande."*
   `.mv-esc-t>em` caiu de 11px para 10px, com a pílula mais justa (`padding:.13rem .4rem`). O título do degrau

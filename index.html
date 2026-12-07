@@ -4231,12 +4231,16 @@ html[data-theme="dark"] .mv3-lim h4{color:#fbbf24}
 .mv3-bt-doi{background:#f59e0b;color:#3d2e05}
 .mv3-bt-doi:hover{background:#d97706;color:#fff}
 @media(max-width:520px){.mv3-bts{grid-template-columns:1fr}}
-/* 🧨 CARD ALINHADO À ESQUERDA (professor, 07/12/2026, revendo os prints: "em coluna estreita o justificado
-   abre buracos entre palavras"). Revoga, SÓ NO CARD, o justificado pedido mais cedo no mesmo dia; a PÁGINA do
-   artigo (.mv-pag) continua justificada, porque lá a linha é larga o bastante. */
+/* 🧨 CARD JUSTIFICADO (professor, 07/12/2026, à noite: "ficou melhor, lembrar de deixar o texto no modo
+   justificado"). Esta é a TERCEIRA posição do mesmo dia: de manhã ele pediu justificado, à tarde voltou ao
+   alinhado à esquerda vendo os prints da coluna estreita do painel ("em coluna estreita o justificado abre
+   buracos entre palavras"), e à noite, no celular — onde o card ocupa a tela inteira e a linha é larga —,
+   pediu o justificado de volta. SEM hifenização: em 06/12 ele recusou a palavra partida ("de-gradação"), e
+   essa recusa continua valendo, então o buraco entre palavras é o preço aceito. A última linha fica à
+   esquerda. A PÁGINA do artigo (.mv-pag) já era justificada e não muda. */
 .mv3-card :is(.mv3-conc,.mv-leg,.mv-nao,.mv-for-n,.mv-tb-n,.mv3-p,.mv3-cab p,.mv-het p),
 .mv3-card :is(.mv-esc-l>span,.mv-lev li,.mv3-top li,.mv3-li li,.mv3-np span,.mv-mini span)
-{text-align:left;text-align-last:left;-webkit-hyphens:none;hyphens:none}
+{text-align:justify;text-align-last:left;-webkit-hyphens:none;hyphens:none}
 /* 🧨 NENHUM TEXTO CORTADO no card novo (professor, 07/12/2026). Os cortes de 30/11 valiam para a altura fixa,
    que não existe mais aqui. */
 .mv3-card .mv2-chips b,.mv3-card .mv2-chips em,.mv3-card .mv2-seq li>b,.mv3-card .mv2-seq li>em,
