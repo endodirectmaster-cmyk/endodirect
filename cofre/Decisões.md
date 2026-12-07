@@ -8,6 +8,11 @@ atualizado: 2026-12-07
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **⏰ CHECAGEM DO SENTRY: 2 VEZES AO DIA (2026-12-07).** Professor: *"Reduz essa checagem do Sentry para 2
+  vezes ao dia apenas."* A tarefa agendada `trig_01BxmVUuffV55SbFzJD7PmgE` passou de `27 */3 * * *` para
+  `CRON_TZ=America/Sao_Paulo 48 7,19 * * *` (07h48 e 19h48 de Brasília). Junto, a janela de busca do prompt
+  passou de `-200m` para `-12h`: com 2 corridas por dia, 200 minutos deixariam o erro da madrugada escapar.
+  O silêncio quando não há nada continua valendo.
 - **🌟 MURAL: REGRAS FINAIS DOS 3 MODELOS DE CARD (2026-12-07, v591).**
   Texto do professor com a imagem "Mural_3_modelos_de_card", que *"substituem todas as instruções anteriores
   sobre o mural"*. O que ficou valendo:
@@ -26,6 +31,15 @@ Log de decisões de produto e técnicas (mais recentes no topo).
   - **Jargão de IA** da lista do professor + "o que muda na prática", "tradução clínica", "artigos comentados"
     barra o CARD (`temVetadaCard`). A PÁGINA segue com a régua antiga (`temVetada`): "pede", "separa" e
     "reconhecer" aparecem em qualquer parágrafo de discussão e barrariam o artigo inteiro.
+  - **Acabamento do card (v2 da mesma tarde, aprovado na prévia):** etiqueta do tipo com fundo cheio e texto
+    BRANCO (o fundo claro com texto da mesma cor era ilegível no tema escuro) e área em fundo neutro; rótulo de
+    seção colado no conteúdo (8px) e blocos com 10px FIXOS — nada cresce, a sobra vai toda para antes da
+    conclusão (`.mv3-vis>*{flex:0 0 auto}`), que era o buraco entre "Pontos principais" e a lista; tabela com a
+    altura das linhas e significância em verde/cinza (`muralTbSig`); gráfico sem trilha, só a linha do zero;
+    caixa da diferença em dourado escuro; "acesso aberto" no rodapé; etiqueta de resultado fora do topo;
+    números dos "Pontos principais" em quadradinho amarelo, itens lisos com divisória.
+    🧨 `.mv3-pe .mv-tg{margin:0}` vinha DEPOIS e zerava o `margin-left:auto` do "Ver card completo": ele parava
+    no meio do rodapé. Subtipo abreviado ao lado das bolinhas: "metanálise de ECR".
   - **Escopo da rodada (mensagem das 14h):** refazer conteúdo só dos artigos dos últimos 2 dias; os antigos
     ganham o layout novo pelos componentes. Arquivar pelo critério também só nos 2 dias — para os antigos,
     listar quantos seriam no Doc SYNC e esperar o "pode". Hoje: 843 itens antigos fora do critério (20 com
