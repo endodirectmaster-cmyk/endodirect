@@ -8,6 +8,19 @@ atualizado: 2026-12-08
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🧨 ABERTURA REPETIDA DO PODCAST: O REGEX GULOSO APAGAVA A 1ª FRASE (2026-12-08, v597, PR #1312).**
+  O professor viu no PAINEL dele que a abertura continuava na tela. Causa: `POD_ABERTURA` tinha `[^,.:;]*`
+  guloso. Numa descrição de UMA frase ele comia tudo, `y` ficava vazio, a guarda `if(!y...)return x`
+  devolvia o original e nada era tirado; em DUAS ou mais, levava a 1ª frase inteira e o assunto sumia
+  ("Neste FD abordamos a cetoacidose diabética." perdia a cetoacidose). Agora a abertura termina no
+  VERBO e o que sobra tem de ter 20 caracteres ou mais. Cinco testes em `scripts/test-podcasts-descricao.js`.
+  - **🧨 Lição:** uma guarda que devolve o original esconde o caso em que o regex comeu demais. Teste
+    sempre o caso de uma frase E o de duas.
+  - **🧨 O painel do professor é OUTRA tela.** `podDurObservar` só era chamado em `renderPodcasts`
+    (lista do aluno), então o card do painel nunca mostrava a duração. O hook da aba Conteúdo passa a
+    chamá-lo para `#adm-pod-lista`. Mesma raiz do que ele notou no Chat: o Chat do professor é um painel
+    próprio (`adm-chat-input`), e o menu dele mantém Diretrizes e Resumos separados porque é onde edita.
+    Levar o pacote de 08/12 ao painel é rodada à parte, esperando a decisão dele.
 - **🧨 DIRETRIZES E RESUMOS VIRARAM UMA FERRAMENTA SÓ: "ÁREAS" (2026-12-08, v596, PR #1311).**
   Pacote de 7 itens pedido pelo professor com 4 prévias (Plataforma_1 a Plataforma_4). Nível 1: grade de
   áreas, só nome e ícone. Nível 2: abas Diretrizes / Capítulos / Artigos dentro da área. Nível 3: a lista.

@@ -128,6 +128,13 @@ ok('🧨 justificado, sem hifenização, parágrafos separados', /\.pod-desc\{[^
   const admHook = html.slice(html.indexOf("if(sec==='conteudo'){"));
   ok('🧨 painel do professor também pede os metadados (duração no card)',
     /podDurObservar\(document\.getElementById\('adm-pod-lista'\)\)/.test(admHook.slice(0, 4000)));
+  // 🧨 O <audio> sem "controls" é display:none pela folha do próprio navegador (medido no
+  // Chromium: rect 0×0, isIntersecting false). Observar o <audio> é observar nada, e foi por isso
+  // que a duração não apareceu em cartão nenhum na 1ª tentativa. O alvo tem de ser o CARTÃO.
+  const obs = corpo('podDurObservar');
+  ok('🧨 o observador da duração mira o cartão, nunca o <audio> escondido',
+    /querySelectorAll\('\.pod-card'\)/.test(obs) && !/querySelectorAll\('audio\[data-pod-audio\]'\)/.test(obs)
+      && /card\.querySelector\('audio\[data-pod-audio\]'\)/.test(obs), obs.slice(0, 200));
   const comp = corpo('podDescCompletoHTML');
   ok('🧨 referências recolhidas, numeradas', /<details class="pod-refs"><summary>📚 Referências \('\+pt\.refs\.length\+'\)/.test(comp) && /<ol>'\+pt\.refs\.map/.test(comp));
   // Comportamento do HTML montado (aluno e painel).
