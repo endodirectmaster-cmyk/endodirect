@@ -2213,7 +2213,6 @@ html[data-theme="light"] .ig-pos-1{color:#2f5fc4}
 .dir-leitura svg{color:var(--t3)}
 @media(max-width:600px){
   .dir-cab-tit{font-size:1.2rem}.dir-abas-l{gap:.5rem}
-  .dir-crumb b{display:none}
   .dir-abas,.adm-ref-abas .adm-seg{display:grid;grid-template-columns:1fr 1fr;width:100%}
   .dir-abas .adm-seg-it,.adm-ref-abas .adm-seg-it{justify-content:center}
 }
@@ -24264,7 +24263,9 @@ function dirSiglaFonte(f){
   if(sem.length<=34)return sem;
   var p1=sem.split(/\s*\/\s*/)[0].trim();
   if(p1&&p1.length<=14)return p1;
-  return sem.slice(0,32)+'…';
+  // Fonte que é citação de autores ("Fliers & Boelen e Langouche, J Clin…"): sem sigla, o selo
+  // cortado fica pior que nenhum selo. Fica só o ano.
+  return '';
 }
 
 function dirSeloHTML(se){
