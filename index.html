@@ -12014,11 +12014,24 @@ function carregarAcessos(client,tentativa,uid){
   return client.rpc('endodirect_acessos_ativos').then(function(res){
     if(res.error)throw res.error;
     if(!mesmaContaQue(uid))return;
-    // 🧨 Vazio na 1ª resposta pode ser só a sessão ainda não anexada: pergunta mais uma vez antes
-    // de tratar a conta como degustação. Na 2ª resposta vazia, aceita (é conta sem pacote mesmo).
+    // 🧨 VAZIO PODE SER TOKEN VENCIDO, NÃO "CONTA SEM PACOTE" (08/12/2026). A RPC devolve [] quando
+    // auth.uid() é nulo. Visto na conta de vitrine: o navegador tinha o usuário guardado e mostrava o
+    // painel, mas a renovação do token falhava em silêncio — toda chamada ia sem sessão, a lista vinha
+    // vazia e a conta paga aparecia em degustação. A prova estava no banco: o aparelho dela não tocava
+    // em endodirect_devices havia dias, embora estivesse com a plataforma aberta.
+    // Então: 1ª vazia → pergunta de novo; 2ª vazia → tenta RENOVAR a sessão e pergunta uma 3ª vez;
+    // só a 3ª vazia vale como "esta conta não tem pacote".
     if(Array.isArray(res.data)&&!res.data.length&&tentativa<2){
       return new Promise(function(r){setTimeout(r,800);})
         .then(function(){return carregarAcessos(client,tentativa+1,uid);});
+    }
+    if(Array.isArray(res.data)&&!res.data.length&&tentativa<3){
+      return Promise.resolve().then(function(){
+        try{return client.auth.refreshSession();}catch(e){return null;}
+      }).catch(function(){return null;}).then(function(){
+        if(!mesmaContaQue(uid))return;
+        return carregarAcessos(client,tentativa+1,uid);
+      });
     }
     if(Array.isArray(res.data))definirAcessos(res.data);
   }).catch(function(e){
