@@ -8,6 +8,29 @@ atualizado: 2026-12-08
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🧨 "SEM SESSÃO" LIDO COMO "OUTRO APARELHO ENTROU": O F5 PÔS O ALUNO PARA FORA (2026-12-08, v601).**
+  Professor, na conta de vitrine: *"toda vez que eu já estou dentro da plataforma e dou F5, ele volta para a
+  tela do site, pede para entrar novamente como se fosse o primeiro acesso"*, mais a janela de primeiro acesso
+  e o modo degustação. **Uma causa só.** `endodirect_session_check` devolve `false` em DOIS casos: este
+  aparelho perdeu a vaga, **ou** a chamada chegou sem sessão (`auth.uid()` nulo — token vencido, ainda não
+  anexado, em renovação). O cliente lia os dois como despejo e dava `signOut`. A mesma falta de sessão faz
+  `endodirect_acessos_ativos` voltar vazia → degustação; e o estado remoto não chega → janela de perfil.
+  - **Regra que fica:** uma RPC que responde `false`/vazio tanto por "não tem" quanto por "não sei quem é"
+    NÃO PODE decidir contra quem está logado. Antes de agir, confirme a sessão (`client.auth.getSession()`).
+  - **🧨 Parar de GRAVAR o vazio não basta:** o aparelho que já tinha o vazio seguia acreditando nele por
+    30 dias. Lista vazia guardada passa a valer como "não sei" (`acessosGuardados` devolve null).
+  - A conta de vitrine é Gold no banco desde 31/08 e já está fora das contagens (`endodirect_email_de_teste`):
+    nunca houve nada a corrigir no banco.
+- **🧨 APELIDO DE SEÇÃO DESFAZENDO A ABA ESCOLHIDA (2026-12-08, v601).** Com as Áreas no painel, `'resumos'`
+  virou apelido que abre a aba Capítulos — mas `rerenderRef()` ainda re-renderizava como `'resumos'`, então a
+  aba **Artigos** voltava para Capítulos a cada clique. **Lição:** ao criar um apelido que ajusta estado, varra
+  quem chama a função antiga; um re-render interno não pode passar pelo apelido.
+- **COMUNICADO FORA DA GRADE TAMBÉM NO PAINEL DO PROFESSOR (2026-12-08, v601).** Ele via o comunicado da Lilly
+  no destaque do topo e de novo como card: *"esse comunicado da Lilly não era para aparecer como card"*. A
+  exceção de 30/11 (só o aluno tinha a faixa) caiu; `comFaixa` deixou de olhar `admin`.
+- **DEPOIMENTOS NA PÁGINA INICIAL (2026-12-08, v601).** Seção "O que dizem os alunos", entre "Quem ensina" e
+  "Planos". **Só entra depoimento com a autorização marcada pelo próprio aluno** na janela "Seu depoimento", e
+  com o nome e a instituição que ele escreveu. Dos 3 convidados, 2 responderam; o 3º entra quando chegar.
 - **🧨 ABERTURA REPETIDA DO PODCAST: O REGEX GULOSO APAGAVA A 1ª FRASE (2026-12-08, v597, PR #1312).**
   O professor viu no PAINEL dele que a abertura continuava na tela. Causa: `POD_ABERTURA` tinha `[^,.:;]*`
   guloso. Numa descrição de UMA frase ele comia tudo, `y` ficava vazio, a guarda `if(!y...)return x`
