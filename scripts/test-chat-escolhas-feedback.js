@@ -21,6 +21,19 @@ const chat = (html.match(/<div class="panel" id="panel-chat"[\s\S]*?\n    <\/div
 ok('🧨 conversa primeiro; sugestões e caixa juntas embaixo', /<div class="chat-msgs" id="chat-msgs">[\s\S]*<div class="chat-rodape">\s*(<!--[\s\S]*?-->\s*)?<div class="chat-sugg" id="chat-sugg">[\s\S]*<div class="chat-input-row">[\s\S]*id="btn-clear-chat"[\s\S]*<\/div>\s*<\/div>\s*<\/div>\s*<\/div>/.test(chat) && chat.indexOf('chat-msgs') < chat.indexOf('chat-sugg'));
 ok('🧨 no celular a caixa fica presa embaixo e a conversa ocupa a tela', /#panel-chat\{overflow:visible!important\}/.test(html) && /#panel-chat \.chat-wrap\{height:auto;min-height:calc\(100dvh - 58px - env\(safe-area-inset-top,0px\)\)/.test(html) && /#panel-chat \.chat-rodape\{position:sticky;bottom:0;/.test(html));
 ok('no celular, sugestões somem depois da 1ª pergunta e voltam ao limpar', /#panel-chat \.chat-em-conversa \.chat-sugg\{display:none\}/.test(html) && /classList\.toggle\('chat-em-conversa'/.test(corpo('appendMsg')) && /_cw\.classList\.remove\('chat-em-conversa'\)/.test(html));
+// 08/12/2026, o professor com print do painel dele: "Chat do professor — pode levar". As MESMAS
+// perguntas de exemplo nos dois chats. 🧨 O jeito silencioso de quebrar isto é editar a lista de um
+// lado só, por isso o teste compara as quatro perguntas do HTML do aluno com CHAT_SUGESTOES.
+const perguntasAluno = (chat.match(/<button class="chat-sugg-btn">([^<]+)<\/button>/g) || [])
+  .map((b) => b.replace(/<[^>]+>/g, ''));
+const listaProf = (html.match(/\nvar CHAT_SUGESTOES=\[([^\n]*?)\];/) || [, ''])[1]
+  .split(/','/).map((x) => x.replace(/^'|'$/g, ''));
+ok('🧨 as perguntas de exemplo do aluno e as do professor são as mesmas',
+  perguntasAluno.length === 4 && listaProf.length === 4 && perguntasAluno.every((q, i) => q === listaProf[i]),
+  JSON.stringify([perguntasAluno, listaProf]));
+ok('o Chat do professor mostra as sugestões acima da caixa e some ao começar a conversa',
+  /\+chatSuggHTML\('adm-chat-sugg'\)\n\s*\+'<div style="padding:\.7rem 1rem;border-top/.test(html)
+    && /sg\.style\.display='none';sendAdmChat\(\);/.test(html));
 ok('🧨 rolar até o fim rola também a página no celular', /window\.scrollTo\(0,document\.documentElement\.scrollHeight\)/.test(corpo('chatRolarFim')) && /chatRolarFim\(\);/.test(corpo('appendMsg')) && /chatRolarFim\(\);\n  \}\)\.catch\(/.test(corpo('sendChat')));
 // 14. Escolhas
 // 30/11/2026 (professor, com print: "Botões de simulado cronometrado e OSCE, caso clínico, ainda muito grandes"):
