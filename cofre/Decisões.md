@@ -8,6 +8,42 @@ atualizado: 2026-12-08
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🧨 "A PLATAFORMA ESTÁ ERRADA" ERA UM PERFIL DO CHROME (2026-12-08). CORRIGE O ITEM ABAIXO.**
+  A conta de vitrine aparecia em degustação, o F5 pedia o cadastro de novo e saía "Sem conexão com o
+  servidor". Eu culpei a renovação do token e publiquei a v602 atrás disso. **Estava errado.** O que os
+  registros de borda mostraram depois: desde as 10h28, **um único navegador** — um IP, um user-agent,
+  o Chrome do Mac dele — levou **330 recusas 401**; nenhum outro aluno. E `auth.sessions` fechou o caso:
+  o Mac **entrou 9 vezes** naquele dia e **nenhuma das 9 sessões foi usada ou renovada** (`refreshed_at`
+  nulo em todas), enquanto a sessão do Windows da MESMA conta renovava sem falha. Ou seja: o servidor
+  entregava a credencial e aquele perfil do Chrome não a guardava.
+  - **🧨 O teste que decide em 1 minuto, e que eu devia ter pedido primeiro: janela anônima.** Lá a conta
+    abriu Gold, completa. Site certo, conta certa, servidor certo → o defeito é do perfil do navegador.
+    Na anônima o Chrome desliga as extensões; foi por aí que destravou.
+  - **Ordem certa de conserto, da que não perde nada para a que perde:** (1) desligar as extensões e
+    recarregar; (2) só então apagar os dados do site. Entre a quebra e o conserto **nada do que a pessoa
+    fez naquele navegador chegou ao servidor** — apagar os dados do site levaria junto o trabalho do dia.
+  - **🧨 Efeito colateral a conferir depois:** a janela de cadastro forçada SOBRESCREVE o `user_profile`.
+    Nesse caso o perfil da conta de vitrine passou de "Endocrinologista" para "Residente".
+  - **🧨 Lição de método:** antes de mexer no código, separe "é de todo mundo?" de "é deste navegador?".
+    Uma consulta de 10 segundos (contar IPs e user-agents distintos entre os 401) responde. Eu publiquei
+    duas versões antes de fazer essa pergunta.
+- **🧨 LISTA DE ACESSOS VAZIA PODE SER TOKEN VENCIDO, NÃO CONTA SEM PACOTE (2026-12-08, v602, PR #1317).**
+  O professor relatou duas vezes que a conta de vitrine (aquela que nós, professores, usamos para ver o
+  painel do aluno) mostrava "🎁 Modo degustação" e que o F5 jogava de volta para o site. Minhas duas
+  primeiras correções (não guardar lista vazia; não acreditar na lista vazia já guardada) não resolveram
+  porque a causa era anterior: naquele navegador a RENOVAÇÃO DO TOKEN falhava em silêncio. O usuário
+  continuava guardado, o painel abria, mas toda chamada ia ao servidor SEM sessão — e `auth.uid()` nulo
+  faz `endodirect_acessos_ativos` devolver `[]` e `endodirect_session_check` devolver `false`.
+  - **🧨 Como se prova:** `endodirect_devices.last_seen` daquela conta. O Mac dela estava com a plataforma
+    aberta em 08/12 e o último toque era de 03/12 10:13. Aparelho que não toca em `endodirect_devices`
+    enquanto a pessoa usa a plataforma = chamadas sem sessão. Esse é o teste decisivo, e é barato.
+  - **O que mudou no código:** `carregarAcessos` só aceita lista vazia na 3ª pergunta — 1ª vazia espera
+    800 ms e pergunta de novo; 2ª vazia chama `client.auth.refreshSession()` e pergunta uma 3ª vez.
+    `deviceTick` só trata `false` como expulsão se `auth.getSession()` devolver sessão de verdade.
+    `definirAcessos` nunca guarda lista vazia e `acessosGuardados` devolve `null` para lista vazia.
+  - **🧨 Lição de resposta:** quando a mesma reclamação volta ("ainda está assim"), pare de remendar a
+    tela e vá ao banco provar o que o navegador está mandando. E diga ao professor o que só ele resolve
+    na hora: Sair e entrar de novo. O F5 reaproveita o mesmo token quebrado.
 - **🧨 ABERTURA REPETIDA DO PODCAST: O REGEX GULOSO APAGAVA A 1ª FRASE (2026-12-08, v597, PR #1312).**
   O professor viu no PAINEL dele que a abertura continuava na tela. Causa: `POD_ABERTURA` tinha `[^,.:;]*`
   guloso. Numa descrição de UMA frase ele comia tudo, `y` ficava vazio, a guarda `if(!y...)return x`
