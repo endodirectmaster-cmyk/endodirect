@@ -19948,11 +19948,15 @@ var POD_REF_CAB=/^(?:principais\s+)?refer[eê]ncias(?:\s+(?:usadas|utilizadas|bi
 // "Neste FD abordamos…" (08/12/2026, prévia "Plataforma_3"): a abertura que repete o nome do
 // episódio sai, e a descrição começa pelo conteúdo. A frase some só quando sobra texto depois dela;
 // se o parágrafo inteiro for a abertura, ele fica, para não deixar o card sem descrição nenhuma.
-var POD_ABERTURA=/^\s*(?:n[eo]ste\s+(?:epis[óo]dio|fd|podcast)[^,.:;]*|no\s+fd\s+de\s+hoje)\s*[,.:;–—-]?\s*(?:(?:n[óo]s\s+)?(?:abordamos|falamos|discutimos|conversamos|comentamos|tratamos|revisamos|apresentamos|explicamos|trazemos|vamos\s+falar)\s*(?:sobre|de|do|da|dos|das|o|a|os|as)?)?\s*/i;
+var POD_ABERTURA=/^\s*(?:n[eo]ste\s+(?:epis[óo]dio|fd|podcast)|no\s+fd)(?:\s+de\s+hoje)?\s*[,:;–—-]?\s*(?:n[óo]s\s+)?(?:abordamos|falamos|discutimos|conversamos|comentamos|tratamos|revisamos|apresentamos|explicamos|trazemos|vamos\s+falar)\s+(?:sobre\s+|acerca\s+d[ao]s?\s+)?/i;
 function podSemAbertura(t){
   var x=String(t||'');
   var y=x.replace(POD_ABERTURA,'').trim();
-  if(!y||y===x)return x;
+  // 🧨 A 1ª versão (08/12/2026) tinha [^,.:;]* guloso: numa descrição de UMA frase ele comia
+  // tudo e sobrava vazio (nada era tirado); em duas ou mais, levava a frase inteira junto com o
+  // assunto ("Neste FD abordamos a cetoacidose." sumia). Agora a abertura acaba no verbo, e o que
+  // sobra tem de ser um texto de verdade.
+  if(!y||y===x||y.length<20)return x;
   return y.charAt(0).toUpperCase()+y.slice(1);
 }
 function podDescPartes(t){
@@ -33185,7 +33189,9 @@ function bindAdmSec(sec){
 
   if(sec==='conteudo'){
     main.querySelectorAll('[data-podsub]').forEach(function(b){b.addEventListener('click',function(){admPodSubtab=b.dataset.podsub;renderAdmSec('conteudo');});});
-    try{podMaisLigar();podPlayerLigar();podMaisAjusta(document.getElementById('adm-pod-lista'));}catch(e){}
+    // A duração do episódio também no painel do professor (08/12/2026): sem o observador aqui, o
+    // cartão dele nunca mostrava os minutos, porque só a lista do aluno pedia os metadados.
+    try{podMaisLigar();podPlayerLigar();podMaisAjusta(document.getElementById('adm-pod-lista'));podDurObservar(document.getElementById('adm-pod-lista'));}catch(e){}
     if(admPodSubtab==='adicionar'){
       var bp=document.getElementById('btn-adm-addpod');
       if(bp)bp.addEventListener('click',function(){

@@ -99,10 +99,35 @@ ok('🧨 justificado, sem hifenização, parágrafos separados', /\.pod-desc\{[^
   ok('"• a • b • c" numa linha só vira três itens', r.refs.length === 3 && r.refs[2] === 'C, 2022.', JSON.stringify(r));
   r = cx.podDescPartes('Só um texto sobre referências cruzadas.');
   ok('sem cabeçalho de referências: tudo é texto', r.refs.length === 0 && r.texto.length === 1);
+
+  // 🧨 ABERTURA REPETIDA (08/12/2026, corrigida no mesmo dia). A 1ª versão do POD_ABERTURA tinha
+  // [^,.:;]* guloso: numa descrição de UMA frase ele comia tudo e sobrava vazio (a abertura ficava
+  // na tela, como o professor viu no painel); em duas ou mais, levava a 1ª frase inteira e o assunto
+  // sumia. Os modos de quebrar isto em silêncio são voltar a engolir a frase ou parar de tirar nada.
+  const ab = (t) => cx.podDescPartes(t).texto[0];
+  ok('🧨 "Neste FD abordamos X" (uma frase só) perde SÓ a abertura',
+    ab('Neste FD abordamos os resultados de um estudo recente sobre a suspensão do AGLP-1.')
+      === 'Os resultados de um estudo recente sobre a suspensão do AGLP-1.', ab('Neste FD abordamos os resultados de um estudo recente sobre a suspensão do AGLP-1.'));
+  ok('🧨 com duas frases, a 1ª frase NÃO é apagada junto com a abertura',
+    ab('Neste FD abordamos a cetoacidose diabética. O consenso de 2024 mudou o corte glicêmico.')
+      === 'A cetoacidose diabética. O consenso de 2024 mudou o corte glicêmico.');
+  ok('"No FD de hoje falamos sobre X" também perde a abertura e o "sobre"',
+    ab('No FD de hoje falamos sobre a prescrição de tirzepatida na apneia do sono.')
+      === 'A prescrição de tirzepatida na apneia do sono.');
+  ok('descrição que NÃO começa com a fórmula fica intacta',
+    ab('O risco tromboembólico na Síndrome de Cushing e a necessidade de profilaxia.')
+      === 'O risco tromboembólico na Síndrome de Cushing e a necessidade de profilaxia.');
+  ok('🧨 sobrou um toco: fica o texto original, nunca um fragmento',
+    ab('Neste FD falamos de tudo.') === 'Neste FD falamos de tudo.');
   // 30/11/2026: a lista do painel virou tabela (formato novo); a descrição completa abre na própria linha.
   const card = corpo('admConteudoHTML');
   // 30/11/2026 (tarde): o painel do professor passou a usar o MESMO card do aluno (podCardHTML(p,true)).
   ok('🧨 cartão do painel usa a mesma descrição formatada do aluno (e não a crua)', /podCardHTML\(p,true\)/.test(card) && !/esc\(p\.desc\)/.test(card) && /pt=podDescPartes\(p\.desc\)/.test(corpo('podCardHTML')));
+  // 08/12/2026, print do professor na aba Podcasts dele: o card do painel não mostrava a duração,
+  // porque só a lista do aluno (renderPodcasts) chamava o observador que pede os metadados.
+  const admHook = html.slice(html.indexOf("if(sec==='conteudo'){"));
+  ok('🧨 painel do professor também pede os metadados (duração no card)',
+    /podDurObservar\(document\.getElementById\('adm-pod-lista'\)\)/.test(admHook.slice(0, 4000)));
   const comp = corpo('podDescCompletoHTML');
   ok('🧨 referências recolhidas, numeradas', /<details class="pod-refs"><summary>📚 Referências \('\+pt\.refs\.length\+'\)/.test(comp) && /<ol>'\+pt\.refs\.map/.test(comp));
   // Comportamento do HTML montado (aluno e painel).
