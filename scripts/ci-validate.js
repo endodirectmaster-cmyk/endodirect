@@ -2742,6 +2742,15 @@ try {
   const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
   fail('regressão do menu lateral novo (index.html) falhou:\n' + out);
 }
+// ÁREAS NO PAINEL DO PROFESSOR (08/12/2026). Professor: "as diretrizes e os resumos numa ferramenta
+// só… que fique exatamente igual, tanto no painel do professor como no painel do aluno".
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-areas-painel.js')], { stdio: 'pipe' });
+  ok('Áreas no painel do professor: um item de menu, nomes antigos ainda abrem, aba = recorte do editor, telas iguais às do aluno');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão das Áreas no painel do professor (index.html) falhou:\n' + out);
+}
 // MENU DO PROFESSOR NO FORMATO NOVO (29/11/2026). Professor: "A mudança do layout não entrou no painel do professor.
 // Modifique aqui também." Mesmos grupos que recolhem, faixa só de ícones e rodapé com Perfil/Suporte/Sair.
 try {

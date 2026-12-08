@@ -23,7 +23,8 @@ function corpo(nome) {
 
 // Ganchos no painel
 const bind = corpo('bindAdmSec');
-const iRef = bind.indexOf("if(sec==='ref'||sec==='resumos'){");
+// 08/12/2026: a seção do painel passou a ser 'areas' (Diretrizes e Resumos numa ferramenta só).
+const iRef = bind.indexOf("if(sec==='areas'){");
 ok(iRef > 0 && /if\(admRefTema&&!admRefShowForm&&refFormat!=='flash'&&refFormat!=='mapa'&&refFormat!=='video'\)\{try\{grifosInit\(\);grifosAplicar\(main\);\}catch\(e\)\{\}\}/.test(bind.slice(iRef, iRef + 500)),
   '🧨 ao abrir o capítulo em texto no painel (Resumos ou Diretrizes), os grifos são ligados e reaplicados');
 ok(/try\{if\(grifoAuto&&admCurrentSec!==sec\)grifoAutoLiga\(false\);\}catch\(e\)\{\}/.test(corpo('renderAdmSec')), 'o grifo contínuo desliga ao trocar de seção do painel');

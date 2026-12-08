@@ -27,13 +27,15 @@ ok(iSb > 0, 'achei o menu do professor');
 const grupos = [...sb.matchAll(/<div class="sb-grp" data-grp="([a-z]+)">/g)].map((m) => m[1]).join(',');
 ok(grupos === 'gestao,comunicacao,conteudo,clinica', '🧨 quatro grupos (Gestão, Comunicação, Conteúdo, Clínica): ' + grupos);
 const secs = [...sb.matchAll(/data-asec="([a-z]+)"/g)].map((m) => m[1]);
-['analytics', 'estudantes', 'parcerias', 'pendencias', 'cme', 'stories', 'qotdarq', 'mural', 'avisos', 'ref', 'resumos', 'provas', 'cursos', 'conteudo', 'mapas', 'flashcards', 'favs', 'calc', 'consultorio', 'rx', 'chat', 'perfil', 'suporte']
+// 08/12/2026: 'ref' e 'resumos' saíram do menu e viraram 'areas' (os nomes antigos seguem
+// aceitos em renderAdmSec, para o `adm_sec` guardado de quem já usava o painel).
+['analytics', 'estudantes', 'parcerias', 'pendencias', 'cme', 'stories', 'qotdarq', 'mural', 'avisos', 'areas', 'provas', 'cursos', 'conteudo', 'mapas', 'flashcards', 'favs', 'calc', 'consultorio', 'rx', 'chat', 'perfil', 'suporte']
   .forEach((s) => ok(secs.indexOf(s) >= 0, '🧨 a seção ' + s + ' continua no menu do professor'));
-ok(secs.length === 23, 'nenhuma seção a mais nem a menos (' + secs.length + ')');
+ok(secs.length === 22, 'nenhuma seção a mais nem a menos (' + secs.length + ')');
 ok(secs.indexOf('mural') + 1 === secs.indexOf('avisos'), 'Mural de artigos logo antes de Avisos aos alunos');
 const itens = [...sb.matchAll(/<button class="adm-nav[^"]*"[^>]*>([\s\S]*?)<\/button>/g)];
 const semIcone = itens.filter((m) => !/^<svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true">/.test(m[1])).map((m) => m[0].slice(0, 60));
-ok(itens.length >= 24 && !semIcone.length, '🧨 todo item tem ícone de traço (sem emoji): ' + semIcone.join(' | '));
+ok(itens.length >= 23 && !semIcone.length, '🧨 todo item tem ícone de traço (sem emoji): ' + semIcone.join(' | '));
 const emoji = itens.filter((m) => /[\u{1F300}-\u{1FAFF}☀-➿]/u.test(m[1].replace(/<svg[\s\S]*?<\/svg>/g, '')));
 ok(!emoji.length, 'nenhum emoji sobrou no menu do professor: ' + emoji.map((m) => m[0].slice(0, 50)).join(' | '));
 ok(/data-asec="pendencias"[\s\S]*?id="adm-pend-badge"/.test(sb) && /data-asec="avisos"[\s\S]*?id="adm-congr-badge"/.test(sb), 'contadores de Pendências e de Avisos (congressos) continuam');
@@ -66,7 +68,10 @@ gCom.querySelector('.sb-sec').dispatchEvent(new w.MouseEvent('click', { bubbles:
 ok(gCom.classList.contains('fechado') && JSON.parse(w.eval('LS.adm_grupos_fechados')).sort().join() === 'clinica,comunicacao', '🧨 tocar no título recolhe o grupo e guarda');
 w.eval('admMenuAbrirGrupoDaSecao("rx")');
 ok(!gClin.classList.contains('fechado'), 'abrir uma seção de um grupo fechado abre o grupo');
-ok(doc.querySelector('[data-asec="resumos"]').title === 'Resumos', 'o nome do item vira dica para o modo recolhido');
+// 08/12/2026: Diretrizes e Resumos viraram um item só, "Áreas" (os dois nomes de seção continuam
+// valendo em renderAdmSec, para o estado guardado de quem já usava o painel).
+ok(doc.querySelector('[data-asec="areas"]').title === 'Áreas', 'o nome do item vira dica para o modo recolhido');
+ok(!doc.querySelector('[data-asec="ref"]') && !doc.querySelector('[data-asec="resumos"]'), '🧨 não sobrou item separado de Diretrizes nem de Resumos no menu');
 doc.getElementById('adm-recolher').dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
 ok(body.classList.contains('adm-recolhido') && w.eval('LS.adm_recolhido') === '1' && doc.getElementById('adm-recolher').title === 'Abrir menu', '🧨 recolher vira faixa de ícones e guarda');
 gCom.querySelector('.sb-sec').dispatchEvent(new w.MouseEvent('click', { bubbles: true }));

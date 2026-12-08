@@ -6603,8 +6603,7 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
           <div class="sb-grp" data-grp="conteudo">
             <button class="sb-sec" type="button" aria-expanded="true"><span class="sb-tx">Conteúdo</span><svg class="sb-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
             <div class="sb-grp-itens">
-              <button class="adm-nav" data-asec="ref"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 4.5V3.5h6v1M8.5 10h7M8.5 13.5h7M8.5 17h4.5"/></svg><span class="sb-tx">Diretrizes</span></button>
-              <button class="adm-nav" data-asec="resumos"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.8C10 5.3 7 4.8 3.8 5.2v13c3.2-.4 6.2.1 8.2 1.6 2-1.5 5-2 8.2-1.6v-13C17 4.8 14 5.3 12 6.8zM12 6.8v13"/></svg><span class="sb-tx">Resumos</span></button>
+              <button class="adm-nav" data-asec="areas"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><span class="sb-tx">Áreas</span></button>
               <button class="adm-nav" data-asec="provas"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M7.8 9l1.5 1.5 2.6-2.7M14 9.5h2.8M7.8 15l1.5 1.5 2.6-2.7M14 15.5h2.8"/></svg><span class="sb-tx">Provas &amp; Questões</span></button>
               <button class="adm-nav" data-asec="cursos"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.2 9.2v5.6l4.6-2.8z"/></svg><span class="sb-tx">Cursos</span></button>
               <button class="adm-nav" data-asec="conteudo"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15.5V13a8 8 0 0 1 16 0v2.5"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.6"/></svg><span class="sb-tx">Podcasts</span></button>
@@ -29260,7 +29259,7 @@ function bindAdmStories(){
   try{renderIgLote();}catch(e){}
 }
 function admRestoreSec(){
-  var ok=['analytics','mural','ref','provas','cursos','estudantes','conteudo','mapas','flashcards','stories','calc','consultorio','rx','chat','perfil','suporte'];
+  var ok=['analytics','mural','areas','ref','provas','cursos','estudantes','conteudo','mapas','flashcards','stories','calc','consultorio','rx','chat','perfil','suporte'];
   var s=lsGet('adm_sec');
   // Sem seção salva (após logout) → Analytics. Com seção salva (reload) → restaura.
   return ok.indexOf(s)>=0?s:'analytics';
@@ -29619,12 +29618,16 @@ if(!window.__admCmeIniciado){
 }
 function renderAdmSec(sec){
   if(sec==='stories'&&!isQotdOwner())sec='pendencias'; // o gerador da Questão do Dia é só do dono; os demais caem nas Pendências
+  // Diretrizes e Resumos viraram UMA ferramenta, "Áreas" (08/12/2026). Os dois nomes antigos
+  // continuam valendo — ficam no `adm_sec` guardado de quem já usava — e só escolhem a aba em
+  // que a ferramenta abre.
+  if(sec==='ref'||sec==='resumos'){try{admAbaSet(sec==='resumos'?'capitulo':'diretriz');}catch(e){}sec='areas';}
   try{if(grifoAuto&&admCurrentSec!==sec)grifoAutoLiga(false);}catch(e){} // o grifo contínuo não acompanha para outra seção
   admCurrentSec=sec;
   try{lsSet('adm_sec',sec);}catch(e){}
   document.querySelectorAll('.adm-nav[data-asec]').forEach(function(b){b.classList.toggle('on',b.dataset.asec===sec);});
   try{admMenuAbrirGrupoDaSecao(sec);}catch(e){} // menu do professor: abre o grupo da seção aberta
-  var titles={provas:'Provas & Questões',cursos:'Cursos',estudantes:'Estudantes',analytics:'Analytics',mural:'Mural de artigos',avisos:'Avisos aos alunos',ref:'Diretrizes',resumos:'Resumos',conteudo:'Podcasts',mapas:'Mapas Mentais',flashcards:'Flashcards',stories:'Questão do Dia (Stories)',parcerias:'Parcerias',qotdarq:'Questão do Dia',pendencias:'Pendências',favs:'Favoritos',calc:'Calculadoras',consultorio:'Consultório',rx:'Prescrição Comentada',chat:'Chat',perfil:'Perfil',suporte:'Suporte',cme:'Enquete — Educação Médica Continuada'};
+  var titles={provas:'Provas & Questões',cursos:'Cursos',estudantes:'Estudantes',analytics:'Analytics',mural:'Mural de artigos',avisos:'Avisos aos alunos',areas:'Áreas',conteudo:'Podcasts',mapas:'Mapas Mentais',flashcards:'Flashcards',stories:'Questão do Dia (Stories)',parcerias:'Parcerias',qotdarq:'Questão do Dia',pendencias:'Pendências',favs:'Favoritos',calc:'Calculadoras',consultorio:'Consultório',rx:'Prescrição Comentada',chat:'Chat',perfil:'Perfil',suporte:'Suporte',cme:'Enquete — Educação Médica Continuada'};
   setText('adm-sec-title',titles[sec]||sec);
   var m=document.getElementById('adm-main');if(!m)return;
   // SEMPRE devolve os painéis movidos (#panel-presc / #mm-live) para o lugar de
@@ -29675,11 +29678,7 @@ function renderAdmSec(sec){
   }
   else if(sec==='analytics'){m.innerHTML=admAnalyticsHTML();admUsoInserir(m);carregaAdmUso(admUsoRedesenha);loadAdmOverview();loadAdmEstudantes();var rtA=document.getElementById('adm-analytics-retry');if(rtA)rtA.addEventListener('click',function(){loadAdmOverview(true);});}
   else if(sec==='mural')m.innerHTML=admMuralSecHTML();
-  else if(sec==='ref'||sec==='resumos'){
-    var _nm=(sec==='resumos')?'res':'dir';
-    if(admRefMode!==_nm){admRefMode=_nm;admRefSub='';admRefTema='';admRefTipo='capitulo';admRefShowForm=false;admRefEdit=null;admRefTemaAdd=false;admRefTemaEdit=null;}
-    m.innerHTML=admRefSecHTML();
-  }
+  else if(sec==='areas')m.innerHTML=admRefSecHTML();
   else if(sec==='conteudo')m.innerHTML=admConteudoHTML();
   else if(sec==='favs')m.innerHTML=admFavsHTML();
   else if(sec==='calc')m.innerHTML=admCalcHTML();
@@ -30366,6 +30365,44 @@ function dirIsPrivate(d){return !!(d&&d.privado);}
 function dirModeMatch(d){return admRefMode==='res'?(dirIsPrivate(d)&&dirTipoOf(d)===admRefTipo):(!dirIsPrivate(d)&&!dirSoNosResumos(d));}
 // Sem o filtro de tipo — grade de subespecialidades do admin (conta os dois juntos).
 function dirModeMatchAnyTipo(d){return admRefMode==='res'?dirIsPrivate(d):(!dirIsPrivate(d)&&!dirSoNosResumos(d));}
+// ── ÁREAS NO PAINEL DO PROFESSOR (08/12/2026) ──────────────────────────────────────────────────
+// Professor: "as diretrizes e os resumos numa ferramenta só… que fique exatamente igual, tanto no
+// painel do professor como no painel do aluno, de modo que, se o professor mexer nessa ferramenta,
+// automaticamente também vai ser editado no painel do aluno". O DADO sempre foi o mesmo array
+// `diretrizes`: o que mudou é a NAVEGAÇÃO, que passa a ser a do aluno (área → aba → lista).
+// A aba decide o recorte que o painel já usava: Diretrizes = público; Capítulos e Artigos = resumos.
+function admAbaAtual(){return admRefMode==='res'?(admRefTipo==='artigo'?'artigo':'capitulo'):'diretriz';}
+function admAbaSet(a){
+  if(a==='capitulo'){admRefMode='res';admRefTipo='capitulo';}
+  else if(a==='artigo'){admRefMode='res';admRefTipo='artigo';}
+  else{admRefMode='dir';admRefTipo='capitulo';}
+}
+function admComAba(a,fn){var m=admRefMode,t=admRefTipo;admAbaSet(a);try{return fn();}finally{admRefMode=m;admRefTipo=t;}}
+function admAreaConta(sub,aba){
+  return admComAba(aba,function(){
+    var n=0;
+    diretrizes.forEach(function(d){
+      if(!dirModeMatch(d))return;
+      if((String(d.sub||'Geral').trim()||'Geral')!==sub)return;
+      n++;
+    });
+    return n;
+  });
+}
+// 🧨 Diferença proposital para o aluno: o painel mostra TODA área da taxonomia, mesmo vazia.
+// O aluno não vê área sem conteúdo; o professor precisa entrar na vazia para cadastrar o primeiro
+// item. Esconder as vazias aqui deixaria a área nova inalcançável.
+function admAreaLista(){
+  var seen={};
+  ['diretriz','capitulo','artigo'].forEach(function(a){
+    admComAba(a,function(){
+      diretrizes.forEach(function(d){if(dirModeMatch(d))seen[String(d.sub||'Geral').trim()||'Geral']=1;});
+    });
+  });
+  var out=DIR_SUBS.slice();
+  Object.keys(seen).forEach(function(s){if(out.indexOf(s)<0)out.push(s);});
+  return out;
+}
 // Todos os itens em rascunho da subespecialidade aberta, no MODO ATUAL
 // (Diretrizes × Resumos) e no TIPO atual (capítulo × artigo). O recorte é o
 // mesmo que a grade mostra: liberar em lote não pode alcançar o que não está
@@ -30843,17 +30880,11 @@ function admRefSecHTML(){
   if(admRefShowForm){
     body=formHTML;
   }else if(!admRefSub){
-    // Nos Resumos a grade conta capítulos + artigos (a escolha é um nível abaixo).
+    // Nível 1 das Áreas, igual ao do aluno: ícone e nome, sem contagem. O que cada área tem
+    // aparece nas abas do nível 2 (Diretrizes · Capítulos · Artigos).
     body=''
-      +'<div class="dir-sub-grid'+(admRefMode==='res'?' resu-grade':'')+'">'+dirSubList(admRefMode==='res'?dirModeMatchAnyTipo:dirModeMatch).filter(function(s){return admRefMode==='res'||RESUMOS_ONLY_SUBS.indexOf(s.sub)<0;}).map(function(s){
-      var _c;
-      if(admRefMode==='res'){
-        var _a=admArtigoCount(s.sub),_cp=s.count-_a,_p=[];
-        if(_cp||!_a)_p.push(_cp+' '+(_cp===1?'capítulo':'capítulos'));
-        if(_a)_p.push(_a+' '+(_a===1?'artigo':'artigos'));
-        _c=_p.join(' · ');
-      }else _c=s.count+' '+(s.count===1?L.one:L.many);
-      return '<button class="dir-sub-btn'+(admRefMode==='res'?' resu-subbtn':'')+'" data-admref-sub="'+esc(s.sub)+'"><div class="dsb-ico">'+dirSubIcon(s.sub)+'</div><h3>'+esc(s.sub)+'</h3><div class="dsb-cnt">'+_c+'</div></button>';
+      +'<div class="dir-sub-grid resu-grade areas-grade">'+admAreaLista().map(function(sub){
+      return '<button class="dir-sub-btn resu-subbtn" data-admref-sub="'+esc(sub)+'"><div class="dsb-ico">'+dirSubIcon(sub)+'</div><h3>'+esc(rotuloSubesp(sub))+'</h3></button>';
     }).join('')+'</div>';
   }else if(!admRefTema){
     var temas=dirTemaList(admRefSub,true,dirModeMatch,admRefMode==='res'?admRefTipo:null);
@@ -30878,12 +30909,13 @@ function admRefSecHTML(){
         +(_aCaps?('<span class="resu-num dtc-num">'+((ti+1)<10?'0':'')+(ti+1)+'</span><h3>'+esc(t.tema)+'</h3><div class="dtc-cnt resu-meta">'+resuMetaHTML(_aInfos[ti])+(admRascunhoCount(admRefSub,t.tema)?'<b style="color:#b4690e">🚧 rascunho</b>':'')+'</div></div>')
           :('<div class="dtc-ico">'+(_aArt?'🔬':'📄')+'</div><h3>'+esc(t.tema)+'</h3><div class="dtc-cnt">'+t.count+' '+(t.count===1?L.one:L.many)+(admRascunhoCount(admRefSub,t.tema)?' · <b style="color:#b4690e">🚧 rascunho</b>':'')+'</div></div>'));
     }).join('');
-    // Alternador Capítulos × Artigos — só nos Resumos; aqui aparece sempre
-    // (diferente do aluno), pois é por ele que o professor cadastra o 1º trial.
-    var _atog=(admRefMode==='res')?('<div class="dir-tipo-tog">'
-      +'<button class="dir-tipo-btn'+(admRefTipo==='capitulo'?' on':'')+'" data-admref-tipo="capitulo">📚 Capítulos</button>'
-      +'<button class="dir-tipo-btn'+(admRefTipo==='artigo'?' on':'')+'" data-admref-tipo="artigo">🔬 Artigos</button>'
-      +'</div>'):'';
+    // ABAS DA ÁREA, as mesmas do aluno (08/12/2026). 🧨 Aqui TODA aba aparece, mesmo com 0:
+    // o aluno não vê aba vazia, mas é por ela que o professor cadastra o primeiro item.
+    var _nAbaA={};AREA_ABAS.forEach(function(x){_nAbaA[x[0]]=admAreaConta(admRefSub,x[0]);});
+    var _abaAtual=admAbaAtual();
+    var _atog='<div class="area-abas" role="tablist">'+AREA_ABAS.map(function(x){
+      return '<button type="button" role="tab" class="area-aba'+(_abaAtual===x[0]?' on':'')+'" aria-selected="'+(_abaAtual===x[0]?'true':'false')+'" data-admref-aba="'+x[0]+'">'+esc(x[1])+'<i>'+_nAbaA[x[0]]+'</i></button>';
+    }).join('')+'</div>';
     // (16/11/2026) Sem subtítulo de instrução quando já há temas — professor: "Retira esses subtítulos
     // de todas as ferramentas". Fica só o aviso de lista vazia, que diz o que fazer.
     var _atxt=(temas.length||admRefTemaAdd)
@@ -30903,12 +30935,14 @@ function admRefSecHTML(){
     var _btnLote=_rasc.length
       ? '<button class="btn btn-primary btn-sm" id="btn-ref-liberar-lote" style="margin-bottom:.8rem" title="Sai do rascunho e passa a aparecer na aba Resumos dos assinantes">👁 Liberar todos os rascunhos ('+_rasc.length+')</button>'
       : '';
-    body='<button class="dir-back" data-admref-back>← Todas as subespecialidades</button>'
-      +'<div class="ph" style="margin-top:0"><h1>'+dirSubIcon(admRefSub)+' '+esc(admRefSub)+'</h1>'+(_atxt?'<p>'+_atxt+'</p>':'')+'</div>'
+    body='<button class="dir-back" data-admref-back>← Todas as áreas</button>'
+      +'<div class="ph" style="margin-top:0"><h1>'+dirSubIcon(admRefSub)+' '+esc(rotuloSubesp(admRefSub))+'</h1>'+(_atxt?'<p>'+_atxt+'</p>':'')+'</div>'
       +_atog
       +(_aCaps&&temas.length?resuResumoHTML(_aInfos.filter(function(x){return x;})):'')
       +_btnLote
-      +(cards?'<div class="dir-sub-grid'+(admRefMode==='res'?' resu-grade':'')+'">'+cards+'</div>':'');
+      // Mesma grade de 4 colunas do aluno nas TRÊS abas (08/12/2026): o painel não tem mais um
+      // formato para Diretrizes e outro para Resumos.
+      +(cards?'<div class="dir-sub-grid resu-grade">'+cards+'</div>':'');
   }else{
     // Visão do tema idêntica à do aluno (Resumo / Flashcards / Mapas mentais),
     // somente leitura — acrescida do botão Editar/Excluir por diretriz.
@@ -31013,7 +31047,7 @@ function admRefSecHTML(){
   if(capCab&&!admRefShowForm){
     var _ch=admIco('chev');
     return '<div class="adm-ph adm-ph2 adm-ref-cab"><div style="min-width:0">'
-        +'<div class="adm-crumb"><button type="button" data-admref-back>'+L.h1+'</button>'+_ch+'<button type="button" data-admref-tback>'+esc(admRefSub)+'</button>'+_ch+'<b>'+(capCab.num?capCab.num+' · ':'')+esc(admRefTema)+'</b></div>'
+        +'<div class="adm-crumb"><button type="button" data-admref-back>Áreas</button>'+_ch+'<button type="button" data-admref-tback>'+esc(rotuloSubesp(admRefSub))+'</button>'+_ch+'<b>'+esc(areaAbaNome(admAbaAtual()))+'</b></div>'
         +'<h1>'+(capCab.num?'<span class="adm-capn">'+capCab.num+'</span>':'')+esc(admRefTema)+'</h1>'
       +'</div><div class="adm-ph-acts">'+capCab.acoes+addBtn.replace('class="btn btn-primary" id="btn-adm-ref-new" style="padding:.55rem 1.1rem">+ ','class="btn btn-primary btn-sm adm-btn-ic" id="btn-adm-ref-new">'+admIco('plus'))+'</div></div>'
       +'<div class="adm-pc">'+body+'</div>';
@@ -33287,7 +33321,7 @@ function bindAdmSec(sec){
     main.querySelectorAll('[data-adm-delpod]').forEach(function(b){b.addEventListener('click',function(){var p=podcasts[parseInt(b.dataset.admDelpod)];if(!confirm('Excluir o podcast "'+((p&&p.title)||'')+'"? Esta ação não pode ser desfeita.'))return;podcasts.splice(parseInt(b.dataset.admDelpod),1);persistPodcasts();renderAdmSec('conteudo');});});
   }
 
-  if(sec==='ref'||sec==='resumos'){
+  if(sec==='areas'){
     // Grifo (29/11/2026): como na leitura do aluno, no texto do capítulo aberto (o editor fica de fora).
     if(admRefTema&&!admRefShowForm&&refFormat!=='flash'&&refFormat!=='mapa'&&refFormat!=='video'){try{grifosInit();grifosAplicar(main);}catch(e){}}
     function refResetTemaUi(){admRefTemaAdd=false;admRefTemaEdit=null;}
@@ -33330,14 +33364,14 @@ function bindAdmSec(sec){
       persistDiretrizes();rerenderRef();
       notify(alvo.length+' liberado(s) para os alunos. ✓','ok');
     });
-    // Alternador Capítulos × Artigos (Resumos): troca o tipo e volta para a grade.
-    main.querySelectorAll('[data-admref-tipo]').forEach(function(b){b.addEventListener('click',function(){admRefTipo=b.dataset.admrefTipo;admRefTema='';refResetTemaUi();rerenderRef();});});
-    // Entrar numa subespecialidade sempre começa pelos capítulos.
-    main.querySelectorAll('[data-admref-sub]').forEach(function(b){b.addEventListener('click',function(){admRefSub=b.dataset.admrefSub;admRefTema='';admRefTipo='capitulo';refResetTemaUi();rerenderRef();});});
+    // Abas da área (Diretrizes · Capítulos · Artigos): trocam o recorte e voltam para a lista.
+    main.querySelectorAll('[data-admref-aba]').forEach(function(b){b.addEventListener('click',function(){admAbaSet(b.dataset.admrefAba);admRefTema='';admRefShowForm=false;admRefEdit=null;refResetTemaUi();rerenderRef();});});
+    // Entrar numa área sempre começa pelas Diretrizes, como no painel do aluno.
+    main.querySelectorAll('[data-admref-sub]').forEach(function(b){b.addEventListener('click',function(){admRefSub=b.dataset.admrefSub;admRefTema='';admAbaSet('diretriz');refResetTemaUi();rerenderRef();});});
     main.querySelectorAll('[data-admref-tema]').forEach(function(b){b.addEventListener('click',function(){admRefTema=b.dataset.admrefTema;refResetTemaUi();rerenderRef();});});
     bindTemaDrag(main);
     var rBack=main.querySelector('[data-admref-back]');
-    if(rBack)rBack.addEventListener('click',function(){admRefSub='';admRefTema='';admRefTipo='capitulo';refResetTemaUi();rerenderRef();});
+    if(rBack)rBack.addEventListener('click',function(){admRefSub='';admRefTema='';admAbaSet('diretriz');refResetTemaUi();rerenderRef();});
     var rTBack=main.querySelector('[data-admref-tback]');
     if(rTBack)rTBack.addEventListener('click',function(){admRefTema='';refResetTemaUi();rerenderRef();});
     // Visão do tema (idêntica ao aluno): troca de formato, flip dos flashcards e

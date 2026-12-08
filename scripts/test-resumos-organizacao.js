@@ -117,8 +117,10 @@ ok('🧨 aluno: cartões novos só nos CAPÍTULOS dos Resumos (artigos e Diretri
 // progresso continua na lista de capítulos, onde a degustação segue sem ver a faixa.
 ok('🧨 degustação não vê a faixa de progresso dos capítulos', /\(_resuCaps\?resuResumoHTML\(_infos\)\+\(_deg1\?'':resuProgressoHTML\(temas\)\):''\)/.test(v));
 ok('🧨 o cartão da área não traz contagem nem barra de progresso', !/resuSubProgressoHTML\(/.test(v));
-ok('4 colunas na grade de Áreas e nas três abas (resu-grade); no professor, só nos Resumos', /'<div class="dir-sub-grid resu-grade areas-grade">'/.test(v) && /'<div class="dir-sub-grid resu-grade">'/.test(v)
-  && (html.match(/\(admRefMode==='res'\?' resu-grade':''\)/g) || []).length === 2 && /\.dir-sub-grid\.resu-grade\{grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/.test(html));
+// 08/12/2026: o painel do professor passou a usar a MESMA grade do aluno nas três abas — não há
+// mais um formato para Diretrizes e outro para Resumos, então o condicional sumiu de vez.
+ok('4 colunas na grade de Áreas e nas três abas (resu-grade), no aluno e no professor', /'<div class="dir-sub-grid resu-grade areas-grade">'/.test(v) && /'<div class="dir-sub-grid resu-grade">'/.test(v)
+  && !/\(admRefMode==='res'\?' resu-grade':''\)/.test(html) && /\.dir-sub-grid\.resu-grade\{grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/.test(html));
 // 08/12/2026: a linha "N subespecialidades · N capítulos · N artigos" saiu da grade de Áreas, a
 // pedido do professor; a contagem agora vive nas abas de dentro da área.
 ok('a grade de Áreas não traz a linha de contagem', !/class="resu-resumo"/.test(v) && /<i>'\+_nAba\[x\[0\]\]\+'<\/i>/.test(v));
