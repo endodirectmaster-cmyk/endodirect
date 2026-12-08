@@ -12002,6 +12002,12 @@ function acessosGuardados(uid){
   var g=lsGet('acessos');
   if(!g||!Array.isArray(g.lista)||String(g.uid||'')!==String(uid||'').toLowerCase())return null;
   if(!(Number(g.at)>0)||Date.now()-Number(g.at)>ACESSOS_GUARDADOS_MS)return null;
+  // 🧨 LISTA VAZIA GUARDADA = NÃO SEI, não "não tem pacote" (08/12/2026). Parar de GRAVAR o vazio não
+  // bastou: o aparelho que já tinha o vazio de antes continuava acreditando nele, com
+  // acessosConhecidos=true, e a conta paga seguia em modo degustação até a cópia vencer (30 dias).
+  // Devolvendo null, a conta fica "pendente" até a RPC responder — que é o lado seguro: enquanto
+  // pendente, nada é decidido contra quem está logado.
+  if(!g.lista.length)return null;
   return g.lista.slice();
 }
 function carregarAcessos(client,tentativa,uid){
@@ -30472,8 +30478,13 @@ function refLabels(){
   return admRefMode==='res'
   ?{h1:'Resumos',one:'resumo',many:'resumos',nova:'Novo resumo',subhint:'Capítulos de estudo publicados na aba Resumos do aluno (assinantes; na degustação, 1 por área).'}
   :{h1:'Diretrizes',one:'diretriz',many:'diretrizes',nova:'Nova diretriz',subhint:'Resumos exibidos na aba Diretrizes. Para os alunos a aba mostra “Em breve” até a curadoria liberar.'};}
-// Re-render do painel de diretrizes/resumos respeitando o modo atual.
-function rerenderRef(){renderAdmSec(admRefMode==='res'?'resumos':'ref');}
+// Re-render da ferramenta Áreas.
+// 🧨 ATÉ 08/12/2026 ISTO DIZIA renderAdmSec(admRefMode==='res'?'resumos':'ref'), e com o apelido novo
+// ('resumos' passou a escolher a aba Capítulos) a aba ARTIGOS nunca ficava de pé: o clique punha o
+// recorte em artigo, o re-render entrava como 'resumos' e o apelido devolvia a Capítulos. O professor
+// viu exatamente isso: "não estou conseguindo clicar no botão dos artigos". A seção é 'areas', e a
+// aba é quem manda no recorte.
+function rerenderRef(){renderAdmSec('areas');}
 // Bolhas do chat do assistente de IA no editor de diretrizes.
 function refChatMsgsHTML(){
   if(!admRefChat.length)return '<div style="font-size:.74rem;color:var(--t3);line-height:1.5">Converse com a IA para desenvolver os textos. Ex.: “resuma os fármacos em 4 bullets”, “gere 3 flashcards sobre contraindicações”, “reescreva o resumo mais didático”. Copie a resposta para o campo desejado.</div>';
@@ -31080,7 +31091,9 @@ function admRefSecHTML(){
       +'</div><div class="adm-ph-acts">'+capCab.acoes+addBtn.replace('class="btn btn-primary" id="btn-adm-ref-new" style="padding:.55rem 1.1rem">+ ','class="btn btn-primary btn-sm adm-btn-ic" id="btn-adm-ref-new">'+admIco('plus'))+'</div></div>'
       +'<div class="adm-pc">'+body+'</div>';
   }
-  return '<div class="adm-ph adm-ph2"><div><div class="adm-crumb">Conteúdo</div><h1>'+L.h1+'</h1></div><div class="adm-ph-acts">'+addBtn+'</div></div>'
+  // O título da ferramenta é "Áreas" (08/12/2026); L.h1 ainda diz Diretrizes/Resumos e só vale para
+  // os rótulos de dentro ("Nova diretriz", "Novo artigo"…).
+  return '<div class="adm-ph adm-ph2"><div><div class="adm-crumb">Conteúdo</div><h1>Áreas</h1></div><div class="adm-ph-acts">'+addBtn+'</div></div>'
     +'<div class="adm-pc">'+body+'</div>';
 }
 // Coluna ao lado do capítulo (29/11/2026): sumário (títulos ## e ### do texto), ficha e os vizinhos da subespecialidade.

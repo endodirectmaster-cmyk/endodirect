@@ -277,6 +277,10 @@ const run = (c, codigo) => vm.runInContext(codigo, c);
   const ca = corpo('carregarAcessos').replace(/\s+/g, ' ');
   ok(/!res\.data\.length&&tentativa<2/.test(ca) && /carregarAcessos\(client,tentativa\+1,uid\)/.test(ca),
     '🧨 1ª resposta vazia é perguntada de novo antes de virar degustação');
+  // Parar de gravar o vazio não bastou: o aparelho que JÁ tinha o vazio seguia acreditando nele.
+  const ag = corpo('acessosGuardados').replace(/\s+/g, ' ');
+  ok(/if\(!g\.lista\.length\)return null;/.test(ag),
+    '🧨 lista vazia JÁ guardada vale como "não sei", e a conta fica pendente até a RPC responder');
 }
 
 if (falhas.length) {
