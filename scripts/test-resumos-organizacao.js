@@ -65,11 +65,14 @@ run('DB.lidos=null');
 ok('estado ausente ou estragado vira {}', run('resuLidoPct("Obesidade","Definição")') === 0 && run('JSON.stringify(DB.lidos)') === '{}');
 // Informação do capítulo
 const vis = 'function(d){return !dirIsRascunho(d)&&d.privado===true;}';
-ok('minutos de leitura (200 palavras/min) e videoaulas', run('JSON.stringify(resuCapInfo("Obesidade","Definição",' + vis + '))') === '{"min":5,"vids":1,"mapa":true,"fc":true}'
-  && run('resuCapInfo("Obesidade","Fisiopatologia",' + vis + ').min') === 15 && run('resuCapInfo("Obesidade","Tratamento",' + vis + ').min') === 1);
+// 08/12/2026: o tempo estimado de leitura saiu de toda a plataforma, a pedido do professor
+// ("retira esses valores de tantos minutos de leitura [...] não precisa"). resuCapInfo não conta
+// mais palavras: só diz se o capítulo tem videoaula, mapa mental e flashcards.
+ok('o cartão sabe de videoaula, mapa e flashcards — e não conta mais minutos', run('JSON.stringify(resuCapInfo("Obesidade","Definição",' + vis + '))') === '{"vids":1,"mapa":true,"fc":true}'
+  && run('resuCapInfo("Obesidade","Fisiopatologia",' + vis + ').min') === undefined);
 ok('artigo e rascunho não são capítulo; tema sem conteúdo = null', run('resuCapInfo("Obesidade","SELECT (2023)",' + vis + ')') === null && run('resuCapInfo("Obesidade","Rascunho",' + vis + ')') === null && run('resuCapInfo("Obesidade","Nada",' + vis + ')') === null);
 const meta = run('resuMetaHTML(resuCapInfo("Obesidade","Tratamento",' + vis + '))');
-ok('meta: minutos e "2 videoaulas"', /1 min de leitura/.test(meta) && /2 videoaulas/.test(meta) && /<svg[^>]*aria-hidden="true"/.test(meta));
+ok('meta: só "2 videoaulas", sem tempo de leitura', !/leitura/.test(meta) && /2 videoaulas/.test(meta) && /<svg[^>]*aria-hidden="true"/.test(meta));
 ok('sem vídeo, sem o selo de vídeo; sem conteúdo, "Sem conteúdo ainda"', !/videoaula/.test(run('resuMetaHTML(resuCapInfo("Obesidade","Fisiopatologia",' + vis + '))')) && /Sem conteúdo ainda/.test(run('resuMetaHTML(null)')));
 // Topo
 const infosTodos = '[{min:5,vids:1,mapa:true,fc:true},{min:15,vids:0,mapa:true,fc:true}]';
@@ -124,7 +127,7 @@ ok('4 colunas na grade de Áreas e nas três abas (resu-grade), no aluno e no pr
 // 08/12/2026: a linha "N subespecialidades · N capítulos · N artigos" saiu da grade de Áreas, a
 // pedido do professor; a contagem agora vive nas abas de dentro da área.
 ok('a grade de Áreas não traz a linha de contagem', !/class="resu-resumo"/.test(v) && /<i>'\+_nAba\[x\[0\]\]\+'<\/i>/.test(v));
-ok('professor: capítulos numerados com minutos e videoaulas, alça de arrastar e rascunho mantidos',
+ok('professor: capítulos numerados com videoaulas, alça de arrastar e rascunho mantidos',
   /'<span class="resu-num dtc-num">'\+\(\(ti\+1\)<10\?'0':''\)\+\(ti\+1\)\+'<\/span>/.test(html) && /resuCapInfo\(admRefSub,t\.tema,dirModeMatch\)/.test(html) && /data-ref-tema-drag=/.test(html) && /🚧 rascunho/.test(html));
 ok('no celular, o cartão vira linha (número, título, estado)', /@media\(max-width:560px\)\{\s*\.resu-cap\{grid-template-columns:2\.3rem minmax\(0,1fr\) auto;grid-template-areas:"num tit st" "num meta st" "bar bar bar"/.test(html));
 

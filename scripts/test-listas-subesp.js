@@ -46,6 +46,9 @@ const dv = corpo('diretrizesViewHTML');
 // área com item em alguma das três abas (Diretrizes, Capítulos ou Artigos).
 ok('🧨 área sem item não aparece para o aluno (Áreas)', /var _areas=areaLista\(\);/.test(dv)
   && /var out=DIR_SUBS\.filter\(function\(s\)\{return seen\[s\];\}\);/.test(corpo('areaLista')));
-ok('🧨 contagem do tema só quando passa de 1; cadeado da degustação mantido', /\(lk\?'<div class="dsb-cnt">Exclusivo p\/ assinantes<\/div>':\(t\.count>1\?'<div class="dsb-cnt">'\+_cnt\(t\.count\)\+'<\/div>':''\)\)/.test(dv));
+// 08/12/2026: a contagem embaixo do cartão do tema ("1 diretriz") saiu, a pedido do professor.
+// Fica só o aviso do cadeado na degustação.
+ok('🧨 sem contagem embaixo do tema; cadeado da degustação mantido', /\(lk\?'<div class="dsb-cnt">Exclusivo p\/ assinantes<\/div>':''\)/.test(dv)
+  && !/_cnt\(t\.count\)/.test(dv));
 if (bad) { console.log('✗ listas por subespecialidade: ' + bad + ' falha(s)'); process.exit(1); }
 console.log('✓ listas por subespecialidade: em linha no celular (só cartões com ícone), Flashcards na ordem das outras abas, sem área vazia nas Diretrizes, sem "1 capítulo" repetido');

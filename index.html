@@ -2209,8 +2209,6 @@ html[data-theme="light"] .ig-pos-1{color:#2f5fc4}
 .dir-abas .adm-seg-it{white-space:nowrap}
 .dir-abas .adm-seg-it.dir-fmt-locked{opacity:.7}
 .dir-abas .adm-seg-it.dir-fmt-locked .adm-ic:last-child{width:13px;height:13px;margin-left:.1rem}
-.dir-leitura{display:inline-flex;align-items:center;gap:.35rem;font-size:.76rem;color:var(--t2);font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
-.dir-leitura svg{color:var(--t3)}
 @media(max-width:600px){
   .dir-cab-tit{font-size:1.2rem}.dir-abas-l{gap:.5rem}
   .dir-abas,.adm-ref-abas .adm-seg{display:grid;grid-template-columns:1fr 1fr;width:100%}
@@ -2989,7 +2987,6 @@ html[data-theme="dark"] .dsb-selo-ano{color:#fbbf24}
 /* Etiquetas do cabeçalho: sociedade, ano e tempo de leitura, logo abaixo do título. */
 .dir-cab-selos{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin-top:.5rem}
 .dir-cab-selos .dsb-selo{margin-top:0}
-.dir-cab-selos .dir-leitura{font-size:.72rem;color:var(--t3)}
 /* Duas colunas: o texto à esquerda e, à direita, o índice das seções e os atalhos de estudo. */
 .dir-pag{display:grid;grid-template-columns:minmax(0,1fr) 15.5rem;gap:1.1rem;align-items:start}
 .dir-pag-main{min-width:0}
@@ -3620,7 +3617,7 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 .dir-deg-vid-de{font-size:.76rem;color:var(--t2);line-height:1.5}
 .adm-vid-selo{font-size:.66rem;font-weight:800;color:var(--gold-tx);background:var(--gold-l);border:1px solid var(--gold);padding:.08rem .45rem;border-radius:999px}
 .adm-vid-ed .btn.on-deg{background:var(--gold-l);color:var(--gold-tx);border-color:var(--gold)}
-.dir-tema-card{position:relative;border:1px solid var(--bd);border-left:4px solid var(--blue);border-radius:14px;background:var(--surface);padding:1rem 1.1rem;cursor:pointer;transition:.15s;display:flex;flex-direction:column;min-height:104px}
+.dir-tema-card{position:relative;border:1px solid var(--bd);border-left:4px solid var(--blue);border-radius:14px;background:var(--surface);padding:1rem 1.1rem;cursor:pointer;transition:.15s;display:flex;flex-direction:column;min-height:92px}
 .dir-tema-card:hover{border-color:var(--blue);transform:translateY(-2px)}
 .dir-tema-card .dtc-ico{font-size:1.4rem;line-height:1}
 .dir-tema-card h3{margin:.4rem 0 .2rem;font-size:.98rem;color:var(--tx);padding-right:3.4rem}
@@ -3651,7 +3648,7 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 .resu-prog-bar>span.ok,.resu-prog .resu-prog-bar>span{background:var(--grn)}
 .resu-prog-go{border:0;background:none;color:var(--blue2);font:inherit;font-weight:700;cursor:pointer;padding:.25rem 0;text-align:left}
 .resu-prog-go:hover{text-decoration:underline}
-.resu-cap{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"num st" "tit tit" "meta meta" "bar bar";grid-template-rows:auto auto 1fr auto;row-gap:.55rem;column-gap:.5rem;min-height:9.2rem;text-align:left;border:1px solid var(--bd);background:var(--surface);border-radius:14px;padding:1rem 1.1rem;cursor:pointer;transition:border-color .15s,transform .15s;color:var(--tx);font-family:var(--font)}
+.resu-cap{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"num st" "tit tit" "meta meta" "bar bar";grid-template-rows:auto auto 1fr auto;row-gap:.55rem;column-gap:.5rem;min-height:7.4rem;text-align:left;border:1px solid var(--bd);background:var(--surface);border-radius:14px;padding:1rem 1.1rem;cursor:pointer;transition:border-color .15s,transform .15s;color:var(--tx);font-family:var(--font)}
 /* Capítulo: barra roxa (o resumo de estudo), para contrastar com a barra azul da diretriz
    (08/12/2026, prévia "Plataforma_1": "cor diferente na borda, roxo para capítulo, azul para
    diretriz, para o aluno saber em qual aba está"). */
@@ -25675,38 +25672,18 @@ function resuLidosMescla(remoto){
   var m=resuLidosMapa();
   Object.keys(remoto).forEach(function(k){var v=Math.min(100,Math.max(0,+remoto[k]||0));if(v>(+m[k]||0))m[k]=v;});
 }
-var resuInfoCache={};
 // Minutos de leitura, videoaulas, mapa mental e flashcards de um capítulo (o 1º item do tema que `pred` aceita).
 function resuCapInfo(sub,tema,pred){
   var it=null;
   for(var i=0;i<diretrizes.length;i++){var d=diretrizes[i];if(d&&pred(d)&&dirTipoOf(d)==='capitulo'&&(String(d.sub||'Geral').trim()||'Geral')===sub&&dirTemaOf(d)===tema){it=d;break;}}
   if(!it)return null;
-  var txt=String(it.resumo||''),pts=Array.isArray(it.pts)?it.pts.join(' '):'';
-  var ck=sub+'||'+tema+'||'+txt.length+'|'+pts.length,pal=resuInfoCache[ck];
-  if(pal==null){var pl=buscaPlano(txt+' '+pts);pal=pl?pl.split(/\s+/).length:0;resuInfoCache[ck]=pal;}
   var mapa=!!(it.mapa&&typeof it.mapa==='object'&&Array.isArray(it.mapa.nodes)&&it.mapa.nodes.length);
-  return {min:pal?Math.max(1,Math.round(pal/200)):0,vids:dirVideosDe(it).length,mapa:mapa,fc:Array.isArray(it.flashcards)&&it.flashcards.length>0};
+  return {vids:dirVideosDe(it).length,mapa:mapa,fc:Array.isArray(it.flashcards)&&it.flashcards.length>0};
 }
-var RESU_ICO_RELOGIO='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>';
 var RESU_ICO_VIDEO='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="m10 9 5 3-5 3z"></path></svg>';
-// TEMPO DE LEITURA EM TODO CAPÍTULO E DIRETRIZ (30/11/2026). Professor: "vale a pena também, em todos os resumos dos
-// capítulos e nas diretrizes, o tempo de leitura". Mesma conta da grade dos Resumos: palavras do texto ÷ 200 por minuto.
-function dirMinLeitura(itens){
-  var pal=0;
-  (itens||[]).forEach(function(d){
-    if(!d)return;
-    var txt=String(d.resumo||''),pts=Array.isArray(d.pts)?d.pts.join(' '):'';
-    var ck='L|'+txt.length+'|'+pts.length+'|'+txt.slice(0,48),n=resuInfoCache[ck];
-    if(n==null){var pl=buscaPlano(txt+' '+pts);n=pl?pl.split(/\s+/).length:0;resuInfoCache[ck]=n;}
-    pal+=n;
-  });
-  return pal?Math.max(1,Math.round(pal/200)):0;
-}
-function dirLeituraHTML(min){return min?'<span class="dir-leitura">'+RESU_ICO_RELOGIO+'≈ '+min+' min de leitura</span>':'';}
 function resuMetaHTML(info){
   if(!info)return '<span>Sem conteúdo ainda</span>';
   var h='';
-  if(info.min)h+='<span>'+RESU_ICO_RELOGIO+info.min+' min de leitura</span>';
   if(info.vids)h+='<span>'+RESU_ICO_VIDEO+(info.vids===1?'1 videoaula':info.vids+' videoaulas')+'</span>';
   return h;
 }
@@ -25729,7 +25706,7 @@ function resuCapCardHTML(t,n,info,lk,comProgresso){
   return '<button class="resu-cap'+(lk?' dir-locked':'')+'" data-dir-'+(lk?'lockedtema':'tema')+'="'+esc(t.tema)+'">'
     +'<span class="resu-num">'+num+'</span>'+st
     +'<h3>'+esc(tituloSentenca(t.tema))+'</h3>'
-    +'<span class="resu-meta">'+(lk?'<span>Exclusivo para assinantes</span>':resuMetaHTML(info))+'</span>'+bar+'</button>';
+    +(function(){var m=lk?'<span>Exclusivo para assinantes</span>':resuMetaHTML(info);return m?'<span class="resu-meta">'+m+'</span>':'';})()+bar+'</button>';
 }
 // "Você leu 3 de 15 capítulos ▬▬ Continuar: 04 · …" (o 1º em andamento; senão, o 1º não lido).
 function resuProgressoHTML(temas){
@@ -25753,11 +25730,6 @@ function resuSubProgressoHTML(sub){
 }
 function diretrizesViewHTML(){
   var _T='Áreas'; // uma ferramenta só desde 08/12/2026; a aba é que diz Diretrizes, Capítulos ou Artigos
-  // Rótulo por tipo: nos Artigos conta "trials"; nos Capítulos/Diretrizes segue o padrão.
-  function _cnt(n){
-    if(refPrivadoMode&&refTipoSel==='artigo')return n+' '+(n===1?'artigo':'artigos');
-    return n+' '+(refPrivadoMode?(n===1?'capítulo':'capítulos'):(n===1?'diretriz':'diretrizes'));
-  }
   // Contagem da grade de subespecialidades (nível 1): soma capítulos e artigos,
   // discriminando os artigos quando existem — o toggle só aparece um nível abaixo.
   function _cntSub(total,art){
@@ -25865,7 +25837,7 @@ function diretrizesViewHTML(){
       var lk=_deg1&&ti>0;
       if(_resuCaps)return resuCapCardHTML(t,ti+1,_infos[ti],lk,!_deg1);
       var _se=(refAba==='diretriz'&&!lk)?dirSeloHTML(dirTemaSelo(refSubSel,t.tema,dirIsVisible)):'';
-      return '<button class="dir-sub-btn'+(lk?' dir-locked':'')+(refAba==='diretriz'?' dir-card-dir':'')+'" data-dir-'+(lk?'lockedtema':'tema')+'="'+esc(t.tema)+'">'+(refAba==='diretriz'?'':'<div class="dsb-ico">'+(lk?'🔒':'🔬')+'</div>')+'<h3>'+esc(tituloSentenca(t.tema))+'</h3>'+_se+(lk?'<div class="dsb-cnt">Exclusivo p/ assinantes</div>':(t.count>1?'<div class="dsb-cnt">'+_cnt(t.count)+'</div>':''))+'</button>';
+      return '<button class="dir-sub-btn'+(lk?' dir-locked':'')+(refAba==='diretriz'?' dir-card-dir':'')+'" data-dir-'+(lk?'lockedtema':'tema')+'="'+esc(t.tema)+'">'+(refAba==='diretriz'?'':'<div class="dsb-ico">'+(lk?'🔒':'🔬')+'</div>')+'<h3>'+esc(tituloSentenca(t.tema))+'</h3>'+_se+(lk?'<div class="dsb-cnt">Exclusivo p/ assinantes</div>':'')+'</button>';
     }).join('')+'</div>'
     +_blocoVid
     +(_deg1?'<div class="dir-deg-note">🔒 Na degustação você abre <b>1 '+(_isArt?'artigo':(refPrivadoMode?'capítulo':'diretriz'))+'</b> de cada área'+(_degFmt?' (só o resumo — flashcards e mapas para assinantes)':'')+'. Assine para liberar '+(temas.length>1?('<b>'+temas.length+'</b> de '+esc(refSubSel)):('todo o conteúdo de '+esc(refSubSel)))+'.</div>':'');
@@ -25892,8 +25864,7 @@ function diretrizesViewHTML(){
     // logo abaixo do título, no lugar de ficarem espalhados pelo corpo do capítulo.
     +(function(){
       var se=dirSeloHTML(dirTemaSelo(refSubSel,refTemaSel,dirIsVisible));
-      var lt=dirLeituraHTML(dirMinLeitura(list.map(function(x){return x.d;})));
-      return (se||lt)?'<div class="dir-cab-selos">'+se+lt+'</div>':'';
+      return se?'<div class="dir-cab-selos">'+se+'</div>':'';
     })()+'</div>';
   if(refAba!=='diretriz'&&!podeVerCapitulos()){
     return head+'<div class="dir-deg-note" style="margin-top:1rem">🔒 Este conteúdo faz parte dos pacotes. <button class="btn btn-primary btn-sm" data-dir-assine style="margin-top:.6rem">Ver planos</button></div>';
@@ -30952,8 +30923,8 @@ function admRefSecHTML(){
       return '<div class="dir-tema-card" data-admref-tema="'+esc(t.tema)+'">'
         +'<button class="dtc-drag" data-ref-tema-drag="'+esc(t.tema)+'" title="Arraste para reordenar" aria-label="Arraste para reordenar '+esc(t.tema)+'">⠿</button>'
         +'<div class="dir-tema-acts"><button data-ref-tema-edit="'+esc(t.tema)+'" title="Renomear tema">✏️</button><button data-ref-tema-del="'+esc(t.tema)+'" title="Excluir tema">🗑</button></div>'
-        +(_aCaps?('<span class="resu-num dtc-num">'+((ti+1)<10?'0':'')+(ti+1)+'</span><h3>'+esc(t.tema)+'</h3><div class="dtc-cnt resu-meta">'+resuMetaHTML(_aInfos[ti])+(admRascunhoCount(admRefSub,t.tema)?'<b style="color:#b4690e">🚧 rascunho</b>':'')+'</div></div>')
-          :('<div class="dtc-ico">'+(_aArt?'🔬':'📄')+'</div><h3>'+esc(t.tema)+'</h3><div class="dtc-cnt">'+t.count+' '+(t.count===1?L.one:L.many)+(admRascunhoCount(admRefSub,t.tema)?' · <b style="color:#b4690e">🚧 rascunho</b>':'')+'</div></div>'));
+        +(_aCaps?('<span class="resu-num dtc-num">'+((ti+1)<10?'0':'')+(ti+1)+'</span><h3>'+esc(t.tema)+'</h3>'+(function(){var m=resuMetaHTML(_aInfos[ti])+(admRascunhoCount(admRefSub,t.tema)?'<b style="color:#b4690e">🚧 rascunho</b>':'');return m?'<div class="dtc-cnt resu-meta">'+m+'</div>':'';})()+'</div>')
+          :('<div class="dtc-ico">'+(_aArt?'🔬':'📄')+'</div><h3>'+esc(t.tema)+'</h3>'+(admRascunhoCount(admRefSub,t.tema)?'<div class="dtc-cnt"><b style="color:#b4690e">🚧 rascunho</b></div>':'')+'</div>'));
     }).join('');
     // ABAS DA ÁREA, as mesmas do aluno (08/12/2026). 🧨 Aqui TODA aba aparece, mesmo com 0:
     // o aluno não vê aba vazia, mas é por ela que o professor cadastra o primeiro item.
@@ -31018,10 +30989,10 @@ function admRefSecHTML(){
       var fmtAtivo=(refFormat==='flash'||refFormat==='mapa'||refFormat==='video')?refFormat:'resumo';
       body=rhead
         // Topo desafogado (30/11/2026): o selo "No ar para assinantes" e a linha da fonte saíram do cabeçalho (seguem
-        // na ficha "Sobre o capítulo"); o tempo de leitura fica na linha das abas, à direita.
+        // na ficha "Sobre o capítulo"). O tempo de leitura saiu de vez em 08/12/2026, a pedido do professor.
         +'<div class="dir-abas-l adm-ref-abas">'
         +(_fmtArt?'':('<div class="adm-seg" role="tablist">'+fmts.map(function(f){return '<button type="button" class="adm-seg-it'+(fmtAtivo===f[0]?' on':'')+'" data-admref-fmt="'+f[0]+'">'+admIco(f[2])+f[1]+(f[3]!=null?' <i>'+f[3]+'</i>':'')+'</button>';}).join('')+'</div>'))
-        +dirLeituraHTML(dirMinLeitura(list.map(function(x){return x.d;})))+'</div>'
+        +'</div>'
         +list.map(function(x){
           // Flashcards e Mapas editam in-loco (não precisam de "Editar tudo").
           // O Resumo é só-leitura → ganha um botão ✏️ Editar no canto superior.
@@ -31123,7 +31094,6 @@ function admRefRailHTML(d,info,cab,L){
   h+='<div class="card"><div class="card-head"><span class="card-title">Sobre '+(admRefMode==='res'?'o capítulo':'esta diretriz')+'</span></div>'
     +(cab.num&&cab.temas.length?linha('Capítulo',cab.num+' de '+cab.temas.length):'')
     +(d.fonte?linha('Fonte',esc(d.fonte)):'')+(d.ano?linha('Ano',esc(String(d.ano))):'')
-    +(dirMinLeitura([d])?linha('Leitura','≈ '+dirMinLeitura([d])+' min'):'')
     +linha('Onde aparece',rasc?'só você (rascunho)':(priv?'Resumos (assinantes)':'Diretrizes (todos os alunos)'))
     +linha('Flashcards',nFc)+linha('Mapa mental',temMapa?'sim':'não')
     +(admRefMode==='res'?linha('Videoaulas',dirVideosDe(d).length):'')
