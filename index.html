@@ -5300,6 +5300,16 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
 .lp-prof ul{list-style:none;padding:0;margin:0;text-align:left;display:flex;flex-direction:column;gap:.4rem}
 .lp-prof li{font-size:.78rem;color:#9aa3b2;line-height:1.4;display:flex;gap:.45rem}
 .lp-prof li::before{content:"•";color:#6f9bff;flex-shrink:0}
+/* DEPOIMENTOS DOS ALUNOS (08/12/2026). Só entra aqui o depoimento com a autorização marcada
+   pelo próprio aluno na janela "Seu depoimento" (campo "Autorizo o Endodirect a publicar este
+   depoimento, com o nome acima, na página inicial do site"), e com o nome como ele o escreveu. */
+.lp-depo{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1rem;max-width:960px;margin:0 auto}
+.lp-depo figure{margin:0;background:#14203a;border:1px solid #223052;border-radius:16px;padding:1.3rem 1.35rem;display:flex;flex-direction:column;gap:.9rem}
+.lp-depo blockquote{margin:0;padding:0;border:0;color:#e6e9ef;font-size:.92rem;line-height:1.65;text-align:justify;text-align-last:left;-webkit-hyphens:none;hyphens:none}
+.lp-depo blockquote::before{content:"\201C";display:block;font-size:2.2rem;line-height:.6;color:#6f9bff;margin-bottom:.35rem}
+.lp-depo figcaption{margin-top:auto;font-size:.78rem;line-height:1.45;color:#9aa3b2;border-top:1px solid #223052;padding-top:.8rem}
+.lp-depo figcaption b{display:block;color:#fff;font-size:.86rem;font-weight:700;margin-bottom:.15rem}
+@media(max-width:600px){.lp-depo figure{padding:1.1rem}.lp-depo blockquote{font-size:.88rem}}
 .lp-faq{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:.6rem}
 .lp-faq details{background:#14203a;border:1px solid #223052;border-radius:12px}
 .lp-faq summary{cursor:pointer;padding:.9rem 1.05rem;font-weight:600;color:#e6e9ef;font-size:.9rem;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:.8rem}
@@ -5641,6 +5651,24 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
           <li>Mestrado em Ciências pela UNIFESP</li>
           <li>Certificado de Área de Atuação em Endocrinologia Pediátrica (SBEM)</li>
         </ul></div>
+      </div>
+    </section>
+    <!-- DEPOIMENTOS (08/12/2026). O aluno escreve na janela "Seu depoimento" (Dashboard) e marca
+         a autorização; o depoimento chega no Suporte do painel e o professor decide se entra aqui.
+         ⚠️ Nada entra sem essa autorização, e o nome e a instituição são os que o próprio aluno
+         escreveu. Para acrescentar outro, basta copiar um <figure> e trocar o texto. -->
+    <section class="lp-section" id="depoimentos">
+      <h2 class="lp-sec-title">O que dizem os alunos</h2>
+      <p class="lp-sec-sub">Depoimentos de endocrinologistas que usam a plataforma no dia a dia, publicados com a autorização de cada um.</p>
+      <div class="lp-depo">
+        <figure>
+          <blockquote>A plataforma do Endodirect me surpreendeu bastante! O conteúdo é bem fundamentado, os temas são abordados com clareza e têm aplicação no dia a dia do consultório, além de o aplicativo ser bem estruturado e conter várias ferramentas. Com a rotina corrida, ajuda bastante ter uma fonte de atualização e revisão rápida em que confio. Recomendo!</blockquote>
+          <figcaption><b>Iara Patrícia</b>Endocrinologista · UNIFESP · PI</figcaption>
+        </figure>
+        <figure>
+          <blockquote>A plataforma é excelente, fácil de manusear! Tem resumos, mapas mentais e questões de qualidade e atualizadas! Recomendo fortemente!!</blockquote>
+          <figcaption><b>Walid Safadi</b>Endocrinologista · Hospital Estadual do Ipiranga · SP</figcaption>
+        </figure>
       </div>
     </section>
     <section class="lp-section" id="planos">
@@ -11974,6 +12002,12 @@ function acessosGuardados(uid){
   var g=lsGet('acessos');
   if(!g||!Array.isArray(g.lista)||String(g.uid||'')!==String(uid||'').toLowerCase())return null;
   if(!(Number(g.at)>0)||Date.now()-Number(g.at)>ACESSOS_GUARDADOS_MS)return null;
+  // 🧨 LISTA VAZIA GUARDADA = NÃO SEI, não "não tem pacote" (08/12/2026). Parar de GRAVAR o vazio não
+  // bastou: o aparelho que já tinha o vazio de antes continuava acreditando nele, com
+  // acessosConhecidos=true, e a conta paga seguia em modo degustação até a cópia vencer (30 dias).
+  // Devolvendo null, a conta fica "pendente" até a RPC responder — que é o lado seguro: enquanto
+  // pendente, nada é decidido contra quem está logado.
+  if(!g.lista.length)return null;
   return g.lista.slice();
 }
 function carregarAcessos(client,tentativa,uid){
@@ -14270,7 +14304,14 @@ function deviceTick(){
   }
   lastDeviceTickAt=Date.now();
   try{client.rpc('endodirect_session_check',{p_device_id:getDeviceId()}).then(function(res){
-    if(res&&res.data===false)onSessionEvicted();
+    if(!(res&&res.data===false))return;
+    // 🧨 `false` TAMBÉM QUER DIZER "a chamada chegou sem sessão" (08/12/2026). A RPC devolve false
+    // quando auth.uid() é nulo — token vencido, ainda não anexado ou em renovação —, e isso não é
+    // "outro aparelho entrou". Tratar como despejo fazia signOut: o aluno era posto para fora e, no
+    // F5 seguinte, caía na tela do site como se nunca tivesse entrado. Só derruba com sessão na mão.
+    try{client.auth.getSession().then(function(s){
+      if(s&&s.data&&s.data.session)onSessionEvicted();
+    },function(){});}catch(e){}
   },function(){});}catch(e){}
 }
 // Checagem disparada por atividade (navegação/foco), no máximo 1× a cada 4s.
@@ -30444,8 +30485,13 @@ function refLabels(){
   return admRefMode==='res'
   ?{h1:'Resumos',one:'resumo',many:'resumos',nova:'Novo resumo',subhint:'Capítulos de estudo publicados na aba Resumos do aluno (assinantes; na degustação, 1 por área).'}
   :{h1:'Diretrizes',one:'diretriz',many:'diretrizes',nova:'Nova diretriz',subhint:'Resumos exibidos na aba Diretrizes. Para os alunos a aba mostra “Em breve” até a curadoria liberar.'};}
-// Re-render do painel de diretrizes/resumos respeitando o modo atual.
-function rerenderRef(){renderAdmSec(admRefMode==='res'?'resumos':'ref');}
+// Re-render da ferramenta Áreas.
+// 🧨 ATÉ 08/12/2026 ISTO DIZIA renderAdmSec(admRefMode==='res'?'resumos':'ref'), e com o apelido novo
+// ('resumos' passou a escolher a aba Capítulos) a aba ARTIGOS nunca ficava de pé: o clique punha o
+// recorte em artigo, o re-render entrava como 'resumos' e o apelido devolvia a Capítulos. O professor
+// viu exatamente isso: "não estou conseguindo clicar no botão dos artigos". A seção é 'areas', e a
+// aba é quem manda no recorte.
+function rerenderRef(){renderAdmSec('areas');}
 // Bolhas do chat do assistente de IA no editor de diretrizes.
 function refChatMsgsHTML(){
   if(!admRefChat.length)return '<div style="font-size:.74rem;color:var(--t3);line-height:1.5">Converse com a IA para desenvolver os textos. Ex.: “resuma os fármacos em 4 bullets”, “gere 3 flashcards sobre contraindicações”, “reescreva o resumo mais didático”. Copie a resposta para o campo desejado.</div>';
@@ -31052,7 +31098,9 @@ function admRefSecHTML(){
       +'</div><div class="adm-ph-acts">'+capCab.acoes+addBtn.replace('class="btn btn-primary" id="btn-adm-ref-new" style="padding:.55rem 1.1rem">+ ','class="btn btn-primary btn-sm adm-btn-ic" id="btn-adm-ref-new">'+admIco('plus'))+'</div></div>'
       +'<div class="adm-pc">'+body+'</div>';
   }
-  return '<div class="adm-ph adm-ph2"><div><div class="adm-crumb">Conteúdo</div><h1>'+L.h1+'</h1></div><div class="adm-ph-acts">'+addBtn+'</div></div>'
+  // O título da ferramenta é "Áreas" (08/12/2026); L.h1 ainda diz Diretrizes/Resumos e só vale para
+  // os rótulos de dentro ("Nova diretriz", "Novo artigo"…).
+  return '<div class="adm-ph adm-ph2"><div><div class="adm-crumb">Conteúdo</div><h1>Áreas</h1></div><div class="adm-ph-acts">'+addBtn+'</div></div>'
     +'<div class="adm-pc">'+body+'</div>';
 }
 // Coluna ao lado do capítulo (29/11/2026): sumário (títulos ## e ### do texto), ficha e os vizinhos da subespecialidade.
@@ -37428,9 +37476,10 @@ function muralGradeHTML(admin){
   var soNews=e.t==='Breaking News';
   // COMUNICADOS NUMA FAIXA PRÓPRIA (professor, 30/11/2026, escolhida entre as opções: "Faixa própria acima dos artigos
   // — os comunicados saem da grade dos artigos e ficam numa faixa estreita, com os 3 mais recentes lado a lado e um link
-  // para ver todos. A grade fica só com artigos"). Só no painel do aluno. Com Tipo = Comunicado eles voltam à grade,
-  // como antes, e a faixa some. O painel do professor segue com tudo na grade.
-  var comFaixa=!admin&&e.t!=='Comunicado';
+  // para ver todos. A grade fica só com artigos"). Com Tipo = Comunicado eles voltam à grade, como antes, e a faixa some.
+  // 08/12/2026: vale TAMBÉM no painel do professor. Ele viu o comunicado da Lilly no destaque do topo e de novo como
+  // card na grade ("esse comunicado da Lilly não era para aparecer como card") — era a exceção de 30/11, que caiu.
+  var comFaixa=e.t!=='Comunicado';
   var avisos=muralSortList(lista,e.s).filter(function(a){
     var tp=muralTipoNome(a);
     return (soNews||tp!=='Breaking News')&&(!comFaixa||tp!=='Comunicado')&&(admin||e.t||a!==destaque)&&(!e.f||muralSubspecialty(a)===e.f)&&(!e.t||tp===e.t)&&(!e.p||muralPeriodicoKey(a)===e.p)&&(!q||muralCasaBusca(a,q));

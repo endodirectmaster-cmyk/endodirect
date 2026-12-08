@@ -112,6 +112,13 @@ ok('entrar numa área começa pelas Diretrizes, como no aluno',
 ok('voltar para a grade também volta para a aba Diretrizes',
   /rBack\.addEventListener\('click',function\(\)\{admRefSub='';admRefTema='';admAbaSet\('diretriz'\);/.test(bind));
 ok('o gancho da seção é o de areas', /if\(sec==='areas'\)\{/.test(bind));
+// 🧨 08/12/2026, de tarde: a aba ARTIGOS não abria. rerenderRef() ainda re-renderizava como
+// 'resumos', e o apelido novo devolvia o recorte para Capítulos a cada clique. O re-render da
+// ferramenta tem de entrar pela seção 'areas', senão o apelido desfaz a aba que o professor escolheu.
+ok('🧨 rerenderRef entra por "areas" (o apelido não pode desfazer a aba escolhida)',
+  /function rerenderRef\(\)\{renderAdmSec\('areas'\);\}/.test(html));
+ok('o título da ferramenta no painel é Áreas, não Diretrizes nem Resumos',
+  /<div class="adm-crumb">Conteúdo<\/div><h1>Áreas<\/h1>/.test(html));
 
 // ── 8. O caminho do nível 3 ───────────────────────────────────────────────────────────────────
 ok('🧨 caminho "Áreas › <área> › <aba>", igual ao do aluno',
