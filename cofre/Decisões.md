@@ -8,6 +8,20 @@ atualizado: 2026-12-08
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **✍️ "LIGA" ENTROU NA LISTA DE JARGÃO DE IA (2026-12-08).** Professor, vendo o card
+  "A resistência à insulina **liga** autismo e puberdade precoce central?": *"Esse termo liga também
+  ficou ruim, expressão de IA."* O card virou **"A resistência à insulina explica a puberdade precoce
+  no autismo?"** — o verbo que o estudo autoriza, e que combina com a conclusão (nenhum estudo mostrou
+  que a resistência à insulina explique).
+  - **Onde ficou barrado:** `RE_VETADAS_CARD` em `lib/mural-artigo.js`, só as formas conjugadas
+    (`liga`, `ligam`, `ligaria`). 🧨 O infinitivo **`ligar` fica de fora de propósito** ("ligar a bomba
+    de insulina" é frase clínica legítima) e o substantivo também (`(?<!\ba\s)(?<!\bas\s)`, para não
+    pegar "a liga acadêmica"). Teste em `scripts/test-mural-artigo.js`.
+  - **No prompt (SISTEMA):** linha nova dizendo para escrever o verbo que o estudo autoriza — explica,
+    antecede, acompanha — ou a própria pergunta.
+  - **Varredura:** dos 6 cards com essa construção no título, 5 já estavam em `radar_hidden`
+    (pré-clínicos e revisões de mecanismo, fora do Mural desde o critério de 07/12). Só o do autismo
+    estava à vista. Backup `bkp_mural_card_20261208_liga`, md5 do resto do card e da página conferidos.
 - **🧨 "A PLATAFORMA ESTÁ ERRADA" ERA UM PERFIL DO CHROME (2026-12-08). CORRIGE O ITEM ABAIXO.**
   A conta de vitrine aparecia em degustação, o F5 pedia o cadastro de novo e saía "Sem conexão com o
   servidor". Eu culpei a renovação do token e publiquei a v602 atrás disso. **Estava errado.** O que os
