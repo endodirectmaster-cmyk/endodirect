@@ -8,6 +8,13 @@ atualizado: 2026-12-07
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **ALUNA ESTRANGEIRA: PAGAMENTO POR TRANSFERÊNCIA, SÓ EM PESSOA JURÍDICA (2026-12-08).** Professor:
+  *"Não vamos usar nada nessa transação do Endodirect na pessoa física, apenas pessoa jurídica."* O cartão dela
+  foi recusado uma terceira vez e o Revolut não envia reais a destinatário empresa, o que travou a transferência.
+  Resposta enviada com o caminho do **Wise em reais** (aceita empresa no Brasil) e, em alternativa, o Revolut em
+  dólares pelo banco intermediário, com o aviso de que a diferença de câmbio não será cobrada. Reserva da vaga
+  estendida até **15/12 23h59 BRT** (`endodirect_fundador_reservas`, com backup do registro anterior). Detalhe
+  técnico em [[Pagamentos pagar.me]]. Dado bancário e dado do aluno **não entram no repositório**.
 - **🧨 TEXTO DO CARD VOLTOU A SER JUSTIFICADO (2026-12-07, noite, v595).** Professor: *"ficou melhor,
   lembrar de deixar o texto no modo justificado."* Terceira posição do MESMO DIA sobre o mesmo CSS: de manhã
   ele pediu justificado; à tarde, vendo os prints da coluna estreita do painel, pediu alinhado à esquerda

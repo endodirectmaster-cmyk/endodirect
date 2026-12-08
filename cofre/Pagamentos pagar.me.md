@@ -57,6 +57,25 @@ vale fora do prazo, das vagas e do desligamento). `/api/checkout/config` com `Au
 `founderReservado` (só do e-mail da sessão); sem sessão a resposta não muda. Para reservar outra vaga: inserir a linha
 pelo conector (e-mail em minúsculas).
 
+### 🧨 TRANSFERÊNCIA INTERNACIONAL: REVOLUT NÃO ENVIA REAIS PARA DESTINATÁRIO EMPRESA (2026-12-08)
+
+Com o cartão estrangeiro recusado três vezes (filtro do pagar.me nas duas primeiras, emissor do cartão na
+terceira), a saída foi a transferência internacional. Aí apareceu a armadilha seguinte:
+
+- **O Revolut, na transferência em reais para o Brasil, só aceita destinatário pessoa física, com CPF.** A aluna
+  via a opção "empresa" bloqueada e uma lista de campos que não conseguia preencher (CPF, primeiro e segundo
+  nome, apelidos): são campos de pessoa física. Em conta de empresa (CNPJ), o Revolut só deixa seguir em
+  dólares, por banco intermediário nos Estados Unidos.
+- **O Wise aceita destinatário empresa no Brasil**, em reais, com CNPJ, código do banco, agência e conta. O
+  limite para empresa fica muito acima do preço de um plano. É o caminho a oferecer primeiro.
+- **Em dólares, quem converte é o banco no Brasil**, com a tarifa dele: chega menos que o valor cheio, e sem
+  previsão do quanto. Combinar de antemão que a diferença de câmbio não será cobrada evita uma segunda volta.
+- **ABA não é número de conta**: é o código de encaminhamento do banco intermediário nos Estados Unidos. Erro
+  comum de quem preenche o formulário do banco pela primeira vez.
+- Decisão do professor (08/12/2026): **nada desta transação em pessoa física; só pessoa jurídica.**
+- Dados bancários da empresa (CNPJ, agência, conta, IBAN) **não entram no repositório nem no cofre** — o
+  repositório é público. Ficam só no e-mail ao aluno.
+
 ⚠️ **Riscos abertos:** (1) cartão emitido fora do Brasil pode ser recusado se a conta do pagar.me não aceitar venda
 internacional ou pelo antifraude; o motivo da recusa aparece na tela como nas outras recusas; (2) o pagar.me pode exigir
 outro formato de `state`/`zip_code` para outros países (sem documentação); (3) país sem código postal: a tela pede "0000".
