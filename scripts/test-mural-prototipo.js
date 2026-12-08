@@ -289,9 +289,11 @@ ok('sem data de publicação, a hora do radar serve de reserva', dp({ at: 1 }) =
 // 07/12/2026: justificado, mas SEM hifenização — o que o professor recusou em 06/12 foi a palavra
 // partida ("de-gradação"), não a justificação. A última linha fica à esquerda.
 // 🧨 07/12/2026, à tarde: o CARD voltou a ser alinhado à esquerda ("em coluna estreita o justificado abre
-// buracos entre palavras"). A PÁGINA do artigo continua justificada — lá a linha é larga.
-ok('🧨 texto do CARD alinhado à esquerda (professor, 07/12/2026, revendo os prints)',
-  /\.mv3-card :is\(\.mv3-conc,\.mv-leg,\.mv-nao,\.mv-for-n,\.mv-tb-n,\.mv3-p,\.mv3-cab p,\.mv-het p\),\n\.mv3-card :is\(\.mv-esc-l>span,\.mv-lev li,\.mv3-top li,\.mv3-li li,\.mv3-np span,\.mv-mini span\)\n\{text-align:left;text-align-last:left;-webkit-hyphens:none;hyphens:none\}/.test(html));
+// buracos entre palavras"). À NOITE ele pediu o justificado de volta, vendo o card no celular, onde a linha
+// é larga ("ficou melhor, lembrar de deixar o texto no modo justificado"). A hifenização segue recusada
+// (06/12), então a última linha fica à esquerda e o buraco entre palavras é o preço aceito.
+ok('🧨 texto do CARD justificado, sem hifenização, última linha à esquerda (professor, 07/12/2026, à noite)',
+  /\.mv3-card :is\(\.mv3-conc,\.mv-leg,\.mv-nao,\.mv-for-n,\.mv-tb-n,\.mv3-p,\.mv3-cab p,\.mv-het p\),\n\.mv3-card :is\(\.mv-esc-l>span,\.mv-lev li,\.mv3-top li,\.mv3-li li,\.mv3-np span,\.mv-mini span\)\n\{text-align:justify;text-align-last:left;-webkit-hyphens:none;hyphens:none\}/.test(html));
 ok('🧨 texto da página justificado e sem hifenização, última linha à esquerda',
   /\.mv-pag :is\(p,li,dd,summary\)\{text-align:justify!important;text-align-last:left!important;-webkit-hyphens:none!important;hyphens:none!important\}/.test(html));
 ok('coluna da direita fixa ao rolar', /\.mv-lado\{[^}]*position:sticky/.test(html));
