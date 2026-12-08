@@ -2742,6 +2742,15 @@ try {
   const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
   fail('regressão do menu lateral novo (index.html) falhou:\n' + out);
 }
+// DEPOIMENTOS DOS ALUNOS NA PÁGINA INICIAL (08/12/2026). Só entra o que o próprio aluno autorizou
+// a publicar, com o nome que ele escreveu.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-depoimentos-home.js')], { stdio: 'pipe' });
+  ok('Depoimentos na página inicial: autorização na janela, seção entre Quem ensina e Planos, cada cartão assinado');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão dos depoimentos da página inicial (index.html) falhou:\n' + out);
+}
 // ÁREAS NO PAINEL DO PROFESSOR (08/12/2026). Professor: "as diretrizes e os resumos numa ferramenta
 // só… que fique exatamente igual, tanto no painel do professor como no painel do aluno".
 try {

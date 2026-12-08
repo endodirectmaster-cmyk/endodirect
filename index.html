@@ -5300,6 +5300,16 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
 .lp-prof ul{list-style:none;padding:0;margin:0;text-align:left;display:flex;flex-direction:column;gap:.4rem}
 .lp-prof li{font-size:.78rem;color:#9aa3b2;line-height:1.4;display:flex;gap:.45rem}
 .lp-prof li::before{content:"•";color:#6f9bff;flex-shrink:0}
+/* DEPOIMENTOS DOS ALUNOS (08/12/2026). Só entra aqui o depoimento com a autorização marcada
+   pelo próprio aluno na janela "Seu depoimento" (campo "Autorizo o Endodirect a publicar este
+   depoimento, com o nome acima, na página inicial do site"), e com o nome como ele o escreveu. */
+.lp-depo{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1rem;max-width:960px;margin:0 auto}
+.lp-depo figure{margin:0;background:#14203a;border:1px solid #223052;border-radius:16px;padding:1.3rem 1.35rem;display:flex;flex-direction:column;gap:.9rem}
+.lp-depo blockquote{margin:0;padding:0;border:0;color:#e6e9ef;font-size:.92rem;line-height:1.65;text-align:justify;text-align-last:left;-webkit-hyphens:none;hyphens:none}
+.lp-depo blockquote::before{content:"\201C";display:block;font-size:2.2rem;line-height:.6;color:#6f9bff;margin-bottom:.35rem}
+.lp-depo figcaption{margin-top:auto;font-size:.78rem;line-height:1.45;color:#9aa3b2;border-top:1px solid #223052;padding-top:.8rem}
+.lp-depo figcaption b{display:block;color:#fff;font-size:.86rem;font-weight:700;margin-bottom:.15rem}
+@media(max-width:600px){.lp-depo figure{padding:1.1rem}.lp-depo blockquote{font-size:.88rem}}
 .lp-faq{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:.6rem}
 .lp-faq details{background:#14203a;border:1px solid #223052;border-radius:12px}
 .lp-faq summary{cursor:pointer;padding:.9rem 1.05rem;font-weight:600;color:#e6e9ef;font-size:.9rem;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:.8rem}
@@ -5641,6 +5651,24 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
           <li>Mestrado em Ciências pela UNIFESP</li>
           <li>Certificado de Área de Atuação em Endocrinologia Pediátrica (SBEM)</li>
         </ul></div>
+      </div>
+    </section>
+    <!-- DEPOIMENTOS (08/12/2026). O aluno escreve na janela "Seu depoimento" (Dashboard) e marca
+         a autorização; o depoimento chega no Suporte do painel e o professor decide se entra aqui.
+         ⚠️ Nada entra sem essa autorização, e o nome e a instituição são os que o próprio aluno
+         escreveu. Para acrescentar outro, basta copiar um <figure> e trocar o texto. -->
+    <section class="lp-section" id="depoimentos">
+      <h2 class="lp-sec-title">O que dizem os alunos</h2>
+      <p class="lp-sec-sub">Depoimentos de endocrinologistas que usam a plataforma no dia a dia, publicados com a autorização de cada um.</p>
+      <div class="lp-depo">
+        <figure>
+          <blockquote>A plataforma do Endodirect me surpreendeu bastante! O conteúdo é bem fundamentado, os temas são abordados com clareza e têm aplicação no dia a dia do consultório, além de o aplicativo ser bem estruturado e conter várias ferramentas. Com a rotina corrida, ajuda bastante ter uma fonte de atualização e revisão rápida em que confio. Recomendo!</blockquote>
+          <figcaption><b>Iara Patrícia</b>Endocrinologista · UNIFESP · PI</figcaption>
+        </figure>
+        <figure>
+          <blockquote>A plataforma é excelente, fácil de manusear! Tem resumos, mapas mentais e questões de qualidade e atualizadas! Recomendo fortemente!!</blockquote>
+          <figcaption><b>Walid Safadi</b>Endocrinologista · Hospital Estadual do Ipiranga · SP</figcaption>
+        </figure>
       </div>
     </section>
     <section class="lp-section" id="planos">
