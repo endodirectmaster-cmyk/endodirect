@@ -122,7 +122,10 @@ const V = (t, deg) => Object.assign({ titulo: t, src: MP4(t.replace(/\W+/g, '-')
 // ---- 5. a tela do aluno ----------------------------------------------------------------------
 {
   const view = extrai('diretrizesViewHTML');
-  ok('grade: a área com vídeo liberado avisa', view.indexOf("var _vl=(_degFmt&&dirVideoAmostraDaSub(s.sub))?'<div class=\"dsb-vid\">🎬 1 videoaula liberada</div>':'';") > 0);
+  // 08/12/2026: a grade virou a de ÁREAS e o aviso passou a olhar `_degU`, não `_degFmt`: com a aba
+  // Diretrizes aberta por padrão, refPrivadoMode é falso e `_degFmt` seria sempre falso na grade,
+  // escondendo da degustação o aviso da videoaula liberada.
+  ok('grade: a área com vídeo liberado avisa', view.indexOf("var _vl=(_degU&&dirVideoAmostraDaSub(sub))?'<div class=\"dsb-vid\">🎬 1 videoaula liberada</div>':'';") > 0);
   ok('temas: o player da videoaula liberada, só nos Capítulos da degustação', view.indexOf('var _vidAm=(_degFmt&&!_isArt)?dirVideoAmostraDaSub(refSubSel):null;') > 0 && view.indexOf("+_blocoVid") > 0 && view.indexOf('dirVideoPlayerHTML(_vidAm.v)') > 0);
   ok('capítulo: a degustação não é jogada de volta ao resumo quando escolhe Videoaulas', view.indexOf("if(_degFmt&&refFormat!=='video')refFormat='resumo';") > 0 && view.indexOf('refVideoSoLiberado=_vidSo;') > 0);
   ok('capítulo: a aba de vídeo abre só com o liberado; sem ele, cadeado (degustação e Standard)',

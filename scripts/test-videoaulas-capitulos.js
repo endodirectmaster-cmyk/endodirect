@@ -93,10 +93,13 @@ ok('a volta devolve a lista', /vvolta\.addEventListener\('click',function\(\)\{r
   const i = bind.indexOf("querySelectorAll('[" + a + "]')");
   ok('trocar de ' + a.replace('data-dir-', '') + ' fecha o vídeo aberto', i > 0 && bind.slice(i, i + 260).indexOf("refVideoAberto='';") > 0);
 });
+// 08/12/2026: voltar para a grade repõe a aba Diretrizes com refAbaSet('diretriz'), que já zera
+// refTipoSel; entrar na ferramenta Áreas (renderResu) começa pela grade, na mesma aba.
 ok('voltar à grade ou aos temas fecha o vídeo aberto',
-  /back\.addEventListener\('click',function\(\)\{refSubSel='';refTemaSel='';refTipoSel='capitulo';refVideoAberto='';/.test(bind)
+  /back\.addEventListener\('click',function\(\)\{refSubSel='';refTemaSel='';refAbaSet\('diretriz'\);refVideoAberto='';/.test(bind)
   && /tback\.addEventListener\('click',function\(\)\{refTemaSel='';refVideoAberto='';/.test(bind));
-ok('entrar em Resumos/Diretrizes começa pela lista', (SRC.match(/refTipoSel='capitulo';refFlashOpen=\{\};refVideoAberto='';/g) || []).length >= 2);
+ok('entrar em Áreas começa pela grade, na aba Diretrizes',
+  /function renderResu\(\)\{[^]{0,200}refAbaSet\('diretriz'\);\s*refSubSel='';refTemaSel='';refFlashOpen=\{\};refVideoAberto='';/.test(SRC));
 ok('CSS: lista e volta descontam o topo fixo ao rolar', /\.dir-vid-lista\{[^}]*scroll-margin-top:90px/.test(SRC) && /\.dir-vid-volta\{[^}]*scroll-margin-top:90px/.test(SRC));
 
 // ---- 2. o toque e o tópico aceso ------------------------------------------------------------

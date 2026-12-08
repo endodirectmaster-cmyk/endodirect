@@ -19,7 +19,8 @@ ok(/dirLeituraHTML\(dirMinLeitura\(list\.map/.test(adm), 'professor: tempo de le
 ok(/linha\('Leitura'/.test(corpo('admRefRailHTML')), 'professor: tempo de leitura também na ficha "Sobre o capítulo"');
 // Aluno: mesmo formato (caminho clicável, número, abas com ícone) e tempo de leitura.
 const al = corpo('diretrizesViewHTML');
-ok(/<div class="dir-cab"><nav class="adm-crumb dir-crumb"/.test(al) && /data-dir-back>'\+\(refPrivadoMode\?'Resumos':'Diretrizes'\)/.test(al) && /data-dir-temaback>'\+esc\(refSubSel\)/.test(al), 'aluno: caminho Resumos › área › capítulo, clicável');
+// 08/12/2026: o caminho virou Áreas › área › aba (o nome do item já é o título logo abaixo).
+ok(/<div class="dir-cab"><nav class="adm-crumb dir-crumb"/.test(al) && /data-dir-back>Áreas<\/button>/.test(al) && /data-dir-temaback>'\+esc\(rotuloSubesp\(refSubSel\)\)/.test(al) && /esc\(areaAbaNome\(refAba\)\)/.test(al), 'aluno: caminho Áreas › área › aba, clicável');
 ok(/class="adm-seg dir-abas" role="tablist"/.test(al) && /admIco\(f\[2\]\)\+f\[1\]/.test(al), 'aluno: abas no formato do painel do professor, com ícone');
 ok(!/📄 Resumo|🃏 Flashcards|🧠 Mapas mentais','|🎬 Videoaulas'\]/.test(al), 'aluno: abas sem emoji');
 ok(/dirLeituraHTML\(dirMinLeitura\(list\.map/.test(al), 'aluno: tempo de leitura em capítulo e diretriz');

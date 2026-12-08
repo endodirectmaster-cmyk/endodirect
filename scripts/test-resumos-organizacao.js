@@ -53,7 +53,7 @@ const ctx = {
 vm.createContext(ctx);
 vm.runInContext([linha(/var RESU_LIDO=\d+;/), 'var resuInfoCache={};', linha(/var RESU_ICO_RELOGIO='[^\n]*';/), linha(/var RESU_ICO_VIDEO='[^\n]*';/),
   corpo('resuLidosMapa'), corpo('resuLidoChave'), corpo('resuLidoPct'), corpo('resuLidoMarca'), corpo('resuLidosMescla'), corpo('resuCapInfo'),
-  corpo('resuMetaHTML'), corpo('resuResumoHTML'), corpo('resuCapCardHTML'), corpo('resuProgressoHTML'), corpo('resuSubProgressoHTML'), corpo('dirTemaList')].join('\n'), ctx);
+  (html.match(/\nvar TIT_PROPRIOS=[\s\S]*?\.split\(\/\\s\+\/\);/)||[''])[0], corpo('tituloSentenca'), corpo('resuMetaHTML'), corpo('resuResumoHTML'), corpo('resuCapCardHTML'), corpo('resuProgressoHTML'), corpo('resuSubProgressoHTML'), corpo('dirTemaList')].join('\n'), ctx);
 const run = (c) => vm.runInContext(c, ctx);
 ok('"Lido" a partir de 90%', run('RESU_LIDO') === 90);
 // Progresso
@@ -112,10 +112,16 @@ ok('🧨 a rolagem do capítulo marca o % (só capítulos) e vai para o aparelho
 ok('capítulo curto (cabe na tela) também conta', /setTimeout\(function\(\)\{try\{leituraNoScroll\(\);\}catch\(e\)\{\}\},700\);/.test(corpo('resuPosRender')));
 const v = corpo('diretrizesViewHTML');
 ok('🧨 aluno: cartões novos só nos CAPÍTULOS dos Resumos (artigos e Diretrizes como antes)', /var _resuCaps=refPrivadoMode&&!_isArt;/.test(v) && /if\(_resuCaps\)return resuCapCardHTML\(t,ti\+1,_infos\[ti\],lk,!_deg1\);/.test(v));
-ok('🧨 degustação não vê a faixa de progresso nem o progresso das áreas', /\(_resuCaps\?resuResumoHTML\(_infos\)\+\(_deg1\?'':resuProgressoHTML\(temas\)\):''\)/.test(v) && /\(\(refPrivadoMode&&!_deg1\)\?resuSubProgressoHTML\(s\.sub\):''\)/.test(v));
-ok('4 colunas nos Resumos e, desde 30/11/2026, também nas Diretrizes do aluno (resu-grade); no professor, só nos Resumos', /'<div class="dir-sub-grid resu-grade">'/.test(v)
+// 08/12/2026: a grade virou a de ÁREAS e o professor pediu o cartão só com o nome da área ("sem
+// contagem de diretrizes, capítulos ou artigos"), então a barra de progresso saiu de lá. O
+// progresso continua na lista de capítulos, onde a degustação segue sem ver a faixa.
+ok('🧨 degustação não vê a faixa de progresso dos capítulos', /\(_resuCaps\?resuResumoHTML\(_infos\)\+\(_deg1\?'':resuProgressoHTML\(temas\)\):''\)/.test(v));
+ok('🧨 o cartão da área não traz contagem nem barra de progresso', !/resuSubProgressoHTML\(/.test(v));
+ok('4 colunas na grade de Áreas e nas três abas (resu-grade); no professor, só nos Resumos', /'<div class="dir-sub-grid resu-grade areas-grade">'/.test(v) && /'<div class="dir-sub-grid resu-grade">'/.test(v)
   && (html.match(/\(admRefMode==='res'\?' resu-grade':''\)/g) || []).length === 2 && /\.dir-sub-grid\.resu-grade\{grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/.test(html));
-ok('topo da grade de subespecialidades: subespecialidades, capítulos e artigos', /'<div class="resu-resumo"><span><b>'\+subs\.length\+'<\/b> '/.test(v));
+// 08/12/2026: a linha "N subespecialidades · N capítulos · N artigos" saiu da grade de Áreas, a
+// pedido do professor; a contagem agora vive nas abas de dentro da área.
+ok('a grade de Áreas não traz a linha de contagem', !/class="resu-resumo"/.test(v) && /<i>'\+_nAba\[x\[0\]\]\+'<\/i>/.test(v));
 ok('professor: capítulos numerados com minutos e videoaulas, alça de arrastar e rascunho mantidos',
   /'<span class="resu-num dtc-num">'\+\(\(ti\+1\)<10\?'0':''\)\+\(ti\+1\)\+'<\/span>/.test(html) && /resuCapInfo\(admRefSub,t\.tema,dirModeMatch\)/.test(html) && /data-ref-tema-drag=/.test(html) && /🚧 rascunho/.test(html));
 ok('no celular, o cartão vira linha (número, título, estado)', /@media\(max-width:560px\)\{\s*\.resu-cap\{grid-template-columns:2\.3rem minmax\(0,1fr\) auto;grid-template-areas:"num tit st" "num meta st" "bar bar bar"/.test(html));

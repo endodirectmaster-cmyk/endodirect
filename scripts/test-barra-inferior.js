@@ -26,7 +26,8 @@ ok(iNav > 0, 'existe <nav id="tabbar">');
 const nav = html.slice(iNav, html.indexOf('</nav>', iNav));
 const tabs = [...nav.matchAll(/data-tab="([a-z]+)"/g)].map((m) => m[1]).join(',');
 ok(tabs === 'dash,cursos,resu,quest,mais', '🧨 botões da barra na ordem aprovada (Início, Cursos, Resumos, Questões, Mais): ' + tabs);
-['Início', 'Cursos', 'Resumos', 'Questões', 'Mais'].forEach((t) => ok(nav.includes('<span>' + t + '</span>'), 'rótulo ' + t));
+// 08/12/2026: "Resumos" virou "Áreas" — Diretrizes e Resumos numa ferramenta só.
+['Início', 'Cursos', 'Áreas', 'Questões', 'Mais'].forEach((t) => ok(nav.includes('<span>' + t + '</span>'), 'rótulo ' + t));
 
 // CSS: escondida fora do celular; no celular só com body.tabbar-on e sem teclado/vídeo.
 ok(/\n\.tabbar\{display:none\}/.test(html), 'fora do celular a barra não aparece');

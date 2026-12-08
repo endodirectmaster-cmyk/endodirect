@@ -23,7 +23,9 @@ function corpo(nome) {
 // Grades no formato dos Resumos
 const dv = corpo('diretrizesViewHTML');
 ok(/'<div class="dir-sub-grid resu-grade">'/.test(dv) && /'<button class="dir-sub-btn resu-subbtn" data-dir-sub="/.test(dv), '🧨 Diretrizes do aluno na grade dos Resumos (4 colunas, ícone em quadrado)');
-ok(/if\(!refPrivadoMode\)\{\s*var _td=0;/.test(dv) && /\(_td===1\?'diretriz':'diretrizes'\)/.test(dv), 'Diretrizes: "N subespecialidades · N diretrizes" no topo');
+// 08/12/2026: a linha de contagem saiu da grade, a pedido do professor ("só com o nome de cada
+// área, sem contagens"); o número de itens passou a ficar na aba, dentro da área.
+ok(/<i>'\+_nAba\[x\[0\]\]\+'<\/i>/.test(dv) && !/class="resu-resumo"/.test(dv), 'Áreas: a contagem vive nas abas, não na grade');
 const fc = corpo('renderFC');
 ok(/<div class="resu-resumo">/.test(fc) && /'<div class="dir-sub-grid resu-grade">'\+_fl\.map/.test(fc) && /class="dir-sub-btn resu-subbtn" data-fcsub=/.test(fc), '🧨 Flashcards: resumo no topo e grade nova');
 ok(/<div class="fc-sub-tit">/.test(fc) && !/border-left:5px solid/.test(fc), 'Flashcards: título da subespecialidade aberta e cartão sem a faixa grossa à esquerda');

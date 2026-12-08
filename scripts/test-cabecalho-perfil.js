@@ -118,6 +118,9 @@ w.eval(`
   function isDegustacao(){return !!(currentUser&&currentUser.role==='aluno'&&!userAcessos.length);}
   function acessosPendentes(){return PENDENTE;}
   function canSeePanel(id){return PODE[id]!==false;}
+  // 08/12/2026: as abas Capítulos e Artigos da ferramenta Áreas têm portão próprio (o painel é
+  // aberto). Aqui ele acompanha o mesmo PODE do painel 'resu', que o teste já manipula.
+  function podeVerCapitulos(){return PODE.resu!==false;}
   function currentPlanKey(){if(userAcessos.indexOf('plano:gold')>=0)return 'gold';if(userAcessos.indexOf('plano:standard')>=0)return 'standard';return '';}
   function muralDisplayType(a){return a.tipo||'';} function muralCardSituacao(a){return a.semCard?'falta':'ok';}
   function muralAbrir(k){LOG.push('artigo:'+k);} function avisoAbrir(a){LOG.push('aviso:'+a.tipo+':'+a.titulo);}

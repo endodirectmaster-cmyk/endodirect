@@ -28,7 +28,8 @@ const grupos = [...aluno.matchAll(/<div class="sb-grp" data-grp="([a-z]+)">/g)].
 ok(grupos === 'estudar,praticar,clinica,meu', '🧨 quatro grupos na ordem aprovada (Estudar, Praticar, Clínica, Meu estudo): ' + grupos);
 const ordem = [...aluno.matchAll(/data-p="([a-z]+)"/g)].map((m) => m[1]);
 ok(ordem[0] === 'dash' && ordem[1] === 'mural', '🧨 Dashboard primeiro e Mural de artigos logo abaixo (pedido antigo do professor): ' + ordem.slice(0, 2));
-['quest', 'qotd', 'simfull', 'flash', 'sr', 'mmap', 'calc', 'sim', 'rx', 'presc', 'art', 'plano', 'crono', 'erros', 'favs', 'notas', 'resu', 'ref', 'cursos', 'podcast', 'aovivo', 'parceria', 'congressos']
+// 08/12/2026: o item 'ref' (Diretrizes) saiu do menu — virou aba dentro de 'resu' ("Áreas").
+['quest', 'qotd', 'simfull', 'flash', 'sr', 'mmap', 'calc', 'sim', 'rx', 'presc', 'art', 'plano', 'crono', 'erros', 'favs', 'notas', 'resu', 'cursos', 'podcast', 'aovivo', 'parceria', 'congressos']
   .forEach((p) => ok(ordem.indexOf(p) >= 0, 'o item ' + p + ' continua no menu'));
 // OSCE e Prescrição simulada em "Praticar", logo depois do Simulado (professor, 30/11/2026: "Coloque OSCE e
 // Prescrição simulada, em \"Praticar\"").
@@ -36,7 +37,7 @@ const grpItens = (g) => { const i0 = aluno.indexOf('<div class="sb-grp" data-grp
 ok(grpItens('praticar') === 'quest,qotd,simfull,sim,rx,flash,sr,mmap', '🧨 Praticar: Banco, Questão do Dia, Simulado, OSCE, Prescrição simulada, Flashcards, Revisão, Mapas mentais: ' + grpItens('praticar'));
 ok(grpItens('clinica') === 'calc,presc,art', 'Clínica fica com Calculadoras, Consultório e Resumidor: ' + grpItens('clinica'));
 const itens = [...sb.matchAll(/<button class="sb-item[^"]*"[^>]*>([\s\S]*?)<\/button>/g)].filter((m) => !/data-p="adm"/.test(m[0]));
-ok(itens.length === 29, 'achei os itens do menu (' + itens.length + ')');
+ok(itens.length === 28, 'achei os itens do menu (' + itens.length + ')');
 const semIcone = itens.filter((m) => !/^<svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true">/.test(m[1])).map((m) => m[0].slice(0, 60));
 ok(!semIcone.length, '🧨 todo item tem ícone de traço (sem emoji): ' + semIcone.join(' | '));
 const emoji = itens.filter((m) => /[\u{1F300}-\u{1FAFF}☀-➿]/u.test(m[1].replace(/<svg[\s\S]*?<\/svg>/g, '')));
@@ -78,7 +79,7 @@ gPrat.querySelector('.sb-sec').dispatchEvent(new w.MouseEvent('click', { bubbles
 ok(gPrat.classList.contains('fechado') && JSON.parse(w.eval('LS.sb_grupos_fechados')).sort().join() === 'clinica,praticar', '🧨 tocar no título recolhe o grupo e guarda');
 w.eval('sbAbrirGrupoDoAtivo("calc")');
 ok(!gClin.classList.contains('fechado'), 'item aberto por outro caminho abre o grupo dele');
-ok(doc.querySelector('[data-p="resu"]').title === 'Resumos', 'o nome do item vira dica para o modo recolhido');
+ok(doc.querySelector('[data-p="resu"]').title === 'Áreas', 'o nome do item vira dica para o modo recolhido');
 doc.getElementById('sb-recolher').dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
 ok(body.classList.contains('sb-recolhido') && w.eval('LS.sb_recolhido') === '1' && doc.getElementById('sb-recolher').title === 'Abrir menu', '🧨 recolher vira faixa de ícones e guarda');
 gPrat.querySelector('.sb-sec').dispatchEvent(new w.MouseEvent('click', { bubbles: true }));

@@ -1,6 +1,6 @@
 ---
 tags: [cofre, decisoes]
-atualizado: 2026-12-07
+atualizado: 2026-12-08
 ---
 
 # Decisões
@@ -8,6 +8,29 @@ atualizado: 2026-12-07
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🧨 DIRETRIZES E RESUMOS VIRARAM UMA FERRAMENTA SÓ: "ÁREAS" (2026-12-08, v596, PR #1311).**
+  Pacote de 7 itens pedido pelo professor com 4 prévias (Plataforma_1 a Plataforma_4). Nível 1: grade de
+  áreas, só nome e ícone. Nível 2: abas Diretrizes / Capítulos / Artigos dentro da área. Nível 3: a lista.
+  - **O id do painel continua `resu`.** `ref` e `resu` estão referenciados em dezenas de pontos (grifos,
+    analytics, barra do celular, links profundos, painel do professor); renomear quebraria tudo. `ref` virou
+    apelido redirecionado em `goPanel`.
+  - **🧨 Juntar os painéis MOVE A PORTA DA ASSINATURA.** `resu` tinha `PANEL_SCOPE:'plano'`; com um painel só,
+    isso trancaria as Diretrizes, que são públicas. A porta passou para a aba (`podeVerCapitulos()`).
+  - **🧨 As palavras partidas no meio da linha NÃO estavam no banco.** "pre-dominaram", "docu-mento" eram
+    hifenização do navegador. Conferido por heurística de corpus: um token hifenizado só é falso se a forma
+    junta existe como palavra em outro ponto — só 22+7 compostos legítimos bateram. `hyphens:none` resolve e
+    não há texto a limpar.
+  - **Selo sem sigla não vira selo cortado.** Fonte que é citação de autores ("Fliers & Boelen e Langouche,
+    J Clin…") fica só com o ano; `dirSiglaFonte` devolve vazio em vez de truncar.
+  - Em aberto, com o professor: "critérios em tabela / tratamento em passos" é trabalho de conteúdo (nenhum
+    resumo tem tabela hoje) e 19 flashcards de outros temas ainda citam figuras.
+- **ALUNA ESTRANGEIRA: PAGAMENTO POR TRANSFERÊNCIA, SÓ EM PESSOA JURÍDICA (2026-12-08).** Professor:
+  *"Não vamos usar nada nessa transação do Endodirect na pessoa física, apenas pessoa jurídica."* O cartão dela
+  foi recusado uma terceira vez e o Revolut não envia reais a destinatário empresa, o que travou a transferência.
+  Resposta enviada com o caminho do **Wise em reais** (aceita empresa no Brasil) e, em alternativa, o Revolut em
+  dólares pelo banco intermediário, com o aviso de que a diferença de câmbio não será cobrada. Reserva da vaga
+  estendida até **15/12 23h59 BRT** (`endodirect_fundador_reservas`, com backup do registro anterior). Detalhe
+  técnico em [[Pagamentos pagar.me]]. Dado bancário e dado do aluno **não entram no repositório**.
 - **🧨 TEXTO DO CARD VOLTOU A SER JUSTIFICADO (2026-12-07, noite, v595).** Professor: *"ficou melhor,
   lembrar de deixar o texto no modo justificado."* Terceira posição do MESMO DIA sobre o mesmo CSS: de manhã
   ele pediu justificado; à tarde, vendo os prints da coluna estreita do painel, pediu alinhado à esquerda

@@ -64,7 +64,10 @@ ok(/TSH alto com T4 livre normal\./.test(h2) && /data-busca-fc="0"/.test(h2), 'f
 ok(/Nada encontrado/.test(run('buscaResultadosHTML("zzzz yyyy")')), 'sem resultado, diz isso');
 // fiação
 ok(/id="btn-busca"/.test(html) && /getElementById\('btn-busca'\)\.addEventListener\('click',abrirBusca\)/.test(html), 'falta o botão 🔍 no topo ou o clique');
-ok(/renderDiretrizesInto\(root\)/.test(corpo('buscaAbre')) && /goPanel\(ref\.priv\?'resu':'ref'\)/.test(corpo('buscaAbre')), 'abrir o resultado não leva ao capítulo certo');
+// 08/12/2026: o painel é um só ("Áreas"); o resultado abre nele, na aba que o item pede.
+ok(/renderDiretrizesInto\(root\)/.test(corpo('buscaAbre')) && /goPanel\('resu'\)/.test(corpo('buscaAbre'))
+  && /refAbaSet\(ref\.priv\?\(ref\.tipo==='artigo'\?'artigo':'capitulo'\):'diretriz'\);/.test(corpo('buscaAbre')),
+  'abrir o resultado não leva ao capítulo certo');
 ok(/\.busca-topo input\{[^}]*font-size:16px/.test(html), 'o campo de busca precisa de 16 px (senão o iPhone dá zoom)');
 
 if (falhas.length) {

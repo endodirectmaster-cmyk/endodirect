@@ -34,8 +34,9 @@ ok('🧨 nenhuma opção mostra "Endocrinologia Esportiva"', !/>Endocrinologia E
 ok('🧨 o valor guardado segue "Endocrinologia Esportiva" (filtros e dados antigos)', (html.match(/<option value="Endocrinologia Esportiva">Endocrinologia do Esporte<\/option>/g) || []).length >= 4);
 const c = {};
 vm.createContext(c);
-vm.runInContext(corpo('rotuloSubesp'), c);
-ok('rótulo: Esportiva → do Esporte; o resto igual', vm.runInContext("rotuloSubesp('Endocrinologia Esportiva')", c) === 'Endocrinologia do Esporte' && vm.runInContext("rotuloSubesp('Diabetes')", c) === 'Diabetes');
+vm.runInContext((html.match(/\nvar SUBESP_ROTULO=\{[\s\S]*?\n\};/) || [''])[0] + '\n' + corpo('rotuloSubesp'), c);
+// 08/12/2026: lista única de nomes de área, com a inicial minúscula no complemento.
+ok('rótulo: Esportiva → do esporte; o resto igual', vm.runInContext("rotuloSubesp('Endocrinologia Esportiva')", c) === 'Endocrinologia do esporte' && vm.runInContext("rotuloSubesp('Endocrinologia Pediátrica')", c) === 'Endocrinologia pediátrica' && vm.runInContext("rotuloSubesp('Diabetes')", c) === 'Diabetes');
 ok('Podcasts usam o rótulo', /esc\(rotuloSubesp\(a\)\)/.test(corpo('podCardHTML')) && /t:rotuloSubesp\(c\)\+' \('/.test(corpo('renderPodcasts')));
 // 06/12/2026: o Cronograma foi redesenhado em grade (peças de área em vez de uma coluna só), então a
 // verificação deixou de casar a marcação inteira e passa a cobrar as DUAS coisas que importam, cada

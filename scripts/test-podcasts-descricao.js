@@ -62,7 +62,8 @@ ok('o "Importar episódios" do painel usa a mesma regra (mesmo texto sem as queb
 // ── 3. A tela do aluno ───────────────────────────────────────────────────────────────────
 const ctx = {};
 vm.createContext(ctx);
-vm.runInContext(['esc', 'podDescParagrafos', 'podDescHTML'].map(corpo).join('\n'), ctx);
+vm.runInContext((html.match(/\nvar POD_ABERTURA=[^\n]*\n/) || [''])[0]
+  + ['esc', 'podSemAbertura', 'podDescParagrafos', 'podDescHTML'].map(corpo).join('\n'), ctx);
 const antigo107 = 'Neste FD discutimos sobre o uso da metformina no tratamento do diabetes tipo 2, as recomendações das atuais diretrizes de tratamento (SBD, ADA/EASD) e o mais recente estudo - SMARTEST trial. Siga @endodirect e acesse: endodirect.com.brReferencias:Davies MJ, et al. Management of Type 2 Diabetes, 2026: A Consensus Report by ADA/EASD. Diabetes Care. 2026. DOI: 10.2337/dci26-0141.Sociedade Brasileira de Diabetes. Manejo do Diabetes Mellitus Tipo 2. Diretriz SBD 2026.';
 const antigo106 = 'Neste FD vamos discutir sobre um tema frequente na prática clínica hospitalar: quando a glicemia capilar vem falsamente baixa, também conhecido como hipoglicemia artefatual.Acesse: endodirect.com.br e siga @endodirectReferencias:Cryer et al., J Clin Endocrinol Metab 2009Sacks et al., Clin Chem 2023Gambino et al., Clin Chem 2009';
 const p107 = ctx.podDescParagrafos(antigo107), p106 = ctx.podDescParagrafos(antigo106);
@@ -74,7 +75,8 @@ const h = ctx.podDescHTML(antigo107);
 ok('cada parágrafo num <p>, "Referências:" como título', /^<div class="pod-desc"><p>Neste FD/.test(h) && /<p class="pod-desc-ref">Referencias:<\/p>/.test(h), h.slice(0, 160));
 ok('texto escapado (sem HTML do feed na tela)', ctx.podDescHTML('<b>x</b>').indexOf('<b>') < 0);
 ok('🧨 a lista de podcasts do aluno usa a descrição formatada, fora da linha da data', /pt=podDescPartes\(p\.desc\)/.test(corpo('podCardHTML')) && /'<div class="pod-desc">'\+pt\.texto\.map\(function\(x\)\{return '<p>'\+esc\(x\)\+'<\/p>';\}\)/.test(corpo('podCardHTML')) && /<details class="pod-refs">/.test(corpo('podCardHTML')) && !/esc\(p\.desc/.test(corpo('podCardHTML')));
-ok('🧨 justificado (com hifenização), parágrafos separados', /\.pod-desc\{[^}]*text-align:justify[^}]*hyphens:auto/.test(html) && /\.pod-desc p\{margin:0 0 \.4rem\}/.test(html));
+// 08/12/2026: justificado continua; a hifenização saiu da plataforma inteira.
+ok('🧨 justificado, sem hifenização, parágrafos separados', /\.pod-desc\{[^}]*text-align:justify[^}]*hyphens:none/.test(html) && /\.pod-desc p\{margin:0 0 \.4rem\}/.test(html));
 
 // ── 4. Cartão do PAINEL DO PROFESSOR (16/11/2026; print do FD 109: "melhorar a formatação aqui no
 //    podcast"). Texto em parágrafos, "Acesse/Siga" numa linha à parte e as referências numa lista
@@ -84,7 +86,8 @@ ok('🧨 justificado (com hifenização), parágrafos separados', /\.pod-desc\{[
   vm.createContext(cx);
   const cab = (html.match(/\nvar POD_REF_CAB=[^\n]+\n/) || [''])[0];
   ok('POD_REF_CAB existe', !!cab);
-  vm.runInContext(cab + ['podDescParagrafos', 'podDescPartes'].map(corpo).join('\n'), cx);
+  vm.runInContext(cab + (html.match(/\nvar POD_ABERTURA=[^\n]*\n/) || [''])[0]
+    + ['podSemAbertura', 'podDescParagrafos', 'podDescPartes'].map(corpo).join('\n'), cx);
   const fd109 = 'Neste FD discutimos a meta pressórica.\nAcesse: endodirect.com.br\nSiga: @endodirect\nReferencias usadas:\n\n• Santo K, et al. OPTIMAL-DIABETES. N Engl J Med. 2026.\n\n• Bi Y, et al. BPROAD. N Engl J Med. 2025;392:1155-67.';
   let r = cx.podDescPartes(fd109);
   ok('🧨 FD 109: texto, links e 2 referências sem o "•"', r.texto.length === 1 && r.links.length === 2 && r.refs.length === 2 && r.refs[0] === 'Santo K, et al. OPTIMAL-DIABETES. N Engl J Med. 2026.', JSON.stringify(r));
@@ -105,7 +108,8 @@ ok('🧨 justificado (com hifenização), parágrafos separados', /\.pod-desc\{[
   // Comportamento do HTML montado (aluno e painel).
   const cx2 = {};
   vm.createContext(cx2);
-  vm.runInContext(cab + ['esc', 'podDescParagrafos', 'podDescPartes', 'podDescCompletoHTML'].map(corpo).join('\n'), cx2);
+  vm.runInContext(cab + (html.match(/\nvar POD_ABERTURA=[^\n]*\n/) || [''])[0]
+    + ['esc', 'podSemAbertura', 'podDescParagrafos', 'podDescPartes', 'podDescCompletoHTML'].map(corpo).join('\n'), cx2);
   const h = cx2.podDescCompletoHTML(fd109);
   ok('HTML: texto em <p>, links numa linha, 2 referências na lista', /^<div class="pod-desc"><p>Neste FD discutimos a meta pressórica\.<\/p><\/div><div class="pod-links">Acesse: endodirect\.com\.br · Siga: @endodirect<\/div><details class="pod-refs">/.test(h) && (h.match(/<li>/g) || []).length === 2, h.slice(0, 200));
   ok('🧨 HTML escapa o texto, os links e as referências do feed', ['Texto <b>x</b>.', 'Texto.\nAcesse: <b>x</b>', 'Texto.\nReferências:\n• <b>x</b>'].every((t) => !/<b>x<\/b>/.test(cx2.podDescCompletoHTML(t))));
