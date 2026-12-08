@@ -124,7 +124,8 @@ ok(dd.querySelector('[data-stview="postados"]').classList.contains('on') && dd.q
 
 // Diretrizes e Resumos (29/11/2026)
 const rf = corpo('admRefSecHTML');
-ok(/'<div class="adm-crumb"><button type="button" data-admref-back>'\+L\.h1\+'<\/button>'\+_ch\+'<button type="button" data-admref-tback>'/.test(rf), '🧨 o caminho no topo volta para a lista (data-admref-back) e para os temas (data-admref-tback)');
+// 08/12/2026: o caminho virou "Áreas › <área> › <aba>", igual ao do aluno.
+ok(/'<div class="adm-crumb"><button type="button" data-admref-back>Áreas<\/button>'\+_ch\+'<button type="button" data-admref-tback>'\+esc\(rotuloSubesp\(admRefSub\)\)/.test(rf), '🧨 o caminho no topo volta para a lista (data-admref-back) e para os temas (data-admref-tback)');
 ok(!/<button class="dir-back" data-admref-tback>/.test(rf), 'o botão "← voltar" antigo saiu (só um data-admref-tback na tela: o bind usa querySelector)');
 ok(/var fmts=\[\['resumo','Resumo','doc'\],\['flash','Flashcards','cards',_nFc\],\['mapa','Mapa mental','map'\]\];/.test(rf) && /class="adm-seg-it'\+\(fmtAtivo===f\[0\]\?' on':''\)\+'" data-admref-fmt="'/.test(rf), 'abas sem emoji, com ícone e contagem, e o mesmo data-admref-fmt');
 ok(/if\(list\.length===1&&fmtAtivo==='resumo'&&admRefInline===null\)\{/.test(rf), 'a coluna ao lado só entra com um capítulo, em texto e fora do editor');
