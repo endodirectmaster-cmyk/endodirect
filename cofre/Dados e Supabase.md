@@ -1,6 +1,6 @@
 ---
 tags: [cofre, dados, supabase]
-atualizado: 2026-12-05
+atualizado: 2026-12-08
 ---
 
 # Dados e Supabase
@@ -513,6 +513,14 @@ Login único no domínio `endodirect.com.br` (não no do parceiro: a recuperaç�
 **Hoje: nenhuma ativa.** `novonordisk@endodirect.com.br` foi **cancelada em 04/08/2026** a pedido do professor. Cancelamento **reversível de propósito** — nada foi apagado: `endodirect_acessos` com `status='canceled'` + `expires_at=now()`, `auth.users.banned_until='2099-12-31'` (barra o login), sessões e refresh tokens apagados, 2 linhas de `endodirect_devices` removidas. Para religar: `status='active'`, `expires_at` nova e `banned_until=null` — a conta, a senha e o estado de estudo continuam lá. Para apagar de vez (irreversível): remover de `auth.users`, o que leva junto `endodirect_app_state` por cascata.
 
 - `endodirect_devices` — anti-compartilhamento: dispositivos ativos por aluno `(user_id, device_id, last_seen)`. Limite de **2**; RPCs `endodirect_session_claim` (login, mantém os 2 mais recentes) e `endodirect_session_check` (heartbeat). Cliente: `device_id` em `localStorage`, heartbeat **5 s** (era 60 s) e checagem também a cada navegação/foco (no máximo 1× a cada 4 s), expulsa com overlay "Sessão encerrada". Só para `role='aluno'` (admins isentos). DDL em `supabase/device-session-limit.sql` (migration `device_session_limit`). ⚠️ **O check responde `false` a aparelho SEM registro** — é o que derruba o 3º, mas também derrubava o aparelho NOVO no próprio login, porque a navegação do `doLogin` checava antes do `claim` (corrigido em 12/10/2026: o cliente só checa depois de o registro deste login voltar `true`, `deviceSlot`; e, depois de uma derrubada, nenhuma resposta da rede é aplicada, `sessaoEncerrada`). Ver [[Decisões]] 2026-10-12. **Conferido em produção (12/10 13h45 → 13/10 13h30 UTC):** 15 entradas com registro e **nenhum logout até 2 s depois de um registro** (antes, 2 de ~12 logins); nos boots do app novo o registro sai primeiro e a primeira checagem ≥2 s depois; os dois casos de checagem antes do registro eram abas com versões antigas ainda abertas (uma ainda chamando o `member_content` antigo), sem derrubada porque o aparelho já estava registrado.
+  - 🧨 **`last_seen` é o diagnóstico de "este navegador está sem sessão" (08/12/2026).** Aparelho que não
+    toca em `endodirect_devices` enquanto a pessoa está com a plataforma aberta = as chamadas dela chegam
+    ao servidor sem autenticação (renovação de token falhando em silêncio). Com `auth.uid()` nulo,
+    `endodirect_session_check` devolve `false` e `endodirect_acessos_ativos` devolve `[]` — a conta paga
+    aparece em degustação e o F5 cai no site. Antes de mexer na tela, rode
+    `select device_id, last_seen from endodirect_devices where user_id='<id>' order by last_seen desc;`
+    e compare com a hora em que a pessoa diz estar usando. Conserto do lado do aluno: Sair e entrar de
+    novo (F5 reaproveita o token quebrado). Do lado do código: v602, ver [[Decisões]] 2026-12-08.
 
 ## Save do estado global (admin) e concorrência
 O save do admin (`saveRemoteState`, role=admin) faz read-modify-write do `endodirect_global_state`: relê o payload, **preserva as chaves de servidor** (`radar_avisos`, `newsletter_*` — escritas só pelo cron) e, **se `updated_at` mudou desde o load** (`lastGlobalUpdatedAt`), MESCLA as coleções aditivas (`GLOBAL_MERGE_KEYS`: adm_cursos, podcasts, provas, mm_shared, diretrizes, diretrizes_temas, curso_mods_extra, adm_estudantes). A mescla é **baseada em baseline** (`mergeConcurrent`): parte do estado local atual (honra minhas exclusões/edições) e só acrescenta itens do servidor cuja chave é **nova desde o baseline da sessão** (`captureGlobalBaseline`, capturado junto com `lastGlobalUpdatedAt` no load e em cada save). Assim adições de outro editor/cron são preservadas e exclusões não voltam. **Histórico:** o #305 usava `unionBy` (server∪local), que ressuscitava exclusões — bug "apago tema de Diretrizes e volta no F5", disparado até pelo cron do radar bumpando `updated_at`. Substituído pelo merge com baseline em 2026-06-15.
