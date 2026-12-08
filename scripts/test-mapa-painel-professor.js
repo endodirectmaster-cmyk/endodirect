@@ -92,11 +92,15 @@ ok(fecha.indexOf('mmDoCapitulo') < fecha.indexOf('mmCapAdmin') && fecha.indexOf(
 //    cheia: "Está ultrapassando o card") ──────────────────────────────────────────────────────────
 {
   const regra = (html.match(/\n\.mm-central,\.mm-branch-txt,\.mm-sub-txt,\.dmap-root,\.dmap-b,\.dmap-c\{([^}]*)\}/) || [, ''])[1];
-  ok(/overflow-wrap:anywhere/.test(regra) && /(^|;)hyphens:auto/.test(regra) && /-webkit-hyphens:auto/.test(regra), '🧨 caixa do mapa sem hifenização/quebra: palavra longa (Hipercolesterolemia) vaza da caixa');
-  ok(/<html lang="pt-BR">/.test(html), 'a hifenização precisa do idioma da página (lang="pt-BR")');
+  // 🧨 08/12/2026: a hifenização saiu da plataforma inteira (o professor viu "pre-dominaram" e
+  // "docu-mento" e pediu o fim da palavra partida). No mapa, quem passou a impedir o vazamento são
+  // as caixas mais largas e o overflow-wrap, que continua sendo a última defesa.
+  ok(/overflow-wrap:anywhere/.test(regra) && /hyphens:none/.test(regra) && !/hyphens:auto/.test(regra), '🧨 caixa do mapa sem quebra: palavra longa (Hipercolesterolemia) vaza da caixa');
   const classes = ['mm-central', 'mm-branch-txt', 'mm-sub-txt', 'dmap-root', 'dmap-b', 'dmap-c'];
-  const desfaz = [...html.matchAll(/([^{}]*)\{([^}]*)\}/g)].filter((m) => classes.some((c) => new RegExp('\\.' + c + '(?![\\w-])').test(m[1])) && /white-space:nowrap|hyphens:(none|manual)|overflow-wrap:normal|word-break:keep-all/.test(m[2]));
+  const desfaz = [...html.matchAll(/([^{}]*)\{([^}]*)\}/g)].filter((m) => classes.some((c) => new RegExp('\\.' + c + '(?![\\w-])').test(m[1])) && /white-space:nowrap|overflow-wrap:normal|word-break:keep-all/.test(m[2]));
   ok(!desfaz.length, '⚠️ regra que desfaz a quebra nas caixas do mapa: ' + desfaz.map((m) => m[1].trim()).join(' | '));
+  // Caixa larga o bastante para o texto não vazar (prévia "Plataforma_3": "nós largos o suficiente").
+  ok(/\.mm-branch-txt\{[^}]*max-width:300px/.test(html) && /\.mm-sub-txt\{[^}]*max-width:380px/.test(html), 'as caixas do mapa precisam de largura para o texto caber sem partir palavra');
 }
 
 if (falhas.length) { console.error('✗ mapas do painel do professor'); falhas.forEach((f) => console.error('  - ' + f)); process.exit(1); }

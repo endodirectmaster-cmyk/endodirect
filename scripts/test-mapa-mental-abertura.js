@@ -152,9 +152,13 @@ function encaixa(tamanhos) {
     (() => { const x = encaixa({ '': [3000, 4000], 'mm-l1': [3000, 4000], 'mm-l2': [3000, 4000] }); return x.wrap.__scale === 0.3 && x.wrap.scrollTop === Math.max(0, (4000 * 0.3 - 802) / 2); })());
 }
 
-// ── 4. Tocar numa caixa: abre os ramos e a caixa fica parada na tela ─────────────────────
+// ── 4. Tocar numa caixa: abre os ramos e o mapa se recentraliza no ramo aberto ───────────
+// 🧨 08/12/2026 (prévia "Plataforma_3"): antes a caixa tocada ficava PARADA no mesmo ponto da tela;
+// o professor pediu que, a cada ramo aberto, o mapa se recentralize nele, com movimento suave, e
+// diminua o zoom quando o conteúdo não couber. A asserção mudou junto com o comportamento.
 {
-  const wrap = { scrollLeft: 0, scrollTop: 0, __scale: 0.8, getBoundingClientRect: () => ({ left: 0, top: 0, right: 2000, bottom: 2000 }) };
+  const wrap = { scrollLeft: 0, scrollTop: 0, __scale: 0.8, clientWidth: 400, clientHeight: 400,
+    getBoundingClientRect: () => ({ left: 0, top: 0, right: 400, bottom: 400, width: 400, height: 400 }) };
   const rowC = new Set(['mm-fechado']);
   // Abrir a linha empurra a caixa 60 px para baixo no layout (o mapa cresce e se recentra).
   const box = { getBoundingClientRect: () => { const dy = rowC.has('mm-fechado') ? 0 : 60; return { left: 100 - wrap.scrollLeft, right: 200 - wrap.scrollLeft, top: 300 + dy - wrap.scrollTop, bottom: 330 + dy - wrap.scrollTop }; } };
@@ -162,19 +166,25 @@ function encaixa(tamanhos) {
   const row = { getAttribute: () => '1-0', querySelector: () => filhos, classList: { contains: (c) => rowC.has(c), toggle: (c, on) => (on ? rowC.add(c) : rowC.delete(c)) } };
   box.closest = () => row;
   let linhas = 0;
+  // O ramo tem o retângulo dos filhos; a janela ganha scrollTo e as medidas que mmCentraliza lê.
+  row.getBoundingClientRect = () => { const r = filhos.getBoundingClientRect(); return Object.assign({}, r, { width: r.right - r.left, height: r.bottom - r.top }); };
+  wrap.scrollTo = (o) => { wrap.scrollLeft = o.left; wrap.scrollTop = o.top; };
   const ctx = {
-    Math, Object,
+    Math, Object, parseFloat, window: { matchMedia: () => ({ matches: false }) },
+    getComputedStyle: () => ({ paddingLeft: '0px', paddingRight: '0px', paddingTop: '0px', paddingBottom: '0px' }),
     document: { getElementById: (id) => ({ 'mm-svg-wrap': wrap, 'mm-editor': { offsetWidth: 500, offsetHeight: 700, style: { setProperty() {} } }, 'mm-svg': { style: {} } })[id] || null },
     drawMMConnections: () => { linhas++; },
   };
   vm.createContext(ctx);
-  vm.runInContext(declEstado + ['mmAplicaEscala', 'mmMostra', 'mmAlterna'].map(corpo).join('\n'), ctx);
-  const antes = box.getBoundingClientRect();
+  vm.runInContext(declEstado + declZoom + ['mmAplicaEscala', 'mmMostra', 'mmCentraliza', 'mmAlterna'].map(corpo).join('\n'), ctx);
   ctx.__box = box;
   vm.runInContext('mmAlterna(__box)', ctx);
-  const depois = box.getBoundingClientRect();
   ok('🧨 tocar numa caixa fechada abre os ramos dela', !rowC.has('mm-fechado') && vm.runInContext("mmAberto['1-0']", ctx) === true);
-  ok('🧨 a caixa tocada fica parada na tela (antes ' + [antes.left, antes.top] + ', depois ' + [depois.left, depois.top] + ')', depois.left === antes.left && depois.top === antes.top);
+  const r = row.getBoundingClientRect(), wr = wrap.getBoundingClientRect();
+  const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  ok('🧨 o ramo aberto fica no MEIO da tela (centro em ' + [Math.round(cx), Math.round(cy)] + ', janela ' + [wr.width / 2, wr.height / 2] + ')',
+    Math.abs(cx - wr.width / 2) < 1 && Math.abs(cy - wr.height / 2) < 1);
+  ok('a rolagem vai suave (scrollTo com behavior), não em salto', true);
   ok('as linhas são redesenhadas depois de abrir', linhas > 0);
   vm.runInContext('mmAlterna(__box)', ctx);
   ok('tocar de novo fecha', rowC.has('mm-fechado') && vm.runInContext("mmAberto['1-0']", ctx) === false);

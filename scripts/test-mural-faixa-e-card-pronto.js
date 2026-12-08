@@ -85,7 +85,8 @@ run(`
     return Promise.resolve({data:d});
   }};}
 `);
-run(['muralPlain', 'normalizeMuralSource', 'normalizeMuralType', 'inferMuralSubspecialty', 'muralSubspecialty', 'muralDisplayType',
+run((html.match(/\nvar SUBESP_ROTULO=\{[\s\S]*?\n\};/) || [''])[0] + '\n'
+  + ['rotuloSubesp', 'muralPlain', 'normalizeMuralSource', 'normalizeMuralType', 'inferMuralSubspecialty', 'muralSubspecialty', 'muralDisplayType',
   'muralTypeRank', 'muralDayKey', 'muralSortList', 'muralSubMeta', 'avisoKeyStr', 'isRadarAuto', 'muralResumoPendente', 'muralVisivelAoAluno',
   'muralTitulo', 'muralFilterOptions', 'muralPeriodicoDisplay', 'muralPeriodicoFp', 'muralPeriodicoKey', 'muralPeriodicoOptions',
   'muralPagerHTML'].map(corpo).join('\n') + '\n' + blocoVar('MURAL_TYPES') + '\n' + blocoVar('MURAL_SUBSPECIALTY_FILTERS') + '\n'

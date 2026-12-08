@@ -47,7 +47,7 @@ vm.runInContext(`
   function persist(){}
   function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
   function podArea(p){return (p&&p.area)?p.area:'Miscelânea';}
-  function rotuloSubesp(v){return v==='Endocrinologia Esportiva'?'Endocrinologia do Esporte':(v==='Dislipidemia'?'Lípides':v);}
+  function rotuloSubesp(v){return v==='Endocrinologia Esportiva'?'Endocrinologia do esporte':(v==='Dislipidemia'?'Lípides':v);}
   function podDataStr(p){var t=p&&Number(p.at);if(!t)return '';return new Date(t).toLocaleDateString('pt-BR');}
   function podcastPlayerHTML(p){return '<iframe></iframe>';}
   var goPanel=function(){};
@@ -82,7 +82,7 @@ ok(c0.querySelectorAll('.pod-desc p').length === 1 && !/Acesse|Siga/.test(c0.tex
 ok(c0.querySelector('.pod-pe details.pod-refs summary') && /Referências \(2\)/.test(c0.querySelector('.pod-refs summary').textContent) && c0.querySelectorAll('.pod-refs li').length === 2, 'pé: Referências recolhidas com a contagem');
 ok(c0.querySelector('.pod-pe [data-pod-ouvido]'), 'pé: "Marcar como ouvido"');
 const c2 = lista.querySelectorAll('.pod-card')[2];
-ok(!c2.querySelector('.pod-num') && c2.querySelector('.pod-nome').textContent === 'Episódio especial' && /Endocrinologia do Esporte/.test(c2.textContent) && !c2.querySelector('.pod-desc') && !c2.querySelector('[data-pod-mais]'), 'sem número e sem descrição: o card não quebra; rótulo "do Esporte"');
+ok(!c2.querySelector('.pod-num') && c2.querySelector('.pod-nome').textContent === 'Episódio especial' && /Endocrinologia do esporte/.test(c2.textContent) && !c2.querySelector('.pod-desc') && !c2.querySelector('[data-pod-mais]'), 'sem número e sem descrição: o card não quebra; rótulo "do Esporte"');
 
 // 3) player
 run('podPlayerLigar()');
@@ -120,7 +120,7 @@ ok(!ca.querySelector('[data-pod-ouvido]') && !ca.querySelector('.pod-ouvido-tag'
 const selA = ca.querySelector('.pod-adm-linha select[data-adm-pod-cat="0"]'), delA = ca.querySelector('.pod-adm-linha [data-adm-delpod="0"]');
 ok(selA && selA.value === 'Obesidade' && selA.querySelectorAll('option').length === 13 && delA && /Excluir/.test(delA.textContent), 'professor: subespecialidade (com a atual marcada) e Excluir, com o índice do episódio');
 const vazio = adm.querySelectorAll('.pod-card')[2].querySelector('select');
-ok(vazio && /Endocrinologia do Esporte/.test(vazio.options[vazio.selectedIndex].textContent), 'professor: rótulo "do Esporte" na caixa');
+ok(vazio && /Endocrinologia do esporte/.test(vazio.options[vazio.selectedIndex].textContent), 'professor: rótulo "do Esporte" na caixa');
 run('podMaisLigar()');
 const pa = adm.querySelector('[data-adm-delpod]').closest('.pod-card').querySelector('[data-pod-play]');
 pa.dispatchEvent(new W.MouseEvent('click', { bubbles: true }));

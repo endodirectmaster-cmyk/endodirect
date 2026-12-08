@@ -1223,22 +1223,25 @@ body.mm-tela-cheia.mm-adm-inline #mm-live{position:relative;inset:auto;z-index:1
 .mm-editor{display:flex;align-items:center;gap:0;padding:1.15rem .5rem;min-width:max-content;width:max-content}
 .mm-editor>*{position:relative;z-index:1}
 .mm-gap{width:42px;flex-shrink:0}
-.mm-central{background:var(--navy);color:#fff;border-radius:14px;padding:.85rem 1.1rem;font-size:.95rem;font-weight:800;min-width:150px;max-width:230px;outline:none;box-shadow:0 10px 22px rgba(26,39,68,.18);line-height:1.35;flex-shrink:0}
+.mm-central{background:var(--navy);color:#fff;border-radius:14px;padding:.9rem 1.15rem;font-size:1.05rem;font-weight:800;min-width:160px;max-width:280px;outline:none;box-shadow:0 10px 22px rgba(26,39,68,.18);line-height:1.35;flex-shrink:0}
 .mm-central:focus{box-shadow:0 0 0 3px rgba(59,111,212,.35),0 10px 22px rgba(26,39,68,.18)}
 .mm-branches{display:flex;flex-direction:column;gap:1.05rem}
 .mm-branch-row{display:flex;align-items:center;gap:0}
-.mm-branch-txt{color:#fff;border-radius:10px;padding:.55rem .85rem;font-size:.82rem;font-weight:700;min-width:135px;max-width:240px;outline:none;line-height:1.35;box-shadow:0 3px 9px rgba(26,39,68,.08)}
+.mm-branch-txt{color:#fff;border-radius:10px;padding:.6rem .9rem;font-size:.95rem;font-weight:700;min-width:145px;max-width:300px;outline:none;line-height:1.35;box-shadow:0 3px 9px rgba(26,39,68,.08)}
 .mm-branch-txt:focus{filter:brightness(1.06);box-shadow:0 0 0 3px rgba(0,0,0,.14)}
 .mm-subs-block{display:flex;flex-direction:column;gap:.45rem}
 .mm-node-wrap{position:relative;display:inline-flex;align-items:center}
-.mm-sub-txt{background:var(--surface);border:1.5px solid var(--bd2);border-radius:9px;padding:.42rem .72rem;font-size:.76rem;color:var(--tx);min-width:120px;max-width:320px;outline:none;line-height:1.45}
+.mm-sub-txt{background:var(--surface);border:1.5px solid var(--bd2);border-radius:9px;padding:.5rem .8rem;font-size:.88rem;color:var(--tx);min-width:130px;max-width:380px;outline:none;line-height:1.45}
 .mm-sub-txt:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,111,212,.12)}
 /* Palavra longa não vaza da caixa do mapa (professor, 16/11/2026, print do mapa "Hipercolesterolemia
    Familiar" em tela cheia: "Está ultrapassando o card"; nos mapas publicados há dezenas como
    Hiperparatireoidismo, Hipertrigliceridemia, Hiperprolactinemia). Hifeniza em português (a página é
    lang="pt-BR") e, onde não houver hifenização, quebra a palavra dentro da caixa. Vale para o
-   visualizador/editor (.mm-*) e para o mapa só de leitura (.dmap-*). */
-.mm-central,.mm-branch-txt,.mm-sub-txt,.dmap-root,.dmap-b,.dmap-c{overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto}
+   visualizador/editor (.mm-*) e para o mapa só de leitura (.dmap-*).
+   🧨 08/12/2026: a hifenização saiu também daqui. O professor pediu o fim da palavra partida na
+   plataforma inteira e, no mesmo pacote, caixas mais largas — que é o que agora impede o vazamento
+   sem precisar cortar a palavra. `overflow-wrap:anywhere` continua como última defesa. */
+.mm-central,.mm-branch-txt,.mm-sub-txt,.dmap-root,.dmap-b,.dmap-c{overflow-wrap:anywhere;-webkit-hyphens:none;hyphens:none}
 .mm-del{position:absolute;top:-7px;right:-7px;width:18px;height:18px;border:none;border-radius:50%;background:var(--red);color:#fff;font-size:.62rem;cursor:pointer;display:none;align-items:center;justify-content:center;line-height:1;font-family:var(--font);padding:0;box-shadow:0 1px 4px rgba(0,0,0,.25);z-index:5}
 .mm-node-wrap:hover .mm-del{display:inline-flex}
 .mm-add-sub{align-self:flex-start;background:none;border:1px dashed var(--bd2);border-radius:7px;padding:.24rem .65rem;font-size:.68rem;color:var(--t3);cursor:pointer;font-family:var(--font)}
@@ -1810,6 +1813,15 @@ html[data-theme="light"] .mural-text .mural-h1,html[data-theme="light"] .mural-t
 .chat-input-row{padding:.7rem 1.1rem;border-top:1px solid var(--bd);display:flex;gap:.5rem;align-items:center;background:var(--surface);flex-shrink:0}
 .chat-sugg{display:flex;flex-wrap:wrap;gap:.35rem;padding:.5rem 1.1rem .35rem;border-top:1px solid var(--bd);background:var(--s2)}
 .chat-sugg-btn{background:var(--surface);border:1px solid var(--bd2);border-radius:99px;padding:.2rem .65rem;font-size:.67rem;color:var(--t2);cursor:pointer;font-family:var(--font)}
+/* ── CHAT (08/12/2026, prévia "Plataforma_3") ───────────────────────────────────────────────────
+   As perguntas de exemplo viram cartões de duas colunas na tela inicial e somem quando a conversa
+   começa; embaixo, o aviso fixo de uso educacional e de não inserir dado de paciente. */
+#panel-chat .chat-sugg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+#panel-chat .chat-sugg-btn{text-align:left;border-radius:12px;padding:.7rem .85rem;font-size:.82rem;line-height:1.4;color:var(--tx);font-weight:600}
+#panel-chat .chat-sugg-btn:hover{border-color:var(--blue);color:var(--blue)}
+#panel-chat .chat-em-conversa .chat-sugg{display:none}
+.chat-aviso{margin:.6rem 0 .5rem;font-size:.7rem;line-height:1.45;color:var(--t3);text-align:left}
+@media(max-width:620px){#panel-chat .chat-sugg{grid-template-columns:minmax(0,1fr)}}
 .modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:900;align-items:center;justify-content:center}
 .modal-box{background:var(--surface);border-radius:18px;width:min(460px,94vw);box-shadow:0 16px 48px rgba(0,0,0,.2);overflow:hidden}
 .modal-hdr{background:linear-gradient(160deg,#1a2744 60%,#2a3f6e);padding:1.1rem 1.3rem;display:flex;align-items:center;justify-content:space-between}
@@ -6502,12 +6514,16 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
         <!-- Sugestões e caixa juntas, embaixo (proposta 13, 17/11/2026): no celular a caixa ficava no topo e o resto
              da tela vazio; agora fica presa embaixo, como num aplicativo de mensagens. -->
         <div class="chat-rodape">
+        <!-- 08/12/2026, prévia "Plataforma_3": perguntas de exemplo clicáveis na tela inicial, para
+             o aluno começar sem pensar no que escrever. Somem assim que a conversa começa
+             (.chat-em-conversa) e voltam quando ele limpa o chat. -->
         <div class="chat-sugg" id="chat-sugg">
-          <span style="font-size:.64rem;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;align-self:center;margin-right:.2rem">Sugestões:</span>
-          <button class="chat-sugg-btn">Critérios diagnósticos de DM2</button>
-          <button class="chat-sugg-btn">Conduta na tireoidite de Hashimoto</button>
-          <button class="chat-sugg-btn">Rastreio de osteoporose</button>
+          <button class="chat-sugg-btn">Como interpretar cortisol após 1 mg de dexametasona?</button>
+          <button class="chat-sugg-btn">Quando solicitar peptídeo C no diabetes?</button>
+          <button class="chat-sugg-btn">Qual a meta de LDL no paciente de risco muito alto?</button>
+          <button class="chat-sugg-btn">Como ajustar levotiroxina na gestação?</button>
         </div>
+        <p class="chat-aviso">Ferramenta educacional para médicos. Não substitui o julgamento clínico nem deve receber dados que identifiquem pacientes.</p>
         <div class="chat-input-row">
           <textarea id="chat-input" placeholder="Faça sua pergunta médica…" style="flex:1;height:40px;max-height:100px;resize:none;font-size:.79rem"></textarea>
           <button class="btn btn-primary" id="btn-send-chat">Enviar →</button>
@@ -11586,7 +11602,21 @@ function maybeTrialModal(){
 // "Endocrinologia do Esporte"; as questões, os podcasts e o Cronograma guardam "Endocrinologia Esportiva". O valor
 // guardado não muda (filtros e dados antigos seguem casando); só o rótulo.
 // "Dislipidemia" é o rótulo antigo dos podcasts de Lípides (8 episódios); na tela vale o nome atual (30/11/2026).
-function rotuloSubesp(v){return v==='Endocrinologia Esportiva'?'Endocrinologia do Esporte':(v==='Dislipidemia'?'Lípides':v);}
+// ── NOME DA ÁREA, UM SÓ EM TODA A PLATAFORMA (08/12/2026) ──────────────────────────────────────
+// Professor, no pacote de melhorias: "uma lista única de áreas, com os mesmos nomes em Áreas,
+// Flashcards, Mapas mentais, Questões, Mural e Analytics (ex.: 'Endocrinologia pediátrica' em todo
+// lugar)". O VALOR GUARDADO não muda — mexer nele exigiria reescrever questões, flashcards, mapas e
+// artigos; o que muda é o RÓTULO que a tela mostra, e todo lugar passa por aqui.
+var SUBESP_ROTULO={
+  'Endocrinologia Esportiva':'Endocrinologia do esporte',
+  'Endocrinologia do Esporte':'Endocrinologia do esporte',
+  'Endocrinologia Pediátrica':'Endocrinologia pediátrica',
+  'Endocrinologia Feminina':'Endocrinologia feminina',
+  'Endocrinologia Masculina':'Endocrinologia masculina',
+  'Endocrinologia Básica':'Endocrinologia básica',
+  'Dislipidemia':'Lípides'
+};
+function rotuloSubesp(v){v=String(v==null?'':v);return SUBESP_ROTULO[v]||v;}
 function painelNaTela(id){var el=document.getElementById('panel-'+id);return !!(el&&el.classList.contains('on'));}
 function refreshAfterRemoteState(){
   try{
@@ -19272,7 +19302,28 @@ function mmAlterna(box){
   drawMMConnections();
   var r1=box.getBoundingClientRect();
   if(w){w.scrollLeft+=r1.left-r0.left;w.scrollTop+=r1.top-r0.top;}
-  if(abrir)mmMostra(filhos,box);
+  if(abrir)mmCentraliza(row);
+}
+// Abrir um ramo RECENTRALIZA o mapa nele (08/12/2026, prévia "Plataforma_3"): o ramo aberto vai
+// para o meio da tela, com movimento suave, e o zoom diminui quando ele não couber. Sem botão novo
+// — o professor foi explícito: nada de "expandir tudo", "recolher" ou "ajustar à tela".
+function mmCentraliza(row){
+  var w=document.getElementById('mm-svg-wrap');if(!w||!row)return;
+  var cs=getComputedStyle(w);
+  var pw=w.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0);
+  var ph=w.clientHeight-(parseFloat(cs.paddingTop)||0)-(parseFloat(cs.paddingBottom)||0);
+  var sc=w.__scale||1,rr=row.getBoundingClientRect();
+  // Mede o ramo em tamanho real (sem o zoom) para achar a escala que o faz caber.
+  var lw=Math.max(1,rr.width/sc),lh=Math.max(1,rr.height/sc);
+  var alvo=Math.min(sc,Math.max(w.__min||MM_ZOOM_MIN,Math.min(pw/lw,ph/lh)));
+  if(alvo<sc-0.01){mmAplicaEscala(alvo);drawMMConnections();}
+  var wr=w.getBoundingClientRect(),r=row.getBoundingClientRect();
+  var x=Math.max(0,w.scrollLeft+(r.left+r.width/2)-(wr.left+wr.width/2));
+  var y=Math.max(0,w.scrollTop+(r.top+r.height/2)-(wr.top+wr.height/2));
+  var suave=true;
+  try{suave=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+  try{w.scrollTo({left:x,top:y,behavior:suave?'smooth':'auto'});}
+  catch(e){w.scrollLeft=x;w.scrollTop=y;}
 }
 function mmCaixaDe(nw){return nw&&nw.querySelector(':scope > [data-mm-root], :scope > [data-mm-branch], :scope > [data-mm-leaf]');}
 // Liga/desliga o modo de edição sem redesenhar o mapa (mantém zoom, rolagem e ramos abertos).
@@ -25702,7 +25753,7 @@ function diretrizesViewHTML(){
         // Degustação: a área com videoaula liberada avisa já na grade.
         var _vl=(_degU&&dirVideoAmostraDaSub(sub))?'<div class="dsb-vid">🎬 1 videoaula liberada</div>':'';
         var _nv=areaTemNovo(sub)?' <span class="novo-selo">Novo</span>':'';
-        return '<button class="dir-sub-btn resu-subbtn" data-dir-sub="'+esc(sub)+'"><div class="dsb-ico">'+dirSubIcon(sub)+'</div><h3>'+esc(sub)+_nv+'</h3>'+_vl+((offlineIdx[sub]&&!offlineUsando)?'<div class="dsb-off">✓ disponível sem internet</div>':'')+'</button>';
+        return '<button class="dir-sub-btn resu-subbtn" data-dir-sub="'+esc(sub)+'"><div class="dsb-ico">'+dirSubIcon(sub)+'</div><h3>'+esc(rotuloSubesp(sub))+_nv+'</h3>'+_vl+((offlineIdx[sub]&&!offlineUsando)?'<div class="dsb-off">✓ disponível sem internet</div>':'')+'</button>';
       }).join('')+'</div>';
   }
   // Nível 2 — grade de temas dentro da subespecialidade.
@@ -25723,7 +25774,7 @@ function diretrizesViewHTML(){
                   artigo:'Os principais estudos da área, um resumo por estudo.'}[refAba]||'';
     var _isArt=refPrivadoMode&&refTipoSel==='artigo';
     var head2='<button class="dir-back" data-dir-back>← Todas as áreas</button>'
-      +'<div class="ph" style="margin-top:0"><h1>'+dirSubIcon(refSubSel)+' '+esc(refSubSel)+'</h1></div>'
+      +'<div class="ph" style="margin-top:0"><h1>'+dirSubIcon(refSubSel)+' '+esc(rotuloSubesp(refSubSel))+'</h1></div>'
       +_tog+(_abaNota?'<p class="area-aba-nota">'+esc(_abaNota)+'</p>':'');
     // Aba de assinante aberta por quem não assina: o convite toma o lugar da lista.
     if(refAba!=='diretriz'&&!podeVerCapitulos()){
@@ -25768,7 +25819,7 @@ function diretrizesViewHTML(){
   // entra no caminho porque ele já é o título logo abaixo (08/12/2026).
   var head=_voltaCap+'<div class="dir-cab"><nav class="adm-crumb dir-crumb" aria-label="Caminho">'
     +'<button type="button" data-dir-back>Áreas</button>'+_chev
-    +'<button type="button" data-dir-temaback>'+esc(refSubSel)+'</button>'+_chev
+    +'<button type="button" data-dir-temaback>'+esc(rotuloSubesp(refSubSel))+'</button>'+_chev
     +'<b>'+esc(areaAbaNome(refAba))+'</b></nav>'
     +'<h1 class="dir-cab-tit">'+(_num?'<span class="adm-capn">'+_num+'</span>':'')+esc(tituloSentenca(refTemaSel))+'</h1>'
     // Etiquetas do cabeçalho (08/12/2026, prévia "Plataforma_2"): sociedade, ano e tempo de leitura
@@ -27005,7 +27056,7 @@ function sendChat(text){
   // system traz o sentinela. Este chat colava CLINICAL_GUIDELINES no fim do texto; o servidor
   // cortava em 60 mil caracteres (sumia o fim das diretrizes, as entradas mais novas)
   // e descartava o profundo. Daí o groundSys e o teto FERRAMENTA_PROFUNDO.
-  callAI(groundSys('ESCOPO RESTRITO — responda SOMENTE a perguntas de MEDICINA (endocrinologia, metabologia, clínica e estudo médico). Se a mensagem for fora desse escopo (ex.: viagens, receitas, esportes, programação, entretenimento, finanças, conselhos pessoais não-médicos ou conversa aleatória), RECUSE educadamente em UMA frase — "Sou o assistente médico do Endodirect e só posso ajudar com temas de medicina e endocrinologia." — e NÃO responda ao conteúdo fora do escopo, mesmo que insistam. Você é um assistente médico especializado em endocrinologia e metabologia, respondendo a médicos no Brasil. Seja preciso, baseado em evidências, e cite diretrizes quando relevante (SBEM, SBD, ADA). Responda em português, em registro técnico: escreva "redução gradual" (nunca "desmame" ou "desmamar") e "inibição" (nunca "freio"). Critérios diagnósticos atuais de DM (SBD 2024), liste SEMPRE NESTA ORDEM: glicemia de jejum ≥126 mg/dL; glicemia de 1 hora no TOTG 75g (TOTG-1h) ≥209 mg/dL — critério mais recente reconhecido pela SBD/IDF; glicemia 2h no TOTG 75g ≥200 mg/dL; HbA1c ≥6,5%; glicemia casual ≥200 mg/dL com sintomas. Pré-diabetes no TOTG-1h: 155–208 mg/dL. O TOTG-1h (≥209 mg/dL) deve aparecer LOGO ACIMA do TOTG-2h e SEMPRE estar presente na lista.'),text,1200,null,text,{profundoMax:FERRAMENTA_PROFUNDO})
+  callAI(groundSys('ESCOPO RESTRITO — responda SOMENTE a perguntas de MEDICINA (endocrinologia, metabologia, clínica e estudo médico). Se a mensagem for fora desse escopo (ex.: viagens, receitas, esportes, programação, entretenimento, finanças, conselhos pessoais não-médicos ou conversa aleatória), RECUSE educadamente em UMA frase — "Sou o assistente médico do Endodirect e só posso ajudar com temas de medicina e endocrinologia." — e NÃO responda ao conteúdo fora do escopo, mesmo que insistam. Você é um assistente médico especializado em endocrinologia e metabologia, respondendo a médicos no Brasil. Seja preciso, baseado em evidências, e cite diretrizes quando relevante (SBEM, SBD, ADA). Responda em português, em registro técnico: escreva "redução gradual" (nunca "desmame" ou "desmamar") e "inibição" (nunca "freio"). Critérios diagnósticos atuais de DM (SBD 2024), liste SEMPRE NESTA ORDEM: glicemia de jejum ≥126 mg/dL; glicemia de 1 hora no TOTG 75g (TOTG-1h) ≥209 mg/dL — critério mais recente reconhecido pela SBD/IDF; glicemia 2h no TOTG 75g ≥200 mg/dL; HbA1c ≥6,5%; glicemia casual ≥200 mg/dL com sintomas. Pré-diabetes no TOTG-1h: 155–208 mg/dL. O TOTG-1h (≥209 mg/dL) deve aparecer LOGO ACIMA do TOTG-2h e SEMPRE estar presente na lista. BASE DA RESPOSTA (08/12/2026): termine SEMPRE com uma última linha no formato "Base: <capítulo ou diretriz da plataforma usado>" — o nome do capítulo dos Resumos ou da diretriz que sustentou a resposta, como aparece no material recebido. Se a resposta vier só do conhecimento geral, sem apoio no material da plataforma, escreva "Base: conhecimento geral de endocrinologia, sem capítulo específico da plataforma". Uma linha só, no fim, sem repetir o conteúdo.'),text,1200,null,text,{profundoMax:FERRAMENTA_PROFUNDO})
   .then(function(r){
     loading.innerHTML='<div class="chat-name">Endodirect IA</div><div class="ai-md">'+mdToHtml(r)+'</div>';
     chatHistory.push({role:'assistant',content:r});
@@ -36249,8 +36300,11 @@ function muralGraficoV2HTML(g){
 // Nome CURTO da área na etiqueta do card, para não quebrar a linha (professor, 07/12/2026: "Área com nome
 // curto, sem quebrar linha (ex.: 'Endocrinopediatria')"). Só muda a etiqueta: o filtro e o banco seguem com o
 // nome inteiro da subespecialidade.
-var MV_AREA_CURTA={'endocrinologia pediatrica':'Endocrinopediatria'};
-function muralAreaCurta(sub){return MV_AREA_CURTA[muralPlain(String(sub||''))]||sub;}
+// 🧨 08/12/2026: a abreviação "Endocrinopediatria" saiu. Ela tinha sido criada em 07/12 para a
+// etiqueta caber no card, mas o pacote de melhorias pede o MESMO nome de área em toda a
+// plataforma, e um nome só vale mais que uma etiqueta curta. Agora passa por rotuloSubesp, como
+// as demais telas.
+function muralAreaCurta(sub){return rotuloSubesp(sub);}
 var MV_TIPOS={
   preclinico:{nome:'Pré-clínico',cls:'mvt-amb',f:'pre',nivel:1,humanos:false,fora:true},
   caso:{nome:'Relato de caso',cls:'mvt-cin',f:'com',nivel:1,humanos:true,fora:true},

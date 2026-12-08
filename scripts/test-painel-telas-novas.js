@@ -158,7 +158,10 @@ const pod = corpo('admConteudoHTML');
 // 30/11/2026 (tarde; professor: "Deixe esse layout do podcast também igual no painel do professor"): os cards do aluno.
 ok(/id="adm-pod-busca"/.test(pod) && /'Sem subespecialidade \('\+semSub\+'\)'/.test(pod) && /podCardHTML\(p,true\)/.test(pod) && /var POR=admPodPor/.test(pod), '🧨 Podcasts: busca, "Sem subespecialidade" na caixa, os cards do aluno e 6/12/24 por página');
 ok(/if\(abre&&pl&&!pl\.innerHTML&&p\)\{pl\.innerHTML=podcastPlayerHTML\(p\);/.test(html) && /pr\.catch\(function\(\)\{\}\)/.test(html), 'o player só é montado ao abrir o episódio (e a recusa de tocar sozinho não vira erro)');
-ok(/v==='Dislipidemia'\?'Lípides'/.test(corpo('rotuloSubesp')), '"Dislipidemia" aparece como Lípides');
+// 08/12/2026: o mapa de rótulos saiu da função e virou a tabela SUBESP_ROTULO, única em toda a
+// plataforma (Áreas, Flashcards, Mapas mentais, Questões, Mural e Analytics).
+ok(/'Dislipidemia':'Lípides'/.test(html) && /'Endocrinologia Pediátrica':'Endocrinologia pediátrica'/.test(html)
+  && /return SUBESP_ROTULO\[v\]\|\|v;/.test(corpo('rotuloSubesp')), '"Dislipidemia" aparece como Lípides, numa tabela só');
 const cur = corpo('admCursosHTML');
 ok(/class="card adm-curso-card"/.test(cur) && /data-adm-curso-add="'\+esc\(cc\.slug\)\+'"/.test(cur) && /Sem aulas ainda/.test(cur) && /verHTML=_cursosNums\+verHTML;/.test(cur), '🧨 Cursos: cartões com pacote, ativo, capítulos e resumo; "+ Aula"; "Sem aulas ainda"');
 ok(/'<div class="dir-sub-grid resu-grade">'\+_ms\.map/.test(corpo('admMapasHTML')), 'Mapas mentais do professor na grade dos Resumos');
