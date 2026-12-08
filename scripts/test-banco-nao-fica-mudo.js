@@ -482,7 +482,10 @@ process.on('exit', (code) => {
     ok(/applyStatePayload\(\{provas:itens\}\)/.test(cp) && cp.indexOf('applyStatePayload') === cp.lastIndexOf('applyStatePayload'), 'carregarProvas: aplica UMA vez, com a lista inteira');
     ok(/client\.rpc\('endodirect_member_provas_pagina',\{p_pagina:pagina\}\)/.test(corpo('carregarPaginaProvas')), 'carregarPaginaProvas: pede a página pelo nome do parâmetro da RPC (p_pagina)');
     const ca = corpo('carregarAcessos');
-    ok((ca.match(/if\(!mesmaContaQue\(uid\)\)return;/g) || []).length === 2, 'carregarAcessos: guarda por conta na resposta e na falha');
+    // 08/12/2026: a guarda passou a aparecer uma 3ª vez, depois da tentativa de renovar a sessão
+    // (a 2ª resposta vazia pode ser token vencido, e entre a renovação e a nova pergunta a conta
+    // pode ter trocado). O que importa é que toda volta ao fluxo passe pela guarda.
+    ok((ca.match(/if\(!mesmaContaQue\(uid\)\)return;/g) || []).length === 3, 'carregarAcessos: guarda por conta na resposta, depois de renovar a sessão e na falha');
     const tr = corpo('tentarResumos');
     // Desde 25/10 (páginas) a conta é fixada no início de carregarResumos e segue
     // para as páginas e, no recurso, para tentarResumos.

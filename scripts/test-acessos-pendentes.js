@@ -277,6 +277,8 @@ const run = (c, codigo) => vm.runInContext(codigo, c);
   const ca = corpo('carregarAcessos').replace(/\s+/g, ' ');
   ok(/!res\.data\.length&&tentativa<2/.test(ca) && /carregarAcessos\(client,tentativa\+1,uid\)/.test(ca),
     '🧨 1ª resposta vazia é perguntada de novo antes de virar degustação');
+  ok(/!res\.data\.length&&tentativa<3/.test(ca) && /client\.auth\.refreshSession\(\)/.test(ca),
+    '🧨 2ª vazia tenta RENOVAR a sessão antes de aceitar (vazio pode ser token vencido)');
   // Parar de gravar o vazio não bastou: o aparelho que JÁ tinha o vazio seguia acreditando nele.
   const ag = corpo('acessosGuardados').replace(/\s+/g, ' ');
   ok(/if\(!g\.lista\.length\)return null;/.test(ag),
