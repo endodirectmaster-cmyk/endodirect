@@ -11951,7 +11951,15 @@ function definirAcessos(lista){
   if(!Array.isArray(lista))return;
   userAcessos=lista.slice();
   acessosConhecidos=true;
-  try{if(currentUser&&currentUser.id)lsSet('acessos',{uid:String(currentUser.id).toLowerCase(),lista:userAcessos,at:Date.now()});}catch(e){}
+  // 🧨 LISTA VAZIA NÃO SE GUARDA NO APARELHO (08/12/2026). A RPC devolve um array vazio tanto
+  // para quem não tem pacote nenhum quanto para a chamada que chegou SEM SESSÃO (auth.uid() nulo,
+  // token vencido ou ainda não anexado). Guardar esse vazio deixava uma conta paga em modo
+  // degustação por 30 dias, até a cópia local vencer — foi o que aconteceu com a conta de vitrine.
+  // Quem não tem pacote nada perde: a lista é pedida de novo na próxima entrada.
+  try{if(currentUser&&currentUser.id){
+    if(userAcessos.length)lsSet('acessos',{uid:String(currentUser.id).toLowerCase(),lista:userAcessos,at:Date.now()});
+    else lsSet('acessos',null);
+  }}catch(e){}
   try{updatePlanBadge();}catch(e){}
   try{markLockedNavItems();}catch(e){}
   try{renderDegustacaoBar();}catch(e){}
@@ -11976,6 +11984,12 @@ function carregarAcessos(client,tentativa,uid){
   return client.rpc('endodirect_acessos_ativos').then(function(res){
     if(res.error)throw res.error;
     if(!mesmaContaQue(uid))return;
+    // 🧨 Vazio na 1ª resposta pode ser só a sessão ainda não anexada: pergunta mais uma vez antes
+    // de tratar a conta como degustação. Na 2ª resposta vazia, aceita (é conta sem pacote mesmo).
+    if(Array.isArray(res.data)&&!res.data.length&&tentativa<2){
+      return new Promise(function(r){setTimeout(r,800);})
+        .then(function(){return carregarAcessos(client,tentativa+1,uid);});
+    }
     if(Array.isArray(res.data))definirAcessos(res.data);
   }).catch(function(e){
     if(!mesmaContaQue(uid))return;
