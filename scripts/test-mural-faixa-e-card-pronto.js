@@ -171,9 +171,12 @@ const flush = () => new Promise((r) => setTimeout(r, 0));
     && JSON.stringify(chaves(g, '.mv-com')) === JSON.stringify([keyCom(2), keyCom(3), keyCom(4)]) && /\(5\)/.test(g.querySelector('[data-mv-coms-todos]').textContent));
   carregar(BASE.filter((a) => a.tipo !== 'Comunicado'), BANCO); responderTudo(); g = grade(false);
   ok('sem comunicado no recorte: sem faixa', !g.querySelector('.mv-coms'));
-  // Professor: nada muda (comunicados na grade, sem faixa).
+  // 08/12/2026: o professor viu o comunicado da Lilly no destaque do topo E de novo como card na grade
+  // ("esse comunicado da Lilly não era para aparecer como card"). A exceção de 30/11 caiu: o painel dele
+  // passa a ter a mesma faixa do aluno, e a grade fica só com artigos nos dois.
   carregar(BASE, BANCO); responderTudo(); g = grade(true);
-  ok('🧨 painel do professor: sem faixa e com os comunicados na grade', !g.querySelector('.mv-coms') && chaves(g, '.mv-grade [data-mural-abrir]').filter((k) => /society:SBD/.test(k)).length === 5);
+  ok('🧨 painel do professor: faixa de Comunicados e NENHUM comunicado na grade',
+    !!g.querySelector('.mv-coms') && !chaves(g, '.mv-grade [data-mural-abrir]').some((k) => /society:SBD/.test(k)));
   ok('painel do professor: Breaking News segue fora da grade', !chaves(g, '.mv-grade [data-mural-abrir]').some((k) => /Anvisa aprova/.test(k)));
 
   // ── 2. Na tela: "Ver todos" aplica o filtro; o card da faixa abre o detalhe ─────────────────────────────────

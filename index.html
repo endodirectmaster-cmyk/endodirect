@@ -37456,9 +37456,10 @@ function muralGradeHTML(admin){
   var soNews=e.t==='Breaking News';
   // COMUNICADOS NUMA FAIXA PRÓPRIA (professor, 30/11/2026, escolhida entre as opções: "Faixa própria acima dos artigos
   // — os comunicados saem da grade dos artigos e ficam numa faixa estreita, com os 3 mais recentes lado a lado e um link
-  // para ver todos. A grade fica só com artigos"). Só no painel do aluno. Com Tipo = Comunicado eles voltam à grade,
-  // como antes, e a faixa some. O painel do professor segue com tudo na grade.
-  var comFaixa=!admin&&e.t!=='Comunicado';
+  // para ver todos. A grade fica só com artigos"). Com Tipo = Comunicado eles voltam à grade, como antes, e a faixa some.
+  // 08/12/2026: vale TAMBÉM no painel do professor. Ele viu o comunicado da Lilly no destaque do topo e de novo como
+  // card na grade ("esse comunicado da Lilly não era para aparecer como card") — era a exceção de 30/11, que caiu.
+  var comFaixa=e.t!=='Comunicado';
   var avisos=muralSortList(lista,e.s).filter(function(a){
     var tp=muralTipoNome(a);
     return (soNews||tp!=='Breaking News')&&(!comFaixa||tp!=='Comunicado')&&(admin||e.t||a!==destaque)&&(!e.f||muralSubspecialty(a)===e.f)&&(!e.t||tp===e.t)&&(!e.p||muralPeriodicoKey(a)===e.p)&&(!q||muralCasaBusca(a,q));
