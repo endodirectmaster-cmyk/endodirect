@@ -8,7 +8,7 @@ atualizado: 2026-12-08
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
-- **🧨 DIRETRIZES E RESUMOS VIRARAM UMA FERRAMENTA SÓ: "ÁREAS" (2026-12-08, v596, PR #1311).**
+- **🧨 DIRETRIZES E RESUMOS VIRARAM UMA FERRAMENTA SÓ: "ÁREAS" (2026-12-08, PUBLICADO: PR #1311, sw.js v596 confirmada no ar).**
   Pacote de 7 itens pedido pelo professor com 4 prévias (Plataforma_1 a Plataforma_4). Nível 1: grade de
   áreas, só nome e ícone. Nível 2: abas Diretrizes / Capítulos / Artigos dentro da área. Nível 3: a lista.
   - **O id do painel continua `resu`.** `ref` e `resu` estão referenciados em dezenas de pontos (grifos,
