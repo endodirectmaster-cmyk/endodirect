@@ -61,7 +61,12 @@ function servidor(opts) {
     };
     return new Promise((res, rej) => st.pend.push(() => { try { res(responde()); } catch (e) { rej(e); } }));
   };
-  st.auth = { signOut(o) { st.saiu++; st.escopo = o && o.scope; return Promise.resolve({ error: null }); } };
+  // getSession: desde 08/12 o cliente só derruba a sessão se ela existir de verdade (a RPC também
+  // devolve false quando a chamada chega sem sessão, e isso não é despejo).
+  st.auth = {
+    signOut(o) { st.saiu++; st.escopo = o && o.scope; return Promise.resolve({ error: null }); },
+    getSession() { return Promise.resolve({ data: { session: st.semSessao ? null : { access_token: 'x' } } }); },
+  };
   // Entrega os pedidos pendentes, um por vez, na ordem em que saíram.
   st.soltaTudo = async function () { while (st.pend.length) { st.pend.shift()(); await new Promise((r) => setImmediate(r)); } };
   return st;
@@ -221,6 +226,19 @@ const roda = (c, js) => vm.runInContext(js, c);
     const i = html.lastIndexOf('doLogin=function(u){');
     ok(i > 0 && /sessaoEncerrada=false;/.test(html.slice(i, i + 1500)), 'doLogin: um login novo na aba volta a aceitar respostas');
     ok(/function mesmaContaQue\(uid\)\{return !sessaoEncerrada&&contaAtual\(\)===\(uid\|\|null\);\}/.test(html), 'mesmaContaQue: recusa tudo depois da derrubada');
+  }
+
+  // 🧨 08/12/2026. O professor: "toda vez que eu já estou dentro da plataforma e dou F5, ele volta
+  // para a tela do site, pede para entrar novamente como se fosse o primeiro acesso". A RPC devolve
+  // `false` TAMBÉM quando a chamada chega sem sessão (auth.uid() nulo: token vencido, ainda não
+  // anexado ou em renovação) — e o cliente lia isso como "outro aparelho entrou" e dava signOut.
+  // Agora só derruba com a sessão na mão.
+  {
+    const dt = (html.match(/function deviceTick\(\)\{[\s\S]*?\n\}/) || [''])[0].replace(/\s+/g, ' ');
+    ok(/if\(!\(res&&res\.data===false\)\)return;/.test(dt), '🧨 sai cedo quando a RPC não disse false');
+    ok(/client\.auth\.getSession\(\)\.then\(function\(s\)\{ if\(s&&s\.data&&s\.data\.session\)onSessionEvicted\(\); \}/.test(dt),
+      '🧨 false sem sessão NÃO derruba o aluno (só derruba se a sessão existir)');
+    ok(!/if\(res&&res\.data===false\)onSessionEvicted\(\);/.test(dt), 'a leitura antiga, que derrubava direto, saiu');
   }
 
   terminou = true;

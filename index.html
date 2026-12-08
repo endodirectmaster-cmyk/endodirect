@@ -14304,7 +14304,14 @@ function deviceTick(){
   }
   lastDeviceTickAt=Date.now();
   try{client.rpc('endodirect_session_check',{p_device_id:getDeviceId()}).then(function(res){
-    if(res&&res.data===false)onSessionEvicted();
+    if(!(res&&res.data===false))return;
+    // 🧨 `false` TAMBÉM QUER DIZER "a chamada chegou sem sessão" (08/12/2026). A RPC devolve false
+    // quando auth.uid() é nulo — token vencido, ainda não anexado ou em renovação —, e isso não é
+    // "outro aparelho entrou". Tratar como despejo fazia signOut: o aluno era posto para fora e, no
+    // F5 seguinte, caía na tela do site como se nunca tivesse entrado. Só derruba com sessão na mão.
+    try{client.auth.getSession().then(function(s){
+      if(s&&s.data&&s.data.session)onSessionEvicted();
+    },function(){});}catch(e){}
   },function(){});}catch(e){}
 }
 // Checagem disparada por atividade (navegação/foco), no máximo 1× a cada 4s.
