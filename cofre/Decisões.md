@@ -8,6 +8,25 @@ atualizado: 2026-12-08
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🧨 "A PLATAFORMA ESTÁ ERRADA" ERA UM PERFIL DO CHROME (2026-12-08). CORRIGE O ITEM ABAIXO.**
+  A conta de vitrine aparecia em degustação, o F5 pedia o cadastro de novo e saía "Sem conexão com o
+  servidor". Eu culpei a renovação do token e publiquei a v602 atrás disso. **Estava errado.** O que os
+  registros de borda mostraram depois: desde as 10h28, **um único navegador** — um IP, um user-agent,
+  o Chrome do Mac dele — levou **330 recusas 401**; nenhum outro aluno. E `auth.sessions` fechou o caso:
+  o Mac **entrou 9 vezes** naquele dia e **nenhuma das 9 sessões foi usada ou renovada** (`refreshed_at`
+  nulo em todas), enquanto a sessão do Windows da MESMA conta renovava sem falha. Ou seja: o servidor
+  entregava a credencial e aquele perfil do Chrome não a guardava.
+  - **🧨 O teste que decide em 1 minuto, e que eu devia ter pedido primeiro: janela anônima.** Lá a conta
+    abriu Gold, completa. Site certo, conta certa, servidor certo → o defeito é do perfil do navegador.
+    Na anônima o Chrome desliga as extensões; foi por aí que destravou.
+  - **Ordem certa de conserto, da que não perde nada para a que perde:** (1) desligar as extensões e
+    recarregar; (2) só então apagar os dados do site. Entre a quebra e o conserto **nada do que a pessoa
+    fez naquele navegador chegou ao servidor** — apagar os dados do site levaria junto o trabalho do dia.
+  - **🧨 Efeito colateral a conferir depois:** a janela de cadastro forçada SOBRESCREVE o `user_profile`.
+    Nesse caso o perfil da conta de vitrine passou de "Endocrinologista" para "Residente".
+  - **🧨 Lição de método:** antes de mexer no código, separe "é de todo mundo?" de "é deste navegador?".
+    Uma consulta de 10 segundos (contar IPs e user-agents distintos entre os 401) responde. Eu publiquei
+    duas versões antes de fazer essa pergunta.
 - **🧨 LISTA DE ACESSOS VAZIA PODE SER TOKEN VENCIDO, NÃO CONTA SEM PACOTE (2026-12-08, v602, PR #1317).**
   O professor relatou duas vezes que a conta de vitrine (aquela que nós, professores, usamos para ver o
   painel do aluno) mostrava "🎁 Modo degustação" e que o F5 jogava de volta para o site. Minhas duas

@@ -519,8 +519,12 @@ Login único no domínio `endodirect.com.br` (não no do parceiro: a recuperaç�
     `endodirect_session_check` devolve `false` e `endodirect_acessos_ativos` devolve `[]` — a conta paga
     aparece em degustação e o F5 cai no site. Antes de mexer na tela, rode
     `select device_id, last_seen from endodirect_devices where user_id='<id>' order by last_seen desc;`
-    e compare com a hora em que a pessoa diz estar usando. Conserto do lado do aluno: Sair e entrar de
-    novo (F5 reaproveita o token quebrado). Do lado do código: v602, ver [[Decisões]] 2026-12-08.
+    e compare com a hora em que a pessoa diz estar usando. 🧨 **Sair e entrar NÃO resolve** se a causa
+    for o navegador: `auth.sessions` mostrou 9 logins seguidos desse aparelho com `refreshed_at` nulo em
+    todos — o servidor dava a sessão e o Chrome não a guardava. Confirme com `select count(distinct
+    log_attributes['request.headers.cf_connecting_ip']) ... where response.status_code='401'` nos
+    `edge_logs`: 1 IP = problema daquele navegador, vários = problema nosso. Depois peça o teste da
+    janela anônima. Ver [[Decisões]] 2026-12-08.
 
 ## Save do estado global (admin) e concorrência
 O save do admin (`saveRemoteState`, role=admin) faz read-modify-write do `endodirect_global_state`: relê o payload, **preserva as chaves de servidor** (`radar_avisos`, `newsletter_*` — escritas só pelo cron) e, **se `updated_at` mudou desde o load** (`lastGlobalUpdatedAt`), MESCLA as coleções aditivas (`GLOBAL_MERGE_KEYS`: adm_cursos, podcasts, provas, mm_shared, diretrizes, diretrizes_temas, curso_mods_extra, adm_estudantes). A mescla é **baseada em baseline** (`mergeConcurrent`): parte do estado local atual (honra minhas exclusões/edições) e só acrescenta itens do servidor cuja chave é **nova desde o baseline da sessão** (`captureGlobalBaseline`, capturado junto com `lastGlobalUpdatedAt` no load e em cada save). Assim adições de outro editor/cron são preservadas e exclusões não voltam. **Histórico:** o #305 usava `unionBy` (server∪local), que ressuscitava exclusões — bug "apago tema de Diretrizes e volta no F5", disparado até pelo cron do radar bumpando `updated_at`. Substituído pelo merge com baseline em 2026-06-15.
