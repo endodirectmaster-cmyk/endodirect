@@ -265,6 +265,20 @@ const run = (c, codigo) => vm.runInContext(codigo, c);
   ok(/if\(bloq&&bloq\.classList\.contains\('on'\)\)/.test(corpo('showLockedPanel').replace(/\s+/g, ' ')) || /p\.classList\.add\('on'\)/.test(corpo('showLockedPanel')), 'showLockedPanel: o cartão de bloqueio é o painel #panel-locked com classe on (é o que reavaliarPainelAtual procura)');
 }
 
+// 🧨 08/12/2026. A conta de vitrine (Gold desde 31/08 no banco) apareceu em MODO DEGUSTAÇÃO no
+// navegador do professor. A RPC devolve array vazio tanto para quem não tem pacote quanto para a
+// chamada que chegou SEM SESSÃO (auth.uid() nulo). O cliente guardava esse vazio por 30 dias, e a
+// conta paga ficava presa na degustação até a cópia local vencer. Agora: vazio não se guarda, e a
+// 1ª resposta vazia vira uma segunda pergunta antes de valer.
+{
+  const da = corpo('definirAcessos').replace(/\s+/g, ' ');
+  ok(/if\(userAcessos\.length\)lsSet\('acessos'/.test(da) && /else lsSet\('acessos',null\);/.test(da),
+    '🧨 lista de acessos VAZIA nunca é guardada no aparelho');
+  const ca = corpo('carregarAcessos').replace(/\s+/g, ' ');
+  ok(/!res\.data\.length&&tentativa<2/.test(ca) && /carregarAcessos\(client,tentativa\+1,uid\)/.test(ca),
+    '🧨 1ª resposta vazia é perguntada de novo antes de virar degustação');
+}
+
 if (falhas.length) {
   console.error('test-acessos-pendentes: ' + falhas.length + ' falha(s)');
   falhas.forEach((f) => console.error('  ✗ ' + f));
