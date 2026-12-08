@@ -404,6 +404,7 @@ html[data-theme="light"] #login-screen{box-shadow:inset 0 env(safe-area-inset-to
 .breadcrumb b{color:var(--blue);font-weight:600}
 .ph{padding:1rem 1.5rem .35rem}
 .ph h1{font-size:1.35rem;font-weight:700;letter-spacing:-.02em}
+.ph-sub{margin:.3rem 0 0;font-size:.8rem;color:var(--t3);line-height:1.45;max-width:46rem}
 .ph p{font-size:.78rem;color:var(--t2)}
 .pc{padding:.8rem 1.5rem 3rem;max-width:none;width:100%}
 .card{background:var(--surface);border:1px solid var(--bd);border-radius:var(--r);padding:1rem 1.1rem}
@@ -1254,10 +1255,10 @@ body.mm-tela-cheia.mm-adm-inline #mm-live{position:relative;inset:auto;z-index:1
 .rsm-h:first-child{margin-top:.1rem}
 .rsm-sub{font-size:.84rem;font-weight:700;color:var(--tx);margin:.8rem 0 .35rem}
 .rsm ul{list-style:none;margin:0 0 .25rem;padding:0;display:flex;flex-direction:column;gap:.34rem}
-.rsm li{position:relative;padding-left:1.05rem;color:var(--t2);line-height:1.56;text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+.rsm li{position:relative;padding-left:1.05rem;color:var(--t2);line-height:1.56;text-align:justify;-webkit-hyphens:none;hyphens:none}
 .rsm li:before{content:"•";position:absolute;left:.2rem;top:-.02rem;color:var(--blue2);font-weight:800}
 .rsm li b,.rsm li strong{color:var(--tx)}
-.rsm p{margin:.3rem 0 .55rem;color:var(--t2);text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+.rsm p{margin:.3rem 0 .55rem;color:var(--t2);text-align:justify;-webkit-hyphens:none;hyphens:none}
 /* Resumo da aula justificado (14/11/2026; professor, com print da aba Resumo: "Deixar no formato justificado"). */
 /* Convite ao plano, embaixo das aulas de um curso que o aluno só prova. */
 .amostra-cta{border:1px solid var(--gold);background:linear-gradient(180deg,var(--gold-l),transparent)}
@@ -1619,7 +1620,7 @@ html[data-theme="light"] .mural-text .mural-h1,html[data-theme="light"] .mural-t
    cartão de revisão do tema escuro; toca e amplia (ensureLightbox, classe qp-zoom). */
 .qp-expfig{margin:.6rem 0 .1rem;padding:.45rem;background:#fff;border:1px solid #d1d5db;border-radius:8px}
 .qp-expfig img{display:block;max-width:100%;max-height:440px;margin:0 auto;border-radius:4px}
-.qp-expfig figcaption{margin-top:.4rem;font-size:.7rem;line-height:1.45;color:#4b5563;text-align:justify;text-align-last:left;-webkit-hyphens:auto;hyphens:auto;font-style:normal}
+.qp-expfig figcaption{margin-top:.4rem;font-size:.7rem;line-height:1.45;color:#4b5563;text-align:justify;text-align-last:left;-webkit-hyphens:none;hyphens:none;font-style:normal}
 /* a linha da origem não é justificada: com duas palavras e o nome do capítulo, ela
    abria buracos ("📚      Resumos   ·   Tratamento") no celular */
 .qp-expfig-src{display:block;font-weight:700;color:#374151;margin-bottom:.1rem;text-align:left;-webkit-hyphens:manual;hyphens:manual}
@@ -2474,6 +2475,10 @@ html[data-theme="light"] .adm-toc-it.on{color:#2f5fc4}
 .pod-ouvido-tag{display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;background:rgba(52,211,153,.14);color:var(--grn);font-size:.68rem;font-weight:700;white-space:nowrap}
 .pod-acoes{margin-top:.55rem;display:flex;gap:.4rem;flex-wrap:wrap}
 .pod-card.pod-ouvido .pod-ico{box-shadow:inset 0 0 0 2px var(--grn)}
+/* Duração do episódio na linha da data (08/12/2026): fica vazia enquanto o navegador não leu os
+   metadados, em vez de mostrar um "0:00" que não é verdade. */
+.pod-dur{font-size:.66rem;color:var(--t3);font-weight:600}
+.pod-dur:empty{display:none}
 .pod-prog .pod-oculta{display:inline-flex;align-items:center;gap:.35rem;font-size:.76rem;color:var(--t2);cursor:pointer;white-space:nowrap}
 .pod-prog .pod-oculta input{accent-color:var(--grn);width:15px;height:15px;margin:0}
 .pod-corpo{margin-left:calc(46px + .8rem)}
@@ -2888,7 +2893,7 @@ html[data-theme="light"] .dir-back{background:#f8f9fc;border-color:var(--bd2);co
 .curso-aula-card .cac-tags{display:flex;flex-wrap:wrap;gap:.3rem}
 .curso-aula-card .cac-seta{font-size:1.4rem;color:var(--t3);flex-shrink:0;line-height:1}
 /* Podcasts: descrição em parágrafos, justificada (14/11/2026). */
-.pod-desc{font-size:.7rem;color:var(--t3);line-height:1.5;margin:0 0 .5rem;text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+.pod-desc{font-size:.7rem;color:var(--t3);line-height:1.5;margin:0 0 .5rem;text-align:justify;-webkit-hyphens:none;hyphens:none}
 .pod-desc p{margin:0 0 .4rem}
 .pod-desc p:last-child{margin-bottom:0}
 .pod-desc .pod-desc-ref{font-weight:700;margin-top:.55rem;margin-bottom:.15rem;text-align:left}
@@ -2955,6 +2960,43 @@ html[data-theme="dark"] .dsb-selo-ano{color:#fbbf24}
    uma lista do próprio resumo (o resumo às vezes termina numa lista). */
 .dir-pts{margin-top:.9rem;padding:.75rem .9rem;border:1px solid var(--bd2);border-radius:12px;background:var(--s2)}
 .dir-pts-h{font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--t2);margin-bottom:.35rem}
+/* ── PÁGINA DA DIRETRIZ E DO CAPÍTULO (08/12/2026, prévia "Plataforma_2") ───────────────────────
+   Caixa "Pontos principais" no topo, em navy nos dois temas — é o bloco que abre a página e precisa
+   se destacar do texto corrido, como já acontece no "Na prática" do Mural. */
+.dir-pts-topo{margin:0 0 1.1rem;padding:.9rem 1.05rem;background:#0f2138;border:1px solid #1d3a5c;border-radius:14px}
+.dir-pts-topo .dir-pts-h{color:#fbbf24;font-size:.68rem;letter-spacing:.09em;margin-bottom:.5rem}
+.dir-pts-topo ul{margin:0;padding-left:1.15rem;list-style:disc}
+.dir-pts-topo li{color:#dbe6f7;margin:.34rem 0;font-size:.86rem;line-height:1.55;text-align:left;text-align-last:left}
+.dir-pts-topo li::marker{color:#60a5fa}
+.dir-pts-topo b,.dir-pts-topo strong{color:#93c5fd}
+.dir-pts-mais{margin-top:.55rem}
+.dir-pts-mais>summary{cursor:pointer;font-size:.74rem;font-weight:700;color:#93c5fd;list-style:none}
+.dir-pts-mais>summary::-webkit-details-marker{display:none}
+.dir-pts-mais>summary::before{content:'▸ ';}
+.dir-pts-mais[open]>summary::before{content:'▾ ';}
+.dir-pts-mais ul{margin-top:.45rem}
+/* Etiquetas do cabeçalho: sociedade, ano e tempo de leitura, logo abaixo do título. */
+.dir-cab-selos{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin-top:.5rem}
+.dir-cab-selos .dsb-selo{margin-top:0}
+.dir-cab-selos .dir-leitura{font-size:.72rem;color:var(--t3)}
+/* Duas colunas: o texto à esquerda e, à direita, o índice das seções e os atalhos de estudo. */
+.dir-pag{display:grid;grid-template-columns:minmax(0,1fr) 15.5rem;gap:1.1rem;align-items:start}
+.dir-pag-main{min-width:0}
+.dir-lado{position:sticky;top:84px;display:flex;flex-direction:column;gap:.7rem}
+.dir-lado-bl{background:var(--surface);border:1px solid var(--bd);border-radius:12px;padding:.75rem .85rem}
+.dir-lado-h{font-size:.64rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);margin-bottom:.5rem}
+.dir-sum{display:flex;flex-direction:column;gap:.1rem}
+.dir-sum-a{text-align:left;border:0;background:transparent;color:var(--t2);font-family:var(--font);font-size:.78rem;line-height:1.35;padding:.26rem .3rem;border-radius:7px;cursor:pointer}
+.dir-sum-a:hover{background:var(--s2);color:var(--blue)}
+.dir-sum-a.n2{padding-left:.9rem;font-size:.74rem;color:var(--t3)}
+.dir-lado-bts{display:flex;flex-direction:column;gap:.4rem}
+.dir-lado-bts .btn{width:100%;justify-content:center;text-align:center}
+@media(max-width:1100px){
+  /* Sem espaço para a coluna, a lateral desce: primeiro os atalhos, porque o índice numa tela
+     estreita é rolagem a mais para chegar ao texto. */
+  .dir-pag{grid-template-columns:minmax(0,1fr)}
+  .dir-lado{position:static;flex-direction:column-reverse;margin-top:1rem}
+}
 /* ESTUDOS-CHAVE NO FIM DO CAPÍTULO e REVISÃO RÁPIDA DOS ESTUDOS (17/11/2026) */
 .dir-estudos{margin:1.1rem 0 .4rem;padding:.85rem .9rem;border:1px solid var(--bd2);border-radius:14px;background:var(--s2)}
 .dir-estudos-h{font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--t2);margin-bottom:.55rem}
@@ -2972,7 +3014,7 @@ html[data-theme="dark"] .dsb-selo-ano{color:#fbbf24}
 .dir-rev-tema{font-size:1.08rem;font-weight:800;color:var(--tx);line-height:1.25}
 .dir-rev-fonte{font-size:.74rem;color:var(--t3);margin:.15rem 0 .6rem}
 .dir-rev-card ul{margin:0;padding-left:1.1rem}
-.dir-rev-card li{margin:.32rem 0;font-size:.86rem;line-height:1.45;text-align:justify;text-align-last:left;-webkit-hyphens:auto;hyphens:auto}
+.dir-rev-card li{margin:.32rem 0;font-size:.86rem;line-height:1.45;text-align:justify;text-align-last:left;-webkit-hyphens:none;hyphens:none}
 .dir-rev-abre{margin-top:.75rem}
 .dash-cont{display:flex;align-items:center;gap:.8rem;cursor:pointer;padding:.85rem 1rem}
 .dash-cont:hover,.dash-cont:focus-visible{border-color:var(--blue)}
@@ -3294,10 +3336,12 @@ span.wh-azul,span.wh-verde,span.wh-vermelho,span.wh-dourado,span.wh-roxo,span.wh
    como nas diretrizes, mural de artigos, sempre no modo justificado"). Os parágrafos já eram (só no celular); os
    itens de lista (•) e as faixas da ficha do artigo, não. Agora: parágrafos e itens de lista dos Resumos e das
    Diretrizes em toda largura, itens de lista do Mural e as faixas "Segurança"/"O que muda na prática". Títulos e
-   tabelas seguem à esquerda. hyphens:auto (a página é pt-BR) evita os buracos numa coluna estreita. Alinhamento
+   tabelas seguem à esquerda. 🧨 hyphens:none desde 08/12/2026: o professor viu "pre-dominaram" e
+   "docu-mento" na tela e pediu o fim da palavra partida. O buraco entre palavras na coluna estreita
+   é o preço aceito — a mesma decisão do card do Mural, no mesmo dia. Alinhamento
    escolhido no editor (L/C/D, estilo em linha) continua mandando. */
-.dir-card .dir-texto p,.dir-card .dir-texto li,.mural-text .mural-ul li,.dir-ficha .fx-band>span:last-child{text-align:justify;text-align-last:left;-webkit-hyphens:auto;hyphens:auto}
-.mural-text{-webkit-hyphens:auto;hyphens:auto}
+.dir-card .dir-texto p,.dir-card .dir-texto li,.mural-text .mural-ul li,.dir-ficha .fx-band>span:last-child{text-align:justify;text-align-last:left;-webkit-hyphens:none;hyphens:none}
+.mural-text{-webkit-hyphens:none;hyphens:none}
 .dir-card .dir-texto table{border-collapse:collapse;width:fit-content;max-width:100%;margin:.7rem auto;font-size:.8rem;display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .dir-card .dir-texto th,.dir-card .dir-texto td{border:1px solid var(--bd2);padding:.42rem .6rem;text-align:left;vertical-align:top;line-height:1.45}
 .dir-card .dir-texto th{background:var(--s2);color:var(--tx);font-weight:700;white-space:nowrap}
@@ -3813,7 +3857,7 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 @media(prefers-reduced-motion:reduce){.mv-gerando .spin{animation:none}.mv-card{transition:none}.mv-card:hover{transform:none}}
 .mv-simples .mural-text{font-size:.88rem}
 /* texto justificado (computador e celular) */
-.mv-sec p,.mv-sec li,.mv-met dd,.mv-frase,.mv-cautela,.mv-resumo,.mv-destaque span,.mv-nota,.mv-sub,.mv-simples .mural-text{text-align:justify;text-align-last:left;-webkit-hyphens:auto;hyphens:auto}
+.mv-sec p,.mv-sec li,.mv-met dd,.mv-frase,.mv-cautela,.mv-resumo,.mv-destaque span,.mv-nota,.mv-sub,.mv-simples .mural-text{text-align:justify;text-align-last:left;-webkit-hyphens:none;hyphens:none}
 @media(max-width:700px){
   .mv-grade{grid-template-columns:minmax(0,1fr);gap:.75rem}
   .mv-busca input{font-size:16px}
@@ -3853,7 +3897,7 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 :is(#pod-list,#adm-pod-lista) .pod-data{margin-left:auto;font-size:.7rem;color:var(--t3)}
 :is(#pod-list,#adm-pod-lista) .pod-ouvido-tag{font-size:.64rem}
 :is(#pod-list,#adm-pod-lista) .pod-nome{margin:0;display:block;font-size:.98rem;line-height:1.35;font-weight:700;color:var(--tx);text-wrap:balance}
-:is(#pod-list,#adm-pod-lista) .pod-card .pod-desc{margin:0;font-size:.8rem;line-height:1.55;color:var(--t2);text-align:justify;text-align-last:left;-webkit-hyphens:auto;hyphens:auto;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+:is(#pod-list,#adm-pod-lista) .pod-card .pod-desc{margin:0;font-size:.8rem;line-height:1.55;color:var(--t2);text-align:justify;text-align-last:left;-webkit-hyphens:none;hyphens:none;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 :is(#pod-list,#adm-pod-lista) .pod-card .pod-desc p{display:inline;margin:0}
 :is(#pod-list,#adm-pod-lista) .pod-card .pod-desc p+p::before{content:' '}
 :is(#pod-list,#adm-pod-lista) .pod-card.pod-aberto .pod-desc{display:block;-webkit-line-clamp:unset;overflow:visible}
@@ -5889,7 +5933,7 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
             <button class="sb-item" data-p="qotd"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15.5" rx="2.2"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"/></svg><span class="sb-tx">Questão do Dia</span><span class="sb-dot" id="sb-dot-qotd" style="display:none" title="Questão de hoje ainda não respondida"></span></button>
             <button class="sb-item" data-p="simfull"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7"/><path d="M12 9.5v4l2.6 2M9.5 3h5M18.5 6.5l1.5-1.5"/></svg><span class="sb-tx">Simulado</span></button>
             <button class="sb-item" data-p="sim"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v5.5a4 4 0 0 0 8 0V3.5"/><path d="M10 13v1.5a5 5 0 0 0 10 0V12"/><circle cx="20" cy="10" r="2"/></svg><span class="sb-tx">OSCE</span></button>
-            <button class="sb-item" data-p="rx"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 3.9a4.8 4.8 0 0 1 6.8 6.8l-6.7 6.7a4.8 4.8 0 0 1-6.8-6.8z"/><path d="M7.3 7.2l6.8 6.8"/></svg><span class="sb-tx">Prescrição simulada</span></button>
+            <button class="sb-item" data-p="rx"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 3.9a4.8 4.8 0 0 1 6.8 6.8l-6.7 6.7a4.8 4.8 0 0 1-6.8-6.8z"/><path d="M7.3 7.2l6.8 6.8"/></svg><span class="sb-tx">Prescrição comentada</span></button>
             <button class="sb-item" data-p="flash"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="13.5" height="11.5" rx="2"/><path d="M7.5 7.5V6A1.5 1.5 0 0 1 9 4.5h10.5A1.5 1.5 0 0 1 21 6v9a1.5 1.5 0 0 1-1.5 1.5h-3"/></svg><span class="sb-tx">Flashcards</span></button>
             <button class="sb-item" data-p="sr"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 10.5A7.5 7.5 0 0 0 5.6 7.4L4.5 8.8M4.5 4.5v4.3h4.3M4.5 13.5a7.5 7.5 0 0 0 13.9 3.1l1.1-1.4M19.5 19.5v-4.3h-4.3"/></svg><span class="sb-tx">Revisão</span><span class="sb-bdg" id="sb-bdg-sr" style="display:none" title="Cartões para revisar hoje"></span></button>
             <button class="sb-item" data-p="mmap"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="6" r="1.9"/><circle cx="19" cy="6" r="1.9"/><circle cx="5" cy="18" r="1.9"/><circle cx="19" cy="18" r="1.9"/><path d="M6.5 7.3l3.4 3M17.5 7.3l-3.4 3M6.5 16.7l3.4-3M17.5 16.7l-3.4-3"/></svg><span class="sb-tx">Mapas mentais</span></button>
@@ -6306,8 +6350,10 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
     </div>
 
     <div class="panel" id="panel-rx">
-      <div class="breadcrumb">Dashboard <b>/ Prescrição Simulada</b></div>
-      <div class="ph"><h1>Prescrição Simulada</h1></div>
+      <!-- 08/12/2026, prévia "Plataforma_4": um nome só, "Prescrição comentada", no menu e na
+           página; sem o título repetido e sem o caminho "DASHBOARD /", que só existia nesta tela
+           e no Consultório e não levava a lugar nenhum. -->
+      <div class="ph"><h1>Prescrição comentada</h1><p class="ph-sub">Monte a prescrição de um caso simulado e receba os comentários do professor.</p></div>
       <div class="pc">
         <div class="gen-box">
           <div class="g3" style="margin-bottom:.65rem">
@@ -6331,7 +6377,9 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
     </div>
 
     <div class="panel" id="panel-presc">
-      <div class="breadcrumb">Dashboard <b>/ Consultório</b></div>
+      <!-- 08/12/2026: o caminho "DASHBOARD /" saiu daqui e da Prescrição comentada. Eram as duas
+           únicas telas que ainda o mostravam: as demais trocam o conteúdo do painel ao abrir e o
+           caminho estático some junto. -->
       <div class="ph"><h1>Consultório</h1></div>
       <div class="pc">
         <div id="presc-tool"></div>
@@ -14373,7 +14421,7 @@ function carregaAdmUso(cb,forca){
 }
 var USO_RETRATO_ROTULOS={quest:'Banco de questões (respondeu)',qotd:'Questão do Dia (respondeu)',sr:'Revisão espaçada',flash:'Flashcards (revisou cartões)',
   cursos:'Cursos (concluiu aula)',plano:'Plano de estudo (montou)',simfull:'Simulado (fez)',mmap:'Mapas mentais próprios',notas:'Caderno (escreveu nota)',
-  crono:'Cronograma (montou)',rx:'Prescrição Simulada (emitiu)'};
+  crono:'Cronograma (montou)',rx:'Prescrição comentada (emitiu)'};
 function admUsoHTML(){
   var d=admUsoData[admUsoDias];
   // RECOLHIDO E MAIS ABAIXO (professor, 18/11/2026: "essa questão das ferramentas utilizadas pode deixar de
@@ -15399,7 +15447,7 @@ function startAppleSignIn(){
   }).then(function(){appleEmAndamento=false;});
 }
 
-var PANEL_LABELS={dash:'Dashboard',desemp:'Desempenho',plano:'Plano de estudo',quest:'Banco de questões',qotd:'Questão do Dia',flash:'Flashcards',mmap:'Mapas Mentais',podcast:'Podcasts',cursos:'Cursos',crono:'Cronograma',sr:'Revisão',erros:'Caderno de erros',sim:'OSCE',simfull:'Simulado',calc:'Calculadoras',rx:'Prescrição Simulada',presc:'Consultório',art:'Resumidor',notas:'Caderno',favs:'Favoritos',mural:'Mural de artigos',aovivo:'Aula ao vivo',parceria:'Minha parceria',congressos:'Congressos',ref:'Diretrizes',resu:'Resumos',chat:'Chat IA',perfil:'Perfil',support:'Suporte',adm:'Painel Admin'};
+var PANEL_LABELS={dash:'Dashboard',desemp:'Desempenho',plano:'Plano de estudo',quest:'Banco de questões',qotd:'Questão do Dia',flash:'Flashcards',mmap:'Mapas Mentais',podcast:'Podcasts',cursos:'Cursos',crono:'Cronograma',sr:'Revisão',erros:'Caderno de erros',sim:'OSCE',simfull:'Simulado',calc:'Calculadoras',rx:'Prescrição comentada',presc:'Consultório',art:'Resumidor',notas:'Caderno',favs:'Favoritos',mural:'Mural de artigos',aovivo:'Aula ao vivo',parceria:'Minha parceria',congressos:'Congressos',ref:'Áreas',resu:'Áreas',chat:'Chat IA',perfil:'Perfil',support:'Suporte',adm:'Painel Admin'};
 function closeMobileNav(){
   document.body.classList.remove('mobile-nav-open');
   var b=document.getElementById('btn-mobile-nav');
@@ -19648,9 +19696,45 @@ function podPlayerHTML(p){
   if(p&&p.tipo==='spotify')return '<div class="pod-spotify">'+podcastPlayerHTML(p)+'</div>';
   return '<div class="pod-player"><button type="button" class="pod-play" data-pod-play aria-label="Ouvir o episódio">'+POD_ICO_PLAY+'</button>'
     +'<input type="range" class="pod-barra" data-pod-barra min="0" max="1000" step="1" value="0" aria-label="Posição no episódio">'
-    +'<span class="pod-tempo" data-pod-tempo>0:00</span>'
+    +'<span class="pod-tempo" data-pod-tempo>'+esc(podTempoInicial(p))+'</span>'
     +'<button type="button" class="pod-vel" data-pod-vel aria-label="Velocidade do áudio">'+podVelTxt(podVel)+'</button>'
-    +'<audio preload="none" src="'+esc((p&&p.audio)||'')+'"></audio></div>';
+    // 🧨 preload="metadata" só quando o cartão chega perto da tela (podDurObservar): com 213
+    // episódios na lista, pedir os metadados de todos de uma vez é uma enxurrada de requisições.
+    +'<audio preload="none" data-pod-audio="'+esc(podKey(p))+'" src="'+esc((p&&p.audio)||'')+'"></audio></div>';
+}
+// ── DURAÇÃO DO EPISÓDIO (08/12/2026) ───────────────────────────────────────────────────────────
+// O feed não traz a duração, e o <audio> só a conhece depois de carregar os metadados. Então: a
+// primeira vez que o episódio aparece na tela, o navegador lê os metadados e a duração fica
+// guardada neste aparelho; da segunda em diante o cartão já abre com ela.
+var POD_DUR_KEY='pod_dur',podDurCache=(function(){try{var c=lsGet(POD_DUR_KEY);return (c&&typeof c==='object')?c:{};}catch(e){return {};}})();
+function podDurMin(seg){seg=Math.max(0,Math.round(+seg||0));return seg?Math.max(1,Math.round(seg/60)):0;}
+function podDurTxt(p){var d=podDurCache[podKey(p)];var m=podDurMin(d);return m?(m+' min'):'';}
+function podDurGuarda(k,seg){
+  if(!k||!(seg>0)||!isFinite(seg))return;
+  if(podDurCache[k]===Math.round(seg))return;
+  podDurCache[k]=Math.round(seg);
+  try{lsSet(POD_DUR_KEY,podDurCache);}catch(e){}
+  try{
+    document.querySelectorAll('[data-pod-dur="'+(window.CSS&&CSS.escape?CSS.escape(k):k)+'"]').forEach(function(e){e.textContent=podDurMin(seg)+' min';});
+  }catch(e){}
+}
+function podTempoInicial(p){var d=podDurCache[podKey(p)];return d?('0:00 / '+podTempoTxt(d)):'0:00';}
+// Pede os metadados só do que está (ou vai ficar) visível.
+var podDurObs=null;
+function podDurObservar(root){
+  if(!root||typeof IntersectionObserver!=='function')return;
+  if(!podDurObs)podDurObs=new IntersectionObserver(function(ents){
+    ents.forEach(function(en){
+      if(!en.isIntersecting)return;
+      var a=en.target;podDurObs.unobserve(a);
+      if(podDurCache[a.getAttribute('data-pod-audio')||''])return;
+      try{a.preload='metadata';a.load();}catch(e){}
+    });
+  },{rootMargin:'300px'});
+  root.querySelectorAll('audio[data-pod-audio]').forEach(function(a){
+    if(podDurCache[a.getAttribute('data-pod-audio')||''])return;
+    try{podDurObs.observe(a);}catch(e){}
+  });
 }
 var POD_VELS=[1,1.25,1.5,1.75,2],podVel=(function(){var v=+lsGet('pod_vel');return POD_VELS.indexOf(v)>=0?v:1;})(),podPlayerLigado=false;
 function podVelTxt(v){return String(v).replace('.',',')+'×';}
@@ -19703,6 +19787,11 @@ function podPlayerLigar(){
   };
   document.addEventListener('pause',parou,true);document.addEventListener('ended',parou,true);
   ['timeupdate','loadedmetadata','durationchange'].forEach(function(n){document.addEventListener(n,function(ev){var a=noCard(ev);if(a)podPlayerPinta(a);},true);});
+  // Assim que o navegador sabe quanto dura, o cartão mostra os minutos e o aparelho guarda o valor.
+  ['loadedmetadata','durationchange'].forEach(function(n){document.addEventListener(n,function(ev){
+    var a=ev.target;if(!a||!a.getAttribute||!a.getAttribute('data-pod-audio'))return;
+    podDurGuarda(a.getAttribute('data-pod-audio'),a.duration);
+  },true);});
   // Barra: arrastar leva o áudio ao ponto; se ainda não carregou, começa a tocar dali.
   document.addEventListener('input',function(ev){
     var r=ev.target;if(!r||!r.matches||!r.matches('.pod-area [data-pod-barra]'))return;
@@ -19721,7 +19810,10 @@ function podCardHTML(p,adm){
   var a=podArea(p),dt=podDataStr(p),pt=podDescPartes(p.desc),tp=podTituloPartes(p.title),ok=!adm&&podOuvido(p);
   return '<article class="pod-card'+(ok?' pod-ouvido':'')+'" data-pod-at="'+(+p.at||0)+'" data-pod-key="'+esc(podKey(p))+'">'
     +'<div class="pod-meta">'+(tp.num?'<span class="pod-num">'+esc(tp.num)+'</span>':'')+'<span class="'+podSubClasse(a)+'">'+esc(rotuloSubesp(a))+'</span>'
-    +(ok?'<span class="pod-ouvido-tag">✓ Ouvido</span>':'')+(dt?'<span class="pod-data">'+esc(dt)+'</span>':'')+'</div>'
+    +(ok?'<span class="pod-ouvido-tag">✓ Ouvido</span>':'')+(dt?'<span class="pod-data">'+esc(dt)+'</span>':'')
+    // Duração real do episódio (08/12/2026): sai do cache quando já foi medida, senão o player a
+    // aprende e pinta aqui. Antes o cartão não dizia quanto dura, e o player ficava em "0:00".
+    +'<span class="pod-dur" data-pod-dur="'+esc(podKey(p))+'">'+esc(podDurTxt(p))+'</span></div>'
     +'<h3 class="pod-nome">'+esc(tp.tit).replace(/([A-Za-z])-(\d)/g,'$1&#8209;$2')+'</h3>'
     +(pt.texto.length?'<div class="pod-desc">'+pt.texto.map(function(x){return '<p>'+esc(x)+'</p>';}).join('')+'</div>'
       +'<button type="button" class="pod-mais" data-pod-mais aria-expanded="false">Ler mais</button>':'')
@@ -19777,6 +19869,7 @@ function renderPodcasts(){
     +'<div class="pod-grade">'+_mostra.map(function(p){return podCardHTML(p);}).join('')+'</div>'+muralPagerHTML(podPagina,_pg.paginas,'pod-pag');
   podMaisAjusta(el);
   podAudioLigar(el);
+  podDurObservar(el); // duração real do episódio no cartão e no player (08/12/2026)
   qotdArchLigaPaginacao(el,'pod',function(n){podPor=n;lsSet('pod_por_pagina',n);podPagina=0;renderPodcasts();},function(d){podPagina+=d;renderPodcasts();});
 }
 // DESCRIÇÃO EM PARÁGRAFOS, JUSTIFICADA (14/11/2026). Print do professor na aba Podcasts:
@@ -19802,8 +19895,18 @@ function podDescParagrafos(t){
 // refs = a lista depois de "Referências:" ("Referencias usadas:", "Principais referencias:"), um item
 // por linha, sem o "•" do início (e "• a • b" colados numa linha viram itens separados).
 var POD_REF_CAB=/^(?:principais\s+)?refer[eê]ncias(?:\s+(?:usadas|utilizadas|bibliogr[aá]ficas))?\s*:?\s*(.*)$/i;
+// "Neste FD abordamos…" (08/12/2026, prévia "Plataforma_3"): a abertura que repete o nome do
+// episódio sai, e a descrição começa pelo conteúdo. A frase some só quando sobra texto depois dela;
+// se o parágrafo inteiro for a abertura, ele fica, para não deixar o card sem descrição nenhuma.
+var POD_ABERTURA=/^\s*(?:n[eo]ste\s+(?:epis[óo]dio|fd|podcast)[^,.:;]*|no\s+fd\s+de\s+hoje)\s*[,.:;–—-]?\s*(?:(?:n[óo]s\s+)?(?:abordamos|falamos|discutimos|conversamos|comentamos|tratamos|revisamos|apresentamos|explicamos|trazemos|vamos\s+falar)\s*(?:sobre|de|do|da|dos|das|o|a|os|as)?)?\s*/i;
+function podSemAbertura(t){
+  var x=String(t||'');
+  var y=x.replace(POD_ABERTURA,'').trim();
+  if(!y||y===x)return x;
+  return y.charAt(0).toUpperCase()+y.slice(1);
+}
 function podDescPartes(t){
-  var ls=podDescParagrafos(t),texto=[],links=[],refs=[],k=-1;
+  var ls=podDescParagrafos(t).map(function(x,i){return i===0?podSemAbertura(x):x;}),texto=[],links=[],refs=[],k=-1;
   for(var i=0;i<ls.length;i++){if(POD_REF_CAB.test(ls[i])){k=i;break;}}
   (k<0?ls:ls.slice(0,k)).forEach(function(x){(/^(?:acesse|siga)\b/i.test(x)?links:texto).push(x);});
   if(k>=0){
@@ -23878,7 +23981,12 @@ var refTipoSel='capitulo';        // aba Capítulos/Artigos ativa dentro dos Res
 // que o link antigo de Diretrizes continua funcionando.
 var refAba='diretriz';            // diretriz | capitulo | artigo — a aba aberta dentro da área
 function refAbaSet(a){
-  refAba=(a==='capitulo'||a==='artigo')?a:'diretriz';
+  // As três portas escritas por extenso de propósito: é assim que a varredura de "tela sem porta"
+  // (scripts/test-telas-com-porta.js) enxerga que todo estado que o código lê tem um controle real
+  // que chega nele. Com `refAba=(…)?a:'diretriz'` ela só via a porta da aba Diretrizes.
+  if(a==='capitulo')refAba='capitulo';
+  else if(a==='artigo')refAba='artigo';
+  else refAba='diretriz';
   refPrivadoMode=(refAba!=='diretriz');
   refTipoSel=(refAba==='artigo')?'artigo':'capitulo';
 }
@@ -23914,6 +24022,14 @@ function areaLista(){
   var out=DIR_SUBS.filter(function(s){return seen[s];});
   Object.keys(seen).forEach(function(s){if(DIR_SUBS.indexOf(s)<0)out.push(s);});
   return out;
+}
+// A área tem conteúdo novo em QUALQUER das três abas. O cartão da grade mostra só "Novo", sem o
+// número: o professor pediu a grade sem contagem (08/12/2026), mas o aviso do que entrou desde a
+// última visita é a primeira coisa que o aluno procura e não podia sumir junto.
+function areaTemNovo(sub){
+  return ['diretriz','capitulo','artigo'].some(function(a){
+    return refComAba(a,function(){return dirNovosNaSub(sub,dirIsVisible)>0;});
+  });
 }
 var AREA_ABAS=[['diretriz','Diretrizes'],['capitulo','Capítulos'],['artigo','Artigos']];
 function areaAbaNome(a){var o=AREA_ABAS.filter(function(x){return x[0]===a;})[0];return o?o[1]:'Diretrizes';}
@@ -24479,6 +24595,7 @@ function dirNovosNaSub(sub,vis){
 function novosSufixoHTML(n,fem){return n?' <span class="novo-selo">'+n+' nov'+(fem?(n===1?'a':'as'):(n===1?'o':'os'))+'</span>':'';}
 // Quando todos da área são novos, o número repetia a contagem logo abaixo ("79 novos" / "79 cards"; proposta 17).
 function novosDeTotalHTML(n,total,fem){return (n&&total&&n>=total)?' <span class="novo-selo">'+(fem?'Todas novas':'Todos novos')+'</span>':novosSufixoHTML(n,fem);}
+var PTS_TOPO=6; // quantos pontos principais a caixa do topo mostra antes do "Mais N pontos"
 // Um ponto-chave vira <li>. ⚠️ Marcador dentro do texto ("• Na SBD 2026, …")
 // somava ao da lista e a tela mostrava dois: as sínteses da SBD 2026 (DMPT,
 // neuropatia, perioperatório) foram gravadas com "• " em cada ponto, e o
@@ -24999,6 +25116,60 @@ document.addEventListener('error',function(ev){
   if(!(v.getAttribute('src')||v.getAttribute('data-hls')||v.currentSrc))return; // vídeo sem arquivo ainda
   videoFalhaMostrar(v);
 },true);
+// ── PÁGINA DA DIRETRIZ E DO CAPÍTULO: COLUNA DA DIREITA (08/12/2026) ────────────────────────────
+// Professor, prévia "Plataforma_2": "lateral com 'Seções desta diretriz' (âncoras) e 'Estudar este
+// tema' (atalhos para flashcards, mapa mental e questões do mesmo tema)".
+// O índice sai dos próprios títulos já renderizados do texto: nada de campo novo no banco, e um
+// capítulo sem subtítulo simplesmente não ganha índice.
+function dirSecoes(htmlCards){
+  var n=0,itens=[];
+  var out=String(htmlCards||'').replace(/<(h2|h3)\b([^>]*)>([\s\S]*?)<\/\1>/g,function(m,tag,attrs,txt){
+    if(/\bid=/.test(attrs))return m;
+    var t=String(txt).replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
+    if(!t)return m;
+    n++;
+    var id='dirsec-'+n;
+    itens.push({id:id,t:t,n:(tag==='h3'?2:1)});
+    return '<'+tag+attrs+' id="'+id+'">'+txt+'</'+tag+'>';
+  });
+  return {html:out,itens:itens};
+}
+function dirLadoHTML(secoes,o){
+  o=o||{};
+  var blocos=[];
+  // Índice só quando há mais de um título: com um só, ele repetiria o cabeçalho da página.
+  if(secoes&&secoes.length>1){
+    blocos.push('<div class="dir-lado-bl"><div class="dir-lado-h">Seções desta '+esc(o.rot||'página')+'</div><nav class="dir-sum">'
+      +secoes.map(function(s){return '<button type="button" class="dir-sum-a'+(s.n===2?' n2':'')+'" data-dir-sec="'+esc(s.id)+'">'+esc(s.t)+'</button>';}).join('')
+      +'</nav></div>');
+  }
+  var ac=[];
+  if(o.fc)ac.push('<button type="button" class="btn btn-primary btn-sm" data-dir-fmt="flash">Revisar '+o.fc+' flashcard'+(o.fc===1?'':'s')+'</button>');
+  if(o.mapa)ac.push('<button type="button" class="btn btn-outline btn-sm" data-dir-fmt="mapa">Abrir o mapa mental</button>');
+  // O nome do tema entra no botão quando é curto; senão o botão vira duas ou três linhas dentro da
+  // coluna estreita e some do campo de visão. Com tema longo, o rótulo cai para a área.
+  var _qt=tituloSentenca(o.tema||'');
+  ac.push('<button type="button" class="btn btn-outline btn-sm" data-dir-quest="'+esc(o.sub||'')+'" data-tema="'+esc(o.tema||'')+'">Fazer questões de '+esc((_qt&&_qt.length<=26)?_qt:(o.sub||'endocrinologia'))+'</button>');
+  blocos.push('<div class="dir-lado-bl"><div class="dir-lado-h">Estudar este tema</div><div class="dir-lado-bts">'+ac.join('')+'</div></div>');
+  return blocos.join('');
+}
+// Leva ao Banco de questões já filtrado na área e, quando o banco tiver um tema com o mesmo nome,
+// também no tema. O filtro de tema só existe depois que a área é escolhida, por isso em dois passos.
+function dirIrQuestoes(sub,tema){
+  goPanel('quest');
+  setTimeout(function(){
+    try{
+      var sel=document.getElementById('q-parea');
+      if(sel){sel.value=sub;sel.dispatchEvent(new Event('change',{bubbles:true}));}
+      if(!tema)return;
+      var ts=document.getElementById('q-ptema');if(!ts)return;
+      var alvo=estNorm(tema);
+      for(var k=0;k<ts.options.length;k++){
+        if(estNorm(ts.options[k].textContent||'')===alvo){ts.value=ts.options[k].value;ts.dispatchEvent(new Event('change',{bubbles:true}));return;}
+      }
+    }catch(e){}
+  },0);
+}
 function dirCardHTML(d,i){
   // Sem título por card: o tema (cabeçalho da aba) já é o título da seção.
   // Cabeçalho com a fonte só nos formatos Resumo/Mapa; nos Flashcards ele é omitido.
@@ -25047,6 +25218,18 @@ function dirCardHTML(d,i){
     // pode custar a seção dele, nunca o resumo inteiro.
     var figHTML=Array.isArray(d.figuras)&&d.figuras.length?dirFigurasHTML(d.figuras):'';
     var figInText=false;
+    // PONTOS PRINCIPAIS NO TOPO (08/12/2026, prévia "Plataforma_2"). A caixa abre a página, antes do
+    // texto corrido: é o que o aluno lê quando tem meio minuto. Mostra até PTS_TOPO itens, como o
+    // professor pediu ("4 a 6 itens"), e o restante fica a um toque — capítulo com 12 pontos é comum
+    // aqui, e cortar os últimos apagaria conteúdo que ele escreveu.
+    var _pts=Array.isArray(d.pts)?d.pts.filter(function(x){return String(x||'').trim();}):[];
+    if(_pts.length){
+      var _ptsVis=_pts.slice(0,PTS_TOPO),_ptsResto=_pts.slice(PTS_TOPO);
+      parts.push('<div class="dir-pts dir-pts-topo"><div class="dir-pts-h">Pontos principais</div>'
+        +'<ul>'+_ptsVis.map(dirPontoLI).join('')+'</ul>'
+        +(_ptsResto.length?('<details class="dir-pts-mais"><summary>Mais '+_ptsResto.length+(_ptsResto.length===1?' ponto':' pontos')+'</summary><ul>'+_ptsResto.map(dirPontoLI).join('')+'</ul></details>'):'')
+        +'</div>');
+    }
     if(d.resumo){
       var rz=String(d.resumo);
       // Marcador [[figura]] no texto → a figura aparece exatamente nesse ponto.
@@ -25060,7 +25243,6 @@ function dirCardHTML(d,i){
     // resumo e, quando o resumo termina numa lista (ex.: "Armadilhas de prova"),
     // virava visualmente uma continuação dela. mdInline (que já escapa) permite
     // **negrito** nos bullets, como no resto do conteúdo.
-    if(Array.isArray(d.pts)&&d.pts.length)parts.push('<div class="dir-pts"><div class="dir-pts-h">🔑 Pontos-chave</div><ul>'+d.pts.map(dirPontoLI).join('')+'</ul></div>');
     if(figHTML&&!figInText)parts.push(figHTML); // sem marcador → após os pontos-chave (padrão)
     if(Array.isArray(d.fluxogramas)&&d.fluxogramas.length)parts.push(dirFluxoHTML(d.fluxogramas));
     // ARTIGO com ficha: o infográfico vem primeiro e o texto corrido desce para
@@ -25519,7 +25701,8 @@ function diretrizesViewHTML(){
       +'<div class="dir-sub-grid resu-grade areas-grade">'+_areas.map(function(sub){
         // Degustação: a área com videoaula liberada avisa já na grade.
         var _vl=(_degU&&dirVideoAmostraDaSub(sub))?'<div class="dsb-vid">🎬 1 videoaula liberada</div>':'';
-        return '<button class="dir-sub-btn resu-subbtn" data-dir-sub="'+esc(sub)+'"><div class="dsb-ico">'+dirSubIcon(sub)+'</div><h3>'+esc(sub)+'</h3>'+_vl+((offlineIdx[sub]&&!offlineUsando)?'<div class="dsb-off">✓ disponível sem internet</div>':'')+'</button>';
+        var _nv=areaTemNovo(sub)?' <span class="novo-selo">Novo</span>':'';
+        return '<button class="dir-sub-btn resu-subbtn" data-dir-sub="'+esc(sub)+'"><div class="dsb-ico">'+dirSubIcon(sub)+'</div><h3>'+esc(sub)+_nv+'</h3>'+_vl+((offlineIdx[sub]&&!offlineUsando)?'<div class="dsb-off">✓ disponível sem internet</div>':'')+'</button>';
       }).join('')+'</div>';
   }
   // Nível 2 — grade de temas dentro da subespecialidade.
@@ -25561,7 +25744,7 @@ function diretrizesViewHTML(){
     // Capítulos dos Resumos (27/11/2026): numerados, com minutos/videoaulas e o progresso do aluno.
     var _resuCaps=refPrivadoMode&&!_isArt;
     var _infos=_resuCaps?temas.map(function(t){return resuCapInfo(refSubSel,t.tema,dirIsVisible);}):[];
-    return head2+(_resuCaps?resuResumoHTML(_infos)+(_deg1?'':resuProgressoHTML(temas)):'')+(_deg1?'':offlineBarraHTML(refSubSel))+_revBtn+'<div class="dir-sub-grid'+(refPrivadoMode?' resu-grade':'')+'">'+temas.map(function(t,ti){
+    return head2+(_resuCaps?resuResumoHTML(_infos)+(_deg1?'':resuProgressoHTML(temas)):'')+(_deg1?'':offlineBarraHTML(refSubSel))+_revBtn+'<div class="dir-sub-grid resu-grade">'+temas.map(function(t,ti){
       var lk=_deg1&&ti>0;
       if(_resuCaps)return resuCapCardHTML(t,ti+1,_infos[ti],lk,!_deg1);
       var _se=(refAba==='diretriz'&&!lk)?dirSeloHTML(dirTemaSelo(refSubSel,t.tema,dirIsVisible)):'';
@@ -25587,7 +25770,14 @@ function diretrizesViewHTML(){
     +'<button type="button" data-dir-back>Áreas</button>'+_chev
     +'<button type="button" data-dir-temaback>'+esc(refSubSel)+'</button>'+_chev
     +'<b>'+esc(areaAbaNome(refAba))+'</b></nav>'
-    +'<h1 class="dir-cab-tit">'+(_num?'<span class="adm-capn">'+_num+'</span>':'')+esc(tituloSentenca(refTemaSel))+'</h1></div>';
+    +'<h1 class="dir-cab-tit">'+(_num?'<span class="adm-capn">'+_num+'</span>':'')+esc(tituloSentenca(refTemaSel))+'</h1>'
+    // Etiquetas do cabeçalho (08/12/2026, prévia "Plataforma_2"): sociedade, ano e tempo de leitura
+    // logo abaixo do título, no lugar de ficarem espalhados pelo corpo do capítulo.
+    +(function(){
+      var se=dirSeloHTML(dirTemaSelo(refSubSel,refTemaSel,dirIsVisible));
+      var lt=dirLeituraHTML(dirMinLeitura(list.map(function(x){return x.d;})));
+      return (se||lt)?'<div class="dir-cab-selos">'+se+lt+'</div>':'';
+    })()+'</div>';
   if(refAba!=='diretriz'&&!podeVerCapitulos()){
     return head+'<div class="dir-deg-note" style="margin-top:1rem">🔒 Este conteúdo faz parte dos pacotes. <button class="btn btn-primary btn-sm" data-dir-assine style="margin-top:.6rem">Ver planos</button></div>';
   }
@@ -25617,19 +25807,36 @@ function diretrizesViewHTML(){
   if(refFormat==='video'&&!_temVideo)refFormat='resumo';
   var _nFcA=list.reduce(function(a,x){return a+(Array.isArray(x.d.flashcards)?x.d.flashcards.length:0);},0);
   var _nVidA=list.reduce(function(a,x){return a+_vidsDe(x.d).length;},0);
-  var fmts=[['resumo','Resumo','doc'],['flash','Flashcards','cards',_nFcA],['mapa','Mapas mentais','map']];
+  var _temMapa=list.some(function(x){try{return !!dirMapaParaMM(x.d);}catch(e){return false;}});
+  // ABA SEM CONTEÚDO NÃO APARECE (08/12/2026, prévia "Plataforma_2": 'abas sem contador zerado (a aba
+  // "Videoaulas 0" some quando não há vídeo)'). Antes, Flashcards e Mapas mentais apareciam sempre e
+  // só dentro delas o aluno descobria que não havia nada. Na degustação a aba FICA, com cadeado: ali
+  // o conteúdo existe, o que falta é o pacote — sumir com ela esconderia o que ele ganha assinando.
+  var fmts=[['resumo','Texto','doc']];
+  if(_nFcA||_degFmt)fmts.push(['flash','Flashcards','cards',_nFcA]);
+  if(_temMapa||_degFmt)fmts.push(['mapa','Mapa mental','map']);
   if(_temVideo||_vidTrancado)fmts.push(['video','Videoaulas','play',_nVidA]);
+  // Estado antigo apontando para uma aba que não existe mais cai no texto, em vez de abrir vazio.
+  if(!fmts.some(function(f){return f[0]===refFormat;}))refFormat='resumo';
   var fmtAtivo=(refFormat==='flash'||refFormat==='mapa'||refFormat==='video')?refFormat:'resumo';
-  var _leitura=dirLeituraHTML(dirMinLeitura(list.map(function(x){return x.d;})));
   return head
     +'<div class="dir-abas-l">'
     +(_ehArtigo?'':('<div class="adm-seg dir-abas" role="tablist">'+fmts.map(function(f){var lk=(_degFmt&&f[0]!=='resumo'&&!(f[0]==='video'&&_temVideo))||(_stdVid&&f[0]==='video'&&!_temVideo);return '<button type="button" class="adm-seg-it'+(fmtAtivo===f[0]?' on':'')+(lk?' dir-fmt-locked':'')+'" data-dir-'+(lk?'fmtlock':'fmt')+'="'+f[0]+'">'+admIco(f[2])+f[1]+(lk?admIco('cadeado'):((f[3]&&!lk)?' <i>'+f[3]+'</i>':''))+'</button>';}).join('')+'</div>'))
-    +_leitura+'</div>'
+    +'</div>'
     +((_degFmt&&!_ehArtigo)?'<div class="dir-deg-note">🔒 '+(_vidTrancado?'<b>Flashcards</b>, <b>mapas mentais</b> e <b>videoaulas</b>':'<b>Flashcards</b> e <b>mapas mentais</b>')+' deste capítulo são exclusivos para assinantes.'+(_temVideo?' 🎁 A videoaula liberada desta área está na aba <b>🎬 Videoaulas</b>.':'')+'</div>':'')
     +((_stdVid&&!_ehArtigo&&_vidTrancado)?'<div class="dir-deg-note">🔒 As <b>videoaulas</b> deste capítulo são do plano <b>Gold</b>.</div>':'')
-    +list.map(function(x){return dirCardHTML(x.d,x.i);}).join('')
-    // Estudos-chave no fim do capítulo; no artigo, os capítulos que o citam (17/11/2026).
-    +((refPrivadoMode&&typeof dirEstudosHTML==='function')?(_ehArtigo?dirCapsDoEstudoHTML(list[0].d):(fmtAtivo==='resumo'?dirEstudosHTML(refSubSel,refTemaSel):'')):'');
+    +(function(){
+      var cards=list.map(function(x){return dirCardHTML(x.d,x.i);}).join('');
+      // Estudos-chave no fim do capítulo; no artigo, os capítulos que o citam (17/11/2026).
+      var fim=(refPrivadoMode&&typeof dirEstudosHTML==='function')?(_ehArtigo?dirCapsDoEstudoHTML(list[0].d):(fmtAtivo==='resumo'?dirEstudosHTML(refSubSel,refTemaSel):'')):'';
+      // Coluna da direita só na aba de texto e só fora do artigo (a ficha do artigo já é o resumo
+      // visual dele, e abrir uma lateral ali espremeria a ficha sem acrescentar nada).
+      if(fmtAtivo!=='resumo'||_ehArtigo)return cards+fim;
+      var sec=dirSecoes(cards);
+      var lado=dirLadoHTML(sec.itens,{fc:_nFcA,mapa:_temMapa,sub:refSubSel,tema:refTemaSel,rot:(refAba==='diretriz'?'diretriz':'capítulo')});
+      return '<div class="dir-pag"><div class="dir-pag-main">'+sec.html+fim+'</div>'
+        +(lado?'<aside class="dir-lado">'+lado+'</aside>':'')+'</div>';
+    })();
 }
 // Liga os eventos da visão dentro de um container (aluno ou pré-visualização).
 function bindDiretrizesView(root){
@@ -25668,6 +25875,15 @@ function bindDiretrizesView(root){
   if(back)back.addEventListener('click',function(){refSubSel='';refTemaSel='';refAbaSet('diretriz');refVideoAberto='';refVoltaCap=null;refRevArt=null;renderDiretrizesInto(root);});
   var tback=root.querySelector('[data-dir-temaback]');
   if(tback)tback.addEventListener('click',function(){refTemaSel='';refVideoAberto='';refVoltaCap=null;renderDiretrizesInto(root);});
+  // Coluna da direita (08/12/2026): índice das seções e atalhos de estudo.
+  root.querySelectorAll('[data-dir-sec]').forEach(function(b){b.addEventListener('click',function(){
+    var al=root.querySelector('#'+b.getAttribute('data-dir-sec'));
+    if(!al)return;
+    try{al.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){al.scrollIntoView();}
+  });});
+  root.querySelectorAll('[data-dir-quest]').forEach(function(b){b.addEventListener('click',function(){
+    dirIrQuestoes(b.getAttribute('data-dir-quest')||'',b.getAttribute('data-tema')||'');
+  });});
   root.querySelectorAll('[data-dir-fmt]').forEach(function(b){b.addEventListener('click',function(){
     refFormat=b.dataset.dirFmt;refFlashOpen={};refVideoAberto='';renderDiretrizesInto(root);
     // Aba 🧠 Mapas mentais de UM capítulo: abre direto na tela cheia da ferramenta.

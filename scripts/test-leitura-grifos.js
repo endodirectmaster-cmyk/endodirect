@@ -44,7 +44,7 @@ vm.runInContext(`
 const ini = html.indexOf('var leituraRestaurando=false');
 ok(ini > 0, 'o bloco de leitura/grifos sumiu');
 vm.runInContext(html.match(/var GRIFO_CORES=\[[^\n]*\];/)[0], ctx);
-['leituraItem', 'leituraSalva', 'leituraPosDe', 'resuPosRender', 'renderDashContinuar', 'grifoCorOk', 'grifoClasse', 'grifoCapituloExiste', 'grifoCoresHTML', 'grifosLista', 'grifosDoCapitulo', 'grifoMarca', 'grifoNoPainelProf', 'grifoCtx', 'grifoRaiz', 'grifosAplicar',
+['leituraItem', 'leituraSalva', 'leituraPosDe', 'resuPosRender', 'renderDashContinuar', 'grifoCorOk', 'grifoClasse', 'grifoCapituloExiste', 'grifoCoresHTML', 'grifosLista', 'grifosDoCapitulo', 'grifoMarca', 'grifoNoPainelProf', 'areasBody', 'grifoCtx', 'grifoRaiz', 'grifosAplicar',
   'grifosNotasItemHTML', 'grifosNotasHTML', 'grifoRemove', 'grifosNotasAtualiza'].forEach((n) => vm.runInContext(corpo(n), ctx));
 vm.runInContext('var leituraRestaurando=false,leituraUltSalva=0,leituraUltRemota=0,grifoSel=null,grifosLigado=true;function grifosInit(){}function renderNoteList(){}function abrirLeitura(){}function offlineLigarBotoes(){}function offlineTrocaFiguras(){}function marcaAplicar(){}', ctx);
 const run = (c) => vm.runInContext(c, ctx);
@@ -117,10 +117,14 @@ ok(run('grifoClasse({cor:"vermelho",estilo:"sub"})') === 'g-vermelho g-sub' && r
 ok(run('GRIFO_CORES.map(function(c){return c[0];}).join(",")') === 'amarelo,verde,azul,rosa,vermelho', 'as 5 cores (amarelo, verde, azul, rosa, vermelho)');
 const coresHTML = run('grifoCoresHTML("azul")');
 ok((coresHTML.match(/data-grifo-cor="/g) || []).length === 5 && /data-grifo-cor="azul" aria-label="Azul" title="Azul" aria-pressed="true"/.test(coresHTML) && /data-grifo-cor="vermelho" aria-label="Vermelho" title="Vermelho" aria-pressed="false"/.test(coresHTML), 'botões de cor sem nome acessível ou sem a cor marcada');
-// Diretrizes: só os grifos do painel certo
-const ref = doc.createElement('div'); ref.id = 'ref-body'; doc.body.appendChild(ref);
-const cardRef = doc.createElement('div'); cardRef.className = 'dir-card'; cardRef.innerHTML = '<div class="dir-texto"><p>Levotiroxina não melhorou sintomas em idosos.</p></div>'; ref.appendChild(cardRef);
-run('DB.grifos.push({id:"d",sub:"Tireoide",tipo:"capitulo",tema:"Hipotireoidismo",txt:"Levotiroxina",cor:"verde",estilo:"sub",painel:"ref",at:6});refPrivadoMode=false;resuPosRender(document.getElementById("ref-body"))');
+// Diretrizes: só os grifos do painel certo.
+// 🧨 Desde 08/12/2026 o corpo é UM SÓ (#resu-body): Diretrizes virou aba da ferramenta Áreas e
+// desenha no mesmo lugar dos capítulos. Por isso o cartão do Resumo sai da tela antes, como o
+// render de verdade faz ao trocar de aba — ele segue existindo solto, para a asserção seguinte.
+const corpoUnico = doc.getElementById('resu-body');
+card.remove();
+const cardRef = doc.createElement('div'); cardRef.className = 'dir-card'; cardRef.innerHTML = '<div class="dir-texto"><p>Levotiroxina não melhorou sintomas em idosos.</p></div>'; corpoUnico.appendChild(cardRef);
+run('DB.grifos.push({id:"d",sub:"Tireoide",tipo:"capitulo",tema:"Hipotireoidismo",txt:"Levotiroxina",cor:"verde",estilo:"sub",painel:"ref",at:6});refPrivadoMode=false;resuPosRender(document.getElementById("resu-body"))');
 ok(cardRef.querySelector('mark[data-grifo="d"]') && cardRef.querySelector('mark[data-grifo="d"]').className === 'grifo g-verde g-sub' && !cardRef.querySelector('mark[data-grifo="a"]'), '🧨 nas Diretrizes têm de aparecer só os grifos das Diretrizes, com a cor e o sublinhado');
 ok(!card.querySelector('mark[data-grifo="d"]') && run('grifosDoCapitulo("Tireoide","capitulo","Hipotireoidismo","resu").length') === 2, '🧨 grifo das Diretrizes não pode aparecer no Resumo do mesmo tema');
 run('refPrivadoMode=true');
@@ -134,7 +138,7 @@ const barra = corpo('grifoBarra');
 ok(/data-grifo-modo="grifo" aria-label="Grifar"/.test(barra) && /data-grifo-modo="sub" aria-label="Sublinhar"/.test(barra) && /grifoCoresHTML\(grifoPref\(\)\.cor\)/.test(barra), '🧨 a barra da seleção tem de oferecer grifar/sublinhar e as cores');
 ok(/if\(cr\)\{var p1=grifoPref\(\);grifoPrefSalva\(cr\.getAttribute\('data-grifo-cor'\),p1\.estilo\);grifoBarraPinta\(b\);grifoCria\(false\);return;\}/.test(barra), '🧨 tocar numa cor marca o trecho com ela (e lembra a escolha)');
 ok(/cor:pf\.cor,estilo:pf\.estilo,painel:s\.painel==='ref'\?'ref':'resu'/.test(corpo('grifoCria')), 'o grifo novo guarda cor, estilo e painel');
-ok(/var c=grifoCtx\(\),painel=c\.painel;/.test(corpo('grifoSelecao')) && /root=c\.root;/.test(corpo('grifoSelecao')) && /painel:refPrivadoMode\?'resu':'ref',root:document\.getElementById\(refPrivadoMode\?'resu-body':'ref-body'\)/.test(corpo('grifoCtx')), '🧨 selecionar texto nas Diretrizes também oferece grifar');
+ok(/var c=grifoCtx\(\),painel=c\.painel;/.test(corpo('grifoSelecao')) && /root=c\.root;/.test(corpo('grifoSelecao')) && /painel:refPrivadoMode\?'resu':'ref',root:areasBody\(\)/.test(corpo('grifoCtx')), '🧨 selecionar texto nas Diretrizes também oferece grifar');
 ok(/data-grifo-modo="sub" aria-pressed=/.test(corpo('grifoModal')) && /grifoRepinta\(g\)/.test(corpo('grifoModal')), 'a janela do grifo troca a cor e o estilo de um grifo que já existe');
 ok(/:root mark\.grifo\.g-sub,:root\[data-theme\] mark\.grifo\.g-sub\{background:transparent;/.test(html) && /mark\.grifo\.g-vermelho\{--gc:248,113,113\}/.test(html) && /:root\[data-theme="dark"\] mark\.grifo\{background:rgba\(var\(--gc\),\.3\)\}/.test(html),
   '🧨 CSS: cores via --gc (o tema escuro não pode forçar o amarelo) e o sublinhado sem fundo');

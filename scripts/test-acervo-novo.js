@@ -109,9 +109,13 @@ vm.runInContext([
   // Nível 3: novo primeiro, ordenação estável.
   ok(/list\.sort\(function\(a,b\)\{return \(acervoEhNovo\(b\.d\)\?1:0\)-\(acervoEhNovo\(a\.d\)\?1:0\);\}\);/.test(html),
     '🧨 a lista de diretrizes não põe o que é novo em primeiro');
-  // Nível 1: a grade de subespecialidades conta os novos.
-  ok(/novosSufixoHTML\(_nv,!refPrivadoMode\)/.test(html),
-    '🧨 a grade de subespecialidades das Diretrizes perdeu o "N novas" — é a primeira tela que o aluno vê');
+  // Nível 1: a grade de ÁREAS avisa o que é novo.
+  // 08/12/2026: o professor pediu a grade só com o nome da área, sem contagem ("sem contagem de
+  // diretrizes, capítulos ou artigos"), então o "N novas" virou um selo "Novo", sem número. O aviso
+  // continua sendo a primeira coisa que o aluno vê, e agora olha as TRÊS abas, não só uma.
+  ok(/function areaTemNovo\(sub\)/.test(html) && /areaTemNovo\(sub\)\?' <span class="novo-selo">Novo<\/span>'/.test(html)
+    && /return refComAba\(a,function\(\)\{return dirNovosNaSub\(sub,dirIsVisible\)>0;\}\);/.test(html),
+    '🧨 a grade de Áreas perdeu o aviso de conteúdo novo — é a primeira tela que o aluno vê');
 
   // Mapas e flashcards: selo + contagem na grade.
   // Desde 30/11/2026 o mapa é um card com miniatura: o selo entra pelo parâmetro "selo" do card(), só no mapa publicado.

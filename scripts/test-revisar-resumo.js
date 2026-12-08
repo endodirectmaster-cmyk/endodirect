@@ -48,6 +48,9 @@ const ctx = {
   console, Math, Object, String, Array, JSON, Number, parseInt, setTimeout: (f) => f(),
   diretrizes: [], buscaCache: { chave: 'k1' }, _abriu: null, _uso: [], _ver: true,
   canSeePanel: (id) => id === 'resu' && ctx._ver,
+  // 08/12/2026: com Diretrizes e Resumos numa ferramenta só, o portão desceu do painel para a ABA:
+  // quem não assina ainda abre Áreas, mas não a aba Capítulos. O botão segue essa regra.
+  podeVerCapitulos: () => ctx._ver,
   esc: (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'),
   usoRegistrar: (x) => ctx._uso.push(x),
   buscaAbre: (ref, termos) => { ctx._abriu = { ref, termos }; },

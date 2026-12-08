@@ -78,7 +78,8 @@ ok('capítulo com vídeo: um bloco por vídeo válido', (ctx.dirVideosHTML(cap).
 const view = extrai('diretrizesViewHTML');
 ok('aluno: aba só nos Resumos, fora dos artigos e só com vídeo', /var _temVideo=refPrivadoMode&&!_ehArtigo&&list\.some\(function\(x\)\{return _vidsDe\(x\.d\)\.length>0;\}\);/.test(view) && view.indexOf('var _vidsDe=function(d){var v=dirVideosDe(d);return _vidSo?v.filter(dirVideoLiberado):v;};') > 0);
 ok('aluno: sem vídeo, o formato volta para o resumo', view.indexOf("if(refFormat==='video'&&!_temVideo)refFormat='resumo';") > 0);
-ok('aluno: o botão entra depois de Mapas mentais', /\['mapa','Mapas mentais','map'\]\];\s*if\(_temVideo\|\|_vidTrancado\)fmts\.push\(\['video','Videoaulas','play',_nVidA\]\);/.test(view));
+// 08/12/2026: as abas vazias sumiram, então cada uma entra sob condição; Videoaulas segue por último.
+ok('aluno: o botão entra depois de Mapa mental', /if\(_temMapa\|\|_degFmt\)fmts\.push\(\['mapa','Mapa mental','map'\]\);\s*if\(_temVideo\|\|_vidTrancado\)fmts\.push\(\['video','Videoaulas','play',_nVidA\]\);/.test(view));
 ok('aluno: a aba de vídeo fica ativa quando escolhida', view.indexOf("refFormat==='video')?refFormat:'resumo'") > 0);
 ok('degustação: o aviso cita as videoaulas quando o capítulo só tem vídeo trancado', /_vidTrancado\?'<b>Flashcards<\/b>, <b>mapas mentais<\/b> e <b>videoaulas<\/b>'/.test(view));
 const card = extrai('dirCardHTML');

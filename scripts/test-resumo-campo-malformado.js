@@ -59,7 +59,8 @@ if (dirCardHTML) {
   // 1) O caminho normal continua desenhando os pontos-chave.
   const bom = render({ pts: ['ponto um', 'ponto dois'] });
   ok(bom.ok, 'render normal não pode quebrar: ' + (bom.erro || ''));
-  ok(bom.ok && /Pontos-chave/.test(bom.html) && /ponto um/.test(bom.html),
+  // 08/12/2026: a caixa passou a se chamar "Pontos principais" e abre a página, antes do texto.
+  ok(bom.ok && /Pontos principais/.test(bom.html) && /ponto um/.test(bom.html),
      'com `pts` array de verdade os pontos-chave têm de aparecer');
 
   // 2) ⚠️ O caso que derrubou o capítulo do professor.

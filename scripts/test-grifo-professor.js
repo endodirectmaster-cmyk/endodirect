@@ -59,7 +59,7 @@ w.eval(`
 w.eval(html.match(/var GRIFO_CORES=\[[^\n]*\];/)[0]);
 w.eval(html.match(/var grifoAuto=false,grifoAutoT=null,grifoPonteiro=false;/)[0]);
 w.eval(html.match(/var GRIFO_DICA_ALUNO='[^\n]*';/)[0] + html.match(/var GRIFO_DICA_PROF='[^\n]*';/)[0]);
-['grifoNoPainelProf', 'grifoCtx', 'grifoRaiz', 'grifoCorOk', 'grifoClasse', 'grifosLista', 'grifosDoCapitulo', 'grifoCapituloExiste', 'grifoMarca', 'grifosAplicar',
+['grifoNoPainelProf', 'areasBody', 'grifoCtx', 'grifoRaiz', 'grifoCorOk', 'grifoClasse', 'grifosLista', 'grifosDoCapitulo', 'grifoCapituloExiste', 'grifoMarca', 'grifosAplicar',
   'grifoCoresHTML', 'grifoPref', 'grifoPrefSalva', 'grifoBarraPinta', 'grifoBarraModo', 'grifoBarra', 'grifoAutoLiga', 'grifoSelecao', 'grifoBarraSolta', 'grifoBarraPosiciona',
   'grifoCria', 'grifoTopoPinta', 'grifoTopoHTML', 'grifoIco', 'grifoModal', 'grifoRepinta', 'grifoRemove', 'grifosNotasHTML', 'grifosProfPinta', 'grifosProfLista',
   'grifosNotasAtualiza', 'grifoAbreNoCapitulo', 'grifoCardModal'].forEach((n) => w.eval(corpo(n)));

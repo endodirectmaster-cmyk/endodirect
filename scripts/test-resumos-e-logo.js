@@ -63,14 +63,16 @@ const ok = (nome, cond, det) => { if (cond) return; bad++; console.log('  ✗ ' 
 
 // ---- 2. ⚠️ A TELA NUNCA FICA VAZIA E CALADA ---------------------------------
 {
-  const i = APP.indexOf('if(refPrivadoMode&&!subs.length)');
-  ok('⚠️ a grade vazia de Resumos tem tratamento próprio', i > 0,
+  // 08/12/2026: Diretrizes e Resumos viraram a ferramenta "Áreas"; a grade vazia passou a ser a de
+  // ÁREAS (areaLista), e não mais a de subespecialidades de um painel só.
+  const i = APP.indexOf('if(!_areas.length){');
+  ok('⚠️ a grade vazia de Áreas tem tratamento próprio', i > 0,
      'sem isto volta o cabeçalho sozinho na tela — foi o que o professor fotografou');
-  const bloco = APP.slice(i, i + 1200);
+  const bloco = APP.slice(i, i + 1400);
   // ⚠️ A mensagem tem de estar ATRÁS da condição de erro — só procurar o texto
   // deixava passar um `if(false)` com a mensagem inalcançável logo abaixo.
   ok('falha → explica e oferece tentar de novo',
-     /if\(resumosErro\)\{/.test(bloco) && /Não foi possível carregar os resumos/.test(bloco) && /btn-resumos-retry/.test(bloco));
+     /if\(resumosErro\)\{/.test(bloco) && /Não foi possível carregar o conteúdo/.test(bloco) && /btn-resumos-retry/.test(bloco));
   ok('ainda carregando → mostra que está carregando', /!remoteStateLoaded\)return _cab\+/.test(bloco) && /ldHTML\(/.test(bloco));
   ok('o botão de tentar de novo está ligado', /#btn-resumos-retry/.test(APP) && /recarregarResumos\(\)\.then/.test(APP));
   // ⚠️ ESTA GUARDA MUDOU DE ALVO EM 31/08/2026, e a razão importa. Antes ela

@@ -68,7 +68,8 @@ const neg = li('• A metformina **DEVE SER CONSIDERADA** no DMPT');
 ok(/DEVE SER CONSIDERADA/.test(neg) && !/\*\*/.test(neg) && /<(b|strong)>/.test(neg), '(4) o negrito do ponto parou de funcionar: ' + neg);
 
 // (5) o card usa a função
-ok(/d\.pts\.map\(dirPontoLI\)/.test(SRC), '(5) o card das Diretrizes deixou de usar dirPontoLI');
+// 08/12/2026: os pontos passaram para a caixa do topo, em duas listas (os primeiros e o "Mais N").
+ok(/_ptsVis\.map\(dirPontoLI\)/.test(SRC) && /_ptsResto\.map\(dirPontoLI\)/.test(SRC), '(5) o card das Diretrizes deixou de usar dirPontoLI');
 ok(/\.dir-card \.dir-pts li\.dir-pts-sep\{list-style:none/.test(SRC), '(5) a linha de título perdeu o estilo sem marcador');
 
 // Mutações: cada uma tem de ser pega.

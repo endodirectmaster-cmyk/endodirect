@@ -53,10 +53,12 @@ vm.runInContext(`
   var goPanel=function(){};
   function admIco(n){return '<svg data-ico="'+n+'"></svg>';}
 `, ctx);
-const cab = (html.match(/\nvar POD_REF_CAB=[^\n]+\n/) || [''])[0];
+const cab = (html.match(/\nvar POD_REF_CAB=[^\n]+\n/) || [''])[0]
+  + (html.match(/\nvar POD_ABERTURA=[^\n]+\n/) || [''])[0]
+  + "function podDurTxt(){return '';}function podTempoInicial(){return '0:00';}";
 vm.runInContext(cab + linha(/\nvar POD_ICO_OUVIR=[^\n]+\n/) + linha(/\nvar POD_ICO_PLAY=[^\n]+\n/) + linha(/\nvar POD_ICO_PAUSA=[^\n]+\n/)
   + linha(/\nvar POD_VELS=[^\n]+\n/) + linha(/\nvar POD_SUBS_ADM=[^\n]+\n/) + "var podOrdem='recentes',podMaisLigado=false;", ctx);
-['podDescParagrafos', 'podDescPartes', 'podOuvidosMapa', 'podKey', 'podOuvido', 'podPorChave', 'podBotaoOuvidoInner', 'podBotaoOuvidoHTML',
+['podSemAbertura', 'podDescParagrafos', 'podDescPartes', 'podOuvidosMapa', 'podKey', 'podOuvido', 'podPorChave', 'podBotaoOuvidoInner', 'podBotaoOuvidoHTML',
   'podTituloPartes', 'podOrdenada', 'podOrdenadaPor', 'podMaisLigar', 'podMaisAjusta', 'podCardAdmHTML', 'podSubClasse', 'podSelHTML', 'podPlayerHTML', 'podVelTxt', 'podTempoTxt', 'podPlayerPinta', 'podPlayerLigar', 'podCardHTML', 'podcastAbrirEpisodio']
   .forEach((n) => vm.runInContext(corpo(n), ctx));
 const run = (c) => vm.runInContext(c, ctx);
