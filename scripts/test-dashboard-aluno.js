@@ -140,9 +140,31 @@ const ACERVO_PRE = 'var DB={acervoVisto:0};function lsSet(){}function queueRemot
   const noDash = vm.runInContext('desempenhoHTML(false)', ctx);
   const comoPagina = vm.runInContext('desempenhoHTML(true)', ctx);
 
-  ['Onde focar', 'Acerto por subespecialidade', 'Atividade (14 dias)'].forEach((t) => {
-    ok(noDash.indexOf(t) >= 0, '⚠️ "' + t + '" não foi incorporado ao Dashboard');
+  // 09/12/2026, prévia aprovada pelo professor ("deixar recolhido também o meu desempenho"): no DASHBOARD as
+  // barras e a atividade nascem dentro de um bloco recolhido — "Onde focar" continua aberto, porque é o único
+  // que diz ao aluno o que fazer agora. Na PÁGINA Desempenho continua tudo à mostra.
+  ok(noDash.indexOf('Onde focar') >= 0, '⚠️ "Onde focar" não foi incorporado ao Dashboard');
+  ok(/class="card dash-desemp"/.test(noDash) && noDash.indexOf('Meu desempenho') >= 0,
+    '⚠️ sumiu o bloco recolhido "Meu desempenho" do Dashboard');
+  ok(noDash.indexOf('Acerto por subespecialidade') < 0 && noDash.indexOf('Atividade (14 dias)') < 0,
+    '⚠️ o Dashboard voltou a desenhar as 14 barras e o gráfico de 14 dias ABERTOS — eles são o conteúdo do recolhido');
+  ok(/class="dd-res">[^<]*Diabetes 80%/.test(noDash),
+    '⚠️ o resumo do recolhido perdeu as áreas com melhor acerto — fechado, ele precisa dizer alguma coisa');
+  ['Acerto por subespecialidade', 'Atividade (14 dias)'].forEach((t) => {
+    ok(comoPagina.indexOf(t) >= 0, '⚠️ "' + t + '" sumiu da página de Desempenho');
   });
+  // Aberto (um clique), o recolhido traz as duas peças.
+  vm.runInContext('var dashDesempAberto=true;', ctx);
+  const aberto = vm.runInContext('desempenhoHTML(false)', ctx);
+  // Dentro do recolhido as barras não repetem o título "Acerto por subespecialidade": o bloco já se chama
+  // "Meu desempenho". A atividade mantém o seu, porque é outro gráfico.
+  ok(/class="dd-corpo"/.test(aberto) && /perf-bar-fill/.test(aberto) && /perf-bar-label">Diabetes/.test(aberto),
+    '⚠️ o corpo do recolhido abriu sem as barras por subespecialidade');
+  ok(aberto.indexOf('Atividade (14 dias)') >= 0,
+    '⚠️ "Atividade (14 dias)" não aparece ao abrir "Meu desempenho"');
+  ok(aberto.indexOf('Acerto por subespecialidade') < 0,
+    '⚠️ o título "Acerto por subespecialidade" voltou dentro do recolhido, repetindo "Meu desempenho"');
+  vm.runInContext('dashDesempAberto=false;', ctx);
   // ⚠️ OS QUATRO KPIs JÁ ESTÃO NO TRILHO, na mesma tela. Repetir os mesmos
   // números a dois palmos de distância não informa — só ocupa espaço e cria a
   // dúvida de se são a mesma coisa.
