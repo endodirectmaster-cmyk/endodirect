@@ -300,9 +300,12 @@ const news = require(path.join(RAIZ, 'lib', 'news.js'));
       .forEach(([t, esp]) => ok('temVetada("' + t + '") = ' + esp, M.temVetada(t) === esp));
   }
 
-  // ---- CRITÉRIO DE INCLUSÃO (professor, 07/12/2026) -----------------------------------------------------------------
+  // ---- CRITÉRIO DE INCLUSÃO (professor, 07/12/2026; coorte liberada em 09/12/2026) ---------------------------------
   // "O mural é para artigos com aplicação clínica": ensaio randomizado, metanálise, revisão clínica, diretriz e
-  // consenso entram; pré-clínico, observacional (coorte, caso-controle, transversal, qualitativo) e fase 1 não.
+  // consenso entram; pré-clínico, caso-controle, transversal, qualitativo e fase 1 não.
+  // 🧨 Em 09/12/2026 o professor viu o Mural magro — 15 dos 17 artigos do dia ocultados, 10 deles por "observacional" —
+  // e decidiu: *"coorte pode liberar"*. A coorte voltou; o resto do critério de 07/12 continua valendo. Quebrar isto em
+  // silêncio é fácil: basta alguém reinstalar \bcohort\b na lista de exclusão e o Mural volta a perder metade do dia.
   {
     const P = require(path.join(PASTA, 'ponte.js'));
     const fc = (titulo, studyType) => P.foraDoCriterio({ titulo, studyType });
@@ -312,14 +315,25 @@ const news = require(path.join(RAIZ, 'lib', 'news.js'));
      ['2026 ESC guideline on diabetes', 'Diretriz', ''],
      ['Gut microbiota in mice fed a high-fat diet', 'Estudo experimental com modelos animais', 'pré-clínico'],
      ['Zebrafish models of osteogenesis imperfecta', '', 'pré-clínico'],
-     ['Association of X with Y: a prospective cohort study', 'Estudo de coorte', 'observacional'],
+     ['Association of X with Y: a prospective cohort study', 'Estudo de coorte', ''],
+     ['Cardiovascular safety of romosozumab: a nationwide registry-based cohort', 'Estudo de coorte', ''],
+     ['Risco de fratura: estudo de coorte retrospectiva no TriNetX', 'Estudo de coorte', ''],
+     ['Vitamin D and falls: a case-control study', 'Estudo caso-controle', 'observacional'],
+     ['Prevalence of obesity in Brazil: a cross-sectional study', 'Estudo transversal', 'observacional'],
+     ['Thyroid function in pregnancy: a retrospective chart review', 'Revisao retrospectiva', 'observacional'],
      ['Experiences of diabetes burnout: a qualitative descriptive study', 'Estudo qualitativo', 'observacional'],
      ['Phase 1 study of a novel GLP-1 agonist', 'Estudo de fase 1', 'fase 1']]
       .forEach(([t, st, esp]) => ok('critério: "' + t.slice(0, 44) + '" → ' + (esp || 'entra'), fc(t, st) === esp, fc(t, st)));
     // 🧨 A metanálise DE OBSERVACIONAIS entra: a regra de inclusão é conferida antes da de exclusão.
     ok('🧨 metanálise de coortes entra, apesar da palavra "cohort"', P.foraDoCriterio({ titulo: 'Meta-analysis of cohort studies of statins', studyType: 'Metanálise' }) === '');
     ok('as três categorias novas estão na lista de ocultos', ['pré-clínico', 'observacional', 'fase 1', 'ciência básica'].every((c) => P.CATEGORIAS_OCULTAS.indexOf(c) >= 0));
-    ok('tipoOculto aplica o critério', (P.tipoOculto({ titulo: 'A prospective cohort study of fractures' }) || {}).categoria === 'observacional');
+    ok('tipoOculto aplica o critério', (P.tipoOculto({ titulo: 'A cross-sectional study of fractures' }) || {}).categoria === 'observacional');
+    // 🧨 09/12/2026: a coorte não pode voltar a ser ocultada por nenhum dos três caminhos (título, tipo de estudo, regex em português).
+    ok('🧨 coorte entra pelo título', P.tipoOculto({ titulo: 'A prospective cohort study of fractures' }) === null);
+    ok('🧨 coorte entra pelo tipo de estudo do radar', P.tipoOculto({ titulo: 'Fraturas e romosozumabe', studyType: 'Estudo de coorte' }) === null);
+    ok('🧨 coorte retrospectiva entra', P.foraDoCriterio({ titulo: 'Fractures after denosumab: a retrospective cohort study', studyType: 'Estudo de coorte' }) === '');
+    ok('estudo de registro entra (é coorte pelo desenho)', P.foraDoCriterio({ titulo: 'A registry-based study of hip fracture outcomes', studyType: '' }) === '');
+    ok('relato de caso continua fora, mesmo com a coorte liberada', (P.tipoOculto({ titulo: 'Cushing syndrome: a case report' }) || {}).categoria === 'relato de caso');
   }
 
   // ---- SKILL.md -----------------------------------------------------------------------------------------------------

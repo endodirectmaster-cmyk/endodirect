@@ -8,6 +8,26 @@ atualizado: 2026-12-09
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **📉 A COORTE VOLTA AO MURAL (2026-12-09).** O professor abriu o Mural e disse: *"O mural de artigos está
+  desatualizado."* Não estava quebrado: estava **filtrando quase tudo**. No dia, o radar trouxe 17 artigos e 15 foram
+  ocultados — **10 por um motivo só, "observacional"**. Mostrados os números, ele decidiu em três palavras:
+  *"coorte pode liberar"*.
+  - **O efeito que eu medi e mostrei a ele:** artigos novos por dia visíveis ao aluno caem de **7,6** (25/11 a 04/12)
+    para **3,4** (05/12 a 09/12). O critério de 07/12 ("não entram … estudo observacional (coorte, caso-controle,
+    transversal, qualitativo)") estava funcionando exatamente como escrito — e a maior parte do que as revistas de
+    endocrinologia indexam por dia é coorte.
+  - **A mudança:** em `.claude/skills/mural-claude-code/ponte.js`, `FORA_DO_CRITERIO` deixa de ocultar coorte
+    (prospectiva, retrospectiva) e estudo de registro, que é coorte pelo desenho. **Continuam fora:** caso-controle,
+    transversal, qualitativo, ecológico, o genérico "estudo observacional" (não diz o desenho) e o
+    "retrospective review/analysis" sem coorte — revisão de prontuário, que é série de casos disfarçada.
+  - 🧨 **A armadilha do regex:** `\bretrospective\s+(?:study|analysis|review)\b` não pega "retrospective **chart**
+    review"; e alargar para `(?:\w+\s+){0,2}` pegaria "retrospective **cohort** study". A saída foi o lookahead
+    negativo `(?!cohort\b)`. O teste guarda os dois casos.
+  - **Guarda:** `scripts/test-tarefa-claude-code-regras.js`, seção do critério de inclusão — coorte entra pelos três
+    caminhos (título, tipo de estudo do radar, regex em português), caso-controle/transversal/qualitativo/revisão de
+    prontuário continuam fora, e relato de caso segue fora.
+  - **Lição:** um critério de inclusão escrito em uma frase pode cortar metade do acervo diário sem avisar ninguém.
+    Quando um critério desses entrar, medir o antes e o depois na semana seguinte, sem esperar o professor notar.
 - **📐 COBERTURA POR ÁREA NO PAINEL DO PROFESSOR (2026-12-09, v606).** Perguntado sobre melhorias do
   painel, eu propus duas telas. Ele ficou com uma: *"da cobertura você tem razão, vale a pena deixar no painel
   do professor mesmo lá, para a gente ter ideia do que precisa melhorar, quais são as áreas mais carentes"*.

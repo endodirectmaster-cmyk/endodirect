@@ -194,6 +194,7 @@ function vetadaEm(o) {
 // série de casos, estudo observacional (coorte, caso-controle, transversal, qualitativo), estudo de fase 1 e
 // revisão de ciência básica sem aplicação clínica (mecanismo molecular, biomarcador ainda sem uso clínico)."
 // As três novas categorias entram na mesma regra que já ocultava carta, editorial e errata.
+// REVISÃO DE 09/12/2026: a coorte volta a entrar (professor: "coorte pode liberar"). Ver FORA_DO_CRITERIO.
 const CATEGORIAS_OCULTAS = ['carta', 'resposta a carta', 'editorial', 'comentário', 'perspectiva', 'errata', 'relato de caso', 'série de casos', 'estudo genético', 'pré-clínico', 'observacional', 'fase 1', 'ciência básica'];
 const PUBTYPE_OCULTO = [
   ['carta', /^(?:letter|correspondence)$/],
@@ -237,9 +238,13 @@ const FORA_DO_CRITERIO = [
   ['pré-clínico', /\bin\s+vitro\b|\bin\s+vivo\b|\bex\s+vivo\b|\bmice\b|\bmouse\b|\bmurine\b|\brats?\b|\brodent/i],
   ['pré-clínico', /\bzebrafish\b|\bdrosophila\b|\bcell\s+lines?\b|\bcultured\s+cells\b|\bknock(?:out|in)\b|\btransgenic\b|\borganoid/i],
   ['pré-clínico', /camundong|\bmurino\b|\bratos?\b|linhagem celular|cultura de celulas?|\bknockout\b|modelo animal|pre-?clinic|experimental com modelos/i],
-  ['observacional', /\bcohort\s+(?:study|analysis|of)\b|\bcase[-\s]control\b|\bcross[-\s]sectional\b|\bregistry[-\s]based\b|\bretrospective\s+(?:cohort|study|analysis|review)\b|\bprospective\s+cohort\b/i],
+  // COORTE LIBERADA (professor, 09/12/2026): *"coorte pode liberar"*. Ele viu o Mural magro e pediu a coorte de
+  // volta. Saem da exclusão a coorte (prospectiva, retrospectiva) e o estudo de registro, que é coorte pelo desenho.
+  // CONTINUAM FORA: caso-controle, transversal, qualitativo, ecológico, o "retrospective review/analysis" sem coorte
+  // (revisão de prontuário, que é série de casos disfarçada) e o genérico "estudo observacional", que não diz o desenho.
+  ['observacional', /\bcase[-\s]control\b|\bcross[-\s]sectional\b|\bchart\s+review\b|\bretrospective\s+(?!cohort\b)(?:\w+\s+){0,2}(?:study|analysis|review|evaluation)\b/i],
   ['observacional', /\bqualitative\s+(?:study|descriptive|analysis)\b|semi[-\s]?structured\s+interviews?|\bfocus\s+groups?\b|\bthematic\s+analysis\b/i],
-  ['observacional', /\bcoorte\b|caso-controle|\btransversal\b|estudo observacional|estudo qualitativo|entrevistas? semiestruturad|grupo focal|analise tematica|estudo ecologico/i]
+  ['observacional', /caso-controle|\btransversal\b|estudo observacional|estudo qualitativo|entrevistas? semiestruturad|grupo focal|analise tematica|estudo ecologico/i]
 ];
 // Devolve a categoria fora do critério, ou '' quando o item entra. `titulo` e `studyType` só; nunca o resumo.
 function foraDoCriterio(d) {
@@ -269,8 +274,8 @@ function tipoOculto(d) {
   const gen = TITULO_OCULTO.find((x) => x[0] === 'estudo genético');
   if (gen && gen[1].test(String(o.studyType || ''))) return { categoria: 'estudo genético', por: 'tipo de estudo: ' + String(o.studyType).slice(0, 60) };
   if (String(o.tipoMural || '').trim() === 'Estudo Genético') return { categoria: 'estudo genético', por: 'tipoMural: Estudo Genético' };
-  // Critério de inclusão de 07/12/2026: pré-clínico, observacional (coorte, caso-controle, transversal,
-  // qualitativo) e fase 1 não entram no mural.
+  // Critério de inclusão de 07/12/2026, revisto em 09/12: pré-clínico, caso-controle, transversal, qualitativo e
+  // fase 1 não entram no mural; a coorte entra.
   const fc = foraDoCriterio(o);
   if (fc) return { categoria: fc, por: 'critério de inclusão (07/12/2026): ' + fc };
   const m = semAcento(o.studyType).trim().toLowerCase().match(/^([a-z]+)/);
