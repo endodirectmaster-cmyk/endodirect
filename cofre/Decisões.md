@@ -35,6 +35,19 @@ Log de decisões de produto e técnicas (mais recentes no topo).
   - **🧨 Efeito colateral conhecido:** o grifo do aluno se reancora pelo TEXTO (`grifoMarca`). Grifo feito em
     cima de um título trocado some em silêncio. Foram 329 títulos; quem tinha grifo em um deles perde aquele
     grifo. Antes de uma troca em massa de texto, vale medir quantos grifos caem.
+  - **Segunda passada, na PROSA e nos `pts` (mesmo dia):** 30 trechos de prosa e 4 pontos-chave. O grosso foi
+    "não basta/não bastam/não bastou" → "não é suficiente / são insuficientes" (14 capítulos; termo que ele já
+    vetara em 07/12), mais "o ganho veio" → "a diferença veio", "o que importa é" → "a leitura é pela",
+    "gargalo" → "a dificuldade está em", "fator limitante" → "obstáculo", "alicerce lógico" → "base lógica",
+    "em última análise" (cortado), "mudança de paradigma" → "mudança de conduta", "é a chave" → "orienta",
+    e "Na prática," como abertura de frase (cortado, 2×).
+  - **🧨 O que NÃO foi mexido, de propósito:** "é essencial / é crucial" (19 trechos). Quase todos são a
+    redação da PRÓPRIA diretriz citada ("II-6-1 (1B): controlar bem a dor é essencial"). Trocar afastaria o
+    texto da fonte. O mesmo vale para "verdadeiro/verdadeira" (qualificador técnico: hiperprolactinemia
+    verdadeira, verdadeiro negativo, puberdade precoce central verdadeira) e "papel central". Régua: jargão de
+    IA se tira; palavra do documento-fonte, não.
+  - **Total das duas passadas:** 359 linhas trocadas — 329 títulos e 30 de prosa —, 4.199 pontos-chave
+    preservados, 347 itens, md5 do resto do payload igual.
   - **Para o futuro:** a régua entrou na skill `diretriz-nova-pubmed` (seção do Redator).
 - **✍️ "LIGA" ENTROU NA LISTA DE JARGÃO DE IA (2026-12-08).** Professor, vendo o card
   "A resistência à insulina **liga** autismo e puberdade precoce central?": *"Esse termo liga também
