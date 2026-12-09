@@ -125,5 +125,62 @@ ok('🧨 caminho "Áreas › <área> › <aba>", igual ao do aluno',
   /data-admref-back>Áreas<\/button>'\+_ch\+'<button type="button" data-admref-tback>'\+esc\(rotuloSubesp\(admRefSub\)\)/.test(rf)
   && /<b>'\+esc\(areaAbaNome\(admAbaAtual\(\)\)\)\+'<\/b>/.test(rf));
 
+// ── 9. Cobertura: a aba que mostra o que FALTA (09/12/2026) ───────────────────────────────────
+// Professor: *"vale a pena deixar no painel do professor mesmo lá, para a gente ter ideia do que
+// precisa melhorar, quais são as áreas mais carentes"*.
+// 🧨 Os modos de quebrar isto em silêncio:
+//  - contar sobre um acervo diferente do que o aluno enxerga (rascunho virando capítulo no ar);
+//  - somar flashcard/mapa de rascunho e de artigo, inflando "sem flashcard";
+//  - perder a área vazia da taxonomia, que é justo a mais carente;
+//  - o aviso aparecer com zero ("0 de 0 áreas"), que não avisa nada.
+const cb = { DIR_SUBS: ['Diabetes', 'Tireoide', 'Transgeneridade'], diretrizes: [], SUBESP_ROTULO: {},
+  esc: s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') };
+vm.createContext(cb);
+vm.runInContext([
+  corpo('dirTipoOf'), corpo('dirIsRascunho'), corpo('dirIsPrivate'), corpo('dirVideosDe'),
+  corpo('estSubDe'), corpo('rotuloSubesp'),
+  corpo('admCoberturaLinhas'), corpo('admCoberturaAvisos'), corpo('admCoberturaHTML'),
+].join('\n'), cb);
+
+cb.diretrizes = [
+  { sub: 'Diabetes', flashcards: [1], mapa: { nodes: [1] } },                                  // diretriz completa
+  { sub: 'Diabetes', privado: true },                                                          // capítulo sem vídeo, sem fc, sem mapa
+  { sub: 'Diabetes', privado: true, videos: [{ src: 'a.mp4' }], flashcards: [1], mapa: { nodes: [1] } },
+  { sub: 'Diabetes', privado: true, videos: [{ src: '' }], flashcards: [1], mapa: { nodes: [1] } }, // vídeo sem src não conta
+  { sub: 'Diabetes', privado: true, tipo: 'artigo' },                                          // artigo no ar
+  { sub: 'Tireoide', privado: true, tipo: 'artigo', rascunho: true },                          // rascunho
+  { sub: 'Tireoide', privado: true, tipo: 'artigo', rascunho: true },
+];
+const lin = cb.admCoberturaLinhas(), por = {};
+lin.forEach(r => { por[r.sub] = r; });
+ok('🧨 toda área da taxonomia entra, mesmo zerada (a mais carente é a que não tem nada)',
+  lin.length === 3 && !!por['Transgeneridade'], lin.map(r => r.sub).join(','));
+ok('áreas em ordem alfabética', lin.map(r => r.sub).join('|') === 'Diabetes|Tireoide|Transgeneridade');
+ok('diretriz pública conta como diretriz', por.Diabetes.dir === 1);
+ok('🧨 capítulo é o item privado que não é artigo nem rascunho', por.Diabetes.cap === 3);
+ok('artigo no ar conta à parte', por.Diabetes.art === 1 && por.Tireoide.art === 0);
+ok('🧨 rascunho conta só como rascunho, nunca como artigo no ar', por.Tireoide.rasc === 2);
+ok('🧨 vídeo sem src não salva o capítulo de entrar em "sem videoaula"', por.Diabetes.semVideo === 2);
+ok('🧨 rascunho e artigo não entram em "sem flashcard"/"sem mapa"',
+  por.Diabetes.semFc === 1 && por.Diabetes.semMapa === 1 && por.Tireoide.semFc === 0 && por.Tireoide.semMapa === 0);
+
+const av = cb.admCoberturaAvisos(lin);
+ok('aviso de rascunho diz quantos e em quantas áreas não há artigo no ar', /2 itens presos em rascunho/.test(av) && /2 de 3 áreas/.test(av));
+ok('aviso de videoaula diz quantos dos quantos', /2 dos 3 capítulos sem videoaula/.test(av));
+ok('🧨 aviso de área sem diretriz só cita quem tem conteúdo (Transgeneridade está vazia)',
+  /Tireoide sem nenhuma diretriz/.test(av) && av.indexOf('Transgeneridade') < 0);
+cb.diretrizes = [];
+ok('🧨 acervo vazio não gera aviso de "0 de 0"', cb.admCoberturaAvisos(cb.admCoberturaLinhas()) === '');
+
+cb.diretrizes = [{ sub: 'Diabetes', privado: true }];
+const tab = cb.admCoberturaHTML();
+ok('a tabela traz uma linha por área, com o nome por extenso', /<td class="cb-nome">Diabetes<\/td>/.test(tab) && /<td class="cb-nome">Transgeneridade<\/td>/.test(tab));
+ok('zero vira travessão, não "0"', /<td>—<\/td>/.test(tab) && !/<td>0<\/td>/.test(tab));
+
+// A tela: o nível 1 de Áreas ganhou o alternador Grade | Cobertura, sem perder a grade.
+ok('🧨 o nível 1 alterna entre Grade e Cobertura', /data-admarea-modo="'\+x\[0\]\+'"/.test(rf) && /admAreaModo==='cobertura'\?admCoberturaHTML\(\)/.test(rf));
+ok('o clique no alternador re-renderiza a ferramenta', /\[data-admarea-modo\][\s\S]{0,160}admAreaModo=b\.dataset\.admareaModo;rerenderRef\(\);/.test(bind));
+ok('a Cobertura nasce fechada, na grade', /var admAreaModo='grade'/.test(html));
+
 if (bad) { console.error('test-areas-painel: ' + bad + ' falha(s)'); process.exit(1); }
-console.log('test-areas-painel: ok (um item de menu, nomes antigos ainda abrem, aba = recorte do editor, telas iguais às do aluno)');
+console.log('test-areas-painel: ok (um item de menu, nomes antigos ainda abrem, aba = recorte do editor, telas iguais às do aluno, Cobertura conta o que falta)');
