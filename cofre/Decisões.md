@@ -41,12 +41,19 @@ Log de decisões de produto e técnicas (mais recentes no topo).
     "gargalo" → "a dificuldade está em", "fator limitante" → "obstáculo", "alicerce lógico" → "base lógica",
     "em última análise" (cortado), "mudança de paradigma" → "mudança de conduta", "é a chave" → "orienta",
     e "Na prática," como abertura de frase (cortado, 2×).
-  - **🧨 O que NÃO foi mexido, de propósito:** "é essencial / é crucial" (19 trechos). Quase todos são a
-    redação da PRÓPRIA diretriz citada ("II-6-1 (1B): controlar bem a dor é essencial"). Trocar afastaria o
-    texto da fonte. O mesmo vale para "verdadeiro/verdadeira" (qualificador técnico: hiperprolactinemia
-    verdadeira, verdadeiro negativo, puberdade precoce central verdadeira) e "papel central". Régua: jargão de
-    IA se tira; palavra do documento-fonte, não.
-  - **Total das duas passadas:** 359 linhas trocadas — 329 títulos e 30 de prosa —, 4.199 pontos-chave
+  - **Terceira passada: "é essencial" também saiu, a pedido dele.** Eu havia deixado os 19 trechos de
+    "é essencial / é crucial" de fora, argumentando que eram a redação da própria diretriz citada. Ele leu a
+    justificativa e respondeu *"Faça as mudanças"*. Trocados um a um, preservando a afirmação clínica:
+    "é essencial" → "é necessário/necessária" quando o sujeito pede adjetivo ("a imagem é necessária para achar
+    primários"), → "deve-se" quando cabe verbo ("deve-se bloquear bem a ação do excesso de catecolaminas"),
+    → "é indicado/recomendado" quando é indicação ("Cariótipo é indicado nas formas hipergonadotróficas"), e
+    CORTADO quando sobrava ("Comunicação e psicossocial: comunicação clara, contato pessoal…"). "Papel central"
+    virou "papel" e "entram desde o diagnóstico". 21 trechos no resumo e 3 em pontos-chave.
+  - **🧨 O que continua de fora, e por quê:** "verdadeiro/verdadeira" é QUALIFICADOR TÉCNICO, não ênfase —
+    hiperprolactinemia verdadeira, verdadeiro negativo, puberdade precoce central (verdadeira), poliúria
+    verdadeira. Trocar mudaria o diagnóstico. Régua final: jargão de IA se tira; termo técnico, não — e, na
+    dúvida entre os dois, mostra-se ao professor em vez de decidir sozinho.
+  - **Total das três passadas:** 380 linhas trocadas — 329 títulos e 51 de prosa —, 4.199 pontos-chave
     preservados, 347 itens, md5 do resto do payload igual.
   - **Para o futuro:** a régua entrou na skill `diretriz-nova-pubmed` (seção do Redator).
 - **✍️ "LIGA" ENTROU NA LISTA DE JARGÃO DE IA (2026-12-08).** Professor, vendo o card
