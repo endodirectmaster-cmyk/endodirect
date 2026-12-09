@@ -1,9 +1,45 @@
 ---
 tags: [cofre, processo]
-atualizado: 2026-12-04
+atualizado: 2026-12-09
 ---
 
 # Convenções de Trabalho
+
+## 🧹 PENTE FINO DE JARGÃO: VARREDURA SEMANAL, NÃO FERRAMENTA NO PAINEL (09/12/2026)
+
+Eu propus uma tela "Revisão de texto" no painel. O professor recusou, com um argumento melhor:
+*"não seria melhor eu pedir para você periodicamente fazer uma varredura na plataforma, buscando essas
+expressões de jargão, frase de efeito?"*
+
+🧨 **Por que ele está certo, e isto vale para a próxima vez que eu propuser uma ferramenta:** no pente fino,
+**achar é fácil; julgar é que é o trabalho.** O leitor achou 86 trechos nos capítulos e a MAIORIA era falso
+positivo ("HAS essencial", "aminoácido essencial", "benefício robusto", até o nome de um arquivo de imagem).
+Uma tela no painel transferiria 86 julgamentos para ele, três botões cada. A varredura faz o contrário: eu
+julgo e levo só o que sobrou. E custa uma tarefa agendada, não 400 linhas de código com teste e lista de
+exceções sincronizada.
+
+**A tarefa:** `trig_01D566jAiA3byvCHA7R9CNfK`, segundas às 03h41 de Brasília, nesta sessão. Varre capítulos,
+diretrizes, artigos, cards e discussões do Mural, questões, aulas da EMC, flashcards e mapas.
+
+**Autonomia que ele deu:** *"quando de fato for um jargão sem dúvida, já pode corrigir direto, sem perguntar
+para mim. Só perguntar para mim os que forem ambíguos."* Sem nenhum achado, silêncio total.
+
+### Exceções do pente fino de jargão
+
+Lista viva: o que já foi julgado e NÃO volta a ser trazido. Cada entrada nova vem de uma decisão dele.
+
+- **"essencial" como termo técnico:** HAS essencial (hipertensão essencial); aminoácido, ácido graxo e
+  proteína essencial; testosterona intratesticular essencial; trombocitemia essencial.
+- **"robusto"** em resultado de estudo ("benefício robusto", "ensaio robusto", "recrutamento mais robusto").
+- **"verdadeiro/verdadeira" como qualificador diagnóstico** (09/12/2026, decisão dele): hiperprolactinemia
+  verdadeira, verdadeiro negativo, puberdade precoce central (verdadeira), poliúria verdadeira, acromegalia
+  verdadeira, hiponatremia verdadeira. 🧨 Ali não é ênfase: trocar mudaria o diagnóstico.
+- **Linha que não é prosa:** endereço de imagem, linha de tabela, legenda de figura, bloco de código.
+- **Blocos de prova**, que ele mandou manter como estão (09/12/2026): "O que a prova cobra de…",
+  "⚠️ Pegadinhas de prova", "a conta que cai em prova" dentro desses blocos.
+- **Citação literal da diretriz-fonte:** recomendação numerada com força e evidência entre parênteses
+  ("II-6-1 (1B): controlar bem a dor é necessário"). Em 09/12 ele mandou trocar "é essencial" mesmo nesses
+  casos, então a exceção vale para o RESTO do texto da recomendação, não para o adjetivo de ênfase.
 
 ## 📂 PASTA COMUM DO DRIVE PARA ARTIGOS (02/12/2026)
 

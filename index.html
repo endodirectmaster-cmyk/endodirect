@@ -849,6 +849,20 @@ html[data-theme="light"] #login-screen{box-shadow:inset 0 env(safe-area-inset-to
 .dd-seta{color:var(--t3);font-size:.8rem;flex:none}
 .dd-corpo{padding:0 1rem 1rem}
 @media(max-width:600px){.dd-res{display:none}}
+/* ── ÁREAS › COBERTURA (09/12/2026): o que FALTA em cada área ── */
+.cb-alertas{display:grid;gap:.5rem;margin-bottom:1rem}
+.cb-a{font-size:.82rem;color:var(--t2);line-height:1.5;background:var(--surface);border:1px solid var(--bd);border-left:3px solid var(--gold);border-radius:12px;padding:.6rem .85rem}
+.cb-a b{color:var(--tx)}
+.cb-tab{width:100%;border-collapse:collapse;font-size:.8rem}
+.cb-tab th{text-align:right;font-size:.66rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--t3);padding:.7rem .8rem;border-bottom:1px solid var(--bd);white-space:nowrap}
+.cb-tab th:first-child{text-align:left}
+.cb-tab td{text-align:right;padding:.55rem .8rem;border-bottom:1px solid var(--bd);color:var(--tx);font-variant-numeric:tabular-nums}
+.cb-tab td.cb-nome{text-align:left;color:var(--t2)}
+.cb-tab td.cb-al{color:var(--red);font-weight:700}
+.cb-tab tbody tr{cursor:pointer}
+.cb-tab tbody tr:hover td{background:var(--s2)}
+.cb-tab tbody tr:last-child td{border-bottom:0}
+@media(max-width:700px){.cb-tab{font-size:.74rem}.cb-tab th,.cb-tab td{padding:.45rem .45rem}}
 .card.dash-atalhos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0}
 .dash-at{padding:1rem 1.1rem;min-width:0}
 .dash-at+.dash-at{border-left:1px solid var(--bd)}
@@ -30433,6 +30447,54 @@ function admAreaConta(sub,aba){
 // 🧨 Diferença proposital para o aluno: o painel mostra TODA área da taxonomia, mesmo vazia.
 // O aluno não vê área sem conteúdo; o professor precisa entrar na vazia para cadastrar o primeiro
 // item. Esconder as vazias aqui deixaria a área nova inalcançável.
+// ── COBERTURA POR ÁREA (09/12/2026) ──
+// Professor, perguntado sobre o painel: *"vale a pena deixar no painel do professor mesmo lá, para a gente
+// ter ideia do que precisa melhorar, quais são as áreas mais carentes"*. A grade de Áreas mostra o que
+// EXISTE; esta aba mostra o que FALTA. Conta sobre o mesmo acervo que o aluno enxerga, para o número não
+// discordar da tela dele.
+var admAreaModo='grade'; // 'grade' | 'cobertura' — estado de tela, nasce na grade
+function admCoberturaLinhas(){
+  var m={};
+  function pega(sub){var k=String(sub||'Geral').trim()||'Geral';if(!m[k])m[k]={sub:k,dir:0,cap:0,art:0,rasc:0,semVideo:0,semFc:0,semMapa:0};return m[k];}
+  DIR_SUBS.forEach(pega);
+  (diretrizes||[]).forEach(function(d){
+    if(!d)return;
+    var r=pega(estSubDe(d)),rascunho=dirIsRascunho(d),artigo=dirTipoOf(d)==='artigo';
+    if(rascunho){r.rasc++;return;}
+    if(artigo){r.art++;return;}
+    if(dirIsPrivate(d)){r.cap++;if(!dirVideosDe(d).length)r.semVideo++;}
+    else r.dir++;
+    if(!(Array.isArray(d.flashcards)&&d.flashcards.length))r.semFc++;
+    if(!(d.mapa&&typeof d.mapa==='object'&&Array.isArray(d.mapa.nodes)&&d.mapa.nodes.length))r.semMapa++;
+  });
+  return Object.keys(m).map(function(k){return m[k];}).sort(function(a,b){return a.sub.localeCompare(b.sub,'pt');});
+}
+// Os avisos de cima: só os que têm número. Aviso que diz "0 de 0" não é aviso.
+function admCoberturaAvisos(rows){
+  var av=[],semArt=rows.filter(function(r){return r.art===0;}),rasc=rows.reduce(function(a,r){return a+r.rasc;},0);
+  if(semArt.length&&rasc){
+    var pior=semArt.filter(function(r){return r.rasc>0;}).sort(function(a,b){return b.rasc-a.rasc;}).slice(0,2)
+      .map(function(r){return esc(rotuloSubesp(r.sub))+' tem '+r.rasc;}).join(', ');
+    av.push('<b>'+rasc+' itens presos em rascunho.</b> Em <b>'+semArt.length+' de '+rows.length+' áreas</b> nenhum artigo está no ar — a aba Artigos não aparece para o aluno.'+(pior?' '+pior+'.':''));
+  }
+  var cap=rows.reduce(function(a,r){return a+r.cap;},0),sv=rows.reduce(function(a,r){return a+r.semVideo;},0);
+  if(sv)av.push('<b>'+sv+' dos '+cap+' capítulos sem videoaula.</b>');
+  var semDir=rows.filter(function(r){return r.dir===0&&(r.cap||r.art||r.rasc);});
+  if(semDir.length)av.push('<b>'+semDir.map(function(r){return esc(rotuloSubesp(r.sub));}).join(' e ')+' sem nenhuma diretriz.</b> Para o aluno, a aba Diretrizes dessas áreas não existe.');
+  return av.length?('<div class="cb-alertas">'+av.map(function(t){return '<div class="cb-a">'+t+'</div>';}).join('')+'</div>'):'';
+}
+function admCoberturaHTML(){
+  var rows=admCoberturaLinhas();
+  function cel(v,alerta){return '<td'+(alerta?' class="cb-al"':'')+'>'+(v||'—')+'</td>';}
+  return admCoberturaAvisos(rows)
+    +'<div class="card" style="padding:0;overflow:auto"><table class="cb-tab"><thead><tr>'
+    +'<th>Área</th><th>Diretrizes</th><th>Capítulos</th><th>Artigos no ar</th><th>Rascunhos</th><th>Capítulo sem videoaula</th><th>Sem flashcard</th><th>Sem mapa</th>'
+    +'</tr></thead><tbody>'
+    +rows.map(function(r){return '<tr data-admref-sub="'+esc(r.sub)+'"><td class="cb-nome">'+esc(rotuloSubesp(r.sub))+'</td>'
+      +cel(r.dir,r.dir===0)+cel(r.cap,r.cap===0)+cel(r.art,r.art===0&&r.rasc>0)
+      +cel(r.rasc,r.rasc>=7)+cel(r.semVideo,r.semVideo>0)+cel(r.semFc,r.semFc>0)+cel(r.semMapa,r.semMapa>0)+'</tr>';}).join('')
+    +'</tbody></table></div>';
+}
 function admAreaLista(){
   var seen={};
   ['diretriz','capitulo','artigo'].forEach(function(a){
@@ -30928,10 +30990,14 @@ function admRefSecHTML(){
   }else if(!admRefSub){
     // Nível 1 das Áreas, igual ao do aluno: ícone e nome, sem contagem. O que cada área tem
     // aparece nas abas do nível 2 (Diretrizes · Capítulos · Artigos).
-    body=''
-      +'<div class="dir-sub-grid resu-grade areas-grade">'+admAreaLista().map(function(sub){
-      return '<button class="dir-sub-btn resu-subbtn" data-admref-sub="'+esc(sub)+'"><div class="dsb-ico">'+dirSubIcon(sub)+'</div><h3>'+esc(rotuloSubesp(sub))+'</h3></button>';
-    }).join('')+'</div>';
+    var _modo='<div class="area-abas" role="tablist">'
+      +[['grade','Grade'],['cobertura','Cobertura']].map(function(x){
+        return '<button type="button" role="tab" class="area-aba'+(admAreaModo===x[0]?' on':'')+'" aria-selected="'+(admAreaModo===x[0]?'true':'false')+'" data-admarea-modo="'+x[0]+'">'+x[1]+'</button>';
+      }).join('')+'</div>';
+    body=_modo+(admAreaModo==='cobertura'?admCoberturaHTML()
+      :('<div class="dir-sub-grid resu-grade areas-grade">'+admAreaLista().map(function(sub){
+        return '<button class="dir-sub-btn resu-subbtn" data-admref-sub="'+esc(sub)+'"><div class="dsb-ico">'+dirSubIcon(sub)+'</div><h3>'+esc(rotuloSubesp(sub))+'</h3></button>';
+      }).join('')+'</div>'));
   }else if(!admRefTema){
     var temas=dirTemaList(admRefSub,true,dirModeMatch,admRefMode==='res'?admRefTipo:null);
     var _aArt=(admRefMode==='res'&&admRefTipo==='artigo');
@@ -33412,6 +33478,7 @@ function bindAdmSec(sec){
       notify(alvo.length+' liberado(s) para os alunos. ✓','ok');
     });
     // Abas da área (Diretrizes · Capítulos · Artigos): trocam o recorte e voltam para a lista.
+    main.querySelectorAll('[data-admarea-modo]').forEach(function(b){b.addEventListener('click',function(){admAreaModo=b.dataset.admareaModo;rerenderRef();});});
     main.querySelectorAll('[data-admref-aba]').forEach(function(b){b.addEventListener('click',function(){admAbaSet(b.dataset.admrefAba);admRefTema='';admRefShowForm=false;admRefEdit=null;refResetTemaUi();rerenderRef();});});
     // Entrar numa área sempre começa pelas Diretrizes, como no painel do aluno.
     main.querySelectorAll('[data-admref-sub]').forEach(function(b){b.addEventListener('click',function(){admRefSub=b.dataset.admrefSub;admRefTema='';admAbaSet('diretriz');refResetTemaUi();rerenderRef();});});

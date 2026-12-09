@@ -1,6 +1,6 @@
 ---
 tags: [cofre, decisoes]
-atualizado: 2026-12-08
+atualizado: 2026-12-09
 ---
 
 # Decisões
@@ -8,6 +8,25 @@ atualizado: 2026-12-08
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **📐 COBERTURA POR ÁREA NO PAINEL DO PROFESSOR (2026-12-09, v606).** Perguntado sobre melhorias do
+  painel, eu propus duas telas. Ele ficou com uma: *"da cobertura você tem razão, vale a pena deixar no painel
+  do professor mesmo lá, para a gente ter ideia do que precisa melhorar, quais são as áreas mais carentes"*.
+  (A outra, o pente fino, virou varredura semanal — ver Convenções de Trabalho.)
+  - **Onde:** nível 1 de Áreas ganhou o alternador **Grade | Cobertura**. A grade mostra o que EXISTE; a
+    Cobertura mostra o que FALTA. Nasce na grade (`admAreaModo='grade'`), estado de tela, fora do `persist()`.
+  - **A tabela:** uma linha por área da taxonomia, mesmo zerada — a área vazia é justo a mais carente.
+    Colunas: diretrizes, capítulos, artigos no ar, rascunhos, capítulo sem videoaula, sem flashcard, sem mapa.
+    Zero vira travessão; o número que pede trabalho vem em negrito (`.cb-al`).
+  - **Os três avisos de cima**, só quando têm número: rascunhos presos, capítulos sem videoaula, área sem
+    nenhuma diretriz. Aviso que diria "0 de 0" não aparece.
+  - **O retrato de 09/12/2026**, conferido contra o banco: 347 itens, 74 diretrizes, 120 capítulos, 43 artigos
+    no ar, **110 rascunhos**, **101 dos 120 capítulos sem videoaula**, e **Endocrinologia Básica e
+    Transgeneridade sem nenhuma diretriz** (para o aluno, a aba Diretrizes dessas duas não existe).
+  - 🧨 **Conta sobre o mesmo acervo que o aluno enxerga**, com os mesmos auxiliares (`dirIsRascunho`,
+    `dirTipoOf`, `dirIsPrivate`, `dirVideosDe`), senão o número do painel discorda da tela dele. Rascunho e
+    artigo saem da conta antes de flashcard e mapa — senão "sem flashcard" inflaria com 110 rascunhos.
+    Vídeo com `src` vazio não salva o capítulo de entrar em "sem videoaula".
+  - **Guarda:** `scripts/test-areas-painel.js`, seção 9.
 - **🧹 DASHBOARD DO ALUNO MAIS ENXUTO (2026-12-09, v605).** Professor: *"Tô achando esse dashboard do painel
   do aluno muito poluído. Sugere alguma mudança? [...] o que eu pensei foi nesse acerto por subespecialidade,
   deixar recolhido."* Eu propus cinco mudanças com prévia; ele **escolheu três e recusou duas**, e a recusa é
