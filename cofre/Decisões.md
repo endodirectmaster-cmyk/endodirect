@@ -8,6 +8,25 @@ atualizado: 2026-12-08
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🧹 DASHBOARD DO ALUNO MAIS ENXUTO (2026-12-09, v605).** Professor: *"Tô achando esse dashboard do painel
+  do aluno muito poluído. Sugere alguma mudança? [...] o que eu pensei foi nesse acerto por subespecialidade,
+  deixar recolhido."* Eu propus cinco mudanças com prévia; ele **escolheu três e recusou duas**, e a recusa é
+  o registro que importa: *"eu manteria o mural de avisos como está. E continuar de onde parou também eu
+  manteria. E a barra lateral do progresso, o destaque dos artigos eu manteria também."*
+  - **O que entrou:** (1) cards do acervo **um pouco** menores — ele pediu "reduzir apenas um pouco", e não a
+    linha de texto que eu havia proposto: número 1,95→1,45 rem, ícone 44→34 px, faixa de 114→69 px, os seis
+    seguem numa linha; (2) a faixa da **ofensiva** virou uma linha com "alterar meta", e o seletor só abre ao
+    clicar; (3) **"Meu desempenho"** recolhido, com resumo das 3 melhores áreas, guardando dentro as 14 barras
+    e o gráfico de 14 dias.
+  - **Resultado medido:** coluna principal de 1.614 px para **964 px** (−40%); aberta, 1.419 px.
+  - 🧨 **A lição da meta de 19/08/2026 continua valendo e foi re-amarrada no teste.** A linha nunca mostra
+    porcentagem nem a meta de 50 que o aluno não escolheu: sem escolha, o botão diz "definir minha meta";
+    com escolha, "alterar meta". `scripts/test-ativacao.js` guarda os dois textos e a ausência de "%".
+  - 🧨 **Estado de tela, não do aluno:** `streakMetaAberta` e `dashDesempAberto` nascem fechados a cada carga
+    e não entram no `persist()`. E `renderDesempenhoEm` lê o segundo com guarda de `typeof`, porque o mesmo
+    construtor roda fora da página, no teste.
+  - **Página Desempenho intacta:** `comoPagina` continua desenhando tudo aberto, com KPIs e cabeçalho — lá o
+    aluno foi justamente ver isso.
 - **✍️ PENTE FINO DAS FRASES DE EFEITO NOS CAPÍTULOS (2026-12-09). 329 títulos trocados.**
   Professor, com três prints da Tireoide: *"Os capítulos estão cheios de frases de efeito de inteligência
   artificial. Faça um pente fino preciso para identificar essas frases e automaticamente reformulá-las. Tire

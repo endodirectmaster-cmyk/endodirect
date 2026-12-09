@@ -179,17 +179,24 @@ ok(/precisaAtivacao\(\)\)\{m\.style\.display='none';return;\}/.test(codigo.repla
   ok(!st.querySelector('#streak-escolher'),
     'não se pergunta a meta a quem ainda não respondeu nada — primeiro a questão, depois o compromisso');
 
-  // com atividade e SEM escolha: pergunta, e não mostra barra de progresso
+  // com atividade e SEM escolha: convida a definir, e não mostra barra nem porcentagem.
+  // 09/12/2026 (dashboard enxuto, prévia aprovada): a faixa virou UMA LINHA e o seletor abre em
+  // "definir minha meta". O que esta seção guarda continua valendo — a meta não pode ser herdada em
+  // silêncio, e não se mostra progresso contra número que o aluno não escolheu.
   monta({ role: 'aluno' }, { '2026-08-19': 15 }, { weekly: 50 });
   vm.runInContext('renderStreakCard();', ctx);
-  ok(!!st.querySelector('#streak-escolher'),
+  const btAbrir = st.querySelector('#streak-abrir');
+  ok(!!btAbrir && /definir minha meta/i.test(btAbrir.textContent),
     '⚠️ a meta de 50 continua sendo imposta em silêncio — foi assim que 91 de 91 alunos ficaram com um número que nunca escolheram');
   ok(!/%/.test(st.textContent),
     '⚠️ está mostrando porcentagem contra uma meta que o aluno não escolheu — quem respondeu 15 vê "30%" e lê "você está atrás"');
+  ok(!/\b50\b/.test(st.textContent),
+    '⚠️ a linha anuncia a meta de 50 que o aluno nunca escolheu');
 
-  // escolheu: grava a marca e volta ao card normal, com progresso
+  // escolheu: grava a marca e volta à linha, agora com a meta dele
   // ⚠️ Sem esta trava, quando a pergunta de meta some o teste estoura um
   // TypeError em vez de dizer o que quebrou. Falha tem de explicar-se.
+  if (btAbrir) btAbrir.dispatchEvent(new dom.window.Event('click', { bubbles: true }));
   const btMeta = st.querySelector('#streak-escolher');
   if (!btMeta) { console.error('✗ ativação da primeira sessão:'); falhas.forEach((f) => console.error('  - ' + f)); process.exit(1); }
   btMeta.dispatchEvent(new dom.window.Event('click', { bubbles: true }));
@@ -198,6 +205,11 @@ ok(/precisaAtivacao\(\)\)\{m\.style\.display='none';return;\}/.test(codigo.repla
     '⚠️ a escolha não ficou marcada (`escolhida`) — sem essa marca não dá para distinguir meta do aluno de valor padrão, que é a origem do problema');
   vm.runInContext('renderStreakCard();', ctx);
   ok(!st.querySelector('#streak-escolher'), 'depois de escolher, não se pergunta de novo');
+  const btAlt = st.querySelector('#streak-abrir');
+  ok(!!btAlt && /alterar meta/i.test(btAlt.textContent),
+    '⚠️ depois de escolher, o aluno perdeu o caminho para mudar a meta');
+  ok(/questões por semana/.test(st.textContent) && !/%/.test(st.textContent),
+    '⚠️ a linha da ofensiva deixou de dizer a meta escolhida, ou voltou a mostrar porcentagem');
 }
 
 if (falhas.length) {
