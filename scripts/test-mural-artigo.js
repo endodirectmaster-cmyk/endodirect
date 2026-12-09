@@ -151,7 +151,17 @@ function respostaIA(texto, extra) {
   const j2 = JSON.parse(JSON.stringify(SAIDA)); Object.assign(j2.card, V2, { pratica: [{ titulo: 'só uma' }] });
   ok('card-infográfico incompleto (1 ação só) não entra', !M.normalizar(j2).card.resultado);
   const j3 = JSON.parse(JSON.stringify(SAIDA)); Object.assign(j3.card, V2, { objetivo: 'Avaliar probiótico pós-desmame' });
-  ok('card-infográfico com palavra vetada ("desmame", "diabético"...) não entra', !M.normalizar(j3).card.resultado && M.temVetada('pessoa diabética') && M.temVetada('os obesos') && !M.temVetada('pessoa com diabetes') && !M.temVetada('retinopatia diabética e cetoacidose diabética')); }
+  ok('card-infográfico com palavra vetada ("desmame", "diabético"...) não entra', !M.normalizar(j3).card.resultado && M.temVetada('pessoa diabética') && M.temVetada('os obesos') && !M.temVetada('pessoa com diabetes') && !M.temVetada('retinopatia diabética e cetoacidose diabética'));
+  // 08/12/2026. Professor, vendo "A resistência à insulina liga autismo e puberdade precoce central?":
+  // *"Esse termo liga também ficou ruim, expressão de IA."* Barra o VERBO de associação; o infinitivo
+  // "ligar" e o substantivo "liga" continuam passando — "ligar a bomba de insulina", "liga acadêmica".
+  ok('🧨 "liga"/"ligam" de associação é barrado, sem pegar "ligar a bomba" nem "a liga acadêmica"',
+    M.temVetadaCard('A resistência à insulina liga autismo e puberdade precoce central?')
+    && M.temVetadaCard('Dois estudos ligam o GLP-1 à perda óssea')
+    && M.temVetadaCard('O achado ligaria a obesidade ao sono curto')
+    && !M.temVetadaCard('A resistência à insulina explica a puberdade precoce no autismo?')
+    && !M.temVetadaCard('Orientar a pessoa a ligar a bomba de insulina antes da refeição')
+    && !M.temVetadaCard('A liga acadêmica de endocrinologia')); }
 (async () => {
   const fonte = { base: 'texto_integral', texto: FONTE, meta: { pmcid: 'PMC1' } };
   const item = { titulo: 'Number of abnormal OGTT time-points', fonte: 'Front Endocrinol', tipo: 'Estudo Original', pmid: '1' };

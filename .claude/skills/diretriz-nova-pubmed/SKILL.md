@@ -112,10 +112,18 @@ Portanto, no passo 5:
 `python3 -c "print(len(open('resumo.md',encoding='utf-8').read()))"`.
 
 **Redator** (subagente; recebe o caminho do texto completo salvo no scratchpad):
-- `resumo` em markdown, ~25–35 mil caracteres, seguindo as seções do documento: abre com "## Como ler este
-  resumo" (como a sociedade gradua força e evidência), traz **todas** as recomendações com força e qualidade da
-  evidência, tabelas refeitas em palavras próprias e, na atualização, a seção "## O que mudou" em relação à
-  versão anterior.
+- `resumo` em markdown, ~25–35 mil caracteres, seguindo as seções do documento: abre com "## Guia de leitura"
+  (como a sociedade gradua força e evidência), traz **todas** as recomendações com força e qualidade da
+  evidência, tabelas refeitas em palavras próprias e, na atualização, a seção "## Mudanças em relação à versão
+  anterior".
+- 🧨 **TÍTULO DE SEÇÃO É TERMO TÉCNICO, NÃO FRASE (08/12/2026).** Professor: *"Os capítulos estão cheios de
+  frases de efeito de inteligência artificial [...] deixa os termos mais técnicos."* Nada de título em forma de
+  pergunta ou de oração — "Indicações do ultrassom", não "Quando o ultrassom é indicado"; "Método de
+  rastreamento", não "Como rastrear"; "Justificativa do consenso", não "Por que este consenso existe";
+  "Aplicação clínica", não "O que muda na prática". A exceção são os blocos de prova, que ele pediu para manter
+  como estão ("O que a prova cobra de…", "⚠️ Pegadinhas de prova"). O mesmo vale para o rótulo em negrito do
+  tópico: substantivo descritivo, nunca frase de efeito ("Divergência na faixa dos 65 anos", não "A fronteira
+  dos 65 anos é o ponto de tensão").
 - **Nunca o caractere "|" em notação de evidência** (a Endocrine Society escreve "1|⊕⊕⊕◯"): o `mdToHtml`
   vira tabela qualquer linha com "|". Use "∣" (U+2223).
 - **Palavras próprias**: nada de tradução literal das recomendações (o revisor procura).

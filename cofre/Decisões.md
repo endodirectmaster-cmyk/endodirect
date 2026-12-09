@@ -8,6 +8,68 @@ atualizado: 2026-12-08
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **✍️ PENTE FINO DAS FRASES DE EFEITO NOS CAPÍTULOS (2026-12-09). 329 títulos trocados.**
+  Professor, com três prints da Tireoide: *"Os capítulos estão cheios de frases de efeito de inteligência
+  artificial. Faça um pente fino preciso para identificar essas frases e automaticamente reformulá-las. Tire
+  essas frases de efeito e deixe os termos mais técnicos."*
+  - **🧨 O que a medição mostrou, e que mudou o plano:** clichê de IA clássico ("pulo do gato", "divisor de
+    águas", "muda o jogo", "pedra angular") quase não existia — **5 ocorrências** em 347 itens. O problema era
+    estrutural: **título de seção em forma de oração ou pergunta**. Varrer por lista de clichês teria achado
+    quase nada; o que achou foi varrer a FORMA do título.
+  - **Decisão dele (perguntado, porque mudava 25 × 330 edições):** títulos de conteúdo clínico viram termo
+    técnico; **blocos de prova ficam como estão** ("O que a prova cobra de…", "⚠️ Pegadinhas de prova").
+  - **O que mudou:** 151 "O que muda na prática" → "Aplicação clínica" (frase que ele já tinha vetado nos cards
+    em 07/12); 25 "Como ler este resumo" → "Guia de leitura"; 25 "O que mudou em relação à versão anterior" →
+    "Mudanças em relação à versão anterior"; 105 títulos um a um ("Quando puncionar um nódulo <1 cm" →
+    "Indicações de punção em nódulo <1 cm", "Por que o consenso existe" → "Justificativa do consenso"); 7
+    títulos em pergunta ("É maligno?" → "Avaliação de malignidade"); e ~15 slogans em título e em rótulo de
+    tópico ("A fronteira dos 65 anos é o ponto de tensão" → "Divergência na faixa dos 65 anos").
+  - **Como foi feito:** duas tabelas de troca gravadas no banco (`tmp_mapa_titulos_20261209`,
+    `tmp_mapa_slogans_20261209` — ficam como registro do que mudou) e um bloco PL/pgSQL que dobra as trocas
+    item a item. 🧨 Chave de troca com `\n` antes e depois, para casar SÓ a linha do título: "e podem vir da
+    mesma amostra" também existe em prosa clínica legítima e não podia ser tocada. 🧨 Segunda passada
+    envelopando o texto em `\n` nas duas pontas: 18 títulos eram a 1ª linha do capítulo e a 1ª passada não os
+    pegava.
+  - **Conferência:** backup `bkp_diretrizes_20261209_titulos`; 3.453 títulos antes e depois (nenhum perdido ou
+    criado), 347 itens, md5 do resto do payload igual.
+  - **🧨 Efeito colateral conhecido:** o grifo do aluno se reancora pelo TEXTO (`grifoMarca`). Grifo feito em
+    cima de um título trocado some em silêncio. Foram 329 títulos; quem tinha grifo em um deles perde aquele
+    grifo. Antes de uma troca em massa de texto, vale medir quantos grifos caem.
+  - **Segunda passada, na PROSA e nos `pts` (mesmo dia):** 30 trechos de prosa e 4 pontos-chave. O grosso foi
+    "não basta/não bastam/não bastou" → "não é suficiente / são insuficientes" (14 capítulos; termo que ele já
+    vetara em 07/12), mais "o ganho veio" → "a diferença veio", "o que importa é" → "a leitura é pela",
+    "gargalo" → "a dificuldade está em", "fator limitante" → "obstáculo", "alicerce lógico" → "base lógica",
+    "em última análise" (cortado), "mudança de paradigma" → "mudança de conduta", "é a chave" → "orienta",
+    e "Na prática," como abertura de frase (cortado, 2×).
+  - **Terceira passada: "é essencial" também saiu, a pedido dele.** Eu havia deixado os 19 trechos de
+    "é essencial / é crucial" de fora, argumentando que eram a redação da própria diretriz citada. Ele leu a
+    justificativa e respondeu *"Faça as mudanças"*. Trocados um a um, preservando a afirmação clínica:
+    "é essencial" → "é necessário/necessária" quando o sujeito pede adjetivo ("a imagem é necessária para achar
+    primários"), → "deve-se" quando cabe verbo ("deve-se bloquear bem a ação do excesso de catecolaminas"),
+    → "é indicado/recomendado" quando é indicação ("Cariótipo é indicado nas formas hipergonadotróficas"), e
+    CORTADO quando sobrava ("Comunicação e psicossocial: comunicação clara, contato pessoal…"). "Papel central"
+    virou "papel" e "entram desde o diagnóstico". 21 trechos no resumo e 3 em pontos-chave.
+  - **🧨 O que continua de fora, e por quê:** "verdadeiro/verdadeira" é QUALIFICADOR TÉCNICO, não ênfase —
+    hiperprolactinemia verdadeira, verdadeiro negativo, puberdade precoce central (verdadeira), poliúria
+    verdadeira. Trocar mudaria o diagnóstico. Régua final: jargão de IA se tira; termo técnico, não — e, na
+    dúvida entre os dois, mostra-se ao professor em vez de decidir sozinho.
+  - **Total das três passadas:** 380 linhas trocadas — 329 títulos e 51 de prosa —, 4.199 pontos-chave
+    preservados, 347 itens, md5 do resto do payload igual.
+  - **Para o futuro:** a régua entrou na skill `diretriz-nova-pubmed` (seção do Redator).
+- **✍️ "LIGA" ENTROU NA LISTA DE JARGÃO DE IA (2026-12-08).** Professor, vendo o card
+  "A resistência à insulina **liga** autismo e puberdade precoce central?": *"Esse termo liga também
+  ficou ruim, expressão de IA."* O card virou **"A resistência à insulina explica a puberdade precoce
+  no autismo?"** — o verbo que o estudo autoriza, e que combina com a conclusão (nenhum estudo mostrou
+  que a resistência à insulina explique).
+  - **Onde ficou barrado:** `RE_VETADAS_CARD` em `lib/mural-artigo.js`, só as formas conjugadas
+    (`liga`, `ligam`, `ligaria`). 🧨 O infinitivo **`ligar` fica de fora de propósito** ("ligar a bomba
+    de insulina" é frase clínica legítima) e o substantivo também (`(?<!\ba\s)(?<!\bas\s)`, para não
+    pegar "a liga acadêmica"). Teste em `scripts/test-mural-artigo.js`.
+  - **No prompt (SISTEMA):** linha nova dizendo para escrever o verbo que o estudo autoriza — explica,
+    antecede, acompanha — ou a própria pergunta.
+  - **Varredura:** dos 6 cards com essa construção no título, 5 já estavam em `radar_hidden`
+    (pré-clínicos e revisões de mecanismo, fora do Mural desde o critério de 07/12). Só o do autismo
+    estava à vista. Backup `bkp_mural_card_20261208_liga`, md5 do resto do card e da página conferidos.
 - **🧨 "A PLATAFORMA ESTÁ ERRADA" ERA UM PERFIL DO CHROME (2026-12-08). CORRIGE O ITEM ABAIXO.**
   A conta de vitrine aparecia em degustação, o F5 pedia o cadastro de novo e saía "Sem conexão com o
   servidor". Eu culpei a renovação do token e publiquei a v602 atrás disso. **Estava errado.** O que os

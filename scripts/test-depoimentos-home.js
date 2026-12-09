@@ -22,14 +22,17 @@ const ok = (nome, cond, det) => { if (cond) return; bad++; console.log('  ✗ ' 
 ok('🧨 a janela "Seu depoimento" continua pedindo autorização para publicar com o nome',
   /Autorizo o Endodirect a publicar este depoimento, com o nome acima, na página inicial do site\./.test(html));
 
-// 2. A seção existe, está no lugar e tem título e subtítulo.
+// 2. A seção existe, está no lugar e tem título.
+// 08/12/2026: o subtítulo ("Depoimentos de endocrinologistas que usam a plataforma no dia a dia,
+// publicados com a autorização de cada um") saiu a pedido do professor. A autorização continua sendo
+// pedida na janela do depoimento — o que o teste 1 guarda —, mas não se anuncia na página.
 const i = html.indexOf('<section class="lp-section" id="depoimentos">');
 ok('a seção de depoimentos existe na página inicial', i > 0);
 const iQuem = html.indexOf('<section class="lp-section" id="quem">');
 const iPlanos = html.indexOf('<section class="lp-section" id="planos">');
 ok('🧨 fica entre "Quem ensina" e "Planos"', iQuem > 0 && iPlanos > 0 && iQuem < i && i < iPlanos);
 const sec = html.slice(i, iPlanos);
-ok('título e subtítulo da seção', /<h2 class="lp-sec-title">O que dizem os alunos<\/h2>/.test(sec) && /class="lp-sec-sub"[^>]*>Depoimentos de endocrinologistas/.test(sec));
+ok('título da seção, sem subtítulo', /<h2 class="lp-sec-title">O que dizem os alunos<\/h2>/.test(sec) && !/lp-sec-sub/.test(sec));
 
 // 3. Cada depoimento tem a citação e quem assina (nome + instituição).
 const figs = sec.match(/<figure>[\s\S]*?<\/figure>/g) || [];
