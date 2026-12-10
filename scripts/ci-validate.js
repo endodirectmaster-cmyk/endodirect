@@ -386,6 +386,18 @@ try {
   fail('regressão da ativação da primeira sessão falhou:\n' + out);
 }
 
+// 17d-bis. OFERTA DO LEMBRETE NO FIM DA QUESTÃO DO DIA (09/12/2026). Medido: a ofensiva e a
+//      meta que já existem foram usadas por 5 alunos de 185, e o lembrete do Perfil por 1. Quem
+//      responde a Questão do Dia 7 vezes ou mais segue ativo em 76% dos casos, contra 15% de quem
+//      nunca respondeu — então o pedido de notificação vai para onde o aluno já está.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-lembrete-qotd.js')], { stdio: 'pipe' });
+  ok('lembrete na Questão do Dia: oferta só depois da resposta, uma vez a cada 30 dias, grava o fuso que o servidor lê');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão da oferta do lembrete falhou:\n' + out);
+}
+
 // 17e. JANELAS DE ENTRADA (30/08/2026). O professor pediu a enquete da EMC
 //      "aparecendo na janela assim que o aluno abre a plataforma — depois que
 //      responder, não abrir novamente" e a primeira questão logo depois da
