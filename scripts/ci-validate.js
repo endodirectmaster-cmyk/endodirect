@@ -398,6 +398,17 @@ try {
   fail('regressão da oferta do lembrete falhou:\n' + out);
 }
 
+// 17d-ter. O TERCEIRO GRUPO DE RISCO (10/12/2026). Dos 66 pagantes com plano ativo, 19 estudaram na
+//      última semana. O painel já pegava os 11 que nunca estudaram e os 17 que pararam no 1º ou 2º dia;
+//      faltavam os 9 que estudaram três dias ou mais e sumiram por mais de três semanas.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-pagantes-pararam.js')], { stdio: 'pipe' });
+  ok('risco do pagante: terceiro cartão "Estudavam e pararam", com nomes e grade de 4');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão do terceiro grupo de risco falhou:\n' + out);
+}
+
 // 17e. JANELAS DE ENTRADA (30/08/2026). O professor pediu a enquete da EMC
 //      "aparecendo na janela assim que o aluno abre a plataforma — depois que
 //      responder, não abrir novamente" e a primeira questão logo depois da

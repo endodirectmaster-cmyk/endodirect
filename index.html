@@ -2125,7 +2125,7 @@ html[data-theme="light"] .adm-chip-blue{color:#2f5fc4}
 .adm-kpi-ic{grid-row:1/span 2;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:var(--kc,var(--blue));background:rgba(85,133,232,.12);background:color-mix(in srgb,var(--kc,var(--blue)) 14%,transparent)}
 .adm-kpi-ic .adm-ic{width:19px;height:19px}
 /* Analytics: "Para agir hoje" */
-.adm-agir{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:1.1rem}
+.adm-agir{display:grid;grid-template-columns:repeat(auto-fit,minmax(244px,1fr));gap:14px;margin-bottom:1.1rem}
 .adm-agir-card{margin:0;display:flex;flex-direction:column}
 .adm-agir-card.on{border-color:var(--kc);box-shadow:0 0 0 1px var(--kc)}
 .adm-agir-h{display:flex;gap:12px;align-items:flex-start;margin-bottom:.55rem}
@@ -29599,7 +29599,8 @@ function admRiscoHTML(){
   var d=admRiscoData;
   var sem=Array.isArray(d.sem_uso_nenhum)?d.sem_uso_nenhum:[];
   var cedo=Array.isArray(d.parou_cedo)?d.parou_cedo:[];
-  if(!sem.length&&!cedo.length){
+  var parou=Array.isArray(d.estudava_e_parou)?d.estudava_e_parou:[];
+  if(!sem.length&&!cedo.length&&!parou.length){
     return '<div class="card" style="margin-bottom:1rem;border:1px solid var(--grn)">'
       +'<b style="color:var(--grn)">✅ Nenhum assinante pagante sem uso.</b> '
       +'<span style="font-size:.78rem;color:var(--t2)">'+Number(d.total_pagantes||0)+' pagantes, '+Number(d.pagantes_ativos_7d||0)+' ativos nos últimos 7 dias.</span></div>';
@@ -29633,6 +29634,17 @@ function admRiscoHTML(){
       +'<div id="risco-body-cedo"'+(admRiscoAberto.cedo?'':' style="display:none"')+'>'
       +'<div style="height:.55rem"></div>'
       +cedo.map(function(p){return linha(p,Number(p.dias_estudados||0)+' dia(s) · último em '+esc(p.ultimo_estudo||'—'));}).join('')+'</div></div>';
+  }
+  // 🧨 O terceiro grupo, que faltava até 10/12/2026: quem estudou DE VERDADE (3 dias ou mais) e depois
+  // parou. Os dois cartões de cima só pegam quem nunca pegou o jeito; este pega quem pegou e se afastou,
+  // que é o mais doloroso de perder e o mais fácil de trazer de volta com uma mensagem do professor.
+  if(parou.length){
+    h+='<div class="card" style="margin-bottom:1rem;border:1px solid var(--blue)">'
+      +cab('parou','var(--blue)','📉 Estudavam e pararam','('+parou.length+')')
+      +'<div id="risco-body-parou"'+(admRiscoAberto.parou?'':' style="display:none"')+'>'
+      +'<div style="font-size:.78rem;color:var(--t2);line-height:1.55;margin:.55rem 0 .6rem">'
+      +'Chegaram a estudar em três dias ou mais e estão parados há mais de três semanas. Gostaram o bastante para usar: costuma bastar uma mensagem sua.</div>'
+      +parou.map(function(p){return linha(p,Number(p.dias_estudados||0)+' dias estudados · parou em '+esc(p.ultimo_estudo||'—'));}).join('')+'</div></div>';
   }
   return h;
 }
@@ -30017,18 +30029,20 @@ function admEstCardHTML(k,ico,cor,tit,sub,grande,linhas,botao){
 function admAcompanharHTML(){
   var r=admRiscoData||{},carR=!admRiscoData&&!admRiscoErr,carA=!admAparData&&!admAparErr;
   var sem=Array.isArray(r.sem_uso_nenhum)?r.sem_uso_nenhum:[],cedo=Array.isArray(r.parou_cedo)?r.parou_cedo:[];
+  var parou=Array.isArray(r.estudava_e_parou)?r.estudava_e_parou:[];
   var v=function(x,car,err){return err?'—':(car?'…':x);};
   var nunca=sem.filter(function(p){return p&&p.nunca_logou;}).length;
   var um=cedo.filter(function(p){return Number(p&&p.dias_estudados||0)<=1;}).length;
   var ap=Array.isArray(admAparData)?admAparData:[];
   var tela=ap.filter(function(c){return (+c.prints_30d||0)+(+c.gravacoes_30d||0)>0;}).length;
   var det='';
-  if(admEstVer==='sem'||admEstVer==='cedo'){admRiscoAberto[admEstVer]=true;det=admRiscoHTML();}
+  if(admEstVer==='sem'||admEstVer==='cedo'||admEstVer==='parou'){admRiscoAberto[admEstVer]=true;det=admRiscoHTML();}
   else if(admEstVer==='apar')det='<div id="adm-aparelhos">'+admAparelhosHTML()+'</div>';
   return '<div class="adm-sect">Para acompanhar</div>'
     +'<div class="adm-agir">'
       +admEstCardHTML('sem','ux','var(--red)','Pagantes que nunca estudaram',admRiscoData?('de '+Number(r.total_pagantes||0)+' pagantes'):'pagantes',v(sem.length,carR,admRiscoErr),[['Nunca entraram',v(nunca,carR,admRiscoErr)],['Entraram e não estudaram',v(sem.length-nunca,carR,admRiscoErr)]],'Ver nomes')
       +admEstCardHTML('cedo','clock','var(--gold)','Estudaram uma vez e sumiram','pagantes',v(cedo.length,carR,admRiscoErr),[['1 dia de estudo',v(um,carR,admRiscoErr)],['2 dias ou mais',v(cedo.length-um,carR,admRiscoErr)]],'Ver nomes')
+      +admEstCardHTML('parou','up','var(--blue)','Estudavam e pararam','parados há mais de 3 semanas',v(parou.length,carR,admRiscoErr),[['Estudaram 3 a 6 dias',v(parou.filter(function(p){return Number(p&&p.dias_estudados||0)<7;}).length,carR,admRiscoErr)],['7 dias ou mais',v(parou.filter(function(p){return Number(p&&p.dias_estudados||0)>=7;}).length,carR,admRiscoErr)]],'Ver nomes')
       +admEstCardHTML('apar','shield','var(--blue)','Possível conta compartilhada','últimos 30 dias',v(ap.length,carA,admAparErr),[['Contas com sinal',v(ap.length,carA,admAparErr)],['Com print ou gravação de tela',v(tela,carA,admAparErr)]],'Ver contas')
     +'</div>'
     +(det?'<div class="adm-agir-det">'+det+'</div>':'')
