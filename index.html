@@ -1647,6 +1647,13 @@ html[data-theme="light"] .mural-text .mural-h1,html[data-theme="light"] .mural-t
 .qp-fb.ok{background:#ecfdf3;border-left-color:#16a34a}
 .qp-fb.err{background:#fef2f2;border-left-color:#dc2626}
 .qp-fb b{display:block;margin-bottom:.2rem}
+/* Oferta do lembrete no fim da Questão do Dia (09/12/2026). */
+.qotd-lb{margin-top:.75rem;padding:.7rem .85rem;border-radius:10px;background:#f1f5f9;border:1px solid #dbe3ec;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;justify-content:space-between}
+.qotd-lb-tx{font-size:.82rem;line-height:1.5;color:#334155;flex:1 1 14rem}
+.qotd-lb-tx b{color:#0f172a}
+.qotd-lb-bt{display:flex;gap:.45rem;flex-wrap:wrap}
+.qotd-lb-bt .btn-outline{background:#fff;color:#475569;border-color:#cbd5e1}
+.qotd-lb-ok{font-size:.82rem;line-height:1.5;color:#15803d;font-weight:600}
 .qp-fb.ok b{color:#15803d}
 .qp-fb.err b{color:#b91c1c}
 /* Figura do COMENTÁRIO (pedido do professor, 21/10/2026): dos Resumos, do PubMed ou
@@ -17396,6 +17403,49 @@ function qotdCardHTML(q,ans,title){
     +'<div id="qotd-fb">'+fb+'</div>'
     +'</div></div>';
 }
+// ── OFERTA DO LEMBRETE NO FIM DA QUESTÃO DO DIA (09/12/2026) ──
+// Professor, sobre gamificação: *"Pedir o push no momento certo"* → "ok". O card do lembrete existe no
+// Perfil desde 27/11 e **1 aluno de 185** o achou; o cron de hora em hora roda e nunca teve o que mandar.
+// 🧨 O momento em que o aluno quer voltar amanhã é o segundo seguinte ao gabarito, não a tela de Perfil.
+// Quem já ligou o lembrete, quem não tem push no aparelho e quem disse "agora não" nos últimos 30 dias
+// não vê nada. A hora proposta é a de agora, porque é a hora em que ele de fato estuda.
+var QOTD_LB_ADIAR=30*86400000;
+function qotdLembreteHora(){var h=new Date().getHours();return (h>=5&&h<=23)?h:19;}
+function qotdLembreteCabe(){
+  try{
+    if(lembretePref().on)return false;
+    if(typeof pushSupported!=='function'||!pushSupported())return false;
+    return (+lsGet('qotd_lb_adiado')||0)<=Date.now();
+  }catch(e){return false;}
+}
+function qotdLembreteHTML(){
+  if(!qotdLembreteCabe())return '';
+  var h=qotdLembreteHora();
+  return '<div class="qotd-lb" id="qotd-lb"><div class="qotd-lb-tx">Quer a questão de amanhã no celular, por volta das <b>'+(h<10?'0':'')+h+'h</b>?</div>'
+    +'<div class="qotd-lb-bt"><button type="button" class="btn btn-primary btn-sm" id="qotd-lb-sim">🔔 Quero</button>'
+    +'<button type="button" class="btn btn-outline btn-sm" id="qotd-lb-nao">Agora não</button></div></div>';
+}
+function qotdLembreteLigar(){
+  var cx=document.getElementById('qotd-lb');if(!cx)return;
+  var sim=document.getElementById('qotd-lb-sim'),nao=document.getElementById('qotd-lb-nao');
+  if(nao)nao.addEventListener('click',function(){try{lsSet('qotd_lb_adiado',Date.now()+QOTD_LB_ADIAR);}catch(e){}cx.style.display='none';});
+  if(sim)sim.addEventListener('click',function(){
+    sim.disabled=true;
+    var h=qotdLembreteHora();
+    var grava=function(){
+      var prof=lsGet('user_profile')||{};
+      prof.lembrete={on:true,h:h,q:(lembretePref().q||10),tz:lembreteFuso()};
+      lsSet('user_profile',prof);
+      if(typeof currentUser!=='undefined'&&currentUser)currentUser.profile=prof;
+      try{queueRemoteStateSave();}catch(e){}
+      cx.innerHTML='<div class="qotd-lb-ok">✓ Combinado. Amanhã, às '+(h<10?'0':'')+h+'h, eu te aviso. Dá para mudar a hora no Perfil.</div>';
+    };
+    try{
+      if(typeof pushAtivoAgora==='function'&&pushAtivoAgora()){grava();return;}
+      pushEnable().then(grava,function(e){sim.disabled=false;try{notify((e&&e.message)||'Não consegui ativar as notificações.','err');}catch(x){}});
+    }catch(e){sim.disabled=false;}
+  });
+}
 function qotdModalEl(){
   var m=document.getElementById('qotd-modal');
   if(!m){
@@ -17413,9 +17463,10 @@ function qotdRenderModal(q,ans){
   var footer=ans
     ?'<button type="button" class="btn btn-primary" id="qotd-continuar" style="width:100%;margin-top:.7rem">Continuar →</button>'
     :'<div style="text-align:center;margin-top:.7rem"><button type="button" class="btn" id="qotd-skip" style="background:var(--gold);color:#0b1325;font-weight:700;padding:.5rem 1.5rem">Agora não</button></div>';
-  body.innerHTML=qotdCardHTML(q,ans)+footer;
+  body.innerHTML=qotdCardHTML(q,ans)+(ans?qotdLembreteHTML():'')+footer;
   try{ensureLightbox();}catch(e){}   // figura do caso e do comentário ampliam ao toque
   if(!ans)body.querySelectorAll('[data-qotd-opt]').forEach(function(b){b.addEventListener('click',function(){qotdPick(q,b.getAttribute('data-qotd-opt'));});});
+  if(ans){try{qotdLembreteLigar();}catch(e){}}
   var see=document.getElementById('qotd-continuar');if(see)see.addEventListener('click',qotdClose);
   var skip=document.getElementById('qotd-skip');if(skip)skip.addEventListener('click',qotdClose);
 }
