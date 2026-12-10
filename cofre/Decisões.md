@@ -1,6 +1,6 @@
 ---
 tags: [cofre, decisoes]
-atualizado: 2026-12-09
+atualizado: 2026-12-10
 ---
 
 # Decisões
@@ -8,6 +8,31 @@ atualizado: 2026-12-09
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **📉 RETENÇÃO: O CANAL DE VOLTA E O TERCEIRO GRUPO DE RISCO (2026-12-10, v607 e v608).** Professor:
+  *"Precisamos aumentar a retenção dos nossos alunos … da mesma forma que uma pessoa entra trocentas vezes no
+  WhatsApp"*. Medi antes de sugerir, e os números mudaram a pergunta.
+  - **Não é a base toda.** Dos 185 cadastros: **pagantes** 70, com 59% ativos em 14 dias e 44% chegando a 4+ dias;
+    **degustação** 115, com 61% que nunca estudaram nada e 12% ativos. O abandono é quase todo da degustação.
+    44 das 82 contas que nunca estudaram foram embora **em menos de 10 minutos** do cadastro.
+  - 🧨 **O limiar é 4 dias.** Do grupo com 7 dias ou mais, 16 de 18 seguem ativos. Quem para em 1 dia não volta.
+    Toda ação de retenção deve mirar em levar o aluno do dia 0 ao dia 4; depois disso ele se sustenta.
+  - 🧨 **Não havia caminho de volta, e esse era o obstáculo real.** 21 contas de 185 com notificação; **zero**
+    inscritos na newsletter. O lembrete diário existia no Perfil desde 27/11 e **1 aluno** o achou — o cron de
+    hora em hora rodava (48 de 48 com sucesso) e nunca teve o que mandar. Eu disse ao professor que o lembrete
+    "estava desligado"; **estava errado**, e corrigi: não era um interruptor, era ausência de gente para avisar.
+  - **v607:** a oferta do lembrete passou para o fim da Questão do Dia, com a hora em que o aluno está estudando.
+    Quem já ligou, quem não tem push e quem recusou (30 dias) não vê nada. Guarda: `scripts/test-lembrete-qotd.js`.
+    O porquê: quem responde a QotD 7 vezes ou mais fica ativo em **76%** dos casos, contra **15%** de quem nunca
+    respondeu — e a QotD é o recurso mais usado da plataforma (104 contas, contra 16 no banco de questões).
+  - **v608:** terceiro cartão em Estudantes › Para acompanhar, **"Estudavam e pararam"** (3+ dias de estudo e mais
+    de 3 semanas parado): 9 pagantes que os dois cartões antigos não alcançavam. A grade saiu de 3 colunas fixas
+    para `auto-fit`, senão o 4º cartão cairia sozinho. RPC `endodirect_admin_pagantes_risco` ganhou a chave
+    `estudava_e_parou` (migração `pagantes_risco_estudava_e_parou`; a definição anterior ficou no scratchpad).
+    Guarda: `scripts/test-pagantes-pararam.js`.
+  - 🧨 **Eu propus construir a tela de alunos sumidos sem olhar se ela existia — e existia**, com dois dos três
+    cartões prontos desde antes. Antes de propor tela nova no painel, abrir o painel.
+  - **O que recusei sugerir:** ranking entre alunos, pontos e medalhas. A ofensiva e a meta semanal que já existem
+    foram usadas por **5 alunos de 185**; mais insígnias em cima disso não mudam o número.
 - **📉 A COORTE VOLTA AO MURAL (2026-12-09).** O professor abriu o Mural e disse: *"O mural de artigos está
   desatualizado."* Não estava quebrado: estava **filtrando quase tudo**. No dia, o radar trouxe 17 artigos e 15 foram
   ocultados — **10 por um motivo só, "observacional"**. Mostrados os números, ele decidiu em três palavras:
