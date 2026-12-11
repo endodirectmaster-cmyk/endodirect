@@ -100,7 +100,7 @@ select 'discussao_falhou', x, null, null, 'falhou: sem_texto_integral (o PMC nã
 from unnest(array[${falhas.map((f) => P.q(f.sid)).join(', ')}]) x;`);
   }
   if (ok.length) {
-    partes.push(`with v as (select * from jsonb_to_recordset(${P.jb(linhas)}) as x(sid text, markdown text, meta jsonb)),
+    partes.push(`with v as (select * from jsonb_to_recordset(${P.jbLinhas(linhas)}) as x(sid text, markdown text, meta jsonb)),
 bkp as (
   insert into public.endodirect_tarefa_cc_bkp (etapa, chave, antes, md5_antes, motivo)
   select 'discussao', v.sid, case when d.source_id is null then null else to_jsonb(d) end, case when d.source_id is null then null else md5(to_jsonb(d)::text) end, 'antes da discussão do Claude Code'

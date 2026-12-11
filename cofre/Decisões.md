@@ -1,6 +1,6 @@
 ---
 tags: [cofre, decisoes]
-atualizado: 2026-12-10
+atualizado: 2026-12-11
 ---
 
 # Decisões
@@ -8,6 +8,13 @@ atualizado: 2026-12-10
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🧾 SQL DO LOTE DO MURAL COM UM ARTIGO POR LINHA (2026-12-11).** O `gravar.sql` de um lote de 5 artigos saía numa
+  **linha única de ~65 kB** (card e página de cada artigo no mesmo literal jsonb). Uma linha dessas não cabe numa
+  chamada do conector do Supabase nem numa leitura, e a rodada tinha de cair nos `<slug>.gravar.sql`, um por artigo.
+  `P.jbLinhas` (ponte.js) quebra o literal **entre os itens do array JSON** — espaço em branco que o JSON aceita ali —,
+  então o jsonb gravado e o md5 dele não mudam. Está em uso nos cinco pontos que montavam lote: radar, notícias
+  (inserção e `news_fora`), Mural e discussões. Teste: `scripts/test-mural-sql-linhas.js` (trava o mesmo JSON, uma
+  linha por item, a aspa escapada e o teto de 20 kB por linha; com o comportamento antigo a maior linha dava 57 299).
 - **📉 RETENÇÃO: O CANAL DE VOLTA E O TERCEIRO GRUPO DE RISCO (2026-12-10, v607 e v608).** Professor:
   *"Precisamos aumentar a retenção dos nossos alunos … da mesma forma que uma pessoa entra trocentas vezes no
   WhatsApp"*. Medi antes de sugerir, e os números mudaram a pergunta.

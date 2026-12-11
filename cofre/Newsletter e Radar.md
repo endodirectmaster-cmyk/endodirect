@@ -1,9 +1,17 @@
 ---
 tags: [cofre, newsletter, radar]
-atualizado: 2026-12-07
+atualizado: 2026-12-11
 ---
 
 # Newsletter e Radar
+
+## 🧾 O SQL DO LOTE SAI COM UM ARTIGO POR LINHA (2026-12-11)
+
+O `gravar.sql` de um lote de 5 artigos vinha numa linha única de ~65 kB e não cabia numa chamada do conector do
+Supabase: a rodada tinha de rodar os `<slug>.gravar.sql`, um por artigo. `P.jbLinhas` (ponte.js) quebra o literal
+jsonb entre os itens do array, onde o JSON aceita espaço em branco, e o jsonb gravado e o md5 dele ficam iguais.
+Vale para radar, notícias, Mural e discussões. Teto travado em teste: 20 kB por linha
+(`scripts/test-mural-sql-linhas.js`).
 
 ## 🏷️ CRITÉRIO DE INCLUSÃO DO MURAL (2026-12-07)
 

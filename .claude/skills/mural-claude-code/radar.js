@@ -333,7 +333,7 @@ begin
     raise exception 'janela do radar (10:20-10:50 e 19:50-20:20 UTC): rode de novo fora dela';
   end if;
   select payload into p from public.endodirect_global_state where id = 'main' for update;
-  for r in select * from jsonb_to_recordset(${P.jb(lp)}) as x(sid text, patch jsonb) loop
+  for r in select * from jsonb_to_recordset(${P.jbLinhas(lp)}) as x(sid text, patch jsonb) loop
     pos := null;
     select (e.i - 1)::int into pos from jsonb_array_elements(p->'radar_avisos') with ordinality e(v, i)
       where e.v->>'sourceId' = r.sid and e.v->>'aiSummary' = 'false' limit 1;

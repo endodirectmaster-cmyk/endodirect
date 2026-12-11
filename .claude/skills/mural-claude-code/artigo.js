@@ -259,7 +259,7 @@ function sqlGravar(ok, falhas, refazer) {
   return `-- Mural: ${ok.length} página(s) e ${falhas.length} falha(s) do Claude Code (artigo.js validar, ${new Date().toISOString()}).
 -- Uma transação: backup da linha anterior (ou null) em endodirect_tarefa_cc_bkp e upsert como o gravar() do lib. Guarda:
 -- página já pronta (status ok) não é sobrescrita${refazer ? ', EXCETO neste SQL: --refazer está ligado' : ''}. tentativas: +1 (sem_texto = 2).
-with v as (select * from jsonb_to_recordset(${P.jb(linhas)}) as x(sid text, status text, card jsonb, pagina jsonb, base text, meta jsonb)),
+with v as (select * from jsonb_to_recordset(${P.jbLinhas(linhas)}) as x(sid text, status text, card jsonb, pagina jsonb, base text, meta jsonb)),
 bkp as (
   insert into public.endodirect_tarefa_cc_bkp (etapa, chave, antes, md5_antes, motivo)
   select 'mural', v.sid, case when a.source_id is null then null else to_jsonb(a) end, case when a.source_id is null then null else md5(to_jsonb(a)::text) end, 'antes da gravação do Claude Code (linha nova: ' || v.status || ')'

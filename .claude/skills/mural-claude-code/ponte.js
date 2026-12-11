@@ -135,6 +135,14 @@ function jsonbTexto(v) {
 }
 const md5 = (s) => crypto.createHash('md5').update(String(s), 'utf8').digest('hex');
 const jb = (o) => q(JSON.stringify(o)) + '::jsonb';
+// Array num literal jsonb: um item por linha. Sem isto, o gravar.sql de um lote de 5 artigos vira UMA linha de ~65 kB,
+// que não cabe numa chamada do conector do Supabase nem numa leitura (11/12/2026). O \n fica dentro do literal SQL,
+// entre os itens do array JSON, onde o JSON aceita espaço em branco: o jsonb gravado, e o md5 dele, não mudam.
+const jbLinhas = (o) => {
+  if (!Array.isArray(o) || o.length < 2) return jb(o);
+  const itens = o.map((x) => JSON.stringify(x === undefined ? null : x).replace(/'/g, "''"));
+  return "'[" + itens.join(',\n') + "]'::jsonb";
+};
 // O radar regrava o payload às 10:30 e às 20:00 UTC (crons endocrine-radar e healthcheck; ~1–2 min). Gravação no
 // radar_avisos dentro destas janelas é recusada pelo próprio SQL (a do radar podia sobrescrever a nossa).
 const JANELA_RADAR_SQL = "((now() at time zone 'utc')::time between '10:20' and '10:50' or (now() at time zone 'utc')::time between '19:50' and '20:20')";
@@ -349,6 +357,6 @@ function jsonDaResposta(txt) {
 
 module.exports = {
   RAIZ, lib, garantirProxy, dormir, comIA, capturarPedido, lerJsonSql, lerJson, lerRespostas, arquivosFonte, gravar, gravarSql, slug, entidades,
-  q, jb, jsonbTexto, md5, JANELA_RADAR_SQL, textos, vetadaEm, jsonDaResposta,
+  q, jb, jbLinhas, jsonbTexto, md5, JANELA_RADAR_SQL, textos, vetadaEm, jsonDaResposta,
   CATEGORIAS_OCULTAS, tipoOculto, foraDoCriterio, categoriaOcultar, sqlOcultarBloco, sqlOcultarConf, sqlOcultar
 };

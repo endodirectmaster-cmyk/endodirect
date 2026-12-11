@@ -2929,6 +2929,17 @@ try {
   fail('regressão das regras da tarefa do Claude Code (.claude/skills/mural-claude-code, lib/mural-artigo RE_VETADAS) falhou:\n' + out);
 }
 
+// Literal jsonb do lote com um item por linha (11/12/2026): o gravar.sql de 5 artigos vinha numa linha única de ~65 kB,
+// que não cabe numa chamada do conector do Supabase. P.jbLinhas quebra entre os itens do array JSON, sem mudar o jsonb
+// gravado nem o md5 dele.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-mural-sql-linhas.js')], { stdio: 'pipe' });
+  ok('tarefa do Claude Code: gravar.sql do lote com uma linha por artigo (sem linha gigante)');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('o SQL do lote do Mural voltou a sair numa linha única (.claude/skills/mural-claude-code/ponte.js jbLinhas):\n' + out);
+}
+
 // REVISÃO NO FORMATO NOVO (01/12/2026; professor: "vamos melhorar também o layout aqui das revisões, deixá-lo mais
 // moderno, e mais funcional e bonito"): sessão de hoje com anel, números como atalhos, previsão de 7 dias pelas datas
 // de vencimento, lista com busca e filtros, reset no menu ⋯ com confirmação. A agenda (srUpdate, fila, 20 novos/dia)
