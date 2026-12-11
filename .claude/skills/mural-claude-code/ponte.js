@@ -234,18 +234,46 @@ const TITULO_OCULTO = [
   // maioria; o que não disser no título é pego pelo "tipoMural":"Estudo Genético" de quem escreve.
   // ⚠️ NÃO dá para usar ESTUDO_OCULTO aqui: ele casa a PRIMEIRA palavra de studyType, e "Randomização Mendeliana"
   // começa por "randomizacao" — levaria junto todo ensaio clínico randomizado.
+  // 11/12/2026: a rodada da noite trouxe três desenhos genéticos que o padrão de 02/12 não via — colocalização e QTL
+  // ("Integrative genetic and transcriptomic analysis…", eQTL/sQTL), e escore poligênico. Entram pelos mesmos termos.
+  // ⚠️ Fora de propósito: "SMR" (razão de mortalidade padronizada usa a mesma sigla) e "genetic analysis" solto, que
+  // levaria junto a coorte prospectiva com um braço genético.
   ['estudo genético', /\bmendelian\s+randomi[sz]ation\b|\brandomiza[cç][aã]o\s+mendeliana\b|\bgenome[-\s]?wide\s+association\b|\bGWAS\b|\bestudo\s+gen[ée]tico\b|\bgenetically\s+proxied\b/i],
+  ['estudo genético', /\b[eps]QTLs?\b|\bcolocali[sz]ation\b|\bcoloca?liza[cç][aã]o\b/i],
+  ['estudo genético', /\bcis-?MR\b|\btwo[-\s]sample\s+MR\b|\b(?:genetic|genomic)\s+and\s+transcriptomic\b/i],
   ['errata', /^(?:erratum|errata|corrigend(?:um|a))\b|^corrections?\s*(?::|–|—|-\s|to\b|$)|^(?:notice\s+of\s+)?retraction(?:\s+(?:note|notice|statement))?\s*(?::|–|—|-\s|to\b|$)|^expression\s+of\s+concern\b|\b(?:erratum|corrigendum)\b/i]
 ];
 // O que SEMPRE entra, mesmo que o título cite coorte ou camundongo (a metanálise de observacionais entra; o ensaio
 // clínico que cita o modelo animal na introdução também). Conferido ANTES das regras de exclusão.
+// ⚠️ SÓ NO TÍTULO (11/12/2026). Enquanto valia para o título E o "tipo de estudo", um rótulo errado do radar anulava
+// todo o critério: o estudo de macrófagos e β-hidroxibutirato veio com studyType "Ensaio clinico randomizado", o
+// regex casou "ensaio clinico" e a função devolvia '' antes de olhar qualquer exclusão. O título é de quem publicou;
+// o studyType é o palpite do radar, e era o palpite que estava abrindo a porta. As exclusões continuam lendo os dois.
 const INCLUI_SEMPRE = /\bmeta-?anal|\bmetanalis|systematic review|revisao sistematica|randomi[sz]ed|randomizad|controlled trial|ensaio clinico|\brct\b|guideline|diretriz|consensus|consenso|position statement|posicionament/i;
+// Exclusão que vale SÓ NO TÍTULO, porque depende do fim dele: o título do estudo in vitro termina em "… cells"
+// ("Filamin A … in medullary thyroid carcinoma cells."). No meio da frase, "cells" é clínico ("beta cells and
+// insulin secretion", "CAR T cell therapy"), e o alvo das outras regras leva o "tipo de estudo" colado atrás,
+// o que apagaria a âncora de fim de texto.
+const FORA_SO_TITULO = [
+  ['pré-clínico', /\bcells\s*\.?\s*$/i]
+];
+// Fase tardia escrita junto com a fase 1 ("fase I/III", "phase 1/3"): o estudo é de fase 3 também e ENTRA.
+// 11/12/2026: a análise post hoc do ROSALIA (equivalência, fase I/III) saía como fase 1 assim que a inclusão
+// passou a olhar só o título.
+const FASE_TARDIA = /\b(?:phase|fase)s?\s*(?:[1-4ivx]{1,3}\s*[\/-]\s*)?(?:3|4|iii|iv)\b/i;
 // Exclusão pelo TÍTULO ou pelo "tipo de estudo" do radar (nunca pelo resumo: lá a palavra aparece de passagem).
 const FORA_DO_CRITERIO = [
   ['fase 1', /\bphase\s*(?:1|i)\b|\bfase\s*(?:1|i)\b|first[-\s]in[-\s]human/i],
   ['pré-clínico', /\bin\s+vitro\b|\bin\s+vivo\b|\bex\s+vivo\b|\bmice\b|\bmouse\b|\bmurine\b|\brats?\b|\brodent/i],
   ['pré-clínico', /\bzebrafish\b|\bdrosophila\b|\bcell\s+lines?\b|\bcultured\s+cells\b|\bknock(?:out|in)\b|\btransgenic\b|\borganoid/i],
   ['pré-clínico', /camundong|\bmurino\b|\bratos?\b|linhagem celular|cultura de celulas?|\bknockout\b|modelo animal|pre-?clinic|experimental com modelos/i],
+  // 11/12/2026: animal de produção e de companhia. O radar da noite trouxe "…gut permeability in broilers…" (ciência
+  // avícola) e a regra só conhecia roedor, peixe-zebra e drosófila.
+  ['pré-clínico', /\bbroilers?\b|\bpoultry\b|\bchickens?\b|\bpigs?\b|\bpiglets?\b|\bswine\b|\bbovines?\b|\bcalves\b|\bheifers?\b|\blambs?\b|\bewes?\b|\brabbits?\b|\bcanine\b|\bfeline\b|\bmacaques?\b|non-?human\s+primates?/i],
+  ['pré-clínico', /\bfrangos?\b|aves de corte|\bsuinos?\b|\bleitoes\b|\bbovinos?\b|\bnovilh|\bovinos?\b|\bcoelhos?\b|\bcaninos?\b|\bfelinos?\b/i],
+  // 11/12/2026: in vitro sem a palavra "in vitro". O título básico mais comum termina em "… cells" ("Filamin A …
+  // in medullary thyroid carcinoma cells."), e o silenciamento de gene não aparecia (só knockout/knockin).
+  ['pré-clínico', /\bknock\s?down\b|\bsi\s?RNAs?\b|\bsh\s?RNAs?\b|gene\s+silencing|silenciamento\s+g[eê]nico/i],
   // COORTE LIBERADA (professor, 09/12/2026): *"coorte pode liberar"*. Ele viu o Mural magro e pediu a coorte de
   // volta. Saem da exclusão a coorte (prospectiva, retrospectiva) e o estudo de registro, que é coorte pelo desenho.
   // CONTINUAM FORA: caso-controle, transversal, qualitativo, ecológico, o "retrospective review/analysis" sem coorte
@@ -257,10 +285,17 @@ const FORA_DO_CRITERIO = [
 // Devolve a categoria fora do critério, ou '' quando o item entra. `titulo` e `studyType` só; nunca o resumo.
 function foraDoCriterio(d) {
   const o = d || {};
-  const alvo = [String(o.titulo || ''), String(o.studyType || '')].join(' ');
-  if (INCLUI_SEMPRE.test(alvo)) return '';
+  const tit = String(o.titulo || '');
+  const alvo = [tit, String(o.studyType || '')].join(' ');
+  // A inclusão olha só o título (ver INCLUI_SEMPRE); a exclusão continua olhando título e "tipo de estudo".
+  if (INCLUI_SEMPRE.test(tit) || INCLUI_SEMPRE.test(semAcento(tit))) return '';
   const semAc = semAcento(alvo);
-  for (const [cat, re] of FORA_DO_CRITERIO) if (re.test(alvo) || re.test(semAc)) return cat;
+  for (const [cat, re] of FORA_SO_TITULO) if (re.test(tit.trim())) return cat;
+  for (const [cat, re] of FORA_DO_CRITERIO) {
+    if (!re.test(alvo) && !re.test(semAc)) continue;
+    if (cat === 'fase 1' && (FASE_TARDIA.test(alvo) || FASE_TARDIA.test(semAc))) continue;
+    return cat;
+  }
   return '';
 }
 const ESTUDO_OCULTO = { carta: 'carta', resposta: 'resposta a carta', errata: 'errata', editorial: 'editorial', comentario: 'comentário',
