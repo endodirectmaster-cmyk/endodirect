@@ -5,6 +5,15 @@ atualizado: 2026-12-11
 
 # Newsletter e Radar
 
+## 🕳️ AS LACUNAS DO CRITÉRIO DE INCLUSÃO (2026-12-11)
+
+Na rodada da noite de 11/12, 17 de 39 artigos tinham de ficar fora e a regra apontava 3. Corrigido: a inclusão
+(`INCLUI_SEMPRE`) passou a olhar **só o título**, porque o `studyType` do radar é palpite e um rótulo errado anulava
+todo o critério; `pré-clínico` ganhou animal de produção e o título in vitro terminado em "… cells" (só no fim do
+título); `estudo genético` ganhou colocalização e QTL. "Fase I/III" é fase 3 e entra. Medido nos 1.111 artigos
+visíveis antes de publicar: 0 falso positivo novo. Continua decisão do professor: padrão para `ciência básica`,
+categoria "outra área", e o fato de o filtro nunca ler o resumo.
+
 ## 🧾 O SQL DO LOTE SAI COM UM ARTIGO POR LINHA (2026-12-11)
 
 O `gravar.sql` de um lote de 5 artigos vinha numa linha única de ~65 kB e não cabia numa chamada do conector do

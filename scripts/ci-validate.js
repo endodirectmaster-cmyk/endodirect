@@ -2940,6 +2940,18 @@ try {
   fail('o SQL do lote do Mural voltou a sair numa linha única (.claude/skills/mural-claude-code/ponte.js jbLinhas):\n' + out);
 }
 
+// Lacunas do critério de inclusão do Mural achadas na rodada da noite de 11/12/2026 (17 de 39 artigos tinham de ficar
+// fora e a regra apontava só 3): INCLUI_SEMPRE valia também para o "tipo de estudo" do radar, e um rótulo errado dele
+// anulava todo o critério; "pré-clínico" não conhecia animal de produção nem o título in vitro terminado em "… cells";
+// "estudo genético" não via colocalização nem QTL. Com a trava do "fase I/III", que é fase 3 também e entra.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-criterio-mural-lacunas.js')], { stdio: 'pipe' });
+  ok('critério do Mural: rótulo errado do radar não anula a exclusão, animal de produção e in vitro fora, fase I/III entra');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão do critério de inclusão do Mural (.claude/skills/mural-claude-code/ponte.js foraDoCriterio):\n' + out);
+}
+
 // REVISÃO NO FORMATO NOVO (01/12/2026; professor: "vamos melhorar também o layout aqui das revisões, deixá-lo mais
 // moderno, e mais funcional e bonito"): sessão de hoje com anel, números como atalhos, previsão de 7 dias pelas datas
 // de vencimento, lista com busca e filtros, reset no menu ⋯ com confirmação. A agenda (srUpdate, fila, 20 novos/dia)

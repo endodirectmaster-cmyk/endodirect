@@ -8,6 +8,30 @@ atualizado: 2026-12-11
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🕳️ CRITÉRIO DO MURAL: TRÊS BURACOS DE CÓDIGO (2026-12-11).** Na rodada da noite, 17 dos 39 artigos tinham de
+  ficar fora do Mural e a regra automática apontava **3**. O resto saía por julgamento de quem escrevia o resumo —
+  o filtro estava quase decorativo. Três lacunas eram de código:
+  - 🧨 **`INCLUI_SEMPRE` valia para o título E para o "tipo de estudo" do radar.** Um rótulo errado do radar anulava
+    todo o critério: o estudo de macrófagos e β-hidroxibutirato veio com `studyType` "Ensaio clinico randomizado", o
+    regex casou "ensaio clinico" e `foraDoCriterio` devolvia `''` **antes** de olhar qualquer exclusão. O título é de
+    quem publicou; o `studyType` é o palpite do radar, e era o palpite que abria a porta. Agora a inclusão olha só o
+    título; a exclusão continua olhando os dois.
+  - **"pré-clínico" não conhecia animal de produção** ("…gut permeability in **broilers**…", ciência avícola) nem o
+    título in vitro que termina em "… cells" ("Filamin A … in medullary thyroid carcinoma **cells**."). O "cells"
+    vale **só no fim do título**: no meio da frase é clínico ("beta cells and insulin secretion", "CAR T cell
+    therapy"), e o alvo das outras regras leva o `studyType` colado atrás, o que apagaria a âncora de fim de texto.
+  - **"estudo genético" não via colocalização nem QTL** (eQTL/sQTL/pQTL, cis-MR, "genetic and transcriptomic").
+  - **Trava contra o efeito colateral:** "fase I/III" é ensaio de fase 3 também e **entra**. A análise post hoc do
+    ROSALIA passou a sair como "fase 1" no instante em que a inclusão deixou de olhar o `studyType`.
+  - **Medido antes de publicar:** rodei a regra nova nos **1.111 artigos já visíveis** do Mural. Falsos positivos
+    novos: **0**. Foi essa medida que tirou do padrão o escore poligênico e o "genetic analysis" solto, que levavam
+    junto 4 artigos clínicos.
+  - **Fora desta correção, de propósito, porque é decisão do professor:** a categoria `ciência básica` não tem padrão
+    nenhum em `FORA_DO_CRITERIO` (locus DLK1-DIO3, revisão de osteoimunometabolismo e AGE epidérmicos saíram por
+    julgamento); não existe categoria "outra área" (o artigo de câncer colorretal saiu como ciência básica por falta
+    de rótulo melhor); e `foraDoCriterio` nunca lê o resumo, então um transversal que se chama "cohort" no título só
+    é pego se quem escreve declarar o desenho certo.
+  - Teste: `scripts/test-criterio-mural-lacunas.js`.
 - **🧾 SQL DO LOTE DO MURAL COM UM ARTIGO POR LINHA (2026-12-11).** O `gravar.sql` de um lote de 5 artigos saía numa
   **linha única de ~65 kB** (card e página de cada artigo no mesmo literal jsonb). Uma linha dessas não cabe numa
   chamada do conector do Supabase nem numa leitura, e a rodada tinha de cair nos `<slug>.gravar.sql`, um por artigo.
