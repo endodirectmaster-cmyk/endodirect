@@ -140,7 +140,7 @@ async function validar(pasta) {
 function sqlFora(fora) {
   return `insert into public.endodirect_tarefa_cc_bkp (etapa, chave, antes, md5_antes, motivo)
 select 'news_fora', f.sid, f.antes, md5(f.antes::text), f.motivo
-from jsonb_to_recordset(${P.jb(fora)}) as f(sid text, motivo text, antes jsonb)
+from jsonb_to_recordset(${P.jbLinhas(fora)}) as f(sid text, motivo text, antes jsonb)
 where not exists (select 1 from public.endodirect_tarefa_cc_bkp b where b.etapa = 'news_fora' and b.chave = f.sid);
 `;
 }
@@ -167,7 +167,7 @@ begin
     raise exception 'janela do radar (10:20-10:50 e 19:50-20:20 UTC): rode de novo fora dela';
   end if;
   select payload into p from public.endodirect_global_state where id = 'main' for update;
-  for r in select value as it from jsonb_array_elements(${P.jb(itens)}) loop
+  for r in select value as it from jsonb_array_elements(${P.jbLinhas(itens)}) loop
     continue when exists (select 1 from jsonb_array_elements(p->'radar_avisos') v
       where v->>'sourceId' = r.it->>'sourceId' or (r.it->>'link' <> '' and v->>'link' = r.it->>'link') or v->>'titulo' = r.it->>'titulo');
     continue when coalesce(p->'radar_hidden', '[]'::jsonb) ? (r.it->>'sourceId');
