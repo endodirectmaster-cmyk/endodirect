@@ -2993,6 +2993,15 @@ try {
   fail('card recolhido ou título da notícia voltou ao defeito de 12/12/2026:\n' + out);
 }
 
+// Abas da área em barra (professor, 12/12/2026, opção B da prévia), nos painéis do aluno e do professor.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-area-abas-barra.js')], { stdio: 'pipe' });
+  ok('abas da área em barra (Nesta área · Diretrizes · Capítulos · Artigos) no aluno e no professor');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('abas da área saíram da barra aprovada em 12/12/2026:\n' + out);
+}
+
 // REVISÃO NO FORMATO NOVO (01/12/2026; professor: "vamos melhorar também o layout aqui das revisões, deixá-lo mais
 // moderno, e mais funcional e bonito"): sessão de hoje com anel, números como atalhos, previsão de 7 dias pelas datas
 // de vencimento, lista com busca e filtros, reset no menu ⋯ com confirmação. A agenda (srUpdate, fila, 20 novos/dia)
