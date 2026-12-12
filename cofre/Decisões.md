@@ -20,6 +20,11 @@ Log de decisões de produto e técnicas (mais recentes no topo).
   - **v612, mesmo dia:** *"só na tela escura deixar ela mais visível, porque ficou muito escuro"*. No escuro, nome
     das abas quase branco (#dbe3f2), aba aberta em azul mais vivo (#8db1ff, traço #6f9bff), número em selo claro e
     linha de base visível. O tema claro não mudou.
+  - **v613, mesmo dia:** *"Retira essas frases e tem como deixar em formato de animação. Quando clica de um para o
+    outro, o azulzinho embaixo vai modificando"*. As três frases embaixo da barra saíram. 🧨 A tela é redesenhada a
+    cada clique (innerHTML), então transição de CSS na borda não anima nada: o traço que corre é um elemento à parte
+    (`areaAbasDeslizar`), criado na posição da aba anterior (guardada antes do redesenho) e levado até a nova em
+    0,32 s; no fim ele sai e o traço fixo da aba volta. Respeita "menos movimento" do sistema.
 - **🃏 CARD RECOLHIDO ESPREMIDO E NOTÍCIA EM PORTUGUÊS (2026-12-12, v610).** Dois pedidos do professor, com prints.
   - **Card:** *"Esse card, quando está recolhido, está fora de configuração [...] Ele aberto fica normal"* (DCRM 3.0).
     🧨 A regra do recolhido da v556, `.mv-card.mv-fechado .mv2-res{flex:1 1 0}`, feita para o card do formato

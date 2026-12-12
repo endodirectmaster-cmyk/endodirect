@@ -2984,13 +2984,12 @@ html[data-theme="light"] .dir-back{background:#f8f9fc;border-color:var(--bd2);co
 .area-aba em{font-style:normal;font-size:.7rem}
 .area-aba.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .area-aba.on i{color:rgba(255,255,255,.78)}
-.area-aba-nota{margin:0 0 1rem;font-size:.76rem;color:var(--t3);text-align:left}
 /* ABAS DA ÁREA EM BARRA (professor, 12/12/2026, opção B da prévia, "sobretudo no telefone"): ele temia que o aluno
    não percebesse as abas Diretrizes · Capítulos · Artigos nas pílulas pequenas. Barra com ícone, nome e número, traço
    azul na aba aberta e o rótulo "Nesta área" acima. Vale no painel do aluno e no do professor. As pílulas continuam no
    alternador Grade/Cobertura do professor. */
 .area-abas-rot{font-size:.7rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--t3);margin:.35rem 0 .5rem}
-.area-abas.area-abas-barra{flex-wrap:nowrap;gap:.2rem;border-bottom:1px solid var(--bd2);margin:0 0 .7rem;overflow-x:auto;scrollbar-width:none}
+.area-abas.area-abas-barra{flex-wrap:nowrap;gap:.2rem;border-bottom:1px solid var(--bd2);margin:0 0 .9rem;overflow-x:auto;scrollbar-width:none}
 .area-abas-barra .area-aba{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;margin-bottom:-1px;padding:.7rem 1.1rem .65rem;font-size:1.05rem;line-height:1.2;color:var(--t2);gap:.5rem}
 .area-abas-barra .area-aba:hover{color:var(--tx);border-bottom-color:var(--bd2)}
 .area-abas-barra .area-aba:focus-visible{outline:2px solid var(--blue);outline-offset:-2px;border-radius:6px}
@@ -2998,7 +2997,13 @@ html[data-theme="light"] .dir-back{background:#f8f9fc;border-color:var(--bd2);co
 .area-abas-barra .area-aba i{font-size:.76rem;font-weight:800;background:var(--s2);color:var(--t2);border-radius:999px;padding:.1rem .5rem}
 .area-abas-barra .area-aba.on i{background:var(--blue);color:#fff}
 .area-aba-ico{display:inline-flex;width:1.15rem;height:1.15rem;flex-shrink:0}.area-aba-ico svg{width:100%;height:100%}
-.area-abas-barra+.area-aba-nota{font-size:.86rem;color:var(--t2)}
+/* TRAÇO QUE DESLIZA (professor, 12/12/2026: "quando clica de um para o outro, o azulzinho embaixo vai modificando,
+   sem ser esse clique estático"). A tela é redesenhada a cada clique, então o traço é um elemento à parte: nasce na
+   posição da aba anterior e corre até a nova (areaAbasDeslizar). No fim ele sai e o traço fixo da aba volta. */
+.area-abas.area-abas-barra{position:relative}
+.area-abas-barra .area-aba{transition:color .25s ease}
+.area-abas-ind{position:absolute;left:0;bottom:-1px;height:3px;background:var(--blue);pointer-events:none;transition:transform .32s cubic-bezier(.4,0,.2,1),width .32s cubic-bezier(.4,0,.2,1)}
+.area-abas-anim .area-aba.on{border-bottom-color:transparent}
 /* Tema escuro mais claro (professor, 12/12/2026: "só na tela escura deixar ela mais visível, porque ficou muito
    escuro"): texto quase branco, número em selo mais claro, aba aberta num azul mais vivo e linha de base visível. */
 html[data-theme="dark"] .area-abas-rot{color:#a7b2c6}
@@ -3008,7 +3013,7 @@ html[data-theme="dark"] .area-abas-barra .area-aba:hover{color:#fff;border-botto
 html[data-theme="dark"] .area-abas-barra .area-aba i{background:#2b3d66;color:#e9eef8}
 html[data-theme="dark"] .area-abas-barra .area-aba.on{color:#8db1ff;border-bottom-color:#6f9bff}
 html[data-theme="dark"] .area-abas-barra .area-aba.on i{background:#4f7fe6;color:#fff}
-html[data-theme="dark"] .area-abas-barra+.area-aba-nota{color:#c3cce0}
+html[data-theme="dark"] .area-abas-ind{background:#6f9bff}
 @media(max-width:600px){.area-abas-barra .area-aba{padding:.6rem .55rem;font-size:.92rem;gap:.35rem}.area-aba-ico{display:none}.area-abas-barra .area-aba i{font-size:.7rem;padding:.06rem .4rem}}
 /* Cartão de diretriz: tema, depois a sociedade e o ano. Sem ícone — a etiqueta já identifica. */
 .dir-sub-btn.dir-card-dir{border-left:4px solid var(--blue)}
@@ -24271,6 +24276,22 @@ var AREA_ABA_ICO={
   diretriz:'<path d="M9 4h6l1 2h2a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h2z"/><path d="M9 12l2 2 4-4"/>',
   capitulo:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>',
   artigo:'<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 13h8M8 17h5"/>'};
+// Posição da aba aberta antes do clique, e o traço que corre dela até a aba nova depois que a tela é redesenhada.
+function areaAbaPos(raiz){var b=raiz&&raiz.querySelector('.area-abas-barra'),a=b&&b.querySelector('.area-aba.on');return a?{l:a.offsetLeft,w:a.offsetWidth}:null;}
+function areaAbasDeslizar(raiz,de){
+  try{
+    var b=raiz&&raiz.querySelector('.area-abas-barra'),a=b&&b.querySelector('.area-aba.on');
+    if(!b||!a||!de||(de.l===a.offsetLeft&&de.w===a.offsetWidth))return;
+    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var ind=document.createElement('span');ind.className='area-abas-ind';ind.setAttribute('aria-hidden','true');
+    ind.style.transform='translateX('+de.l+'px)';ind.style.width=de.w+'px';
+    b.appendChild(ind);b.classList.add('area-abas-anim');
+    void ind.offsetWidth;
+    ind.style.transform='translateX('+a.offsetLeft+'px)';ind.style.width=a.offsetWidth+'px';
+    var feito=false,fim=function(){if(feito)return;feito=true;if(ind.parentNode)ind.parentNode.removeChild(ind);b.classList.remove('area-abas-anim');};
+    ind.addEventListener('transitionend',fim);setTimeout(fim,700);
+  }catch(e){}
+}
 function areaAbaIco(k){var p=AREA_ABA_ICO[k];return p?'<span class="area-aba-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg></span>':'';}
 function areaAbaNome(a){var o=AREA_ABAS.filter(function(x){return x[0]===a;})[0];return o?o[1]:'Diretrizes';}
 var refVoltaCap=null;             // {sub,tema} do capítulo de onde o aluno abriu um estudo-chave, ou {sub,rev:idx} da revisão rápida
@@ -25935,13 +25956,11 @@ function diretrizesViewHTML(){
       var _lk=x[0]!=='diretriz'&&!podeVerCapitulos();
       return '<button type="button" role="tab" class="area-aba'+(refAba===x[0]?' on':'')+(_lk?' area-aba-lk':'')+'" aria-selected="'+(refAba===x[0]?'true':'false')+'" data-dir-aba="'+x[0]+'">'+areaAbaIco(x[0])+esc(x[1])+(_lk?'<em aria-label="exclusivo para assinantes">🔒</em>':'')+'<i>'+_nAba[x[0]]+'</i></button>';
     }).join('')+'</div>';
-    var _abaNota={diretriz:'Cada diretriz tem resumo, flashcards e mapa mental.',
-                  capitulo:'Os capítulos seguem a ordem de estudo da área.',
-                  artigo:'Os principais estudos da área, um resumo por estudo.'}[refAba]||'';
+    // Sem frase embaixo da barra (professor, 12/12/2026: "Retira essas frases"): a aba já diz o que há nela.
     var _isArt=refPrivadoMode&&refTipoSel==='artigo';
     var head2='<button class="dir-back" data-dir-back>← Todas as áreas</button>'
       +'<div class="ph" style="margin-top:0"><h1>'+dirSubIcon(refSubSel)+' '+esc(rotuloSubesp(refSubSel))+'</h1></div>'
-      +_tog+(_abaNota?'<p class="area-aba-nota">'+esc(_abaNota)+'</p>':'');
+      +_tog;
     // Aba de assinante aberta por quem não assina: o convite toma o lugar da lista.
     if(refAba!=='diretriz'&&!podeVerCapitulos()){
       return head2+'<div class="dir-deg-note" style="margin-top:1rem">🔒 <b>'+esc(areaAbaNome(refAba))+'</b> de '+esc(refSubSel)+' faz parte dos pacotes. A aba <b>Diretrizes</b> continua aberta para você. <button class="btn btn-primary btn-sm" data-dir-assine style="margin-top:.6rem">Ver planos</button></div>';
@@ -26069,7 +26088,7 @@ function bindDiretrizesView(root){
   // Alternador Capítulos × Artigos (Resumos): troca o tipo e volta para a grade de temas.
   root.querySelectorAll('[data-dir-tipo]').forEach(function(b){b.addEventListener('click',function(){refVoltaCap=null;refRevArt=null;refTipoSel=b.dataset.dirTipo;refTemaSel='';refFlashOpen={};refFlashIdx={};refVideoAberto='';renderDiretrizesInto(root);});});
   // Abas da área (Diretrizes · Capítulos · Artigos): trocam a aba e voltam para a lista de temas.
-  root.querySelectorAll('[data-dir-aba]').forEach(function(b){b.addEventListener('click',function(){refVoltaCap=null;refRevArt=null;refAbaSet(b.dataset.dirAba);refTemaSel='';refFlashOpen={};refFlashIdx={};refVideoAberto='';renderDiretrizesInto(root);});});
+  root.querySelectorAll('[data-dir-aba]').forEach(function(b){b.addEventListener('click',function(){var _de=areaAbaPos(root);refVoltaCap=null;refRevArt=null;refAbaSet(b.dataset.dirAba);refTemaSel='';refFlashOpen={};refFlashIdx={};refVideoAberto='';renderDiretrizesInto(root);areaAbasDeslizar(root,_de);});});
   // "Tentar de novo" quando a carga dos Resumos falhou (ver carregarResumos).
   var _rtry=root.querySelector('#btn-resumos-retry');
   if(_rtry)_rtry.addEventListener('click',function(){
@@ -33578,7 +33597,7 @@ function bindAdmSec(sec){
     });
     // Abas da área (Diretrizes · Capítulos · Artigos): trocam o recorte e voltam para a lista.
     main.querySelectorAll('[data-admarea-modo]').forEach(function(b){b.addEventListener('click',function(){admAreaModo=b.dataset.admareaModo;rerenderRef();});});
-    main.querySelectorAll('[data-admref-aba]').forEach(function(b){b.addEventListener('click',function(){admAbaSet(b.dataset.admrefAba);admRefTema='';admRefShowForm=false;admRefEdit=null;refResetTemaUi();rerenderRef();});});
+    main.querySelectorAll('[data-admref-aba]').forEach(function(b){b.addEventListener('click',function(){var _am=document.getElementById('adm-main'),_de=areaAbaPos(_am);admAbaSet(b.dataset.admrefAba);admRefTema='';admRefShowForm=false;admRefEdit=null;refResetTemaUi();rerenderRef();areaAbasDeslizar(document.getElementById('adm-main'),_de);});});
     // Entrar numa área sempre começa pelas Diretrizes, como no painel do aluno.
     main.querySelectorAll('[data-admref-sub]').forEach(function(b){b.addEventListener('click',function(){admRefSub=b.dataset.admrefSub;admRefTema='';admAbaSet('diretriz');refResetTemaUi();rerenderRef();});});
     main.querySelectorAll('[data-admref-tema]').forEach(function(b){b.addEventListener('click',function(){admRefTema=b.dataset.admrefTema;refResetTemaUi();rerenderRef();});});
