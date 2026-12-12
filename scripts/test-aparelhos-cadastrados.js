@@ -69,7 +69,7 @@ vm.runInContext(`
   function claimDeviceSlot(){chamadas.push(['claim']);}
   function getSupabaseClient(){return {rpc:function(n,a){chamadas.push([n,a]);var r=respostas[n];return Promise.resolve(typeof r==='function'?r(a):r);}};}
 `, ctx);
-['aparelhoNome', 'aparelhoData', 'aparelhoDia', 'aparelhoTrocaLibera', 'aparelhoTrocaConfirmaTxt', 'aparelhoTrocaFeitaTxt', 'aparelhosListaHTML', 'aparelhosTrocasHTML', 'aparelhosCarregar', 'aparelhoRemover', 'aparelhoBloqueadoFechar',
+['aparelhoNome', 'aparelhoData', 'aparelhoDia', 'aparelhoTrocaLibera', 'aparelhoTrocaDias', 'aparelhoTrocaQuando', 'aparelhoTrocaConfirmaTxt', 'aparelhoTrocaFeitaTxt', 'aparelhosListaHTML', 'aparelhosTrocasHTML', 'aparelhosCarregar', 'aparelhoRemover', 'aparelhoBloqueadoFechar',
   'aparelhoBloqueadoMostrar', 'aparelhosPerfilRender'].forEach((n) => vm.runInContext(corpo(n), ctx));
 const run = (c) => vm.runInContext(c, ctx);
 const doc = dom.window.document;
@@ -99,19 +99,24 @@ ok((h.match(/data-aparelho-remover=/g) || []).length === 2 && /Remover e entrar 
 ok(/data-aparelho-remover="r&quot;2&lt;"/.test(h) && !/r"2</.test(h), 'referência do aparelho escapada no HTML');
 ok(/iPhone · app Endodirect/.test(h) && /Windows · Chrome/.test(h) && /Último uso:/.test(h), 'lista com nome legível e último uso');
 // Quantas trocas faltam (professor, 12/12/2026: "ficar ciente de quantas faltam no mês e saber que o limite é assim")
-run('__d.troca_libera_em="2026-12-20T12:00:00Z"');
-ok(/Você tem <b>1 troca de aparelho<\/b> disponível neste mês\. Depois dela, a próxima só poderá ser feita a partir de <b>20\/12<\/b>/.test(run('aparelhosTrocasHTML(__d,true)')), 'com 1 troca usada: diz que resta 1 e quando volta');
-ok(/a próxima troca só poderá ser feita a partir de 20\/12/.test(run('aparelhoTrocaConfirmaTxt(__d,"Remover?")')) && /2ª e última troca do mês/.test(run('aparelhoTrocaConfirmaTxt(__d,"Remover?")')), 'confirmação da 2ª troca: última do mês e a data da próxima');
-ok(/Você usou as 2 trocas do mês; a próxima só poderá ser feita a partir de 20\/12/.test(run('aparelhoTrocaFeitaTxt(__d,{ok:true,trocas_usadas:2})')), 'depois da 2ª troca: avisa a data da próxima');
+// Datas relativas a agora: os dias que faltam ("daqui a 16 dias") dependem do relógio.
+const em = (dias) => new Date(Date.now() + dias * 864e5).toISOString();
+const dia = (iso) => new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }).replace('/', '\\/');
+const lib16 = em(16), lib1 = em(0.5), lib10 = em(10);
+run('__d.troca_libera_em=' + JSON.stringify(lib16));
+ok(new RegExp('Você tem <b>1 troca de aparelho<\\/b> disponível neste mês\\. Depois dela, a próxima só poderá ser feita daqui a <b>16 dias<\\/b> \\(a partir de <b>' + dia(lib16) + '<\\/b>\\)').test(run('aparelhosTrocasHTML(__d,true)')), 'com 1 troca usada: resta 1 e os dias até a próxima');
+ok(new RegExp('a próxima troca só poderá ser feita daqui a 16 dias \\(a partir de ' + dia(lib16) + '\\)').test(run('aparelhoTrocaConfirmaTxt(__d,"Remover?")')) && /2ª e última troca do mês/.test(run('aparelhoTrocaConfirmaTxt(__d,"Remover?")')), 'confirmação da 2ª troca: última do mês e os dias até a próxima');
+ok(/Você usou as 2 trocas do mês; a próxima só poderá ser feita daqui a 16 dias/.test(run('aparelhoTrocaFeitaTxt(__d,{ok:true,trocas_usadas:2})')), 'depois da 2ª troca: avisa os dias até a próxima');
+ok(run('aparelhoTrocaDias(' + JSON.stringify(lib1) + ')') === 1 && run('aparelhoTrocaDias(' + JSON.stringify(em(-2)) + ')') === 0, 'dias que faltam: meio dia conta 1; data passada conta 0');
 run('__d.trocas_usadas=0;__d.troca_libera_em=null');
 ok(/Você tem <b>2 trocas de aparelho<\/b> disponíveis neste mês\. O limite é de 2 trocas a cada 30 dias/.test(run('aparelhosTrocasHTML(__d,true)')), 'sem trocas usadas: 2 disponíveis e o limite');
 ok(/1ª troca do mês\. Depois dela, ainda resta 1 troca \(o limite é de 2 a cada 30 dias\)/.test(run('aparelhoTrocaConfirmaTxt(__d,"Remover?")')), 'confirmação da 1ª troca: resta 1');
 ok(run('aparelhoTrocaFeitaTxt(__d,{ok:true,trocas_usadas:1})') === 'Troca feita. Resta 1 troca neste mês.', 'depois da 1ª troca: resta 1');
 run('__d.trocas_usadas=1');
-run('__d.trocas_usadas=2;__d.proxima_troca="2026-12-10T12:00:00Z"');
+run('__d.trocas_usadas=2;__d.proxima_troca=' + JSON.stringify(lib10));
 h = run('aparelhosListaHTML(__d,true)');
 ok(!/data-aparelho-remover/.test(h), 'sem trocas no mês: nenhum botão de remover');
-ok(/Você já usou as <b>2 trocas de aparelho<\/b> permitidas a cada 30 dias\. A próxima troca só poderá ser feita a partir de <b>10\/12<\/b>/.test(run('aparelhosTrocasHTML(__d,true)')) && /aparelho-trocas-fim/.test(run('aparelhosTrocasHTML(__d,true)')), 'sem trocas: aviso em destaque com a data em que volta a poder trocar');
+ok(new RegExp('Você já usou as <b>2 trocas de aparelho<\\/b> permitidas a cada 30 dias\\. Faltam <b>10 dias<\\/b> para você poder fazer uma nova troca \\(a partir de <b>' + dia(lib10) + '<\\/b>\\)').test(run('aparelhosTrocasHTML(__d,true)')) && /aparelho-trocas-fim/.test(run('aparelhosTrocasHTML(__d,true)')), 'cota ultrapassada: aviso em destaque com os dias que faltam e a data');
 run('__d.trocas_usadas=1;__d.proxima_troca=null;__d.aparelhos[0].este=true');
 h = run('aparelhosListaHTML(__d,false)');
 ok(/Este aparelho/.test(h) && (h.match(/data-aparelho-remover=/g) || []).length === 1 && /Remover</.test(h), 'Perfil: "Este aparelho" sem botão; o outro com "Remover"');
@@ -141,10 +146,10 @@ ok(/Este aparelho/.test(h) && (h.match(/data-aparelho-remover=/g) || []).length 
   run('aparelhoBloqueadoFechar()');
   ok(!doc.getElementById('aparelho-bloq-ov'), 'a tela de bloqueio fecha');
   // Remoção recusada pelo limite: avisa a data
-  run("confirma=true;respostas.endodirect_aparelho_remover={data:{ok:false,motivo:'limite',proxima_troca:'2026-12-10T12:00:00Z'}};avisos.length=0");
+  run("confirma=true;respostas.endodirect_aparelho_remover={data:{ok:false,motivo:'limite',proxima_troca:" + JSON.stringify(lib10) + "}};avisos.length=0");
   run('aparelhoRemover("r1",function(){})');
   await espera();
-  ok(run('avisos[0]') && /ultrapassou a cota de 2 trocas/.test(run('avisos[0]')) && /a partir de 10\/12/.test(run('avisos[0]')), 'limite de trocas: ultrapassou a cota e vê quando poderá trocar');
+  ok(run('avisos[0]') && /ultrapassou a cota de 2 trocas/.test(run('avisos[0]')) && /daqui a 10 dias/.test(run('avisos[0]')), 'limite de trocas: ultrapassou a cota e vê os dias que faltam');
 
   // Perfil
   run('respostas.endodirect_aparelhos_meus={data:__d}');
