@@ -3002,6 +3002,15 @@ try {
   fail('abas da área saíram da barra aprovada em 12/12/2026:\n' + out);
 }
 
+// Animações aprovadas em 12/12/2026: pílula das abas de formato (aluno e professor) e card do Mural que abre deslizando.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-animacoes-abas-card.js')], { stdio: 'pipe' });
+  ok('animações: pílula das abas de formato e card do Mural que abre e fecha deslizando');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('animações das abas de formato ou do card do Mural saíram do aprovado em 12/12/2026:\n' + out);
+}
+
 // REVISÃO NO FORMATO NOVO (01/12/2026; professor: "vamos melhorar também o layout aqui das revisões, deixá-lo mais
 // moderno, e mais funcional e bonito"): sessão de hoje com anel, números como atalhos, previsão de 7 dias pelas datas
 // de vencimento, lista com busca e filtros, reset no menu ⋯ com confirmação. A agenda (srUpdate, fila, 20 novos/dia)

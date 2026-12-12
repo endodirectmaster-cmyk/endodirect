@@ -8,6 +8,17 @@ atualizado: 2026-12-12
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🎞️ DUAS ANIMAÇÕES (2026-12-12, v616).** O professor pediu sugestões de animação; sugeri quatro lugares e,
+  para começar, as abas de formato e o "Ver card completo". Ele: *"vamos fazer conforme você sugeriu com relação às
+  animações A1 e A2"*; mandei prévia em GIF (computador claro e escuro, celular) e ele: *"Pode publicar"*.
+  - **Abas de formato** (Texto · Flashcards · Mapa mental · Videoaulas), aluno e professor: a pílula clara corre da aba
+    antiga para a nova em .32 s. A tela é redesenhada a cada clique, então, como nas abas da área (v613), a posição
+    antiga é medida antes do redesenho e a pílula é um elemento à parte que só existe durante a animação, com a cor e
+    a sombra copiadas da aba aberta. A posição sai da caixa da barra, então a pílula anda também na grade 2×2 do celular.
+  - **Card do Mural:** a altura vai da antiga para a nova em .34 s e volta a "auto" no fim; o conteúdo já é o do estado
+    novo, recortado pela borda do card. Ao fechar, os vizinhos da linha ficam no alto (sem isso eles esticavam junto).
+  - Quem pediu ao aparelho menos movimento vê a troca direta. Teste `scripts/test-animacoes-abas-card.js`.
+  - Ficaram para depois, se ele quiser: barras de progresso enchendo e a resposta da questão com transição curta.
 - **🧹 BARRINHA NAS ABAS DA ÁREA (2026-12-12, v615).** Foto do professor no painel do aluno: *"eu só não entendi essa
   pequena barra [...] Se estiver aparecendo, retirar essa barrinha."* Era real, e aparecia no Chrome antigo do mesmo
   computador do caso dos podcasts (v614). 🧨 O traço da aba aberta desce 1px sobre a linha de baixo, e a barra tinha
