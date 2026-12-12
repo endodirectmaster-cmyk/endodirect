@@ -30042,9 +30042,10 @@ function admEstCicloTag(c){
   return '';
 }
 var admEstFiltro='todos',admEstPag=0,admEstVer='',admRevisaoAberta=false,admEstUltBusca='';
-var ADM_EST_POR=25;
+// 10 por página (professor, 12/12/2026: "diminui para aproximadamente 10"; com 25 a lista ocupava a tela toda).
+var ADM_EST_POR=10;
 // ESTUDANTES NO FORMATO NOVO (30/11/2026). Busca e "Atualizar" no topo; números com ícone; abas que filtram a
-// lista (todos, assinantes, degustação, sem 1º acesso, cortesia), 25 por página, nome e e-mail na mesma coluna,
+// lista (todos, assinantes, degustação, sem 1º acesso, cortesia), 10 por página (era 25 até 12/12/2026), nome e e-mail na mesma coluna,
 // "último acesso" em palavras. Os alertas (pagantes sem uso, sumidos, conta compartilhada) seguem NO FIM, como o
 // professor pediu em 24/08 ("ele abre esta tela para ver a LISTA"), agora em três cartões lado a lado.
 function admEstGrupos(list){

@@ -8,6 +8,10 @@ atualizado: 2026-12-12
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **👥 ESTUDANTES COM 10 POR PÁGINA (2026-12-12, v619).** Foto do professor na lista de Estudantes (25 por página):
+  *"Deixa [...] de forma recolhida, ou então diminui o número por página [...] diminui para aproximadamente 10"*.
+  Fiquei com a 2ª opção, que mantém a lista à vista e só encurta a página: `ADM_EST_POR=10`. O resto (abas,
+  busca, navegação "Anterior/Próxima") não mudou.
 - **🔐 APARELHOS: SÓ QUEM PASSA DO LIMITE (2026-12-12, v617).** Foto do professor em Estudantes › "Aparelhos: possível
   conta compartilhada", com 13 contas: *"Se o aluno estiver respeitando a regra geral, ele não precisa aparecer aqui"*;
   listar só *"as pessoas que tentam múltiplas tentativas acima desse permitido"* ou com sinal de fraude. 🧨 A regra
