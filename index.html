@@ -2196,6 +2196,12 @@ html[data-theme="light"] .adm-seg{background:#e7ebf3;border-color:transparent}
 .adm-seg-it{height:30px;padding:0 .85rem;display:inline-flex;align-items:center;gap:.35rem;border-radius:8px;font:600 .78rem inherit;font-family:inherit;color:var(--t2);background:none;border:0;cursor:pointer}
 .adm-seg-it i{font-style:normal;font-size:.7rem;color:var(--t3);font-weight:600}
 .adm-seg-it.on{background:var(--surface);color:var(--tx);box-shadow:0 1px 2px rgba(26,39,68,.14)}
+/* Pílula que corre de uma aba de formato para a outra (Texto · Flashcards · Mapa mental · Videoaulas), 12/12/2026.
+   Só existe durante a animação: a cor e a sombra são copiadas da aba aberta, e a aba fica transparente por cima. */
+.adm-seg.seg-anim{position:relative}
+.adm-seg.seg-anim .adm-seg-it{position:relative;z-index:1}
+.adm-seg.seg-anim .adm-seg-it.on{background:none;box-shadow:none}
+.seg-ind{position:absolute;left:0;top:0;z-index:0;pointer-events:none;transition:transform .32s cubic-bezier(.4,0,.2,1),width .32s cubic-bezier(.4,0,.2,1),height .32s cubic-bezier(.4,0,.2,1)}
 .adm-st-acao[aria-pressed="true"]{box-shadow:0 0 0 2px rgba(85,133,232,.35)}
 .ig-hero{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:1.4rem;margin-bottom:1rem;padding:1.1rem 1.2rem}
 .ig-hero-tit{font-size:1rem;font-weight:700;color:var(--tx);margin-top:.25rem}
@@ -4711,6 +4717,8 @@ html[data-theme="dark"] .mv-ficha-nao{color:#fbbf24}
 /* 🧨 Com um card ABERTO na grade, o recolhido volta a ter a altura do seu conteúdo: senão ele estica até a altura
    do card completo do vizinho e as caixas da escada viram tiras vazias (07/12/2026). */
 .mv-grade:has(>.mv-card.mv-aberto) .mv-card.mv-fechado{align-self:start}
+/* Card que abre ou fecha deslizando (12/12/2026): enquanto um card fecha, os vizinhos da linha não esticam junto. */
+.mv-grade.mv-grade-anim>.mv-card{align-self:start}
 .mv-card.mv-fechado .mv-corpo.mv-corpo2{height:18.3rem}
 /* sequência recolhida: uma linha por passo (até 5 passos cabem no quadro); o texto inteiro aparece no card aberto */
 .mv-card.mv-fechado .mv2-seq{gap:.25rem}
@@ -24295,6 +24303,27 @@ function areaAbasDeslizar(raiz,de){
     ind.addEventListener('transitionend',fim);setTimeout(fim,700);
   }catch(e){}
 }
+// Mesma ideia nas abas de formato (Texto · Flashcards · Mapa mental · Videoaulas) do aluno e do professor (12/12/2026):
+// a pílula clara corre da aba antiga para a nova. Posição medida pela caixa da barra, então serve também para a grade
+// 2×2 do celular (a pílula anda na horizontal e na vertical).
+function segPosDe(b,a){var cr=b.getBoundingClientRect(),r=a.getBoundingClientRect();return {x:r.left-cr.left-b.clientLeft+b.scrollLeft,y:r.top-cr.top-b.clientTop+b.scrollTop,w:r.width,h:r.height};}
+function segAbaPos(raiz,sel){try{var b=raiz&&raiz.querySelector(sel),a=b&&b.querySelector('.adm-seg-it.on');return a?segPosDe(b,a):null;}catch(e){return null;}}
+function segAbaDeslizar(raiz,sel,de){
+  try{
+    var b=raiz&&raiz.querySelector(sel),a=b&&b.querySelector('.adm-seg-it.on');if(!b||!a||!de)return;
+    var para=segPosDe(b,a);
+    if(Math.abs(para.x-de.x)<1&&Math.abs(para.y-de.y)<1&&Math.abs(para.w-de.w)<1)return;
+    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var cs=getComputedStyle(a),ind=document.createElement('span');ind.className='seg-ind';ind.setAttribute('aria-hidden','true');
+    ind.style.background=cs.backgroundColor;ind.style.boxShadow=cs.boxShadow;ind.style.borderRadius=cs.borderRadius;
+    ind.style.width=de.w+'px';ind.style.height=de.h+'px';ind.style.transform='translate('+de.x+'px,'+de.y+'px)';
+    b.classList.add('seg-anim');b.appendChild(ind);
+    void ind.offsetWidth;
+    ind.style.width=para.w+'px';ind.style.height=para.h+'px';ind.style.transform='translate('+para.x+'px,'+para.y+'px)';
+    var feito=false,fim=function(){if(feito)return;feito=true;if(ind.parentNode)ind.parentNode.removeChild(ind);b.classList.remove('seg-anim');};
+    ind.addEventListener('transitionend',function(e){if(e.propertyName==='transform')fim();});setTimeout(fim,700);
+  }catch(e){}
+}
 function areaAbaIco(k){var p=AREA_ABA_ICO[k];return p?'<span class="area-aba-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg></span>':'';}
 function areaAbaNome(a){var o=AREA_ABAS.filter(function(x){return x[0]===a;})[0];return o?o[1]:'Diretrizes';}
 var refVoltaCap=null;             // {sub,tema} do capítulo de onde o aluno abriu um estudo-chave, ou {sub,rev:idx} da revisão rápida
@@ -26123,7 +26152,8 @@ function bindDiretrizesView(root){
     dirIrQuestoes(b.getAttribute('data-dir-quest')||'',b.getAttribute('data-tema')||'');
   });});
   root.querySelectorAll('[data-dir-fmt]').forEach(function(b){b.addEventListener('click',function(){
-    refFormat=b.dataset.dirFmt;refFlashOpen={};refVideoAberto='';renderDiretrizesInto(root);
+    var _de=segAbaPos(root,'.dir-abas');
+    refFormat=b.dataset.dirFmt;refFlashOpen={};refVideoAberto='';renderDiretrizesInto(root);segAbaDeslizar(root,'.dir-abas',_de);
     // Aba 🧠 Mapas mentais de UM capítulo: abre direto na tela cheia da ferramenta.
     if(refFormat==='mapa'){var _ma=root.querySelectorAll('[data-dir-abremapa]');if(_ma.length===1)abrirMapaDoCapitulo(+_ma[0].getAttribute('data-dir-abremapa'));}
   });});
@@ -33611,7 +33641,7 @@ function bindAdmSec(sec){
     if(rTBack)rTBack.addEventListener('click',function(){admRefTema='';refResetTemaUi();rerenderRef();});
     // Visão do tema (idêntica ao aluno): troca de formato, flip dos flashcards e
     // abre/fecha dos ramos do mapa mental.
-    main.querySelectorAll('[data-admref-fmt]').forEach(function(b){b.addEventListener('click',function(){refFormat=b.dataset.admrefFmt;rerenderRef();});});
+    main.querySelectorAll('[data-admref-fmt]').forEach(function(b){b.addEventListener('click',function(){var _de=segAbaPos(document.getElementById('adm-main'),'.adm-ref-abas .adm-seg');refFormat=b.dataset.admrefFmt;rerenderRef();segAbaDeslizar(document.getElementById('adm-main'),'.adm-ref-abas .adm-seg',_de);});});
     main.querySelectorAll('[data-adm-toc]').forEach(function(b){b.addEventListener('click',function(){
       var hs=main.querySelectorAll('.adm-ref-main .dir-texto h2, .adm-ref-main .dir-texto h3'),h=hs[parseInt(b.getAttribute('data-adm-toc'),10)];
       if(h&&h.scrollIntoView){try{h.scrollIntoView({block:'start',behavior:'smooth'});}catch(e){h.scrollIntoView(true);}}
@@ -37225,10 +37255,31 @@ function muralCardAlternar(card){
   if(!card||!card.classList.contains('mv-rec'))return;
   var key=card.getAttribute('data-mural-abrir')||'',abrir=card.classList.contains('mv-fechado');
   if(abrir)muralCardsAbertos[key]=1;else delete muralCardsAbertos[key];
+  if(card._mvAnimFim)card._mvAnimFim();
+  var h0=card.offsetHeight;
   card.classList.toggle('mv-fechado',!abrir);card.classList.toggle('mv-aberto',abrir);
+  muralCardDeslizar(card,h0,abrir);
   var b=card.querySelector('[data-mv-expandir]');if(b){b.setAttribute('aria-expanded',abrir?'true':'false');b.innerHTML=muralTgRotulo(abrir);}
   // Ao recolher um card comprido já rolado para cima, volta o card para a tela (o leitor não se perde).
   if(!abrir){try{if(card.getBoundingClientRect().top<0)card.scrollIntoView({block:'nearest'});}catch(e){}}
+}
+// "Ver card completo" desce deslizando e "Recolher" sobe do mesmo jeito (professor, 12/12/2026, sugestão 2 das
+// animações). A altura vai da antiga para a nova em .34 s e volta a "auto" no fim; o conteúdo já é o do estado novo,
+// recortado pela borda do card enquanto ela anda. Quem pediu ao aparelho menos movimento vê a troca direta.
+function muralCardDeslizar(card,h0,abrir){
+  try{
+    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var h1=card.offsetHeight;if(!h0||Math.abs(h1-h0)<2)return;
+    var g=card.parentNode&&card.parentNode.classList&&card.parentNode.classList.contains('mv-grade')?card.parentNode:null;
+    if(g&&!abrir)g.classList.add('mv-grade-anim');
+    card.style.height=h0+'px';card.style.overflow='hidden';
+    void card.offsetHeight;
+    card.style.transition='height .34s cubic-bezier(.4,0,.2,1)';card.style.height=h1+'px';
+    var feito=false,fim=function(){if(feito)return;feito=true;card._mvAnimFim=null;card.removeEventListener('transitionend',noFim);
+      card.style.height='';card.style.overflow='';card.style.transition='';if(g)g.classList.remove('mv-grade-anim');};
+    var noFim=function(e){if(e.target===card&&e.propertyName==='height')fim();};
+    card.addEventListener('transitionend',noFim);setTimeout(fim,650);card._mvAnimFim=fim;
+  }catch(e){}
 }
 // ---- página do artigo ----
 function muralSecHTML(n,tit,inner){return '<section class="mv-sec"><h2><i>'+n+'</i>'+tit+'</h2>'+inner+'</section>';}
