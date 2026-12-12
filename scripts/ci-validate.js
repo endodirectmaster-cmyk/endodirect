@@ -2973,6 +2973,16 @@ try {
   fail('o push da Breaking News da checagem de notícias voltou a esperar o radar (supabase/push-breaking-radar-na-hora.sql):\n' + out);
 }
 
+// Pente fino de 12/12/2026 no texto da interface ("faça um pente fino completo… Se sim, conserte tudo"): "basta",
+// "não basta", "liga" (associação), "é essencial" e o rótulo "O que muda na prática" fora da tela.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-pente-fino-interface.js')], { stdio: 'pipe' });
+  ok('pente fino da interface: sem "basta", "liga" (associação), "é essencial" nem "O que muda na prática"');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('expressão da lista do professor voltou ao texto da interface (index.html):\n' + out);
+}
+
 // REVISÃO NO FORMATO NOVO (01/12/2026; professor: "vamos melhorar também o layout aqui das revisões, deixá-lo mais
 // moderno, e mais funcional e bonito"): sessão de hoje com anel, números como atalhos, previsão de 7 dias pelas datas
 // de vencimento, lista com busca e filtros, reset no menu ⋯ com confirmação. A agenda (srUpdate, fila, 20 novos/dia)

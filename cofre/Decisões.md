@@ -8,6 +8,19 @@ atualizado: 2026-12-12
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🧹 PENTE FINO DE 12/12/2026 — INTERFACE (v609).** Pedido do professor: *"faça um pente fino completo para ver se
+  ainda tem algum erro ortográfico ou expressão de IA na plataforma. Se sim, conserte tudo"*. No texto fixo da tela
+  saíram: "não basta estar acima dela" e "não basta manter" (metas de lípides), dois "basta qualquer redução" (→ "é
+  suficiente qualquer redução"), "basta tentar de novo" (→ "tente de novo"), "Liga o Banco de questões…" (→ "Reúne"),
+  "Aderência diária é essencial" (levotiroxina, → "Tomar todos os dias, sem pular doses") e o rótulo **"O que muda na
+  prática —"** da faixa 💡 das fichas de estudo (→ "Aplicação clínica —", o mesmo nome que ele escolheu para as
+  discussões). O corretor ortográfico não achou erro de acento no texto da interface (só nomes internos de código).
+  - **Ficou, de propósito:** o núcleo `CLINICAL_GUIDELINES` e as instruções para a IA, que citam as palavras para
+    proibi-las; uso literal ("Entregar o simulado?", "é o que liga o seu acompanhamento" no sentido de acionar);
+    "Endocrinologia Essencial", nome de curso.
+  - **Espera o professor:** o rótulo "💡 Na prática:" do resumo do radar (fixo do molde, em ~1.100 itens) e o título
+    "Na prática" do card do Mural. É a mesma família de "O que isto muda na prática".
+  - Teste `scripts/test-pente-fino-interface.js` (8 trocas travadas + varredura geral da tela).
 - **📲 BREAKING NEWS DA CHECAGEM DE NOTÍCIAS NOTIFICA NA HORA (2026-12-12).** O professor não recebeu o push da aprovação
   do orforglipron (Foundayo) pela FDA e decidiu: *"Deve sair concomitantemente a hora que for publicado no mural"*.
   - **Por que atrasava:** a checagem gravava a notícia com `pushPendente` e quem mandava o push era a rodada SEGUINTE do

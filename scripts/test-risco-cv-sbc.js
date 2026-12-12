@@ -683,11 +683,11 @@ const SEC = { ev: 'sim', e_iam: '1', e_sca: '1', e_mais1: 'nao', e_2a: 'sim', e_
   // ── Revisão de 24/10 no PREVENT antigo e na tela nova ──
   // B2: LDL-c igual à meta estrita, em estatina — antes "precisa cair ≥ 1% além do que a estatina atual já faz: ." (esquema vazio).
   const b2 = M.ldlAlvoHTML(25, pac({ pv_sexo: '1', pv_idade: '60', pv_ldl: '70', pv_est: '1' }));
-  ok(/no limite da meta \(ela é &lt; 70, estrita\): basta <b>qualquer redução<\/b>/.test(b2) && !/precisa cair <b>≥ 1%/.test(b2) && !/: \./.test(b2) && /associar <b>ezetimiba<\/b>/.test(b2) && !/\+0 acima/.test(b2),
+  ok(/no limite da meta \(ela é &lt; 70, estrita\): é suficiente <b>qualquer redução<\/b>/.test(b2) && !/\bbasta\b/.test(b2) && !/precisa cair <b>≥ 1%/.test(b2) && !/: \./.test(b2) && /associar <b>ezetimiba<\/b>/.test(b2) && !/\+0 acima/.test(b2),
     '(5) ⚠️ B2: no PREVENT antigo, LDL-c de 70 no alto em estatina: "no limite da meta", com o esquema (EZE), sem frase vazia nem "+0 acima"');
   // M3: LDL-c na meta e não-HDL-c acima, no alto — não "manter".
   const m3 = M.ldlAlvoHTML(25, pac({ pv_sexo: '1', pv_idade: '60', pv_ct: '200', pv_hdl: '40', pv_ldl: '65', pv_est: '1' }));
-  ok(/não basta manter — intensificar o tratamento/.test(m3) && !/manter o esquema e reavaliar/.test(m3), '(5) ⚠️ M3: no PREVENT antigo, LDL-c na meta com não-HDL-c 160 (meta < 100) pede intensificar');
+  ok(/<b>intensificar o tratamento<\/b>/.test(m3) && !/\bbasta\b/.test(m3) && !/manter o esquema e reavaliar/.test(m3), '(5) ⚠️ M3: no PREVENT antigo, LDL-c na meta com não-HDL-c 160 (meta < 100) pede intensificar');
   // B3: 79,5 anos tem escore; 59,5, o de 30 anos — "até 79" é < 80 e "até 59", < 60.
   const ex = Object.assign({}, PRIM, { idade: '79.5' }), h795 = M.rcvPreventHTML(M.rcvDados(ex, 2026)), h595 = M.rcvPreventHTML(M.rcvDados(Object.assign({}, PRIM, { idade: '59.5' }), 2026));
   ok(/<td>Doença cardiovascular total/.test(h795) && !/vai até 79 anos/.test(h795) && /vai até 79 anos/.test(M.rcvPreventHTML(M.rcvDados(Object.assign({}, PRIM, { idade: '80' }), 2026))), '(5) ⚠️ B3: aos 79,5 anos o PREVENT aparece (antes: vão entre "> 79" e "≥ 80")');
