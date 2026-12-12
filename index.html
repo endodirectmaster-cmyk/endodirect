@@ -1854,7 +1854,7 @@ html[data-theme="light"] .mural-text .mural-h1,html[data-theme="light"] .mural-t
 /* ── CHAT (08/12/2026, prévia "Plataforma_3") ───────────────────────────────────────────────────
    As perguntas de exemplo viram cartões de duas colunas na tela inicial e somem quando a conversa
    começa; embaixo, o aviso fixo de uso educacional e de não inserir dado de paciente. */
-:is(#panel-chat,#adm-chat-sugg).chat-sugg,#panel-chat .chat-sugg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+#panel-chat.chat-sugg,#adm-chat-sugg.chat-sugg,#panel-chat .chat-sugg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
 #adm-chat-sugg .chat-sugg-btn,#panel-chat .chat-sugg-btn{text-align:left;border-radius:12px;padding:.7rem .85rem;font-size:.82rem;line-height:1.4;color:var(--tx);font-weight:600}
 #adm-chat-sugg .chat-sugg-btn:hover,#panel-chat .chat-sugg-btn:hover{border-color:var(--blue);color:var(--blue)}
 #panel-chat .chat-em-conversa .chat-sugg{display:none}
@@ -3959,57 +3959,57 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 .pod-filtros{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:.6rem;align-items:stretch}
 .pod-filtros .pod-sel{flex:0 1 15rem}
 .pod-filtros .pod-sel:last-child{flex:0 0 10rem}
-:is(#pod-list,#adm-pod-lista) .pod-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;align-items:stretch}
-@media(max-width:1180px){:is(#pod-list,#adm-pod-lista) .pod-grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){:is(#pod-list,#adm-pod-lista) .pod-grade{grid-template-columns:1fr;gap:.75rem}}
-:is(#pod-list,#adm-pod-lista) .pod-card{background:var(--surface);border:1px solid var(--bd);border-radius:16px;padding:1rem 1.05rem .85rem;display:flex;flex-direction:column;gap:.6rem;min-width:0;margin:0;transition:border-color .15s,box-shadow .15s}
-:is(#pod-list,#adm-pod-lista) .pod-card:hover{border-color:var(--blue)}
-:is(#pod-list,#adm-pod-lista) .pod-card.pod-tocando{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
-:is(#pod-list,#adm-pod-lista) .pod-card.pod-ouvido{border-color:rgba(52,211,153,.45)}
-:is(#pod-list,#adm-pod-lista) .pod-card.pod-destaque{box-shadow:0 0 0 2px var(--gold)}
-:is(#pod-list,#adm-pod-lista) .pod-meta{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:0;font-size:.7rem}
-:is(#pod-list,#adm-pod-lista) .pod-meta .tag{font-size:.62rem;margin:0!important}
-:is(#pod-list,#adm-pod-lista) .pod-num{padding:2px 8px;border-radius:7px}
-:is(#pod-list,#adm-pod-lista) .pod-data{margin-left:auto;font-size:.7rem;color:var(--t3)}
-:is(#pod-list,#adm-pod-lista) .pod-ouvido-tag{font-size:.64rem}
-:is(#pod-list,#adm-pod-lista) .pod-nome{margin:0;display:block;font-size:.98rem;line-height:1.35;font-weight:700;color:var(--tx);text-wrap:balance}
-:is(#pod-list,#adm-pod-lista) .pod-card .pod-desc{margin:0;font-size:.8rem;line-height:1.55;color:var(--t2);text-align:justify;text-align-last:left;-webkit-hyphens:none;hyphens:none;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-:is(#pod-list,#adm-pod-lista) .pod-card .pod-desc p{display:inline;margin:0}
-:is(#pod-list,#adm-pod-lista) .pod-card .pod-desc p+p::before{content:' '}
-:is(#pod-list,#adm-pod-lista) .pod-card.pod-aberto .pod-desc{display:block;-webkit-line-clamp:unset;overflow:visible}
-:is(#pod-list,#adm-pod-lista) .pod-card.pod-aberto .pod-desc p{display:block;margin:0 0 .45rem}
-:is(#pod-list,#adm-pod-lista) .pod-card.pod-aberto .pod-desc p:last-child{margin-bottom:0}
-:is(#pod-list,#adm-pod-lista) .pod-card.pod-aberto .pod-desc p+p::before{content:none}
-:is(#pod-list,#adm-pod-lista) .pod-mais{display:inline-flex;align-self:flex-start;border:0;background:none;padding:0;margin:-.3rem 0 0;color:var(--blue2);font:600 .74rem var(--font);cursor:pointer}
-:is(#pod-list,#adm-pod-lista) .pod-mais[hidden]{display:none}
-:is(#pod-list,#adm-pod-lista) .pod-player{display:flex;align-items:center;gap:.6rem;padding:.45rem .6rem .45rem .45rem;border-radius:999px;background:var(--s2);margin-top:auto}
-:is(#pod-list,#adm-pod-lista) .pod-play{width:34px;height:34px;flex:0 0 34px;border-radius:50%;border:0;background:var(--blue);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
-:is(#pod-list,#adm-pod-lista) .pod-play svg{width:14px;height:14px}
-:is(#pod-list,#adm-pod-lista) .pod-play:focus-visible,:is(#pod-list,#adm-pod-lista) .pod-vel:focus-visible,:is(#pod-list,#adm-pod-lista) .pod-ouv:focus-visible,:is(#pod-list,#adm-pod-lista) .pod-mais:focus-visible,:is(#pod-list,#adm-pod-lista) input.pod-barra:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-:is(#pod-list,#adm-pod-lista) input.pod-barra{-webkit-appearance:none;appearance:none;flex:1;min-width:40px;width:auto;height:5px;margin:0;padding:0;border:0;border-radius:99px;background:linear-gradient(to right,var(--blue) var(--p,0%),var(--bd2) var(--p,0%));cursor:pointer;box-shadow:none}
-:is(#pod-list,#adm-pod-lista) input.pod-barra::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:13px;height:13px;border-radius:50%;background:var(--blue);border:0;box-shadow:0 0 0 3px var(--s2)}
-:is(#pod-list,#adm-pod-lista) input.pod-barra::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--blue);border:0;box-shadow:0 0 0 3px var(--s2)}
-:is(#pod-list,#adm-pod-lista) input.pod-barra::-moz-range-track{background:transparent}
-:is(#pod-list,#adm-pod-lista) .pod-card:not(.pod-iniciado) input.pod-barra::-webkit-slider-thumb{opacity:0}
-:is(#pod-list,#adm-pod-lista) .pod-card:not(.pod-iniciado) input.pod-barra::-moz-range-thumb{opacity:0}
-:is(#pod-list,#adm-pod-lista) .pod-tempo{font-size:.7rem;color:var(--t3);font-variant-numeric:tabular-nums;white-space:nowrap}
-:is(#pod-list,#adm-pod-lista) .pod-vel{border:1px solid var(--bd2);background:transparent;color:var(--t2);border-radius:8px;padding:.12rem .38rem;font:700 .66rem var(--font);cursor:pointer;font-variant-numeric:tabular-nums;flex:0 0 auto}
-:is(#pod-list,#adm-pod-lista) .pod-spotify{margin-top:auto}
-:is(#pod-list,#adm-pod-lista) .pod-pe{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:.5rem}
-:is(#pod-list,#adm-pod-lista) .pod-pe>*{grid-row:1}
-:is(#pod-list,#adm-pod-lista) .pod-pe>.pod-refs{grid-column:1;margin:0;padding-top:.2rem}
-:is(#pod-list,#adm-pod-lista) .pod-pe>.pod-refs[open]{grid-column:1 / -1}
-:is(#pod-list,#adm-pod-lista) .pod-pe>.pod-ouv{grid-column:2;position:relative;z-index:1}
-:is(#pod-list,#adm-pod-lista) .pod-refs>summary{color:var(--t2);font-size:.76rem}
-:is(#pod-list,#adm-pod-lista) .pod-refs ol{text-align:left}
-:is(#pod-list,#adm-pod-lista) .pod-ouv{border:1px solid var(--bd2);background:var(--surface);color:var(--t2);border-radius:999px;padding:.28rem .65rem;font:600 .72rem var(--font);white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:.3rem}
-:is(#pod-list,#adm-pod-lista) .pod-ouv.feito{border-color:rgba(52,211,153,.5);color:var(--grn);background:rgba(52,211,153,.1)}
+#pod-list .pod-grade,#adm-pod-lista .pod-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;align-items:stretch}
+@media(max-width:1180px){#pod-list .pod-grade,#adm-pod-lista .pod-grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){#pod-list .pod-grade,#adm-pod-lista .pod-grade{grid-template-columns:1fr;gap:.75rem}}
+#pod-list .pod-card,#adm-pod-lista .pod-card{background:var(--surface);border:1px solid var(--bd);border-radius:16px;padding:1rem 1.05rem .85rem;display:flex;flex-direction:column;gap:.6rem;min-width:0;margin:0;transition:border-color .15s,box-shadow .15s}
+#pod-list .pod-card:hover,#adm-pod-lista .pod-card:hover{border-color:var(--blue)}
+#pod-list .pod-card.pod-tocando,#adm-pod-lista .pod-card.pod-tocando{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
+#pod-list .pod-card.pod-ouvido,#adm-pod-lista .pod-card.pod-ouvido{border-color:rgba(52,211,153,.45)}
+#pod-list .pod-card.pod-destaque,#adm-pod-lista .pod-card.pod-destaque{box-shadow:0 0 0 2px var(--gold)}
+#pod-list .pod-meta,#adm-pod-lista .pod-meta{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:0;font-size:.7rem}
+#pod-list .pod-meta .tag,#adm-pod-lista .pod-meta .tag{font-size:.62rem;margin:0!important}
+#pod-list .pod-num,#adm-pod-lista .pod-num{padding:2px 8px;border-radius:7px}
+#pod-list .pod-data,#adm-pod-lista .pod-data{margin-left:auto;font-size:.7rem;color:var(--t3)}
+#pod-list .pod-ouvido-tag,#adm-pod-lista .pod-ouvido-tag{font-size:.64rem}
+#pod-list .pod-nome,#adm-pod-lista .pod-nome{margin:0;display:block;font-size:.98rem;line-height:1.35;font-weight:700;color:var(--tx);text-wrap:balance}
+#pod-list .pod-card .pod-desc,#adm-pod-lista .pod-card .pod-desc{margin:0;font-size:.8rem;line-height:1.55;color:var(--t2);text-align:justify;text-align-last:left;-webkit-hyphens:none;hyphens:none;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#pod-list .pod-card .pod-desc p,#adm-pod-lista .pod-card .pod-desc p{display:inline;margin:0}
+#pod-list .pod-card .pod-desc p+p::before,#adm-pod-lista .pod-card .pod-desc p+p::before{content:' '}
+#pod-list .pod-card.pod-aberto .pod-desc,#adm-pod-lista .pod-card.pod-aberto .pod-desc{display:block;-webkit-line-clamp:unset;overflow:visible}
+#pod-list .pod-card.pod-aberto .pod-desc p,#adm-pod-lista .pod-card.pod-aberto .pod-desc p{display:block;margin:0 0 .45rem}
+#pod-list .pod-card.pod-aberto .pod-desc p:last-child,#adm-pod-lista .pod-card.pod-aberto .pod-desc p:last-child{margin-bottom:0}
+#pod-list .pod-card.pod-aberto .pod-desc p+p::before,#adm-pod-lista .pod-card.pod-aberto .pod-desc p+p::before{content:none}
+#pod-list .pod-mais,#adm-pod-lista .pod-mais{display:inline-flex;align-self:flex-start;border:0;background:none;padding:0;margin:-.3rem 0 0;color:var(--blue2);font:600 .74rem var(--font);cursor:pointer}
+#pod-list .pod-mais[hidden],#adm-pod-lista .pod-mais[hidden]{display:none}
+#pod-list .pod-player,#adm-pod-lista .pod-player{display:flex;align-items:center;gap:.6rem;padding:.45rem .6rem .45rem .45rem;border-radius:999px;background:var(--s2);margin-top:auto}
+#pod-list .pod-play,#adm-pod-lista .pod-play{width:34px;height:34px;flex:0 0 34px;border-radius:50%;border:0;background:var(--blue);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+#pod-list .pod-play svg,#adm-pod-lista .pod-play svg{width:14px;height:14px}
+#pod-list .pod-play:focus-visible,#adm-pod-lista .pod-play:focus-visible,#pod-list .pod-vel:focus-visible,#adm-pod-lista .pod-vel:focus-visible,#pod-list .pod-ouv:focus-visible,#adm-pod-lista .pod-ouv:focus-visible,#pod-list .pod-mais:focus-visible,#adm-pod-lista .pod-mais:focus-visible,#pod-list input.pod-barra:focus-visible,#adm-pod-lista input.pod-barra:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#pod-list input.pod-barra,#adm-pod-lista input.pod-barra{-webkit-appearance:none;appearance:none;flex:1;min-width:40px;width:auto;height:5px;margin:0;padding:0;border:0;border-radius:99px;background:linear-gradient(to right,var(--blue) var(--p,0%),var(--bd2) var(--p,0%));cursor:pointer;box-shadow:none}
+#pod-list input.pod-barra::-webkit-slider-thumb,#adm-pod-lista input.pod-barra::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:13px;height:13px;border-radius:50%;background:var(--blue);border:0;box-shadow:0 0 0 3px var(--s2)}
+#pod-list input.pod-barra::-moz-range-thumb,#adm-pod-lista input.pod-barra::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--blue);border:0;box-shadow:0 0 0 3px var(--s2)}
+#pod-list input.pod-barra::-moz-range-track,#adm-pod-lista input.pod-barra::-moz-range-track{background:transparent}
+#pod-list .pod-card:not(.pod-iniciado) input.pod-barra::-webkit-slider-thumb,#adm-pod-lista .pod-card:not(.pod-iniciado) input.pod-barra::-webkit-slider-thumb{opacity:0}
+#pod-list .pod-card:not(.pod-iniciado) input.pod-barra::-moz-range-thumb,#adm-pod-lista .pod-card:not(.pod-iniciado) input.pod-barra::-moz-range-thumb{opacity:0}
+#pod-list .pod-tempo,#adm-pod-lista .pod-tempo{font-size:.7rem;color:var(--t3);font-variant-numeric:tabular-nums;white-space:nowrap}
+#pod-list .pod-vel,#adm-pod-lista .pod-vel{border:1px solid var(--bd2);background:transparent;color:var(--t2);border-radius:8px;padding:.12rem .38rem;font:700 .66rem var(--font);cursor:pointer;font-variant-numeric:tabular-nums;flex:0 0 auto}
+#pod-list .pod-spotify,#adm-pod-lista .pod-spotify{margin-top:auto}
+#pod-list .pod-pe,#adm-pod-lista .pod-pe{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:.5rem}
+#pod-list .pod-pe>*,#adm-pod-lista .pod-pe>*{grid-row:1}
+#pod-list .pod-pe>.pod-refs,#adm-pod-lista .pod-pe>.pod-refs{grid-column:1;margin:0;padding-top:.2rem}
+#pod-list .pod-pe>.pod-refs[open],#adm-pod-lista .pod-pe>.pod-refs[open]{grid-column:1 / -1}
+#pod-list .pod-pe>.pod-ouv,#adm-pod-lista .pod-pe>.pod-ouv{grid-column:2;position:relative;z-index:1}
+#pod-list .pod-refs>summary,#adm-pod-lista .pod-refs>summary{color:var(--t2);font-size:.76rem}
+#pod-list .pod-refs ol,#adm-pod-lista .pod-refs ol{text-align:left}
+#pod-list .pod-ouv,#adm-pod-lista .pod-ouv{border:1px solid var(--bd2);background:var(--surface);color:var(--t2);border-radius:999px;padding:.28rem .65rem;font:600 .72rem var(--font);white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:.3rem}
+#pod-list .pod-ouv.feito,#adm-pod-lista .pod-ouv.feito{border-color:rgba(52,211,153,.5);color:var(--grn);background:rgba(52,211,153,.1)}
 @media(max-width:700px){
   .pod-filtros{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
   .pod-filtros .pod-sel,.pod-filtros .pod-sel:last-child{flex:none}
-  :is(#pod-list,#adm-pod-lista) .pod-card{padding:.9rem .95rem .8rem}
+  #pod-list .pod-card,#adm-pod-lista .pod-card{padding:.9rem .95rem .8rem}
 }
-@media(prefers-reduced-motion:reduce){:is(#pod-list,#adm-pod-lista) .pod-card{transition:none}}
+@media(prefers-reduced-motion:reduce){#pod-list .pod-card,#adm-pod-lista .pod-card{transition:none}}
 /* Painel do professor (30/11/2026; professor: "Deixe esse layout do podcast também igual no painel do professor"):
    os mesmos cards; no lugar de "Marcar como ouvido", a subespecialidade e Excluir, numa linha como no Mural. */
 .pod-filtros .pod-busca{flex:1 1 16rem;max-width:24rem;display:flex}

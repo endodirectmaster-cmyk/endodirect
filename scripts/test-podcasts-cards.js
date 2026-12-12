@@ -140,7 +140,11 @@ run("podFilter='';podOrdem='antigos'");
 ok(/var lista=podOrdenada\(podcasts\.filter/.test(corpo('podcastAbrirEpisodio')), '🧨 a página do episódio é contada na mesma ordem da tela');
 
 // 5) estático: grade, filtros e por página
-ok(/:is\(#pod-list,#adm-pod-lista\) \.pod-grade\{display:grid;grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/.test(html) && /@media\(max-width:1180px\)\{:is\(#pod-list,#adm-pod-lista\) \.pod-grade\{grid-template-columns:repeat\(2,/.test(html) && /@media\(max-width:700px\)\{:is\(#pod-list,#adm-pod-lista\) \.pod-grade\{grid-template-columns:1fr/.test(html), 'grade 3/2/1 colunas (aluno e professor)');
+ok(/#pod-list \.pod-grade,#adm-pod-lista \.pod-grade\{display:grid;grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/.test(html) && /@media\(max-width:1180px\)\{#pod-list \.pod-grade,#adm-pod-lista \.pod-grade\{grid-template-columns:repeat\(2,/.test(html) && /@media\(max-width:700px\)\{#pod-list \.pod-grade,#adm-pod-lista \.pod-grade\{grid-template-columns:1fr/.test(html), 'grade 3/2/1 colunas (aluno e professor)');
+// 🧨 12/12/2026: o Chrome de um computador do professor ignorava as regras escritas com :is(#pod-list,#adm-pod-lista),
+// e a página do ALUNO saía sem grade, sem card e com a barra nativa (o Edge mostrava o painel do professor certo).
+// As regras dos podcasts e das sugestões do chat ficam em lista comum de seletores, que qualquer navegador lê.
+ok(!/:is\(#pod-list/.test(html) && !/:is\(#panel-chat/.test(html), '🧨 nenhuma regra dos podcasts (nem das sugestões do chat) depende de :is()');
 const rp = corpo('renderPodcasts');
 // 🧨 v546: `_mostra.map(podCardHTML)` passava o índice como `adm` e o 2º/3º card do aluno saíam com "Excluir".
 ok(/_mostra\.map\(function\(p\)\{return podCardHTML\(p\);\}\)/.test(rp) && !/\.map\(podCardHTML\)/.test(html), '🧨 a lista do aluno chama podCardHTML(p) — nunca map(podCardHTML), que passa o índice como "professor"');
@@ -150,7 +154,7 @@ ok(/podSelHTML\('Subespecialidade','podfilter'/.test(rp) && /podSelHTML\('Ordena
 ok(/k==='podordem'\)\{podOrdem=v==='antigos'\?'antigos':'recentes';try\{lsSet\('pod_ordem',podOrdem\);\}catch\(e\)\{\}podPagina=0;renderPodcasts\(\);\}/.test(html), 'trocar a ordem volta à página 1 e fica guardada');
 ok(/<div class="ph"><h1>Podcasts<\/h1><p id="pod-sub"><\/p><\/div>/.test(html) && /o mais recente em /.test(rp), 'cabeçalho com "N episódios · o mais recente em"');
 ok(/\.mv-sel select\{[^}]*font-size:16px/.test(html), 'select de 16px por cima da caixa (o iPhone não dá zoom)');
-ok(/:is\(#pod-list,#adm-pod-lista\) input\.pod-barra::-webkit-slider-thumb/.test(html) && /:is\(#pod-list,#adm-pod-lista\) input\.pod-barra::-moz-range-thumb/.test(html), 'barra do player desenhada no Chrome/Safari e no Firefox');
+ok(/#pod-list input\.pod-barra::-webkit-slider-thumb,#adm-pod-lista input\.pod-barra::-webkit-slider-thumb\{/.test(html) && /#pod-list input\.pod-barra::-moz-range-thumb,#adm-pod-lista input\.pod-barra::-moz-range-thumb\{/.test(html), 'barra do player desenhada no Chrome/Safari e no Firefox');
 ok(/ms\.metadata=new MediaMetadata\(\{title:String\(\(p&&p\.title\)\|\|'Podcast'\)/.test(corpo('podPlayerLigar')), 'tela bloqueada (app do iPhone): título do episódio');
 
 if (falhas.length) { console.log('✗ podcasts em cards:\n  - ' + falhas.join('\n  - ')); process.exit(1); }

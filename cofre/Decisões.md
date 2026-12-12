@@ -8,6 +8,16 @@ atualizado: 2026-12-12
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🎧 PODCASTS DO ALUNO SEM `:is()` (2026-12-12, v614).** Print do professor: *"A página do podcast no painel do
+  aluno ficou esquisita, não ficou semelhante à do painel do professor"*. O aluno, no Chrome, via os episódios em
+  lista, sem card e com a barra de áudio nativa; o painel do professor, no Edge, estava certo. No Chromium atual a
+  página do aluno sai certa. Simulei um navegador que não lê `:is()` e o resultado ficou igual ao print. 🧨 As 47
+  regras dos cards (desde a v546) eram escritas `:is(#pod-list,#adm-pod-lista) ...`; o navegador que não entende
+  `:is()` descarta a regra inteira. Agora são listas comuns (`#pod-list .x,#adm-pod-lista .x`), com a mesma
+  especificidade, porque os dois são ID. O mesmo vale para a regra das sugestões do chat (`#panel-chat.chat-sugg`).
+  Os três `:is()` do Mural ficaram: são de alinhamento do texto e não desmontam a tela. O teste
+  `scripts/test-podcasts-cards.js` recusa `:is(#pod-list` e `:is(#panel-chat`.
+  **Regra:** em CSS de tela do aluno, nada de `:is()`/`:where()` agrupando IDs; escreva a lista de seletores.
 - **🗂️ ABAS DA ÁREA EM BARRA (2026-12-12, v611).** O professor, com print da área de Lípides: *"tenho receio de
   quando o aluno clicar nas áreas, ele não entender que existem diretrizes, capítulos ou artigos"*. Mandei prévia de
   três opções (A pílulas maiores, B barra de abas, C três cartões); ele pediu a C sem a legenda, depois B e C lado a
