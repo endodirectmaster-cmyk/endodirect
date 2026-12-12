@@ -40,9 +40,10 @@ const PADROES = [
   // ── 2. título retórico ──────────────────────────────────────────────────────
   ['título "o que X e o que não X"', /o que .{0,40}?\be o que não\b/giu],
   ['título "o que a evidência mostra"', /o que a (evidência|literatura|ciência) (mostra|diz|ensina)/giu],
-  // ⚠️🐛 "## O que isto muda na prática" é o CABEÇALHO FIXO de toda discussão do Mural
+  // ⚠️🐛 "## O que isto muda na prática" FOI o cabeçalho fixo de toda discussão do Mural
   // (gabarito de lib/discussao.js): 415 das 416 ocorrências na varredura de 04/12 eram
-  // ele. O padrão passa a ignorar exatamente esse heading e a acusar o resto.
+  // ele. Em 12/12/2026 o professor trocou por "## Aplicação clínica" (molde e as 425
+  // discussões gravadas). A exceção do heading fica, inofensiva, para texto antigo citado.
   ['título "o que isto muda"', /(?<!## )o que (isto|isso) (muda|significa|quer dizer)(?! na prática)/giu],
   ['título com "afinal"', /\bafinal\b[^.]{0,40}\?/giu],
   ['"a leitura correta/certa"', /a leitura (correta|certa)\b/giu],

@@ -203,7 +203,11 @@ function vetadaEm(o) {
 // revisão de ciência básica sem aplicação clínica (mecanismo molecular, biomarcador ainda sem uso clínico)."
 // As três novas categorias entram na mesma regra que já ocultava carta, editorial e errata.
 // REVISÃO DE 09/12/2026: a coorte volta a entrar (professor: "coorte pode liberar"). Ver FORA_DO_CRITERIO.
-const CATEGORIAS_OCULTAS = ['carta', 'resposta a carta', 'editorial', 'comentário', 'perspectiva', 'errata', 'relato de caso', 'série de casos', 'estudo genético', 'pré-clínico', 'observacional', 'fase 1', 'ciência básica'];
+// OUTRA ÁREA (professor, 12/12/2026: "Categoria 'outra área': não inserir"). O artigo fora da endocrinologia (câncer
+// colorretal no Cell Metabolism, imunologia tumoral, cardiologia sem foco metabólico) saía rotulado de "ciência
+// básica" por falta de nome melhor. Não tem padrão automático: quem escreve decide e responde
+// {"ocultar":"outra área"}. O que a decide é o foco do artigo, não a revista.
+const CATEGORIAS_OCULTAS = ['carta', 'resposta a carta', 'editorial', 'comentário', 'perspectiva', 'errata', 'relato de caso', 'série de casos', 'estudo genético', 'pré-clínico', 'observacional', 'fase 1', 'ciência básica', 'outra área'];
 const PUBTYPE_OCULTO = [
   ['carta', /^(?:letter|correspondence)$/],
   ['resposta a carta', /^(?:reply|response|author'?s? reply)$/],
@@ -257,6 +261,27 @@ const INCLUI_SEMPRE = /\bmeta-?anal|\bmetanalis|systematic review|revisao sistem
 const FORA_SO_TITULO = [
   ['pré-clínico', /\bcells\s*\.?\s*$/i]
 ];
+// CIÊNCIA BÁSICA AUTOMÁTICA (professor, 12/12/2026: "automatize" e "Ciência básica no filtro: não inserir"). Até
+// aqui a categoria existia em CATEGORIAS_OCULTAS sem padrão nenhum: o locus DLK1-DIO3 em adenoma hipofisário, a
+// reprogramação metabólica na osteoporose e os macrófagos reprogramados pelo β-hidroxibutirato saíam por julgamento
+// de quem escrevia. Lê SÓ O TÍTULO: o "tipo de estudo" que nós mesmos escrevemos diz "coorte com análise
+// proteômica" num estudo clínico. E o título que promete aplicação clínica (RESGATE_CLINICO) fica. Medido contra os
+// artigos já visíveis do Mural antes de entrar. ⚠️ FORA DE PROPÓSITO: "metabolômica" (modelo de predição clínica
+// usa), "crosstalk" (revisão "from biological principles to clinical implications" usa), "microbiota" (há ensaio
+// clínico de microbiota) e "biomarcador" (o biomarcador com uso clínico entra).
+// ⚠️ É CONFERIDA POR ÚLTIMO, depois de pré-clínico, fase 1 e observacional: ela é a categoria de sobra. O estudo de
+// macrófagos "…in mice" é pré-clínico antes de ser ciência básica.
+const CIENCIA_BASICA_TITULO = [
+  ['ciência básica', /\bsignal(?:l)?ing\s+pathways?\b|\bmolecular\s+mechanisms?\b|\bexpression\s+patterns?\b|\bmetabolic\s+reprogramming\b|\breprogram(?:s|med)?\s+(?:macrophages?|cells?|t\s+cells?)\b/i],
+  ['ciência básica', /\bsingle[-\s]cell\b|\bsc\s?RNA[-\s]?seq\b|\bRNA[-\s]?seq(?:uencing)?\b|\btranscriptom(?:e|es|ic|ics)\b|\bproteom(?:e|es|ic|ics)\b|\bepigenetic\b|\bDNA\s+methylation\b/i],
+  ['ciência básica', /\bmicro-?RNAs?\b|\bmiRNAs?\b|\blnc-?RNAs?\b|\bcirc-?RNAs?\b|\bexosom(?:e|es|al)\b|\bferroptosis\b|\bpyroptosis\b|\bmitophagy\b/i],
+  ['ciência básica', /vias? de sinalizacao|mecanismos? moleculares?|padrao de expressao|reprogramacao metabolica|celula unica|transcriptomic|proteomic|epigenetic|metilacao do DNA|ferroptose|piroptose|mitofagia/i]
+];
+// Título de ciência básica que promete aplicação clínica fica no Mural (12/12/2026): "The incretin-bone axis:
+// molecular mechanisms and clinical implications", "Omentin-1 … from molecular mechanisms to clinical translation",
+// "Plasma proteomic signatures for early risk stratification", "… clinical follow-up data and epigenetic insights".
+// ⚠️ "therapeutic perspectives/targets" NÃO resgata: é a fórmula da revisão de bancada.
+const RESGATE_CLINICO = /\bclinical\s+(?:implications?|translation|practice|management|follow-?up|applications?|utility|outcomes?)\b|\brisk\s+stratification\b|implicacoes clinicas|aplicacao clinica|\bmanejo\b/i;
 // Fase tardia escrita junto com a fase 1 ("fase I/III", "phase 1/3"): o estudo é de fase 3 também e ENTRA.
 // 11/12/2026: a análise post hoc do ROSALIA (equivalência, fase I/III) saía como fase 1 assim que a inclusão
 // passou a olhar só o título.
@@ -290,11 +315,16 @@ function foraDoCriterio(d) {
   // A inclusão olha só o título (ver INCLUI_SEMPRE); a exclusão continua olhando título e "tipo de estudo".
   if (INCLUI_SEMPRE.test(tit) || INCLUI_SEMPRE.test(semAcento(tit))) return '';
   const semAc = semAcento(alvo);
-  for (const [cat, re] of FORA_SO_TITULO) if (re.test(tit.trim())) return cat;
+  const titSem = semAcento(tit).trim();
+  for (const [cat, re] of FORA_SO_TITULO) if (re.test(tit.trim()) || re.test(titSem)) return cat;
   for (const [cat, re] of FORA_DO_CRITERIO) {
     if (!re.test(alvo) && !re.test(semAc)) continue;
     if (cat === 'fase 1' && (FASE_TARDIA.test(alvo) || FASE_TARDIA.test(semAc))) continue;
     return cat;
+  }
+  // Ciência básica por último (categoria de sobra), só no título, e o título com aplicação clínica fica.
+  if (!RESGATE_CLINICO.test(titSem)) {
+    for (const [cat, re] of CIENCIA_BASICA_TITULO) if (re.test(tit) || re.test(titSem)) return cat;
   }
   return '';
 }
