@@ -8,9 +8,11 @@
 -- remove um antigo, quando o upsert de endodirect_aparelho_entrar limpa o motivo. Por isso "4 aparelhos",
 -- "2 trocas" e "2 aparelhos barrados" em 30 dias são exatamente o uso permitido.
 --
--- Agora entra na lista só:
---   * quem tem 2 ou mais tentativas por aparelho FORA do limite: o aparelho foi barrado e nunca entrou
---     (revogado_motivo segue 'bloqueado'); ou
+-- Agora entra na lista só (professor, mesmo dia: "se ele pede múltiplas trocas, mais de 3, em um mês, já
+-- entraria como nosso critério de conta suspeita ou prints de tela e tudo mais, como já existe"):
+--   * quem faz MAIS DE 3 PEDIDOS DE APARELHO NOVO no mês. Pedido = troca feita (no máximo 2) + tentativa por
+--     aparelho FORA do limite (barrado e nunca entrou: revogado_motivo segue 'bloqueado'). As 2 trocas
+--     permitidas mais 1 tentativa extra não entram; a partir do 4º pedido, entra; ou
 --   * quem tem 3 ou mais prints ou gravações de tela (critério de 25/11/2026, sem mudança).
 -- As tentativas contam desde o corte = o mais recente entre 30 dias atrás e a última ação do professor
 -- ("Liberar trocas" ou "Desconectar aparelhos" gravam zerado_em em '#meta'): depois que ele age, a conta
@@ -23,8 +25,9 @@ begin
   return coalesce((
     select json_agg(row_to_json(r) order by r.pontos desc, r.ultimo desc nulls last)
     from (
-      select x.*,
-        ( 4 * x.barrados_fora_30d + 3 * x.tentativas_fora_30d + 2 * (x.prints_30d + x.gravacoes_30d) ) as pontos
+      select x.*, coalesce(x.trocas_30d, 0) + x.tentativas_fora_30d as pedidos_30d,
+        ( 4 * x.barrados_fora_30d + 3 * x.tentativas_fora_30d + coalesce(x.trocas_30d, 0)
+          + 2 * (x.prints_30d + x.gravacoes_30d) ) as pontos
       from (
         select u.id as user_id, u.email,
           coalesce(u.raw_user_meta_data->>'nome', u.raw_user_meta_data->>'name', split_part(u.email, '@', 1)) as nome,
@@ -49,7 +52,7 @@ begin
         where left(d.device_id, 1) <> '#' and not public.endodirect_email_de_teste(u.email)
         group by u.id, u.email, u.raw_user_meta_data, c.corte
       ) x
-      where x.tentativas_fora_30d >= 2 or (x.prints_30d + x.gravacoes_30d) >= 3
+      where coalesce(x.trocas_30d, 0) + x.tentativas_fora_30d > 3 or (x.prints_30d + x.gravacoes_30d) >= 3
     ) r), '[]'::json);
 end; $$;
 revoke all on function public.endodirect_aparelhos_admin() from public, anon;
