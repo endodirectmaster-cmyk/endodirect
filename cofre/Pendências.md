@@ -1,11 +1,15 @@
 ---
 tags: [cofre, pendencias]
-atualizado: 2026-12-05
+atualizado: 2026-12-12
 ---
 
 # Pendências
 
-## ❓ "O que isto muda na prática": título de IA DENTRO do molde do servidor (05/12/2026 — ESPERA O PROFESSOR)
+## ✅ "O que isto muda na prática": TROCADO POR "Aplicação clínica" (12/12/2026)
+
+O professor escolheu ("Aplicação clínica": *"melhor"*). Molde e as 425 discussões trocados; ver Decisões.md de 12/12.
+
+### Histórico (05/12/2026)
 
 O pente de 04/12 proíbe o título retórico da família "o que X e o que não X / o que isto muda". Esse título está
 **em todas as 420 discussões do Mural** (`select count(*) filter (where markdown like '%## O que isto muda na

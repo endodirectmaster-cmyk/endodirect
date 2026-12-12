@@ -104,4 +104,42 @@ assert.strictEqual(fora('Rising levothyroxine use and potential overuse: a Belgi
 assert.strictEqual(fora('Carotid intima-media thickness in children with type 1 diabetes: a case-control study', 'Caso-controle'), 'observacional');
 assert.strictEqual(fora('Insulin resistance indices for MASLD: a cross-sectional study', 'Estudo transversal'), 'observacional');
 
-console.log('ok: lacunas do critério do Mural (rótulo do radar, animal de produção, in vitro, QTL, fase I/III)');
+// ------------------------------------------------- 6. ciência básica automática (12/12/2026)
+// Professor: "automatize" e "Ciência básica no filtro: não inserir". Lê SÓ o título.
+for (const t of [
+  'Subtype-associated alterations at the DLK1-DIO3 locus reveal a distinct expression pattern in GH-producing PitNETs.',
+  'Metabolic reprogramming in osteoporosis: cell-specific control of bone remodeling and osteoimmune crosstalk.',
+  'Radiotherapy-induced tumor beta-hydroxybutyrate reprograms macrophages for antitumor immunity',
+  'Transcriptomics of thyroid cancer.',
+  'Decoding Adrenal Cellular Heterogeneity in Primary Aldosteronism by Single-Cell Analysis.',
+  'Ferroptosis in osteoporosis: core mechanisms, cell-specific effects in bone remodelling, and therapeutic perspectives',
+  'Plasma small extracellular vesicles miRNAs in type 2 diabetes',
+  'Vias de sinalização da insulina no tecido adiposo',
+]) assert.strictEqual(fora(t, 'Revisão narrativa'), 'ciência básica', 'devia sair como ciência básica: ' + t);
+
+// O título que promete aplicação clínica fica.
+for (const t of [
+  'The incretin-bone axis: molecular mechanisms and clinical implications.',
+  'Omentin-1 and cardiovascular disease: a comprehensive review from molecular mechanisms to clinical translation',
+  'Plasma Proteomic Signatures for Early Risk Stratification Across Cardiovascular-Kidney-Metabolic Stages 0-2.',
+  'Permanent congenital hypothyroidism with GBP1 p.Leu187Pro: clinical follow-up data and epigenetic insights.',
+]) assert.strictEqual(fora(t, 'Revisão narrativa'), '', 'título com aplicação clínica devia ficar: ' + t);
+
+// Só o título conta: o "tipo de estudo" que nós escrevemos ("coorte com análise proteômica") não tira estudo clínico.
+assert.strictEqual(fora('Sex-specific biological aging clocks across organs', 'Estudo original com componentes genéticos e proteômicos'), '',
+  'ômica no "tipo de estudo" não basta para ciência básica');
+// Metanálise e ensaio randomizado continuam vencendo pelo título.
+assert.strictEqual(fora('MicroRNA biomarkers for diabetic kidney disease: a systematic review and meta-analysis', 'Metanálise'), '');
+// Termos clínicos de propósito fora do padrão.
+assert.strictEqual(fora('Serum metabolomics and a predictive model for pancreatic cancer in new-onset diabetes', 'Estudo de coorte'), '');
+assert.strictEqual(fora('Gut microbiota modulation with metformin: a randomized trial', 'Ensaio clinico randomizado'), '');
+assert.strictEqual(fora('Hormonal crosstalk in the adrenal gland: from biological principles to clinical implications.', 'Revisão narrativa'), '');
+
+// ------------------------------------------------- 7. outra área (12/12/2026)
+// Professor: "Categoria 'outra área': não inserir". Sem padrão automático: quem escreve responde "ocultar":"outra área".
+assert.ok(P.CATEGORIAS_OCULTAS.indexOf('outra área') >= 0, '"outra área" tem de ser categoria de ocultar');
+assert.strictEqual(P.categoriaOcultar('outra área'), 'outra área');
+assert.strictEqual(P.categoriaOcultar('Outra Area'), 'outra área', 'a categoria vale sem acento e em maiúscula');
+assert.strictEqual(P.categoriaOcultar('ciência básica'), 'ciência básica');
+
+console.log('ok: lacunas do critério do Mural (rótulo do radar, animal de produção, in vitro, QTL, fase I/III, ciência básica, outra área)');

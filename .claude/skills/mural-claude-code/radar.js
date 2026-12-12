@@ -218,7 +218,12 @@ async function escreverLote(dir, itens, k, total, regra) {
     'é dos que mais interessam. Prioridade do professor, de cima para baixo: artigo de revisão e revisão sistemática,',
     'metanálise, ensaio clínico randomizado (fase 3 à frente; fase 2 entra quando é droga nova), depois o resto.',
     '"Ensaio Clínico" DEIXOU DE SER UM TIPO (02/12): um ensaio é "Estudo Original" — o estudo da CagriSema é um',
-    '"original article" que é fase 3. Diga a fase e o desenho no "tipo"/"studyType", que a hierarquia do Mural lê de lá.', ''];
+    '"original article" que é fase 3. Diga a fase e o desenho no "tipo"/"studyType", que a hierarquia do Mural lê de lá.',
+    'Critério de inclusão (07/12/2026, revisto em 12/12): também NÃO vão ao Mural o estudo PRÉ-CLÍNICO (células, animais),',
+    'a CIÊNCIA BÁSICA sem aplicação clínica (mecanismo molecular, via de sinalização, ômica, biomarcador ainda sem uso',
+    'clínico) e o artigo de OUTRA ÁREA, fora da endocrinologia (oncologia não endócrina, imunologia tumoral, cardiologia sem',
+    'foco metabólico): responda só {"id":"<id>","ocultar":"pré-clínico|ciência básica|outra área"}. O filtro já tira',
+    'pelo título boa parte disso; o que escapar, quem escreve decide.', ''];
   if (grupos['comunicado de sociedade']) partes.push('**Comunicados de sociedade.** ' + CRITERIO_COMUNICADO, '');
   Object.keys(grupos).forEach((g) => {
     const G = grupos[g];

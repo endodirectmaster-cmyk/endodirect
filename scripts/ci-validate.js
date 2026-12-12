@@ -2952,6 +2952,17 @@ try {
   fail('regressão do critério de inclusão do Mural (.claude/skills/mural-claude-code/ponte.js foraDoCriterio):\n' + out);
 }
 
+// Cabeçalho da discussão do Mural (professor, 12/12/2026: "Aplicação clínica" — "melhor"): o molde deixou de pedir
+// "## O que isto muda na prática", da família de título retórico que o pente de jargão proíbe. As 425 discussões
+// gravadas foram trocadas no banco (etapa disc_titulo); este teste trava o molde das próximas.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-discussao-titulo.js')], { stdio: 'pipe' });
+  ok('discussão do Mural: molde com "## Aplicação clínica" e sem "O que isto muda na prática"');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('o molde da discussão do Mural voltou ao cabeçalho antigo (lib/discussao.js montarPrompt):\n' + out);
+}
+
 // REVISÃO NO FORMATO NOVO (01/12/2026; professor: "vamos melhorar também o layout aqui das revisões, deixá-lo mais
 // moderno, e mais funcional e bonito"): sessão de hoje com anel, números como atalhos, previsão de 7 dias pelas datas
 // de vencimento, lista com busca e filtros, reset no menu ⋯ com confirmação. A agenda (srUpdate, fila, 20 novos/dia)

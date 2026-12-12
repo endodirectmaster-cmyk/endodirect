@@ -1,6 +1,6 @@
 ---
 tags: [cofre, decisoes]
-atualizado: 2026-12-11
+atualizado: 2026-12-12
 ---
 
 # Decisões
@@ -8,6 +8,32 @@ atualizado: 2026-12-11
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🧹 MURAL: CIÊNCIA BÁSICA E "OUTRA ÁREA" FORA, E O CABEÇALHO "APLICAÇÃO CLÍNICA" (2026-12-12).** O professor
+  respondeu às pendências de 11/12: ciência básica *"automatize"* e *"não inserir"*; categoria "outra área" *"não
+  inserir"*; "Aplicação clínica" *"melhor"*; passos 3 e 4 da retenção *"não precisa"*; e o estudo dos índices de
+  resistência à insulina para MASLD, recuperado.
+  - 📖 **Como li o "não inserir":** os artigos daquelas categorias não entram no Mural, e o filtro passa a tirá-los
+    sozinho. Não li como "não mexer no filtro", porque ele tinha acabado de dizer "automatize" para o mesmo item.
+  - **Ciência básica automática, só no título** (`CIENCIA_BASICA_TITULO`, ponte.js): via de sinalização, mecanismo
+    molecular, padrão de expressão, reprogramação metabólica, célula única, RNA-seq, transcriptômica, proteômica,
+    epigenética, metilação do DNA, microRNA, exossomo, ferroptose, piroptose, mitofagia. **Conferida por último**,
+    depois de pré-clínico, fase 1 e observacional (é a categoria de sobra). **Título que promete aplicação clínica
+    fica** (`RESGATE_CLINICO`: "clinical implications", "clinical translation", "risk stratification"…).
+    🧨 **A primeira versão lia também o "tipo de estudo"** e pegava 26 artigos já visíveis, entre eles coortes
+    clínicas que nós mesmos descrevemos como "com análise proteômica". Restrita ao título e com o resgate, pega 20,
+    todos de bancada. **Os 20 continuam visíveis:** a regra vale para o artigo novo; tirar o que já está no Mural
+    é outra decisão, que não foi pedida.
+  - **"Outra área"** virou categoria de ocultar, **sem padrão automático** (não há regex segura para "fora da
+    endocrinologia"): quem escreve responde `{"ocultar":"outra área"}`. As instruções do radar e do Mural dizem isso.
+  - **"## O que isto muda na prática" → "## Aplicação clínica"**: no molde (`lib/discussao.js`) e nas **425**
+    discussões gravadas, todas com exatamente uma ocorrência; backup de cada linha (`etapa = 'disc_titulo'`) e
+    conferência por md5 de 425 de 425. O `palavras` do `meta` não mudou: é a contagem do texto-fonte, não da discussão.
+  - **Estudo de MASLD recuperado** (pubmed:43168707): saiu do `radar_hidden` com backup (`etapa = 'radar_desoculto'`)
+    e ganhou resumo. Entrou como "Estudo de acurácia diagnóstica", que é o desenho certo e não cai na regra do
+    transversal; o desenho transversal está escrito na cautela.
+  - ⚠️ **Sobrou, para o pente fino:** o rótulo "O que muda na prática —" da faixa 💡 em `index.html` (fichas) é da
+    mesma família de expressão proibida em `lib/mural-artigo.js` desde 07/12.
+  - Testes: `scripts/test-criterio-mural-lacunas.js` (seções 6 e 7) e `scripts/test-discussao-titulo.js`.
 - **🕳️ CRITÉRIO DO MURAL: TRÊS BURACOS DE CÓDIGO (2026-12-11).** Na rodada da noite, 17 dos 39 artigos tinham de
   ficar fora do Mural e a regra automática apontava **3**. O resto saía por julgamento de quem escrevia o resumo —
   o filtro estava quase decorativo. Três lacunas eram de código:

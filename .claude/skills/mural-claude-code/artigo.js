@@ -168,6 +168,8 @@ async function texto(fila, pasta, opts) {
       'Regra do professor (30/11/2026): carta, resposta a carta, editorial, comentário, Perspective e errata nunca viram',
       'página nem card. Se o texto mostrar que o artigo é um desses, grave no .resposta.json só {"ocultar":"carta|resposta a',
       'carta|editorial|comentário|perspectiva|errata"} (vai para o radar_hidden pelo ocultar.sql da pasta).',
+      'Critério de inclusão (07/12/2026, revisto em 12/12): o estudo pré-clínico, a ciência básica sem aplicação clínica e o',
+      'artigo de outra área (fora da endocrinologia) também não viram página: {"ocultar":"pré-clínico|ciência básica|outra área"}.',
       'Depois: node .claude/skills/mural-claude-code/artigo.js validar ' + dir + ' e rode o gravar.sql dessa pasta (ou, um a',
       'um, o <arquivo>.gravar.sql de cada artigo; e o ocultar.sql, se houver, fora das janelas do radar).', '',
       '## Sistema', M.SISTEMA, '', '## Pedido (vale para todos os artigos deste lote)', l.regras, ''];
