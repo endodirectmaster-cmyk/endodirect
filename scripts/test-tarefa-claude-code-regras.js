@@ -191,7 +191,7 @@ const news = require(path.join(RAIZ, 'lib', 'news.js'));
     const cands = [c1, c2].map((c) => Object.assign({ id: news.newsKey(c) }, c));
     grava(path.join(d, 'candidatas.json'), cands);
     grava(path.join(d, 'respostas.json'), { itens: [{ id: cands[0].id, categoria: 'fora' },
-      { id: cands[1].id, categoria: 'aprovacao', droga: 'selpercatinibe', data_evento: '2024-06-12', resumo: 'Aprovação antiga republicada.', orgao: 'FDA' }] });
+      { id: cands[1].id, categoria: 'aprovacao', titulo: 'FDA aprova o selpercatinibe', droga: 'selpercatinibe', data_evento: '2024-06-12', resumo: 'Aprovação antiga republicada.', orgao: 'FDA' }] });
     const r = await noticias.validar(d);
     const sql = fs.readFileSync(path.join(d, 'gravar.sql'), 'utf8');
     ok('1b: só "fora" (e a velha da trava de data) → gravar.sql que só registra as decisões', r.inserir.length === 0 && r.fora_registradas === 2 && /etapa = 'news_fora'/.test(sql), JSON.stringify(r));
@@ -208,7 +208,7 @@ const news = require(path.join(RAIZ, 'lib', 'news.js'));
     const c3c = Object.assign({ id: news.newsKey(c3) }, c3);
     grava(path.join(d, 'candidatas.json'), cands.concat([c3c]));
     grava(path.join(d, 'respostas.json'), { itens: [{ id: cands[0].id, categoria: 'fora' },
-      { id: c3c.id, categoria: 'aprovacao', droga: 'orforglipron', data_evento: new Date(agora - 86400000).toISOString().slice(0, 10), resumo: 'A FDA aprovou o orforglipron.', orgao: 'FDA' }] });
+      { id: c3c.id, categoria: 'aprovacao', titulo: 'FDA aprova o orforglipron', droga: 'orforglipron', data_evento: new Date(agora - 86400000).toISOString().slice(0, 10), resumo: 'A FDA aprovou o orforglipron.', orgao: 'FDA' }] });
     const r2 = await noticias.validar(d);
     const sql2 = fs.readFileSync(path.join(d, 'gravar.sql'), 'utf8');
     ok('1b: notícia + "fora" no mesmo SQL (jsonb_insert e registro; conferência com as duas)', r2.inserir.length === 1 && r2.fora_registradas === 1

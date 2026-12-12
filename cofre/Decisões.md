@@ -8,6 +8,21 @@ atualizado: 2026-12-12
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🃏 CARD RECOLHIDO ESPREMIDO E NOTÍCIA EM PORTUGUÊS (2026-12-12, v610).** Dois pedidos do professor, com prints.
+  - **Card:** *"Esse card, quando está recolhido, está fora de configuração [...] Ele aberto fica normal"* (DCRM 3.0).
+    🧨 A regra do recolhido da v556, `.mv-card.mv-fechado .mv2-res{flex:1 1 0}`, feita para o card do formato
+    anterior (corpo de altura fixa), tem a mesma especificidade do `.mv3-vis>*{flex:0 0 auto}` da v591 e vem DEPOIS:
+    vencia. No card novo o bloco visual não tem altura própria, então base 0 + `min-height:0` deixava o quadro
+    Resultado com 23 px, só o rótulo, e o esquema cortado. Atinge todo card que cai no quadro Resultado genérico
+    (sem tabela, forest, escada, números grandes nem pontos): diretrizes e parte das revisões. Conserto: a regra
+    antiga passa a valer só com `:not(.mv3-card)`. Reproduzido e conferido no Chromium em 390, 1024 e 1440 px.
+  - **Notícia:** *"todas essas notícias, como da FDA, deixa todas elas em português [...] a notícia toda e até o
+    título"*. O resumo já era em português; o título vinha do feed. Agora a checagem de notícias pede `titulo` em
+    português (recusa sem ele) e grava em `titulo_pt`; o `titulo` guarda o original, que a checagem usa para não
+    repetir a notícia. Na notícia, o original não aparece mais embaixo do título. Os 10 títulos em inglês que já
+    estavam no Mural (8 do radar e 2 dos avisos) ganharam `titulo_pt` (backup `news_titulo_pt`, resto conferido),
+    e o texto do Onswik passou de "insulin efsitora" para "insulina efsitora".
+  - Teste `scripts/test-mural-recolhido-e-noticia-pt.js`; fixtures de notícia dos testes da tarefa ganharam título.
 - **🧬 ESTUDO GENÉTICO COM USO DIAGNÓSTICO FICA NO MURAL (2026-12-12).** Na rotina da madrugada, ocultei pela regra de
   02/12 ("estudo genético sai") o estudo funcional de variantes do HNF1B no diabetes monogênico (Diabetes Care), que
   o redator tinha mantido. O professor: *"Devolva esse estudo"*. Voltou (backup `radar_desoculto`, resto do payload

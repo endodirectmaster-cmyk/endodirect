@@ -143,10 +143,10 @@ const semDelete = (sql) => !/\bdelete\b/i.test(sql);
     const cands = [c1, c2, c3, c4, c5].map((c) => Object.assign({ id: news.newsKey(c) }, c));
     grava(path.join(d, 'candidatas.json'), cands);
     grava(path.join(d, 'respostas.json'), { itens: [
-      { id: cands[0].id, categoria: 'aprovacao', droga: 'orforglipron', data_evento: new Date(agora - 86400000).toISOString().slice(0, 10), resumo: 'A FDA aprovou o orforglipron (orforglipron) para obesidade.', orgao: 'FDA' },
-      { id: cands[1].id, categoria: 'aprovacao', droga: 'selpercatinibe', data_evento: '2024-06-12', resumo: 'Aprovação antiga republicada.', orgao: 'FDA' },
-      { id: cands[2].id, categoria: 'lancamento', droga: 'semaglutida oral', data_evento: '', resumo: 'A Novo Nordisk iniciou a venda da semaglutide oral no Brasil.', orgao: 'Novo Nordisk' },
-      { id: cands[3].id, categoria: 'lancamento', droga: '', data_evento: '', resumo: 'Portal.', orgao: 'FDA' },
+      { id: cands[0].id, categoria: 'aprovacao', titulo: 'FDA aprova o orforglipron', droga: 'orforglipron', data_evento: new Date(agora - 86400000).toISOString().slice(0, 10), resumo: 'A FDA aprovou o orforglipron (orforglipron) para obesidade.', orgao: 'FDA' },
+      { id: cands[1].id, categoria: 'aprovacao', titulo: 'FDA aprova o selpercatinibe', droga: 'selpercatinibe', data_evento: '2024-06-12', resumo: 'Aprovação antiga republicada.', orgao: 'FDA' },
+      { id: cands[2].id, categoria: 'lancamento', titulo: 'Novo Nordisk lança a semaglutida oral no Brasil', droga: 'semaglutida oral', data_evento: '', resumo: 'A Novo Nordisk iniciou a venda da semaglutide oral no Brasil.', orgao: 'Novo Nordisk' },
+      { id: cands[3].id, categoria: 'lancamento', titulo: 'Portal', droga: '', data_evento: '', resumo: 'Portal.', orgao: 'FDA' },
       { id: cands[4].id, categoria: 'fora' }
     ] });
     const r = await noticias.validar(d);

@@ -65,7 +65,9 @@ async function candidatas(chaves, pasta) {
   P.gravar(path.join(pasta, 'saude.json'), saude);
   const md = ['# Notícias: ' + cands.length + ' candidata(s)', '',
     'Para CADA candidata, decida a categoria e grave tudo em `' + path.join(pasta, 'respostas.json') + '` assim:',
-    '{"itens":[{"id":"<id exato>","categoria":"aprovacao|lancamento|restricao|resultado|fora","droga":"…","data_evento":"AAAA-MM-DD ou vazio","resumo":"…","orgao":"…"}]}.',
+    '{"itens":[{"id":"<id exato>","categoria":"aprovacao|lancamento|restricao|resultado|fora","titulo":"…","droga":"…","data_evento":"AAAA-MM-DD ou vazio","resumo":"…","orgao":"…"}]}.',
+    '- "titulo": o título da notícia em português do Brasil, fiel ao original e sem o nome do site no fim (professor,',
+    '  12/12/2026: "a notícia toda e até o título, deixa tudo em português"). A fonte continua sendo a FDA, a Anvisa ou a empresa.',
     '- "aprovacao" (vira Breaking News): APROVAÇÃO, REGISTRO ou INDICAÇÃO NOVA de medicamento de endocrinologia/metabolismo',
     '  pela FDA ou pela Anvisa, no site da agência ou no comunicado oficial da empresa, com o evento nos últimos 30 dias.',
     '- "restricao" (vira Comunicado, sem destaque nem push): PROIBIÇÃO, SUSPENSÃO, RECOLHIMENTO ou ALERTA DE SEGURANÇA sobre',
@@ -115,8 +117,9 @@ async function validar(pasta) {
     const ai = await P.comIA(() => txt, () => news.classifyNews('claude-code', c));
     if (!ai || !ai.breaking) { registrarFora(c, 'fora: evento antigo (trava de data do classifyNews)'); continue; }
     if (!ai.resumo) { recusas.push([c.id, 'sem "resumo"']); continue; }
+    if (!String(ai.titulo || '').trim()) { recusas.push([c.id, 'sem "titulo" em português']); continue; }
     const item = news.buildBreakingItem(c, ai);
-    const vet = P.vetadaEm({ resumo: ai.resumo, texto: item.texto });
+    const vet = P.vetadaEm({ titulo: item.titulo_pt, resumo: ai.resumo, texto: item.texto });
     if (vet) { recusas.push([c.id, 'palavra vetada em: ' + vet]); continue; }
     if (categoria === 'lancamento' || categoria === 'restricao' || categoria === 'resultado') {
       // Comunicado comum do Mural: sem a flag breaking (não vai para o topo nem para o banner) e sem push.

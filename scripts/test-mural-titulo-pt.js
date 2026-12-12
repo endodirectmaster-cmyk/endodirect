@@ -36,7 +36,7 @@ function trecho(nome) {
 const ctx = vm.createContext({});
 // Cada recorte termina na linha anterior à próxima `function` — que pode ser um
 // comentário; o '\n' entre eles impede que o comentário engula a função seguinte.
-vm.runInContext(['function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}', trecho('muralTitulo'), trecho('muralTituloOriginalHTML')].join('\n'), ctx);
+vm.runInContext(['function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}', 'function muralEhComunicado(a){return !!(a&&(a.breaking||a.tipo==="Comunicado"||a.tipo==="Breaking News"));}', trecho('muralTitulo'), trecho('muralTituloOriginalHTML')].join('\n'), ctx);
 const run = (c) => vm.runInContext(c, ctx);
 ok(run('muralTitulo({titulo:"Title in English",titulo_pt:"Título em português"})') === 'Título em português', 'muralTitulo não prefere titulo_pt');
 ok(run('muralTitulo({titulo:"Title in English"})') === 'Title in English', 'muralTitulo não cai no título original sem tradução');

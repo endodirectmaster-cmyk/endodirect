@@ -4686,7 +4686,10 @@ html[data-theme="dark"] .mv-ficha-nao{color:#fbbf24}
 .mv-card.mv-fechado .mv2-seq li>em{-webkit-line-clamp:1}
 .mv-card.mv-fechado .mv2-et-mais,.mv-card.mv-fechado .mv2-pra,.mv-card.mv-fechado>.mv-pe,.mv-card.mv-fechado .mv-img,.mv-card.mv-fechado .mv2-res>em{display:none}
 .mv-card.mv-fechado:not(.mv-sem-graf) .mv2-nums{display:none}
-.mv-card.mv-fechado .mv2-res{flex:1 1 0}
+/* 🧨 Só no card do formato anterior (12/12/2026). No card de formato novo (.mv3-card) o bloco visual não tem
+   altura própria: com base 0 e min-height 0, o quadro Resultado encolhia até sobrar só o rótulo, e o esquema ficava
+   cortado (DCRM 3.0, print do professor). Lá vale o .mv3-vis>* {flex:0 0 auto}: o quadro fica do tamanho do conteúdo. */
+.mv-card.mv-fechado:not(.mv3-card) .mv2-res{flex:1 1 0}
 .mv-tg{display:flex;align-items:center;justify-content:center;gap:.3rem;width:100%;margin:0;padding:.5rem 0 0;border:0;border-top:1px solid var(--bd);background:none;font:inherit;font-size:.74rem;font-weight:600;color:var(--t3);cursor:pointer}
 .mv-tg:hover{color:var(--blue2)}
 .mv-tg:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
@@ -11477,7 +11480,7 @@ function muralVisivelAoAluno(a){if(typeof muralTipoRetirado==='function'&&muralT
 function muralTitulo(a){var pt=String((a&&a.titulo_pt)||'').trim();return pt||String((a&&a.titulo)||'').trim();}
 // O original em linha discreta abaixo do título traduzido: o artigo é em inglês e é
 // por ele que se acha o texto no link; some quando não há tradução ou é igual.
-function muralTituloOriginalHTML(a){var pt=String((a&&a.titulo_pt)||'').trim(),t=String((a&&a.titulo)||'').trim();if(!pt||!t||pt===t)return '';return '<div class="mural-title-orig" title="Título original">'+esc(t)+'</div>';}
+function muralTituloOriginalHTML(a){var pt=String((a&&a.titulo_pt)||'').trim(),t=String((a&&a.titulo)||'').trim();if(!pt||!t||pt===t||muralEhComunicado(a))return '';return '<div class="mural-title-orig" title="Título original">'+esc(t)+'</div>';}
 function globalStatePayload(){
   // O radar (auto/PubMed) mora em radar_avisos (gravado só pelo cron); o
   // professor grava apenas os avisos manuais em adm_avisos. A leitura
@@ -37373,7 +37376,7 @@ function muralDiscPaginaHTML(a){
     +'<div class="mv-tags"><span class="tag '+(com?'tag-red':'tag-blue')+'">'+esc(tipo)+'</span>'+(sub?'<span class="tag '+meta.tag+'">'+esc(sub)+'</span>':'')
     +'<span class="mv-meta">'+esc(muralFonteDe(a))+(muralDataBR(a.at)?' · '+muralDataBR(a.at):'')+(a.oa?' · acesso aberto':'')+'</span></div>'
     +'<h1>'+esc(muralTitulo(a)||'Artigo')+'</h1>'
-    +((pt&&orig&&pt!==orig)?'<p class="mv-orig">'+esc(orig)+'</p>':'')
+    +((!com&&pt&&orig&&pt!==orig)?'<p class="mv-orig">'+esc(orig)+'</p>':'')
     +'<p class="mv-disc-sub">Leitura aprofundada</p>'
     +'<div class="mural-text mv-disc-corpo" data-disc-full="'+esc(sid)+'">'+(t?muralTextHTML(t):'<span class="spin"></span>Carregando a leitura aprofundada…')+'</div>'
     +'</div>';
@@ -37418,7 +37421,7 @@ function muralDetalheHTML(a,admin){
     +'<div class="mv-tags"><span class="tag '+(com?'tag-red':'tag-blue')+'">'+esc(tipo)+'</span>'+(sub?'<span class="tag '+meta.tag+'">'+esc(sub)+'</span>':'')
     +'<span class="mv-meta">'+esc(muralFonteDe(a))+(muralDataBR(a.at)?' · '+muralDataBR(a.at):'')+(a.oa?' · acesso aberto':'')+'</span></div>'
     +'<h1>'+esc(muralTitulo(a)||'Aviso aos alunos')+'</h1>'
-    +((pt&&orig&&pt!==orig)?'<p class="mv-orig">'+esc(orig)+'</p>':'')
+    +((!com&&pt&&orig&&pt!==orig)?'<p class="mv-orig">'+esc(orig)+'</p>':'')
     +'<div class="mv-ref">'+(/^\d+$/.test(String(a.pmid||''))?'<span>PMID '+esc(a.pmid)+'</span>':'')+(doi?'<span>DOI '+esc(doi)+'</span>':'')
     +(link?'<a href="'+esc(link)+'" target="_blank" rel="noopener">'+(com?'Abrir a fonte ↗':'Abrir o artigo original ↗')+'</a>':'')
     +(temDisc?'<button type="button" class="mv-ref-disc" data-mural-disc-abrir>Leitura aprofundada →</button>':'')+'</div>';
