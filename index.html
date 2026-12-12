@@ -2985,6 +2985,21 @@ html[data-theme="light"] .dir-back{background:#f8f9fc;border-color:var(--bd2);co
 .area-aba.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .area-aba.on i{color:rgba(255,255,255,.78)}
 .area-aba-nota{margin:0 0 1rem;font-size:.76rem;color:var(--t3);text-align:left}
+/* ABAS DA ÁREA EM BARRA (professor, 12/12/2026, opção B da prévia, "sobretudo no telefone"): ele temia que o aluno
+   não percebesse as abas Diretrizes · Capítulos · Artigos nas pílulas pequenas. Barra com ícone, nome e número, traço
+   azul na aba aberta e o rótulo "Nesta área" acima. Vale no painel do aluno e no do professor. As pílulas continuam no
+   alternador Grade/Cobertura do professor. */
+.area-abas-rot{font-size:.7rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--t3);margin:.35rem 0 .5rem}
+.area-abas.area-abas-barra{flex-wrap:nowrap;gap:.2rem;border-bottom:1px solid var(--bd2);margin:0 0 .7rem;overflow-x:auto;scrollbar-width:none}
+.area-abas-barra .area-aba{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;margin-bottom:-1px;padding:.7rem 1.1rem .65rem;font-size:1.05rem;line-height:1.2;color:var(--t2);gap:.5rem}
+.area-abas-barra .area-aba:hover{color:var(--tx);border-bottom-color:var(--bd2)}
+.area-abas-barra .area-aba:focus-visible{outline:2px solid var(--blue);outline-offset:-2px;border-radius:6px}
+.area-abas-barra .area-aba.on{background:none;color:var(--blue2);border-bottom-color:var(--blue)}
+.area-abas-barra .area-aba i{font-size:.76rem;font-weight:800;background:var(--s2);color:var(--t2);border-radius:999px;padding:.1rem .5rem}
+.area-abas-barra .area-aba.on i{background:var(--blue);color:#fff}
+.area-aba-ico{display:inline-flex;width:1.15rem;height:1.15rem;flex-shrink:0}.area-aba-ico svg{width:100%;height:100%}
+.area-abas-barra+.area-aba-nota{font-size:.86rem;color:var(--t2)}
+@media(max-width:600px){.area-abas-barra .area-aba{padding:.6rem .55rem;font-size:.92rem;gap:.35rem}.area-aba-ico{display:none}.area-abas-barra .area-aba i{font-size:.7rem;padding:.06rem .4rem}}
 /* Cartão de diretriz: tema, depois a sociedade e o ano. Sem ícone — a etiqueta já identifica. */
 .dir-sub-btn.dir-card-dir{border-left:4px solid var(--blue)}
 .dsb-selo{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem;margin-top:.45rem}
@@ -24241,6 +24256,12 @@ function areaTemNovo(sub){
   });
 }
 var AREA_ABAS=[['diretriz','Diretrizes'],['capitulo','Capítulos'],['artigo','Artigos']];
+// Ícone de cada aba da área na barra (12/12/2026): prancheta com visto, livro e folha com linhas.
+var AREA_ABA_ICO={
+  diretriz:'<path d="M9 4h6l1 2h2a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h2z"/><path d="M9 12l2 2 4-4"/>',
+  capitulo:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>',
+  artigo:'<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 13h8M8 17h5"/>'};
+function areaAbaIco(k){var p=AREA_ABA_ICO[k];return p?'<span class="area-aba-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg></span>':'';}
 function areaAbaNome(a){var o=AREA_ABAS.filter(function(x){return x[0]===a;})[0];return o?o[1]:'Diretrizes';}
 var refVoltaCap=null;             // {sub,tema} do capítulo de onde o aluno abriu um estudo-chave, ou {sub,rev:idx} da revisão rápida
 var refRevArt=null;               // revisão rápida dos estudos da subespecialidade aberta: {idx}
@@ -25900,9 +25921,9 @@ function diretrizesViewHTML(){
     // Abre sempre em Diretrizes (ver dirSubAbrir). A aba sem nenhum item não aparece, menos a que
     // está aberta — some sozinha, em vez de mostrar um "0" que não leva a lugar nenhum.
     var _nAba={};AREA_ABAS.forEach(function(x){_nAba[x[0]]=areaConta(refSubSel,x[0]);});
-    var _tog='<div class="area-abas" role="tablist">'+AREA_ABAS.filter(function(x){return _nAba[x[0]]||refAba===x[0];}).map(function(x){
+    var _tog='<div class="area-abas-rot">Nesta área</div><div class="area-abas area-abas-barra" role="tablist">'+AREA_ABAS.filter(function(x){return _nAba[x[0]]||refAba===x[0];}).map(function(x){
       var _lk=x[0]!=='diretriz'&&!podeVerCapitulos();
-      return '<button type="button" role="tab" class="area-aba'+(refAba===x[0]?' on':'')+(_lk?' area-aba-lk':'')+'" aria-selected="'+(refAba===x[0]?'true':'false')+'" data-dir-aba="'+x[0]+'">'+esc(x[1])+(_lk?'<em aria-label="exclusivo para assinantes">🔒</em>':'')+'<i>'+_nAba[x[0]]+'</i></button>';
+      return '<button type="button" role="tab" class="area-aba'+(refAba===x[0]?' on':'')+(_lk?' area-aba-lk':'')+'" aria-selected="'+(refAba===x[0]?'true':'false')+'" data-dir-aba="'+x[0]+'">'+areaAbaIco(x[0])+esc(x[1])+(_lk?'<em aria-label="exclusivo para assinantes">🔒</em>':'')+'<i>'+_nAba[x[0]]+'</i></button>';
     }).join('')+'</div>';
     var _abaNota={diretriz:'Cada diretriz tem resumo, flashcards e mapa mental.',
                   capitulo:'Os capítulos seguem a ordem de estudo da área.',
@@ -31093,8 +31114,8 @@ function admRefSecHTML(){
     // o aluno não vê aba vazia, mas é por ela que o professor cadastra o primeiro item.
     var _nAbaA={};AREA_ABAS.forEach(function(x){_nAbaA[x[0]]=admAreaConta(admRefSub,x[0]);});
     var _abaAtual=admAbaAtual();
-    var _atog='<div class="area-abas" role="tablist">'+AREA_ABAS.map(function(x){
-      return '<button type="button" role="tab" class="area-aba'+(_abaAtual===x[0]?' on':'')+'" aria-selected="'+(_abaAtual===x[0]?'true':'false')+'" data-admref-aba="'+x[0]+'">'+esc(x[1])+'<i>'+_nAbaA[x[0]]+'</i></button>';
+    var _atog='<div class="area-abas-rot">Nesta área</div><div class="area-abas area-abas-barra" role="tablist">'+AREA_ABAS.map(function(x){
+      return '<button type="button" role="tab" class="area-aba'+(_abaAtual===x[0]?' on':'')+'" aria-selected="'+(_abaAtual===x[0]?'true':'false')+'" data-admref-aba="'+x[0]+'">'+areaAbaIco(x[0])+esc(x[1])+'<i>'+_nAbaA[x[0]]+'</i></button>';
     }).join('')+'</div>';
     // (16/11/2026) Sem subtítulo de instrução quando já há temas — professor: "Retira esses subtítulos
     // de todas as ferramentas". Fica só o aviso de lista vazia, que diz o que fazer.

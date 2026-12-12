@@ -99,7 +99,7 @@ ok('🧨 nível 1 do painel é a grade de Áreas do aluno (ícone + nome, sem co
 ok('🧨 nível 2 tem as três abas da área, não o alternador de dois botões',
   /class="area-abas" role="tablist"/.test(rf) && /data-admref-aba="'\+x\[0\]\+'"/.test(rf) && !/data-admref-tipo=/.test(html));
 ok('as três abas aparecem sempre no painel, mesmo com 0 (é por elas que ele cadastra)',
-  /var _atog='<div class="area-abas" role="tablist">'\+AREA_ABAS\.map\(/.test(rf));
+  /var _atog='<div class="area-abas-rot">Nesta área<\/div><div class="area-abas area-abas-barra" role="tablist">'\+AREA_ABAS\.map\(/.test(rf));
 ok('o voltar e o título usam o nome da área por extenso, como o aluno',
   /← Todas as áreas/.test(rf) && /esc\(rotuloSubesp\(admRefSub\)\)/.test(rf));
 

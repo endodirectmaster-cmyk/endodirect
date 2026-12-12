@@ -8,6 +8,15 @@ atualizado: 2026-12-12
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🗂️ ABAS DA ÁREA EM BARRA (2026-12-12, v611).** O professor, com print da área de Lípides: *"tenho receio de
+  quando o aluno clicar nas áreas, ele não entender que existem diretrizes, capítulos ou artigos"*. Mandei prévia de
+  três opções (A pílulas maiores, B barra de abas, C três cartões); ele pediu a C sem a legenda, depois B e C lado a
+  lado. Eu sugeri a B: separa a navegação dos cartões de conteúdo (na C os três cartões pareciam mais três itens da
+  lista), mostra a aba aberta com o traço azul, ocupa menos altura no celular e mantém a frase explicativa. Ele:
+  *"Eu também achei que a opção B ficou melhor, sobretudo no telefone. [...] tanto no painel do professor como no
+  aluno."* Rótulo "Nesta área", ícone (prancheta, livro, folha), nome em 1.05rem e número em selo; no celular sem
+  ícone e mais justa, para as três caberem em 390 px. O alternador Grade/Cobertura do professor continua em pílulas.
+  Teste `scripts/test-area-abas-barra.js`.
 - **🃏 CARD RECOLHIDO ESPREMIDO E NOTÍCIA EM PORTUGUÊS (2026-12-12, v610).** Dois pedidos do professor, com prints.
   - **Card:** *"Esse card, quando está recolhido, está fora de configuração [...] Ele aberto fica normal"* (DCRM 3.0).
     🧨 A regra do recolhido da v556, `.mv-card.mv-fechado .mv2-res{flex:1 1 0}`, feita para o card do formato
