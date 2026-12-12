@@ -292,6 +292,10 @@ corte é da ferramenta.
    - Dentro dos textos, nunca aspas duplas (use simples).
    - O texto mostra que é carta, resposta a carta, editorial, comentário, Perspective ou errata: grave no
      `<slug>.resposta.json` só `{"ocultar":"carta"}` (ou a categoria certa); o `validar` o põe no `ocultar.sql` da pasta.
+   - **Estudo genético com uso diagnóstico direto fica** (professor, 12/12/2026, sobre o estudo funcional de variantes
+     do HNF1B no diabetes monogênico, que eu tinha ocultado: *"Devolva esse estudo"*). A regra de 02/12 ("estudo
+     genético sai") vale para randomização mendeliana, GWAS, colocalização e afins. Caracterização de variante que
+     muda o diagnóstico (MODY, diabetes monogênico) é página normal.
 4. `node $F/artigo.js validar <pasta do lote>` (ou `$T/mural`, que junta tudo, inclusive os sem texto) → `gerarArtigo` do lib (normalizar, `conferirNumeros` até `MAX_NUMEROS_FORA`,
    `normCardV2`) + palavras vetadas em todo o texto. Recusado → corrija a resposta e valide de novo. Depois de 2
    tentativas sem passar, `node $F/artigo.js validar $T/mural --falhas` grava a falha como o servidor (status `falhou`,

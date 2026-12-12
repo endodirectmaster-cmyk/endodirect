@@ -8,6 +8,11 @@ atualizado: 2026-12-12
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🧬 ESTUDO GENÉTICO COM USO DIAGNÓSTICO FICA NO MURAL (2026-12-12).** Na rotina da madrugada, ocultei pela regra de
+  02/12 ("estudo genético sai") o estudo funcional de variantes do HNF1B no diabetes monogênico (Diabetes Care), que
+  o redator tinha mantido. O professor: *"Devolva esse estudo"*. Voltou (backup `radar_desoculto`, resto do payload
+  conferido por md5). **A regra de 02/12 mira randomização mendeliana, GWAS e colocalização**; caracterização de
+  variante que muda o diagnóstico (MODY) é página normal. Anotado na skill do Mural (seção 4).
 - **🧹 PENTE FINO DE 12/12/2026 — CONTEÚDO DO BANCO (1.813 textos).** Mesmo pedido da v609, agora no conteúdo
   gravado: questões (455), aulas e questões da EMC (547), Resumos (265), cards e páginas do Mural (278),
   discussões (116), resumos do radar (133), avisos (14), mapas mentais (4) e flashcards (1).
