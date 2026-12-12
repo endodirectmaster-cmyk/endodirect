@@ -146,6 +146,7 @@ ok(/var perfJunto=admPerfCanon\(/.test(corpo('admAnalyticsHTML')) && /perfJunto\
 // 2ª leva (30/11/2026; professor: "Melhorar layout, deixar mais bonito, moderno e funcional"): Estudantes, Enquete,
 // Podcasts, Cursos, Mapas mentais e Mural no formato novo.
 const est = corpo('admEstudantesHTML') + corpo('admEstRowsHTML') + corpo('admAcompanharHTML') + corpo('admEstCardHTML');
+ok(/var ADM_EST_POR=10;/.test(html), 'Estudantes: 10 por página (professor, 12/12/2026)');
 ok(/admCabHTML\('Gestão','Estudantes'/.test(est) && /data-adm-est-f="'\+a\[0\]\+'"/.test(est) && /ADM_EST_POR/.test(est) && /data-adm-est-pag="1"/.test(est), '🧨 Estudantes: cabeçalho novo, abas que filtram e 25 por página');
 ok(/'<div class="adm-pc" id="adm-acomp">'\+admAcompanharHTML\(\)\+'<\/div>'/.test(html) && /data-adm-est-ver="'\+k\+'"/.test(est) && /admContaRevisaoHTML\(\)/.test(est), '🧨 alertas no FIM da tela (pedido de 24/08), em três cartões com "Ver nomes", e a conta de revisão recolhida');
 const d6 = new JSDOM('<!doctype html><body></body>', { runScripts: 'outside-only', virtualConsole: vc });
