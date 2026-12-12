@@ -8,6 +8,11 @@ atualizado: 2026-12-12
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **📮 SUPORTE: MENSAGEM AO ALUNO SEMPRE VINCULADA A `suporte@` (2026-12-12).** Respondi um chamado por fora do
+  painel e gravei `answered_by` com a conta Gmail interna. Professor: *"Todas as suas mensagens devem estar
+  vinculadas ao suporte@. Esse outro e-mail é mais para assuntos internos nossos."* Corrigido o registro
+  (`answered_by = suporte@endodirect.com.br`); dali em diante, remetente e registro sempre em `suporte@`.
+  Reply-to continua `contato@`. Detalhe em [[Integrações]].
 - **👥 ESTUDANTES COM 10 POR PÁGINA (2026-12-12, v619).** Foto do professor na lista de Estudantes (25 por página):
   *"Deixa [...] de forma recolhida, ou então diminui o número por página [...] diminui para aproximadamente 10"*.
   Fiquei com a 2ª opção, que mantém a lista à vista e só encurta a página: `ADM_EST_POR=10`. O resto (abas,
