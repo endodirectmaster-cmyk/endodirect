@@ -2,8 +2,10 @@
 // NOTÍCIAS (Breaking News): o runNews do servidor só junta as candidatas e devolve [] desde 30/11/2026 (NEWS_PELA_API
 // desligado). Aqui o Claude Code decide e o item é montado pelas próprias funções de lib/news.js (classifyNews com a
 // "API" simulada + buildBreakingItem). Fontes: só FDA, Anvisa e sites oficiais das farmacêuticas (lib/news.js,
-// fonteOficial). Aprovação/registro/indicação nova pela FDA ou Anvisa → Breaking News, com `pushPendente:true` (o radar
-// manda o push na rodada seguinte: 1 por dia, evento de até 7 dias). Lançamento comercial no site da empresa →
+// fonteOficial). Aprovação/registro/indicação nova pela FDA ou Anvisa → Breaking News, com `pushPendente:true`. O push
+// sai NA HORA (professor, 11/12/2026: "Deve sair concomitantemente a hora que for publicado no mural"): depois do
+// gravar.sql, POST em /api/publico?rota=push-breaking (1 por dia, evento de até 7 dias; a rodada do radar fica de
+// reserva, para o que a rota não mandou). Lançamento comercial no site da empresa →
 // Comunicado comum, sem destaque e sem push. Professor, 30/11/2026: "Breaking News mesmo, apenas aprovação das
 // medicações. Esses outros temas como lançamento comercial entram como um comunicado."
 //
@@ -132,7 +134,7 @@ async function validar(pasta) {
   }
   const sql = itens.length || fora.length ? sqlGravar(itens, fora) : '';
   P.gravarSql(pasta, sql);
-  return { inserir: itens.map((x) => x.sourceId + (x.breaking ? ' (Breaking News' + (x.pushPendente ? ', push pendente)' : ')') : ' (Comunicado)')), descartadas, fora_registradas: fora.length, recusas, sem_resposta: semResposta, sql: sql ? path.join(pasta, 'gravar.sql') : '' };
+  return { inserir: itens.map((x) => x.sourceId + (x.breaking ? ' (Breaking News' + (x.pushPendente ? ', push: depois do gravar.sql, POST em /api/publico?rota=push-breaking)' : ')') : ' (Comunicado)')), descartadas, fora_registradas: fora.length, recusas, sem_resposta: semResposta, sql: sql ? path.join(pasta, 'gravar.sql') : '' };
 }
 
 // Decisões 'fora' em endodirect_tarefa_cc_bkp (etapa 'news_fora'; `antes` = a candidata vista: título, link, fonte,

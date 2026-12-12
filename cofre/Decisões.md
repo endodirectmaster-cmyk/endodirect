@@ -8,6 +8,21 @@ atualizado: 2026-12-12
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **📲 BREAKING NEWS DA CHECAGEM DE NOTÍCIAS NOTIFICA NA HORA (2026-12-12).** O professor não recebeu o push da aprovação
+  do orforglipron (Foundayo) pela FDA e decidiu: *"Deve sair concomitantemente a hora que for publicado no mural"*.
+  - **Por que atrasava:** a checagem gravava a notícia com `pushPendente` e quem mandava o push era a rodada SEGUINTE do
+    radar (07h30 ou 17h). Gravada às 17h50, a notícia esperaria até as 07h30 do dia seguinte. Não era falha: era o
+    desenho, e eu tinha escrito só "na próxima rodada do radar", sem o horário.
+  - **Agora:** a RPC `endodirect_breaking_pendentes` aponta também o `radar_avisos` com `pushPendente`, e a checagem
+    chama a rota pública e idempotente `api/publico?rota=push-breaking` logo depois do `gravar.sql` — o mesmo caminho
+    da Breaking News que o professor publica no painel. Regras do push automático mantidas: **um por dia** (dia de
+    Brasília), só a mais recente, até 7 dias. A reserva (`endodirect_breaking_reservar`) tira o `pushPendente` e grava o
+    `pushAutoAt` no item, na mesma transação: a rodada do radar não repete o push e o teto diário dela enxerga este.
+    Se a chamada falhar, nada muda e a rodada do radar manda, como antes.
+  - **A notícia do orforglipron saiu às 21h20 de 11/12, para 26 aparelhos** (as contas de professor têm 3 iPhones).
+  - Migração `push_breaking_radar_na_hora` (`supabase/push-breaking-radar-na-hora.sql`), skill de notícias (seções 3 e 8)
+    e teste `scripts/test-push-breaking-radar.js`. Antes de aplicar, a consulta nova rodou como leitura e apontava só
+    esta notícia.
 - **🧹 MURAL: CIÊNCIA BÁSICA E "OUTRA ÁREA" FORA, E O CABEÇALHO "APLICAÇÃO CLÍNICA" (2026-12-12).** O professor
   respondeu às pendências de 11/12: ciência básica *"automatize"* e *"não inserir"*; categoria "outra área" *"não
   inserir"*; "Aplicação clínica" *"melhor"*; passos 3 e 4 da retenção *"não precisa"*; e o estudo dos índices de

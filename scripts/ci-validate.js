@@ -2963,6 +2963,16 @@ try {
   fail('o molde da discussão do Mural voltou ao cabeçalho antigo (lib/discussao.js montarPrompt):\n' + out);
 }
 
+// Breaking News oficial da checagem de notícias notifica NA HORA (professor, 11/12/2026: "Deve sair
+// concomitantemente a hora que for publicado no mural"). Antes ela esperava a rodada seguinte do radar.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-push-breaking-radar.js')], { stdio: 'pipe' });
+  ok('Breaking News da checagem de notícias: push na hora pela rota, um por dia, sem repetir na rodada do radar');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('o push da Breaking News da checagem de notícias voltou a esperar o radar (supabase/push-breaking-radar-na-hora.sql):\n' + out);
+}
+
 // REVISÃO NO FORMATO NOVO (01/12/2026; professor: "vamos melhorar também o layout aqui das revisões, deixá-lo mais
 // moderno, e mais funcional e bonito"): sessão de hoje com anel, números como atalhos, previsão de 7 dias pelas datas
 // de vencimento, lista com busca e filtros, reset no menu ⋯ com confirmação. A agenda (srUpdate, fila, 20 novos/dia)

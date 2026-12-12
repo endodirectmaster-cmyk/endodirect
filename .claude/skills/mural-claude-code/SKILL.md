@@ -186,8 +186,12 @@ comercial entram como um comunicado"*):**
    `{"itens":[{"id":"news:…","categoria":"aprovacao|lancamento|restricao|fora","droga":"…","data_evento":"AAAA-MM-DD","resumo":"2-3 linhas: o que foi aprovado, lançado ou restringido, por qual órgão, para qual indicação","orgao":"…"}]}`.
    Com `fora` basta `{"id":"…","categoria":"fora"}`.
 4. `node $F/noticias.js validar $T/news` → `classifyNews` (com a 2ª trava de data) + `buildBreakingItem`. Aprovação:
-   `pushPendente: true` quando a fonte é oficial (`isBreakingTrusted`), e o radar manda o push na rodada seguinte
-   (10:30 ou 20:00 UTC; um por dia, evento de até 7 dias). Lançamento: Comunicado sem `breaking` nem push, com
+   `pushPendente: true` quando a fonte é oficial (`isBreakingTrusted`). **O push sai NA HORA** (professor, 11/12/2026:
+   *"Deve sair concomitantemente a hora que for publicado no mural"*): logo depois do `gravar.sql`, chame
+   `curl -s -X POST "https://www.endodirect.com.br/api/publico?rota=push-breaking"` e confira `enviados[].sent` (aparelhos). Um por dia e evento
+   de até 7 dias continuam valendo (RPC `endodirect_breaking_pendentes`, supabase/push-breaking-radar-na-hora.sql);
+   a reserva tira o `pushPendente` e grava o `pushAutoAt`, e a rodada do radar só manda o que a rota não mandou.
+   Lançamento: Comunicado sem `breaking` nem push, com
    "🏷️ Tipo: Lançamento comercial de medicamento"; "lançamento" que não vem do site da empresa é recusado. Escreve
    `gravar.sql`: guarda de duplicata e `jsonb_insert` no topo do `radar_avisos`, item a item. Cada decisão `fora` (e a
    notícia velha que a trava de data do `classifyNews` descarta) é registrada em `endodirect_tarefa_cc_bkp`, etapa
@@ -459,11 +463,13 @@ rode o mesmo `gravar.sql` de novo.
    empresa; `restricao` para proibição, suspensão, recolhimento ou alerta de segurança **no site da Anvisa ou da FDA**
    (02/12/2026); ensaio, congresso, resultado financeiro e outra área = `fora`. Grave `$T/news/respostas.json`.
 4. `node $F/noticias.js validar $T/news` → `gravar.sql` (aprovação sai como Breaking News com `pushPendente: true`
-   quando a fonte é oficial: o push vai na próxima rodada do radar, 17h de Brasília; gravado depois disso, 7h30 do dia
-   seguinte; um por dia. Lançamento sai como Comunicado, sem push). Só `fora` → rode o `gravar.sql` assim mesmo (ele só
+   quando a fonte é oficial; um por dia. Lançamento sai como Comunicado, sem push). Só `fora` → rode o `gravar.sql` assim mesmo (ele só
    registra as decisões `news_fora`, para não voltarem) e termine em silêncio.
-5. Rode `gravar.sql` e confira `gravada`/`confere`. Relatório: uma linha por item ("Breaking News: <título> (FDA),
-   push na próxima rodada do radar" ou "Comunicado: <título> (Novo Nordisk)").
+5. Rode `gravar.sql` e confira `gravada`/`confere`. **Com Breaking News, dispare o push na mesma hora:**
+   `curl -s -X POST "https://www.endodirect.com.br/api/publico?rota=push-breaking"` (rota pública e idempotente: manda só o que o banco aponta, uma
+   vez por notícia; chamar de novo não repete). Se a resposta não trouxer o item em `enviados`, diga por quê (teto
+   diário, evento velho) e deixe: a rodada do radar manda o que sobrou. Relatório: uma linha por item ("Breaking News:
+   <título> (FDA), push enviado a N aparelhos" ou "Comunicado: <título> (Novo Nordisk)").
 
 ⚠️ A Anvisa e as buscas das empresas chegam pelo Google News (`news.google.com`; o gov.br não tem feed), e o feed da
 Lilly por `investor.lilly.com`. Se o proxy recusar esses hosts (403, como neste ambiente em 30/11), só a FDA é vista:
@@ -472,7 +478,7 @@ diga isso numa linha só na primeira checagem do dia em que acontecer, não em t
 ## 9. Relatório (curto)
 
 Uma linha por etapa que teve trabalho, por exemplo: "Radar: 31 resumos (2 ocultos sem resumo, 3 pela regra de cartas/
-editoriais, 4 comunicados fora do critério). Notícias: 1 Breaking News (push na próxima rodada do radar). Mural: 22
+editoriais, 4 comunicados fora do critério). Notícias: 1 Breaking News (push enviado a 26 aparelhos). Mural: 22
 páginas (5 de RSS de revista), 1 falha (sem texto), 2 ocultados (carta, Perspective). Discussões: 3." Inclua o que ficou para amanhã
 (modo essencial, janela, recusa sem solução) e host recusado pelo proxy. Se nenhuma etapa tinha pendente, silêncio:
 termine sem relatório.
