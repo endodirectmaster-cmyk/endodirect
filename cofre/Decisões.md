@@ -16,9 +16,14 @@ Log de decisões de produto e técnicas (mais recentes no topo).
   só quem tem 2+ tentativas por aparelho que ficou barrado e nunca entrou, ou 3+ prints/gravações (critério de
   25/11, mantido). As tentativas contam desde a última ação do professor ("Liberar trocas"/"Desconectar"), então a
   conta resolvida sai da lista. Simulado antes de gravar: das 13 contas, fica 1 (2 aparelhos barrados depois de
-  usar as 2 trocas). A linha da conta mostra "Tentativas fora do limite: N (M aparelhos) · Trocas: x de 2".
-  Função trocada por migração (`supabase/aparelhos-so-acima-do-limite.sql`; a versão anterior está em
-  `supabase/capturas-de-tela.sql`).
+  usar as 2 trocas). Função trocada por migração (`supabase/aparelhos-so-acima-do-limite.sql`; a versão anterior
+  está em `supabase/capturas-de-tela.sql`).
+  - **v618, mesmo dia:** o professor confirmou e deu o número: *"se ele pede múltiplas trocas, mais de 3, em um
+    mês, já entraria como nosso critério de conta suspeita ou prints de tela e tudo mais, como já existe"*. Pedido de
+    aparelho novo = troca feita + tentativa barrada (aparelho que não entrou). Entra com **mais de 3 pedidos no mês**
+    (as 2 trocas + 1 tentativa extra ficam de fora; o 4º pedido entra) ou 3+ prints/gravações. Com os dados do
+    dia, a mesma 1 conta (2 trocas + 2 tentativas). A linha mostra "Pedidos de aparelho novo no mês: N (x trocas +
+    y tentativas barradas)".
 - **🎞️ DUAS ANIMAÇÕES (2026-12-12, v616).** O professor pediu sugestões de animação; sugeri quatro lugares e,
   para começar, as abas de formato e o "Ver card completo". Ele: *"vamos fazer conforme você sugeriu com relação às
   animações A1 e A2"*; mandei prévia em GIF (computador claro e escuro, celular) e ele: *"Pode publicar"*.

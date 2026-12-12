@@ -31,7 +31,7 @@ function corpo(nome) {
 const sqlLim = fs.readFileSync(path.join(raiz, 'supabase', 'aparelhos-so-acima-do-limite.sql'), 'utf8');
 ok(!/delete/i.test(sqlLim), 'SQL do painel sem a palavra DELETE');
 ok(/raise exception 'forbidden'/.test(sqlLim), 'painel: só o professor');
-ok(/where x\.tentativas_fora_30d >= 2 or \(x\.prints_30d \+ x\.gravacoes_30d\) >= 3/.test(sqlLim), 'painel: entra só com 2+ tentativas fora do limite ou 3+ prints/gravações');
+ok(/where coalesce\(x\.trocas_30d, 0\) \+ x\.tentativas_fora_30d > 3 or \(x\.prints_30d \+ x\.gravacoes_30d\) >= 3/.test(sqlLim), 'painel: entra só com mais de 3 pedidos de aparelho no mês (trocas + tentativas barradas) ou 3+ prints/gravações');
 ok(!/aparelhos_30d[^\n]*>= 4/.test(sqlLim) && !/usadas[^\n]*>= 2/.test(sqlLim), 'painel: 4 aparelhos ou 2 trocas, sozinhos, não põem a conta na lista (é o uso permitido)');
 ok(/d\.revogado_motivo = 'bloqueado' and d\.bloqueado_em > c\.corte/.test(sqlLim), 'tentativa fora do limite = aparelho que segue barrado (não entrou por troca)');
 ok(/m\.meta->>'zerado_em'/.test(sqlLim) && /greatest\(now\(\) - interval '30 days'/.test(sqlLim), 'depois de Liberar/Desconectar, só conta tentativa nova');
@@ -152,14 +152,14 @@ ok(/Este aparelho/.test(h) && (h.match(/data-aparelho-remover=/g) || []).length 
   vm.runInContext('var admCurrentSec="estudantes";' + html.slice(html.indexOf('var admAparData=null'), html.indexOf('function admAparelhosRedesenha(')), ctx);
   run('admAparData=[]');
   ok(/Nenhuma conta com sinal de compartilhamento/.test(run('admAparelhosHTML()')), 'painel: lista vazia diz que está tudo bem');
-  run("admAparData=[{user_id:'u9',email:'x@y.z',nome:'<b>Grupo</b>',aparelhos_30d:6,trocas_30d:2,aparelhos_bloqueados_30d:3,bloqueios_30d:5,barrados_fora_30d:2,tentativas_fora_30d:4,ultimo:'2026-11-18T01:00:00Z'}]");
+  run("admAparData=[{user_id:'u9',email:'x@y.z',nome:'<b>Grupo</b>',aparelhos_30d:6,trocas_30d:2,aparelhos_bloqueados_30d:3,bloqueios_30d:5,barrados_fora_30d:2,tentativas_fora_30d:4,pedidos_30d:6,ultimo:'2026-11-18T01:00:00Z'}]");
   h = run('admAparelhosHTML()');
   ok(/data-apar-liberar="u9"/.test(h) && /data-apar-desconectar="u9"/.test(h), 'painel: Liberar trocas e Desconectar aparelhos');
   ok(/&lt;b&gt;Grupo/.test(h) && !/<b>Grupo/.test(h), 'painel: nome escapado');
-  ok(/Tentativas fora do limite: <b>4<\/b> \(2 aparelhos\)/.test(h) && /Trocas: <b>2<\/b> de 2/.test(h) && /Aparelhos diferentes: <b>6<\/b>/.test(h), 'painel: números do mês');
+  ok(/Pedidos de aparelho novo no mês: <b>6<\/b> \(2 trocas \+ 4 tentativas barradas\)/.test(h) && /Aparelhos diferentes: <b>6<\/b>/.test(h), 'painel: números do mês');
   // 12/12/2026: toda troca legítima começa com um bloqueio; "Aparelhos barrados" contava o uso permitido.
   ok(!/Aparelhos barrados/.test(h), 'painel: sem "Aparelhos barrados" (contava as trocas permitidas)');
-  ok(/Quem segue essa regra não aparece aqui/.test(h) && /2 ou mais tentativas de entrar por um aparelho fora do limite/.test(h), 'painel: explica que só entra quem passa do limite');
+  ok(/Quem segue essa regra não aparece aqui/.test(h) && /mais de 3 pedidos de aparelho novo no mês/.test(h), 'painel: explica que só entra quem passa do limite');
 
   // 4) Fiação
   const claim = corpo('claimDeviceSlot');

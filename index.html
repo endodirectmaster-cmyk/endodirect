@@ -29625,8 +29625,8 @@ function admGerarContaRevisao(){
 }
 // ── APARELHOS: POSSÍVEL CONTA COMPARTILHADA (18/11/2026) ─────────────────────────────────────────
 // Painel do professor, no fim dos Estudantes (junto do bloco de risco). Desde 12/12/2026 (professor: "Se o aluno
-// estiver respeitando a regra geral, ele não precisa aparecer aqui"), só contas com 2+ tentativas por aparelho
-// fora do limite ou 3+ prints/gravações nos últimos 30 dias (supabase/aparelhos-so-acima-do-limite.sql).
+// estiver respeitando a regra geral, ele não precisa aparecer aqui"), só contas com mais de 3 pedidos de aparelho
+// novo no mês (trocas + tentativas barradas) ou 3+ prints/gravações (supabase/aparelhos-so-acima-do-limite.sql).
 // O professor libera as trocas de um aluno (trocou de celular de verdade) ou desconecta os aparelhos.
 var admAparData=null,admAparErr='',admAparLoading=false;
 function carregaAdmAparelhos(cb,forca){
@@ -29643,17 +29643,18 @@ function carregaAdmAparelhos(cb,forca){
 }
 function admAparelhosHTML(){
   var cab='<div class="card-head"><span class="card-title">🔐 Aparelhos: possível conta compartilhada</span></div>'
-    +'<p style="font-size:.75rem;color:var(--t2);margin:.1rem 0 .8rem;line-height:1.55">Cada conta fica em até 2 aparelhos e pode trocar 2 vezes a cada 30 dias. Quem segue essa regra não aparece aqui, mesmo tendo trocado de aparelho. Aparecem só as contas com <b>2 ou mais tentativas de entrar por um aparelho fora do limite</b> (barrado, sem entrar por troca) ou com <b>3 prints ou gravações de tela</b> de aula ou conteúdo no app do iPhone, nos últimos 30 dias. Depois de “Liberar trocas” ou “Desconectar aparelhos”, a conta só volta se houver tentativa nova.</p>';
+    +'<p style="font-size:.75rem;color:var(--t2);margin:.1rem 0 .8rem;line-height:1.55">Cada conta fica em até 2 aparelhos e pode trocar 2 vezes a cada 30 dias. Quem segue essa regra não aparece aqui, mesmo tendo trocado de aparelho. Aparecem só as contas com <b>mais de 3 pedidos de aparelho novo no mês</b> (as trocas feitas mais as tentativas por aparelho que ficou barrado) ou com <b>3 prints ou gravações de tela</b> de aula ou conteúdo no app do iPhone, nos últimos 30 dias. Depois de “Liberar trocas” ou “Desconectar aparelhos”, a conta só volta se houver tentativa nova.</p>';
   if(admAparErr)return '<div class="card" style="margin-bottom:1rem">'+cab+'<div class="empty">Não consegui carregar: '+esc(admAparErr)+'</div></div>';
   if(!admAparData)return '<div class="card" style="margin-bottom:1rem">'+cab+'<div class="empty">Carregando…</div></div>';
   if(!admAparData.length)return '<div class="card" style="margin-bottom:1rem">'+cab+'<div style="font-size:.8rem;color:var(--grn);font-weight:600">✅ Nenhuma conta com sinal de compartilhamento nos últimos 30 dias.</div></div>';
   var linhas=admAparData.map(function(c){
     var nome=c.nome||String(c.email||'').split('@')[0];
-    // Só o que passa do limite (12/12/2026): tentativas por aparelho que ficou barrado e não entrou por troca.
+    // Só o que passa do limite (12/12/2026, professor: "se ele pede múltiplas trocas, mais de 3, em um mês"):
+    // pedidos de aparelho novo = trocas feitas + tentativas por aparelho que ficou barrado e não entrou por troca.
     // "Aparelhos barrados" saiu da linha: toda troca legítima começa com um bloqueio e contava ali.
-    var tf=+c.tentativas_fora_30d||0,bf=+c.barrados_fora_30d||0;
-    var dados=(tf?'Tentativas fora do limite: <b>'+tf+'</b> ('+(bf===1?'1 aparelho':bf+' aparelhos')+') · ':'')
-      +'Trocas: <b>'+(+c.trocas_30d||0)+'</b> de 2 · Aparelhos diferentes: <b>'+(+c.aparelhos_30d||0)+'</b>'
+    var tf=+c.tentativas_fora_30d||0,tr=+c.trocas_30d||0,pd=(c.pedidos_30d!=null?+c.pedidos_30d:tr+tf)||0;
+    var dados=(pd?'Pedidos de aparelho novo no mês: <b>'+pd+'</b> ('+tr+' troca'+(tr===1?'':'s')+' + '+tf+' tentativa'+(tf===1?'':'s')+' barrada'+(tf===1?'':'s')+') · ':'')
+      +'Aparelhos diferentes: <b>'+(+c.aparelhos_30d||0)+'</b>'
       +(((+c.prints_30d||0)+(+c.gravacoes_30d||0))?' · 📸 Prints: <b>'+(+c.prints_30d||0)+'</b> · 🎥 Gravações de tela: <b>'+(+c.gravacoes_30d||0)+'</b>':'')
       +' · Último uso: '+esc(aparelhoData(c.ultimo)||'—');
     return '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:.7rem;flex-wrap:wrap;padding:.7rem 0;border-top:1px solid var(--bd)">'
@@ -30125,7 +30126,7 @@ function admAcompanharHTML(){
   var um=cedo.filter(function(p){return Number(p&&p.dias_estudados||0)<=1;}).length;
   var ap=Array.isArray(admAparData)?admAparData:[];
   var tela=ap.filter(function(c){return (+c.prints_30d||0)+(+c.gravacoes_30d||0)>0;}).length;
-  var fora=ap.filter(function(c){return (+c.tentativas_fora_30d||0)>=2;}).length;
+  var fora=ap.filter(function(c){return (c.pedidos_30d!=null?+c.pedidos_30d:(+c.trocas_30d||0)+(+c.tentativas_fora_30d||0))>3;}).length;
   var det='';
   if(admEstVer==='sem'||admEstVer==='cedo'||admEstVer==='parou'){admRiscoAberto[admEstVer]=true;det=admRiscoHTML();}
   else if(admEstVer==='apar')det='<div id="adm-aparelhos">'+admAparelhosHTML()+'</div>';
@@ -30134,7 +30135,7 @@ function admAcompanharHTML(){
       +admEstCardHTML('sem','ux','var(--red)','Pagantes que nunca estudaram',admRiscoData?('de '+Number(r.total_pagantes||0)+' pagantes'):'pagantes',v(sem.length,carR,admRiscoErr),[['Nunca entraram',v(nunca,carR,admRiscoErr)],['Entraram e não estudaram',v(sem.length-nunca,carR,admRiscoErr)]],'Ver nomes')
       +admEstCardHTML('cedo','clock','var(--gold)','Estudaram uma vez e sumiram','pagantes',v(cedo.length,carR,admRiscoErr),[['1 dia de estudo',v(um,carR,admRiscoErr)],['2 dias ou mais',v(cedo.length-um,carR,admRiscoErr)]],'Ver nomes')
       +admEstCardHTML('parou','up','var(--blue)','Estudavam e pararam','parados há mais de 3 semanas',v(parou.length,carR,admRiscoErr),[['Estudaram 3 a 6 dias',v(parou.filter(function(p){return Number(p&&p.dias_estudados||0)<7;}).length,carR,admRiscoErr)],['7 dias ou mais',v(parou.filter(function(p){return Number(p&&p.dias_estudados||0)>=7;}).length,carR,admRiscoErr)]],'Ver nomes')
-      +admEstCardHTML('apar','shield','var(--blue)','Possível conta compartilhada','últimos 30 dias',v(ap.length,carA,admAparErr),[['Tentaram aparelho fora do limite',v(fora,carA,admAparErr)],['Com print ou gravação de tela',v(tela,carA,admAparErr)]],'Ver contas')
+      +admEstCardHTML('apar','shield','var(--blue)','Possível conta compartilhada','últimos 30 dias',v(ap.length,carA,admAparErr),[['Mais de 3 pedidos de aparelho no mês',v(fora,carA,admAparErr)],['Com print ou gravação de tela',v(tela,carA,admAparErr)]],'Ver contas')
     +'</div>'
     +(det?'<div class="adm-agir-det">'+det+'</div>':'')
     +'<div class="card adm-est-rev"><div class="adm-est-rev-h"><span class="adm-kpi-ic" style="--kc:var(--t2)">'+admIco('phone')+'</span><div style="flex:1;min-width:0"><div class="adm-agir-t">Conta de revisão das lojas</div><div class="adm-agir-s">Google Play e App Store · senha nova e teste da chave da Apple</div></div>'
