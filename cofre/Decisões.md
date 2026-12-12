@@ -8,6 +8,17 @@ atualizado: 2026-12-12
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🔐 APARELHOS: SÓ QUEM PASSA DO LIMITE (2026-12-12, v617).** Foto do professor em Estudantes › "Aparelhos: possível
+  conta compartilhada", com 13 contas: *"Se o aluno estiver respeitando a regra geral, ele não precisa aparecer aqui"*;
+  listar só *"as pessoas que tentam múltiplas tentativas acima desse permitido"* ou com sinal de fraude. 🧨 A regra
+  antiga (4+ aparelhos, 2 trocas ou 2 barrados em 30 dias) era o próprio uso permitido: toda troca legítima começa
+  com um bloqueio, porque o aparelho novo recebe "cheio" e só entra depois que o aluno remove um antigo. Agora entra
+  só quem tem 2+ tentativas por aparelho que ficou barrado e nunca entrou, ou 3+ prints/gravações (critério de
+  25/11, mantido). As tentativas contam desde a última ação do professor ("Liberar trocas"/"Desconectar"), então a
+  conta resolvida sai da lista. Simulado antes de gravar: das 13 contas, fica 1 (2 aparelhos barrados depois de
+  usar as 2 trocas). A linha da conta mostra "Tentativas fora do limite: N (M aparelhos) · Trocas: x de 2".
+  Função trocada por migração (`supabase/aparelhos-so-acima-do-limite.sql`; a versão anterior está em
+  `supabase/capturas-de-tela.sql`).
 - **🎞️ DUAS ANIMAÇÕES (2026-12-12, v616).** O professor pediu sugestões de animação; sugeri quatro lugares e,
   para começar, as abas de formato e o "Ver card completo". Ele: *"vamos fazer conforme você sugeriu com relação às
   animações A1 e A2"*; mandei prévia em GIF (computador claro e escuro, celular) e ele: *"Pode publicar"*.

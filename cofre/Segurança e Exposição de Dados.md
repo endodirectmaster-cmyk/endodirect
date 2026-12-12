@@ -1,6 +1,6 @@
 ---
 tags: [cofre, seguranca, supabase]
-atualizado: 2026-12-05
+atualizado: 2026-12-12
 ---
 
 # Segurança e Exposição de Dados
@@ -42,8 +42,12 @@ Escolha do professor: **"Bloquear e trocar no Perfil"** + **"Painel de contas su
   30 dias volta sozinha. "Sair" não libera a vaga (senão o revezamento voltava).
 - Nada é apagado: removido = `revogado_em/revogado_motivo` (troca, inativo, professor); tentativa barrada =
   `bloqueios/bloqueado_em`. O aluno só LÊ a tabela pela API (antes podia apagar a própria linha).
-- **Painel** (Estudantes, no fim): contas com 4+ aparelhos diferentes, 2 trocas ou 2 aparelhos barrados em
-  30 dias; botões "Liberar trocas" e "Desconectar aparelhos" (`endodirect_aparelhos_admin[_liberar]`).
+- **Painel** (Estudantes, no fim): desde 12/12/2026, só quem passa do limite: 2+ tentativas por aparelho que
+  ficou barrado e não entrou por troca (`revogado_motivo = 'bloqueado'`), ou 3+ prints/gravações, em 30 dias.
+  Botões "Liberar trocas" e "Desconectar aparelhos" (`endodirect_aparelhos_admin[_liberar]`); depois deles, a
+  conta só volta com tentativa nova (corte em `zerado_em`). Versão vigente: `supabase/aparelhos-so-acima-do-limite.sql`.
+  🧨 Antes eram 4+ aparelhos, 2 trocas ou 2 barrados, e isso listava quem segue a regra: toda troca legítima
+  começa com um bloqueio (o aparelho novo recebe "cheio" e só entra depois que o aluno remove um antigo).
 - Fora do limite: professores e as contas de teste (`endodirect_email_de_teste`: demonstração, vitrine,
   revisão das lojas).
 - 🧨 Achado no caminho: o aparelho derrubado fazia `signOut()` **global** (padrão do supabase-js), que
