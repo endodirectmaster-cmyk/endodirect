@@ -17,6 +17,9 @@ Log de decisões de produto e técnicas (mais recentes no topo).
   aluno."* Rótulo "Nesta área", ícone (prancheta, livro, folha), nome em 1.05rem e número em selo; no celular sem
   ícone e mais justa, para as três caberem em 390 px. O alternador Grade/Cobertura do professor continua em pílulas.
   Teste `scripts/test-area-abas-barra.js`.
+  - **v612, mesmo dia:** *"só na tela escura deixar ela mais visível, porque ficou muito escuro"*. No escuro, nome
+    das abas quase branco (#dbe3f2), aba aberta em azul mais vivo (#8db1ff, traço #6f9bff), número em selo claro e
+    linha de base visível. O tema claro não mudou.
 - **🃏 CARD RECOLHIDO ESPREMIDO E NOTÍCIA EM PORTUGUÊS (2026-12-12, v610).** Dois pedidos do professor, com prints.
   - **Card:** *"Esse card, quando está recolhido, está fora de configuração [...] Ele aberto fica normal"* (DCRM 3.0).
     🧨 A regra do recolhido da v556, `.mv-card.mv-fechado .mv2-res{flex:1 1 0}`, feita para o card do formato

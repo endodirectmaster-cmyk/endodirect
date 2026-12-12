@@ -28,5 +28,11 @@ ok('no celular: sem ícone e aba mais justa, para as três caberem',
   /@media\(max-width:600px\)\{\.area-abas-barra \.area-aba\{padding:\.6rem \.55rem;font-size:\.92rem;gap:\.35rem\}\.area-aba-ico\{display:none\}/.test(html));
 ok('a frase embaixo da barra fica maior e mais legível', html.indexOf('.area-abas-barra+.area-aba-nota{font-size:.86rem;color:var(--t2)}') >= 0);
 
+// Tema escuro mais claro (professor, 12/12/2026: "só na tela escura deixar ela mais visível, porque ficou muito escuro").
+ok('escuro: nome das abas quase branco', html.indexOf('html[data-theme="dark"] .area-abas-barra .area-aba{color:#dbe3f2}') >= 0);
+ok('escuro: aba aberta num azul mais vivo, com traço claro', html.indexOf('html[data-theme="dark"] .area-abas-barra .area-aba.on{color:#8db1ff;border-bottom-color:#6f9bff}') >= 0);
+ok('escuro: número em selo claro', html.indexOf('html[data-theme="dark"] .area-abas-barra .area-aba i{background:#2b3d66;color:#e9eef8}') >= 0);
+ok('escuro: linha de base visível', html.indexOf('html[data-theme="dark"] .area-abas.area-abas-barra{border-bottom-color:#4a5f96}') >= 0);
+
 if (bad) { console.log('\n' + bad + ' falha(s)'); process.exit(1); }
 console.log('\nTodos os testes passaram.');
