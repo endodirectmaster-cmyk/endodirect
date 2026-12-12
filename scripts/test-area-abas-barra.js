@@ -48,5 +48,9 @@ ok('escuro: aba aberta num azul mais vivo, com traço claro', html.indexOf('html
 ok('escuro: número em selo claro', html.indexOf('html[data-theme="dark"] .area-abas-barra .area-aba i{background:#2b3d66;color:#e9eef8}') >= 0);
 ok('escuro: linha de base visível', html.indexOf('html[data-theme="dark"] .area-abas.area-abas-barra{border-bottom-color:#4a5f96}') >= 0);
 
+// 🧨 12/12/2026 (foto do professor, Chrome antigo): a barra rolava 1px na vertical e mostrava uma barrinha com setas.
+ok('barra sem rolagem vertical (overflow-y:hidden)', /\.area-abas\.area-abas-barra\{[^}]*overflow-x:auto;overflow-y:hidden;scrollbar-width:none\}/.test(html));
+ok('barra de rolagem escondida também no Chrome antigo', html.indexOf('.area-abas-barra::-webkit-scrollbar{display:none}') >= 0);
+
 if (bad) { console.log('\n' + bad + ' falha(s)'); process.exit(1); }
 console.log('\nTodos os testes passaram.');
