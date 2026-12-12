@@ -14465,11 +14465,36 @@ function aparelhosListaHTML(d,escuro){
       +'<div style="font-size:.72rem;color:'+cor.t2+'">Último uso: '+esc(aparelhoData(a.visto)||'—')+'</div></div>'+rem+'</div>';
   }).join('');
 }
+// QUANTAS TROCAS FALTAM, À VISTA ANTES DA LISTA (professor, 12/12/2026: "sempre que ele solicitar uma troca, ficar
+// ciente de quantas faltam no mês e saber que o limite é assim [...] Se ele tentar mais de 2 vezes [...] falar que
+// agora só pode ser daqui a 30 dias a troca"). A data é a do servidor: 30 dias depois da 1ª troca da janela
+// (`proxima_troca` com as 2 usadas; `troca_libera_em` com 1 usada).
+function aparelhoTrocaLibera(d){return aparelhoDia((d&&(d.proxima_troca||d.troca_libera_em))||'');}
 function aparelhosTrocasHTML(d,escuro){
-  var usadas=+d.trocas_usadas||0,max=+d.trocas_max||2,t2=escuro?'#9aa3b2':'var(--t2)';
-  var txt='Trocas usadas: <b>'+usadas+' de '+max+'</b> nos últimos 30 dias.';
-  if(usadas>=max&&d.proxima_troca)txt+=' A próxima fica disponível em <b>'+esc(aparelhoDia(d.proxima_troca))+'</b>.';
-  return '<div style="font-size:.75rem;color:'+t2+';margin:.2rem 0 .1rem">'+txt+'</div>';
+  var usadas=+d.trocas_usadas||0,max=+d.trocas_max||2,restam=Math.max(0,max-usadas),lib=aparelhoTrocaLibera(d);
+  var txt,alerta=restam<=0;
+  if(alerta)txt='Você já usou as <b>'+max+' trocas de aparelho</b> permitidas a cada 30 dias. '
+    +(lib?'A próxima troca só poderá ser feita a partir de <b>'+esc(lib)+'</b>.':'A próxima troca só poderá ser feita 30 dias depois da primeira.')
+    +' Até lá, use a plataforma num dos aparelhos cadastrados.';
+  else if(restam===1)txt='Você tem <b>1 troca de aparelho</b> disponível neste mês.'
+    +(lib?' Depois dela, a próxima só poderá ser feita a partir de <b>'+esc(lib)+'</b>.':' Depois dela, a próxima só poderá ser feita 30 dias depois da primeira.');
+  else txt='Você tem <b>'+restam+' trocas de aparelho</b> disponíveis neste mês. O limite é de '+max+' trocas a cada 30 dias.';
+  var cor=alerta?(escuro?{bd:'#8a5a1c',bg:'rgba(240,170,60,.12)',tx:'#f5d9a8'}:{bd:'var(--gold)',bg:'rgba(240,170,60,.12)',tx:'var(--tx)'})
+    :(escuro?{bd:'#2f4c86',bg:'rgba(59,111,212,.14)',tx:'#d6e2fa'}:{bd:'var(--bd2)',bg:'var(--s2)',tx:'var(--tx)'});
+  return '<div class="aparelho-trocas'+(alerta?' aparelho-trocas-fim':'')+'" role="status" style="font-size:.8rem;line-height:1.55;color:'+cor.tx+';background:'+cor.bg+';border:1px solid '+cor.bd+';border-radius:10px;padding:.6rem .75rem;margin:0 0 .8rem;text-align:left">'+(alerta?'⚠️ ':'🔄 ')+txt+'</div>';
+}
+// Texto da confirmação de cada troca: qual troca é esta e o que sobra depois dela.
+function aparelhoTrocaConfirmaTxt(d,inicio){
+  var usadas=+(d&&d.trocas_usadas)||0,max=+(d&&d.trocas_max)||2,lib=aparelhoTrocaLibera(d);
+  if(usadas+1>=max)return inicio+'\n\nEsta será a sua '+(usadas+1)+'ª e última troca do mês. Depois dela, a próxima troca só poderá ser feita '+(lib?'a partir de '+lib:'30 dias depois da primeira')+'.';
+  return inicio+'\n\nEsta será a sua '+(usadas+1)+'ª troca do mês. Depois dela, ainda resta'+(max-usadas-1>1?'m '+(max-usadas-1)+' trocas':' 1 troca')+' (o limite é de '+max+' a cada 30 dias).';
+}
+// Aviso depois da troca feita, com quantas faltam.
+function aparelhoTrocaFeitaTxt(antes,depois){
+  var usadas=(depois&&depois.trocas_usadas!=null)?+depois.trocas_usadas:(+(antes&&antes.trocas_usadas)||0)+1,max=+(antes&&antes.trocas_max)||2;
+  var lib=aparelhoTrocaLibera(antes);
+  if(usadas>=max)return 'Troca feita. Você usou as '+max+' trocas do mês; a próxima só poderá ser feita '+(lib?'a partir de '+lib:'30 dias depois da primeira')+'.';
+  return 'Troca feita. '+(max-usadas>1?'Restam '+(max-usadas)+' trocas':'Resta 1 troca')+' neste mês.';
 }
 var aparelhoCarregando=false;
 function aparelhosCarregar(cb){
@@ -14486,7 +14511,7 @@ function aparelhoRemover(ref,depois){
   client.rpc('endodirect_aparelho_remover',{p_device_id:getDeviceId(),p_ref:ref}).then(function(res){
     var d=(res&&!res.error)?res.data:null;
     if(d&&d.ok){depois&&depois(true,d);return;}
-    var msg=(d&&d.motivo==='limite')?'Você já fez as 2 trocas dos últimos 30 dias.'+(d.proxima_troca?' A próxima fica disponível em '+aparelhoDia(d.proxima_troca)+'.':'')
+    var msg=(d&&d.motivo==='limite')?'Você já ultrapassou a cota de 2 trocas de aparelho a cada 30 dias. A próxima troca só poderá ser feita '+(d.proxima_troca?'a partir de '+aparelhoDia(d.proxima_troca):'30 dias depois da primeira')+'.'
       :'Não foi possível remover o aparelho. Tente de novo.';
     try{notify(msg,'error');}catch(e){}
     depois&&depois(false,d);
@@ -14500,23 +14525,25 @@ function aparelhoBloqueadoMostrar(){
     o.style.cssText='position:fixed;inset:0;z-index:99998;background:rgba(6,11,22,.96);display:flex;align-items:center;justify-content:center;padding:1.2rem;overflow-y:auto';
     document.body.appendChild(o);
   }
-  var casca=function(meio){
+  var casca=function(meio,semTroca){
     return '<div style="max-width:440px;width:100%;background:#121c33;border:1px solid #2a3a5c;border-radius:16px;padding:1.6rem 1.4rem;text-align:center;color:#fff;font-family:inherit">'
       +'<div style="font-size:2rem">📱</div><div style="font-size:1.12rem;font-weight:800;margin:.4rem 0">Sua conta já está em 2 aparelhos</div>'
-      +'<p style="font-size:.84rem;color:#9aa3b2;line-height:1.6;margin:.2rem 0 1rem">A conta é pessoal e fica em até <b>2 aparelhos</b>. Para usar neste, remova um dos aparelhos abaixo. Você pode trocar de aparelho até <b>2 vezes a cada 30 dias</b>.</p>'
+      +'<p style="font-size:.84rem;color:#9aa3b2;line-height:1.6;margin:.2rem 0 1rem">A conta é pessoal e fica em até <b>2 aparelhos</b>. '+(semTroca?'':'Para usar neste, remova um dos aparelhos abaixo. ')+'Você pode trocar de aparelho até <b>2 vezes a cada 30 dias</b>.</p>'
       +meio
       +'<div style="display:flex;gap:.5rem;justify-content:center;margin-top:1rem;flex-wrap:wrap"><button type="button" id="aparelho-bloq-tentar" class="btn btn-outline btn-sm" style="color:#fff;background:transparent;border-color:#3b5a8c">Tentar de novo</button><button type="button" id="aparelho-bloq-sair" class="btn btn-outline btn-sm" style="color:#fff;background:transparent;border-color:#3b5a8c">Sair</button></div>'
       +'<p style="font-size:.72rem;color:#7d8899;line-height:1.5;margin:1rem 0 0">Trocou de celular e não consegue entrar? Escreva para <b>contato@endodirect.com.br</b>.</p></div>';
   };
   o.innerHTML=casca('<div style="font-size:.8rem;color:#9aa3b2">Carregando seus aparelhos…</div>');
+  var dadosAp=null;
   var ligar=function(){
     var bs=document.getElementById('aparelho-bloq-sair');if(bs)bs.addEventListener('click',function(){try{doLogout();}catch(e){location.reload();}});
     var bt=document.getElementById('aparelho-bloq-tentar');if(bt)bt.addEventListener('click',function(){deviceSlot={uid:null,ok:false,emVoo:false};claimDeviceSlot();});
     o.querySelectorAll('[data-aparelho-remover]').forEach(function(b){b.addEventListener('click',function(){
-      if(!confirm('Remover "'+(b.getAttribute('data-aparelho-nome')||'este aparelho')+'" da sua conta e entrar neste aparelho? Isso conta como 1 das 2 trocas do mês.'))return;
+      if(!confirm(aparelhoTrocaConfirmaTxt(dadosAp,'Remover "'+(b.getAttribute('data-aparelho-nome')||'este aparelho')+'" da sua conta e entrar neste aparelho?')))return;
       b.disabled=true;b.textContent='Removendo…';
-      aparelhoRemover(b.getAttribute('data-aparelho-remover'),function(ok){
+      aparelhoRemover(b.getAttribute('data-aparelho-remover'),function(ok,r){
         if(!ok){aparelhoBloqueadoMostrar();return;}
+        try{notify(aparelhoTrocaFeitaTxt(dadosAp,r),'ok');}catch(e){}
         deviceSlot={uid:null,ok:false,emVoo:false};claimDeviceSlot(); // agora há vaga: este aparelho entra
       });
     });});
@@ -14524,7 +14551,8 @@ function aparelhoBloqueadoMostrar(){
   aparelhosCarregar(function(d,err){
     if(!document.getElementById('aparelho-bloq-ov'))return;
     if(!d){o.innerHTML=casca('<div style="font-size:.8rem;color:#f0a0a0">Não foi possível carregar seus aparelhos'+(err?' ('+esc(err)+')':'')+'.</div>');ligar();return;}
-    o.innerHTML=casca(aparelhosListaHTML(d,true)+aparelhosTrocasHTML(d,true));
+    dadosAp=d;
+    o.innerHTML=casca(aparelhosTrocasHTML(d,true)+aparelhosListaHTML(d,true),(+d.trocas_usadas||0)>=(+d.trocas_max||2));
     ligar();
   });
 }
@@ -14540,11 +14568,11 @@ function aparelhosPerfilRender(){
     var b2=document.getElementById('perfil-aparelhos');if(!b2)return;
     if(!d){b2.innerHTML='<div class="card">'+cab+'<div style="font-size:.8rem;color:var(--t2)">Não foi possível carregar seus aparelhos agora.</div></div>';return;}
     if(d.isento){b2.innerHTML='<div class="card">'+cab.replace(/<p[\s\S]*<\/p>/,'')+'<div style="font-size:.8rem;color:var(--t2)">Conta de demonstração: sem limite de aparelhos.</div></div>';return;}
-    b2.innerHTML='<div class="card">'+cab+aparelhosListaHTML(d,false)+aparelhosTrocasHTML(d,false)+'</div>';
+    b2.innerHTML='<div class="card">'+cab+aparelhosTrocasHTML(d,false)+aparelhosListaHTML(d,false)+'</div>';
     b2.querySelectorAll('[data-aparelho-remover]').forEach(function(b){b.addEventListener('click',function(){
-      if(!confirm('Remover este aparelho da sua conta? Ele vai precisar entrar de novo, e isso conta como 1 das 2 trocas do mês.'))return;
+      if(!confirm(aparelhoTrocaConfirmaTxt(d,'Remover "'+(b.getAttribute('data-aparelho-nome')||'este aparelho')+'" da sua conta? Ele vai precisar entrar de novo.')))return;
       b.disabled=true;b.textContent='Removendo…';
-      aparelhoRemover(b.getAttribute('data-aparelho-remover'),function(ok){if(ok){try{notify('Aparelho removido.','ok');}catch(e){}}aparelhosPerfilRender();});
+      aparelhoRemover(b.getAttribute('data-aparelho-remover'),function(ok,r){if(ok){try{notify(aparelhoTrocaFeitaTxt(d,r).replace('Troca feita.','Aparelho removido.'),'ok');}catch(e){}}aparelhosPerfilRender();});
     });});
   });
 }

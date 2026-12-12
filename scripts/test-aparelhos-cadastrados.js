@@ -65,11 +65,11 @@ vm.runInContext(`
   function getDeviceId(){return 'dev_este_123456';}
   function notify(m,t){avisos.push(m);}
   function doLogout(){saiu++;}
-  function confirm(){return confirma;}
+  var confirmas=[];function confirm(m){confirmas.push(m);return confirma;}
   function claimDeviceSlot(){chamadas.push(['claim']);}
   function getSupabaseClient(){return {rpc:function(n,a){chamadas.push([n,a]);var r=respostas[n];return Promise.resolve(typeof r==='function'?r(a):r);}};}
 `, ctx);
-['aparelhoNome', 'aparelhoData', 'aparelhoDia', 'aparelhosListaHTML', 'aparelhosTrocasHTML', 'aparelhosCarregar', 'aparelhoRemover', 'aparelhoBloqueadoFechar',
+['aparelhoNome', 'aparelhoData', 'aparelhoDia', 'aparelhoTrocaLibera', 'aparelhoTrocaConfirmaTxt', 'aparelhoTrocaFeitaTxt', 'aparelhosListaHTML', 'aparelhosTrocasHTML', 'aparelhosCarregar', 'aparelhoRemover', 'aparelhoBloqueadoFechar',
   'aparelhoBloqueadoMostrar', 'aparelhosPerfilRender'].forEach((n) => vm.runInContext(corpo(n), ctx));
 const run = (c) => vm.runInContext(c, ctx);
 const doc = dom.window.document;
@@ -98,11 +98,20 @@ let h = run('aparelhosListaHTML(__d,true)');
 ok((h.match(/data-aparelho-remover=/g) || []).length === 2 && /Remover e entrar aqui/.test(h), 'tela de bloqueio: cada aparelho cadastrado tem "Remover e entrar aqui"');
 ok(/data-aparelho-remover="r&quot;2&lt;"/.test(h) && !/r"2</.test(h), 'referência do aparelho escapada no HTML');
 ok(/iPhone · app Endodirect/.test(h) && /Windows · Chrome/.test(h) && /Último uso:/.test(h), 'lista com nome legível e último uso');
-ok(/1 de 2<\/b> nos últimos 30 dias/.test(run('aparelhosTrocasHTML(__d,true)')), 'mostra as trocas usadas no mês');
+// Quantas trocas faltam (professor, 12/12/2026: "ficar ciente de quantas faltam no mês e saber que o limite é assim")
+run('__d.troca_libera_em="2026-12-20T12:00:00Z"');
+ok(/Você tem <b>1 troca de aparelho<\/b> disponível neste mês\. Depois dela, a próxima só poderá ser feita a partir de <b>20\/12<\/b>/.test(run('aparelhosTrocasHTML(__d,true)')), 'com 1 troca usada: diz que resta 1 e quando volta');
+ok(/a próxima troca só poderá ser feita a partir de 20\/12/.test(run('aparelhoTrocaConfirmaTxt(__d,"Remover?")')) && /2ª e última troca do mês/.test(run('aparelhoTrocaConfirmaTxt(__d,"Remover?")')), 'confirmação da 2ª troca: última do mês e a data da próxima');
+ok(/Você usou as 2 trocas do mês; a próxima só poderá ser feita a partir de 20\/12/.test(run('aparelhoTrocaFeitaTxt(__d,{ok:true,trocas_usadas:2})')), 'depois da 2ª troca: avisa a data da próxima');
+run('__d.trocas_usadas=0;__d.troca_libera_em=null');
+ok(/Você tem <b>2 trocas de aparelho<\/b> disponíveis neste mês\. O limite é de 2 trocas a cada 30 dias/.test(run('aparelhosTrocasHTML(__d,true)')), 'sem trocas usadas: 2 disponíveis e o limite');
+ok(/1ª troca do mês\. Depois dela, ainda resta 1 troca \(o limite é de 2 a cada 30 dias\)/.test(run('aparelhoTrocaConfirmaTxt(__d,"Remover?")')), 'confirmação da 1ª troca: resta 1');
+ok(run('aparelhoTrocaFeitaTxt(__d,{ok:true,trocas_usadas:1})') === 'Troca feita. Resta 1 troca neste mês.', 'depois da 1ª troca: resta 1');
+run('__d.trocas_usadas=1');
 run('__d.trocas_usadas=2;__d.proxima_troca="2026-12-10T12:00:00Z"');
 h = run('aparelhosListaHTML(__d,true)');
 ok(!/data-aparelho-remover/.test(h), 'sem trocas no mês: nenhum botão de remover');
-ok(/A próxima fica disponível em <b>10\/12<\/b>/.test(run('aparelhosTrocasHTML(__d,true)')), 'sem trocas: diz quando volta a poder trocar');
+ok(/Você já usou as <b>2 trocas de aparelho<\/b> permitidas a cada 30 dias\. A próxima troca só poderá ser feita a partir de <b>10\/12<\/b>/.test(run('aparelhosTrocasHTML(__d,true)')) && /aparelho-trocas-fim/.test(run('aparelhosTrocasHTML(__d,true)')), 'sem trocas: aviso em destaque com a data em que volta a poder trocar');
 run('__d.trocas_usadas=1;__d.proxima_troca=null;__d.aparelhos[0].este=true');
 h = run('aparelhosListaHTML(__d,false)');
 ok(/Este aparelho/.test(h) && (h.match(/data-aparelho-remover=/g) || []).length === 1 && /Remover</.test(h), 'Perfil: "Este aparelho" sem botão; o outro com "Remover"');
@@ -114,12 +123,15 @@ ok(/Este aparelho/.test(h) && (h.match(/data-aparelho-remover=/g) || []).length 
   await espera(); await espera();
   const ov = doc.getElementById('aparelho-bloq-ov');
   ok(!!ov && /Sua conta já está em 2 aparelhos/.test(ov.textContent) && ov.querySelectorAll('[data-aparelho-remover]').length === 2, 'tela de bloqueio: título e os 2 aparelhos com botão de remover');
+  ok(ov.innerHTML.indexOf('aparelho-trocas') >= 0 && ov.innerHTML.indexOf('aparelho-trocas') < ov.innerHTML.indexOf('data-aparelho-remover'), 'tela de bloqueio: quantas trocas faltam ANTES da lista');
   ok(/contato@endodirect\.com\.br/.test(ov.textContent) && !!doc.getElementById('aparelho-bloq-sair'), 'tela de bloqueio: Sair e o contato do suporte');
   ok(run("chamadas[0][0]==='endodirect_aparelhos_meus'&&chamadas[0][1].p_device_id==='dev_este_123456'"), 'tela de bloqueio: busca os aparelhos com o id deste aparelho');
   ov.querySelector('[data-aparelho-remover="r1"]').click();
   await espera(); await espera();
   ok(run("chamadas.some(function(c){return c[0]==='endodirect_aparelho_remover'&&c[1].p_ref==='r1'&&c[1].p_device_id==='dev_este_123456';})"), 'remover: manda a referência do aparelho escolhido');
   ok(run("chamadas[chamadas.length-1][0]==='claim'") && run('deviceSlot.ok===false&&deviceSlot.emVoo===false'), 'depois de remover, este aparelho pede a vaga de novo (registro zerado)');
+  ok(/2ª e última troca do mês/.test(run('confirmas[confirmas.length-1]')), 'tela de bloqueio: a confirmação diz qual troca é esta');
+  ok(run('avisos.some(function(a){return /Troca feita\\. Você usou as 2 trocas do mês/.test(a);})'), 'tela de bloqueio: depois da troca, avisa quantas faltam');
   run('confirma=false;chamadas.length=0');
   ov.querySelector('[data-aparelho-remover]') && ov.querySelector('[data-aparelho-remover]').click();
   await espera();
@@ -132,7 +144,7 @@ ok(/Este aparelho/.test(h) && (h.match(/data-aparelho-remover=/g) || []).length 
   run("confirma=true;respostas.endodirect_aparelho_remover={data:{ok:false,motivo:'limite',proxima_troca:'2026-12-10T12:00:00Z'}};avisos.length=0");
   run('aparelhoRemover("r1",function(){})');
   await espera();
-  ok(run('avisos[0]') && /2 trocas/.test(run('avisos[0]')) && /10\/12/.test(run('avisos[0]')), 'limite de trocas: o aluno vê quando poderá trocar');
+  ok(run('avisos[0]') && /ultrapassou a cota de 2 trocas/.test(run('avisos[0]')) && /a partir de 10\/12/.test(run('avisos[0]')), 'limite de trocas: ultrapassou a cota e vê quando poderá trocar');
 
   // Perfil
   run('respostas.endodirect_aparelhos_meus={data:__d}');
