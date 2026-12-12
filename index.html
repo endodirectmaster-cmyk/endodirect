@@ -2989,7 +2989,10 @@ html[data-theme="light"] .dir-back{background:#f8f9fc;border-color:var(--bd2);co
    azul na aba aberta e o rótulo "Nesta área" acima. Vale no painel do aluno e no do professor. As pílulas continuam no
    alternador Grade/Cobertura do professor. */
 .area-abas-rot{font-size:.7rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--t3);margin:.35rem 0 .5rem}
-.area-abas.area-abas-barra{flex-wrap:nowrap;gap:.2rem;border-bottom:1px solid var(--bd2);margin:0 0 .9rem;overflow-x:auto;scrollbar-width:none}
+.area-abas.area-abas-barra{flex-wrap:nowrap;gap:.2rem;border-bottom:1px solid var(--bd2);margin:0 0 .9rem;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+/* 🧨 12/12/2026: o traço da aba desce 1px sobre a linha de baixo, e com overflow-x:auto a barra rolava 1px na vertical.
+   No Chrome antigo (sem scrollbar-width) aparecia uma barrinha de rolagem com setas na ponta direita das abas. */
+.area-abas-barra::-webkit-scrollbar{display:none}
 .area-abas-barra .area-aba{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;margin-bottom:-1px;padding:.7rem 1.1rem .65rem;font-size:1.05rem;line-height:1.2;color:var(--t2);gap:.5rem}
 .area-abas-barra .area-aba:hover{color:var(--tx);border-bottom-color:var(--bd2)}
 .area-abas-barra .area-aba:focus-visible{outline:2px solid var(--blue);outline-offset:-2px;border-radius:6px}

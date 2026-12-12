@@ -8,6 +8,13 @@ atualizado: 2026-12-12
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🧹 BARRINHA NAS ABAS DA ÁREA (2026-12-12, v615).** Foto do professor no painel do aluno: *"eu só não entendi essa
+  pequena barra [...] Se estiver aparecendo, retirar essa barrinha."* Era real, e aparecia no Chrome antigo do mesmo
+  computador do caso dos podcasts (v614). 🧨 O traço da aba aberta desce 1px sobre a linha de baixo, e a barra tinha
+  `overflow-x:auto`, que torna a rolagem vertical automática também: a barra rolava 1px na vertical. Nos navegadores
+  novos, `scrollbar-width:none` escondia a barra de rolagem; no Chrome anterior à versão 121 essa regra não existe, e
+  surgia a barrinha com setas na ponta direita. Agora `overflow-y:hidden` e `::-webkit-scrollbar{display:none}`. O visual
+  não muda. **Regra:** toda barra com `scrollbar-width:none` leva também o `::-webkit-scrollbar{display:none}`.
 - **🎧 PODCASTS DO ALUNO SEM `:is()` (2026-12-12, v614).** Print do professor: *"A página do podcast no painel do
   aluno ficou esquisita, não ficou semelhante à do painel do professor"*. O aluno, no Chrome, via os episódios em
   lista, sem card e com a barra de áudio nativa; o painel do professor, no Edge, estava certo. No Chromium atual a
