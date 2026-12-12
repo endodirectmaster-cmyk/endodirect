@@ -26,7 +26,21 @@ ok('número da aba aberta em selo azul', html.indexOf('.area-abas-barra .area-ab
 ok('foco do teclado visível na aba', /\.area-abas-barra \.area-aba:focus-visible\{outline:2px solid var\(--blue\)/.test(html));
 ok('no celular: sem ícone e aba mais justa, para as três caberem',
   /@media\(max-width:600px\)\{\.area-abas-barra \.area-aba\{padding:\.6rem \.55rem;font-size:\.92rem;gap:\.35rem\}\.area-aba-ico\{display:none\}/.test(html));
-ok('a frase embaixo da barra fica maior e mais legível', html.indexOf('.area-abas-barra+.area-aba-nota{font-size:.86rem;color:var(--t2)}') >= 0);
+// Sem frase embaixo da barra (professor, 12/12/2026: "Retira essas frases").
+ok('sem a frase embaixo da barra (nem a classe dela)', html.indexOf('area-aba-nota') < 0
+  && html.indexOf('Cada diretriz tem resumo, flashcards e mapa mental') < 0
+  && html.indexOf('Os capítulos seguem a ordem de estudo da área') < 0
+  && html.indexOf('Os principais estudos da área, um resumo por estudo') < 0);
+// Traço que desliza (professor, 12/12/2026: "quando clica de um para o outro, o azulzinho embaixo vai modificando").
+ok('o traço corre por transform e width, com curva suave',
+  /\.area-abas-ind\{position:absolute;left:0;bottom:-1px;height:3px;background:var\(--blue\);pointer-events:none;transition:transform \.32s [^;]+,width \.32s/.test(html));
+ok('durante a corrida o traço fixo da aba some (não fica traço duplo)', html.indexOf('.area-abas-anim .area-aba.on{border-bottom-color:transparent}') >= 0);
+ok('a barra é a referência de posição do traço', html.indexOf('.area-abas.area-abas-barra{position:relative}') >= 0);
+ok('quem pediu menos movimento no sistema não vê a corrida', /function areaAbasDeslizar\(raiz,de\)\{[\s\S]{0,400}prefers-reduced-motion: reduce/.test(html));
+ok('aluno: guarda a posição antes do clique e corre depois do redesenho',
+  /\[data-dir-aba\]'\)\.forEach\(function\(b\)\{b\.addEventListener\('click',function\(\)\{var _de=areaAbaPos\(root\);[\s\S]{0,240}?renderDiretrizesInto\(root\);areaAbasDeslizar\(root,_de\);/.test(html));
+ok('professor: o mesmo, dentro do painel do professor',
+  /\[data-admref-aba\]'\)\.forEach\(function\(b\)\{b\.addEventListener\('click',function\(\)\{var _am=document\.getElementById\('adm-main'\),_de=areaAbaPos\(_am\);[^}]*rerenderRef\(\);areaAbasDeslizar\(document\.getElementById\('adm-main'\),_de\);/.test(html));
 
 // Tema escuro mais claro (professor, 12/12/2026: "só na tela escura deixar ela mais visível, porque ficou muito escuro").
 ok('escuro: nome das abas quase branco', html.indexOf('html[data-theme="dark"] .area-abas-barra .area-aba{color:#dbe3f2}') >= 0);
