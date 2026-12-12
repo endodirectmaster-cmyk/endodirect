@@ -183,7 +183,11 @@ comercial entram como um comunicado"*):**
    empresa só se fala de FDA/Anvisa ou de lançamento) e escreve `candidatas.json`, `lote.md` (o pedido do
    `classifyNews`, de lib/news.js ~:281-331) e `saude.json`. Zero candidatas → pule.
 3. Para cada candidata, decida a categoria (acima) e grave `$T/news/respostas.json`:
-   `{"itens":[{"id":"news:…","categoria":"aprovacao|lancamento|restricao|fora","droga":"…","data_evento":"AAAA-MM-DD","resumo":"2-3 linhas: o que foi aprovado, lançado ou restringido, por qual órgão, para qual indicação","orgao":"…"}]}`.
+   `{"itens":[{"id":"news:…","categoria":"aprovacao|lancamento|restricao|fora","titulo":"título em português","droga":"…","data_evento":"AAAA-MM-DD","resumo":"2-3 linhas: o que foi aprovado, lançado ou restringido, por qual órgão, para qual indicação","orgao":"…"}]}`.
+   **Título em português, sempre** (professor, 12/12/2026: *"a notícia toda e até o título, deixa tudo em português"*):
+   tradução fiel, sem o nome do site no fim ("- GOV.BR"). Vai para o `titulo_pt`, que é o que a tela, o push e a
+   newsletter mostram; o `titulo` guarda o original, que a checagem usa para não repetir a notícia. A fonte continua
+   sendo a FDA, a Anvisa ou a empresa. Sem `titulo`, o `validar` recusa.
    Com `fora` basta `{"id":"…","categoria":"fora"}`.
 4. `node $F/noticias.js validar $T/news` → `classifyNews` (com a 2ª trava de data) + `buildBreakingItem`. Aprovação:
    `pushPendente: true` quando a fonte é oficial (`isBreakingTrusted`). **O push sai NA HORA** (professor, 11/12/2026:

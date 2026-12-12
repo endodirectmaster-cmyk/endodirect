@@ -2983,6 +2983,16 @@ try {
   fail('expressão da lista do professor voltou ao texto da interface (index.html):\n' + out);
 }
 
+// Pedidos de 12/12/2026 (prints do Mural): card recolhido com o quadro Resultado espremido (DCRM 3.0) e notícias
+// da FDA com título em inglês ("a notícia toda e até o título, deixa tudo em português").
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-mural-recolhido-e-noticia-pt.js')], { stdio: 'pipe' });
+  ok('card recolhido com o quadro Resultado inteiro e notícia com título em português');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('card recolhido ou título da notícia voltou ao defeito de 12/12/2026:\n' + out);
+}
+
 // REVISÃO NO FORMATO NOVO (01/12/2026; professor: "vamos melhorar também o layout aqui das revisões, deixá-lo mais
 // moderno, e mais funcional e bonito"): sessão de hoje com anel, números como atalhos, previsão de 7 dias pelas datas
 // de vencimento, lista com busca e filtros, reset no menu ⋯ com confirmação. A agenda (srUpdate, fila, 20 novos/dia)
