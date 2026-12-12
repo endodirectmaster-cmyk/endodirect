@@ -1,6 +1,6 @@
 ---
 tags: [cofre, processo]
-atualizado: 2026-12-09
+atualizado: 2026-12-12
 ---
 
 # Convenções de Trabalho
@@ -40,6 +40,13 @@ Lista viva: o que já foi julgado e NÃO volta a ser trazido. Cada entrada nova 
 - **Citação literal da diretriz-fonte:** recomendação numerada com força e evidência entre parênteses
   ("II-6-1 (1B): controlar bem a dor é necessário"). Em 09/12 ele mandou trocar "é essencial" mesmo nesses
   casos, então a exceção vale para o RESTO do texto da recomendação, não para o adjetivo de ênfase.
+- **Rótulos escolhidos por ele** (12/12/2026): "💡 Na prática:" do resumo do radar (02/08) e "Na prática" do card
+  e da página do Mural (protótipo de 06/12). Não é bordão.
+- **"liga/ligar" no sentido literal:** o hormônio se liga ao receptor, a proteína ligadora, "liga o acompanhamento"
+  no sentido de acionar. Só sai o "liga" de associação ("X liga obesidade a câncer").
+- **Campo interno de código nunca entra no pente** (12/12/2026): `nota_tipo`, `veredito`, `icone`, `tipo_estudo`,
+  `resultado_tipo`, `metanalise_base`, `certeza`, `origem` das questões, `tipo` dos fluxogramas. O valor sem
+  acento é comparado no código ("extensao"): pôr acento apaga o bloco na tela sem erro nenhum.
 
 ## 📂 PASTA COMUM DO DRIVE PARA ARTIGOS (02/12/2026)
 

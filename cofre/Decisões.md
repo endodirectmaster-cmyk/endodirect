@@ -8,6 +8,31 @@ atualizado: 2026-12-12
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🧹 PENTE FINO DE 12/12/2026 — CONTEÚDO DO BANCO (1.813 textos).** Mesmo pedido da v609, agora no conteúdo
+  gravado: questões (455), aulas e questões da EMC (547), Resumos (265), cards e páginas do Mural (278),
+  discussões (116), resumos do radar (133), avisos (14), mapas mentais (4) e flashcards (1).
+  - **Como foi achado:** exportei os 133.666 textos que aparecem na tela e passei o hunspell pt_BR/en_US. O erro de
+    acento saiu por comparação com o próprio corpus (a palavra aparece certa em outro lugar); o erro de uma letra,
+    pelo mesmo caminho; as palavras vetadas, por regex com lista de exceções. Quatro revisores julgaram os pacotes,
+    cada correção conferida por script (só acento muda só o acento; trecho trocado tem de ser único, sem mudar
+    número e sem introduzir palavra vetada).
+  - **O que mudou:** 740 textos com acento faltando ("lipidico", "pressao", "classificacao", sobretudo nas questões
+    da EMC), 199 com erro de letra ou lixo de PDF (rodapé "…prova_alta impressao.indd N" colado em questão;
+    "populaçção", "radioido", "levonogestrel", "doxarrubicina", "warfarina" → varfarina), e as expressões vetadas:
+    "essencial" de ênfase (213), "liga/ligam" no sentido de associar (159), adjetivo de ênfase (142), "na prática"
+    como bordão (135), "basta/não basta" (111), "pedem" sem sujeito pessoa (100), "capturar" (55), "desempenha papel
+    fundamental" (42), "entregar" (39) e famílias menores ("vai além de", "freio", "vale lembrar",
+    "fator limitante", "gargalo", FT4 → T4 livre). Nas discussões, o rótulo "💡 **O que muda na
+    prática** —" virou "💡 **Aplicação clínica** —" (153 trechos), o nome que ele escolheu para o cabeçalho.
+  - **Como foi gravado:** 22 lotes de SQL por trecho (posição e tamanho), com guarda de md5 antes e depois de cada
+    texto, tudo ou nada por lote, e backup de cada texto em `endodirect_tarefa_cc_bkp` (etapa `pente_1212`, 1.813
+    linhas). **Conferido depois:** a impressão md5 de cada origem bate com a esperada, nenhum caminho vazio.
+  - **Não foi tocado:** campo interno de código (`nota_tipo`, `veredito`, `icone`, `tipo_estudo`, `resultado_tipo`,
+    `metanalise_base`, `certeza`, `origem` das questões, `tipo` dos fluxogramas). 🧨 `resultado_tipo` "extensao"
+    entrou na primeira lista de correções e foi tirado: o `index.html` compara o valor sem acento.
+  - **Para o professor decidir:** "os autores pedem" com sujeito pessoa (~65 no Mural, ~10 no acervo); "obesidade
+    essencial" (19 campos, um artigo, termo técnico?); "Não suspender medicação essencial"; "ligando" no título de
+    uma tabela de questão.
 - **🧹 PENTE FINO DE 12/12/2026 — INTERFACE (v609).** Pedido do professor: *"faça um pente fino completo para ver se
   ainda tem algum erro ortográfico ou expressão de IA na plataforma. Se sim, conserte tudo"*. No texto fixo da tela
   saíram: "não basta estar acima dela" e "não basta manter" (metas de lípides), dois "basta qualquer redução" (→ "é
@@ -18,8 +43,9 @@ Log de decisões de produto e técnicas (mais recentes no topo).
   - **Ficou, de propósito:** o núcleo `CLINICAL_GUIDELINES` e as instruções para a IA, que citam as palavras para
     proibi-las; uso literal ("Entregar o simulado?", "é o que liga o seu acompanhamento" no sentido de acionar);
     "Endocrinologia Essencial", nome de curso.
-  - **Espera o professor:** o rótulo "💡 Na prática:" do resumo do radar (fixo do molde, em ~1.100 itens) e o título
-    "Na prática" do card do Mural. É a mesma família de "O que isto muda na prática".
+  - **Ficou também:** o rótulo "💡 Na prática:" do resumo do radar, que ele mesmo escolheu em 02/08/2026, e o título
+    "Na prática" do card e da página do Mural, que é do protótipo aprovado em 06/12 (v586). Não é bordão: é rótulo
+    escolhido por ele.
   - Teste `scripts/test-pente-fino-interface.js` (8 trocas travadas + varredura geral da tela).
 - **📲 BREAKING NEWS DA CHECAGEM DE NOTÍCIAS NOTIFICA NA HORA (2026-12-12).** O professor não recebeu o push da aprovação
   do orforglipron (Foundayo) pela FDA e decidiu: *"Deve sair concomitantemente a hora que for publicado no mural"*.
