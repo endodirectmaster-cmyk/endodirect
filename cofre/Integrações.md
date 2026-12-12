@@ -1,6 +1,6 @@
 ---
 tags: [cofre, integracoes]
-atualizado: 2026-11-23
+atualizado: 2026-12-12
 ---
 
 # Integrações
@@ -41,6 +41,7 @@ Os e-mails de auth (confirmação de cadastro, redefinir senha) devem sair do En
 - **Caixa no painel (professor):** painel → **Suporte** lista os tickets (mais novos primeiro) com **badge "(N)"** das não respondidas. Responder ali envia a resposta ao aluno (de `suporte@`, citando a mensagem original) e marca o ticket como respondido. Endpoints via `kind` no `api/ai.js`: `support_list` e `support_reply` (exigem **admin** — `lib/admin-auth.js` valida Bearer token de sessão Supabase contra a tabela `endodirect_admins`).
 - **💬 O FEEDBACK DO APP CAI NESTA MESMA CAIXA (desde 03/08).** O modal de Feedback (⭐ + categoria + tipo + texto) manda pelo **mesmo** `kind:'support'`, com `category` = **`Feedback · <categoria>`** e a nota no corpo da mensagem (`⭐⭐⭐⭐ 4/5 · Flashcards · Problema`). O `context` diz se foi **espontâneo** (botão da topbar) ou **pedido no app** (convite automático a quem assina há mais de 30 dias — ver `endodirect_meu_feedback()` em [[Dados e Supabase]]) e há quantos dias a pessoa assina. Não roteia por subespecialidade (só `Dúvida` roteia), então **fica com o supervisor**. ⚠️ Até 03/08 esse modal **descartava** o que o aluno escrevia — ver [[Decisões]].
 - **Tabela `endodirect_support`:** `id, created_at, name, email, category, context, message, status('new'|'answered'), reply, answered_at, answered_by`. **RLS ON sem policies** → só `service_role` acessa; a PII do aluno **não** é exposta a clientes (não fica no `endodirect_global_state`).
+- **📮 TUDO O QUE VAI AO ALUNO SAI VINCULADO A `suporte@endodirect.com.br` (12/12/2026).** Professor: *"Todas as suas mensagens devem estar vinculadas ao suporte@. Esse outro e-mail [a conta Gmail interna] é mais para assuntos internos nossos."* Vale para resposta que eu mando por fora do painel (Resend direto): remetente `Endodirect Suporte <suporte@endodirect.com.br>` e, no chamado, `answered_by = 'suporte@endodirect.com.br'`. A conta Gmail interna não aparece em nada que o aluno veja nem nos registros do suporte. O reply-to segue `contato@` (a caixa Zoho que de fato recebe; as notas não mostram `suporte@` como caixa de entrada).
 - **Env:** `RESEND_API_KEY`, `SUPPORT_FROM` (opcional), `SUPPORT_TO` (opcional), `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`.
 - **Limitação v1:** a resposta do aluno por e-mail chega na caixa de e-mail do suporte, não no painel; thread completa in-app = v2 (precisa webhook de e-mail de entrada → +1 função, barrado pelo teto 12/12). Ver [[Decisões]] (2026-06-24).
 
