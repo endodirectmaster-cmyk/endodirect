@@ -7820,7 +7820,7 @@ function ldlConduta(k){
   if(k==='extremo')return 'Terapia inicial com <b>estatina de alta intensidade + ezetimiba + anti-PCSK9</b> (recomendação forte, evidência alta).';
   if(k==='muitoalto')return 'Terapia inicial com <b>estatina de alta intensidade + ezetimiba</b>, e anti-PCSK9 conforme a meta (recomendação forte, evidência alta). Se não atingir a meta: acrescentar anti-PCSK9 ou ácido bempedoico.';
   if(k==='alto')return 'Estilo de vida <b>e</b> terapia farmacológica desde já: <b>estatina de alta intensidade + ezetimiba</b> como esquema inicial (recomendação forte, evidência alta). Se o LDL-c ou o não-HDL-c persistirem acima da meta: acrescentar anti-PCSK9 ou ácido bempedoico.';
-  return 'Estilo de vida para todos. Terapia farmacológica quando o LDL-c <b>ou</b> o não-HDL-c persistirem <b>30 mg/dL ou mais acima da meta</b> — não basta estar acima dela. A redução pedida (≥ 30%) costuma vir de estatina de moderada intensidade; a de alta intensidade, ou estatina + ezetimiba, quando a distância exigir ≥ 50%.';
+  return 'Estilo de vida para todos. Terapia farmacológica quando o LDL-c <b>ou</b> o não-HDL-c persistirem <b>30 mg/dL ou mais acima da meta</b>. A redução pedida (≥ 30%) costuma vir de estatina de moderada intensidade; a de alta intensidade, ou estatina + ezetimiba, quando a distância exigir ≥ 50%.';
 }
 // Esquema compatível com a REDUÇÃO que falta, pelas reduções médias da
 // diretriz. `emEstatina`: o LDL-c informado já é sob tratamento, então o que
@@ -7908,7 +7908,7 @@ function ldlCondutaHTML(cat,m,ldl,emEstatina){
     // ⚠️ Do alto para cima o não-HDL-c é meta coprimária (§5.1), com prioridade na
     // hipertrigliceridemia (§5.5): acima dela, "manter" contradiz a conduta da
     // categoria (revisão de 24/10, M3).
-    else if(a.naMeta&&!gatCat&&a.nhdlAcima)distancia='LDL-c na meta, mas o não-HDL-c ('+Math.round(a.nhdl)+' mg/dL) não está na meta dele (&lt; '+m.nhdl+'), que é coprimária (§5.1; com prioridade na hipertrigliceridemia, §5.5): <b>não basta manter — intensificar o tratamento</b>, como na conduta acima.';
+    else if(a.naMeta&&!gatCat&&a.nhdlAcima)distancia='LDL-c na meta, mas o não-HDL-c ('+Math.round(a.nhdl)+' mg/dL) não está na meta dele (&lt; '+m.nhdl+'), que é coprimária (§5.1; com prioridade na hipertrigliceridemia, §5.5): <b>intensificar o tratamento</b>, como na conduta acima.';
     else if(a.naMeta)distancia='LDL-c informado já abaixo da meta'+(a.porPct?' e com a redução mínima de '+m.red+'%':'')+': manter o esquema e reavaliar no seguimento.';
     // Abaixo do número da meta e fora dela só por falta da redução mínima (quem já
     // trata): "no limite da meta" era falso (revisão de 24/10, B7).
@@ -7921,7 +7921,7 @@ function ldlCondutaHTML(cat,m,ldl,emEstatina){
       // Com o gatilho vindo só do não-HDL-c, a tela diz de onde ele veio: o LDL-c,
       // sozinho, não pediria fármaco, e a frase abaixo pareceria contradizer o medido.
       distancia=(a.gatNhdl&&!a.gatLdl?'Há gatilho farmacológico pelo não-HDL-c (≥ 30 mg/dL acima da meta dele, &lt; '+m.nhdl+'). ':'')
-        +(a.limite?'O LDL-c de '+Math.round(ldl)+' está no limite da meta (ela é &lt; '+m.ldl+', estrita): basta <b>qualquer redução</b>'
+        +(a.limite?'O LDL-c de '+Math.round(ldl)+' está no limite da meta (ela é &lt; '+m.ldl+', estrita): é suficiente <b>qualquer redução</b>'
           :'Para chegar à meta (&lt; '+m.ldl+')'+(a.porPct?' com a redução mínima de '+m.red+'% (alvo ≤ '+Math.floor(a.alvo)+' mg/dL)':'')
           +', o LDL-c de '+Math.round(ldl)+' precisa cair <b>≥ '+Math.max(1,Math.ceil(a.red))+'%</b>')
         +(emEstatina?' <b>além do que a estatina atual já faz</b>':'')+': '+ldlEsquemaPelaReducao(redEsq,emEstatina,a.inclusivo)+'.'
@@ -8391,7 +8391,7 @@ function rcvMetasHTML(x){
   else if(gatCat&&!a.gatilho)red='Sem gatilho farmacológico: o LDL-c está '+(Math.round(d.ldl-m.ldl)>0?Math.round(d.ldl-m.ldl)+' mg/dL acima da meta':'no limite da meta (ela é &lt; '+m.ldl+')')
     +', e o gatilho é ≥ 30 mg/dL acima no LDL-c (≥ '+(m.ldl+30)+') ou no não-HDL-c (≥ '+(m.nhdl+30)+'), persistente (≥ 2 dosagens) e depois das mudanças de estilo de vida (rec. §5; leitura E-23).';
   // B2: LDL-c igual à meta estrita — antes, "Redução necessária: 0,0%".
-  else if(a.limite)red=nhPre+'<b>LDL-c no limite da meta:</b> a meta é estrita (&lt; '+m.ldl+'), e o LDL-c de '+Math.round(d.ldl)+' ainda não está nela — basta qualquer redução'+(lip.emTrat?' adicional ao esquema atual':'')+'.'+semBase;
+  else if(a.limite)red=nhPre+'<b>LDL-c no limite da meta:</b> a meta é estrita (&lt; '+m.ldl+'), e o LDL-c de '+Math.round(d.ldl)+' ainda não está nela — é suficiente qualquer redução'+(lip.emTrat?' adicional ao esquema atual':'')+'.'+semBase;
   else red=nhPre+'<b>Redução necessária: '+sbcN(a.red,1)+'%</b> = (LDL-c atual − alvo) ÷ LDL-c atual = ('+Math.round(d.ldl)+' − '+(a.porPct?Math.floor(a.alvo):m.ldl)+') ÷ '+Math.round(d.ldl)
     +(a.porPct?' — o alvo é o LDL-c atual, sem tratamento ('+Math.round(a.base)+'), menos '+m.red+'%, abaixo da meta de '+m.ldl+' (F5.1: meta e redução mínima valem juntas)':' — a meta é estrita (&lt; '+m.ldl+'): é preciso passar desse valor')
     +(lip.emTrat?'. É redução ADICIONAL ao esquema atual.':'.')+semBase;
@@ -18023,7 +18023,7 @@ function renderPlano(edit){
       +'<aside class="card plano-ajuda"><h2>O que o plano acrescenta</h2><ul>'
       +'<li><span class="plano-ajuda-ic" aria-hidden="true">⏳</span><div><b>Contagem regressiva</b>Os dias que faltam para a prova, no Dashboard e aqui.</div></li>'
       +'<li><span class="plano-ajuda-ic" aria-hidden="true">📊</span><div><b>Progresso do dia</b>Quantas questões faltam para fechar a meta de hoje.</div></li>'
-      +'<li><span class="plano-ajuda-ic" aria-hidden="true">✅</span><div><b>Checklist diário</b>Liga o Banco de questões, o Caderno de erros, o ponto fraco da semana e o Simulado.</div></li>'
+      +'<li><span class="plano-ajuda-ic" aria-hidden="true">✅</span><div><b>Checklist diário</b>Reúne o Banco de questões, o Caderno de erros, o ponto fraco da semana e o Simulado.</div></li>'
       +'</ul><p class="plano-ajuda-pe">A data e a meta podem ser mudadas quando o senhor quiser.</p></aside></div>';
     var sv=document.getElementById('plano-save');if(sv)sv.addEventListener('click',function(){
       var exam=(document.getElementById('plano-exam').value||'').trim()||'Minha prova';
@@ -18620,7 +18620,7 @@ function bancoEstadoHTML(estado){
   if(estado==='carregando')return '<div class="empty" data-banco-estado="carregando">'+ldHTML('Carregando o banco de questões…')+'</div>';
   if(estado==='erro')return '<div class="ref-soon" data-banco-estado="erro" style="margin-top:.2rem"><div class="ref-soon-ico">📡</div>'
     +'<h2>Não foi possível carregar o banco de questões</h2>'
-    +'<p>A conexão falhou antes de a lista completa chegar. As questões estão no servidor; basta tentar de novo.</p>'
+    +'<p>A conexão falhou antes de a lista completa chegar. As questões estão no servidor; tente de novo.</p>'
     +'<button class="btn btn-primary btn-sm" id="btn-banco-retry" style="margin-top:.6rem">🔄 Tentar de novo</button></div>';
   return '';
 }
@@ -22450,7 +22450,7 @@ var PRESC_KB=[
    lme:{aplicavel:false,observacao:'Levotiroxina é medicamento do componente básico da assistência farmacêutica.'},
    exames:{basais:['TSH','T4 livre','Anti-TPO'],monitorizacao:['TSH (e T4L) 6–8 semanas após início/ajuste','Após estável, TSH a cada 6–12 meses']},
    periodicidade:'Reavaliar TSH em 6–8 semanas após cada ajuste de dose.',
-   orientacoes:['Tomar em jejum, longe de cálcio/ferro/omeprazol','Aderência diária é essencial','Ajustar dose na gestação (necessidade aumenta)'],
+   orientacoes:['Tomar em jejum, longe de cálcio/ferro/omeprazol','Tomar todos os dias, sem pular doses','Ajustar dose na gestação (necessidade aumenta)'],
    alertas:['Iniciar com dose baixa em coronariopatas/idosos','Excesso → tireotoxicose iatrogênica e perda óssea']}},
   {keys:['hipertireoidismo','tireotoxicose','graves','metimazol','tiamazol','tapazol'],area:'Tireoide',
    data:{resumo:'Hipertireoidismo (ex.: Doença de Graves): tionamida (metimazol) + betabloqueador para sintomas.',
@@ -24669,7 +24669,7 @@ function dirFichaHTML(info,d){
     +'</div></div>');
   }
   if(info.seg)p.push('<div class="fx-sec"><div class="fx-band safe"><span class="fx-band-ico">'+esc(info.segIco||'⚠️')+'</span><span><b>Segurança —</b> '+mdInline(String(info.seg))+'</span></div></div>');
-  if(info.prat)p.push('<div class="fx-sec"><div class="fx-band prat"><span class="fx-band-ico">💡</span><span><b>O que muda na prática —</b> '+mdInline(String(info.prat))+'</span></div></div>');
+  if(info.prat)p.push('<div class="fx-sec"><div class="fx-band prat"><span class="fx-band-ico">💡</span><span><b>Aplicação clínica —</b> '+mdInline(String(info.prat))+'</span></div></div>');
   return '<div class="dir-ficha">'+p.join('')+'</div>';
 }
 // ---------------------------------------------------------------------------
