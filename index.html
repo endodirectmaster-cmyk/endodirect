@@ -3647,7 +3647,7 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 .vids-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:.55rem}
 .vids-item{position:relative;display:flex;align-items:center;gap:.8rem;width:100%;min-width:0;text-align:left;padding:.75rem .9rem;border:1px solid var(--bd);border-radius:var(--r);background:var(--surface);color:var(--tx);font-family:var(--font);cursor:pointer;overflow:hidden;transition:border-color .15s,background .15s}
 .vids-item:hover{border-color:var(--gold);background:var(--s2)}
-.vids-item:focus-visible,.vids-cont:focus-visible,.vids-atalho:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.vids-item:focus-visible,.vids-cont:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
 .vids-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:.14rem}
 .vids-nome{font-size:.88rem;font-weight:700;line-height:1.35}
 .vids-cap{font-size:.74rem;color:var(--t2);line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -3678,10 +3678,6 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 .vids-lado-l{display:flex;flex-direction:column;gap:.45rem}
 .vids-lado .vids-item{padding:.65rem .75rem;gap:.65rem}
 .vids-lado .vids-play{width:1.8rem;height:1.8rem;font-size:.68rem}
-/* Atalho no alto da grade de Áreas. */
-.vids-atalho{display:flex;align-items:center;gap:.8rem;width:100%;text-align:left;margin:.15rem 0 .1rem;padding:.8rem 1rem;border:1px solid var(--bd);border-radius:var(--r);background:var(--surface);color:var(--tx);font-family:var(--font);cursor:pointer;transition:border-color .15s,background .15s}
-.vids-atalho:hover{border-color:var(--gold);background:var(--s2)}
-.vids-ir{font-size:.78rem;font-weight:700;color:var(--blue2);white-space:nowrap;flex-shrink:0}
 /* A tela abre só com as áreas (13/12/2026); a área tocada mostra as aulas. */
 .vids-areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:.6rem;margin-top:1rem}
 .vids-area{display:flex;align-items:center;gap:.85rem;width:100%;min-width:0;text-align:left;padding:.95rem 1rem;border:1px solid var(--bd);border-radius:var(--r);background:var(--surface);color:var(--tx);font-family:var(--font);cursor:pointer;transition:border-color .15s,background .15s}
@@ -3697,8 +3693,6 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
   .vids-filtros .mv-busca,.vids-filtros .pod-sel{flex:1 1 100%;max-width:none}
   .vids-cont{max-width:none}
   .vids-cont .dash-cont-go{display:none}
-  .vids-atalho .vids-ir{font-size:0}
-  .vids-atalho .vids-ir::after{content:'›';font-size:1.25rem;color:var(--t3)}
 }
 /* ── PAINEL · ABA VIDEOAULAS DO CAPÍTULO (01/12/2026) ──────────────────────────────────
    Pedido do professor, com o print da aba aberta: "Deixar esse layout mais moderno, bonito.
@@ -26170,7 +26164,7 @@ function diretrizesViewHTML(){
         +'<p>A lista abaixo é a última cópia guardada neste aparelho. O acervo completo está no servidor; é só tentar de novo.</p>'
         +'<button class="btn btn-primary btn-sm" id="btn-resumos-retry" style="margin-top:.6rem">🔄 Tentar de novo</button></div>';
     }
-    return '<div class="ph"><h1>'+_T+'</h1></div>'+_avisoDir+offlineAvisoHTML()+vidsAtalhoHTML()
+    return '<div class="ph"><h1>'+_T+'</h1></div>'+_avisoDir+offlineAvisoHTML()
       +'<div class="dir-sub-grid resu-grade areas-grade">'+_areas.map(function(sub){
         // Degustação: a área com videoaula liberada avisa já na grade.
         var _vl=(_degU&&dirVideoAmostraDaSub(sub))?'<div class="dsb-vid">🎬 1 videoaula liberada</div>':'';
@@ -26408,8 +26402,6 @@ function bindDiretrizesView(root){
       if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)_revVai(dx<0?1:-1);
     });
   }
-  // Atalho "Videoaulas dos capítulos" no alto da grade de Áreas (13/12/2026).
-  var _vir=root.querySelector('[data-vids-ir]');if(_vir)_vir.addEventListener('click',function(){goPanel('vids');});
   // Último capítulo lido (Dashboard) e grifos: só na leitura do aluno (#resu-body).
   try{if(typeof resuPosRender==='function')resuPosRender(root);}catch(e){}
   var _revAbre=root.querySelector('[data-dir-revabre]');
@@ -26748,19 +26740,8 @@ function renderVids(tocar){
   }
   vidsTopo();
 }
-// Atalho no alto da grade de Áreas (a barra de baixo do celular tem "Áreas", não "Videoaulas").
-function vidsAtalhoHTML(){
-  try{
-    if(!currentUser||isAdminUser()||!canSeePanel('vids'))return '';
-    var col=vidsColetar(),n=col.itens.length;if(!n)return '';
-    var subs={};col.itens.forEach(function(x){subs[x.sub]=1;});var na=Object.keys(subs).length;
-    var txt=col.acesso==='liberada'?(n+(n===1?' videoaula liberada para você':' videoaulas liberadas para você'))
-      :(n+(n===1?' videoaula':' videoaulas')+' de '+na+(na===1?' área':' áreas')+', num lugar só');
-    return '<button type="button" class="vids-atalho" data-vids-ir><span class="vids-play" aria-hidden="true">▶</span>'
-      +'<span class="vids-txt"><span class="vids-nome">Videoaulas dos capítulos</span><span class="vids-meta">'+txt+'</span></span>'
-      +'<span class="vids-ir">Ver todas →</span></button>';
-  }catch(e){return '';}
-}
+// O atalho "Videoaulas dos capítulos" no alto da grade de Áreas saiu a pedido do professor (13/12/2026, v630):
+// a tela fica no menu (Estudar › Videoaulas; no celular, em "Mais").
 // Ordem de prioridade dos periódicos no mural (pedido do Rodolpho, 2026-07-04):
 // New England Journal of Medicine > The Lancet > Nature Reviews Endocrinology > JCEM > demais.
 // Prioridade por REVISTA, do maior fator de impacto para o menor. Professor,

@@ -8,6 +8,10 @@ atualizado: 2026-12-13
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🎬 SAI O ATALHO "VIDEOAULAS DOS CAPÍTULOS" DO ALTO DE ÁREAS (2026-12-13, v630).** Professor, com o print de Áreas:
+  *"Retirar esse botão e colocar essa ferramenta de videoaulas também no painel do professor."* Saíram
+  `vidsAtalhoHTML`, o `[data-vids-ir]` e o CSS `.vids-atalho`. A tela fica no menu (Estudar › Videoaulas; no celular,
+  em "Mais"). No painel do professor ela já estava desde a v628 (Conteúdo › Videoaulas, abaixo de Áreas).
 - **🎬 VIDEOAULAS ABREM PELAS ÁREAS, E A TELA ENTRA NO PAINEL DO PROFESSOR (2026-12-13, v628).** Professor, com o print
   da tela de Videoaulas (28 aulas de 5 áreas, todas abertas): *"Em vez de deixar todas abertas ao mesmo tempo, deixa
   aberto só, primeiramente, as áreas, que contém as aulas, e aí quando você clica na área, é que abre as aulas
@@ -41,7 +45,7 @@ Log de decisões de produto e técnicas (mais recentes no topo).
     do Standard diz "N videoaulas liberadas para você".
   - **Os cards do Mural em slides ficaram de fora:** ainda aguardam o "pode" do professor. O código foi
     revertido no branch só para esta publicação e volta num PR próprio.
-- **🧩 CARD DO MURAL EM SLIDES PAGINADOS POR BLOCOS (2026-12-13, v629, PR aguardando o "pode").** Professor, com
+- **🧩 CARD DO MURAL EM SLIDES PAGINADOS POR BLOCOS (2026-12-13, v629, PR #1352).** Publicado com o "pode" dele: *"Publicar a alteração do mural."* Professor, com
   duas prévias (primeiro slide de três cards e os três slides do card do GLP-1) e uma especificação: *"reorganizar os
   cards do Mural de Artigos (carrossel) para acabar com os espaços em branco entre o conteúdo e a conclusão"*, com PR e
   prints antes/depois, sem merge antes da aprovação. Alcance perguntado e respondido: **tela nova em todos os cards;

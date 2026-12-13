@@ -200,7 +200,7 @@ Professor: *"as videoaulas dos resumos tá muito escondido"*. Prévia aprovada (
 
 - **Onde:** item `data-p="vids"` no menu, grupo Estudar, logo abaixo de Áreas (`#panel-vids`, `#vids-body`).
   `PANEL_LABELS.vids='Videoaulas'`; `TABBAR_ALVO.vids='resu'` (no celular acende "Áreas"); `DEGUSTACAO_PANELS.vids`.
-  Atalho no alto da grade de Áreas: `vidsAtalhoHTML()` em `diretrizesViewHTML`, nível 1, com `[data-vids-ir]`.
+  O atalho no alto da grade de Áreas (`vidsAtalhoHTML`) saiu em 13/12/2026 (v630), a pedido do professor.
 - **Lista:** `vidsColetar()` junta os vídeos de todos os capítulos publicados (`privado`, não rascunho, tipo
   capítulo), sem repetir `src`; na degustação soma `dirVideosAmostra`. Agrupa por área na ordem de `DIR_SUBS`.
 - **Busca e filtro:** `vidsFiltra()` procura no título, capítulo e área; se não achar, nos `caps` do vídeo, e o
