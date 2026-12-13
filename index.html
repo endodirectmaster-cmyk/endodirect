@@ -3775,6 +3775,9 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 .ig-drag{cursor:grab;touch-action:none;user-select:none;color:var(--t3);font-size:1.05rem;line-height:1;padding:.1rem .4rem;border-radius:6px;border:1px solid transparent}
 .ig-drag:hover{color:var(--tx);background:var(--s2);border-color:var(--bd2)}
 .ig-fila-card.dtc-dragging{opacity:.55;outline:2px dashed var(--blue2);outline-offset:2px}
+/* Formulário da Questão do Dia: botões de criar × de editar uma questão da fila (13/12/2026). */
+.ig-form:not(.ig-editando) .ig-so-edicao{display:none!important}
+.ig-form.ig-editando .ig-so-novo{display:none!important}
 .ig-fila-card.dtc-dragging .ig-drag{cursor:grabbing}
 #ig-fila-lista.dtc-reordenando{user-select:none}
 .dir-tema-acts button{border:1px solid var(--bd2);background:var(--s2);color:var(--t2);border-radius:7px;width:27px;height:27px;font-size:.78rem;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1}
@@ -28710,11 +28713,13 @@ function admStoriesHTML(){
    +'<div id="ig-pendprof-panel" style="display:none;margin-top:.7rem">'+admPendByProfHTML()+'</div></div>'
    +'</div>'
    +'<div id="stview-manual" style="'+vs('manual')+'">'
-   +'<div class="card" style="margin-bottom:1rem"><div class="card-head"><span class="card-title">✏️ Criar / editar questão</span></div>'
+   // Editar uma questão da fila (professor, 13/12/2026: "quando eu aperto em editar, deveria existir um botão de salvar"):
+   // com igEditId, o formulário troca os botões de criação por "Salvar alterações" e "Cancelar edição".
+   +'<div class="card ig-form'+(igEditId?' ig-editando':'')+'" id="ig-form-card" style="margin-bottom:1rem"><div class="card-head"><span class="card-title"><span class="ig-so-novo">✏️ Criar / editar questão</span><span class="ig-so-edicao">✏️ Editando uma questão da fila</span></span></div>'
    +'<div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:flex-end;margin-bottom:.7rem">'
    +'<label style="flex:1;min-width:170px">'+igLbl('Subespecialidade')+'<select id="ig-sub">'+subs+'</select></label>'
    +'<label style="flex:1;min-width:170px">'+igLbl('Tema (opcional)')+'<select id="ig-topic"><option value="">Todos os temas</option></select></label>'
-   +'<button class="btn btn-primary btn-sm" id="ig-gen">🤖 Gerar 1 com IA</button>'
+   +'<button class="btn btn-primary btn-sm ig-so-novo" id="ig-gen">🤖 Gerar 1 com IA</button>'
    +'<span id="ig-gen-status" style="font-size:.72rem;color:var(--t3)"></span></div>'
    +'<div style="margin-bottom:.6rem">'+igLbl('Atribuição TEEM (opcional — só se for questão do TEEM)')+'<input type="text" id="ig-teem" placeholder="(TEEM 2026)" style="max-width:220px">'+'</div>'
    +igLbl('Enunciado')+'<textarea id="ig-stem" rows="4" placeholder="Vinheta clínica curta e objetiva…" style="margin-bottom:.6rem"></textarea>'
@@ -28730,18 +28735,18 @@ function admStoriesHTML(){
    // Figura do comentário: sugerida dos Resumos/PubMed ou enviada pelo professor.
    +'<div style="margin-top:.6rem">'+igLbl('Imagem no comentário (opcional)')
    +'<div style="display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;margin-bottom:.4rem">'
-   +'<button class="btn btn-outline btn-sm" id="ig-expimg-sug" type="button" title="Procura nos Resumos dos capítulos (e, se nada servir e o enunciado não tiver figura, no PubMed) uma figura que sustente o comentário">🔎 Sugerir dos Resumos / PubMed</button>'
    +'<button class="btn btn-outline btn-sm" id="ig-expimg-up" type="button">⬆ Enviar uma imagem</button>'
    +'<input type="file" id="ig-expimg-file" accept="image/*" style="display:none">'
    +'<span id="ig-expimg-status" style="font-size:.72rem;color:var(--t3)"></span></div>'
    +'<div id="ig-expimg-prev"></div></div>'
+   // Sem "Baixar imagem" (já existe no destaque da fila), "Copiar legenda" e "Sugerir dos Resumos / PubMed" (13/12/2026).
    +'<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem">'
+   +'<button class="btn btn-primary btn-sm ig-so-edicao" id="ig-save" type="button">💾 Salvar alterações</button>'
    +'<button class="btn btn-outline btn-sm" id="ig-preview">👁 Pré-visualizar</button>'
-   +'<button class="btn btn-outline btn-sm" id="ig-dlq">⬇ Baixar imagem</button>'
-   +'<button class="btn btn-outline btn-sm" id="ig-copyq">📋 Copiar legenda</button>'
-   +'<button class="btn btn-primary btn-sm" id="ig-distribute">📤 Distribuir</button>'
-   +'<button class="btn btn-outline btn-sm" id="ig-approve">✓ Aprovar p/ a fila</button>'
-   +'<button class="btn btn-outline btn-sm" id="ig-clear">Limpar</button></div>'
+   +'<button class="btn btn-primary btn-sm ig-so-novo" id="ig-distribute">📤 Distribuir</button>'
+   +'<button class="btn btn-outline btn-sm ig-so-novo" id="ig-approve">✓ Aprovar p/ a fila</button>'
+   +'<button class="btn btn-outline btn-sm ig-so-novo" id="ig-clear">Limpar</button>'
+   +'<button class="btn btn-outline btn-sm ig-so-edicao" id="ig-cancel-edit" type="button">Cancelar edição</button></div>'
    +'<div id="ig-prev-wrap" style="display:none;gap:1rem;margin-top:1rem;flex-wrap:wrap;justify-content:center">'
    +'<div style="text-align:center">'+igLbl('Imagem do caso (story)')+'<img id="ig-prev-q" alt="" style="width:190px;border-radius:12px;border:1px solid var(--bd)"></div></div>'
    +'</div>'
@@ -29444,10 +29449,20 @@ function bindAdmStories(){
   if(cpq)cpq.addEventListener('click',function(){var d=igReadDraft();if(!igValidDraft(d))return;try{navigator.clipboard.writeText(igCaptionQ(d));notify('Legenda da pergunta copiada!','ok');}catch(e){notify('Não foi possível copiar.','err');}});
   var cpa=document.getElementById('ig-copya');
   if(cpa)cpa.addEventListener('click',function(){var d=igReadDraft();if(!igValidDraft(d))return;try{navigator.clipboard.writeText(igCaptionA(d));notify('Legenda do gabarito copiada!','ok');}catch(e){notify('Não foi possível copiar.','err');}});
+  // Grava a edição de uma questão da fila (o "Salvar alterações" e, como antes, o "Aprovar" com uma edição aberta).
+  function igAplicarEdicao(d){var it=igStories.filter(function(x){return x.id===igEditId;})[0];if(it){it.sub=d.sub;it.teem=d.teem;it.stem=d.stem;it.options=d.options;it.answer=d.answer;it.explanation=d.explanation;it.img=d.img||'';it.imgRef=d.imgRef||'';['expImg','expImgRef','expImgTema','expImgOrigem'].forEach(function(k){delete it[k];});Object.assign(it,igExpCampos(d));}return !!it;}
+  var igSave=document.getElementById('ig-save');
+  if(igSave)igSave.addEventListener('click',function(){
+    if(!igEditId)return;var d=igReadDraft();if(!igValidDraft(d))return;
+    notify(igAplicarEdicao(d)?'Alterações salvas.':'Essa questão não está mais na fila.',igStories.some(function(x){return x.id===igEditId;})?'ok':'err');
+    igEditId=null;igDraftImg='';igDraftImgRef='';igDraftExpLimpa();persistIgStories();renderAdmSec('stories');
+  });
+  var igCancelEd=document.getElementById('ig-cancel-edit');
+  if(igCancelEd)igCancelEd.addEventListener('click',function(){igEditId=null;igDraftImg='';igDraftImgRef='';igDraftExpLimpa();renderAdmSec('stories');});
   var appr=document.getElementById('ig-approve');
   if(appr)appr.addEventListener('click',function(){
     var d=igReadDraft();if(!igValidDraft(d))return;
-    if(igEditId){var it=igStories.filter(function(x){return x.id===igEditId;})[0];if(it){it.sub=d.sub;it.teem=d.teem;it.stem=d.stem;it.options=d.options;it.answer=d.answer;it.explanation=d.explanation;it.img=d.img||'';it.imgRef=d.imgRef||'';['expImg','expImgRef','expImgTema','expImgOrigem'].forEach(function(k){delete it[k];});Object.assign(it,igExpCampos(d));}notify('Questão atualizada na fila.','ok');}
+    if(igEditId){igAplicarEdicao(d);notify('Questão atualizada na fila.','ok');}
     else{igStories.push(Object.assign({id:'ig-'+Date.now()+'-'+Math.round(Math.random()*1e6),sub:d.sub,teem:d.teem,stem:d.stem,options:d.options,answer:d.answer,explanation:d.explanation,img:d.img||'',imgRef:d.imgRef||''},igExpCampos(d),{status:'queued',createdAt:Date.now()}));notify('Questão aprovada e adicionada à fila.','ok');}
     igEditId=null;igDraftExpLimpa();persistIgStories();renderAdmSec('stories');
   });
@@ -29488,7 +29503,7 @@ function bindAdmStories(){
   }
   igRenderExpImgPrev();
   var main=document.getElementById('adm-main');
-  main.querySelectorAll('[data-ig-load]').forEach(function(b){b.addEventListener('click',function(){var it=igStories[parseInt(b.dataset.igLoad,10)];if(!it)return;igEditId=it.id;stShowView('manual');igFillForm(it);try{document.getElementById('ig-stem').scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}notify('Editando — altere e clique em "Aprovar" para salvar.','ok');});});
+  main.querySelectorAll('[data-ig-load]').forEach(function(b){b.addEventListener('click',function(){var it=igStories[parseInt(b.dataset.igLoad,10)];if(!it)return;igEditId=it.id;stShowView('manual');igFillForm(it);var _fc=document.getElementById('ig-form-card');if(_fc)_fc.classList.add('ig-editando');try{document.getElementById('ig-stem').scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}notify('Editando: altere e clique em "Salvar alterações".','ok');});});
   main.querySelectorAll('[data-ig-dlq]').forEach(function(b){b.addEventListener('click',function(){var it=igStories[parseInt(b.dataset.igDlq,10)];if(it)igDownload('q',it,'endodirect-'+igFnameSub(it)+'-pergunta.png').catch(function(e){notify((e&&e.message)||'Falha.','err');});});});
   main.querySelectorAll('[data-ig-dla]').forEach(function(b){b.addEventListener('click',function(){var it=igStories[parseInt(b.dataset.igDla,10)];if(it)igDownload('a',it,'endodirect-'+igFnameSub(it)+'-gabarito.png').catch(function(e){notify((e&&e.message)||'Falha.','err');});});});
   main.querySelectorAll('[data-ig-toggle]').forEach(function(b){b.addEventListener('click',function(){var it=igStories[parseInt(b.dataset.igToggle,10)];if(!it)return;var post=(it.status!=='posted');it.status=post?'posted':'queued';if(post)it.postedAt=Date.now();

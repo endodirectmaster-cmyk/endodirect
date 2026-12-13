@@ -28,5 +28,16 @@ ok('flashcards: Voltar à esquerda e título no meio', /body\.fc-tela-cheia \.fc
 ok('flashcards: Voltar do tamanho do dos mapas no computador', /@media \(min-width:900px\)\{body\.fc-tela-cheia #fc-end-study\{font-size:\.88rem;padding:\.55rem 1\.05rem;min-height:40px\}\}/.test(html)
   && /@media \(min-width:900px\)\{body\.mm-tela-cheia #mm-live \.mm-live-head \.btn\{font-size:\.88rem;padding:\.55rem 1\.05rem;min-height:40px\}/.test(html));
 
+// Questão do Dia (prévia aprovada em 13/12/2026): "quando eu aperto em editar, deveria existir um botão de salvar"
+const form = (html.match(/function admStoriesHTML\(\)[\s\S]*?id="ig-prev-wrap"/) || [''])[0];
+ok('Questão do Dia: sem Baixar imagem, Copiar legenda e Sugerir dos Resumos no formulário', !/id="ig-dlq"/.test(form) && !/id="ig-copyq"/.test(form) && !/id="ig-expimg-sug"/.test(form) && /id="ig-expimg-up"/.test(form));
+ok('Questão do Dia: Salvar alterações e Cancelar edição só na edição', /class="btn btn-primary btn-sm ig-so-edicao" id="ig-save"[^>]*>💾 Salvar alterações</.test(form) && /ig-so-edicao" id="ig-cancel-edit"/.test(form));
+ok('Questão do Dia: Gerar, Distribuir, Aprovar e Limpar só ao criar', /ig-so-novo" id="ig-gen"/.test(form) && /ig-so-novo" id="ig-distribute"/.test(form) && /ig-so-novo" id="ig-approve"/.test(form) && /ig-so-novo" id="ig-clear"/.test(form));
+ok('Questão do Dia: o formulário sabe se está editando', /'<div class="card ig-form'\+\(igEditId\?' ig-editando':''\)\+'" id="ig-form-card"/.test(form)
+  && /\.ig-form:not\(\.ig-editando\) \.ig-so-edicao\{display:none!important\}/.test(html) && /\.ig-form\.ig-editando \.ig-so-novo\{display:none!important\}/.test(html));
+ok('Questão do Dia: Editar liga o modo de edição e avisa do Salvar', /igEditId=it\.id;stShowView\('manual'\);igFillForm\(it\);var _fc=document\.getElementById\('ig-form-card'\);if\(_fc\)_fc\.classList\.add\('ig-editando'\);/.test(html) && /clique em "Salvar alterações"/.test(html));
+ok('Questão do Dia: Salvar grava a edição na fila e volta ao formulário vazio', /igSave\.addEventListener\('click',function\(\)\{\s*if\(!igEditId\)return;var d=igReadDraft\(\);if\(!igValidDraft\(d\)\)return;/.test(html)
+  && /igEditId=null;igDraftImg='';igDraftImgRef='';igDraftExpLimpa\(\);persistIgStories\(\);renderAdmSec\('stories'\);/.test(html) && /function igAplicarEdicao\(d\)/.test(html));
+
 if (bad) { console.log('\n' + bad + ' falha(s)'); process.exit(1); }
 console.log('\nTodos os testes passaram.');
