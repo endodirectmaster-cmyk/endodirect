@@ -8,6 +8,26 @@ atualizado: 2026-12-13
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🎬 VIDEOAULAS NO MENU, NUM LUGAR SÓ (2026-12-13, v627).** Professor: *"as videoaulas dos resumos tá muito
+  escondido. São muitas etapas até alguém chegar à videoaula"*. Pediu algo mais rápido e a prévia antes de publicar.
+  Prévia (computador e celular) → *"Videoaulas de acordo"*.
+  - **Antes:** Áreas › área › Capítulos › capítulo › Videoaulas › vídeo › play. **Agora:** item **Videoaulas** no
+    menu, logo abaixo de Áreas, com todas as videoaulas dos capítulos agrupadas por área. Um toque abre o vídeo, que
+    já começa a tocar ali mesmo. No celular, a barra de baixo segue com "Áreas"; por isso o alto da grade de Áreas
+    ganhou o atalho "Videoaulas dos capítulos · Ver todas".
+  - **Busca** por aula, capítulo, área e pelos tópicos "Nesta aula": achado num tópico, o vídeo abre naquele minuto.
+    Filtro por área.
+  - **Continuar assistindo:** `DB.vidPos = {src: {t, d, at, fim}}`, pessoal e sincronizado (os 5 lugares do estado,
+    mais `clearLocalUserData`). No aparelho grava a cada 5 s; ao servidor só vai na pausa, no fim e ao sair da tela
+    ou da página. Guarda as 30 mais recentes. Só a conta de aluno registra; o professor no painel não conta. A
+    marcação vale também para os vídeos assistidos na aba Videoaulas do capítulo.
+  - **Acesso:** o mesmo da aba do capítulo (`endodirect_member_resumos` filtra no servidor; `dirVideoLiberado` é a
+    segunda barreira). Gold vê todas; Standard e degustação, a liberada, com o convite do Gold. Quem não abre
+    Capítulos vê o convite dos pacotes. No Standard, cada área mostra "Mais N videoaulas · No plano Gold".
+  - **Diferenças em relação à prévia:** entrar pelo menu abre sempre a lista (não o último vídeo aberto); o atalho
+    do Standard diz "N videoaulas liberadas para você".
+  - **Os cards do Mural em slides (PR #1350) ficaram de fora:** ainda aguardam o "pode" do professor. O código foi
+    revertido no branch só para esta publicação e volta num PR próprio.
 - **💳 ALUNA ESTRANGEIRA: GOLD FUNDADOR LIBERADO À MÃO APÓS A TRANSFERÊNCIA PELA WISE (2026-12-13).** Professor, com
   os prints do e-mail dela e do aviso da Wise: *"a gente pode liberar o acesso dela completo e, consequentemente,
   colocá-la como assinante"*. A Wise avisou a Endodirect do envio de R$ 540 (preço de Sócio-fundador), com chegada
@@ -18,7 +38,8 @@ Log de decisões de produto e técnicas (mais recentes no topo).
     Guarda: não insere se já houver `plano:gold` no e-mail. Registro em `endodirect_tarefa_cc_bkp`, etapa
     `acesso_manual`. Conferido como a conta dela: `endodirect_acessos_ativos()` devolve plano, plano:gold, curso:emc
     e curso:endo_essencial; fundadores passam a 53.
-  - Resposta a ela em **rascunho** no Gmail (aguarda o professor). Renovação sem cobrança automática: ver Pendências.
+  - Resposta a ela enviada pelo Gmail depois do "pode enviar" do professor. Renovação sem cobrança automática: ver
+    Pendências.
 - **🎠 CARROSSEL COM A MESMA ALTURA EM TODAS AS PÁGINAS (2026-12-13, v626).** Professor, com dois prints do Mural
   (o card do GLP-1 crescendo na página 2): *"Ficou muito bom o carrossel, só que tem como deixar a mesma altura em
   todos os slides, porque conforme vai mudando os slides, vai mudando a altura. E aí fica meio estranho."*

@@ -3629,6 +3629,68 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 .dir-vid-meta{font-size:.72rem;color:var(--t3);font-variant-numeric:tabular-nums}
 .dir-vid-seta{font-size:1.25rem;line-height:1;color:var(--t3);flex-shrink:0}
 .dir-vid-volta{margin-bottom:.6rem;scroll-margin-top:90px;max-width:calc(100% - 2rem)}
+/* ── VIDEOAULAS DOS CAPÍTULOS (13/12/2026): item "Videoaulas" no menu, tela com todas elas e atalho em Áreas.
+   Só variáveis de tema; reaproveita .dash-cont, .mv-busca, .mv-sel, .dir-video, .aula-caps e .novo-selo. ── */
+#vids-body{max-width:1240px}
+.vids-aviso{display:flex;align-items:center;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap}
+.vids-aviso .btn{flex-shrink:0}
+.vids-cont{margin:0 0 1rem;max-width:640px}
+.vids-play{width:2.1rem;height:2.1rem;border-radius:50%;background:var(--gold-l);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:.78rem;flex-shrink:0;line-height:1}
+.vids-play-g{width:2.6rem;height:2.6rem;font-size:.95rem;background:var(--blue-l);color:var(--blue2)}
+.vids-filtros{display:flex;flex-wrap:wrap;gap:.6rem;align-items:stretch;margin:0 0 .4rem}
+.vids-filtros .mv-busca{flex:1 1 18rem;max-width:32rem}
+.vids-filtros .pod-sel{flex:0 1 15rem}
+.vids-grp{margin-top:1.15rem}
+.vids-grp-cab{display:flex;align-items:center;gap:.5rem;margin:0 0 .55rem;font-size:.98rem;font-weight:800;color:var(--tx);letter-spacing:-.01em}
+.vids-grp-ico{font-size:1.15rem;line-height:1;display:inline-flex}
+.vids-grp-cab i{font-style:normal;font-size:.66rem;font-weight:800;color:var(--t2);background:var(--s2);border:1px solid var(--bd);border-radius:999px;padding:.1rem .5rem}
+.vids-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:.55rem}
+.vids-item{position:relative;display:flex;align-items:center;gap:.8rem;width:100%;min-width:0;text-align:left;padding:.75rem .9rem;border:1px solid var(--bd);border-radius:var(--r);background:var(--surface);color:var(--tx);font-family:var(--font);cursor:pointer;overflow:hidden;transition:border-color .15s,background .15s}
+.vids-item:hover{border-color:var(--gold);background:var(--s2)}
+.vids-item:focus-visible,.vids-cont:focus-visible,.vids-atalho:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.vids-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:.14rem}
+.vids-nome{font-size:.88rem;font-weight:700;line-height:1.35}
+.vids-cap{font-size:.74rem;color:var(--t2);line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vids-topico{font-size:.72rem;color:var(--blue2);line-height:1.35}
+.vids-meta{font-size:.7rem;color:var(--t3);font-variant-numeric:tabular-nums}
+.vids-meta b{color:var(--grn);font-weight:700}
+.vids-seta{font-size:1.25rem;line-height:1;color:var(--t3);flex-shrink:0}
+.vids-barra{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--bd)}
+.vids-barra span{display:block;height:100%;background:var(--blue)}
+.vids-lk{border-style:dashed;background:var(--s2)}
+.vids-lk .vids-play{background:var(--s2);border:1px solid var(--bd2);color:var(--t2)}
+.vids-lk:hover{border-color:var(--gold)}
+.vids-vazio{font-size:.82rem;color:var(--t3);padding:1rem 0}
+.vids-rodape{margin-top:1.6rem;font-size:.74rem;color:var(--t3)}
+.vids-rodape button{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--blue2);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+/* Vídeo aberto: player à esquerda e, no computador largo, o capítulo e as próximas à direita. */
+.vids-ver{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:1.1rem;align-items:start}
+.vids-ver-main{min-width:0}
+.vids-retoma{font-size:.74rem;color:var(--t2);padding:0 .8rem .6rem}
+.vids-retoma button{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--blue2);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.vids-lado{display:flex;flex-direction:column;gap:.55rem;min-width:0}
+.vids-de{display:flex;flex-direction:column;gap:.3rem}
+.vids-de-k{font-size:.64rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--t3)}
+.vids-de-t{font-size:.92rem;font-weight:700;color:var(--tx);line-height:1.35}
+.vids-de-s{font-size:.76rem;color:var(--t2);display:flex;align-items:center;gap:.3rem;margin-bottom:.35rem}
+.vids-de .btn{align-self:flex-start}
+.vids-lado-t{font-size:.66rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--t3);margin-top:.4rem}
+.vids-lado-l{display:flex;flex-direction:column;gap:.45rem}
+.vids-lado .vids-item{padding:.65rem .75rem;gap:.65rem}
+.vids-lado .vids-play{width:1.8rem;height:1.8rem;font-size:.68rem}
+/* Atalho no alto da grade de Áreas. */
+.vids-atalho{display:flex;align-items:center;gap:.8rem;width:100%;text-align:left;margin:.15rem 0 .1rem;padding:.8rem 1rem;border:1px solid var(--bd);border-radius:var(--r);background:var(--surface);color:var(--tx);font-family:var(--font);cursor:pointer;transition:border-color .15s,background .15s}
+.vids-atalho:hover{border-color:var(--gold);background:var(--s2)}
+.vids-ir{font-size:.78rem;font-weight:700;color:var(--blue2);white-space:nowrap;flex-shrink:0}
+@media (max-width:1100px){.vids-ver{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){
+  .vids-grade{grid-template-columns:minmax(0,1fr)}
+  .vids-filtros .mv-busca,.vids-filtros .pod-sel{flex:1 1 100%;max-width:none}
+  .vids-cont{max-width:none}
+  .vids-cont .dash-cont-go{display:none}
+  .vids-atalho .vids-ir{font-size:0}
+  .vids-atalho .vids-ir::after{content:'›';font-size:1.25rem;color:var(--t3)}
+}
 /* ── PAINEL · ABA VIDEOAULAS DO CAPÍTULO (01/12/2026) ──────────────────────────────────
    Pedido do professor, com o print da aba aberta: "Deixar esse layout mais moderno, bonito.
    E eficaz." O que mudou: cabeçalho com a contagem, as duas notas (a da aba e a da
@@ -6076,6 +6138,7 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
             <button class="sb-item on" data-p="dash"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="4" rx="1.4"/><rect x="13" y="10" width="7" height="10" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/></svg><span class="sb-tx">Dashboard</span></button>
             <button class="sb-item" data-p="mural"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l6 4.5v-13L7 10z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span class="sb-tx">Mural de artigos</span></button>
             <button class="sb-item" data-p="resu"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="7.5" height="7.5" rx="1.8"/><rect x="13" y="4" width="7.5" height="7.5" rx="1.8"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.8"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.8"/></svg><span class="sb-tx">Áreas</span></button>
+            <button class="sb-item" data-p="vids"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M10.4 8.9v6.2l5-3.1z"/></svg><span class="sb-tx">Videoaulas</span></button>
             <button class="sb-item" data-p="cursos"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.2 9.2v5.6l4.6-2.8z"/></svg><span class="sb-tx">Cursos</span></button>
             <!-- Só aparece quando existe aula agendada ou no ar (ver aoVivoAplicarNav). -->
             <button class="sb-item" data-p="aovivo" id="sb-aovivo" style="display:none"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg><span class="sb-tx">Aula ao vivo</span></button>
@@ -6579,6 +6642,7 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
     </div>
 
     <div class="panel" id="panel-resu"><div class="pc" id="resu-body" style="max-width:none"></div></div>
+    <div class="panel" id="panel-vids"><div class="pc" id="vids-body" style="max-width:none"></div></div>
     <div class="panel" id="panel-notas" style="flex-direction:row;overflow:hidden;padding:0">
       <div class="notas-lista" style="width:195px;border-right:1px solid var(--bd);display:flex;flex-direction:column;background:var(--s2);flex-shrink:0">
         <div style="padding:.6rem .72rem;border-bottom:1px solid var(--bd)"><button class="btn btn-primary btn-sm" id="btn-note-new" style="width:100%">+ Nova nota</button></div>
@@ -10672,11 +10736,14 @@ var DB={
   lidos:lsGet('lidos')||{},
   // Podcasts ouvidos (27/11/2026): {"<chave do episódio>": quando}. Pessoal, sincroniza entre aparelhos.
   podOuvidos:lsGet('podOuvidos')||{},
+  // Videoaulas dos capítulos (13/12/2026): onde o aluno parou em cada uma, {src: {t, d, at, fim}}. Pessoal, sincroniza.
+  vidPos:lsGet('vidPos')||{},
   qotd:(function(){try{return JSON.parse(localStorage.getItem('qotd_answered')||'{}')||{};}catch(e){return {};}})()
 };
 function persist(){
   ['q','fc','mm','notes','crono','sf_results','perf','perfTema','act','srs','srNew','goal','cursoProg','feitas','plan','acervoVisto'].forEach(function(k){lsSet(k,DB[k]);});
   lsSet('leitura',DB.leitura);lsSet('grifos',DB.grifos);lsSet('lidos',DB.lidos); // Resumos: último capítulo lido, grifos (17/11/2026) e % lido por capítulo (27/11/2026)
+  lsSet('vidPos',DB.vidPos); // Videoaulas: onde parou em cada uma (13/12/2026)
   lsSet('podOuvidos',DB.podOuvidos); // Podcasts: episódios ouvidos (27/11/2026)
   try{localStorage.setItem('qotd_answered',JSON.stringify(DB.qotd||{}));}catch(e){}
   queueRemoteStateSave();
@@ -11507,7 +11574,7 @@ function persistPodcasts(){lsSet('podcasts',podcasts);queueRemoteStateSave();}
 
 function userStatePayload(){
   // adm_perfil é PESSOAL (vai no app_state do próprio admin, não no global).
-  var p={q:DB.q,fc:DB.fc,mm:DB.mm,notes:DB.notes,leitura:DB.leitura,grifos:DB.grifos,lidos:DB.lidos,podOuvidos:DB.podOuvidos,crono:DB.crono,sf_results:DB.sf_results,perf:DB.perf,perfTema:DB.perfTema,act:DB.act,srs:DB.srs,goal:DB.goal,cursoProg:DB.cursoProg,plan:DB.plan,qotd:DB.qotd,feitas:DB.feitas,enquete_cme:DB.enqueteCme,user_profile:lsGet('user_profile'),deg_trials:degTrials,ck_billing:lsGet('ck_billing'),presc_emitidas:lsGet('presc_emitidas')||[]};
+  var p={q:DB.q,fc:DB.fc,mm:DB.mm,notes:DB.notes,leitura:DB.leitura,grifos:DB.grifos,lidos:DB.lidos,podOuvidos:DB.podOuvidos,vidPos:DB.vidPos,crono:DB.crono,sf_results:DB.sf_results,perf:DB.perf,perfTema:DB.perfTema,act:DB.act,srs:DB.srs,goal:DB.goal,cursoProg:DB.cursoProg,plan:DB.plan,qotd:DB.qotd,feitas:DB.feitas,enquete_cme:DB.enqueteCme,user_profile:lsGet('user_profile'),deg_trials:degTrials,ck_billing:lsGet('ck_billing'),presc_emitidas:lsGet('presc_emitidas')||[]};
   if(currentUser&&currentUser.role==='admin'){
     // Nunca persiste o perfil de OUTRO admin: se o e-mail do perfil em memória
     // não bater com o da sessão (resíduo de localStorage antigo), reconstrói da
@@ -11577,7 +11644,7 @@ function currentStatePayload(){
 // Chaves PESSOAIS (vivem no app_state do próprio usuário). As demais são
 // CONTEÚDO GLOBAL (provas, mural/radar, podcasts, cursos, diretrizes…), que só
 // vêm do estado global/RPC de membro.
-var PERSONAL_STATE_KEYS=['q','fc','mm','notes','leitura','grifos','lidos','podOuvidos','crono','sf_results','perf','perfTema','act','srs','goal','cursoProg','plan','adm_perfil','user_profile','deg_trials','ck_billing','presc_emitidas','feitas','favs','acervoVisto'];
+var PERSONAL_STATE_KEYS=['q','fc','mm','notes','leitura','grifos','lidos','podOuvidos','vidPos','crono','sf_results','perf','perfTema','act','srs','goal','cursoProg','plan','adm_perfil','user_profile','deg_trials','ck_billing','presc_emitidas','feitas','favs','acervoVisto'];
 // personalOnly=true quando o payload é o app_state do PRÓPRIO usuário: aplica só
 // as chaves pessoais e NUNCA toca no conteúdo global. Sem isso, um app_state com
 // resíduo antigo de chaves globais (ex.: radar_avisos defasado) podia, ao
@@ -11596,6 +11663,8 @@ function applyStatePayload(payload,personalOnly){
   if(payload.podOuvidos&&typeof payload.podOuvidos==='object'&&!Array.isArray(payload.podOuvidos))DB.podOuvidos=payload.podOuvidos;
   // Último capítulo lido: vale o mais recente (o aparelho que leu agora não volta atrás).
   if(payload.leitura&&typeof payload.leitura==='object'&&(!DB.leitura||(payload.leitura.at||0)>=(DB.leitura.at||0)))DB.leitura=payload.leitura;
+  // Onde parou em cada videoaula: por vídeo, vale o registro mais recente (ver vidsPosMescla).
+  if(payload.vidPos&&typeof payload.vidPos==='object'&&!Array.isArray(payload.vidPos))DB.vidPos=vidsPosMescla(payload.vidPos,DB.vidPos);
   if(payload.crono!==undefined)DB.crono=payload.crono;
   if(Array.isArray(payload.sf_results))DB.sf_results=payload.sf_results;
   if(payload.perf&&typeof payload.perf==='object')DB.perf=payload.perf;
@@ -14010,6 +14079,7 @@ var pendingOnboardCheck=false; // decidir o onboarding após o hydrate (com base
 function clearLocalUserData(){
   ['user_profile','q','fc','mm','notes','crono','sf_results','perf','feitas','ck_billing','deg_trials','fc_seeded','mm_seeded','fc_shared_seeded','fc_member_seeded'].forEach(function(k){lsSet(k,null);});
   try{DB.q=[];DB.fc=[];DB.mm=[];DB.notes=[];DB.crono=null;DB.sf_results=[];DB.perf={};DB.feitas={};DB.leitura=null;DB.grifos=[];DB.lidos={};DB.podOuvidos={};}catch(e){}
+  try{lsSet('vidPos',null);DB.vidPos={};}catch(e){} // Videoaulas: o "continuar assistindo" é da conta, não do navegador
   try{degTrials={};}catch(e){}
 }
 // Após o hydrate: se o aluno (membro real) continuar sem perfil, é a 1ª vez —
@@ -15699,7 +15769,7 @@ function startAppleSignIn(){
   }).then(function(){appleEmAndamento=false;});
 }
 
-var PANEL_LABELS={dash:'Dashboard',desemp:'Desempenho',plano:'Plano de estudo',quest:'Banco de questões',qotd:'Questão do Dia',flash:'Flashcards',mmap:'Mapas Mentais',podcast:'Podcasts',cursos:'Cursos',crono:'Cronograma',sr:'Revisão',erros:'Caderno de erros',sim:'OSCE',simfull:'Simulado',calc:'Calculadoras',rx:'Prescrição comentada',presc:'Consultório',art:'Resumidor',notas:'Caderno',favs:'Favoritos',mural:'Mural de artigos',aovivo:'Aula ao vivo',parceria:'Minha parceria',congressos:'Congressos',ref:'Áreas',resu:'Áreas',chat:'Chat IA',perfil:'Perfil',support:'Suporte',adm:'Painel Admin'};
+var PANEL_LABELS={dash:'Dashboard',desemp:'Desempenho',plano:'Plano de estudo',quest:'Banco de questões',qotd:'Questão do Dia',flash:'Flashcards',mmap:'Mapas Mentais',podcast:'Podcasts',cursos:'Cursos',crono:'Cronograma',sr:'Revisão',erros:'Caderno de erros',sim:'OSCE',simfull:'Simulado',calc:'Calculadoras',rx:'Prescrição comentada',presc:'Consultório',art:'Resumidor',notas:'Caderno',favs:'Favoritos',mural:'Mural de artigos',aovivo:'Aula ao vivo',parceria:'Minha parceria',congressos:'Congressos',ref:'Áreas',resu:'Áreas',vids:'Videoaulas',chat:'Chat IA',perfil:'Perfil',support:'Suporte',adm:'Painel Admin'};
 function closeMobileNav(){
   document.body.classList.remove('mobile-nav-open');
   var b=document.getElementById('btn-mobile-nav');
@@ -15709,7 +15779,7 @@ function closeMobileNav(){
 // Questões e Mais). Ela só pinta o estado: quem decide aparecer é body.tabbar-on (aluno logado, fora das telas com
 // botões embaixo); teclado aberto e vídeo tocando escondem por classe própria. O "Mais" abre o menu de sempre.
 var TABBAR_ESCONDE={chat:1,sim:1,simfull:1,rx:1,presc:1,flash:1,sr:1,adm:1};
-var TABBAR_ALVO={dash:'dash',cursos:'cursos',resu:'resu',quest:'quest',qotd:'quest'};
+var TABBAR_ALVO={dash:'dash',cursos:'cursos',resu:'resu',vids:'resu',quest:'quest',qotd:'quest'};
 function tabbarSync(id){
   var bar=document.getElementById('tabbar');if(!bar)return;
   var app=document.getElementById('app-screen');
@@ -15911,6 +15981,7 @@ function reavaliarPainelAtual(){
   if(id==='mmap'){try{renderMMList();}catch(e){}}
   if(id==='cursos'){try{renderCursosAluno();}catch(e){}}
   if(id==='resu'){try{var _rb=document.getElementById('resu-body');if(_rb)renderDiretrizesInto(_rb);}catch(e){}}
+  if(id==='vids'&&!vidsAberto){try{renderVids();}catch(e){}}
 }
 var catalogoCursos=[];
 // Escopo exigido para ABRIR cada painel. Ausente = livre para qualquer membro.
@@ -15985,7 +16056,7 @@ function hasScope(scope){return !scope||isAdminUser()||userAcessos.indexOf(scope
 // Degustacao: aluno logado, sem nenhum acesso ativo (não comprou pacote/curso).
 function isDegustacao(){return !!(currentUser&&currentUser.role==='aluno'&&!isAdminUser()&&(!userAcessos||userAcessos.length===0));}
 // Paineis liberados na degustacao (o resto fica 🔒 com upsell).
-var DEGUSTACAO_PANELS={aovivo:1,dash:1,desemp:1,plano:1,flash:1,mmap:1,quest:1,qotd:1,perfil:1,support:1,calc:1,podcast:1,crono:1,notas:1,ref:1,resu:1,erros:1};
+var DEGUSTACAO_PANELS={aovivo:1,dash:1,desemp:1,plano:1,flash:1,mmap:1,quest:1,qotd:1,perfil:1,support:1,calc:1,podcast:1,crono:1,notas:1,ref:1,resu:1,vids:1,erros:1};
 // Ferramentas com IA liberadas na degustação por COTA (3 usos cada): simulador
 // de casos, simulado, prescrição e chat IA. Após esgotar, vira upsell.
 var TRIAL_PANELS={sim:1,simfull:1,rx:1,chat:1};
@@ -16440,6 +16511,8 @@ function goPanel(id){
   try{fecharMapaDoCapitulo();}catch(e){} // mapa do capítulo aberto em tela cheia não segue para outro painel
   if(id!=='mmap')try{mmTelaCheia(false);}catch(e){}
   if(id!=='quest')try{if(qzAberto())qzFechar();}catch(e){}
+  if(id!=='vids')try{document.querySelectorAll('#panel-vids video').forEach(function(v){if(!v.paused)v.pause();});}catch(e){} // Videoaulas: o vídeo não segue tocando escondido
+  try{vidsPosEnviar();}catch(e){} // "Continuar assistindo": ao sair da tela, o que ficou só no aparelho vai ao servidor
   var el=document.getElementById('panel-'+id);
   if(el)el.classList.add('on');
   document.querySelectorAll('.sb-item[data-p]').forEach(function(b){b.classList.toggle('on',b.dataset.p===menuAlvo);});
@@ -16474,6 +16547,7 @@ function goPanel(id){
   if(id==='notas')renderNoteList();
   if(id==='mural')initMural();
   if(id==='resu')renderResu();
+  if(id==='vids'){vidsAberto='';vidsAbrirEm=0;vidsBusca='';vidsArea='';renderVids();} // Videoaulas (13/12/2026): abre na lista
   if(id==='presc')initPresc();
   if(id==='simfull'){renderSFPrev();sfSetupAtualiza();}
   if(id==='art')initArtUpload();
@@ -26052,7 +26126,7 @@ function diretrizesViewHTML(){
         +'<p>A lista abaixo é a última cópia guardada neste aparelho. O acervo completo está no servidor; é só tentar de novo.</p>'
         +'<button class="btn btn-primary btn-sm" id="btn-resumos-retry" style="margin-top:.6rem">🔄 Tentar de novo</button></div>';
     }
-    return '<div class="ph"><h1>'+_T+'</h1></div>'+_avisoDir+offlineAvisoHTML()
+    return '<div class="ph"><h1>'+_T+'</h1></div>'+_avisoDir+offlineAvisoHTML()+vidsAtalhoHTML()
       +'<div class="dir-sub-grid resu-grade areas-grade">'+_areas.map(function(sub){
         // Degustação: a área com videoaula liberada avisa já na grade.
         var _vl=(_degU&&dirVideoAmostraDaSub(sub))?'<div class="dsb-vid">🎬 1 videoaula liberada</div>':'';
@@ -26290,6 +26364,8 @@ function bindDiretrizesView(root){
       if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)_revVai(dx<0?1:-1);
     });
   }
+  // Atalho "Videoaulas dos capítulos" no alto da grade de Áreas (13/12/2026).
+  var _vir=root.querySelector('[data-vids-ir]');if(_vir)_vir.addEventListener('click',function(){goPanel('vids');});
   // Último capítulo lido (Dashboard) e grifos: só na leitura do aluno (#resu-body).
   try{if(typeof resuPosRender==='function')resuPosRender(root);}catch(e){}
   var _revAbre=root.querySelector('[data-dir-revabre]');
@@ -26336,6 +26412,283 @@ function renderResu(){
 }
 // Apelido do link antigo de Diretrizes (ver goPanel): abre Áreas na aba Diretrizes.
 function renderRef(){renderResu();}
+// ── VIDEOAULAS DOS CAPÍTULOS NUM LUGAR SÓ (13/12/2026) ─────────────────────────────────────────────
+// Professor: "as videoaulas dos resumos tá muito escondido. São muitas etapas até alguém chegar à
+// videoaula [...] talvez um botão de atalho da plataforma ou uma ferramenta". Prévia aprovada ("Videoaulas
+// de acordo"). Item "Videoaulas" no menu, logo abaixo de Áreas, e um atalho no alto da grade de Áreas (no
+// celular, Áreas fica na barra de baixo): todas as videoaulas dos capítulos, por área, com busca (também nos
+// tópicos "Nesta aula"; achado num tópico, o vídeo abre naquele minuto), duração e "Continuar assistindo".
+// O vídeo abre e já toca ali mesmo. Antes: Áreas › área › Capítulos › capítulo › Videoaulas › vídeo › play;
+// agora, dois toques no computador e três no celular.
+// ACESSO: o MESMO da aba Videoaulas do capítulo. O servidor (endodirect_member_resumos) só manda a cada conta
+// o que ela pode ver (Gold tudo; Standard e degustação, a liberada); aqui o filtro por dirVideoLiberado é a
+// segunda barreira. Quem não abre Capítulos (podeVerCapitulos) vê o convite dos pacotes.
+var vidsBusca='',vidsArea='',vidsAberto='',vidsAbrirEm=0; // estado de tela, fora do persist()
+function vidsAcesso(){
+  if(!podeVerCapitulos())return 'nenhuma';
+  if(isAdminUser())return 'todas';
+  if((!hasScope('plano')&&isDegustacao())||currentPlanKey()==='standard')return 'liberada';
+  return 'todas';
+}
+function vidsNorm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
+// {acesso, itens:[{v,d,sub,tema}], tranc:{sub:n}}. `tranc` só no Standard, que recebe `videos_total` de todo
+// capítulo; a degustação só recebe o total do capítulo-amostra, e um número pela metade enganaria.
+function vidsColetar(){
+  var ac=vidsAcesso(),itens=[],tranc={},vistos={};
+  if(ac==='nenhuma')return {acesso:ac,itens:itens,tranc:tranc};
+  var std=ac==='liberada'&&currentPlanKey()==='standard';
+  diretrizes.concat(ac==='liberada'?dirVideosAmostra:[]).forEach(function(d){
+    if(!d||d.privado!==true||dirIsRascunho(d)||dirTipoOf(d)!=='capitulo')return;
+    var sub=estSubDe(d),tema=dirTemaOf(d),todos=dirVideosDe(d);
+    var vs=ac==='liberada'?todos.filter(dirVideoLiberado):todos;
+    vs.forEach(function(v){if(vistos[v.src])return;vistos[v.src]=1;itens.push({v:v,d:d,sub:sub,tema:tema});});
+    if(std&&!d.so_video){var resto=Math.max(+d.videos_total||0,todos.length)-vs.length;if(resto>0)tranc[sub]=(tranc[sub]||0)+resto;}
+  });
+  return {acesso:ac,itens:itens,tranc:tranc};
+}
+function vidsOrdemSubs(subs){
+  return subs.slice().sort(function(a,b){var ia=DIR_SUBS.indexOf(a),ib=DIR_SUBS.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib);});
+}
+// ── Onde o aluno parou em cada vídeo: DB.vidPos = {src: {t, d, at, fim}}, pessoal e sincronizado (os 5 lugares
+// do estado pessoal, como DB.leitura). No aparelho grava a cada 5 s; ao servidor só vai na pausa, no fim do
+// vídeo e ao sair da tela ou da página (o estado do aluno é regravado inteiro a cada envio).
+var VIDS_POS_MAX=30,vidsPosSujo=false,_vidsPosUlt={};
+function vidsPosTodas(){if(!DB.vidPos||typeof DB.vidPos!=='object'||Array.isArray(DB.vidPos))DB.vidPos={};return DB.vidPos;}
+function vidsPos(src){var p=vidsPosTodas()[src];return (p&&typeof p==='object')?p:null;}
+// Fica só com as VIDS_POS_MAX mais recentes.
+function vidsPosCorta(m){
+  var ks=Object.keys(m);if(ks.length<=VIDS_POS_MAX)return m;
+  ks.sort(function(a,b){return ((m[b]&&m[b].at)||0)-((m[a]&&m[a].at)||0);});
+  ks.slice(VIDS_POS_MAX).forEach(function(k){delete m[k];});
+  return m;
+}
+function vidsPosGravar(src,t,d,fim,enviar){
+  if(!src)return;
+  var m=vidsPosTodas(),ant=m[src]||{};
+  m[src]={t:Math.max(0,Math.floor(t||0)),d:Math.floor(d||ant.d||0),at:Date.now(),fim:!!(fim||ant.fim)};
+  vidsPosCorta(m);
+  try{lsSet('vidPos',m);}catch(e){}
+  vidsPosSujo=true;
+  if(enviar)vidsPosEnviar();
+}
+function vidsPosEnviar(ja){if(!vidsPosSujo)return;vidsPosSujo=false;try{queueRemoteStateSave(!!ja);}catch(e){}}
+// Servidor × aparelho: por vídeo, vale o registro mais recente (o que se viu no celular não apaga o do computador).
+function vidsPosMescla(srv,loc){
+  var out={};
+  var poe=function(k,v){if(!k||!v||typeof v!=='object'||!(+v.t>=0))return;if(!out[k]||(+v.at||0)>=(+out[k].at||0))out[k]={t:+v.t||0,d:+v.d||0,at:+v.at||0,fim:!!v.fim};};
+  Object.keys(loc||{}).forEach(function(k){poe(k,loc[k]);});
+  Object.keys(srv||{}).forEach(function(k){poe(k,srv[k]);});
+  return vidsPosCorta(out);
+}
+function vidsSrcDoVideo(v){var w=v.closest&&v.closest('[data-vsrc]');return (w&&w.getAttribute('data-vsrc'))||v.getAttribute('data-hls')||String(v.getAttribute('src')||'').replace(/#.*$/,'');}
+function vidsPosDoVideo(v,enviar,acabou){
+  var src=vidsSrcDoVideo(v);if(!src||/^blob:/.test(src))return;
+  var d=isFinite(v.duration)?v.duration:0,t=acabou?d:(v.currentTime||0);
+  if(t<3&&!acabou)return; // abriu e fechou: não vira "continuar"
+  vidsPosGravar(src,t,d,acabou||(d>0&&t>=d*0.92),enviar);
+}
+// Vale para os vídeos dos capítulos nas duas telas (aqui e na aba Videoaulas do capítulo). O professor assistindo
+// no painel dele não conta.
+['timeupdate','pause','ended'].forEach(function(n){document.addEventListener(n,function(e){
+  var v=e.target;if(!v||v.tagName!=='VIDEO'||!v.closest||!v.closest('.dir-video'))return;
+  if(!currentUser||currentUser.role!=='aluno')return;
+  if(n==='timeupdate'){var k=vidsSrcDoVideo(v),ag=Date.now();if(ag-(_vidsPosUlt[k]||0)<5000)return;_vidsPosUlt[k]=ag;}
+  vidsPosDoVideo(v,n!=='timeupdate',n==='ended');
+},true);});
+// Saiu da página (aba fechada, app em segundo plano): manda já o que ficou só no aparelho.
+document.addEventListener('visibilitychange',function(){if(document.hidden)vidsPosEnviar(true);});
+window.addEventListener('pagehide',function(){vidsPosEnviar(true);});
+// O vídeo mais recente que ficou pela metade (e que esta conta ainda pode ver).
+function vidsContinuar(itens){
+  var m=vidsPosTodas(),melhor=null;
+  itens.forEach(function(x){
+    var p=m[x.v.src];if(!p||p.fim||!(p.t>=15))return;
+    var d=p.d||+x.v.dur||0;if(d&&p.t>d-20)return;
+    if(!melhor||(p.at||0)>(melhor.p.at||0))melhor={x:x,p:p,d:d};
+  });
+  return melhor;
+}
+// Busca: título, capítulo e área; se não achar ali, procura nos tópicos "Nesta aula" e guarda o tópico achado.
+function vidsFiltra(itens){
+  var q=vidsNorm(vidsBusca).trim(),termos=q?q.split(/\s+/):[],out=[];
+  itens.forEach(function(x){
+    if(vidsArea&&x.sub!==vidsArea)return;
+    if(!termos.length){out.push({x:x});return;}
+    var base=vidsNorm([x.v.titulo,x.tema,rotuloSubesp(x.sub)].join(' '));
+    if(termos.every(function(t){return base.indexOf(t)>=0;})){out.push({x:x});return;}
+    var cap=null;
+    aulaCaps(x.v).some(function(c){
+      var ct=vidsNorm(c.titulo);
+      if(termos.every(function(t){return ct.indexOf(t)>=0||base.indexOf(t)>=0;})&&termos.some(function(t){return ct.indexOf(t)>=0;})){cap=c;return true;}
+      return false;
+    });
+    if(cap)out.push({x:x,cap:cap});
+  });
+  return out;
+}
+function vidsItemHTML(x,cap){
+  var v=x.v,p=vidsPos(v.src),d=(p&&p.d)||+v.dur||0,pct=0;
+  var n=dirVideoCapsHTML(v)?aulaCaps(v).length:0;
+  var meta=[v.dur?dirVideoDur(v.dur):'',n?n+' tópicos':''];
+  if(p&&p.fim)meta.push('<b>✓ Assistida</b>');
+  else if(p&&p.t>=15){meta.push('parou em '+capsFmt(p.t));if(d)pct=Math.max(3,Math.min(100,Math.round(100*p.t/d)));}
+  var mesmoNome=vidsNorm(x.tema)===vidsNorm(v.titulo);
+  return '<button type="button" class="vids-item" data-vids-abre="'+esc(v.src)+'"'+(cap?' data-vids-t="'+cap.t+'"':'')+'>'
+    +'<span class="vids-play" aria-hidden="true">▶</span>'
+    +'<span class="vids-txt"><span class="vids-nome">'+esc(v.titulo||'Videoaula')+(acervoEhNovo(v)?'<span class="novo-selo">Novo</span>':'')+'</span>'
+    +(mesmoNome?'':'<span class="vids-cap">'+esc(tituloSentenca(x.tema))+'</span>')
+    +(cap?'<span class="vids-topico">No tópico “'+esc(cap.titulo)+'” · '+capsFmt(cap.t)+'</span>':'')
+    +'<span class="vids-meta">'+meta.filter(Boolean).join(' · ')+'</span></span>'
+    +'<span class="vids-seta" aria-hidden="true">›</span>'
+    +(pct?'<span class="vids-barra" aria-hidden="true"><span style="width:'+pct+'%"></span></span>':'')+'</button>';
+}
+function vidsListaHTML(col){
+  var f=vidsFiltra(col.itens);
+  if(!f.length)return '<div class="vids-vazio">'+(vidsBusca?'Nenhuma videoaula encontrada para “'+esc(vidsBusca)+'”.':'Nenhuma videoaula nesta área ainda.')+'</div>';
+  var porSub={},subs=[];
+  f.forEach(function(r){if(!porSub[r.x.sub]){porSub[r.x.sub]=[];subs.push(r.x.sub);}porSub[r.x.sub].push(r);});
+  return vidsOrdemSubs(subs).map(function(sub){
+    var rs=porSub[sub],nt=vidsBusca?0:(col.tranc[sub]||0);
+    var lk=nt?'<button type="button" class="vids-item vids-lk" data-vids-upsell><span class="vids-play" aria-hidden="true">🔒</span><span class="vids-txt"><span class="vids-nome">Mais '+nt+' videoaula'+(nt>1?'s':'')+' de '+esc(rotuloSubesp(sub))+'</span><span class="vids-meta">No plano Gold</span></span></button>':'';
+    return '<section class="vids-grp"><h2 class="vids-grp-cab"><span class="vids-grp-ico">'+dirSubIcon(sub)+'</span><span>'+esc(rotuloSubesp(sub))+'</span><i>'+rs.length+'</i></h2>'
+      +'<div class="vids-grade">'+rs.map(function(r){return vidsItemHTML(r.x,r.cap);}).join('')+lk+'</div></section>';
+  }).join('');
+}
+// O capítulo de origem abre para esta conta? Na degustação, só o 1º capítulo de cada área, e nunca o item que
+// chegou só com o vídeo (so_video).
+function vidsCapAbre(x){
+  if(!x||x.d.so_video||diretrizes.indexOf(x.d)<0)return false;
+  if(isAdminUser()||hasScope('plano'))return true;
+  if(!isDegustacao())return false;
+  var tl=refComAba('capitulo',function(){return dirTemaList(x.sub,false,dirIsVisible);});
+  return !!(tl.length&&tl[0].tema===x.tema);
+}
+function vidsPlayerHTML(x,col){
+  var v=x.v,p=vidsPos(v.src);
+  var ret=vidsAbrirEm>0?vidsAbrirEm:((p&&!p.fim&&p.t>=15)?p.t:0);
+  var mesmo=col.itens.filter(function(y){return y.d===x.d&&y.v.src!==v.src;}),rotLado='Mais deste capítulo';
+  if(!mesmo.length){mesmo=col.itens.filter(function(y){return y.sub===x.sub&&y.d!==x.d;}).slice(0,3);rotLado='Outras de '+rotuloSubesp(x.sub);}
+  return '<button type="button" class="dir-back" data-vids-volta>← Todas as videoaulas</button>'
+    +'<div class="vids-ver"><div class="vids-ver-main"><div class="dir-video" data-vsrc="'+esc(v.src)+'">'
+    +'<div class="dir-video-player">'+dirVideoPlayerHTML(v)+'</div>'+dirVideoCabHTML(v)
+    +(ret?'<div class="vids-retoma" data-vids-retoma="'+ret+'">'+(vidsAbrirEm>0?'Abrindo no tópico, em ':'Continuando de onde você parou, em ')+capsFmt(ret)+' · <button type="button" data-vids-inicio>Começar do início</button></div>':'')
+    +dirVideoCapsHTML(v)+'</div></div>'
+    +'<aside class="vids-lado"><div class="card vids-de"><div class="vids-de-k">Do capítulo</div><div class="vids-de-t">'+esc(tituloSentenca(x.tema))+'</div>'
+    +'<div class="vids-de-s"><span>'+dirSubIcon(x.sub)+'</span> '+esc(rotuloSubesp(x.sub))+'</div>'
+    +(vidsCapAbre(x)?'<button type="button" class="btn btn-outline btn-sm" data-vids-cap>Ler o resumo do capítulo</button>':'')+'</div>'
+    +(mesmo.length?'<div class="vids-lado-t">'+esc(rotLado)+'</div><div class="vids-lado-l">'+mesmo.map(function(y){return vidsItemHTML(y);}).join('')+'</div>':'')
+    +'</aside></div>';
+}
+function vidsViewHTML(){
+  var col=vidsColetar(),subs={};
+  col.itens.forEach(function(x){subs[x.sub]=(subs[x.sub]||0)+1;});
+  var lista=vidsOrdemSubs(Object.keys(subs)),n=col.itens.length,lib=col.acesso==='liberada';
+  var _de=', de '+lista.length+(lista.length===1?' área.':' áreas.');
+  var cab='<div class="ph"><h1>Videoaulas</h1><p>'+(!n?'As videoaulas dos resumos dos capítulos.'
+    :lib?(n+(n===1?' videoaula liberada para você':' videoaulas liberadas para você')+_de)
+    :(n+(n===1?' videoaula dos resumos dos capítulos':' videoaulas dos resumos dos capítulos')+_de))+'</p></div>';
+  if(col.acesso==='nenhuma')return cab+'<div class="dir-deg-note" style="margin-top:1rem">🔒 As videoaulas dos capítulos fazem parte dos pacotes. <button class="btn btn-primary btn-sm" data-vids-upsell style="margin-top:.6rem">Ver planos</button></div>';
+  if(!n&&!Object.keys(col.tranc).length){
+    if(!remoteStateLoaded)return cab+'<div style="margin-top:1rem">'+ldHTML('Carregando as videoaulas…')+'</div>';
+    return cab+'<div class="vids-vazio">Ainda não há videoaula publicada nos capítulos.</div>';
+  }
+  var ab=vidsAberto?col.itens.filter(function(x){return x.v.src===vidsAberto;})[0]:null;
+  if(ab)return vidsPlayerHTML(ab,col);
+  vidsAberto='';vidsAbrirEm=0;
+  if(vidsArea&&!subs[vidsArea])vidsArea='';
+  var aviso='';
+  if(lib){
+    var std=currentPlanKey()==='standard';
+    aviso='<div class="dir-deg-note vids-aviso"><span>'+(std
+      ?'🔒 No plano Standard você assiste à videoaula liberada de cada capítulo. As outras são do plano <b>Gold</b>.'
+      :'🎁 Na degustação você assiste a uma videoaula de cada área. Assine para ver todas.')
+      +'</span><button type="button" class="btn btn-primary btn-sm" data-vids-upsell>'+(std?'Conhecer o Gold':'Ver planos')+'</button></div>';
+  }
+  var c=vidsContinuar(col.itens),cont='';
+  if(c){
+    var pct=c.d?Math.max(3,Math.min(100,Math.round(100*c.p.t/c.d))):0;
+    cont='<div class="card dash-cont vids-cont" role="button" tabindex="0" data-vids-abre="'+esc(c.x.v.src)+'">'
+      +'<span class="vids-play vids-play-g" aria-hidden="true">▶</span>'
+      +'<div class="dash-cont-txt"><div class="dash-cont-k">Continuar assistindo</div><div class="dash-cont-t">'+esc(c.x.v.titulo||'Videoaula')+'</div>'
+      +'<div class="dash-cont-s">'+esc(rotuloSubesp(c.x.sub))+' · parou em '+capsFmt(c.p.t)+(c.d?' de '+capsFmt(c.d):'')+'</div>'
+      +(pct?'<div class="dash-cont-bar"><span style="width:'+pct+'%"></span></div>':'')+'</div><span class="dash-cont-go">Continuar →</span></div>';
+  }
+  var filtros='<div class="vids-filtros"><label class="mv-busca">'+admIco('search')+'<input type="search" id="vids-busca" placeholder="Buscar por aula, capítulo ou tópico" aria-label="Buscar videoaula" value="'+esc(vidsBusca)+'"></label>'
+    +podSelHTML('Área','vidsarea',[{v:'',t:'Todas ('+n+')'}].concat(lista.map(function(s){return {v:s,t:rotuloSubesp(s)+' ('+subs[s]+')'};})),vidsArea)+'</div>';
+  return cab+aviso+cont+filtros+'<div id="vids-lista">'+vidsListaHTML(col)+'</div>'
+    +'<div class="vids-rodape">As aulas da Educação Médica Continuada ficam em <button type="button" data-vids-cursos>Cursos</button>.</div>';
+}
+// Mesmo convite do cadeado dos capítulos: no Standard, o upgrade para o Gold.
+function vidsUpsell(){
+  var std=currentPlanKey()==='standard';
+  try{notify(std?'As videoaulas são do plano Gold.':'Recurso exclusivo para assinantes.','err');}catch(e){}
+  try{showAssineScreen((currentUser&&currentUser.email)||'',std?{upgrade:true,highlight:'gold'}:undefined);}catch(e){}
+}
+function bindVidsItens(root){
+  root.querySelectorAll('[data-vids-abre]').forEach(function(b){
+    var abre=function(){vidsAberto=b.getAttribute('data-vids-abre')||'';vidsAbrirEm=+(b.getAttribute('data-vids-t')||0);renderVids(true);};
+    b.addEventListener('click',abre);
+    if(b.tagName!=='BUTTON')b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();abre();}});
+  });
+  root.querySelectorAll('[data-vids-upsell]').forEach(function(b){b.addEventListener('click',vidsUpsell);});
+}
+function bindVids(root){
+  bindVidsItens(root);
+  // A busca redesenha só a lista: o campo não perde o foco nem o cursor.
+  var bu=root.querySelector('#vids-busca');
+  if(bu)bu.addEventListener('input',function(){
+    vidsBusca=bu.value||'';
+    var l=root.querySelector('#vids-lista');if(!l)return;
+    l.innerHTML=vidsListaHTML(vidsColetar());bindVidsItens(l);
+  });
+  var vo=root.querySelector('[data-vids-volta]');
+  if(vo)vo.addEventListener('click',function(){vidsAberto='';vidsAbrirEm=0;renderVids();});
+  var cu=root.querySelector('[data-vids-cursos]');if(cu)cu.addEventListener('click',function(){goPanel('cursos');});
+  var ca=root.querySelector('[data-vids-cap]');
+  if(ca)ca.addEventListener('click',function(){
+    var x=vidsColetar().itens.filter(function(y){return y.v.src===vidsAberto;})[0];if(!x)return;
+    goPanel('resu'); // renderResu zera a seleção: área e capítulo entram DEPOIS (como em muralIrRelacionado)
+    refAbaSet('capitulo');refSubSel=x.sub;refTemaSel=x.tema;refFormat='resumo';refVideoAberto='';
+    var el=areasBody();if(el)renderDiretrizesInto(el);
+  });
+  var ini=root.querySelector('[data-vids-inicio]');
+  if(ini)ini.addEventListener('click',function(){
+    var v=root.querySelector('.dir-video video');if(v)try{v.currentTime=0;}catch(e){}
+    var r=root.querySelector('[data-vids-retoma]');if(r)r.remove();
+  });
+}
+function renderVids(tocar){
+  var el=document.getElementById('vids-body');if(!el)return;
+  // O vídeo que sai da tela tocando deixa a posição guardada (um <video> tirado da página não avisa a pausa).
+  var vAnt=el.querySelector('.dir-video video');
+  if(vAnt&&!vAnt.paused&&currentUser&&currentUser.role==='aluno')try{vidsPosDoVideo(vAnt,true,false);}catch(e){}
+  el.innerHTML=vidsViewHTML();bindVids(el);montarVideosHls(el);
+  if(!vidsAberto)return;
+  // Abre no minuto certo (onde parou, ou o tópico achado na busca) e já toca: um toque do aluno basta.
+  var v=el.querySelector('.dir-video video'),r=el.querySelector('[data-vids-retoma]'),t=r?+r.getAttribute('data-vids-retoma'):0;
+  if(v){
+    // Arquivo com "#t=0.1" (o 1º quadro no iPhone): o fragmento manda no início, então ele já leva o minuto.
+    // No HLS do Bunny (data-hls) não há fragmento: o salto vai no loadedmetadata.
+    var s0=v.getAttribute('src');if(t>0&&s0&&/#t=/.test(s0))v.setAttribute('src',s0.replace(/#t=[\d.]+/,'#t='+t));
+    var ir=function(){if(t>0&&Math.abs((v.currentTime||0)-t)>2)try{v.currentTime=t;}catch(e){}if(tocar)try{var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}};
+    if(v.readyState>=1)ir();else v.addEventListener('loadedmetadata',ir,{once:true});
+  }
+  // Topo da tela: no computador quem rola é o painel; no celular, a página.
+  try{var pn=document.getElementById('panel-vids');if(pn)pn.scrollTop=0;window.scrollTo(0,0);}catch(e){}
+}
+// Atalho no alto da grade de Áreas (a barra de baixo do celular tem "Áreas", não "Videoaulas").
+function vidsAtalhoHTML(){
+  try{
+    if(!currentUser||isAdminUser()||!canSeePanel('vids'))return '';
+    var col=vidsColetar(),n=col.itens.length;if(!n)return '';
+    var subs={};col.itens.forEach(function(x){subs[x.sub]=1;});var na=Object.keys(subs).length;
+    var txt=col.acesso==='liberada'?(n+(n===1?' videoaula liberada para você':' videoaulas liberadas para você'))
+      :(n+(n===1?' videoaula':' videoaulas')+' de '+na+(na===1?' área':' áreas')+', num lugar só');
+    return '<button type="button" class="vids-atalho" data-vids-ir><span class="vids-play" aria-hidden="true">▶</span>'
+      +'<span class="vids-txt"><span class="vids-nome">Videoaulas dos capítulos</span><span class="vids-meta">'+txt+'</span></span>'
+      +'<span class="vids-ir">Ver todas →</span></button>';
+  }catch(e){return '';}
+}
 // Ordem de prioridade dos periódicos no mural (pedido do Rodolpho, 2026-07-04):
 // New England Journal of Medicine > The Lancet > Nature Reviews Endocrinology > JCEM > demais.
 // Prioridade por REVISTA, do maior fator de impacto para o menor. Professor,
@@ -34505,6 +34858,7 @@ document.addEventListener('change',function(e){
   else if(k==='admfctema'){admFcTema=v;admFcEditId=null;renderAdmSec('flashcards');}
   else if(k==='admmmtema'){admMMTema=v;renderAdmSec('mapas');}
   else if(k==='podfilter'){podFilter=v;podPagina=0;renderPodcasts();}
+  else if(k==='vidsarea'){vidsArea=v;renderVids();}
   else if(k==='admpodsub'){admPodSemSub=v==='__sem';admPodFiltro=admPodSemSub?'':v;admPodPag=0;renderAdmSec('conteudo');}
   else if(k==='admpodordem'){admPodOrdem=v==='antigos'?'antigos':'recentes';admPodPag=0;renderAdmSec('conteudo');}
   else if(k==='admpodpor'){var _np=+v;if(POD_POR_OPCOES.indexOf(_np)>=0)admPodPor=_np;admPodPag=0;renderAdmSec('conteudo');}

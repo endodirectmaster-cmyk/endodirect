@@ -1,6 +1,6 @@
 ---
 tags: [cofre, resumos, video]
-atualizado: 2026-11-25
+atualizado: 2026-12-13
 ---
 
 # Videoaulas dos Resumos
@@ -193,6 +193,26 @@ tópicos, a minutagem (...) tanto para a versão de computador, mas também para
 - Os **Cursos** já funcionavam assim desde 07/11: lista de aulas, e a aula aberta esconde a
   lista. O painel do professor continua mostrando todos os vídeos do capítulo, porque ali é
   onde se editam título, capítulos e degustação.
+
+## Tela "Videoaulas" no menu (13/12/2026, v627)
+
+Professor: *"as videoaulas dos resumos tá muito escondido"*. Prévia aprovada ("Videoaulas de acordo").
+
+- **Onde:** item `data-p="vids"` no menu, grupo Estudar, logo abaixo de Áreas (`#panel-vids`, `#vids-body`).
+  `PANEL_LABELS.vids='Videoaulas'`; `TABBAR_ALVO.vids='resu'` (no celular acende "Áreas"); `DEGUSTACAO_PANELS.vids`.
+  Atalho no alto da grade de Áreas: `vidsAtalhoHTML()` em `diretrizesViewHTML`, nível 1, com `[data-vids-ir]`.
+- **Lista:** `vidsColetar()` junta os vídeos de todos os capítulos publicados (`privado`, não rascunho, tipo
+  capítulo), sem repetir `src`; na degustação soma `dirVideosAmostra`. Agrupa por área na ordem de `DIR_SUBS`.
+- **Busca e filtro:** `vidsFiltra()` procura no título, capítulo e área; se não achar, nos `caps` do vídeo, e o
+  tópico achado abre o vídeo naquele minuto (`data-vids-t`). A busca redesenha só a lista (o campo não perde o foco).
+- **Player:** `vidsPlayerHTML()` usa as mesmas peças da aba do capítulo (`dirVideoPlayerHTML`, `dirVideoCabHTML`,
+  `dirVideoCapsHTML`). Ao lado: "Do capítulo" com "Ler o resumo do capítulo" (só se o capítulo abre para a conta,
+  `vidsCapAbre`) e "Mais deste capítulo" ou "Outras de <área>". Abre e já toca (`renderVids(true)`).
+- **Onde parou:** `DB.vidPos`, gravado por ouvintes de `timeupdate` (a cada 5 s), `pause` e `ended` em qualquer
+  `.dir-video` (as duas telas). Abriu e fechou antes de 3 s não conta; a partir de 92% conta como assistida.
+  Servidor × aparelho: por vídeo vale o registro mais recente (`vidsPosMescla`). "Continuar assistindo" mostra o
+  mais recente parado entre 15 s e 20 s antes do fim. Ao sair do painel (`goPanel`) o vídeo tocando grava e envia.
+- **Teste:** `scripts/test-videoaulas-atalho.js` (no `ci-validate.js`); `test-menu-lateral.js` espera 29 itens.
 
 ## Pontos de atenção
 
