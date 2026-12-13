@@ -60,10 +60,10 @@ ok(/vidsPosEnviar\(\)/.test(gp), 'goPanel manda ao servidor a posição que fico
 ok(/if\(id==='vids'&&!vidsAberto\)\{try\{renderVids\(\);\}catch\(e\)\{\}\}/.test(corpo('reavaliarPainelAtual')), 'acessos que chegam depois refazem a lista (vídeo aberto não é interrompido)');
 // 13/12/2026: a tela abre só com as áreas; o seletor de área saiu (a área é o próprio cartão).
 ok(!/k==='vidsarea'/.test(html) && !/podSelHTML\('Área','vidsarea'/.test(html), 'sem o seletor de área (a tela já abre pelas áreas)');
-// Atalho em Áreas (nível 1) e o clique dele.
-ok(/\+offlineAvisoHTML\(\)\+vidsAtalhoHTML\(\)\n\s*\+'<div class="dir-sub-grid resu-grade areas-grade">'/.test(corpo('diretrizesViewHTML')), 'atalho "Videoaulas dos capítulos" no alto da grade de Áreas');
-ok(/root\.querySelector\('\[data-vids-ir\]'\)[^\n]*goPanel\('vids'\)/.test(corpo('bindDiretrizesView')), 'o atalho de Áreas abre Videoaulas');
-ok(/<button class="tb-it" type="button" data-tab="resu">/.test(html) && /data-tab="mais"/.test(html), 'no celular: Áreas na barra de baixo (atalho) e o menu no "Mais" (item)');
+// O atalho "Videoaulas dos capítulos" no alto da grade de Áreas saiu a pedido do professor (13/12/2026, v630).
+ok(!/vidsAtalhoHTML|data-vids-ir|vids-atalho/.test(html), '🧨 sem o atalho de Videoaulas no alto de Áreas (pedido do professor)');
+ok(/\+offlineAvisoHTML\(\)\n\s*\+'<div class="dir-sub-grid resu-grade areas-grade">'/.test(corpo('diretrizesViewHTML')), 'a grade de Áreas vem logo depois dos avisos');
+ok(/<button class="tb-it" type="button" data-tab="resu">/.test(html) && /data-tab="mais"/.test(html), 'no celular: Videoaulas fica no menu do "Mais"');
 // Estado pessoal: os 5 lugares e o "sair da conta".
 ok(/\n  vidPos:lsGet\('vidPos'\)\|\|\{\},/.test(html), 'init: DB.vidPos vem do aparelho');
 ok(/lsSet\('vidPos',DB\.vidPos\);/.test(corpo('persist')), 'persist guarda DB.vidPos no aparelho');
@@ -81,9 +81,9 @@ ok(/@media \(max-width:700px\)\{[\s\S]*\.vids-grade,\.vids-areas\{grid-template-
 
 // ── 2. A tela, rodando de verdade (jsdom) ─────────────────────────────────────────────────────────
 const iB = html.indexOf('// ── VIDEOAULAS DOS CAPÍTULOS NUM LUGAR SÓ (13/12/2026)');
-const fB = html.indexOf('\nfunction vidsAtalhoHTML(');
+const fB = html.indexOf('\n// O atalho "Videoaulas dos capítulos" no alto da grade de Áreas saiu');
 ok(iB > 0 && fB > iB, 'achei o bloco de Videoaulas');
-const bloco = html.slice(iB, fB + 1) + corpo('vidsAtalhoHTML');
+const bloco = html.slice(iB, fB + 1);
 const auxiliares = ['esc', 'safeHttpUrl', 'ytId', 'vimeoId', 'dirVideosDe', 'dirVideoDur', 'dirVideoPlayerHTML', 'dirVideoCabHTML',
   'dirVideoLiberado', 'dirTipoOf', 'dirIsRascunho', 'dirTemaOf', 'estSubDe', 'capsNormaliza', 'aulaCaps', 'capsFmt', 'aulaCapsHTML',
   'dirVideoCapsHTML', 'podSelHTML', 'acervoEhNovo', 'tituloSentenca', 'rotuloSubesp', 'dirSubIcon', 'podeVerCapitulos', 'hasScope',
@@ -222,22 +222,10 @@ conta('gold'); E("userAcessos=[];");
 render();
 ok(percorre().srcs === 'paaf,hap,clin', '🧨 degustação com a lista inteira no aparelho: ainda só as liberadas');
 
-// Quem só tem um curso avulso (sem pacote) vê o convite; atalho em Áreas some.
+// Quem só tem um curso avulso (sem pacote) vê o convite.
 conta('curso');
 h = render();
 ok(/fazem parte dos pacotes/.test(h) && !/data-vids-abre/.test(h), 'sem pacote: convite, nenhuma videoaula');
-ok(E('vidsAtalhoHTML()') === '', 'sem pacote: sem atalho em Áreas');
-
-// ── 3. Atalho em Áreas ────────────────────────────────────────────────────────────────────────────
-conta('gold');
-const at = E('vidsAtalhoHTML()');
-ok(/class="vids-atalho" data-vids-ir/.test(at) && /Videoaulas dos capítulos/.test(at) && /6 videoaulas de 3 áreas, num lugar só/.test(at), 'atalho em Áreas: nome e quantas: ' + at.slice(0, 160));
-conta('deg');
-ok(/3 videoaulas liberadas para você/.test(E('vidsAtalhoHTML()')), 'atalho na degustação: as liberadas');
-conta('admin');
-ok(E('vidsAtalhoHTML()') === '', 'o professor (pré-visualização) não ganha o atalho');
-conta('gold'); E("telaTrancada.vids=1");
-ok(E('vidsAtalhoHTML()') === '', 'tela trancada (degustação vencida): sem atalho');
 
 // ── 4. Busca que acha no tópico e abre no minuto ───────────────────────────────────────────────────
 conta('gold');
