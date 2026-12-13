@@ -246,6 +246,9 @@ const flush = () => new Promise((r) => setTimeout(r, 0));
   ok('painel do professor pede os cards dos sem resposta também', /admMuralUltSemCard=g\.semCard;/.test(html) && /\.concat\(admMuralUltSemCard\)/.test(html));
 
   // ── 4. Card-infográfico recolhido ────────────────────────────────────────────────────────────────────────────
+  // Desde 13/12/2026 o card abre em carrossel (seção 4b); "Ver card completo" segue como reserva atrás de
+  // MURAL_CARROSSEL=false, e esta seção a testa assim.
+  run('MURAL_CARROSSEL=false;');
   carregar(BASE, BANCO); responderTudo(); run('initMural();');
   const cardEl = () => pc.querySelector('[data-mural-abrir="pubmed:101"]');
   let c = cardEl(), b = c && c.querySelector('[data-mv-expandir]');
@@ -285,6 +288,49 @@ const flush = () => new Promise((r) => setTimeout(r, 0));
   ok('card do formato anterior (etapas, sem resultado) fica como está, sem recolher', !pc.querySelector('[data-mural-abrir="pubmed:201"]').classList.contains('mv-rec') && !!pc.querySelector('[data-mural-abrir="pubmed:201"] .mv-info'));
   carregar(BASE, BANCO); responderTudo(); g = grade(true);
   ok('painel do professor: o mesmo card recolhido, com os botões do professor', !!g.querySelector('[data-mural-abrir="pubmed:101"].mv-fechado [data-mv-expandir]') && !!g.querySelector('[data-mural-abrir="pubmed:101"] [data-adm-editav]'));
+
+  // ── 4b. Carrossel (professor, 13/12/2026: "trocar esse botão por um botão de ficar em formato de carrossel") ──
+  run('MURAL_CARROSSEL=true;muralCarPg={};muralCardsAbertos={};muralDetalhe=null;');
+  carregar(BASE, BANCO); responderTudo(); run('initMural();');
+  const carEl = () => pc.querySelector('[data-mural-abrir="pubmed:101"]');
+  let cc = carEl();
+  const pgsN = cc ? cc.querySelectorAll('.mv-car-cam > .mv-car-pg').length : 0;
+  ok('🧨 carrossel: setas e bolinhas no lugar de "Ver card completo"', cc && cc.classList.contains('mv-car') && cc.classList.contains('mv-fechado')
+    && !cc.querySelector('[data-mv-expandir]') && !/Ver card completo/.test(cc.textContent)
+    && cc.querySelectorAll('.mv3-pe .mv-car-nav [data-mv-car]').length === 2 && cc.querySelectorAll('.mv-car-d').length === pgsN + 1);
+  ok('carrossel: página 1 é o card recolhido; Desenho, Resultados e Na prática vêm depois, escondidas', pgsN === 3 && !!cc.querySelector('.mv-car-p1 .mv3-conc')
+    && [].every.call(cc.querySelectorAll('.mv-car-pg'), (p) => p.hasAttribute('inert') && p.getAttribute('aria-hidden') === 'true')
+    && JSON.stringify([].map.call(cc.querySelectorAll('.mv-car-pg'), (p) => p.getAttribute('data-rot'))) === JSON.stringify(['Desenho do estudo', 'Resultados', 'Na prática']),
+    String(pgsN));
+  ok('carrossel: o conteúdo do card completo está nas páginas (desenho em tópicos, os dois botões)', cc && !!cc.querySelector('.mv-car-pg .mv3-top')
+    && !!cc.querySelector('.mv-car-pg .mv3-bts a.mv3-bt-doi') && !cc.querySelector('.mv-car-p1 .mv3-mais'));
+  ok('carrossel: começa na página 1, com "anterior" desligado', cc.getAttribute('data-mv-pg') === '0' && cc.querySelector('[data-mv-car="-1"]').disabled && !cc.querySelector('[data-mv-car="1"]').disabled
+    && cc.querySelectorAll('.mv-car-d')[0].getAttribute('aria-current') === 'true');
+  cc.querySelector('[data-mv-car="1"]').click(); cc = carEl();
+  ok('🧨 "›" passa para a página 2 sem abrir o artigo', cc.getAttribute('data-mv-pg') === '1' && run('muralDetalhe') === null
+    && cc.querySelector('.mv-car-p1').hasAttribute('inert') && !cc.querySelectorAll('.mv-car-pg')[0].hasAttribute('inert')
+    && /translateX\(-100%\)/.test(cc.querySelector('.mv-car-p1').style.transform) && /translateX\(0%\)/.test(cc.querySelector('.mv-car-cam').style.transform)
+    && !cc.querySelector('[data-mv-car="-1"]').disabled && cc.querySelectorAll('.mv-car-d')[1].getAttribute('aria-current') === 'true');
+  run('initMural();'); cc = carEl();
+  ok('a página aberta sobrevive ao redesenho da grade', cc.getAttribute('data-mv-pg') === '1' && cc.querySelector('.mv-car-p1').hasAttribute('inert')
+    && !cc.querySelectorAll('.mv-car-pg')[0].hasAttribute('inert') && cc.querySelectorAll('.mv-car-d')[1].getAttribute('aria-current') === 'true');
+  cc.querySelectorAll('.mv-car-d')[3].click(); cc = carEl();
+  ok('bolinha leva direto à página; na última, "próxima" desligada', cc.getAttribute('data-mv-pg') === '3' && cc.querySelector('[data-mv-car="1"]').disabled);
+  cc.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true })); cc = carEl();
+  ok('seta ← do teclado volta uma página', cc.getAttribute('data-mv-pg') === '2');
+  cc.querySelector('[data-mv-car="-1"]').click(); cc.querySelector('[data-mv-car="-1"]').click(); cc = carEl();
+  ok('de volta à página 1, sem estado guardado', cc.getAttribute('data-mv-pg') === '0' && !run('muralCarPg["pubmed:101"]') && !cc.querySelector('.mv-car-p1').hasAttribute('inert'));
+  cc.querySelector('h3').dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true }));
+  ok('🧨 no carrossel, tocar no card abre a página do artigo (não há mais "abrir o card inteiro")', run('muralDetalhe') === 'pubmed:101' && !!pc.querySelector('.mv-det'));
+  run('muralDetalhe=null;initMural();');
+  ok('artigo antigo e comunicado continuam sem carrossel', !pc.querySelector('[data-mural-abrir="pubmed:201"] .mv-car-nav') && !pc.querySelector('[data-mural-abrir="pubmed:201"]').classList.contains('mv-car'));
+  carregar(BASE, BANCO); responderTudo(); g = grade(true);
+  ok('painel do professor: o mesmo carrossel, com o menu ⋯', !!g.querySelector('[data-mural-abrir="pubmed:101"].mv-car .mv-car-nav') && !!g.querySelector('[data-mural-abrir="pubmed:101"] [data-adm-editav]'));
+  ok('carrossel: dedo (arrastar para o lado), redimensionar e imagem que carrega refazem a altura', /document\.addEventListener\('touchend'/.test(html) && /_sw\.c\._mvSwipe=Date\.now\(\);muralCarIr\(_sw\.c,null,dx<0\?1:-1\)/.test(html)
+    && /window\.addEventListener\('resize',function\(\)\{clearTimeout\(_rz\);_rz=setTimeout\(carRefaz,150\);\}\);/.test(html)
+    && /document\.addEventListener\('load',carImg,true\);document\.addEventListener\('error',carImg,true\);/.test(html));
+  ok('carrossel: página 1 no fluxo, as outras numa camada por cima; sem movimento para quem pediu', /\n\.mv-card\.mv-car \.mv-corpo\.mv-corpo3\{position:relative;overflow:hidden;/.test(html)
+    && /\n\.mv-car-cam\{position:absolute;top:0;left:0;width:100%;/.test(html) && /@media\(prefers-reduced-motion:reduce\)\{\.mv-car-p1,\.mv-car-cam/.test(html));
 
   // ── 5. CSS (tema por variáveis, mesma altura recolhido, celular sem rolagem lateral da página) ─────────────────
   // 04/12/2026: o 1º bloco descritivo (Objetivo no ensaio, Foco na revisão) passa a aparecer também no card

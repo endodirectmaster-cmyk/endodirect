@@ -51,7 +51,8 @@ ok(/var soNews=e\.t==='Breaking News';/.test(grade) && /var tp=muralTipoNome\(a\
 ok(/\n@media \(hover:hover\) and \(pointer:fine\)\{\.mv-sel select\{font-size:13px\}\}/.test(html), 'lista aberta dos filtros com fonte menor no computador (13px)');
 // Professor, 30/11/2026 (print): "A ideia é que todos eles têm o mesmo formato e o mesmo tamanho" → faixas de altura fixa.
 ok(/\n\.mv-card h3\{display:-webkit-box;-webkit-line-clamp:3;[^}]*height:4\.05em/.test(html) && /\n\.mv-corpo\{height:24rem;/.test(html) && /\n\.mv-corpo>\.mv-frase\{[^}]*-webkit-line-clamp:4/.test(html) && /\n\.mv-vis\{flex:1 1 0!important/.test(html), 'card de tamanho fixo: título em 3 linhas, corpo de altura fixa, frase em 4 linhas, infográfico no espaço que sobra');
-ok(/<div class="mv-corpo'\+\(v3\?' mv-corpo3':''\)\+'"'\+\(idc\?' id="'\+esc\(idc\)\+'"':''\)\+'>'\+img\+corpo\+'<\/div>/.test(js) && /'<div class="mv-vis">'\+vis\+'<\/div>'/.test(js), 'card com corpo e quadro do infográfico');
+// 13/12/2026: no carrossel, o corpo leva o min-height da página aberta (guardado em muralCarPg) ao redesenhar.
+ok(/<div class="mv-corpo'\+\(v3\?' mv-corpo3':''\)\+'"'\+\(idc\?' id="'\+esc\(idc\)\+'"':''\)\+\(\(carK&&carSt&&carSt\.h\)\?' style="min-height:'\+carSt\.h\+'px"':''\)\+'>'\+img\+corpo\+'<\/div>/.test(js) && /'<div class="mv-vis">'\+vis\+'<\/div>'/.test(js), 'card com corpo e quadro do infográfico');
 // 04/12/2026: o esquema deixou de ser lista numerada e virou grade de blocos (o 1,2,3,4 não tem sentido num
 // conjunto paralelo). O clamp passa para o texto do bloco; o que não pode voltar é a numeração.
 ok(/\n\.mv-vis \.mv-esq-t span\{display:-webkit-box/.test(html) && !/mv-esq-n/.test(html) && !/mv-esq li/.test(html),
@@ -95,7 +96,7 @@ ok(!/<b>Limitação:<\/b>/.test(js) && !/Cautela:/.test(js) && /<h3>Limitações
     && /class="mv2-res"><small>Resultado/.test(v3)
     && /class="mv3-conc"><span class="mv3-conc-tx"><b>Conclusão:<\/b>/.test(v3)  // 07/12: o corte de 3 linhas foi para o <span>
     && /g\.tipo==='sequencia'/.test(js) && /g\.tipo==='proporcao'/.test(js) && /var MV_ICO=\{/.test(js)
-    && /if\(muralCardV3\(c\)\)\{\s*corpo=muralCardV3HTML\(a,c\);/.test(js)
+    && /if\(muralCardV3\(c\)\)\{[\s\S]{0,320}?corpo=muralCardV3HTML\(a,c,carPgs,carK\);/.test(js)
     && /function muralCardV3\(c\)\{\s*return !!\(c&&\(c\.resultado\|\|c\.pratica\|\|c\.grupos\|\|c\.forest\|\|c\.tabela\|\|c\.escada\|\|c\.mecanismo\|\|c\.conclusao_frase\)\);/.test(js),
     'card do protótipo: mecanismo em 2 linhas (básico), 3 números grandes (clínico), quadro de Resultado como reserva e faixa de conclusão'); }
 // 🧨 Sem o campo novo, nada pode sumir: o tipo de estudo e o nível de evidência são DERIVADOS do que já existe.
