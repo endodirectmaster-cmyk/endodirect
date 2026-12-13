@@ -37,7 +37,9 @@ const grpItens = (g) => { const i0 = aluno.indexOf('<div class="sb-grp" data-grp
 ok(grpItens('praticar') === 'quest,qotd,simfull,sim,rx,flash,sr,mmap', '🧨 Praticar: Banco, Questão do Dia, Simulado, OSCE, Prescrição simulada, Flashcards, Revisão, Mapas mentais: ' + grpItens('praticar'));
 ok(grpItens('clinica') === 'calc,presc,art', 'Clínica fica com Calculadoras, Consultório e Resumidor: ' + grpItens('clinica'));
 const itens = [...sb.matchAll(/<button class="sb-item[^"]*"[^>]*>([\s\S]*?)<\/button>/g)].filter((m) => !/data-p="adm"/.test(m[0]));
-ok(itens.length === 28, 'achei os itens do menu (' + itens.length + ')');
+// 13/12/2026: entrou "Videoaulas" (todas as videoaulas dos capítulos), logo abaixo de Áreas. 28 → 29 itens.
+ok(itens.length === 29, 'achei os itens do menu (' + itens.length + ')');
+ok(grpItens('estudar') === 'dash,mural,resu,vids,cursos,aovivo,podcast', '🧨 Estudar: Videoaulas logo abaixo de Áreas: ' + grpItens('estudar'));
 const semIcone = itens.filter((m) => !/^<svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true">/.test(m[1])).map((m) => m[0].slice(0, 60));
 ok(!semIcone.length, '🧨 todo item tem ícone de traço (sem emoji): ' + semIcone.join(' | '));
 const emoji = itens.filter((m) => /[\u{1F300}-\u{1FAFF}☀-➿]/u.test(m[1].replace(/<svg[\s\S]*?<\/svg>/g, '')));

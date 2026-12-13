@@ -2765,6 +2765,16 @@ try {
   const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
   fail('regressão do menu lateral novo (index.html) falhou:\n' + out);
 }
+// VIDEOAULAS NUM LUGAR SÓ (13/12/2026). Professor: "as videoaulas dos resumos tá muito escondido [...] talvez um botão
+// de atalho da plataforma ou uma ferramenta"; prévia aprovada. Item no menu abaixo de Áreas, atalho em Áreas, busca nos
+// tópicos e "Continuar assistindo", com o mesmo acesso da aba Videoaulas do capítulo.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-videoaulas-atalho.js')], { stdio: 'pipe' });
+  ok('Videoaulas num lugar só: item no menu, atalho em Áreas, acesso Gold/Standard/degustação, busca no tópico e continuar assistindo');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão da tela Videoaulas (index.html) falhou:\n' + out);
+}
 // DEPOIMENTOS DOS ALUNOS NA PÁGINA INICIAL (08/12/2026). Só entra o que o próprio aluno autorizou
 // a publicar, com o nome que ele escreveu.
 try {
