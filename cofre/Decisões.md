@@ -8,6 +8,16 @@ atualizado: 2026-12-12
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **📝 QUESTÃO DO DIA: SALVAR A EDIÇÃO (2026-12-13, v622).** Professor: *"quando eu aperto em editar, deveria existir
+  um botão de salvar [...] lá em cima já existe o botão de baixar imagem [...] Também não precisa desse botão de copiar
+  legenda. Também não precisa desse botão de sugerir dos resumos"*. Prévia aprovada. Antes, a edição de uma questão da
+  fila só era gravada pelo "Aprovar p/ a fila" (o aviso dizia isso, ninguém lia). Agora o formulário tem dois modos
+  (`.ig-form` / `.ig-editando`): criando, "Gerar 1 com IA", "Pré-visualizar", "Distribuir", "Aprovar p/ a fila" e
+  "Limpar"; editando uma da fila, título "Editando uma questão da fila", "Salvar alterações", "Pré-visualizar" e
+  "Cancelar edição" (o "Gerar" some para não sobrescrever a questão). Saíram do formulário "Baixar imagem", "Copiar
+  legenda" e "Sugerir dos Resumos / PubMed". Testado no Chromium: Editar → alterar → Salvar grava na mesma questão.
+  - O menu "⋯" das Áreas (mesma prévia) ficou de fora: o professor achou que "mover para cima/baixo" não serve num
+    cartão que também anda para os lados. Refazer a parte de reordenar.
 - **🧹 AJUSTES DE 13/12/2026 (v621), por prints do professor.**
   - Mural do professor sem o rótulo "Comunicação" acima do título (`admCabHTML('', …)`; rótulo vazio não deixa
     linha). Estudantes, Podcasts, Mapas Mentais e Enquete seguem com "Gestão"/"Conteúdo": ele só pediu o do Mural.

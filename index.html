@@ -3708,9 +3708,6 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 .dir-tema-card .dtc-cnt{font-size:.72rem;color:var(--t3)}
 .dir-tema-acts{position:absolute;top:.5rem;right:.55rem;display:flex;gap:.25rem;opacity:0;transition:.15s}
 .dir-tema-card:hover .dir-tema-acts,.dir-tema-acts:focus-within{opacity:1}
-/* Menu "⋯" dos cartões das Áreas (13/12/2026): o do Mural, no canto; o título não passa por baixo dele. */
-.dir-tema-card .dtc-menu{top:.45rem;right:.5rem}
-.dir-tema-card h3{padding-right:1.9rem}
 /* A alça de arrastar fica SEMPRE visível: escondida atrás do hover, ninguém
    descobre que dá para reordenar — e em toque não existe hover. */
 .dir-tema-card .dtc-drag{position:absolute;top:.45rem;left:.5rem;width:26px;height:26px;border:1px solid var(--bd2);background:var(--s2);color:var(--t3);border-radius:7px;font-size:.9rem;line-height:1;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none}
@@ -31249,15 +31246,7 @@ function admRefSecHTML(){
       }
       return '<div class="dir-tema-card" data-admref-tema="'+esc(t.tema)+'">'
         +'<button class="dtc-drag" data-ref-tema-drag="'+esc(t.tema)+'" title="Arraste para reordenar" aria-label="Arraste para reordenar '+esc(t.tema)+'">⠿</button>'
-        // Menu "⋯" como o do Mural (professor, 13/12/2026: "ao clicar nele [...] vai gerar a opção de ou reordenar, ou
-        // renomear o tema, ou excluir"). Arrastar pela alça ⠿ continua valendo para mover vários lugares de uma vez.
-        +'<div class="mv-menu dtc-menu"><button type="button" class="mv-menu-b" data-mv-menu aria-haspopup="true" aria-expanded="false" aria-label="Ações: '+esc(t.tema)+'">⋯</button>'
-        +'<div class="mv-menu-l" hidden>'
-        +(ti>0?'<button type="button" class="mv-menu-i" data-ref-tema-mover="-1" data-tema="'+esc(t.tema)+'">↑ Mover para cima</button>':'')
-        +(ti<temas.length-1?'<button type="button" class="mv-menu-i" data-ref-tema-mover="1" data-tema="'+esc(t.tema)+'">↓ Mover para baixo</button>':'')
-        +'<button type="button" class="mv-menu-i" data-ref-tema-edit="'+esc(t.tema)+'">✏️ Renomear</button>'
-        +'<button type="button" class="mv-menu-i mv-menu-x" data-ref-tema-del="'+esc(t.tema)+'">🗑 Excluir</button>'
-        +'</div></div>'
+        +'<div class="dir-tema-acts"><button data-ref-tema-edit="'+esc(t.tema)+'" title="Renomear tema">✏️</button><button data-ref-tema-del="'+esc(t.tema)+'" title="Excluir tema">🗑</button></div>'
         +(_aCaps?('<span class="resu-num dtc-num">'+((ti+1)<10?'0':'')+(ti+1)+'</span><h3>'+esc(t.tema)+'</h3>'+(function(){var m=resuMetaHTML(_aInfos[ti])+(admRascunhoCount(admRefSub,t.tema)?'<b style="color:#b4690e">🚧 rascunho</b>':'');return m?'<div class="dtc-cnt resu-meta">'+m+'</div>':'';})()+'</div>')
           :('<div class="dtc-ico">'+(_aArt?'🔬':'📄')+'</div><h3>'+esc(t.tema)+'</h3>'+(admRascunhoCount(admRefSub,t.tema)?'<div class="dtc-cnt"><b style="color:#b4690e">🚧 rascunho</b></div>':'')+'</div>'));
     }).join('');
@@ -33722,19 +33711,7 @@ function bindAdmSec(sec){
     main.querySelectorAll('[data-admref-aba]').forEach(function(b){b.addEventListener('click',function(){var _am=document.getElementById('adm-main'),_de=areaAbaPos(_am);admAbaSet(b.dataset.admrefAba);admRefTema='';admRefShowForm=false;admRefEdit=null;refResetTemaUi();rerenderRef();areaAbasDeslizar(document.getElementById('adm-main'),_de);});});
     // Entrar numa área sempre começa pelas Diretrizes, como no painel do aluno.
     main.querySelectorAll('[data-admref-sub]').forEach(function(b){b.addEventListener('click',function(){admRefSub=b.dataset.admrefSub;admRefTema='';admAbaSet('diretriz');refResetTemaUi();rerenderRef();});});
-    main.querySelectorAll('[data-admref-tema]').forEach(function(b){b.addEventListener('click',function(e){if(e.target&&e.target.closest&&e.target.closest('.mv-menu'))return;admRefTema=b.dataset.admrefTema;refResetTemaUi();rerenderRef();});});
-    // ↑/↓ do menu "⋯" (13/12/2026): troca o cartão com o vizinho e grava a ordem pelo mesmo caminho do arraste.
-    main.querySelectorAll('[data-ref-tema-mover]').forEach(function(b){b.addEventListener('click',function(e){
-      e.stopPropagation();
-      var grid=b.closest('.dir-sub-grid'),ordem=[];if(!grid)return;
-      grid.querySelectorAll('[data-admref-tema]').forEach(function(c){ordem.push(c.dataset.admrefTema);});
-      var i=ordem.indexOf(b.dataset.tema),j=i+(+b.dataset.refTemaMover||0);
-      if(i<0||j<0||j>=ordem.length)return;
-      var x=ordem[i];ordem[i]=ordem[j];ordem[j]=x;
-      if(refAplicarOrdemTemas(ordem)){persistDiretrizes();notify('Ordem salva. \u2713','ok');}
-      else notify('Nao consegui salvar a ordem \u2014 nada foi alterado.','err');
-      rerenderRef();
-    });});
+    main.querySelectorAll('[data-admref-tema]').forEach(function(b){b.addEventListener('click',function(){admRefTema=b.dataset.admrefTema;refResetTemaUi();rerenderRef();});});
     bindTemaDrag(main);
     var rBack=main.querySelector('[data-admref-back]');
     if(rBack)rBack.addEventListener('click',function(){admRefSub='';admRefTema='';admAbaSet('diretriz');refResetTemaUi();rerenderRef();});
