@@ -3708,6 +3708,9 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 .dir-tema-card .dtc-cnt{font-size:.72rem;color:var(--t3)}
 .dir-tema-acts{position:absolute;top:.5rem;right:.55rem;display:flex;gap:.25rem;opacity:0;transition:.15s}
 .dir-tema-card:hover .dir-tema-acts,.dir-tema-acts:focus-within{opacity:1}
+/* Menu "⋯" dos cartões das Áreas (13/12/2026): o do Mural, no canto; o título não passa por baixo dele. */
+.dir-tema-card .dtc-menu{top:.45rem;right:.5rem}
+.dir-tema-card h3{padding-right:1.9rem}
 /* A alça de arrastar fica SEMPRE visível: escondida atrás do hover, ninguém
    descobre que dá para reordenar — e em toque não existe hover. */
 .dir-tema-card .dtc-drag{position:absolute;top:.45rem;left:.5rem;width:26px;height:26px;border:1px solid var(--bd2);background:var(--s2);color:var(--t3);border-radius:7px;font-size:.9rem;line-height:1;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none}
@@ -3775,6 +3778,9 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 .ig-drag{cursor:grab;touch-action:none;user-select:none;color:var(--t3);font-size:1.05rem;line-height:1;padding:.1rem .4rem;border-radius:6px;border:1px solid transparent}
 .ig-drag:hover{color:var(--tx);background:var(--s2);border-color:var(--bd2)}
 .ig-fila-card.dtc-dragging{opacity:.55;outline:2px dashed var(--blue2);outline-offset:2px}
+/* Formulário da Questão do Dia: botões de criar × de editar uma questão da fila (13/12/2026). */
+.ig-form:not(.ig-editando) .ig-so-edicao{display:none!important}
+.ig-form.ig-editando .ig-so-novo{display:none!important}
 .ig-fila-card.dtc-dragging .ig-drag{cursor:grabbing}
 #ig-fila-lista.dtc-reordenando{user-select:none}
 .dir-tema-acts button{border:1px solid var(--bd2);background:var(--s2);color:var(--t2);border-radius:7px;width:27px;height:27px;font-size:.78rem;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1}
@@ -28710,11 +28716,13 @@ function admStoriesHTML(){
    +'<div id="ig-pendprof-panel" style="display:none;margin-top:.7rem">'+admPendByProfHTML()+'</div></div>'
    +'</div>'
    +'<div id="stview-manual" style="'+vs('manual')+'">'
-   +'<div class="card" style="margin-bottom:1rem"><div class="card-head"><span class="card-title">✏️ Criar / editar questão</span></div>'
+   // Editar uma questão da fila (professor, 13/12/2026: "quando eu aperto em editar, deveria existir um botão de salvar"):
+   // com igEditId, o formulário troca os botões de criação por "Salvar alterações" e "Cancelar edição".
+   +'<div class="card ig-form'+(igEditId?' ig-editando':'')+'" id="ig-form-card" style="margin-bottom:1rem"><div class="card-head"><span class="card-title"><span class="ig-so-novo">✏️ Criar / editar questão</span><span class="ig-so-edicao">✏️ Editando uma questão da fila</span></span></div>'
    +'<div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:flex-end;margin-bottom:.7rem">'
    +'<label style="flex:1;min-width:170px">'+igLbl('Subespecialidade')+'<select id="ig-sub">'+subs+'</select></label>'
    +'<label style="flex:1;min-width:170px">'+igLbl('Tema (opcional)')+'<select id="ig-topic"><option value="">Todos os temas</option></select></label>'
-   +'<button class="btn btn-primary btn-sm" id="ig-gen">🤖 Gerar 1 com IA</button>'
+   +'<button class="btn btn-primary btn-sm ig-so-novo" id="ig-gen">🤖 Gerar 1 com IA</button>'
    +'<span id="ig-gen-status" style="font-size:.72rem;color:var(--t3)"></span></div>'
    +'<div style="margin-bottom:.6rem">'+igLbl('Atribuição TEEM (opcional — só se for questão do TEEM)')+'<input type="text" id="ig-teem" placeholder="(TEEM 2026)" style="max-width:220px">'+'</div>'
    +igLbl('Enunciado')+'<textarea id="ig-stem" rows="4" placeholder="Vinheta clínica curta e objetiva…" style="margin-bottom:.6rem"></textarea>'
@@ -28730,18 +28738,18 @@ function admStoriesHTML(){
    // Figura do comentário: sugerida dos Resumos/PubMed ou enviada pelo professor.
    +'<div style="margin-top:.6rem">'+igLbl('Imagem no comentário (opcional)')
    +'<div style="display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;margin-bottom:.4rem">'
-   +'<button class="btn btn-outline btn-sm" id="ig-expimg-sug" type="button" title="Procura nos Resumos dos capítulos (e, se nada servir e o enunciado não tiver figura, no PubMed) uma figura que sustente o comentário">🔎 Sugerir dos Resumos / PubMed</button>'
    +'<button class="btn btn-outline btn-sm" id="ig-expimg-up" type="button">⬆ Enviar uma imagem</button>'
    +'<input type="file" id="ig-expimg-file" accept="image/*" style="display:none">'
    +'<span id="ig-expimg-status" style="font-size:.72rem;color:var(--t3)"></span></div>'
    +'<div id="ig-expimg-prev"></div></div>'
+   // Sem "Baixar imagem" (já existe no destaque da fila), "Copiar legenda" e "Sugerir dos Resumos / PubMed" (13/12/2026).
    +'<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem">'
+   +'<button class="btn btn-primary btn-sm ig-so-edicao" id="ig-save" type="button">💾 Salvar alterações</button>'
    +'<button class="btn btn-outline btn-sm" id="ig-preview">👁 Pré-visualizar</button>'
-   +'<button class="btn btn-outline btn-sm" id="ig-dlq">⬇ Baixar imagem</button>'
-   +'<button class="btn btn-outline btn-sm" id="ig-copyq">📋 Copiar legenda</button>'
-   +'<button class="btn btn-primary btn-sm" id="ig-distribute">📤 Distribuir</button>'
-   +'<button class="btn btn-outline btn-sm" id="ig-approve">✓ Aprovar p/ a fila</button>'
-   +'<button class="btn btn-outline btn-sm" id="ig-clear">Limpar</button></div>'
+   +'<button class="btn btn-primary btn-sm ig-so-novo" id="ig-distribute">📤 Distribuir</button>'
+   +'<button class="btn btn-outline btn-sm ig-so-novo" id="ig-approve">✓ Aprovar p/ a fila</button>'
+   +'<button class="btn btn-outline btn-sm ig-so-novo" id="ig-clear">Limpar</button>'
+   +'<button class="btn btn-outline btn-sm ig-so-edicao" id="ig-cancel-edit" type="button">Cancelar edição</button></div>'
    +'<div id="ig-prev-wrap" style="display:none;gap:1rem;margin-top:1rem;flex-wrap:wrap;justify-content:center">'
    +'<div style="text-align:center">'+igLbl('Imagem do caso (story)')+'<img id="ig-prev-q" alt="" style="width:190px;border-radius:12px;border:1px solid var(--bd)"></div></div>'
    +'</div>'
@@ -29444,10 +29452,20 @@ function bindAdmStories(){
   if(cpq)cpq.addEventListener('click',function(){var d=igReadDraft();if(!igValidDraft(d))return;try{navigator.clipboard.writeText(igCaptionQ(d));notify('Legenda da pergunta copiada!','ok');}catch(e){notify('Não foi possível copiar.','err');}});
   var cpa=document.getElementById('ig-copya');
   if(cpa)cpa.addEventListener('click',function(){var d=igReadDraft();if(!igValidDraft(d))return;try{navigator.clipboard.writeText(igCaptionA(d));notify('Legenda do gabarito copiada!','ok');}catch(e){notify('Não foi possível copiar.','err');}});
+  // Grava a edição de uma questão da fila (o "Salvar alterações" e, como antes, o "Aprovar" com uma edição aberta).
+  function igAplicarEdicao(d){var it=igStories.filter(function(x){return x.id===igEditId;})[0];if(it){it.sub=d.sub;it.teem=d.teem;it.stem=d.stem;it.options=d.options;it.answer=d.answer;it.explanation=d.explanation;it.img=d.img||'';it.imgRef=d.imgRef||'';['expImg','expImgRef','expImgTema','expImgOrigem'].forEach(function(k){delete it[k];});Object.assign(it,igExpCampos(d));}return !!it;}
+  var igSave=document.getElementById('ig-save');
+  if(igSave)igSave.addEventListener('click',function(){
+    if(!igEditId)return;var d=igReadDraft();if(!igValidDraft(d))return;
+    notify(igAplicarEdicao(d)?'Alterações salvas.':'Essa questão não está mais na fila.',igStories.some(function(x){return x.id===igEditId;})?'ok':'err');
+    igEditId=null;igDraftImg='';igDraftImgRef='';igDraftExpLimpa();persistIgStories();renderAdmSec('stories');
+  });
+  var igCancelEd=document.getElementById('ig-cancel-edit');
+  if(igCancelEd)igCancelEd.addEventListener('click',function(){igEditId=null;igDraftImg='';igDraftImgRef='';igDraftExpLimpa();renderAdmSec('stories');});
   var appr=document.getElementById('ig-approve');
   if(appr)appr.addEventListener('click',function(){
     var d=igReadDraft();if(!igValidDraft(d))return;
-    if(igEditId){var it=igStories.filter(function(x){return x.id===igEditId;})[0];if(it){it.sub=d.sub;it.teem=d.teem;it.stem=d.stem;it.options=d.options;it.answer=d.answer;it.explanation=d.explanation;it.img=d.img||'';it.imgRef=d.imgRef||'';['expImg','expImgRef','expImgTema','expImgOrigem'].forEach(function(k){delete it[k];});Object.assign(it,igExpCampos(d));}notify('Questão atualizada na fila.','ok');}
+    if(igEditId){igAplicarEdicao(d);notify('Questão atualizada na fila.','ok');}
     else{igStories.push(Object.assign({id:'ig-'+Date.now()+'-'+Math.round(Math.random()*1e6),sub:d.sub,teem:d.teem,stem:d.stem,options:d.options,answer:d.answer,explanation:d.explanation,img:d.img||'',imgRef:d.imgRef||''},igExpCampos(d),{status:'queued',createdAt:Date.now()}));notify('Questão aprovada e adicionada à fila.','ok');}
     igEditId=null;igDraftExpLimpa();persistIgStories();renderAdmSec('stories');
   });
@@ -29488,7 +29506,7 @@ function bindAdmStories(){
   }
   igRenderExpImgPrev();
   var main=document.getElementById('adm-main');
-  main.querySelectorAll('[data-ig-load]').forEach(function(b){b.addEventListener('click',function(){var it=igStories[parseInt(b.dataset.igLoad,10)];if(!it)return;igEditId=it.id;stShowView('manual');igFillForm(it);try{document.getElementById('ig-stem').scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}notify('Editando — altere e clique em "Aprovar" para salvar.','ok');});});
+  main.querySelectorAll('[data-ig-load]').forEach(function(b){b.addEventListener('click',function(){var it=igStories[parseInt(b.dataset.igLoad,10)];if(!it)return;igEditId=it.id;stShowView('manual');igFillForm(it);var _fc=document.getElementById('ig-form-card');if(_fc)_fc.classList.add('ig-editando');try{document.getElementById('ig-stem').scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}notify('Editando: altere e clique em "Salvar alterações".','ok');});});
   main.querySelectorAll('[data-ig-dlq]').forEach(function(b){b.addEventListener('click',function(){var it=igStories[parseInt(b.dataset.igDlq,10)];if(it)igDownload('q',it,'endodirect-'+igFnameSub(it)+'-pergunta.png').catch(function(e){notify((e&&e.message)||'Falha.','err');});});});
   main.querySelectorAll('[data-ig-dla]').forEach(function(b){b.addEventListener('click',function(){var it=igStories[parseInt(b.dataset.igDla,10)];if(it)igDownload('a',it,'endodirect-'+igFnameSub(it)+'-gabarito.png').catch(function(e){notify((e&&e.message)||'Falha.','err');});});});
   main.querySelectorAll('[data-ig-toggle]').forEach(function(b){b.addEventListener('click',function(){var it=igStories[parseInt(b.dataset.igToggle,10)];if(!it)return;var post=(it.status!=='posted');it.status=post?'posted':'queued';if(post)it.postedAt=Date.now();
@@ -31231,7 +31249,15 @@ function admRefSecHTML(){
       }
       return '<div class="dir-tema-card" data-admref-tema="'+esc(t.tema)+'">'
         +'<button class="dtc-drag" data-ref-tema-drag="'+esc(t.tema)+'" title="Arraste para reordenar" aria-label="Arraste para reordenar '+esc(t.tema)+'">⠿</button>'
-        +'<div class="dir-tema-acts"><button data-ref-tema-edit="'+esc(t.tema)+'" title="Renomear tema">✏️</button><button data-ref-tema-del="'+esc(t.tema)+'" title="Excluir tema">🗑</button></div>'
+        // Menu "⋯" como o do Mural (professor, 13/12/2026: "ao clicar nele [...] vai gerar a opção de ou reordenar, ou
+        // renomear o tema, ou excluir"). Arrastar pela alça ⠿ continua valendo para mover vários lugares de uma vez.
+        +'<div class="mv-menu dtc-menu"><button type="button" class="mv-menu-b" data-mv-menu aria-haspopup="true" aria-expanded="false" aria-label="Ações: '+esc(t.tema)+'">⋯</button>'
+        +'<div class="mv-menu-l" hidden>'
+        +(ti>0?'<button type="button" class="mv-menu-i" data-ref-tema-mover="-1" data-tema="'+esc(t.tema)+'">↑ Mover para cima</button>':'')
+        +(ti<temas.length-1?'<button type="button" class="mv-menu-i" data-ref-tema-mover="1" data-tema="'+esc(t.tema)+'">↓ Mover para baixo</button>':'')
+        +'<button type="button" class="mv-menu-i" data-ref-tema-edit="'+esc(t.tema)+'">✏️ Renomear</button>'
+        +'<button type="button" class="mv-menu-i mv-menu-x" data-ref-tema-del="'+esc(t.tema)+'">🗑 Excluir</button>'
+        +'</div></div>'
         +(_aCaps?('<span class="resu-num dtc-num">'+((ti+1)<10?'0':'')+(ti+1)+'</span><h3>'+esc(t.tema)+'</h3>'+(function(){var m=resuMetaHTML(_aInfos[ti])+(admRascunhoCount(admRefSub,t.tema)?'<b style="color:#b4690e">🚧 rascunho</b>':'');return m?'<div class="dtc-cnt resu-meta">'+m+'</div>':'';})()+'</div>')
           :('<div class="dtc-ico">'+(_aArt?'🔬':'📄')+'</div><h3>'+esc(t.tema)+'</h3>'+(admRascunhoCount(admRefSub,t.tema)?'<div class="dtc-cnt"><b style="color:#b4690e">🚧 rascunho</b></div>':'')+'</div>'));
     }).join('');
@@ -33696,7 +33722,19 @@ function bindAdmSec(sec){
     main.querySelectorAll('[data-admref-aba]').forEach(function(b){b.addEventListener('click',function(){var _am=document.getElementById('adm-main'),_de=areaAbaPos(_am);admAbaSet(b.dataset.admrefAba);admRefTema='';admRefShowForm=false;admRefEdit=null;refResetTemaUi();rerenderRef();areaAbasDeslizar(document.getElementById('adm-main'),_de);});});
     // Entrar numa área sempre começa pelas Diretrizes, como no painel do aluno.
     main.querySelectorAll('[data-admref-sub]').forEach(function(b){b.addEventListener('click',function(){admRefSub=b.dataset.admrefSub;admRefTema='';admAbaSet('diretriz');refResetTemaUi();rerenderRef();});});
-    main.querySelectorAll('[data-admref-tema]').forEach(function(b){b.addEventListener('click',function(){admRefTema=b.dataset.admrefTema;refResetTemaUi();rerenderRef();});});
+    main.querySelectorAll('[data-admref-tema]').forEach(function(b){b.addEventListener('click',function(e){if(e.target&&e.target.closest&&e.target.closest('.mv-menu'))return;admRefTema=b.dataset.admrefTema;refResetTemaUi();rerenderRef();});});
+    // ↑/↓ do menu "⋯" (13/12/2026): troca o cartão com o vizinho e grava a ordem pelo mesmo caminho do arraste.
+    main.querySelectorAll('[data-ref-tema-mover]').forEach(function(b){b.addEventListener('click',function(e){
+      e.stopPropagation();
+      var grid=b.closest('.dir-sub-grid'),ordem=[];if(!grid)return;
+      grid.querySelectorAll('[data-admref-tema]').forEach(function(c){ordem.push(c.dataset.admrefTema);});
+      var i=ordem.indexOf(b.dataset.tema),j=i+(+b.dataset.refTemaMover||0);
+      if(i<0||j<0||j>=ordem.length)return;
+      var x=ordem[i];ordem[i]=ordem[j];ordem[j]=x;
+      if(refAplicarOrdemTemas(ordem)){persistDiretrizes();notify('Ordem salva. \u2713','ok');}
+      else notify('Nao consegui salvar a ordem \u2014 nada foi alterado.','err');
+      rerenderRef();
+    });});
     bindTemaDrag(main);
     var rBack=main.querySelector('[data-admref-back]');
     if(rBack)rBack.addEventListener('click',function(){admRefSub='';admRefTema='';admAbaSet('diretriz');refResetTemaUi();rerenderRef();});
