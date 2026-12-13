@@ -51,7 +51,8 @@ ok(/var soNews=e\.t==='Breaking News';/.test(grade) && /var tp=muralTipoNome\(a\
 ok(/\n@media \(hover:hover\) and \(pointer:fine\)\{\.mv-sel select\{font-size:13px\}\}/.test(html), 'lista aberta dos filtros com fonte menor no computador (13px)');
 // Professor, 30/11/2026 (print): "A ideia é que todos eles têm o mesmo formato e o mesmo tamanho" → faixas de altura fixa.
 ok(/\n\.mv-card h3\{display:-webkit-box;-webkit-line-clamp:3;[^}]*height:4\.05em/.test(html) && /\n\.mv-corpo\{height:24rem;/.test(html) && /\n\.mv-corpo>\.mv-frase\{[^}]*-webkit-line-clamp:4/.test(html) && /\n\.mv-vis\{flex:1 1 0!important/.test(html), 'card de tamanho fixo: título em 3 linhas, corpo de altura fixa, frase em 4 linhas, infográfico no espaço que sobra');
-ok(/<div class="mv-corpo'\+\(v3\?' mv-corpo3':''\)\+'"'\+\(idc\?' id="'\+esc\(idc\)\+'"':''\)\+'>'\+img\+corpo\+'<\/div>/.test(js) && /'<div class="mv-vis">'\+vis\+'<\/div>'/.test(js), 'card com corpo e quadro do infográfico');
+// 13/12/2026: o card em slides marca o corpo como a janela dos slides (mv-car-vp).
+ok(/<div class="mv-corpo'\+\(v3\?' mv-corpo3':''\)\+\(car\?' mv-car-vp':''\)\+'"'\+\(idc\?' id="'\+esc\(idc\)\+'"':''\)\+'>'\+img\+corpo\+'<\/div>/.test(js) && /'<div class="mv-vis">'\+vis\+'<\/div>'/.test(js), 'card com corpo e quadro do infográfico');
 // 04/12/2026: o esquema deixou de ser lista numerada e virou grade de blocos (o 1,2,3,4 não tem sentido num
 // conjunto paralelo). O clamp passa para o texto do bloco; o que não pode voltar é a numeração.
 ok(/\n\.mv-vis \.mv-esq-t span\{display:-webkit-box/.test(html) && !/mv-esq-n/.test(html) && !/mv-esq li/.test(html),
@@ -81,21 +82,21 @@ ok(!/<b>Limitação:<\/b>/.test(js) && !/Cautela:/.test(js) && /<h3>Limitações
     'card: etapas no formato anterior; no card novo, tipo de estudo colorido, data do PubMed e nível em bolinhas, sem frase nem limitação'); }
 // CARD DO PROTÓTIPO (06/12/2026). O bloco visual muda com o tipo: fluxograma do mecanismo no estudo básico, três
 // números grandes no clínico e, sem os campos novos (os ~2.000 artigos já prontos), o quadro de Resultado de antes.
-{ const v3 = js.slice(js.indexOf('function muralVisualCardHTML(a,c0){'), js.indexOf('muralNoticeCardHTML=function(a,admin){'));
+{ const v3 = js.slice(js.indexOf('function muralVisualCardHTML(a,c0,todos){'), js.indexOf('muralNoticeCardHTML=function(a,admin){'));
   ok(v3.length > 2000
     && /var mec=muralMecanismoHTML\(c\.mecanismo\),mini=muralMiniHTML\(c\.mini\);/.test(v3) && /if\(mec\)return/.test(v3)
     // 07/12/2026 (regras finais): com tabela ou forest plot, os números grandes não entram — o card não repete a tabela.
     // 07/12/2026 (2ª revisão): artigo de revisão não leva caixas de número — o dado entra na frase do ponto.
     && /var blocos=\[\],gr=revisao\?'':muralGruposHTML\(c\.grupos\);/.test(v3) && /if\(gr&&!fo&&!tb\)blocos\.push\(gr\);/.test(v3)
     && /var tb=muralTabelaCardHTML\(c\.tabela,4\);/.test(v3) && /muralCondutasHTML\(c\.condutas\)/.test(v3)
-    && /function muralVisualCardHTML\(a,c0\)\{\s*var c=muralSemPObj\(c0\);/.test(v3)
+    && /function muralVisualCardHTML\(a,c0,todos\)\{\s*var c=muralSemPObj\(c0\);/.test(v3)
     && /muralForestHTML\(c\.forest\)/.test(v3)
     && /muralEscadaHTML\(c\.escada,3\)/.test(v3) && /muralBarrasZeroHTML\(r\.grafico/.test(v3)
-    && /muralPraticaNumHTML\(c\.levar\|\|c\.pratica,3,0,muralLevarRot\(a,c\)\)/.test(v3) && /muralNaoMostrouHTML\(c\.nao_mostrou\)/.test(v3)
+    && /muralPraticaNumHTML\(c\.levar\|\|c\.pratica,todos\?6:3,0,muralLevarRot\(a,c\)\)/.test(v3) && /muralNaoMostrouHTML\(c\.nao_mostrou\)/.test(v3)
     && /class="mv2-res"><small>Resultado/.test(v3)
     && /class="mv3-conc"><span class="mv3-conc-tx"><b>Conclusão:<\/b>/.test(v3)  // 07/12: o corte de 3 linhas foi para o <span>
     && /g\.tipo==='sequencia'/.test(js) && /g\.tipo==='proporcao'/.test(js) && /var MV_ICO=\{/.test(js)
-    && /if\(muralCardV3\(c\)\)\{[\s\S]{0,320}?corpo=muralCardV3HTML\(a,c,carPgs,carK\);/.test(js)
+    && /if\(muralCardV3\(c\)\)\{[\s\S]{0,320}?if\(carOn\)\{corpo=muralCarBlocosHTML\(a,c\);img='';\}\s*else corpo=muralCardV3HTML\(a,c\);/.test(js)
     && /function muralCardV3\(c\)\{\s*return !!\(c&&\(c\.resultado\|\|c\.pratica\|\|c\.grupos\|\|c\.forest\|\|c\.tabela\|\|c\.escada\|\|c\.mecanismo\|\|c\.conclusao_frase\)\);/.test(js),
     'card do protótipo: mecanismo em 2 linhas (básico), 3 números grandes (clínico), quadro de Resultado como reserva e faixa de conclusão'); }
 // 🧨 Sem o campo novo, nada pode sumir: o tipo de estudo e o nível de evidência são DERIVADOS do que já existe.
