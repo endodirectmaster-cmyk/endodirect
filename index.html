@@ -3682,9 +3682,18 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 .vids-atalho{display:flex;align-items:center;gap:.8rem;width:100%;text-align:left;margin:.15rem 0 .1rem;padding:.8rem 1rem;border:1px solid var(--bd);border-radius:var(--r);background:var(--surface);color:var(--tx);font-family:var(--font);cursor:pointer;transition:border-color .15s,background .15s}
 .vids-atalho:hover{border-color:var(--gold);background:var(--s2)}
 .vids-ir{font-size:.78rem;font-weight:700;color:var(--blue2);white-space:nowrap;flex-shrink:0}
+/* A tela abre só com as áreas (13/12/2026); a área tocada mostra as aulas. */
+.vids-areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:.6rem;margin-top:1rem}
+.vids-area{display:flex;align-items:center;gap:.85rem;width:100%;min-width:0;text-align:left;padding:.95rem 1rem;border:1px solid var(--bd);border-radius:var(--r);background:var(--surface);color:var(--tx);font-family:var(--font);cursor:pointer;transition:border-color .15s,background .15s}
+.vids-area:hover{border-color:var(--gold);background:var(--s2)}
+.vids-area:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.vids-area-ico{width:2.6rem;height:2.6rem;border-radius:12px;background:var(--s2);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:1.3rem;line-height:1;flex-shrink:0}
+.vids-area .vids-nome{font-size:.95rem}
+.vids-voltar-areas{margin-top:1rem}
+#adm-vids-body>.ph{padding-left:0;padding-right:0}
 @media (max-width:1100px){.vids-ver{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:700px){
-  .vids-grade{grid-template-columns:minmax(0,1fr)}
+  .vids-grade,.vids-areas{grid-template-columns:minmax(0,1fr)}
   .vids-filtros .mv-busca,.vids-filtros .pod-sel{flex:1 1 100%;max-width:none}
   .vids-cont{max-width:none}
   .vids-cont .dash-cont-go{display:none}
@@ -6813,6 +6822,7 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
             <button class="sb-sec" type="button" aria-expanded="true"><span class="sb-tx">Conteúdo</span><svg class="sb-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
             <div class="sb-grp-itens">
               <button class="adm-nav" data-asec="areas"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><span class="sb-tx">Áreas</span></button>
+              <button class="adm-nav" data-asec="vids"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M10.4 8.9v6.2l5-3.1z"/></svg><span class="sb-tx">Videoaulas</span></button>
               <button class="adm-nav" data-asec="provas"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M7.8 9l1.5 1.5 2.6-2.7M14 9.5h2.8M7.8 15l1.5 1.5 2.6-2.7M14 15.5h2.8"/></svg><span class="sb-tx">Provas &amp; Questões</span></button>
               <button class="adm-nav" data-asec="cursos"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.2 9.2v5.6l4.6-2.8z"/></svg><span class="sb-tx">Cursos</span></button>
               <button class="adm-nav" data-asec="conteudo"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15.5V13a8 8 0 0 1 16 0v2.5"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.6"/></svg><span class="sb-tx">Podcasts</span></button>
@@ -26554,6 +26564,26 @@ function vidsListaHTML(col){
       +'<div class="vids-grade">'+rs.map(function(r){return vidsItemHTML(r.x,r.cap);}).join('')+lk+'</div></section>';
   }).join('');
 }
+// Sem busca e sem área escolhida, a tela mostra só as áreas (pedido do professor, 13/12/2026: "deixa aberto só,
+// primeiramente, as áreas, que contém as aulas, e aí quando você clica na área, é que abre as aulas disponíveis").
+// Com busca, a lista dos achados (de todas as áreas, ou só da área aberta).
+function vidsCorpoHTML(col){return (!vidsArea&&!vidsBusca.trim())?vidsAreasHTML(col):vidsListaHTML(col);}
+function vidsAreasHTML(col){
+  var por={},subs=[],m=vidsPosTodas();
+  col.itens.forEach(function(x){if(!por[x.sub]){por[x.sub]=[];subs.push(x.sub);}por[x.sub].push(x);});
+  return '<div class="vids-areas">'+vidsOrdemSubs(subs).map(function(sub){
+    var xs=por[sub],n=xs.length,nv=0,vis=0,nt=col.tranc[sub]||0;
+    xs.forEach(function(x){if(acervoEhNovo(x.v))nv++;var p=m[x.v.src];if(p&&p.fim)vis++;});
+    var meta=[n+(n===1?' videoaula':' videoaulas')];
+    if(vis)meta.push(vis+(vis===1?' assistida':' assistidas'));
+    if(nt)meta.push('mais '+nt+' no Gold');
+    return '<button type="button" class="vids-area" data-vids-area="'+esc(sub)+'">'
+      +'<span class="vids-area-ico" aria-hidden="true">'+dirSubIcon(sub)+'</span>'
+      +'<span class="vids-txt"><span class="vids-nome">'+esc(rotuloSubesp(sub))+(nv?'<span class="novo-selo">'+(nv===1?'1 nova':nv+' novas')+'</span>':'')+'</span>'
+      +'<span class="vids-meta">'+meta.join(' · ')+'</span></span>'
+      +'<span class="vids-seta" aria-hidden="true">›</span></button>';
+  }).join('')+'</div>';
+}
 // O capítulo de origem abre para esta conta? Na degustação, só o 1º capítulo de cada área, e nunca o item que
 // chegou só com o vídeo (so_video).
 function vidsCapAbre(x){
@@ -26568,14 +26598,14 @@ function vidsPlayerHTML(x,col){
   var ret=vidsAbrirEm>0?vidsAbrirEm:((p&&!p.fim&&p.t>=15)?p.t:0);
   var mesmo=col.itens.filter(function(y){return y.d===x.d&&y.v.src!==v.src;}),rotLado='Mais deste capítulo';
   if(!mesmo.length){mesmo=col.itens.filter(function(y){return y.sub===x.sub&&y.d!==x.d;}).slice(0,3);rotLado='Outras de '+rotuloSubesp(x.sub);}
-  return '<button type="button" class="dir-back" data-vids-volta>← Todas as videoaulas</button>'
+  return '<button type="button" class="dir-back" data-vids-volta>'+(vidsArea?'← Videoaulas de '+esc(rotuloSubesp(vidsArea)):'← Todas as videoaulas')+'</button>'
     +'<div class="vids-ver"><div class="vids-ver-main"><div class="dir-video" data-vsrc="'+esc(v.src)+'">'
     +'<div class="dir-video-player">'+dirVideoPlayerHTML(v)+'</div>'+dirVideoCabHTML(v)
     +(ret?'<div class="vids-retoma" data-vids-retoma="'+ret+'">'+(vidsAbrirEm>0?'Abrindo no tópico, em ':'Continuando de onde você parou, em ')+capsFmt(ret)+' · <button type="button" data-vids-inicio>Começar do início</button></div>':'')
     +dirVideoCapsHTML(v)+'</div></div>'
     +'<aside class="vids-lado"><div class="card vids-de"><div class="vids-de-k">Do capítulo</div><div class="vids-de-t">'+esc(tituloSentenca(x.tema))+'</div>'
     +'<div class="vids-de-s"><span>'+dirSubIcon(x.sub)+'</span> '+esc(rotuloSubesp(x.sub))+'</div>'
-    +(vidsCapAbre(x)?'<button type="button" class="btn btn-outline btn-sm" data-vids-cap>Ler o resumo do capítulo</button>':'')+'</div>'
+    +(vidsCapAbre(x)&&!isAdminUser()?'<button type="button" class="btn btn-outline btn-sm" data-vids-cap>Ler o resumo do capítulo</button>':'')+'</div>'
     +(mesmo.length?'<div class="vids-lado-t">'+esc(rotLado)+'</div><div class="vids-lado-l">'+mesmo.map(function(y){return vidsItemHTML(y);}).join('')+'</div>':'')
     +'</aside></div>';
 }
@@ -26613,9 +26643,9 @@ function vidsViewHTML(){
       +'<div class="dash-cont-s">'+esc(rotuloSubesp(c.x.sub))+' · parou em '+capsFmt(c.p.t)+(c.d?' de '+capsFmt(c.d):'')+'</div>'
       +(pct?'<div class="dash-cont-bar"><span style="width:'+pct+'%"></span></div>':'')+'</div><span class="dash-cont-go">Continuar →</span></div>';
   }
-  var filtros='<div class="vids-filtros"><label class="mv-busca">'+admIco('search')+'<input type="search" id="vids-busca" placeholder="Buscar por aula, capítulo ou tópico" aria-label="Buscar videoaula" value="'+esc(vidsBusca)+'"></label>'
-    +podSelHTML('Área','vidsarea',[{v:'',t:'Todas ('+n+')'}].concat(lista.map(function(s){return {v:s,t:rotuloSubesp(s)+' ('+subs[s]+')'};})),vidsArea)+'</div>';
-  return cab+aviso+cont+filtros+'<div id="vids-lista">'+vidsListaHTML(col)+'</div>'
+  var filtros='<div class="vids-filtros"><label class="mv-busca">'+admIco('search')+'<input type="search" id="vids-busca" placeholder="'+(vidsArea?'Buscar em '+esc(rotuloSubesp(vidsArea)):'Buscar por aula, capítulo ou tópico')+'" aria-label="Buscar videoaula" value="'+esc(vidsBusca)+'"></label></div>';
+  if(vidsArea){aviso='';cont='';filtros='<button type="button" class="dir-back vids-voltar-areas" data-vids-areas>← Todas as áreas</button>'+filtros;}
+  return cab+aviso+cont+filtros+'<div id="vids-lista">'+vidsCorpoHTML(col)+'</div>'
     +'<div class="vids-rodape">As aulas da Educação Médica Continuada ficam em <button type="button" data-vids-cursos>Cursos</button>.</div>';
 }
 // Mesmo convite do cadeado dos capítulos: no Standard, o upgrade para o Gold.
@@ -26631,6 +26661,7 @@ function bindVidsItens(root){
     if(b.tagName!=='BUTTON')b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();abre();}});
   });
   root.querySelectorAll('[data-vids-upsell]').forEach(function(b){b.addEventListener('click',vidsUpsell);});
+  root.querySelectorAll('[data-vids-area]').forEach(function(b){b.addEventListener('click',function(){vidsArea=b.getAttribute('data-vids-area')||'';vidsBusca='';renderVids();vidsTopo();});});
 }
 function bindVids(root){
   bindVidsItens(root);
@@ -26639,11 +26670,14 @@ function bindVids(root){
   if(bu)bu.addEventListener('input',function(){
     vidsBusca=bu.value||'';
     var l=root.querySelector('#vids-lista');if(!l)return;
-    l.innerHTML=vidsListaHTML(vidsColetar());bindVidsItens(l);
+    l.innerHTML=vidsCorpoHTML(vidsColetar());bindVidsItens(l);
   });
   var vo=root.querySelector('[data-vids-volta]');
   if(vo)vo.addEventListener('click',function(){vidsAberto='';vidsAbrirEm=0;renderVids();});
-  var cu=root.querySelector('[data-vids-cursos]');if(cu)cu.addEventListener('click',function(){goPanel('cursos');});
+  var va=root.querySelector('[data-vids-areas]');
+  if(va)va.addEventListener('click',function(){vidsArea='';vidsBusca='';renderVids();vidsTopo();});
+  // No painel do professor, "Cursos" é a seção dele (o goPanel do aluno não abre ali).
+  var cu=root.querySelector('[data-vids-cursos]');if(cu)cu.addEventListener('click',function(){if(vidsNoPainel())renderAdmSec('cursos');else goPanel('cursos');});
   var ca=root.querySelector('[data-vids-cap]');
   if(ca)ca.addEventListener('click',function(){
     var x=vidsColetar().itens.filter(function(y){return y.v.src===vidsAberto;})[0];if(!x)return;
@@ -26657,8 +26691,13 @@ function bindVids(root){
     var r=root.querySelector('[data-vids-retoma]');if(r)r.remove();
   });
 }
+// A mesma tela no painel do professor (seção "Videoaulas", 13/12/2026): ali o corpo é #adm-vids-body.
+function vidsNoPainel(){return !!(isAdminUser()&&document.getElementById('adm-vids-body'));}
+function vidsHost(){return vidsNoPainel()?document.getElementById('adm-vids-body'):document.getElementById('vids-body');}
+// Topo da tela: no computador quem rola é o painel; no celular, a página.
+function vidsTopo(){try{var pn=document.getElementById(vidsNoPainel()?'adm-main':'panel-vids');if(pn)pn.scrollTop=0;window.scrollTo(0,0);}catch(e){}}
 function renderVids(tocar){
-  var el=document.getElementById('vids-body');if(!el)return;
+  var el=vidsHost();if(!el)return;
   // O vídeo que sai da tela tocando deixa a posição guardada (um <video> tirado da página não avisa a pausa).
   var vAnt=el.querySelector('.dir-video video');
   if(vAnt&&!vAnt.paused&&currentUser&&currentUser.role==='aluno')try{vidsPosDoVideo(vAnt,true,false);}catch(e){}
@@ -26673,8 +26712,7 @@ function renderVids(tocar){
     var ir=function(){if(t>0&&Math.abs((v.currentTime||0)-t)>2)try{v.currentTime=t;}catch(e){}if(tocar)try{var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}};
     if(v.readyState>=1)ir();else v.addEventListener('loadedmetadata',ir,{once:true});
   }
-  // Topo da tela: no computador quem rola é o painel; no celular, a página.
-  try{var pn=document.getElementById('panel-vids');if(pn)pn.scrollTop=0;window.scrollTo(0,0);}catch(e){}
+  vidsTopo();
 }
 // Atalho no alto da grade de Áreas (a barra de baixo do celular tem "Áreas", não "Videoaulas").
 function vidsAtalhoHTML(){
@@ -29906,7 +29944,7 @@ function bindAdmStories(){
   try{renderIgLote();}catch(e){}
 }
 function admRestoreSec(){
-  var ok=['analytics','mural','areas','ref','provas','cursos','estudantes','conteudo','mapas','flashcards','stories','calc','consultorio','rx','chat','perfil','suporte'];
+  var ok=['analytics','mural','areas','ref','provas','vids','cursos','estudantes','conteudo','mapas','flashcards','stories','calc','consultorio','rx','chat','perfil','suporte'];
   var s=lsGet('adm_sec');
   // Sem seção salva (após logout) → Analytics. Com seção salva (reload) → restaura.
   return ok.indexOf(s)>=0?s:'analytics';
@@ -30286,12 +30324,14 @@ function renderAdmSec(sec){
   // continuam valendo — ficam no `adm_sec` guardado de quem já usava — e só escolhem a aba em
   // que a ferramenta abre.
   if(sec==='ref'||sec==='resumos'){try{admAbaSet(sec==='resumos'?'capitulo':'diretriz');}catch(e){}sec='areas';}
+  // Videoaulas com um vídeo aberto: o estado que chega do servidor não redesenha a tela (o vídeo não volta ao início).
+  if(sec==='vids'&&admCurrentSec==='vids'&&vidsAberto&&document.getElementById('adm-vids-body'))return;
   try{if(grifoAuto&&admCurrentSec!==sec)grifoAutoLiga(false);}catch(e){} // o grifo contínuo não acompanha para outra seção
   admCurrentSec=sec;
   try{lsSet('adm_sec',sec);}catch(e){}
   document.querySelectorAll('.adm-nav[data-asec]').forEach(function(b){b.classList.toggle('on',b.dataset.asec===sec);});
   try{admMenuAbrirGrupoDaSecao(sec);}catch(e){} // menu do professor: abre o grupo da seção aberta
-  var titles={provas:'Provas & Questões',cursos:'Cursos',estudantes:'Estudantes',analytics:'Analytics',mural:'Mural de artigos',avisos:'Avisos aos alunos',areas:'Áreas',conteudo:'Podcasts',mapas:'Mapas Mentais',flashcards:'Flashcards',stories:'Questão do Dia (Stories)',parcerias:'Parcerias',qotdarq:'Questão do Dia',pendencias:'Pendências',favs:'Favoritos',calc:'Calculadoras',consultorio:'Consultório',rx:'Prescrição Comentada',chat:'Chat',perfil:'Perfil',suporte:'Suporte',cme:'Enquete — Educação Médica Continuada'};
+  var titles={provas:'Provas & Questões',cursos:'Cursos',estudantes:'Estudantes',analytics:'Analytics',mural:'Mural de artigos',avisos:'Avisos aos alunos',areas:'Áreas',vids:'Videoaulas',conteudo:'Podcasts',mapas:'Mapas Mentais',flashcards:'Flashcards',stories:'Questão do Dia (Stories)',parcerias:'Parcerias',qotdarq:'Questão do Dia',pendencias:'Pendências',favs:'Favoritos',calc:'Calculadoras',consultorio:'Consultório',rx:'Prescrição Comentada',chat:'Chat',perfil:'Perfil',suporte:'Suporte',cme:'Enquete — Educação Médica Continuada'};
   setText('adm-sec-title',titles[sec]||sec);
   var m=document.getElementById('adm-main');if(!m)return;
   // SEMPRE devolve os painéis movidos (#panel-presc / #mm-live) para o lugar de
@@ -30302,6 +30342,7 @@ function renderAdmSec(sec){
   try{restoreRxPanel();}catch(e){}
   try{restoreMMLive();}catch(e){}
   if(sec==='avisos'){admCongrAbriu();m.innerHTML=admAvisosAlunosHTML();bindAdmAvisosAlunos();bindAdmCongr();bindAdmSec(sec);if(!admCongr.carregando&&(Date.now()-admCongr.at)>60000)carregaCongressosAdmin();return;}
+  if(sec==='vids'){m.innerHTML='<div class="adm-pc" id="adm-vids-body"></div>';renderVids();bindAdmSec(sec);return;}
   if(sec==='parcerias'){m.innerHTML=admParceriasHTML();bindAdmParcerias();if(!admParc.dados&&!admParc.carregando)carregaParcerias();bindAdmSec(sec);return;}
   if(sec==='cme'){
     m.innerHTML=admCabHTML('Gestão','Enquete da Educação Médica Continuada','<span class="adm-chip">Aparece no Dashboard dos assinantes Gold</span><button type="button" class="btn btn-outline btn-sm adm-btn-ic" id="adm-cme-atualizar">'+admIco('refresh')+'Atualizar</button>')
@@ -34858,7 +34899,6 @@ document.addEventListener('change',function(e){
   else if(k==='admfctema'){admFcTema=v;admFcEditId=null;renderAdmSec('flashcards');}
   else if(k==='admmmtema'){admMMTema=v;renderAdmSec('mapas');}
   else if(k==='podfilter'){podFilter=v;podPagina=0;renderPodcasts();}
-  else if(k==='vidsarea'){vidsArea=v;renderVids();}
   else if(k==='admpodsub'){admPodSemSub=v==='__sem';admPodFiltro=admPodSemSub?'':v;admPodPag=0;renderAdmSec('conteudo');}
   else if(k==='admpodordem'){admPodOrdem=v==='antigos'?'antigos':'recentes';admPodPag=0;renderAdmSec('conteudo');}
   else if(k==='admpodpor'){var _np=+v;if(POD_POR_OPCOES.indexOf(_np)>=0)admPodPor=_np;admPodPag=0;renderAdmSec('conteudo');}
@@ -38635,7 +38675,7 @@ document.addEventListener('DOMContentLoaded',function(){
   // ADMIN NAV
   var admMenuBtn=document.getElementById('adm-menu-btn');if(admMenuBtn)admMenuBtn.addEventListener('click',function(e){e.stopPropagation();toggleAdminNav();});
   var admBackdrop=document.getElementById('adm-backdrop');if(admBackdrop)admBackdrop.addEventListener('click',closeAdminNav);
-  document.querySelectorAll('.adm-nav[data-asec]').forEach(function(b){b.addEventListener('click',function(){renderAdmSec(b.dataset.asec);closeAdminNav();});});
+  document.querySelectorAll('.adm-nav[data-asec]').forEach(function(b){b.addEventListener('click',function(){if(b.dataset.asec==='vids'){vidsAberto='';vidsAbrirEm=0;vidsBusca='';vidsArea='';}renderAdmSec(b.dataset.asec);closeAdminNav();});});
   var admLogout=document.getElementById('adm-logout');if(admLogout)admLogout.addEventListener('click',confirmLogout);
 
   // QUESTÕES

@@ -212,7 +212,13 @@ Professor: *"as videoaulas dos resumos tá muito escondido"*. Prévia aprovada (
   `.dir-video` (as duas telas). Abriu e fechou antes de 3 s não conta; a partir de 92% conta como assistida.
   Servidor × aparelho: por vídeo vale o registro mais recente (`vidsPosMescla`). "Continuar assistindo" mostra o
   mais recente parado entre 15 s e 20 s antes do fim. Ao sair do painel (`goPanel`) o vídeo tocando grava e envia.
-- **Teste:** `scripts/test-videoaulas-atalho.js` (no `ci-validate.js`); `test-menu-lateral.js` espera 29 itens.
+- **Abre pelas áreas (13/12/2026, v628):** sem busca e sem área escolhida, `vidsCorpoHTML` mostra `vidsAreasHTML`
+  (um cartão por área, `data-vids-area`); com área (`vidsArea`) ou busca, `vidsListaHTML`. "← Todas as áreas"
+  (`data-vids-areas`) zera área e busca. O seletor "Área" saiu.
+- **No painel do professor:** `data-asec="vids"` (Conteúdo, abaixo de Áreas); `renderAdmSec('vids')` cria
+  `#adm-vids-body` e chama `renderVids()`, que escolhe o corpo por `vidsHost()`. O item do menu zera o estado (abre
+  nas áreas); com vídeo aberto, `renderAdmSec` não redesenha (estado do servidor chegando).
+- **Teste:** `scripts/test-videoaulas-atalho.js` (no `ci-validate.js`); `test-menu-lateral.js` espera 29 itens; `test-menu-professor.js`, 23 seções.
 
 ## Pontos de atenção
 
