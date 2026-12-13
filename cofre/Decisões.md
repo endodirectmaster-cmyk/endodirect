@@ -8,6 +8,23 @@ atualizado: 2026-12-13
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🎠 CARD DO MURAL EM CARROSSEL (2026-12-13, v625).** Professor, sobre o print do Mural: *"ao invés de ter esse
+  botão de ver o card completo, trocar esse botão por um botão de ficar em formato de carrossel. Cada um desses cards
+  vai passando para frente e para trás as páginas"*. Prévia (GIF no computador + 4 páginas no computador e no
+  celular, com 3 cards reais) → *"Pode publicar"*.
+  - **Páginas:** 1 = o card recolhido de sempre; 2 = Desenho do estudo (com o título original e a referência);
+    3 = Resultados (figura principal e resultados detalhados); 4 = Na prática (limitações, veredito, "Página
+    completa", "Artigo original" e o DOI). São as mesmas peças do card completo (`muralCardMaisHTML(a,c,true)`);
+    página vazia não entra.
+  - **Rodapé:** setas ‹ › e bolinhas no lugar de "Ver card completo ▾"; no celular, arrastar para o lado; no
+    teclado, ← → com o card em foco. Tocar no corpo do card abre a página do artigo direto (não há mais o passo
+    "abrir o card inteiro").
+  - 🧨 **Altura:** a página 1 fica NO FLUXO e as outras numa camada absoluta por cima, deslizando junto. Assim o
+    card nunca fica menor que o recolhido e a linha da grade continua pareada; página mais alta aumenta o card
+    pelo `min-height` do corpo. A medida é refeita ao redimensionar e quando uma imagem da página carrega ou falha.
+  - **Estado:** a página aberta fica em `muralCarPg` (sobrevive ao redesenho da grade, como `muralCardsAbertos`).
+  - **Reserva:** `MURAL_CARROSSEL=false` devolve o "Ver card completo"; a seção 4 do teste roda assim e a 4b testa
+    o carrossel (`scripts/test-mural-faixa-e-card-pronto.js`).
 - **🐛 MURAL NO CELULAR: O 3º NÚMERO INVADIA A CONCLUSÃO; AUTOR REPETIDO NO CARD COMPLETO (2026-12-13, v624).**
   Achado ao montar a prévia do carrossel pedida pelo professor (print do Mural). No celular (≤700px) os mini-cards
   (`.mv-gr`) empilham em uma coluna, mas o recolhido mantinha o teto de 11,5rem do computador: o terceiro
