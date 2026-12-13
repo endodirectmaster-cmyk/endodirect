@@ -303,11 +303,5 @@ ok('🧨 no celular, Ficha rápida e "Na prática" vêm DEPOIS do título, não 
   && /\.mv-sec3\{order:7/.test(html) && !/\.mv-lado\{position:static;order:-1/.test(html));
 ok('parágrafo com largura de leitura (2 a 3 linhas por bloco)', /\.mv-sec3 p\{margin:0 0 \.55rem;max-width:66ch\}/.test(html));
 
-// Card em slides (professor, 13/12/2026): o gerador manda as 3 caixas curtas do slide 1, sem repetir número.
-ok('🧨 o prompt pede as 3 caixas do slide 1, curtas e sem repetir os números grandes',
-  lib.indexOf("'- caixas: SEMPRE 3 caixas curtas que abrem o card (slide 1)") > 0 && /NUNCA repita nas caixas um número que já esteja nos números grandes/.test(lib)
-  && /"caixas":\[\{"rotulo":"Exposição","texto":"\.\.\."\}/.test(lib));
-ok('normalizador: até 3 caixas com rótulo e texto; com menos de 2, o card usa os chips',
-  /const cxs = lista\(o\.caixas\)\.map\(\(x\) => \(\{ rotulo: limpar\(x && x\.rotulo, 24\), texto: limpar\(x && x\.texto, 52\) \}\)\)\s*\.filter\(\(x\) => x\.rotulo && x\.texto\)\.slice\(0, 3\);\s*if \(cxs\.length >= 2\) out\.caixas = cxs;/.test(lib));
 if (bad) { console.log('\n' + bad + ' falha(s): Mural no formato dos protótipos'); process.exit(1); }
 console.log('✓ Mural nos protótipos: card com tipo de estudo, mecanismo e nível em bolinhas; página em duas colunas com ficha, "Na prática" e relacionados');
