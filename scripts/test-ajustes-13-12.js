@@ -39,5 +39,19 @@ ok('Questão do Dia: Editar liga o modo de edição e avisa do Salvar', /igEditI
 ok('Questão do Dia: Salvar grava a edição na fila e volta ao formulário vazio', /igSave\.addEventListener\('click',function\(\)\{\s*if\(!igEditId\)return;var d=igReadDraft\(\);if\(!igValidDraft\(d\)\)return;/.test(html)
   && /igEditId=null;igDraftImg='';igDraftImgRef='';igDraftExpLimpa\(\);persistIgStories\(\);renderAdmSec\('stories'\);/.test(html) && /function igAplicarEdicao\(d\)/.test(html));
 
+// Menu "⋯" nos cartões das Áreas do painel (prévia aprovada em 13/12/2026): Reordenar, Renomear e Excluir; a alça ⠿
+// só aparece depois de "Reordenar" ("Aí sim apareceria o botão da alça").
+const sec = corpo('admRefSecHTML');
+ok('Áreas: cada cartão tem o menu "⋯" do Mural', /'<div class="mv-menu dtc-menu"><button type="button" class="mv-menu-b" data-mv-menu aria-haspopup="true"/.test(sec));
+ok('Áreas: o menu traz Reordenar (com 2 ou mais), Renomear e Excluir', /\(temas\.length>1\?'<button type="button" class="mv-menu-i" data-ref-reord>⠿ Reordenar<\/button>':''\)/.test(sec)
+  && /class="mv-menu-i" data-ref-tema-edit="'\+esc\(t\.tema\)\+'">✏️ Renomear/.test(sec) && /class="mv-menu-i mv-menu-x" data-ref-tema-del="'\+esc\(t\.tema\)\+'">🗑 Excluir/.test(sec));
+ok('Áreas: a alça só aparece no modo Reordenar', /\+\(admRefReordenando\?'<button class="dtc-drag" data-ref-tema-drag=/.test(sec) && (sec.match(/data-ref-tema-drag=/g) || []).length === 1);
+ok('Áreas: sem os botões ✏️/🗑 soltos no canto', !/dir-tema-acts/.test(sec));
+ok('Áreas: modo Reordenar com aviso e Concluir', /dtc-reord-aviso[\s\S]*data-ref-reord-fim>Concluir/.test(sec) && /dtc-modo-reord/.test(sec));
+ok('Áreas: Reordenar liga, Concluir desliga, e sair da área ou trocar de aba também desliga', /\[data-ref-reord\]'\)\.forEach\(function\(b\)\{b\.addEventListener\('click',function\(e\)\{e\.stopPropagation\(\);admRefReordenando=true;/.test(html)
+  && /\[data-ref-reord-fim\]'\)\.forEach\(function\(b\)\{b\.addEventListener\('click',function\(\)\{admRefReordenando=false;rerenderRef\(\);/.test(html)
+  && /function refResetTemaUi\(\)\{admRefTemaAdd=false;admRefTemaEdit=null;admRefReordenando=false;\}/.test(html));
+ok('Áreas: clicar no menu ou no modo Reordenar não abre o tema', /if\(e\.target&&e\.target\.closest&&e\.target\.closest\('\.mv-menu'\)\)return;if\(admRefReordenando\)return;admRefTema=b\.dataset\.admrefTema;/.test(html));
+
 if (bad) { console.log('\n' + bad + ' falha(s)'); process.exit(1); }
 console.log('\nTodos os testes passaram.');
