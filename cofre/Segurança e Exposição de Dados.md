@@ -40,6 +40,8 @@ Escolha do professor: **"Bloquear e trocar no Perfil"** + **"Painel de contas su
   cadastrados e "Remover e entrar aqui". Também em Perfil > Meus aparelhos.
 - **No máximo 2 trocas a cada 30 dias** (linha `#meta` da própria tabela guarda as datas). Vaga parada há
   30 dias volta sozinha. "Sair" não libera a vaga (senão o revezamento voltava).
+  Desde 13/12/2026 (v620) o aluno vê quantas trocas restam antes de trocar e, sem trocas, quantos dias faltam
+  (`troca_libera_em`/`proxima_troca` de `endodirect_aparelhos_meus`).
 - Nada é apagado: removido = `revogado_em/revogado_motivo` (troca, inativo, professor); tentativa barrada =
   `bloqueios/bloqueado_em`. O aluno só LÊ a tabela pela API (antes podia apagar a própria linha).
 - **Painel** (Estudantes, no fim): desde 12/12/2026, só quem passa do limite: mais de 3 pedidos de aparelho novo

@@ -8,6 +8,19 @@ atualizado: 2026-12-12
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **📱 QUANTAS TROCAS FALTAM, PARA O ALUNO (2026-12-13, v620).** Professor, 12/12: *"sempre que ele solicitar uma
+  troca, ficar ciente de quantas faltam no mês e saber que o limite é assim [...] Se ele tentar mais de 2 vezes [...]
+  avisar para ele que ele já ultrapassou a cota"*; e depois: *"uma vez que ele ultrapassou a sua cota do mês, avisar
+  para ele os dias restantes que ele tem para solicitar nova troca"*. Prévia em 2 rodadas; *"Pode"*.
+  - Tela de bloqueio (3º aparelho) e Perfil › Meus aparelhos: quadro antes da lista com as trocas que restam; sem
+    trocas, quadro amarelo "Você já usou as 2 trocas [...] Faltam N dias para você poder fazer uma nova troca (a
+    partir de DD/MM)", sem botão de remover e sem o "remova um dos aparelhos" no texto de cima.
+  - Confirmação diz qual troca é ("1ª troca do mês [...] ainda resta 1" / "2ª e última [...] daqui a N dias (a partir
+    de DD/MM)"); depois da troca, "Troca feita. Resta 1 troca neste mês." ou a data da próxima; recusa do servidor
+    ("limite") diz "ultrapassou a cota [...] daqui a N dias".
+  - A data é a do servidor (30 dias depois da 1ª troca da janela), não "30 dias a partir de hoje": campo novo
+    `troca_libera_em` em `endodirect_aparelhos_meus` (`supabase/aparelhos-aviso-de-trocas.sql`, aditivo). Os dias
+    contam do momento em que a tela abre.
 - **👥 ESTUDANTES COM 10 POR PÁGINA (2026-12-12, v619).** Foto do professor na lista de Estudantes (25 por página):
   *"Deixa [...] de forma recolhida, ou então diminui o número por página [...] diminui para aproximadamente 10"*.
   Fiquei com a 2ª opção, que mantém a lista à vista e só encurta a página: `ADM_EST_POR=10`. O resto (abas,
