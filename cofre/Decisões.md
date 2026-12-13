@@ -8,6 +8,17 @@ atualizado: 2026-12-13
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🎠 CARROSSEL COM A MESMA ALTURA EM TODAS AS PÁGINAS (2026-12-13, v626).** Professor, com dois prints do Mural
+  (o card do GLP-1 crescendo na página 2): *"Ficou muito bom o carrossel, só que tem como deixar a mesma altura em
+  todos os slides, porque conforme vai mudando os slides, vai mudando a altura. E aí fica meio estranho."*
+  - **Como:** a página 1 e a faixa com as outras ocupam a MESMA célula de uma grade no corpo do card
+    (`grid-area:1/1`). A célula tem a altura da página mais alta, e o card já nasce com ela; ao passar, nada muda.
+    Na página 1 a sobra fica antes da conclusão (`margin-top:auto`), a mesma regra de 07/12 para a linha pareada.
+  - **Saiu o que media em JS** (v625): `min-height` do corpo, `muralCarAjustar`, os ouvintes de redimensionar e de
+    imagem carregada, e a altura guardada em `muralCarPg` (agora só a página). A folha resolve tudo.
+  - **Custo assumido:** o card com uma página comprida deixa a linha da grade mais alta que o recolhido de antes, e
+    a página 1 dos vizinhos ganha folga antes da conclusão. Se incomodar, o próximo passo é equilibrar as páginas
+    (por exemplo, o título original e a referência para a última), não voltar a medir.
 - **🎠 CARD DO MURAL EM CARROSSEL (2026-12-13, v625).** Professor, sobre o print do Mural: *"ao invés de ter esse
   botão de ver o card completo, trocar esse botão por um botão de ficar em formato de carrossel. Cada um desses cards
   vai passando para frente e para trás as páginas"*. Prévia (GIF no computador + 4 páginas no computador e no

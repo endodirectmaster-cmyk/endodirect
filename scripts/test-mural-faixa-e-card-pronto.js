@@ -326,11 +326,14 @@ const flush = () => new Promise((r) => setTimeout(r, 0));
   ok('artigo antigo e comunicado continuam sem carrossel', !pc.querySelector('[data-mural-abrir="pubmed:201"] .mv-car-nav') && !pc.querySelector('[data-mural-abrir="pubmed:201"]').classList.contains('mv-car'));
   carregar(BASE, BANCO); responderTudo(); g = grade(true);
   ok('painel do professor: o mesmo carrossel, com o menu ⋯', !!g.querySelector('[data-mural-abrir="pubmed:101"].mv-car .mv-car-nav') && !!g.querySelector('[data-mural-abrir="pubmed:101"] [data-adm-editav]'));
-  ok('carrossel: dedo (arrastar para o lado), redimensionar e imagem que carrega refazem a altura', /document\.addEventListener\('touchend'/.test(html) && /_sw\.c\._mvSwipe=Date\.now\(\);muralCarIr\(_sw\.c,null,dx<0\?1:-1\)/.test(html)
-    && /window\.addEventListener\('resize',function\(\)\{clearTimeout\(_rz\);_rz=setTimeout\(carRefaz,150\);\}\);/.test(html)
-    && /document\.addEventListener\('load',carImg,true\);document\.addEventListener\('error',carImg,true\);/.test(html));
-  ok('carrossel: página 1 no fluxo, as outras numa camada por cima; sem movimento para quem pediu', /\n\.mv-card\.mv-car \.mv-corpo\.mv-corpo3\{position:relative;overflow:hidden;/.test(html)
-    && /\n\.mv-car-cam\{position:absolute;top:0;left:0;width:100%;/.test(html) && /@media\(prefers-reduced-motion:reduce\)\{\.mv-car-p1,\.mv-car-cam/.test(html));
+  ok('carrossel: arrastar para o lado troca a página', /document\.addEventListener\('touchend'/.test(html) && /_sw\.c\._mvSwipe=Date\.now\(\);muralCarIr\(_sw\.c,null,dx<0\?1:-1\)/.test(html));
+  // Professor, 13/12/2026: "tem como deixar a mesma altura em todos os slides". Todas as páginas na mesma célula da
+  // grade do corpo: a altura é a da maior e não muda ao passar. Nada de min-height medido em JS.
+  ok('🧨 carrossel: mesma altura em todas as páginas (uma célula de grade, sem medir em JS)', /\n\.mv-card\.mv-car \.mv-corpo\.mv-corpo3\{display:grid;grid-template-columns:minmax\(0,1fr\);overflow:hidden;/.test(html)
+    && /\n\.mv-card\.mv-car \.mv-car-p1,\.mv-card\.mv-car \.mv-car-cam\{grid-area:1\/1;min-width:0\}/.test(html)
+    && /\n\.mv-car-cam\{display:flex;align-items:flex-start;transform:translateX\(100%\);/.test(html)
+    && !/minHeight/.test(html.slice(html.indexOf('function muralCarIr('), html.indexOf('function muralCarIr(') + 1500)) && !/position:absolute;top:0;left:0;width:100%;display:flex;align-items:flex-start/.test(html)
+    && /@media\(prefers-reduced-motion:reduce\)\{\.mv-car-p1,\.mv-car-cam,\.mv-car-d\{transition:none\}\}/.test(html));
 
   // ── 5. CSS (tema por variáveis, mesma altura recolhido, celular sem rolagem lateral da página) ─────────────────
   // 04/12/2026: o 1º bloco descritivo (Objetivo no ensaio, Foco na revisão) passa a aparecer também no card
