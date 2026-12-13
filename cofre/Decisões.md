@@ -8,6 +8,28 @@ atualizado: 2026-12-13
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🧩 CARD DO MURAL EM SLIDES PAGINADOS POR BLOCOS (2026-12-13, v627, PR aguardando o "pode").** Professor, com
+  duas prévias (primeiro slide de três cards e os três slides do card do GLP-1) e uma especificação: *"reorganizar os
+  cards do Mural de Artigos (carrossel) para acabar com os espaços em branco entre o conteúdo e a conclusão"*, com PR e
+  prints antes/depois, sem merge antes da aprovação. Alcance perguntado e respondido: **tela nova em todos os cards;
+  dados refeitos só nos das últimas 24 h** (as caixas novas).
+  - **Blocos:** `muralCarBlocosHTML` monta a lista na ordem dos slides: slide 1 = 3 caixas do desenho, números ou
+    esquema, conclusão; depois contexto, desenho detalhado, referência (com o DOI); depois pontos principais (TODOS
+    juntos: no slide 1 saem todos quando são o bloco dele; nada de "continuação"), figura original (só `a.img`, nunca
+    redesenhada) e os botões **Abrir artigo / Favoritar (favoritos de sempre) / Compartilhar** (folha do aparelho ou
+    link copiado). Resultados detalhados, limitações e "Na prática" ficam na página do artigo: a lista de blocos das
+    prévias é a que cabe em até 4 slides de 540 px (com eles, o card do GLP-1 passava de 4 slides e a grade ia a 746 px).
+  - **Paginação** (`muralCarPaginarGrade`): mede cada bloco na largura real e enche os slides; bloco que não cabe passa
+    INTEIRO; o slide 1 recebe os pontos principais se couberem, sempre com a conclusão no fim; o resto é equilibrado
+    (partição em ordem que minimiza o slide mais cheio); a sobra vai para os espaços entre os blocos (até +18 px),
+    nunca num buraco só. Altura igual na grade do computador (540 px de partida; cresce para a grade toda só se algum
+    card não couber em 4 slides); automática por card no celular. Roda sozinha: MutationObserver (grade nova),
+    ResizeObserver (largura), fontes carregadas e imagem do card. jsdom não mede: os testes simulam as alturas.
+  - **Caixas:** campo novo `caixas` no gerador (regra, normalizador, exemplo de JSON). Sem ele, os cards antigos usam os
+    chips do desenho, tirando o que repete um número já visível no slide 1 (o "178.791" saía duas vezes).
+  - Também: "Números de o ensaio" → "Números do ensaio" (`muralNumerosDe`); título do card em 2 linhas; contador "1/3"
+    no alto; esquema do mecanismo em colunas iguais sem quebrar a seta; números maiores quando o slide 1 tem folga.
+  - `MURAL_CARROSSEL=false` devolve o "Ver card completo" (a seção 4 do teste roda assim; a 4b testa os slides).
 - **💳 ALUNA ESTRANGEIRA: GOLD FUNDADOR LIBERADO À MÃO APÓS A TRANSFERÊNCIA PELA WISE (2026-12-13).** Professor, com
   os prints do e-mail dela e do aviso da Wise: *"a gente pode liberar o acesso dela completo e, consequentemente,
   colocá-la como assinante"*. A Wise avisou a Endodirect do envio de R$ 540 (preço de Sócio-fundador), com chegada
