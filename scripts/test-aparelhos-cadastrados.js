@@ -36,6 +36,12 @@ ok(!/aparelhos_30d[^\n]*>= 4/.test(sqlLim) && !/usadas[^\n]*>= 2/.test(sqlLim), 
 ok(/d\.revogado_motivo = 'bloqueado' and d\.bloqueado_em > c\.corte/.test(sqlLim), 'tentativa fora do limite = aparelho que segue barrado (não entrou por troca)');
 ok(/m\.meta->>'zerado_em'/.test(sqlLim) && /greatest\(now\(\) - interval '30 days'/.test(sqlLim), 'depois de Liberar/Desconectar, só conta tentativa nova');
 
+// Aviso de quantas trocas faltam (professor, 12/12/2026): a data da próxima já com 1 troca usada
+const sqlAviso = fs.readFileSync(path.join(raiz, 'supabase', 'aparelhos-aviso-de-trocas.sql'), 'utf8');
+ok(!/delete/i.test(sqlAviso), 'SQL do aviso sem a palavra DELETE');
+ok(/'troca_libera_em', case when coalesce\(v_usadas, 0\) >= 1 then v_antiga \+ interval '30 days' end/.test(sqlAviso), 'servidor: com 1 troca usada, diz quando a 1ª deixa de contar');
+ok(/'proxima_troca', case when coalesce\(v_usadas, 0\) >= 2 then v_antiga \+ interval '30 days' end/.test(sqlAviso), 'servidor: proxima_troca como antes');
+
 // 1) SQL: regras no servidor, sem a palavra que o conector recusa, sem brecha pela API
 ok(!/delete/i.test(sql), 'o SQL não pode ter a palavra DELETE (o conector do Supabase recusa; e nada é apagado: o histórico é do painel)');
 ok(/revoke all on public\.endodirect_devices from authenticated, anon;\s*grant select on public\.endodirect_devices to authenticated;/.test(sql),
