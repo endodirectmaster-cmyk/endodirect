@@ -168,7 +168,8 @@ const cur = corpo('admCursosHTML');
 ok(/class="card adm-curso-card"/.test(cur) && /data-adm-curso-add="'\+esc\(cc\.slug\)\+'"/.test(cur) && /Sem aulas ainda/.test(cur) && /verHTML=_cursosNums\+verHTML;/.test(cur), '🧨 Cursos: cartões com pacote, ativo, capítulos e resumo; "+ Aula"; "Sem aulas ainda"');
 ok(/'<div class="dir-sub-grid resu-grade">'\+_ms\.map/.test(corpo('admMapasHTML')), 'Mapas mentais do professor na grade dos Resumos');
 // 3 desde 30/11/2026: a página do artigo (formato novo do Mural) usa o mesmo cabeçalho.
-ok((html.match(/admCabHTML\('Comunicação','Mural de artigos'/g) || []).length >= 2, 'Mural: cabeçalho novo nas duas definições');
+ok((html.match(/admCabHTML\('','Mural de artigos'/g) || []).length >= 2 && !/admCabHTML\('Comunicação'/.test(html), 'Mural: cabeçalho novo nas duas definições, sem o rótulo "Comunicação" (professor, 13/12/2026)');
+ok(/\(crumb\?'<div class="adm-crumb">'\+crumb\+'<\/div>':''\)/.test(html), 'cabeçalho sem rótulo não deixa a linha vazia');
 
 if (falhas.length) {
   console.error('test-painel-telas-novas: ' + falhas.length + ' falha(s)');
