@@ -3711,14 +3711,15 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 /* Menu "⋯" dos cartões das Áreas (13/12/2026): o do Mural, no canto; o título não passa por baixo dele. */
 .dir-tema-card .dtc-menu{top:.45rem;right:.5rem}
 .dir-tema-card h3{padding-right:1.9rem}
-.dtc-pos{display:flex;align-items:center;gap:.35rem;cursor:default;white-space:nowrap}
-.dtc-pos select{font:inherit;width:auto;min-width:3.4rem;padding:.15rem .35rem;margin:0;border-radius:6px}
+.dtc-modo-reord .dir-tema-card .dtc-ico,.dtc-modo-reord .dir-tema-card .dtc-num{margin-left:1.9rem}
+.dtc-modo-reord .dir-tema-card{cursor:default}
+.dtc-reord-aviso{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap;padding:.55rem .8rem;margin:0 0 .8rem;border:1px dashed var(--blue2);border-radius:10px;background:var(--s2);font-size:.82rem;color:var(--tx)}
 /* A alça de arrastar fica SEMPRE visível: escondida atrás do hover, ninguém
    descobre que dá para reordenar — e em toque não existe hover. */
 .dir-tema-card .dtc-drag{position:absolute;top:.45rem;left:.5rem;width:26px;height:26px;border:1px solid var(--bd2);background:var(--s2);color:var(--t3);border-radius:7px;font-size:.9rem;line-height:1;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none}
 .dir-tema-card .dtc-drag:hover{color:var(--tx);border-color:var(--blue)}
 .dir-tema-card .dtc-drag:active{cursor:grabbing}
-.dir-tema-card .dtc-ico{margin-left:1.9rem} /* abre espaço para a alça */
+.dir-tema-card .dtc-ico{margin-left:0} /* a alça foi para o menu "⋯" (13/12/2026): o ícone volta ao canto */
 .dir-tema-card.dtc-dragging{opacity:.55;outline:2px dashed var(--blue2);outline-offset:2px}
 .dir-sub-grid.dtc-reordenando .dir-tema-card{transition:transform .12s}
 .dir-sub-grid.dtc-reordenando{user-select:none}
@@ -3771,7 +3772,7 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 .resu-sub-prog{display:flex;flex-direction:column;gap:.3rem;margin-top:.65rem;font-size:.72rem;color:var(--t2)}
 .resu-sub-prog .resu-prog-bar{flex:none;min-width:0;height:5px}
 @media(max-width:820px){.dir-sub-btn.resu-subbtn{grid-template-columns:2.3rem minmax(0,1fr);padding:.7rem .85rem}.dir-sub-btn.resu-subbtn .dsb-ico{width:2.3rem;height:2.3rem;font-size:1.2rem}.resu-sub-prog{margin-top:.45rem}}
-.dir-tema-card .dtc-num{margin-left:1.9rem;align-self:flex-start;margin-bottom:.45rem}
+.dir-tema-card .dtc-num{margin-left:0;align-self:flex-start;margin-bottom:.45rem}
 .dir-tema-card .dtc-cnt.resu-meta{margin-top:auto;padding-top:.45rem}
 /* Alça de arraste da FILA da Questão do Dia — mesma linguagem visual da alça dos
    temas de Resumos (⠿, contorno tracejado ao arrastar).
@@ -24913,6 +24914,8 @@ function bindTemaDrag(root){
       if(ativo)return;
       ev.preventDefault();ev.stopPropagation();
       var card=h.closest('.dir-tema-card');if(!card)return;
+      // A alça mora no menu "⋯" (13/12/2026): fecha o menu para o cartão andar livre.
+      var ml=h.closest('.mv-menu-l');if(ml){ml.hidden=true;var mb=ml.parentNode&&ml.parentNode.querySelector('[data-mv-menu]');if(mb)mb.setAttribute('aria-expanded','false');}
       ativo={card:card,moveu:false};
       card.classList.add('dtc-dragging');
       grid.classList.add('dtc-reordenando');
@@ -30641,6 +30644,8 @@ var admMuralShowForm=false,admMuralEdit=null,admMuralFilter='',admMuralTipoFilte
 var muralInlineEdit=null; // índice do aviso em edição WYSIWYG inline (dentro do próprio card), estilo Resumos/Diretrizes
 // ---------- REFERÊNCIA RÁPIDA (admin CRUD) ----------
 var admRefShowForm=false,admRefEdit=null,admRefInline=null,admRefPdfB64=null,admRefPdfName='',admRefPdfFile=null,admRefSub='',admRefTema='',admRefTemaAdd=false,admRefTemaEdit=null,admRefChat=[];
+// Modo "Reordenar" das Áreas (13/12/2026): ligado pelo menu "⋯"; só então os cartões mostram a alça ⠿ de arrastar.
+var admRefReordenando=false;
 // Modo do painel de diretrizes: 'dir' = Diretrizes (publicadas p/ alunos) |
 // 'res' = Resumos (privados, só no painel do professor). A flag por item é
 // d.privado; os alunos nunca recebem itens privados (filtrados na RPC e na view).
@@ -31250,14 +31255,14 @@ function admRefSecHTML(){
           +'<div style="display:flex;gap:.4rem"><button class="btn btn-primary btn-sm" data-ref-tema-saveedit="'+esc(t.tema)+'">Salvar</button><button class="btn btn-outline btn-sm" id="btn-ref-tema-editcancel">Cancelar</button></div></div>';
       }
       return '<div class="dir-tema-card" data-admref-tema="'+esc(t.tema)+'">'
-        +'<button class="dtc-drag" data-ref-tema-drag="'+esc(t.tema)+'" title="Arraste para reordenar" aria-label="Arraste para reordenar '+esc(t.tema)+'">⠿</button>'
+        +(admRefReordenando?'<button class="dtc-drag" data-ref-tema-drag="'+esc(t.tema)+'" title="Arraste para reordenar" aria-label="Arraste para reordenar '+esc(t.tema)+'">⠿</button>':'')
         // Menu "⋯" como o do Mural (professor, 13/12/2026: "ao clicar nele [...] vai gerar a opção de ou reordenar, ou
-        // renomear o tema, ou excluir"). Reordenar escolhe a POSIÇÃO, e não "para cima/para baixo": na grade o cartão
-        // anda também para os lados. Arrastar pela alça ⠿ continua valendo.
+        // renomear o tema, ou excluir"). "Reordenar" liga o modo de reordenar: só então aparece a alça ⠿ em cada cartão
+        // (professor: "quando clicasse nas reticências [...] uma das opções [...] era reordenar. Aí sim apareceria o
+        // botão da alça"). A alça arrasta o cartão para qualquer lado da grade (bindTemaDrag); "Concluir" desliga.
         +'<div class="mv-menu dtc-menu"><button type="button" class="mv-menu-b" data-mv-menu aria-haspopup="true" aria-expanded="false" aria-label="Ações: '+esc(t.tema)+'">⋯</button>'
         +'<div class="mv-menu-l" hidden>'
-        +(temas.length>1?'<label class="mv-menu-i dtc-pos">⇄ Reordenar: posição <select data-ref-tema-pos="'+esc(t.tema)+'" aria-label="Nova posição de '+esc(t.tema)+'">'
-          +temas.map(function(_x,k){return '<option value="'+k+'"'+(k===ti?' selected':'')+'>'+(k+1)+'</option>';}).join('')+'</select> de '+temas.length+'</label>':'')
+        +(temas.length>1?'<button type="button" class="mv-menu-i" data-ref-reord>⠿ Reordenar</button>':'')
         +'<button type="button" class="mv-menu-i" data-ref-tema-edit="'+esc(t.tema)+'">✏️ Renomear</button>'
         +'<button type="button" class="mv-menu-i mv-menu-x" data-ref-tema-del="'+esc(t.tema)+'">🗑 Excluir</button>'
         +'</div></div>'
@@ -31297,7 +31302,8 @@ function admRefSecHTML(){
       +_btnLote
       // Mesma grade de 4 colunas do aluno nas TRÊS abas (08/12/2026): o painel não tem mais um
       // formato para Diretrizes e outro para Resumos.
-      +(cards?'<div class="dir-sub-grid resu-grade">'+cards+'</div>':'');
+      +((admRefReordenando&&temas.length>1)?'<div class="dtc-reord-aviso" role="status"><span>⠿ Arraste os cartões pela alça para mudar a ordem.</span><button type="button" class="btn btn-primary btn-sm" data-ref-reord-fim>Concluir</button></div>':'')
+      +(cards?'<div class="dir-sub-grid resu-grade'+(admRefReordenando?' dtc-modo-reord':'')+'">'+cards+'</div>':'');
   }else{
     // Visão do tema idêntica à do aluno (Resumo / Flashcards / Mapas mentais),
     // somente leitura — acrescida do botão Editar/Excluir por diretriz.
@@ -33680,7 +33686,7 @@ function bindAdmSec(sec){
   if(sec==='areas'){
     // Grifo (29/11/2026): como na leitura do aluno, no texto do capítulo aberto (o editor fica de fora).
     if(admRefTema&&!admRefShowForm&&refFormat!=='flash'&&refFormat!=='mapa'&&refFormat!=='video'){try{grifosInit();grifosAplicar(main);}catch(e){}}
-    function refResetTemaUi(){admRefTemaAdd=false;admRefTemaEdit=null;}
+    function refResetTemaUi(){admRefTemaAdd=false;admRefTemaEdit=null;admRefReordenando=false;}
     // Mapa editável in-loco (Resumos): texto salva ao sair da caixa; ＋/× mudam a estrutura.
     main.querySelectorAll('.dmap-edit').forEach(function(el){
       el.addEventListener('input',function(){scheduleDmap();});
@@ -33725,23 +33731,11 @@ function bindAdmSec(sec){
     main.querySelectorAll('[data-admref-aba]').forEach(function(b){b.addEventListener('click',function(){var _am=document.getElementById('adm-main'),_de=areaAbaPos(_am);admAbaSet(b.dataset.admrefAba);admRefTema='';admRefShowForm=false;admRefEdit=null;refResetTemaUi();rerenderRef();areaAbasDeslizar(document.getElementById('adm-main'),_de);});});
     // Entrar numa área sempre começa pelas Diretrizes, como no painel do aluno.
     main.querySelectorAll('[data-admref-sub]').forEach(function(b){b.addEventListener('click',function(){admRefSub=b.dataset.admrefSub;admRefTema='';admAbaSet('diretriz');refResetTemaUi();rerenderRef();});});
-    main.querySelectorAll('[data-admref-tema]').forEach(function(b){b.addEventListener('click',function(e){if(e.target&&e.target.closest&&e.target.closest('.mv-menu'))return;admRefTema=b.dataset.admrefTema;refResetTemaUi();rerenderRef();});});
-    // "Reordenar: posição N" do menu "⋯" (13/12/2026): tira o cartão do lugar e põe na posição escolhida; grava a ordem
-    // pelo mesmo caminho do arraste.
-    main.querySelectorAll('[data-ref-tema-pos]').forEach(function(sel){
-      sel.addEventListener('click',function(e){e.stopPropagation();});
-      sel.addEventListener('change',function(e){
-        e.stopPropagation();
-        var grid=sel.closest('.dir-sub-grid'),ordem=[];if(!grid)return;
-        grid.querySelectorAll('[data-admref-tema]').forEach(function(c){ordem.push(c.dataset.admrefTema);});
-        var i=ordem.indexOf(sel.dataset.refTemaPos),j=+sel.value;
-        if(i<0||!(j>=0)||j>=ordem.length||i===j)return;
-        ordem.splice(j,0,ordem.splice(i,1)[0]);
-        if(refAplicarOrdemTemas(ordem)){persistDiretrizes();notify('Ordem salva. \u2713','ok');}
-        else notify('Nao consegui salvar a ordem \u2014 nada foi alterado.','err');
-        rerenderRef();
-      });
-    });
+    main.querySelectorAll('[data-admref-tema]').forEach(function(b){b.addEventListener('click',function(e){if(e.target&&e.target.closest&&e.target.closest('.mv-menu'))return;if(admRefReordenando)return;admRefTema=b.dataset.admrefTema;refResetTemaUi();rerenderRef();});});
+    // "Reordenar" do menu "⋯" liga as alças; "Concluir" desliga (13/12/2026).
+    main.querySelectorAll('[data-ref-reord]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();admRefReordenando=true;admRefTemaEdit=null;rerenderRef();});});
+    main.querySelectorAll('[data-ref-reord-fim]').forEach(function(b){b.addEventListener('click',function(){admRefReordenando=false;rerenderRef();});});
+
     bindTemaDrag(main);
     var rBack=main.querySelector('[data-admref-back]');
     if(rBack)rBack.addEventListener('click',function(){admRefSub='';admRefTema='';admAbaSet('diretriz');refResetTemaUi();rerenderRef();});
