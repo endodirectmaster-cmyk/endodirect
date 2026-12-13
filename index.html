@@ -4623,11 +4623,15 @@ html[data-theme="dark"] .mv-ficha-nao{color:#fbbf24}
 /* 🧨 O CARD RECOLHIDO ESCONDE O CARD COMPLETO PELA FOLHA, NÃO PELA MARCAÇÃO: o estado (muralCardsAbertos)
    sobrevive ao redesenho da grade, e abrir não refaz o HTML. Só o que o protótipo manda ver fica de pé. */
 .mv-card.mv-fechado .mv3-mais{display:none}
-/* CARROSSEL DO CARD (professor, 13/12/2026): setas e bolinhas no lugar de "Ver card completo". A página 1 fica no
-   fluxo; as outras deslizam numa camada por cima e, quando mais altas, aumentam o card pelo min-height do corpo. */
-.mv-card.mv-car .mv-corpo.mv-corpo3{position:relative;overflow:hidden;transition:min-height .32s cubic-bezier(.4,0,.2,1);touch-action:pan-y}
+/* CARROSSEL DO CARD (professor, 13/12/2026): setas e bolinhas no lugar de "Ver card completo".
+   🧨 MESMA ALTURA EM TODAS AS PÁGINAS (professor, 13/12/2026: "conforme vai mudando os slides, vai mudando a altura.
+   E aí fica meio estranho"). A página 1 e a faixa com as outras ocupam a MESMA célula de uma grade: a célula tem a
+   altura da página mais alta, e o card nasce com ela. Na página 1 a sobra fica antes da conclusão, como sempre. Sem
+   medir nada em JS: a folha resolve, inclusive ao girar o celular ou quando uma imagem carrega. */
+.mv-card.mv-car .mv-corpo.mv-corpo3{display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden;touch-action:pan-y}
+.mv-card.mv-car .mv-car-p1,.mv-card.mv-car .mv-car-cam{grid-area:1/1;min-width:0}
 .mv-car-p1{transition:transform .32s cubic-bezier(.4,0,.2,1)}
-.mv-car-cam{position:absolute;top:0;left:0;width:100%;display:flex;align-items:flex-start;transform:translateX(100%);transition:transform .32s cubic-bezier(.4,0,.2,1)}
+.mv-car-cam{display:flex;align-items:flex-start;transform:translateX(100%);transition:transform .32s cubic-bezier(.4,0,.2,1)}
 .mv-car-pg{flex:0 0 100%;min-width:0;box-sizing:border-box}
 .mv-card.mv-car .mv-car-pg .mv3-mais{display:flex;padding-top:0}
 .mv-car-nav{display:flex;align-items:center;gap:.35rem;margin-left:auto;flex:none}
@@ -4638,7 +4642,7 @@ html[data-theme="dark"] .mv-ficha-nao{color:#fbbf24}
 .mv-car-d{width:.5rem;height:.5rem;border-radius:999px;border:0;padding:0;background:var(--bd);cursor:pointer;transition:width .25s,background .25s}
 .mv-car-d[aria-current]{width:1.15rem;background:var(--blue)}
 .mv-car-b:focus-visible,.mv-car-d:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-@media(prefers-reduced-motion:reduce){.mv-car-p1,.mv-car-cam,.mv-car-d,.mv-card.mv-car .mv-corpo.mv-corpo3{transition:none}}
+@media(prefers-reduced-motion:reduce){.mv-car-p1,.mv-car-cam,.mv-car-d{transition:none}}
 /* A grade continua pareja (professor, 30/11/2026: "todos eles têm o mesmo formato e o mesmo tamanho"):
    recolhido, o corpo tem altura fixa e o bloco visual ocupa o que sobra depois da faixa de conclusão. A altura
    é a do pior caso — fluxograma de 2 linhas + 3 mini-cards + faixa de 3 linhas —, para nada ficar cortado.
@@ -37391,22 +37395,15 @@ muralNoticeCardHTML=function(a,admin){
     +(v3?('<div class="mv-meta mv-meta1">'+(muralAutorTx(c)?'<b>'+esc(muralAutorTx(c))+'</b> · ':'')+esc(muralRevistaTx(a,c))+(dataTx?' · '+esc(dataTx):'')+'</div>')
        :('<div class="mv-meta"><span>'+esc(muralFonteDe(a))+'</span>'+(dataTx?'<span>· '+esc(dataTx)+'</span>':'')+'</div>'))
     +(estNome?'<div class="mv-est">'+esc(estNome)+'</div>':'')
-    +'<h3 title="'+esc(muralTitulo(a)||'')+'">'+esc((c&&c.titulo_card)||muralTitulo(a)||'Aviso aos alunos')+'</h3><div class="mv-corpo'+(v3?' mv-corpo3':'')+'"'+(idc?' id="'+esc(idc)+'"':'')+((carK&&carSt&&carSt.h)?' style="min-height:'+carSt.h+'px"':'')+'>'+img+corpo+'</div>'
+    +'<h3 title="'+esc(muralTitulo(a)||'')+'">'+esc((c&&c.titulo_card)||muralTitulo(a)||'Aviso aos alunos')+'</h3><div class="mv-corpo'+(v3?' mv-corpo3':'')+'"'+(idc?' id="'+esc(idc)+'"':'')+'>'+img+corpo+'</div>'
     +pe+'</article>';
 };
 var muralCardsAbertos={};
-// CARROSSEL DO CARD (professor, 13/12/2026). Página 1 = o card recolhido de sempre, no fluxo: o card nunca fica
-// menor que antes e a linha da grade continua pareada. As outras (Desenho, Resultados, Na prática) deslizam por cima,
-// numa camada; quando a página é mais alta, o corpo ganha min-height e o card cresce. A página aberta fica em
-// muralCarPg (sobrevive ao redesenho da grade); a altura é refeita ao redimensionar e quando uma imagem carrega.
+// CARROSSEL DO CARD (professor, 13/12/2026). Página 1 = o card recolhido de sempre; depois Desenho, Resultados e
+// Na prática. Todas na mesma célula da grade do corpo: o card tem a altura da página mais alta e não muda ao passar
+// (ver a folha). A página aberta fica em muralCarPg (sobrevive ao redesenho da grade).
 var MURAL_CARROSSEL=true,muralCarPg={};
 function muralCarOculta(el,sim){if(sim){el.setAttribute('inert','');el.setAttribute('aria-hidden','true');}else{el.removeAttribute('inert');el.setAttribute('aria-hidden','false');}}
-function muralCarAjustar(card){
-  var corpo=card&&card.querySelector('.mv-corpo3'),cam=corpo&&corpo.querySelector('.mv-car-cam');if(!cam)return;
-  var k=Number(card.getAttribute('data-mv-pg'))||0,key=card.getAttribute('data-mural-abrir')||'',pg=k?cam.children[k-1]:null,h=pg?pg.offsetHeight:0;
-  corpo.style.minHeight=h?h+'px':'0px';
-  if(k)muralCarPg[key]={k:k,h:h};else delete muralCarPg[key];
-}
 function muralCarIr(card,ir,d){
   var corpo=card&&card.querySelector('.mv-corpo3'),p1=corpo&&corpo.querySelector('.mv-car-p1'),cam=corpo&&corpo.querySelector('.mv-car-cam');if(!cam||!p1)return;
   var pgs=cam.children,n=pgs.length+1,k0=Number(card.getAttribute('data-mv-pg'))||0,k=(ir!=null&&!isNaN(ir))?ir:k0+(d||0);
@@ -37417,7 +37414,7 @@ function muralCarIr(card,ir,d){
   for(var i=0;i<pgs.length;i++)muralCarOculta(pgs[i],(i+1)!==k);
   var b=card.querySelectorAll('[data-mv-car]');if(b[0])b[0].disabled=k===0;if(b[1])b[1].disabled=k===n-1;
   [].forEach.call(card.querySelectorAll('[data-mv-car-ir]'),function(x,i){if(i===k)x.setAttribute('aria-current','true');else x.removeAttribute('aria-current');});
-  muralCarAjustar(card);
+  var key=card.getAttribute('data-mural-abrir')||'';if(k)muralCarPg[key]={k:k};else delete muralCarPg[key];
 }
 function muralTgRotulo(aberto){return aberto?'Recolher <span aria-hidden="true">▴</span>':'Ver card completo <span aria-hidden="true">▾</span>';}
 function muralCardAlternar(card){
@@ -37820,14 +37817,10 @@ function muralAdmGerarPagina(sid,btn){
     if(c.classList.contains('mv-fechado')&&!c.classList.contains('mv-car')){muralCardAlternar(c);return;} // card recolhido: o 1º clique abre o card inteiro (no carrossel, abre a página do artigo)
     muralAbrir(c.getAttribute('data-mural-abrir'),!c.closest('#mural-pc'),c);
   });
-  var _sw=null,_rz=null;
+  var _sw=null;
   document.addEventListener('touchstart',function(ev){var c=ev.target&&ev.target.closest&&ev.target.closest('.mv-car .mv-corpo3');_sw=(c&&ev.touches.length===1)?{c:c.closest('.mv-card'),x:ev.touches[0].clientX,y:ev.touches[0].clientY}:null;},{passive:true});
   document.addEventListener('touchend',function(ev){if(!_sw)return;var t=ev.changedTouches[0],dx=t.clientX-_sw.x,dy=t.clientY-_sw.y;
     if(Math.abs(dx)>45&&Math.abs(dx)>1.5*Math.abs(dy)){_sw.c._mvSwipe=Date.now();muralCarIr(_sw.c,null,dx<0?1:-1);}_sw=null;},{passive:true});
-  var carRefaz=function(){[].forEach.call(document.querySelectorAll('.mv-car[data-mv-pg]'),function(c){if(Number(c.getAttribute('data-mv-pg')))muralCarAjustar(c);});};
-  window.addEventListener('resize',function(){clearTimeout(_rz);_rz=setTimeout(carRefaz,150);});
-  var carImg=function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.closest&&t.closest('.mv-car'))setTimeout(carRefaz,0);};
-  document.addEventListener('load',carImg,true);document.addEventListener('error',carImg,true);
   document.addEventListener('keydown',function(ev){
     if((ev.key==='ArrowRight'||ev.key==='ArrowLeft')&&ev.target&&ev.target.classList&&ev.target.classList.contains('mv-car')){ev.preventDefault();muralCarIr(ev.target,null,ev.key==='ArrowRight'?1:-1);return;}
     if(ev.key==='Escape'){var f=document.querySelector('.mv-met-full');if(f){f.remove();return;}}
