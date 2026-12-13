@@ -58,7 +58,8 @@ ok(/if\(id==='vids'\)\{vidsAberto='';vidsAbrirEm=0;vidsBusca='';vidsArea='';rend
 ok(/if\(id!=='vids'\)try\{document\.querySelectorAll\('#panel-vids video'\)[^\n]*v\.pause\(\)/.test(gp), 'goPanel pausa o vídeo de Videoaulas ao sair (não segue tocando escondido)');
 ok(/vidsPosEnviar\(\)/.test(gp), 'goPanel manda ao servidor a posição que ficou só no aparelho');
 ok(/if\(id==='vids'&&!vidsAberto\)\{try\{renderVids\(\);\}catch\(e\)\{\}\}/.test(corpo('reavaliarPainelAtual')), 'acessos que chegam depois refazem a lista (vídeo aberto não é interrompido)');
-ok(/else if\(k==='vidsarea'\)\{vidsArea=v;renderVids\(\);\}/.test(html), 'filtro de área no ouvinte geral dos filtros');
+// 13/12/2026: a tela abre só com as áreas; o seletor de área saiu (a área é o próprio cartão).
+ok(!/k==='vidsarea'/.test(html) && !/podSelHTML\('Área','vidsarea'/.test(html), 'sem o seletor de área (a tela já abre pelas áreas)');
 // Atalho em Áreas (nível 1) e o clique dele.
 ok(/\+offlineAvisoHTML\(\)\+vidsAtalhoHTML\(\)\n\s*\+'<div class="dir-sub-grid resu-grade areas-grade">'/.test(corpo('diretrizesViewHTML')), 'atalho "Videoaulas dos capítulos" no alto da grade de Áreas');
 ok(/root\.querySelector\('\[data-vids-ir\]'\)[^\n]*goPanel\('vids'\)/.test(corpo('bindDiretrizesView')), 'o atalho de Áreas abre Videoaulas');
@@ -76,7 +77,7 @@ const fCss = html.indexOf('/* ── PAINEL · ABA VIDEOAULAS DO CAPÍTULO', iCs
 const css = html.slice(iCss, fCss);
 ok(iCss > 0 && fCss > iCss, 'achei o CSS de Videoaulas');
 ok(!/#[0-9a-fA-F]{3,8}\b|rgba?\(/.test(css.replace(/\/\*[\s\S]*?\*\//g, '')), '🧨 CSS de Videoaulas só com variáveis de tema (claro e escuro)');
-ok(/@media \(max-width:700px\)\{[\s\S]*\.vids-grade\{grid-template-columns:minmax\(0,1fr\)\}/.test(css), 'no celular a lista vira uma coluna');
+ok(/@media \(max-width:700px\)\{[\s\S]*\.vids-grade,\.vids-areas\{grid-template-columns:minmax\(0,1fr\)\}/.test(css), 'no celular a lista e as áreas viram uma coluna');
 
 // ── 2. A tela, rodando de verdade (jsdom) ─────────────────────────────────────────────────────────
 const iB = html.indexOf('// ── VIDEOAULAS DOS CAPÍTULOS NUM LUGAR SÓ (13/12/2026)');
@@ -115,6 +116,7 @@ function ldHTML(t){return '<span class="ld">'+t+'</span>';}
 function notify(m){avisos.push(m);}
 function showAssineScreen(){upsell++;}
 function goPanel(id){abriu.push(id);}
+function renderAdmSec(sec){abriu.push('adm:'+sec);}
 function areasBody(){return document.getElementById('resu-body');}
 function renderDiretrizesInto(el){el.setAttribute('data-aberto',refAba+'|'+refSubSel+'|'+refTemaSel+'|'+refFormat);}
 ` + bloco);
@@ -158,46 +160,67 @@ function conta(tipo) {
 const body = () => w.document.getElementById('vids-body');
 const abreSrcs = () => [...body().querySelectorAll('#vids-lista [data-vids-abre]')].map((b) => b.getAttribute('data-vids-abre').split('/')[3]);
 const render = () => { E('renderVids()'); return body().innerHTML; };
+// A tela abre só com as áreas (13/12/2026). `percorre` toca cada área como o aluno, junta as aulas e volta.
+const areas = () => [...body().querySelectorAll('#vids-lista [data-vids-area]')].map((b) => b.getAttribute('data-vids-area'));
+const entra = (a) => body().querySelector('[data-vids-area="' + a + '"]').click();
+const percorre = () => {
+  const srcs = [], htmls = [];
+  areas().forEach((a) => { entra(a); srcs.push(...abreSrcs()); htmls.push(body().innerHTML); body().querySelector('[data-vids-areas]').click(); });
+  return { srcs: srcs.join(','), html: htmls.join('\n') };
+};
 
 // Gold: todas, sem cadeado; rascunho, artigo e diretriz pública ficam de fora.
 conta('gold');
 let h = render();
-ok(abreSrcs().join(',') === 'tirads,paaf,hap,glp1,tirze,clin', 'Gold: as 6 videoaulas dos capítulos, por área na ordem da taxonomia: ' + abreSrcs());
+ok(areas().join(',') === 'Tireoide,Adrenal,Obesidade' && !body().querySelector('#vids-lista [data-vids-abre]'), '🧨 a tela abre só com as áreas, na ordem da taxonomia, sem aula aberta: ' + areas());
+const tObes = body().querySelector('[data-vids-area="Obesidade"]').textContent;
+ok(/3 videoaulas/.test(tObes) && /1 nova/.test(tObes) && /2 videoaulas/.test(body().querySelector('[data-vids-area="Tireoide"]').textContent), 'cada área diz quantas aulas tem e quantas são novas: ' + tObes);
+entra('Obesidade');
+ok(abreSrcs().join(',') === 'glp1,tirze,clin' && body().querySelector('[data-vids-areas]') && /placeholder="Buscar em Obesidade"/.test(body().innerHTML), 'tocar a área abre as aulas dela, com "← Todas as áreas" e a busca na área');
+ok(!body().querySelector('#vids-lista [data-vids-area]'), 'dentro da área, as outras áreas não aparecem');
+body().querySelector('[data-vids-areas]').click();
+ok(areas().length === 3 && !body().querySelector('#vids-lista [data-vids-abre]'), '"← Todas as áreas" volta às áreas');
+let P = percorre();
+ok(P.srcs === 'tirads,paaf,hap,glp1,tirze,clin', 'Gold: as 6 videoaulas dos capítulos, por área na ordem da taxonomia: ' + P.srcs);
 ok(!/rasc|\/art\/|\/pub\//.test(h), '🧨 rascunho, artigo e diretriz pública nunca entram');
 ok(!/data-vids-upsell/.test(h) && !/dir-deg-note/.test(h), 'Gold: sem cadeado e sem aviso de plano');
 ok(/6 videoaulas dos resumos dos capítulos, de 3 áreas\./.test(h), 'Gold: subtítulo com o total: ' + (h.match(/<p>[^<]*<\/p>/) || [])[0]);
-ok(/class="novo-selo">Novo</.test(h) && (h.match(/novo-selo/g) || []).length === 1, 'selo "Novo" só na videoaula recente');
+ok(/class="novo-selo">Novo</.test(P.html) && (P.html.match(/class="novo-selo">Novo</g) || []).length === 1, 'selo "Novo" só na videoaula recente');
 ok(!/class="vids-cont/.test(h), 'sem nada visto: sem "Continuar assistindo"');
 
 // Standard: só a liberada de cada capítulo, com "Mais N … No plano Gold" exato.
 conta('standard');
 h = render();
-ok(abreSrcs().join(',') === 'paaf,hap,clin', 'Standard: só as liberadas: ' + abreSrcs());
-ok(/Mais 1 videoaula de Tireoide/.test(h) && /Mais 2 videoaulas de Obesidade/.test(h) && /No plano Gold/.test(h) && !/Mais \d+ videoaulas? de Adrenal/.test(h), 'Standard: o que falta, por área, no plano Gold');
+ok(/mais 1 no Gold/.test(body().querySelector('[data-vids-area="Tireoide"]').textContent) && !/no Gold/.test(body().querySelector('[data-vids-area="Adrenal"]').textContent), 'Standard: a área já diz quantas faltam no Gold');
 ok(/No plano Standard você assiste à videoaula liberada de cada capítulo/.test(h) && /Conhecer o Gold/.test(h), 'Standard: aviso e convite para o Gold');
+P = percorre();
+ok(P.srcs === 'paaf,hap,clin', 'Standard: só as liberadas: ' + P.srcs);
+ok(/Mais 1 videoaula de Tireoide/.test(P.html) && /Mais 2 videoaulas de Obesidade/.test(P.html) && /No plano Gold/.test(P.html) && !/Mais \d+ videoaulas? de Adrenal/.test(P.html), 'Standard: o que falta, por área, no plano Gold');
+entra('Tireoide');
 body().querySelector('.vids-lk').click();
 ok(E('upsell') === 1 && /plano Gold/.test(E('avisos.join("|")')), 'Standard: o cadeado abre o convite do Gold');
 
 // Degustação: uma por área (capítulo-amostra ou item só de vídeo), sem número de bloqueadas.
 conta('deg');
 h = render();
-ok(abreSrcs().join(',') === 'paaf,hap,clin', 'degustação: a liberada de cada área (inclusive a que veio só de vídeo): ' + abreSrcs());
-ok(!/data-vids-upsell[^>]*><span class="vids-play"/.test(h) && !/Mais \d/.test(h), '🧨 degustação: sem "Mais N" (o servidor não manda o total dos outros capítulos)');
+P = percorre();
+ok(P.srcs === 'paaf,hap,clin', 'degustação: a liberada de cada área (inclusive a que veio só de vídeo): ' + P.srcs);
+ok(!/data-vids-upsell[^>]*><span class="vids-play"/.test(P.html) && !/Mais \d/.test(P.html) && !/no Gold/.test(h), '🧨 degustação: sem "Mais N" (o servidor não manda o total dos outros capítulos)');
 ok(/Na degustação você assiste a uma videoaula de cada área/.test(h) && /Ver planos/.test(h), 'degustação: aviso e "Ver planos"');
 ok(/3 videoaulas liberadas para você, de 3 áreas\./.test(h), 'degustação: subtítulo diz que são as liberadas');
-const capAbre = (id) => { body().querySelector('[data-vids-abre$="/' + id + '/playlist.m3u8"]').click(); const r = !!body().querySelector('[data-vids-cap]'); body().querySelector('[data-vids-volta]').click(); return r; };
-ok(capAbre('paaf') === true, 'degustação: o 1º capítulo da área abre ("Ler o resumo do capítulo")');
-ok(capAbre('clin') === false, '🧨 degustação: o item que veio só com o vídeo não oferece o capítulo');
+const capAbre = (area, id) => { entra(area); body().querySelector('[data-vids-abre$="/' + id + '/playlist.m3u8"]').click(); const r = !!body().querySelector('[data-vids-cap]'); body().querySelector('[data-vids-volta]').click(); body().querySelector('[data-vids-areas]').click(); return r; };
+ok(capAbre('Tireoide', 'paaf') === true, 'degustação: o 1º capítulo da área abre ("Ler o resumo do capítulo")');
+ok(capAbre('Obesidade', 'clin') === false, '🧨 degustação: o item que veio só com o vídeo não oferece o capítulo');
 ok(E('vidsCapAbre({d:{so_video:true,privado:true},sub:"Tireoide",tema:"Nódulo tireoidiano"})') === false, '🧨 item só de vídeo nunca abre capítulo, mesmo com o nome do capítulo-amostra');
 
 // Segunda barreira: conta Standard com a lista inteira no aparelho (cópia antiga, ou o servidor errou) continua
 // vendo só a liberada.
 conta('gold'); E("userAcessos=['plano','plano:standard'];");
 render();
-ok(abreSrcs().join(',') === 'paaf,hap,clin', '🧨 Standard com a lista inteira no aparelho: ainda só as liberadas: ' + abreSrcs());
+ok(percorre().srcs === 'paaf,hap,clin', '🧨 Standard com a lista inteira no aparelho: ainda só as liberadas');
 conta('gold'); E("userAcessos=[];");
 render();
-ok(abreSrcs().join(',') === 'paaf,hap,clin', '🧨 degustação com a lista inteira no aparelho: ainda só as liberadas: ' + abreSrcs());
+ok(percorre().srcs === 'paaf,hap,clin', '🧨 degustação com a lista inteira no aparelho: ainda só as liberadas');
 
 // Quem só tem um curso avulso (sem pacote) vê o convite; atalho em Áreas some.
 conta('curso');
@@ -229,7 +252,21 @@ bu.value = 'TIRADS'; bu.dispatchEvent(new w.Event('input'));
 ok(abreSrcs().join(',') === '', 'busca sem acento/hífen exatos não inventa resultado');
 bu.value = 'nodulo'; bu.dispatchEvent(new w.Event('input'));
 ok(abreSrcs().join(',') === 'tirads,paaf', 'busca sem acento acha pelo capítulo ("nodulo" → Nódulo tireoidiano): ' + abreSrcs());
-bu.value = 'escalonamento'; bu.dispatchEvent(new w.Event('input'));
+bu.value = ''; bu.dispatchEvent(new w.Event('input'));
+ok(areas().length === 3 && !body().querySelector('#vids-lista [data-vids-abre]'), 'busca apagada: voltam as áreas');
+entra('Obesidade');
+const bu2 = body().querySelector('#vids-busca');
+bu2.value = 'nodulo'; bu2.dispatchEvent(new w.Event('input'));
+ok(abreSrcs().join(',') === '', 'dentro da área, a busca procura só nela');
+bu2.value = 'tirzepatida'; bu2.dispatchEvent(new w.Event('input'));
+ok(abreSrcs().join(',') === 'tirze', 'dentro da área, a busca acha a aula dela');
+body().querySelector('[data-vids-abre$="/tirze/playlist.m3u8"]').click();
+ok(/← Videoaulas de Obesidade/.test(body().innerHTML), 'o vídeo aberto pela área volta para a área');
+body().querySelector('[data-vids-volta]').click();
+ok(/placeholder="Buscar em Obesidade"/.test(body().innerHTML) && abreSrcs().join(',') === 'tirze', 'e volta com a busca de antes');
+body().querySelector('[data-vids-areas]').click();
+const bu3 = body().querySelector('#vids-busca');
+bu3.value = 'escalonamento'; bu3.dispatchEvent(new w.Event('input'));
 body().querySelector('[data-vids-abre$="/tirze/playlist.m3u8"]').click();
 let v = body().querySelector('.dir-video video');
 ok(v && v.getAttribute('data-hls') === SRC('tirze') && /data-vids-retoma="240"/.test(body().innerHTML) && /Abrindo no tópico, em 04:00/.test(body().innerHTML), 'abre o vídeo do tópico, avisando o minuto');
@@ -248,8 +285,13 @@ E(`DB.vidPos[${JSON.stringify(SRC('tirads'))}]={t:372,d:905,at:Date.now()-3600e3
 h = render();
 const cont = body().querySelector('.vids-cont');
 ok(cont && cont.getAttribute('data-vids-abre') === SRC('tirads') && /Ultrassonografia e TI-RADS/.test(cont.innerHTML) && /parou em 06:12 de 15:05/.test(cont.innerHTML), '"Continuar assistindo": o mais recente pela metade (o assistido até o fim não conta)');
-ok(/parou em 03:53/.test(h) && /✓ Assistida/.test(h) && /class="vids-barra"/.test(h), 'na lista: "parou em", barrinha e "✓ Assistida"');
-cont.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Enter' }));
+ok(/1 assistida/.test(body().querySelector('[data-vids-area="Obesidade"]').textContent), 'a área conta as assistidas');
+P = percorre();
+ok(/parou em 03:53/.test(P.html) && /✓ Assistida/.test(P.html) && /class="vids-barra"/.test(P.html), 'na lista: "parou em", barrinha e "✓ Assistida"');
+entra('Obesidade');
+ok(!body().querySelector('.vids-cont'), '"Continuar assistindo" fica na tela das áreas');
+body().querySelector('[data-vids-areas]').click();
+body().querySelector('.vids-cont').dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Enter' }));
 v = body().querySelector('.dir-video video');
 ok(/Continuando de onde você parou, em 06:12/.test(body().innerHTML), 'o cartão (também pelo teclado) abre o vídeo onde parou');
 v._rs = 1; v.dispatchEvent(new w.Event('loadedmetadata'));
@@ -301,6 +343,32 @@ const ks = Object.keys(E('DB.vidPos'));
 ok(ks.length === 30 && ks.indexOf('s39') >= 0 && ks.indexOf('s9') < 0 && ks.indexOf('s10') >= 0, 'guarda só as 30 mais recentes');
 const m = E('vidsPosMescla({a:{t:50,d:100,at:2000},b:{t:10,d:100,at:1000},c:"lixo"},{a:{t:20,d:100,at:1000},b:{t:80,d:100,at:3000},d:{t:5,d:100,at:500}})');
 ok(m.a.t === 50 && m.b.t === 80 && m.d.t === 5 && !m.c, 'servidor × aparelho: por vídeo, vale o mais recente (e entrada estragada sai)');
+
+// ── 6. A mesma tela no painel do professor (13/12/2026) ───────────────────────────────────────────
+const iAdm = html.indexOf('<div class="adm-sb-lista">');
+const sbAdm = html.slice(iAdm, html.indexOf('<div class="adm-sb-pe">', iAdm));
+const secsAdm = [...sbAdm.matchAll(/data-asec="([a-z]+)"/g)].map((x) => x[1]);
+ok(secsAdm.indexOf('vids') === secsAdm.indexOf('areas') + 1, '🧨 painel do professor: Videoaulas logo abaixo de Áreas: ' + secsAdm.join(','));
+ok(/data-asec="vids"><svg class="sb-ic"[^>]*>[\s\S]*?<\/svg><span class="sb-tx">Videoaulas<\/span>/.test(sbAdm), 'item com ícone de traço');
+const ras = corpo('renderAdmSec');
+ok(/if\(sec==='vids'\)\{m\.innerHTML='<div class="adm-pc" id="adm-vids-body"><\/div>';renderVids\(\);/.test(ras), 'renderAdmSec desenha a seção no #adm-vids-body');
+ok(/if\(sec==='vids'&&admCurrentSec==='vids'&&vidsAberto&&document\.getElementById\('adm-vids-body'\)\)return;/.test(ras), '🧨 vídeo aberto no painel não é redesenhado quando chega estado do servidor');
+ok(/vids:'Videoaulas'/.test(ras) && /'provas','vids'/.test(corpo('admRestoreSec')), 'título da seção e volta à seção depois de recarregar');
+ok(/if\(b\.dataset\.asec==='vids'\)\{vidsAberto='';vidsAbrirEm=0;vidsBusca='';vidsArea='';\}renderAdmSec\(b\.dataset\.asec\)/.test(html), 'o item do menu do professor sempre abre nas áreas');
+conta('admin');
+w.document.body.insertAdjacentHTML('beforeend', '<div id="adm-main"><div class="adm-pc" id="adm-vids-body"></div></div>');
+const admB = () => w.document.getElementById('adm-vids-body');
+E('renderVids()');
+ok(E('vidsHost().id') === 'adm-vids-body' && !body().innerHTML && admB().querySelectorAll('[data-vids-area]').length === 3, 'professor: a tela vai para o painel dele, abrindo pelas áreas');
+ok(/6 videoaulas dos resumos dos capítulos, de 3 áreas\./.test(admB().innerHTML) && !/data-vids-upsell/.test(admB().innerHTML), 'professor: vê todas, sem convite de plano');
+admB().querySelector('[data-vids-area="Obesidade"]').click();
+admB().querySelector('[data-vids-abre$="/glp1/playlist.m3u8"]').click();
+ok(admB().querySelector('.dir-video video') && !admB().querySelector('[data-vids-cap]'), 'professor: o vídeo abre, sem o botão do capítulo do aluno');
+admB().querySelector('[data-vids-volta]').click();
+admB().querySelector('[data-vids-areas]').click();
+admB().querySelector('[data-vids-cursos]').click();
+ok(E('abriu.join()') === 'adm:cursos', 'professor: "Cursos" abre a seção Cursos do painel dele');
+w.document.getElementById('adm-main').remove();
 
 if (falhas.length) { console.log('test-videoaulas-atalho: ' + falhas.length + ' falha(s)'); falhas.forEach((f) => console.log(' - ' + f)); process.exit(1); }
 console.log('test-videoaulas-atalho: ok');

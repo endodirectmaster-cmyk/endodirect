@@ -8,6 +8,19 @@ atualizado: 2026-12-13
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🎬 VIDEOAULAS ABREM PELAS ÁREAS, E A TELA ENTRA NO PAINEL DO PROFESSOR (2026-12-13, v628).** Professor, com o print
+  da tela de Videoaulas (28 aulas de 5 áreas, todas abertas): *"Em vez de deixar todas abertas ao mesmo tempo, deixa
+  aberto só, primeiramente, as áreas, que contém as aulas, e aí quando você clica na área, é que abre as aulas
+  disponíveis. E colocar também isso no painel do professor."*
+  - **Aluno:** a tela abre com um cartão por área (ícone, nome, quantas aulas, quantas novas, quantas assistidas e, no
+    Standard, "mais N no Gold"). Tocar a área mostra as aulas dela, com "← Todas as áreas" e a busca só naquela área.
+    "Continuar assistindo" e o aviso do plano ficam na tela das áreas. A busca de cima segue procurando em todas:
+    com texto, mostra os achados; apagada, voltam as áreas. O vídeo aberto pela área volta para a área.
+  - **Saiu o seletor "Área"** (o próprio cartão faz esse papel).
+  - **Professor:** item **Videoaulas** no menu do painel, grupo Conteúdo, logo abaixo de Áreas (`data-asec="vids"`). É a
+    mesma tela, desenhada em `#adm-vids-body` (`vidsHost`/`vidsNoPainel`); vê todas, sem convite de plano e sem o botão
+    "Ler o resumo do capítulo" (que abre a tela do aluno). "Cursos" no rodapé abre a seção Cursos dele. Com um vídeo
+    aberto, o estado que chega do servidor não redesenha a seção. O professor assistindo não grava "onde parou".
 - **🎬 VIDEOAULAS NO MENU, NUM LUGAR SÓ (2026-12-13, v627).** Professor: *"as videoaulas dos resumos tá muito
   escondido. São muitas etapas até alguém chegar à videoaula"*. Pediu algo mais rápido e a prévia antes de publicar.
   Prévia (computador e celular) → *"Videoaulas de acordo"*.
@@ -26,7 +39,7 @@ Log de decisões de produto e técnicas (mais recentes no topo).
     Capítulos vê o convite dos pacotes. No Standard, cada área mostra "Mais N videoaulas · No plano Gold".
   - **Diferenças em relação à prévia:** entrar pelo menu abre sempre a lista (não o último vídeo aberto); o atalho
     do Standard diz "N videoaulas liberadas para você".
-  - **Os cards do Mural em slides (PR #1350) ficaram de fora:** ainda aguardam o "pode" do professor. O código foi
+  - **Os cards do Mural em slides ficaram de fora:** ainda aguardam o "pode" do professor. O código foi
     revertido no branch só para esta publicação e volta num PR próprio.
 - **💳 ALUNA ESTRANGEIRA: GOLD FUNDADOR LIBERADO À MÃO APÓS A TRANSFERÊNCIA PELA WISE (2026-12-13).** Professor, com
   os prints do e-mail dela e do aviso da Wise: *"a gente pode liberar o acesso dela completo e, consequentemente,
