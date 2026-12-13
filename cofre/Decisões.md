@@ -8,6 +8,18 @@ atualizado: 2026-12-12
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🧹 AJUSTES DE 13/12/2026 (v621), por prints do professor.**
+  - Mural do professor sem o rótulo "Comunicação" acima do título (`admCabHTML('', …)`; rótulo vazio não deixa
+    linha). Estudantes, Podcasts, Mapas Mentais e Enquete seguem com "Gestão"/"Conteúdo": ele só pediu o do Mural.
+  - Conta de demonstração "Aluno Premium" (`isTestShowcase`) sem a faixa "Receba avisos e breaking news direto no
+    seu celular".
+  - Nome dos estudos na aba Artigos da área de 1rem para .9rem (`.dir-card-art`).
+  - 🧨 Mapa mental aberto pela aba ou pelo "Abrir o mapa mental" (capítulo/diretriz com um mapa só): o Voltar caía na
+    aba Mapa mental, com um cartão só. Agora volta ao formato de antes (o texto), no mesmo ponto da página
+    (`mmCapAoFechar`). Aberto pelo cartão da aba, volta à aba, como antes.
+  - "Meus grifos" saiu da barra do aluno (Resumos e Diretrizes); os grifos seguem na aba Notas. No painel do
+    professor ficou, porque lá é o único caminho para a lista.
+  - "← Voltar" dos flashcards em tela cheia igual ao dos mapas mentais: à esquerda, maior, "Modo estudo" no meio.
 - **📱 QUANTAS TROCAS FALTAM, PARA O ALUNO (2026-12-13, v620).** Professor, 12/12: *"sempre que ele solicitar uma
   troca, ficar ciente de quantas faltam no mês e saber que o limite é assim [...] Se ele tentar mais de 2 vezes [...]
   avisar para ele que ele já ultrapassou a cota"*; e depois: *"uma vez que ele ultrapassou a sua cota do mês, avisar

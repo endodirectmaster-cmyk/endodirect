@@ -29,7 +29,7 @@ ok('pílula respeita "reduzir movimento"', /prefers-reduced-motion: reduce/.test
 ok('pílula some e a classe sai no fim (ou em 700 ms)', /removeChild\(ind\)/.test(des) && /classList\.remove\('seg-anim'\)/.test(des) && /setTimeout\(fim,700\)/.test(des));
 ok('posição medida pela caixa da barra (vale com rolagem e na grade do celular)', /function segPosDe\(b,a\)\{var cr=b\.getBoundingClientRect\(\),r=a\.getBoundingClientRect\(\);return \{x:r\.left-cr\.left-b\.clientLeft\+b\.scrollLeft,y:r\.top-cr\.top-b\.clientTop\+b\.scrollTop/.test(html));
 ok('aluno: posição antes do redesenho e deslize depois',
-  html.indexOf("var _de=segAbaPos(root,'.dir-abas');\n    refFormat=b.dataset.dirFmt;refFlashOpen={};refVideoAberto='';renderDiretrizesInto(root);segAbaDeslizar(root,'.dir-abas',_de);") >= 0);
+  html.indexOf("var _de=segAbaPos(root,'.dir-abas'),_fmtAntes=refFormat,_yAntes=window.pageYOffset||0;\n    refFormat=b.dataset.dirFmt;refFlashOpen={};refVideoAberto='';renderDiretrizesInto(root);segAbaDeslizar(root,'.dir-abas',_de);") >= 0);
 ok('professor: posição antes do redesenho e deslize depois',
   html.indexOf("var _de=segAbaPos(document.getElementById('adm-main'),'.adm-ref-abas .adm-seg');refFormat=b.dataset.admrefFmt;rerenderRef();segAbaDeslizar(document.getElementById('adm-main'),'.adm-ref-abas .adm-seg',_de);") >= 0);
 

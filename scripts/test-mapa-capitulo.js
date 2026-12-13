@@ -93,8 +93,12 @@ const mapa = { central: 'Diagnóstico e classificação', nodes: [
   ok(/\[data-dir-abremapa\][^;]*abrirMapaDoCapitulo/.test(bind), '🧨 o cartão do mapa não abre o visualizador');
   const i = html.indexOf("getElementById('btn-mm-close').addEventListener('click',function(){");
   const fecha = html.slice(i, html.indexOf('});', i));
-  ok(/if\(mmDoCapitulo\)\{fecharMapaDoCapitulo\(\);return;\}/.test(fecha) && fecha.indexOf('mmDoCapitulo') < fecha.indexOf('mmAdminEdit'),
+  ok(/if\(mmDoCapitulo\)\{var _volta=mmCapAoFechar;fecharMapaDoCapitulo\(\);if\(_volta\)\{try\{_volta\(\);\}catch\(e\)\{\}\}return;\}/.test(fecha) && fecha.indexOf('mmDoCapitulo') < fecha.indexOf('mmAdminEdit'),
     '🧨 o "← Voltar" do mapa do capítulo cai na lista da ferramenta em vez de voltar ao capítulo');
+  // 13/12/2026 (professor: "quando eu clico em voltar, ele está voltando para a tela do mapa mental, onde deveria voltar
+  // para o texto da diretriz"): aberto direto da aba ou do "Abrir o mapa mental", o Voltar devolve ao formato de antes.
+  ok(/mmCapAoFechar=function\(\)\{refFormat=\(_fmtAntes&&_fmtAntes!=='mapa'\)\?_fmtAntes:'resumo';refFlashOpen=\{\};renderDiretrizesInto\(root\);/.test(bind) && /_fmtAntes=refFormat/.test(bind), '🧨 Voltar do mapa aberto pela aba/botão volta ao texto, não à aba Mapa mental');
+  ok(/mmDoCapitulo=false;curMM=null;mmCapAoFechar=null;/.test(corpo('fecharMapaDoCapitulo')), 'fechar o mapa por outro caminho (troca de painel, sair) esquece o retorno');
   ok(/fecharMapaDoCapitulo\(\)/.test(corpo('goPanel')), '🧨 trocar de painel com o mapa do capítulo aberto deixa a tela cheia por cima');
   ok(/fecharMapaDoCapitulo\(\)/.test(corpo('doLogout')), '⚠️ sair da conta com o mapa do capítulo aberto deixa o visualizador fora do lugar');
 }

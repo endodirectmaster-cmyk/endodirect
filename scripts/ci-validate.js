@@ -3002,6 +3002,16 @@ try {
   fail('abas da área saíram da barra aprovada em 12/12/2026:\n' + out);
 }
 
+// Ajustes de 13/12/2026: sem "Comunicação" no Mural do professor, demonstração sem a faixa de avisos, nome dos estudos
+// menor e Voltar dos flashcards igual ao dos mapas.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-ajustes-13-12.js')], { stdio: 'pipe' });
+  ok('ajustes de 13/12: cabeçalho do Mural, faixa de avisos na demonstração, nome dos estudos e Voltar dos flashcards');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('ajustes de 13/12/2026 desfeitos:\n' + out);
+}
+
 // Animações aprovadas em 12/12/2026: pílula das abas de formato (aluno e professor) e card do Mural que abre deslizando.
 try {
   execFileSync(process.execPath, [path.join('scripts', 'test-animacoes-abas-card.js')], { stdio: 'pipe' });

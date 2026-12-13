@@ -1145,6 +1145,11 @@ body.fc-tela-cheia #study-front{font-size:1.3rem}
 body.fc-tela-cheia #study-back{font-size:1.15rem}
 body.fc-tela-cheia .study-dica{font-size:.7rem}
 @media (min-width:900px){body.fc-tela-cheia .fc-study-in{max-width:min(760px,100%)}}
+/* Voltar igual ao dos mapas mentais (professor, 13/12/2026): à esquerda, maior, e o título no meio. */
+body.fc-tela-cheia .fc-study-head{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center}
+body.fc-tela-cheia .fc-study-head .sec-title{grid-column:2;grid-row:1;margin:0;text-align:center}
+body.fc-tela-cheia #fc-end-study{grid-column:1;grid-row:1;justify-self:start;font-size:.8rem;font-weight:600;padding:.45rem .8rem;min-height:36px;white-space:nowrap}
+@media (min-width:900px){body.fc-tela-cheia #fc-end-study{font-size:.88rem;padding:.55rem 1.05rem;min-height:40px}}
 .fc-study-in{max-width:440px;margin:0 auto}
 #study-front{font-size:.93rem;font-weight:600;color:var(--tx);line-height:1.55}
 #study-back{font-size:.81rem;color:#34d399;line-height:1.6}
@@ -2844,6 +2849,8 @@ html[data-theme="light"] .rv-item-resp-rot{color:#15803d}
 .dir-sub-btn:hover{border-color:var(--blue);transform:translateY(-2px)}
 .dir-sub-btn .dsb-ico{font-size:1.5rem;line-height:1}
 .dir-sub-btn h3{margin:.4rem 0 .2rem;font-size:1rem;color:var(--tx)}
+/* Nome dos estudos (aba Artigos da área) um pouco menor (professor, 13/12/2026). */
+.dir-sub-btn.dir-card-art h3{font-size:.9rem}
 .dir-sub-btn .dsb-cnt{font-size:.72rem;color:var(--t3)}
 /* ── CAPA DO CURSO ──
    Faixa em gradiente com um glifo de linha branca ao centro (ver cursoCapaHTML).
@@ -10435,6 +10442,9 @@ function pushDisable(){
 }
 // CTA do mural (estado inicial síncrono; refinado por JS após checar a inscrição).
 function muralPushCtaHTML(){
+  // Conta de demonstração "Aluno Premium" (professor, 13/12/2026: "retirar esse botão e esse card de receber avisos
+  // [...] porque essa é apenas uma conta de demonstração").
+  if(typeof isTestShowcase==='function'&&isTestShowcase())return '';
   // 📱 App do iPhone (11/11/2026): já é o app, e o WKWebView não tem web push. A faixa
   // mandava "instalar na tela inicial pelo Compartilhar", o que não existe ali.
   // 🔔 App 1.1 (16/11/2026): com as notificações nativas, a faixa volta, sem esse texto.
@@ -23095,7 +23105,9 @@ function grifoTopoHTML(d){
     +grifoCoresHTML(p.cor)
     +'<button type="button" class="grifo-topo-btn" data-grifo-sub aria-pressed="'+(p.estilo==='sub'?'true':'false')+'" title="Sublinhar em vez de grifar" aria-label="Sublinhar em vez de grifar"><u>U</u><span class="grifo-topo-rot">Sublinhar</span></button>'
     +'<span class="grifo-topo-esp"></span>'
-    +'<button type="button" class="grifo-topo-btn" data-grifos-ver title="Ver os grifos e as notas na aba Notas">🗂<span class="grifo-topo-rot" data-grifos-n>Meus grifos'+(n?' ('+n+')':'')+'</span></button>'
+    // "Meus grifos" saiu da barra do aluno (professor, 13/12/2026: "pode sair tanto das diretrizes, como também dos
+    // resumos dos capítulos"); os grifos seguem na aba Notas. No painel do professor fica: lá é o único caminho à lista.
+    +(grifoNoPainelProf()?'<button type="button" class="grifo-topo-btn" data-grifos-ver title="Ver os grifos e as notas na aba Notas">🗂<span class="grifo-topo-rot" data-grifos-n>Meus grifos'+(n?' ('+n+')':'')+'</span></button>':'')
     +'<button type="button" class="grifo-topo-btn" data-grifo-topo-subir title="Voltar ao início do capítulo" aria-label="Voltar ao início do capítulo">↑</button>'
     +favStarHTML('resumo',d)
     +'</div>';
@@ -25670,6 +25682,9 @@ function admRefWysHTML(d){
 // Mentais está escondido) e devolvido ao lugar ao voltar — o mesmo esquema do editor do
 // professor (`restoreMMLive`). "Salvar" guarda uma cópia em Meus mapas, como nos publicados.
 var mmDoCapitulo=false;
+// O que fazer ao tocar em Voltar no mapa aberto direto da aba ou do botão "Abrir o mapa mental" (13/12/2026): voltar
+// ao formato de onde o aluno veio (o texto), em vez da aba Mapa mental com um cartão só.
+var mmCapAoFechar=null;
 // {central, nodes:[{label, children:[texto | {label, children}]}]} → formato da ferramenta.
 function dirMapaParaMM(d){
   var m=(d&&d.mapa&&typeof d.mapa==='object')?d.mapa:null;if(!m)return null;
@@ -25705,7 +25720,7 @@ function abrirMapaDoCapitulo(i){
 // Volta ao capítulo: devolve o #mm-live à ferramenta, escondido, e tira a tela cheia.
 function fecharMapaDoCapitulo(){
   if(!mmDoCapitulo)return;
-  mmDoCapitulo=false;curMM=null;
+  mmDoCapitulo=false;curMM=null;mmCapAoFechar=null;
   restoreMMLive();
 }
 // Desenha os conectores curvos (bézier) de um .dmap medindo as caixas já no DOM.
@@ -26052,7 +26067,7 @@ function diretrizesViewHTML(){
       var lk=_deg1&&ti>0;
       if(_resuCaps)return resuCapCardHTML(t,ti+1,_infos[ti],lk,!_deg1);
       var _se=(refAba==='diretriz'&&!lk)?dirSeloHTML(dirTemaSelo(refSubSel,t.tema,dirIsVisible)):'';
-      return '<button class="dir-sub-btn'+(lk?' dir-locked':'')+(refAba==='diretriz'?' dir-card-dir':'')+'" data-dir-'+(lk?'lockedtema':'tema')+'="'+esc(t.tema)+'">'+(refAba==='diretriz'?'':'<div class="dsb-ico">'+(lk?'🔒':'🔬')+'</div>')+'<h3>'+esc(tituloSentenca(t.tema))+'</h3>'+_se+(lk?'<div class="dsb-cnt">Exclusivo p/ assinantes</div>':'')+'</button>';
+      return '<button class="dir-sub-btn'+(lk?' dir-locked':'')+(refAba==='diretriz'?' dir-card-dir':'')+(_isArt?' dir-card-art':'')+'" data-dir-'+(lk?'lockedtema':'tema')+'="'+esc(t.tema)+'">'+(refAba==='diretriz'?'':'<div class="dsb-ico">'+(lk?'🔒':'🔬')+'</div>')+'<h3>'+esc(tituloSentenca(t.tema))+'</h3>'+_se+(lk?'<div class="dsb-cnt">Exclusivo p/ assinantes</div>':'')+'</button>';
     }).join('')+'</div>'
     +_blocoVid
     +(_deg1?'<div class="dir-deg-note">🔒 Na degustação você abre <b>1 '+(_isArt?'artigo':(refPrivadoMode?'capítulo':'diretriz'))+'</b> de cada área'+(_degFmt?' (só o resumo — flashcards e mapas para assinantes)':'')+'. Assine para liberar '+(temas.length>1?('<b>'+temas.length+'</b> de '+esc(refSubSel)):('todo o conteúdo de '+esc(refSubSel)))+'.</div>':'');
@@ -26188,10 +26203,15 @@ function bindDiretrizesView(root){
     dirIrQuestoes(b.getAttribute('data-dir-quest')||'',b.getAttribute('data-tema')||'');
   });});
   root.querySelectorAll('[data-dir-fmt]').forEach(function(b){b.addEventListener('click',function(){
-    var _de=segAbaPos(root,'.dir-abas');
+    var _de=segAbaPos(root,'.dir-abas'),_fmtAntes=refFormat,_yAntes=window.pageYOffset||0;
     refFormat=b.dataset.dirFmt;refFlashOpen={};refVideoAberto='';renderDiretrizesInto(root);segAbaDeslizar(root,'.dir-abas',_de);
-    // Aba 🧠 Mapas mentais de UM capítulo: abre direto na tela cheia da ferramenta.
-    if(refFormat==='mapa'){var _ma=root.querySelectorAll('[data-dir-abremapa]');if(_ma.length===1)abrirMapaDoCapitulo(+_ma[0].getAttribute('data-dir-abremapa'));}
+    // Aba 🧠 Mapas mentais de UM capítulo: abre direto na tela cheia da ferramenta. Voltar devolve ao formato de antes
+    // (professor, 13/12/2026: "quando eu clico em voltar, ele está voltando para a tela do mapa mental, onde deveria
+    // voltar para o texto da diretriz"), no mesmo ponto da página.
+    if(refFormat==='mapa'){var _ma=root.querySelectorAll('[data-dir-abremapa]');if(_ma.length===1){
+      abrirMapaDoCapitulo(+_ma[0].getAttribute('data-dir-abremapa'));
+      mmCapAoFechar=function(){refFormat=(_fmtAntes&&_fmtAntes!=='mapa')?_fmtAntes:'resumo';refFlashOpen={};renderDiretrizesInto(root);try{window.scrollTo(0,_yAntes);}catch(e){}};
+    }}
   });});
   root.querySelectorAll('[data-dir-abremapa]').forEach(function(b){b.addEventListener('click',function(){abrirMapaDoCapitulo(+b.getAttribute('data-dir-abremapa'));});});
   // ── Estudos-chave, capítulos relacionados e revisão rápida (17/11/2026) ──
@@ -31771,7 +31791,7 @@ function admMuralSecHTML(){
     +'<div style="display:flex;gap:6px"><button class="btn btn-primary" id="btn-adm-addav">'+(admMuralEdit!==null?'💾 Salvar alterações':'+ Publicar no mural')+'</button><button class="btn btn-outline" id="btn-adm-av-cancel">Cancelar</button></div></div>'
   ):'';
 
-  return admCabHTML('Comunicação','Mural de artigos','<button class="btn btn-outline btn-sm adm-btn-ic" id="btn-adm-radar">'+admIco('refresh')+'Atualizar radar agora</button><button class="btn btn-primary btn-sm adm-btn-ic" id="btn-adm-newav">'+admIco('plus')+'Novo aviso</button>')
+  return admCabHTML('','Mural de artigos','<button class="btn btn-outline btn-sm adm-btn-ic" id="btn-adm-radar">'+admIco('refresh')+'Atualizar radar agora</button><button class="btn btn-primary btn-sm adm-btn-ic" id="btn-adm-newav">'+admIco('plus')+'Novo aviso</button>')
   +'<div class="adm-pc">'
   +formHTML
   // cards em grade
@@ -32683,7 +32703,7 @@ var ADM_ICONES={
 // Cabeçalho e número com ícone no formato novo, para as telas que ainda montavam os seus (30/11/2026; professor:
 // "Melhorar layout, deixar mais bonito, moderno e funcional", com prints de Estudantes, Enquete, Mural, Podcasts e
 // Mapas mentais).
-function admCabHTML(crumb,tit,acoes){return '<div class="adm-ph adm-ph2"><div><div class="adm-crumb">'+crumb+'</div><h1>'+tit+'</h1></div><div class="adm-ph-acts">'+(acoes||'')+'</div></div>';}
+function admCabHTML(crumb,tit,acoes){return '<div class="adm-ph adm-ph2"><div>'+(crumb?'<div class="adm-crumb">'+crumb+'</div>':'')+'<h1>'+tit+'</h1></div><div class="adm-ph-acts">'+(acoes||'')+'</div></div>';}
 function admKpiHTML(val,lbl,cor,sub,ico){
   return '<div class="adm-bigstat adm-kpi" style="--kc:'+cor+'">'+(ico?'<span class="adm-kpi-ic">'+admIco(ico)+'</span>':'')
     +'<div class="adm-bigstat-n">'+(typeof val==='number'?val.toLocaleString('pt-BR'):val)+'</div><div class="adm-bigstat-l">'+lbl
@@ -36160,7 +36180,7 @@ admMuralSecHTML=function(){
     +'<label class="adm-push-opt" style="display:flex;align-items:center;gap:.5rem;margin:.1rem 0 .8rem;font-size:.83rem;color:var(--t2);cursor:pointer"><input type="checkbox" id="adm-av-push"'+(admMuralEdit===null?' checked':'')+' style="width:16px;height:16px;flex-shrink:0"><span>📲 Notificar os alunos no celular (push)'+(admMuralEdit!==null?' — reenviar este aviso ao salvar':' ao publicar')+'. Breaking News notifica sozinha.</span></label>'
     +'<div style="display:flex;gap:6px"><button class="btn btn-primary" id="btn-adm-addav">'+(admMuralEdit!==null?'💾 Salvar alterações':'+ Publicar no mural')+'</button><button class="btn btn-outline" id="btn-adm-av-cancel">Cancelar</button></div></div>'
   ):'';
-  return admCabHTML('Comunicação','Mural de artigos','<button class="btn btn-outline btn-sm adm-btn-ic" id="btn-adm-radar">'+admIco('refresh')+'Atualizar radar agora</button><button class="btn btn-primary btn-sm adm-btn-ic" id="btn-adm-newav">'+admIco('plus')+'Novo aviso</button>')
+  return admCabHTML('','Mural de artigos','<button class="btn btn-outline btn-sm adm-btn-ic" id="btn-adm-radar">'+admIco('refresh')+'Atualizar radar agora</button><button class="btn btn-primary btn-sm adm-btn-ic" id="btn-adm-newav">'+admIco('plus')+'Novo aviso</button>')
   +'<div class="adm-pc">'
   +(admMuralEdit===null?formHTML:'') // "Novo aviso" abre no topo; edição abre INLINE no próprio card (ver grid abaixo)
   // (16/11/2026) Saiu o quadro "Gestão do mural dos alunos / Edite avisos, notícias e comunicados
@@ -37869,7 +37889,7 @@ initMural=function(){
 // cabeçalho (com "Atualizar radar agora" e "Novo aviso") e o formulário de "Novo aviso".
 var __admMuralSecHTMLNovo=admMuralSecHTML;
 admMuralSecHTML=function(){
-  if(admMuralDetalhe){var a=muralAchar(admMuralDetalhe);if(a)return admCabHTML('Comunicação','Mural de artigos','')+'<div class="adm-pc">'+muralDetalheHTML(a,true)+'</div>';admMuralDetalhe=null;}
+  if(admMuralDetalhe){var a=muralAchar(admMuralDetalhe);if(a)return admCabHTML('','Mural de artigos','')+'<div class="adm-pc">'+muralDetalheHTML(a,true)+'</div>';admMuralDetalhe=null;}
   var base=__admMuralSecHTMLNovo();
   var iPc=base.indexOf('<div class="adm-pc">'),iF=base.indexOf('<section class="mural-filter-card');
   if(iPc<0||iF<iPc)return base; // formato inesperado: fica o antigo, em vez de quebrar a seção
@@ -38235,7 +38255,7 @@ document.addEventListener('DOMContentLoaded',function(){
     mmTelaCheia(false);
     // Saiu com a edição aberta: guarda antes de fechar, senão o trabalho ia embora com a tela.
     if(mmEditando)mmGuardaSozinho();
-    if(mmDoCapitulo){fecharMapaDoCapitulo();return;} // mapa do capítulo: volta ao Resumo
+    if(mmDoCapitulo){var _volta=mmCapAoFechar;fecharMapaDoCapitulo();if(_volta){try{_volta();}catch(e){}}return;} // mapa do capítulo: volta ao Resumo
     if(mmCapAdmin>=0){admCapMM=-1;restoreMMLive();try{rerenderRef();}catch(e){}return;} // capítulo no painel: volta ao cartão
     if(mmAdminEdit){admMMDraft=null;admMMEditId=null;restoreMMLive();try{renderAdmSec('mapas');}catch(e){}return;}
     document.getElementById('mm-live').style.display='none';

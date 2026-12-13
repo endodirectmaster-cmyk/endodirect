@@ -229,8 +229,9 @@ run('grifoAutoLiga(false)');
 // barra do topo: cores, sublinhar, meus grifos, voltar ao início e a estrela
 run('function favStarHTML(){return "<button class=\\"fav-star\\"></button>";}');
 const topo = run('grifoTopoHTML({tema:"Hipotireoidismo",sub:"Tireoide"})');
+// "Meus grifos" saiu da barra do aluno (professor, 13/12/2026); os grifos seguem na aba Notas.
 ok(/class="grifo-topo"/.test(topo) && (topo.match(/data-grifo-cor=/g) || []).length === 5 && /data-grifo-dica/.test(topo) && /data-grifo-sub/.test(topo)
-  && /data-grifos-ver/.test(topo) && /data-grifo-topo-subir/.test(topo) && /fav-star/.test(topo), '🧨 a barra do topo traz 🖍, as 5 cores, sublinhar, meus grifos, voltar ao início e a estrela: ' + topo.slice(0, 200));
+  && !/data-grifos-ver/.test(topo) && !/Meus grifos/.test(topo) && /data-grifo-topo-subir/.test(topo) && /fav-star/.test(topo), '🧨 a barra do topo do aluno traz 🖍, as 5 cores, sublinhar, voltar ao início e a estrela, sem "Meus grifos": ' + topo.slice(0, 200));
 card3.remove();
 run('DB.grifos=[]');
 ok(run('grifosNotasItemHTML()') === '', 'sem grifos, nada na lista de Notas');
