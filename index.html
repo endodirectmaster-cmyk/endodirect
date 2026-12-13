@@ -4640,6 +4640,9 @@ html[data-theme="dark"] .mv-ficha-nao{color:#fbbf24}
   .mv-card.mv-fechado .mv-corpo.mv-corpo3{height:auto}
   .mv-mini{grid-template-columns:1fr}
   .mv-gr,.mv-gr-2{grid-template-columns:1fr}
+  /* Em uma coluna os mini-cards empilham: o teto de altura do recolhido (11,5rem) os cortava e o 3º invadia a
+     legenda e a conclusão (print do professor, 13/12/2026, card dos ultraprocessados no celular). */
+  .mv-card.mv-fechado .mv-gr{max-height:none}
   .mv3-des{grid-template-columns:1fr}
   .mv3-des dd{border-top:0;padding-top:0}
   .mv3-des dt{background:transparent}
@@ -37179,7 +37182,7 @@ function muralCardMaisHTML(a,c){
   };
   var autor=String(c.autor||'').trim();
   var cab='<div class="mv3-cab"><small>'+esc(muralFonteDe(a))+(muralAnoDe(a)?' · '+esc(muralAnoDe(a)):'')+'</small>'
-    +(orig?'<p>'+esc(orig)+'</p>':'')+((autor||ref)?'<em>'+esc(autor?(autor+'. '+ref):ref)+'</em>':'')+'</div>';
+    +(orig?'<p>'+esc(orig)+'</p>':'')+((autor||ref)?'<em>'+esc((autor&&ref.indexOf(autor)!==0)?(autor+'. '+ref):(ref||autor))+'</em>':'')+'</div>'; // a referência já começa pelo autor: sem "Ye J, et al. Ye J, et al."
   // DESENHO. Ensaio clínico: tópicos. Metanálise: chips da pergunta + estudos incluídos. Revisão: contexto.
   var des='',extra='';
   if(tipo==='metanalise'||tipo==='sistematica'){

@@ -53,5 +53,13 @@ ok('Áreas: Reordenar liga, Concluir desliga, e sair da área ou trocar de aba t
   && /function refResetTemaUi\(\)\{admRefTemaAdd=false;admRefTemaEdit=null;admRefReordenando=false;\}/.test(html));
 ok('Áreas: clicar no menu ou no modo Reordenar não abre o tema', /if\(e\.target&&e\.target\.closest&&e\.target\.closest\('\.mv-menu'\)\)return;if\(admRefReordenando\)return;admRefTema=b\.dataset\.admrefTema;/.test(html));
 
+// Mural no celular (13/12/2026): em uma coluna os mini-cards empilham e o teto de altura do recolhido os cortava.
+const m700 = html.indexOf('.mv-gr,.mv-gr-2{grid-template-columns:1fr}');
+ok('Mural no celular: mini-cards sem teto de altura no recolhido', m700 > 0 && html.slice(m700, m700 + 400).includes('.mv-card.mv-fechado .mv-gr{max-height:none}')
+  && m700 - html.lastIndexOf('@media(max-width:700px){', m700) < 400);
+// Card completo: a referência curta já começa pelo autor ("Ye J, et al. Metabolism."); o cabeçalho não o repete.
+const mais = corpo('muralCardMaisHTML');
+ok('card completo: autor não sai repetido antes da referência', /esc\(\(autor&&ref\.indexOf\(autor\)!==0\)\?\(autor\+'\. '\+ref\):\(ref\|\|autor\)\)/.test(mais));
+
 if (bad) { console.log('\n' + bad + ' falha(s)'); process.exit(1); }
 console.log('\nTodos os testes passaram.');

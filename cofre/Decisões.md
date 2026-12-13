@@ -1,6 +1,6 @@
 ---
 tags: [cofre, decisoes]
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # Decisões
@@ -8,6 +8,15 @@ atualizado: 2026-12-12
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🐛 MURAL NO CELULAR: O 3º NÚMERO INVADIA A CONCLUSÃO; AUTOR REPETIDO NO CARD COMPLETO (2026-12-13, v624).**
+  Achado ao montar a prévia do carrossel pedida pelo professor (print do Mural). No celular (≤700px) os mini-cards
+  (`.mv-gr`) empilham em uma coluna, mas o recolhido mantinha o teto de 11,5rem do computador: o terceiro
+  ("41,3% da associação biliar", card dos ultraprocessados) saía por cima da legenda e da conclusão. Em uma coluna
+  não há altura para parear, então o teto sai (`.mv-card.mv-fechado .mv-gr{max-height:none}` no bloco de 700px).
+  No cabeçalho do card completo, `autor + '. ' + referência` repetia o autor quando a referência curta já começa por
+  ele ("Ye J, et al. Ye J, et al. Metabolism."): agora só a referência. Correção de defeito, publicada direto;
+  teste em `scripts/test-ajustes-13-12.js`. O carrossel (setas e bolinhas no lugar de "Ver card completo") é
+  prévia à parte, fora do repositório, até o "pode" dele.
 - **⋯ MENU NOS CARTÕES DAS ÁREAS DO PAINEL (2026-12-13, v623).** Professor: *"coloca de forma semelhante ao mural
   esse botão das reticências [...] a opção de ou reordenar, ou renomear o tema, ou excluir"*. Três prévias:
   "mover para cima/baixo" (recusada: *"alguns cards podem ser movidos para a esquerda ou para a direita também"*),
