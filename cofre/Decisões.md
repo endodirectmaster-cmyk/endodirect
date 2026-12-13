@@ -8,6 +8,15 @@ atualizado: 2026-12-12
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **⋯ MENU NOS CARTÕES DAS ÁREAS DO PAINEL (2026-12-13, v623).** Professor: *"coloca de forma semelhante ao mural
+  esse botão das reticências [...] a opção de ou reordenar, ou renomear o tema, ou excluir"*. Três prévias:
+  "mover para cima/baixo" (recusada: *"alguns cards podem ser movidos para a esquerda ou para a direita também"*),
+  "posição N de M" (recusada) e a aprovada: *"quando clicasse nas reticências [...] uma das opções [...] era reordenar.
+  Aí sim apareceria o botão da alça"*. Cartões de Diretrizes, Capítulos e Artigos com o menu do Mural (`mv-menu`):
+  Reordenar, Renomear, Excluir. Reordenar liga `admRefReordenando`: a alça ⠿ aparece em todos os cartões, com o aviso
+  "Arraste os cartões pela alça" e "Concluir"; nesse modo o clique no cartão não abre o tema; trocar de aba ou sair
+  da área desliga. Os ✏️/🗑 que surgiam no canto ao passar o mouse saíram. 🧨 Lição: em grade, reordenar é arrastar;
+  direção (cima/baixo) ou número de posição não é como o professor pensa a tela.
 - **📝 QUESTÃO DO DIA: SALVAR A EDIÇÃO (2026-12-13, v622).** Professor: *"quando eu aperto em editar, deveria existir
   um botão de salvar [...] lá em cima já existe o botão de baixar imagem [...] Também não precisa desse botão de copiar
   legenda. Também não precisa desse botão de sugerir dos resumos"*. Prévia aprovada. Antes, a edição de uma questão da
