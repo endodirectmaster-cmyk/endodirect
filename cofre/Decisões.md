@@ -8,6 +8,17 @@ atualizado: 2026-12-13
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **💳 ALUNA ESTRANGEIRA: GOLD FUNDADOR LIBERADO À MÃO APÓS A TRANSFERÊNCIA PELA WISE (2026-12-13).** Professor, com
+  os prints do e-mail dela e do aviso da Wise: *"a gente pode liberar o acesso dela completo e, consequentemente,
+  colocá-la como assinante"*. A Wise avisou a Endodirect do envio de R$ 540 (preço de Sócio-fundador), com chegada
+  prevista para o mesmo dia. Conta já existia; nenhum acesso anterior; reserva da vaga valia até 15/12.
+  - **Gravado** como o cartão grava (`order.js`), só trocando a origem: `scope='plano:gold'`, `status='active'`,
+    `tipo='avulso'`, `expires_at=now()+365 dias` (13/12/2027), `provider='manual'`, `provider_order_id='wise:<id do
+    rastreio>'`, `notes='gold:anual:fundador:wise'` (o `:fundador` faz `lib/founder.js` contá-la e travar o preço).
+    Guarda: não insere se já houver `plano:gold` no e-mail. Registro em `endodirect_tarefa_cc_bkp`, etapa
+    `acesso_manual`. Conferido como a conta dela: `endodirect_acessos_ativos()` devolve plano, plano:gold, curso:emc
+    e curso:endo_essencial; fundadores passam a 53.
+  - Resposta a ela em **rascunho** no Gmail (aguarda o professor). Renovação sem cobrança automática: ver Pendências.
 - **🎠 CARROSSEL COM A MESMA ALTURA EM TODAS AS PÁGINAS (2026-12-13, v626).** Professor, com dois prints do Mural
   (o card do GLP-1 crescendo na página 2): *"Ficou muito bom o carrossel, só que tem como deixar a mesma altura em
   todos os slides, porque conforme vai mudando os slides, vai mudando a altura. E aí fica meio estranho."*

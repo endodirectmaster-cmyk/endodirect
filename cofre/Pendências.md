@@ -1,9 +1,16 @@
 ---
 tags: [cofre, pendencias]
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # Pendências
+
+## ⏰ RENOVAÇÃO DA ALUNA ESTRANGEIRA (FUNDADORA, PAGA POR WISE): AVISAR ANTES DE 13/12/2027
+
+Acesso Gold anual de Sócio-fundador liberado à mão em 13/12/2026 (`endodirect_acessos`, `provider='manual'`,
+`notes='gold:anual:fundador:wise'`, vence **13/12/2027**). Pago por transferência, **não renova sozinho**: em
+novembro de 2027, avisar o professor para combinar a renovação com ela (pelo mesmo caminho da Wise, em reais, para a
+pessoa jurídica). Identificação da aluna só no Gmail (fio "Sua vaga de Sócio-fundador no Endodirect") e no banco.
 
 ## ✅ "O que isto muda na prática": TROCADO POR "Aplicação clínica" (12/12/2026)
 
