@@ -41,7 +41,7 @@ Log de decisões de produto e técnicas (mais recentes no topo).
     do Standard diz "N videoaulas liberadas para você".
   - **Os cards do Mural em slides ficaram de fora:** ainda aguardam o "pode" do professor. O código foi
     revertido no branch só para esta publicação e volta num PR próprio.
-- **🧩 CARD DO MURAL EM SLIDES PAGINADOS POR BLOCOS (2026-12-13, v628, PR aguardando o "pode").** Professor, com
+- **🧩 CARD DO MURAL EM SLIDES PAGINADOS POR BLOCOS (2026-12-13, v629, PR aguardando o "pode").** Professor, com
   duas prévias (primeiro slide de três cards e os três slides do card do GLP-1) e uma especificação: *"reorganizar os
   cards do Mural de Artigos (carrossel) para acabar com os espaços em branco entre o conteúdo e a conclusão"*, com PR e
   prints antes/depois, sem merge antes da aprovação. Alcance perguntado e respondido: **tela nova em todos os cards;
