@@ -364,6 +364,7 @@ ok(E('ligou') >= 1, 'professor: o editor é ligado (bindAdmSec)');
 admB().querySelector('[data-vids-area="Tireoide"]').click();
 const capsAdm = () => [...admB().querySelectorAll('[data-vids-adm-cap]')];
 ok(capsAdm().length === 2 && !capsAdm()[0].open && !capsAdm()[1].open && !admB().querySelector('[data-ed]'), '🧨 professor: a área lista os capítulos, todos recolhidos');
+ok(!/Abra um capítulo para subir/.test(admB().textContent) && !admB().querySelector('.vids-adm-dica'), 'professor: sem a frase de instrução abaixo do título da área ("Retirar essa frase.")');
 ok(/sem videoaula/.test(capsAdm()[1].textContent) && capsAdm()[0].classList.contains('vids-adm-tem') && !capsAdm()[1].classList.contains('vids-adm-tem')
   && capsAdm()[0].querySelector('.vids-adm-cap-v') && /2 videoaulas/.test(capsAdm()[0].querySelector('.vids-adm-cap-v').textContent), 'o capítulo com videoaula ganha destaque ("2 videoaulas" em negrito)');
 E("vidsAdmAbertos[" + capsAdm()[1].getAttribute('data-vids-adm-cap') + "]=true;vidsAdmRedesenha();");

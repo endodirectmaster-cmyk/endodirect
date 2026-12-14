@@ -1,6 +1,6 @@
 ---
 tags: [cofre, decisoes]
-atualizado: 2026-12-13
+atualizado: 2026-12-14
 ---
 
 # Decisões
@@ -8,6 +8,9 @@ atualizado: 2026-12-13
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **✂️ VIDEOAULAS NO PAINEL: SAIU A FRASE DE INSTRUÇÃO DA ÁREA (2026-12-14, v635).** Professor, com print da área
+  aberta: *"Retirar essa frase."* Saiu o texto "Abra um capítulo para subir videoaula [...] o que muda aqui muda lá."
+  abaixo do título da área (`vids-adm-dica`, com o CSS). A lista de capítulos vem logo depois do título.
 - **🎬 VIDEOAULAS NO PAINEL: SÓ O NÚMERO DE VIDEOAULAS E OS TEMAS RECOLHIDOS (2026-12-14, v634).** Professor, com prints
   da seção: *"não precisa colocar o número de capítulos, só falar o número de videoaulas. E dentro de cada área [...]
   deixar todos os temas recolhidos como estão e destacar aqueles que têm uma videoaula [...] a palavra em negrito,
