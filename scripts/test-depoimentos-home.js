@@ -36,11 +36,13 @@ ok('título da seção, sem subtítulo', /<h2 class="lp-sec-title">O que dizem o
 
 // 3. Cada depoimento tem a citação e quem assina (nome + instituição).
 const figs = sec.match(/<figure>[\s\S]*?<\/figure>/g) || [];
-ok('pelo menos dois depoimentos publicados', figs.length >= 2, 'achei ' + figs.length);
+ok('pelo menos três depoimentos publicados (14/12/2026: entrou o terceiro)', figs.length >= 3, 'achei ' + figs.length);
 figs.forEach((f, k) => {
   const q = (f.match(/<blockquote>([\s\S]*?)<\/blockquote>/) || [, ''])[1].trim();
   const cap = (f.match(/<figcaption><b>([^<]+)<\/b>([^<]*)<\/figcaption>/) || []);
-  ok('depoimento ' + (k + 1) + ': citação com conteúdo', q.length > 60, q.slice(0, 40));
+  // 14/12/2026: o terceiro depoimento é curto (58 caracteres) e foi autorizado assim; o piso de 60
+  // barrava depoimento legítimo. O que se guarda é não publicar cartão vazio ou de uma palavra.
+  ok('depoimento ' + (k + 1) + ': citação com conteúdo', q.length >= 30, q.slice(0, 40));
   ok('🧨 depoimento ' + (k + 1) + ': assinado, com nome e instituição', !!cap[1] && /Endocrinologista/.test(cap[2] || ''), f.slice(0, 80));
 });
 
