@@ -4767,9 +4767,7 @@ html[data-theme="dark"] .mv-ficha-nao{color:#fbbf24}
 .mvd-chk li::before{content:'';position:absolute;left:0;top:.05rem;width:1.15rem;height:1.15rem;border-radius:50%;background:var(--mvf,var(--blue))}
 .mvd-chk li::after{content:'';position:absolute;left:.4rem;top:.27rem;width:.3rem;height:.55rem;border:solid var(--surface);border-width:0 2px 2px 0;transform:rotate(45deg)}
 .mvd-fig{margin:0;display:flex;flex-direction:column;gap:.4rem}
-.mvd-fig img{max-height:300px;width:auto;max-width:100%;display:block;margin:0 auto;border-radius:8px;background:var(--surface);border:1px solid var(--bd)}
-.mvd-fig figcaption{font-size:.72rem;line-height:1.4;color:var(--t2)}
-.mvd-fig figcaption em{display:block;font-style:normal;color:var(--t3);margin-top:.15rem}
+.mvd-fig img{max-height:340px;width:auto;max-width:100%;display:block;margin:0 auto;border-radius:8px;background:var(--surface);border:1px solid var(--bd)}
 .mv-car-bl[data-k="fim"] .mv3-conc+.mv3-bts{margin-top:.6rem} /* margem, não gap: a medição (display:block) e o slide montado dão a mesma altura */
 @media (max-width:700px){.mvd-flu span,.mvd-lin2 span{text-align:left}.mvd-sts-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .mv-cx{display:grid;gap:.4rem}
@@ -4799,6 +4797,14 @@ html[data-theme="dark"] .mv-ficha-nao{color:#fbbf24}
 .mv-car-nav .mv-car-b:hover:not(:disabled){background:var(--blue);color:#fff;border-color:var(--blue)}
 .mv-car-nav .mv-car-b:disabled{opacity:.35;cursor:default}
 .mv-car-dots{display:flex;align-items:center;gap:.3rem}
+.mv-card.mv-car>.mv-car-sa{position:absolute;top:50%;z-index:3;width:2.75rem;height:2.75rem;margin-top:-1.375rem;border-radius:50%;border:1px solid color-mix(in srgb,var(--blue) 35%,var(--bd));background:color-mix(in srgb,var(--blue) 9%,var(--surface));color:var(--blue);padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:.6;box-shadow:0 4px 14px color-mix(in srgb,var(--tx) 16%,transparent);transition:opacity .2s,background .2s,color .2s,transform .2s}
+.mv-car-sa svg{width:1.45rem;height:1.45rem;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.mv-car-sa-ant{left:.2rem}.mv-car-sa-prox{right:.2rem}
+.mv-card.mv-car:hover>.mv-car-sa,.mv-card.mv-car>.mv-car-sa:focus-visible{opacity:.95}
+.mv-card.mv-car>.mv-car-sa:hover{opacity:1;background:var(--blue);color:var(--surface);border-color:var(--blue);transform:scale(1.06)}
+.mv-card.mv-car>.mv-car-sa:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.mv-card.mv-car>.mv-car-sa:disabled,.mv-car:not([data-mv-pag]) .mv-car-sa,.mv-car[data-mv-pag="1"] .mv-car-sa{display:none}
+@media (hover:none){.mv-card.mv-car>.mv-car-sa{opacity:.8;width:2.3rem;height:2.3rem;margin-top:-1.15rem}.mv-car-sa svg{width:1.2rem;height:1.2rem}}
 .mv-car-d{width:.5rem;height:.5rem;border-radius:999px;border:0;padding:0;background:var(--bd);cursor:pointer;transition:width .25s,background .25s}
 .mv-car-d[aria-current]{width:1.15rem;background:var(--blue)}
 .mv-car-nav .mv-car-b:focus-visible,.mv-car-d:focus-visible,.mv-car-bts .mv3-bt:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
@@ -4887,14 +4893,13 @@ html[data-theme="dark"] .mv-ficha-nao{color:#fbbf24}
 .mv-coms-todos:hover{text-decoration:underline}
 .mv-coms-todos:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}
 .mv-coms-lista{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
-.mv-com{background:var(--surface);border:1px solid var(--bd);border-left:3px solid var(--red);border-radius:12px;padding:.65rem .85rem .7rem;display:flex;flex-direction:column;gap:.3rem;cursor:pointer;min-width:0;transition:border-color .15s}
+.mv-com{background:var(--surface);border:1px solid var(--bd);border-left:3px solid var(--red);border-radius:12px;padding:.5rem .85rem .55rem;display:flex;flex-direction:column;gap:.2rem;cursor:pointer;min-width:0;transition:border-color .15s}
 .mv-com:hover{border-color:var(--blue);border-left-color:var(--red)}
 .mv-com:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .mv-com-meta{display:flex;gap:.3rem;font-size:.66rem;color:var(--t3);white-space:nowrap;min-width:0}
 .mv-com-meta b{color:var(--red);font-weight:800;letter-spacing:.03em;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .mv-com-meta span{flex-shrink:0}
 .mv-com h3{margin:0;font-size:.84rem;line-height:1.32;font-weight:700;color:var(--tx);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-.mv-com p{margin:0;font-size:.74rem;line-height:1.42;color:var(--t2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 @media(max-width:1180px) and (min-width:701px){.mv-coms-lista{grid-template-columns:repeat(3,minmax(0,1fr))}.mv-com h3{-webkit-line-clamp:3}}
 @media(max-width:700px){
   .mv-coms-lista{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:.15rem}
@@ -37839,8 +37844,8 @@ function muralCarCaixasHTML(a,c,vis){
 // resumida o desenho do estudo [...] o tipo de estudo, a população, o tipo de intervenção e o desfecho principal. E aí,
 // no segundo slide, os principais resultados, sobretudo se for um artigo aberto, a principal figura [...] e o card da
 // conclusão seria no segundo slide. E no segundo slide estaria o botão de abrir artigo e favoritar."
-// Slide 1 = ficha do desenho (data-pg="1"); slide 2 = números-chave, resultados que não repetem os números, figura
-// original (acesso aberto), conclusão e os botões. Contexto, referência e "Compartilhar" saíram do card: quem quiser
+// Slide 1 = ficha do desenho (data-pg="1"); slide 2 = números-chave, resultados que não repetem os números,
+// conclusão e os botões. Com figura original (acesso aberto), ela fica sozinha no slide 2 e o resto vai para o 3. Contexto, referência e "Compartilhar" saíram do card: quem quiser
 // se aprofundar abre o artigo.
 var MURAL_DES_ROT={'tipo':'Tipo de estudo','duracao':'Seguimento','duração':'Seguimento'};
 // Linhas do desenho {r: rótulo, t: texto}, do campo `desenho` (ou, nos cards antigos, das caixas, chips, objetivo e desfecho).
@@ -37943,20 +37948,22 @@ function muralCarBlocosHTML(a,c){
   var b=[],add=function(k,html,pg){if(html)b.push('<div class="mv-car-bl" data-k="'+k+'" data-pg="'+pg+'"'+(pg===1?' data-s1="1"':'')+'>'+html+'</div>');};
   // SLIDE 1: o desenho do estudo, resumido.
   add('ficha',muralCarDesenhoHTML(a,c),1);
-  // SLIDE 2: resultados, conclusão e botões. SLIDE 3 (só com figura): a figura original do artigo.
-  add('res',muralCarResultHTML(a,c),2);
-  // Figura original (acesso aberto com licença que permite reproduzir): ganha o slide 3, sozinha, com o crédito.
-  // A conclusão e os botões ficam sempre no slide 2 (quem não passa dele já tem o essencial).
-  var fig=(a.img&&safeHttpUrl(a.img))?a.img:'';
+  // Figura original (acesso aberto com licença que permite reproduzir): ganha o slide 2, sozinha; resultados,
+  // conclusão e botões vão para o slide 3 (professor, 14/12/2026: "A figura principal do artigo deve vir no segundo
+  // slide e não no terceiro. O terceiro slide deve ser o que já contém a conclusão"). Sem figura, eles ficam no 2.
+  // Sem rótulo e sem legenda nem crédito na tela ("ainda está saindo a legenda da figura [...] não precisa dessa frase
+  // figura principal do artigo"): os autores já estão no alto do card e o crédito com a licença fica no texto
+  // alternativo da imagem e no banco (img_credito). Se a imagem não carregar, o bloco sai e o card fica com 2 slides.
+  var fig=(a.img&&safeHttpUrl(a.img))?a.img:'',pr=fig?3:2;
+  if(fig)add('fig','<figure class="mvd-fig"><img src="'+esc(fig)+'" alt="'+esc(a.img_credito||'Figura do artigo')+'" loading="lazy" referrerpolicy="no-referrer" onerror="var b=this.closest(\'.mv-car-bl\');if(b)b.remove()"></figure>',2);
+  add('res',muralCarResultHTML(a,c),pr);
   var conc=muralSemP(String(c.conclusao_frase||c.conclusao||'').trim());
   var fk=(typeof favKey==='function')?favKey('mural',a):'',fon=!!fk&&typeof favIdx==='function'&&favIdx('mural',fk)>=0;
-  // Conclusão e botões num bloco só: os dois ficam sempre juntos, no fim do slide 2.
+  // Conclusão e botões num bloco só: os dois ficam sempre juntos, no fim do último slide.
   add('fim',(conc?'<div class="mv3-conc"><span class="mv3-conc-tx"><b>Conclusão:</b> '+esc(conc)+'</span></div>':'')
     +'<div class="mv3-bts mv-car-bts"><span class="mv3-bt mv3-bt-pag" role="button" tabindex="0">Abrir artigo</span>'
     +(fk?'<button type="button" class="mv3-bt mv-car-fav'+(fon?' on':'')+'" data-fav-t="mural" data-fav-k="'+esc(fk)+'" data-fav-tit="'+esc(muralTitulo(a)||'')+'" data-fav-rot="1" aria-pressed="'+(fon?'true':'false')+'">'+(fon?'★ Nos favoritos':'☆ Favoritar')+'</button>':'')
-    +'</div>',2);
-  if(fig)add('fig','<figure class="mvd-fig"><small class="mv-rot">Figura principal do artigo</small><img src="'+esc(fig)+'" alt="'+esc(a.img_legenda||'Figura principal do artigo')+'" loading="lazy" referrerpolicy="no-referrer" onerror="var b=this.closest(\'.mv-car-bl\');if(b)b.remove()">'
-    +(a.img_credito?'<figcaption><em>'+esc(a.img_credito)+'</em></figcaption>':'')+'</figure>',3); // sem legenda (professor, 14/12/2026); o crédito fica: a licença CC exige
+    +'</div>',pr);
   return '<div class="mv-car-fila">'+b.join('')+'</div>';
 }
 // "Os estudos concordam entre si?": régua verde → vermelha com a heterogeneidade em linguagem simples.
@@ -38058,7 +38065,12 @@ muralNoticeCardHTML=function(a,admin){
   var dataTx=v3?muralDataPub(a):muralDataBR(a.at);
   // Setas e bolinhas no lugar de "Ver card completo ▾" (professor, 13/12/2026). As bolinhas e o contador do alto
   // ("1/3") saem da paginação (muralCarPaginarGrade), que é quem sabe quantos slides o card tem.
-  var navCar=car?'<div class="mv-car-nav" role="group" aria-label="Slides do card"><button type="button" class="mv-car-b" data-mv-car="-1" aria-label="Slide anterior" disabled>‹</button><span class="mv-car-dots"></span><button type="button" class="mv-car-b" data-mv-car="1" aria-label="Próximo slide">›</button></div>':'';
+  // Setas no MEIO do slide, semitransparentes como marca d'água, mais visíveis com o mouse em cima (professor,
+  // 14/12/2026: "do jeito que está, fica muito escondido lá embaixo. Não sei se o aluno veria que dá para passar").
+  // No rodapé ficam só as bolinhas. Os mesmos data-mv-car de antes: o clique, o teclado e o muralCarIr não mudam.
+  // Ao publicar, as setas saíram de dentro do slide (que corta o que passa da borda) para o card, junto à borda dele.
+  var navCar=car?'<div class="mv-car-nav" role="group" aria-label="Slides do card"><span class="mv-car-dots"></span></div>':'';
+  var setasCar=car?'<button type="button" class="mv-car-sa mv-car-sa-ant" data-mv-car="-1" aria-label="Slide anterior" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" class="mv-car-sa mv-car-sa-prox" data-mv-car="1" aria-label="Próximo slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>':'';
   var tg=car?navCar:rec?'<button type="button" class="mv-tg" data-mv-expandir aria-expanded="'+(aberto?'true':'false')+'" aria-controls="'+esc(idc)+'">'+muralTgRotulo(aberto)+'</button>':'';
   // "Acesso aberto" no RODAPÉ, ao lado do nível de evidência, e a etiqueta de resultado sai do topo
   // (professor, 07/12/2026, v2: o resultado fica no gráfico, nos números e na conclusão).
@@ -38074,7 +38086,7 @@ muralNoticeCardHTML=function(a,admin){
        :('<div class="mv-meta"><span>'+esc(muralFonteDe(a))+'</span>'+(dataTx?'<span>· '+esc(dataTx)+'</span>':'')+'</div>'))
     +(estNome?'<div class="mv-est">'+esc(estNome)+'</div>':'')
     +'<h3 title="'+esc(muralTitulo(a)||'')+'">'+esc((c&&c.titulo_card)||muralTitulo(a)||'Aviso aos alunos')+'</h3><div class="mv-corpo'+(v3?' mv-corpo3':'')+(car?' mv-car-vp':'')+'"'+(idc?' id="'+esc(idc)+'"':'')+'>'+img+corpo+'</div>'
-    +pe+'</article>';
+    +pe+setasCar+'</article>';
 };
 var muralCardsAbertos={};
 // PAGINAÇÃO DOS SLIDES (professor, 13/12/2026). Mede cada bloco na largura real e enche os slides: altura fixa e
@@ -38752,18 +38764,18 @@ function muralGradeHTML(admin){
     +'</div>';
   return {html:html,pageAvisos:cardPend?[]:pageAvisos,pages:pages,semCard:semCard};
 }
-// Faixa "Comunicados" do painel do aluno: os 3 mais recentes em cards compactos (fonte · data, título e 2 linhas de
-// resumo) e o link que aplica o filtro Tipo = Comunicado. O clique no card abre o mesmo detalhe do card de comunicado.
+// Faixa "Comunicados" do painel do aluno: os 3 mais recentes em cards compactos (fonte · data e título; o trecho do
+// texto saiu: professor, 14/12/2026, "não precisa sair o trecho abaixo do texto. Colocar só o título mesmo [...] dá para
+// reduzir um pouco o tamanho desse card") e o link que aplica o filtro Tipo = Comunicado. O clique no card abre o mesmo detalhe do card de comunicado.
 function muralFaixaComunicadosHTML(itens,total){
   if(!itens||!itens.length)return '';
   return '<section class="mv-coms" aria-label="Comunicados"><div class="mv-coms-cab"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 001 1h2l5 4V6L6 10H4a1 1 0 00-1 1z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>Comunicados</h2>'
     +'<button type="button" class="mv-coms-todos" data-mv-coms-todos>Ver todos os comunicados ('+Number(total||itens.length).toLocaleString('pt-BR')+') <span aria-hidden="true">→</span></button></div>'
     +'<div class="mv-coms-lista">'+itens.map(function(a){
-      var tit=muralTitulo(a)||'Comunicado',d=muralDataBR(a.at),r=muralResumoCurto(a,260);
-      if(r&&muralNorm(r).indexOf(muralNorm(tit))===0)r=r.slice(tit.length).replace(/^[\s.:;,–—-]+/,''); // resumo que só repete o título
+      var tit=muralTitulo(a)||'Comunicado',d=muralDataBR(a.at);
       return '<article class="mv-com" data-mural-abrir="'+esc(avisoKeyStr(a))+'" tabindex="0" role="button" aria-label="'+esc('Abrir: '+tit)+'">'
         +'<div class="mv-com-meta"><b>'+esc(muralFonteDe(a))+'</b>'+(d?'<span>· '+d+'</span>':'')+'</div>'
-        +'<h3 title="'+esc(tit)+'">'+esc(tit)+'</h3>'+(r?'<p>'+esc(r)+'</p>':'')+'</article>';
+        +'<h3 title="'+esc(tit)+'">'+esc(tit)+'</h3></article>';
     }).join('')+'</div></section>';
 }
 function muralGradeBind(root,admin,pages){

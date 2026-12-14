@@ -145,8 +145,8 @@ const flush = () => new Promise((r) => setTimeout(r, 0));
   ok('🧨 os 3 mais recentes, do mais novo para o mais antigo', JSON.stringify(chaves(g, '.mv-com')) === JSON.stringify([keyCom(1), keyCom(2), keyCom(3)]), JSON.stringify(chaves(g, '.mv-com')));
   ok('🧨 link "Ver todos os comunicados (5)"', /Ver todos os comunicados \(5\)/.test((g.querySelector('[data-mv-coms-todos]') || {}).textContent || ''));
   const c1 = g.querySelector('.mv-com');
-  ok('card compacto: fonte · data, título e resumo (sem repetir "Publicado em"/"Fonte")', c1 && /SBD/.test(c1.querySelector('.mv-com-meta').textContent) && /27\/11\/2026/.test(c1.querySelector('.mv-com-meta').textContent)
-    && /Comunicado número 1/.test(c1.querySelector('h3').textContent) && /Texto do comunicado 1/.test((c1.querySelector('p') || {}).textContent || '') && !/Publicado em|Fonte:/.test(c1.textContent));
+  ok('card compacto: fonte · data e só o título, sem o trecho do texto ("Colocar só o título mesmo")', c1 && /SBD/.test(c1.querySelector('.mv-com-meta').textContent) && /27\/11\/2026/.test(c1.querySelector('.mv-com-meta').textContent)
+    && /Comunicado número 1/.test(c1.querySelector('h3').textContent) && !c1.querySelector('p') && !/Texto do comunicado 1/.test(c1.textContent) && !/Publicado em|Fonte:/.test(c1.textContent));
   ok('card da faixa abre pelo mesmo caminho (data-mural-abrir, role=button, tabindex)', c1 && c1.getAttribute('role') === 'button' && c1.getAttribute('tabindex') === '0');
   let naGrade = chaves(g, '.mv-grade [data-mural-abrir]');
   ok('🧨 grade sem nenhum Comunicado', !naGrade.some((k) => /society:SBD/.test(k)), JSON.stringify(naGrade));
@@ -337,10 +337,14 @@ const flush = () => new Promise((r) => setTimeout(r, 0));
   // Figura original (artigo aberto, licença CC): slide 3, só com o crédito (sem legenda, professor 14/12/2026).
   run(`(function(){var a=muralAchar("pubmed:101");a.img="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/x/1/y/f1.webp";a.img_legenda="legenda que não aparece";a.img_credito="Figura 1 do artigo · Autor X, et al. Revista. 2026 · CC BY 4.0";})();initMural();`);
   run(ALT); cc = carEl();
-  ok('🧨 com figura: 3 slides, a figura sozinha no 3º, com o crédito e sem legenda', cc.getAttribute('data-mv-pag') === '3' && JSON.stringify(pgs()) === JSON.stringify(['ficha', 'res,fim', 'fig'])
-    && /CC BY 4\.0/.test(cc.querySelector('.mvd-fig figcaption').textContent) && !/legenda que não aparece/.test(cc.querySelector('.mvd-fig').textContent) && cc.querySelector('.mvd-fig img').getAttribute('referrerpolicy') === 'no-referrer', JSON.stringify(pgs()));
+  ok('🧨 com figura: 3 slides, a figura sozinha no 2º e a conclusão no 3º; sem rótulo, sem legenda e sem crédito na tela', cc.getAttribute('data-mv-pag') === '3' && JSON.stringify(pgs()) === JSON.stringify(['ficha', 'fig', 'res,fim'])
+    && cc.querySelector('.mvd-fig').textContent.trim() === '' && !cc.querySelector('.mvd-fig figcaption') && !/Figura principal do artigo/.test(cc.textContent)
+    && /CC BY 4\.0/.test(cc.querySelector('.mvd-fig img').getAttribute('alt')) && cc.querySelector('.mvd-fig img').getAttribute('referrerpolicy') === 'no-referrer', JSON.stringify(pgs()));
   ok('contador "1/3" no alto, 3 bolinhas, "anterior" desligado', cc.querySelector('.mv-car-ct').textContent === '1/3' && cc.querySelectorAll('.mv-car-d').length === 3
     && cc.querySelector('[data-mv-car="-1"]').disabled && !cc.querySelector('[data-mv-car="1"]').disabled && cc.querySelectorAll('.mv-car-d')[0].getAttribute('aria-current') === 'true');
+  ok('🧨 setas no meio do card, junto à borda (fora do slide, que corta o que passa da borda); no rodapé só as bolinhas',
+    [].every.call(cc.querySelectorAll('[data-mv-car]'), (x) => x.classList.contains('mv-car-sa') && x.parentNode === cc) && cc.querySelectorAll('[data-mv-car]').length === 2
+    && !cc.querySelector('.mv-car-vp [data-mv-car]') && !cc.querySelector('.mv-car-nav [data-mv-car]') && cc.querySelector('.mv-car-nav .mv-car-dots'));
   ok('slides fora da tela escondidos para leitor de tela e teclado', [1, 2].every((i) => cc.querySelectorAll('.mv-car-pg')[i].hasAttribute('inert')) && !cc.querySelectorAll('.mv-car-pg')[0].hasAttribute('inert'));
   cc.querySelector('[data-mv-car="1"]').click(); cc = carEl();
   ok('🧨 "›" passa para o slide 2 sem abrir o artigo', cc.getAttribute('data-mv-pg') === '1' && run('muralDetalhe') === null && cc.querySelector('.mv-car-ct').textContent === '2/3'
@@ -384,7 +388,8 @@ const flush = () => new Promise((r) => setTimeout(r, 0));
   run('muralDetalhe=null;initMural();');
   // Empacotamento direto.
   ok('slide marcado que não cabe pede mais altura (a grade toda cresce junto)', run('muralCarEmpacotar([{k:"ficha",pg:"1",h:400},{k:"res",pg:"2",h:100}],340).falta') === 62);
-  ok('slides marcados saem na ordem 1, 2, 3 (a figura por último)', run('JSON.stringify(muralCarEmpacotar([{k:"ficha",pg:"1",h:100},{k:"res",pg:"2",h:100},{k:"fim",pg:"2",h:60},{k:"fig",pg:"3",h:200}],340).pags.map(function(p){return p.map(function(x){return x.k;}).join(",");}))') === '["ficha","res,fim","fig"]');
+  ok('slides marcados saem na ordem 1, 2, 3 (a figura no meio)', run('JSON.stringify(muralCarEmpacotar([{k:"ficha",pg:"1",h:100},{k:"fig",pg:"2",h:200},{k:"res",pg:"3",h:100},{k:"fim",pg:"3",h:60}],340).pags.map(function(p){return p.map(function(x){return x.k;}).join(",");}))') === '["ficha","fig","res,fim"]');
+  ok('figura que não carregou (bloco removido): o slide vazio some e o card fica com 2', run('JSON.stringify(muralCarEmpacotar([{k:"ficha",pg:"1",h:100},{k:"res",pg:"3",h:100},{k:"fim",pg:"3",h:60}],340).pags.map(function(p){return p.map(function(x){return x.k;}).join(",");}))') === '["ficha","res,fim"]');
   ok('equilíbrio (cards sem slide marcado): o último slide não fica com um bloco só', run('JSON.stringify(muralCarEquilibrar([100,100,100,100,30].map(function(h){return {h:h};}),2,340).map(function(p){return p.length;}))') === '[2,3]');
   ok('artigo antigo e comunicado continuam sem slides', !pc.querySelector('[data-mural-abrir="pubmed:201"] .mv-car-nav') && !pc.querySelector('[data-mural-abrir="pubmed:201"]').classList.contains('mv-car'));
   carregar(BASE, BANCO); responderTudo(); g = grade(true);
