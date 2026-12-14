@@ -3688,7 +3688,6 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 .vids-voltar-areas{margin-top:1rem}
 #adm-vids-body>.ph{padding-left:0;padding-right:0}
 /* Painel do professor: a área aberta lista os capítulos com o editor de vídeos de Áreas (14/12/2026). */
-.vids-adm-dica{font-size:.74rem;color:var(--t2);line-height:1.55;margin:.15rem 0 .7rem;max-width:78ch}
 .vids-adm-cap{border:1px solid var(--bd);border-radius:var(--r);background:var(--surface);margin-top:.55rem;overflow:hidden}
 .vids-adm-cap>summary{display:flex;align-items:center;gap:.6rem;padding:.8rem 1rem;cursor:pointer;list-style:none;font-size:.9rem;font-weight:700;color:var(--tx);-webkit-user-select:none;user-select:none}
 .vids-adm-cap>summary::-webkit-details-marker{display:none}
@@ -26691,8 +26690,8 @@ function vidsAdmAreaHTML(sub){
   var nv=cs.reduce(function(a,c){return a+dirVideosDe(c.d).length;},0);
   var cab='<h2 class="vids-grp-cab"><span class="vids-grp-ico">'+dirSubIcon(sub)+'</span><span>'+esc(rotuloSubesp(sub))+'</span><i>'+nv+'</i></h2>';
   if(!cs.length)return cab+'<div class="vids-vazio">Nenhum capítulo nesta área ainda. Crie o capítulo em Áreas.</div>';
-  return cab+'<div class="vids-adm-dica">Abra um capítulo para subir videoaula, mudar o título, os tópicos “Nesta aula”, a degustação (🎁) ou a ordem. É o mesmo editor de Áreas: o que muda aqui muda lá.</div>'
-    +cs.map(function(c){
+  // A frase de instrução abaixo do título da área saiu (professor, 14/12/2026: "Retirar essa frase.").
+  return cab+cs.map(function(c){
       var n=dirVideosDe(c.d).length,ab=(c.i in vidsAdmAbertos)?vidsAdmAbertos[c.i]:false;
       return '<details class="vids-adm-cap'+(n?' vids-adm-tem':'')+'" data-vids-adm-cap="'+c.i+'"'+(ab?' open':'')+'>'
         +'<summary><span>'+esc(tituloSentenca(dirTemaOf(c.d)))+'</span>'+(dirIsRascunho(c.d)?'<span class="vids-adm-rasc">Rascunho</span>':'')
