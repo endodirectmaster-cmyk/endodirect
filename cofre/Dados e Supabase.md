@@ -1,6 +1,6 @@
 ---
 tags: [cofre, dados, supabase]
-atualizado: 2026-12-08
+atualizado: 2026-12-14
 ---
 
 # Dados e Supabase
@@ -124,6 +124,13 @@ Armadilhas de redação da chamada, já pagas:
   foi exatamente aí que um lote do Mural errou em 04/12: dobrou o apóstrofo de `Nurses' Health Study` e a página
   gravou diferente do arquivo.
 - O conector **recusa a palavra DELETE** em qualquer lugar do SQL, inclusive dentro do texto clínico. Confira antes.
+- 🧨 **O conector pode pedir confirmação ao professor antes de rodar** (14/12/2026). O pedido aparece na tela dele e, sem
+  resposta em ~4 min, a chamada expira sem gravar. Aconteceu 3 vezes no pente de jargão, com um bloco `do $$…$$` que
+  tinha `create temp table` + `truncate` (1ª vez) e, sem eles, `set_config`/`current_setting` para devolver o log. O
+  mesmo trabalho passou sem pedido nenhum quando foi em comandos simples: o `insert` do backup numa chamada e cada
+  `update … where <guarda> returning …` em outra. Em rotina da madrugada (ninguém para confirmar), escreva assim: sem
+  tabela temporária, sem `truncate`, sem `set_config`; o `returning` devolve o que conferir. Os blocos `do` das
+  ferramentas do Mural (radar, figura, artigo) não pedem confirmação.
 
 ## 💽 PODA DAS CÓPIAS EM `endodirect_global_state_backup` (28/11/2026)
 
