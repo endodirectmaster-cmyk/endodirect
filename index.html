@@ -37872,6 +37872,20 @@ function muralDesPe(c){
 }
 // O "Tipo" do desenho que só repete o tipo do cabeçalho ("Revisão narrativa" duas vezes, professor 14/12/2026) não entra.
 function muralDesRepete(t,base){var a=muralPlain(String(t||'')).replace(/[^a-z0-9 ]/g,'').trim(),b=muralPlain(String(base||'')).replace(/[^a-z0-9 ]/g,'').trim();return !a||(!!b&&a===b);}
+// Tema da revisão sem o tipo que o quadro de cima já mostra (professor, 14/12/2026: "essas duas palavras juntas,
+// revisão narrativa, aí embaixo, revisão narrativa de novo, ainda me incomoda"): "Revisão narrativa sobre agonistas…"
+// vira "Agonistas…"; "Revisão de escopo sobre a transição…" vira "Transição…". Só o tipo, sem tema: nada.
+function muralDesSemTipo(t,base){
+  var pl=function(x){return muralPlain(x).replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();};
+  t=String(t||'').trim();var nb=pl(base||'');if(!t||!nb)return t;
+  var w=t.split(/\s+/);
+  for(var k=1;k<=Math.min(w.length,6);k++){
+    if(pl(w.slice(0,k).join(' '))!==nb)continue;
+    var r=w.slice(k).join(' ').replace(/^[\s:,;.–—-]+/,'').replace(/^(sobre|acerca d[aeo]s?|a respeito d[aeo]s?|de|da|do|das|dos|em)\s+/i,'').replace(/^(o|a|os|as)\s+/i,'');
+    return r?r.charAt(0).toUpperCase()+r.slice(1):'';
+  }
+  return t;
+}
 function muralDesCurto(t){return String(t||'').replace(/^seguimento\s+(m[ée]dio\s+)?de\s+/i,'').split(/,\s/)[0].trim();}
 function muralDesChips(t){
   return String(t||'').split(/,\s*|\s+e\s+|;\s*/).map(function(x){x=x.trim();return x?x.charAt(0).toUpperCase()+x.slice(1):'';}).filter(Boolean).slice(0,6);
@@ -37905,9 +37919,9 @@ function muralDesRevisaoHTML(a,c,l){
   var pe=muralDesPe(c),tipo=muralDesTira(l,/^tipo/i),des=muralDesTira(l,/^desfecho|^foco/i),pop=muralDesTira(l,/^popula/i);
   var cab=pe.n?('<div class="mvd-rev-n"><b>'+esc(pe.n)+'</b><span>'+esc(pe.nRot)+'<small>'+esc(pe.tipo)+'</small></span></div>')
     :('<div class="mvd-rev-n mvd-rev-sem"><span>'+esc(pe.tipo||'Revisão')+'</span></div>');
-  var ch=des?muralDesChips(des.t):[];
+  var ch=des?muralDesChips(des.t):[],tema=tipo?muralDesSemTipo(tipo.t,pe.tipo):'';
   return '<div class="mvd mvd-rev"><small class="mv-rot">Desenho da revisão</small>'+cab
-    +(tipo&&!muralDesRepete(tipo.t,pe.tipo)?'<blockquote class="mvd-tema">'+esc(tipo.t)+'</blockquote>':'')
+    +(tema&&!muralDesRepete(tema,pe.tipo)?'<blockquote class="mvd-tema">'+esc(tema)+'</blockquote>':'')
     +(pop?'<div class="mvd-lin2"><small>População</small><span>'+esc(pop.t)+'</span></div>':'')
     +l.slice(0,2).map(function(x){return '<div class="mvd-lin2"><small>'+esc(x.r)+'</small><span>'+esc(x.t)+'</span></div>';}).join('')
     +(ch.length?'<div class="mvd-tags"><small>O que a revisão analisa</small><div>'+ch.map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+'</div></div>':'')
@@ -38195,6 +38209,12 @@ function muralCarMontar(card,o,pags,C){
     usado+=(n-1)*MURAL_CAR_GAP;
     var extra=Math.min(18,Math.max(0,Math.floor((C-usado-2)/(n-1))));
     if(extra>0)pg.style.gap=(MURAL_CAR_GAP+extra)+'px';
+  });
+  // Figura sozinha no slide: centralizada na altura do slide (professor, 14/12/2026: "centralizar a figura do slide").
+  // A altura-alvo é a do slide mais alto do card, sem passar da capacidade (no celular, cada card tem a sua altura).
+  var hs=[].map.call(tr.children,function(pg){return muralCarAlt(pg);}),alvo=Math.min(C,Math.max.apply(null,hs.concat([0])));
+  [].forEach.call(tr.children,function(pg){
+    if(pg.children.length===1&&pg.children[0].getAttribute('data-k')==='fig'){pg.style.minHeight=alvo+'px';pg.style.justifyContent='center';}
   });
   card.setAttribute('data-mv-pag',String(pags.length));
   var dots=card.querySelector('.mv-car-dots');

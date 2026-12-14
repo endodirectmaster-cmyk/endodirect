@@ -8,6 +8,14 @@ atualizado: 2026-12-14
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🎯 MURAL: FIGURA CENTRALIZADA E O TEMA DA REVISÃO SEM REPETIR O TIPO (2026-12-14, v637).** Professor, com print:
+  *"centralizar a figura do slide. Confesso também que essas duas palavras juntas, revisão narrativa, aí embaixo,
+  revisão narrativa de novo, ainda me incomoda."* A figura sozinha no slide 2 fica no meio da altura do slide (a do
+  slide mais alto do card, sem passar da capacidade): `muralCarMontar` dá `min-height` e `justify-content:center` à
+  página. Na revisão, `muralDesSemTipo` tira do começo do tema o tipo que o quadro de cima já mostra, com o conectivo
+  e o artigo ("Revisão narrativa sobre agonistas…" → "Agonistas…"; "Revisão de escopo sobre a transição…" →
+  "Transição…"). Tipo diferente do quadro, ou quadro sem tipo: o tema fica inteiro. A v633 já tirava o tema que era
+  só o tipo; esta pega o tema que começa com ele.
 - **🖼️ MURAL: FIGURA NO SLIDE 2, SEM RÓTULO E SEM LEGENDA; COMUNICADOS SÓ COM O TÍTULO (2026-12-14, v636).**
   Professor, com print do card do GLP-1: *"A figura principal do artigo deve vir no segundo slide e não no terceiro. O
   terceiro slide deve ser o que já contém a conclusão. Além disso, ainda está saindo a legenda da figura do artigo. E
