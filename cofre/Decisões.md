@@ -8,6 +8,29 @@ atualizado: 2026-12-13
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🗂️ MURAL EM DOIS SLIDES, COM DESENHO POR TIPO DE ARTIGO E A FIGURA ORIGINAL NO 3º (2026-12-14, v632).** Três
+  rodadas com o professor no mesmo dia, depois da v629 (slides paginados por blocos):
+  1. *"deixar só 2 slides por card. Abaixo do título [...] colocar de forma resumida o desenho do estudo [...] e aí, no
+     segundo slide, os principais resultados [...] e o card da conclusão seria no segundo slide. E no segundo slide
+     estaria o botão de abrir artigo e favoritar."* Saíram do card: contexto, referência bibliográfica e "Compartilhar"
+     (e o código dele, `muralCompartilhar`).
+  2. *"a monotonia de praticamente o mesmo tipo de imagem em todos os cards [...] mudar o layout de acordo com o tipo de
+     artigo"*. Slide 1 por tipo (`muralCarDesenhoHTML`): estudo original = faixa com tipo, N em destaque e seguimento +
+     desenho em fluxo P → I (ou E, em coorte) → D; revisão = número de estudos em destaque, tema em citação e etiquetas
+     do que analisa; diretriz = cabeçalho de documento, quem elaborou em etiquetas, para quem e formato. Slide 2
+     (`muralCarResultHTML`): números-chave + até 2 frases que não repetem esses números; revisão = 3 pontos numerados;
+     diretriz = "O que o documento recomenda", com visto (acabou a caixa vazia "Resultado · base das recomendações").
+  3. *"você não consegue deixar nos resultados a principal figura original do artigo?"* → 3º slide só quando há
+     figura: artigo de acesso aberto no PMC com licença Creative Commons. **Sem legenda** (*"não precisa colocar a
+     legenda da figura"*); fica só o crédito (`img_credito`), que a licença exige. Nos 17 artigos abertos dos últimos 2
+     dias: todos CC BY, 16 com figura, 14 com o endereço da imagem na 1ª passada.
+  - **Paginação:** cada bloco traz `data-pg` (1, 2 ou 3) e `muralCarEmpacotar` monta esses slides; o que não cabe faz a
+    grade inteira crescer (`MURAL_CAR_H` parte de 320 e cresce até o slide mais alto, ~540 px). Conclusão e botões num
+    bloco só (`fim`), sempre no slide 2. Bloco medido com margem, não com `gap` (a medição usa display:block).
+  - **Dados:** `img` (cdn.ncbi.nlm.nih.gov) e `img_credito` no item do radar; o RPC do aluno manda o item inteiro.
+    Rotina diária: etapa 6 da seção 4 da skill do Mural (`figura.js listar` e `figura.js sql`, backup `mural_figura`).
+    Professor: figuras de cards já publicados **só dos últimos 2 dias**.
+  - **Rede:** cdn.ncbi.nlm.nih.gov liberado no ambiente (o aluno carrega dali; a sessão precisa para conferir a imagem).
 - **🎬 EDITAR AS VIDEOAULAS PELO ITEM VIDEOAULAS DO PAINEL (2026-12-14, v631).** Professor: *"Sim, pode colocar para
   editar pelo item videoaulas do painel também."* No painel, as áreas incluem as que ainda não têm vídeo (contam vídeos
   e capítulos, com rascunho e sem artigo). A área aberta lista os capítulos dela, cada um num bloco que abre e fecha;

@@ -289,44 +289,58 @@ const flush = () => new Promise((r) => setTimeout(r, 0));
   carregar(BASE, BANCO); responderTudo(); g = grade(true);
   ok('painel do professor: o mesmo card recolhido, com os botões do professor', !!g.querySelector('[data-mural-abrir="pubmed:101"].mv-fechado [data-mv-expandir]') && !!g.querySelector('[data-mural-abrir="pubmed:101"] [data-adm-editav]'));
 
-  // ── 4b. Card em slides, paginado por blocos (professor, 13/12/2026, com duas prévias: "acabar com os espaços em
-  // branco entre o conteúdo e a conclusão"). jsdom não mede nada: as alturas são simuladas por muralCarAlt/muralCarCap.
+  // ── 4b. Card em slides (13/12/2026), em DOIS slides desde 14/12/2026 (professor: "deixar só 2 slides por card [...]
+  // no primeiro o desenho do estudo, no segundo os principais resultados, a conclusão e os botões"); o 3º só com a
+  // figura original do artigo aberto. Slide 1 muda com o tipo de artigo. jsdom não mede: alturas simuladas.
   run('MURAL_CARROSSEL=true;muralCarPg={};muralCardsAbertos={};muralDetalhe=null;');
   carregar(BASE, BANCO); responderTudo();
   run(`BANCO["pubmed:101"]={titulo_card:"Card 101",tipo_estudo:"observacional",conclusao_frase:"o risco subiu no grupo exposto",
-    chips:[{rotulo:"População",texto:"178.791 participantes"},{rotulo:"Exposição",texto:"ultraprocessados"},{rotulo:"Seguimento",texto:"13,3 anos"},{rotulo:"Desfechos",texto:"fígado e pâncreas"}],
+    pe:"Coorte prospectiva · 178.791 participantes",
     grupos:[{valor:"178.791",rotulo:"participantes"},{valor:"1,20 vez",rotulo:"risco"},{valor:"41,3%",rotulo:"mediado"}],
-    contexto:["contexto um","contexto dois"],desenho:[{rotulo:"Tipo",texto:"Coorte prospectiva"}],fonte_numeros:"o ensaio X, com 40 pessoas",
-    levar:[{rotulo:"Ponto A",texto:"frase a"},{rotulo:"Ponto B",texto:"frase b"}],limitacoes:["só associação"],
-    resultado:{grafico:{tipo:"barras",itens:[{rotulo:"A",valor:1.2,texto:"1,20 vez"}]},numeros:[{valor:"13,3 anos",rotulo:"seguimento"}]}};
+    contexto:["contexto um","contexto dois"],
+    desenho:[{rotulo:"Tipo",texto:"Coorte prospectiva do UK Biobank"},{rotulo:"População",texto:"178.791 participantes"},
+      {rotulo:"Intervenção × comparação",texto:"maior × menor consumo"},{rotulo:"Duração",texto:"Seguimento médio de 13,3 anos"},{rotulo:"Desfecho principal",texto:"doença do fígado"}],
+    resultados:["Em 13,3 anos houve 2.763 casos de doença hepática.","Risco 1,20 vez maior de doença biliar."],
+    levar:[{rotulo:"Ponto A",texto:"frase a"},{rotulo:"Ponto B",texto:"frase b"}],limitacoes:["só associação"]};
     muralCards["pubmed:101"]=BANCO["pubmed:101"];initMural();`);
   const carEl = () => pc.querySelector('[data-mural-abrir="pubmed:101"]');
   const ks = (el) => [].map.call(el.querySelectorAll('.mv-car-bl'), (b) => b.getAttribute('data-k'));
   let cc = carEl();
   ok('🧨 card em slides: lista de blocos, sem recolher/abrir e sem "Ver card completo"', cc && cc.classList.contains('mv-car') && !cc.classList.contains('mv-fechado')
     && !cc.querySelector('[data-mv-expandir]') && !/Ver card completo/.test(cc.textContent) && !!cc.querySelector('.mv-car-vp > .mv-car-fila'));
-  ok('ordem dos blocos: resumo (caixas, números, conclusão), contexto, desenho, referência, pontos principais, botões',
-    JSON.stringify(ks(cc)) === JSON.stringify(['caixas', 'vis', 'conc', 'ctx', 'des', 'ref', 'pts', 'bts']), JSON.stringify(ks(cc)));
-  ok('só os blocos do slide 1 marcados como resumo', JSON.stringify([].map.call(cc.querySelectorAll('.mv-car-bl[data-s1]'), (b) => b.getAttribute('data-k'))) === JSON.stringify(['caixas', 'vis', 'conc']));
-  const cx = cc.querySelector('.mv-car-bl[data-k="caixas"]');
-  ok('🧨 3 caixas do desenho, sem a que repete um número grande (178.791)', cx && cx.querySelectorAll('.mv-cx-3 > div').length === 3 && !/População/.test(cx.textContent)
-    && /Exposição/.test(cx.textContent) && /Seguimento/.test(cx.textContent) && /Desfechos/.test(cx.textContent), cx ? cx.textContent : 'sem caixas');
-  ok('resultados detalhados, limitações e "Na prática" ficam na página do artigo, não no card', !/só associação/.test(cc.textContent) && !cc.querySelector('[data-k="lim"],[data-k="np"],[data-k="res"]'));
-  ok('"Números do ensaio X" (não "Números de o ensaio")', /Números do ensaio X, com 40 pessoas\./.test(cc.textContent) && !/Números de o /.test(cc.textContent));
-  ok('botões: Abrir artigo, Favoritar (favoritos de sempre) e Compartilhar', !!cc.querySelector('.mv-car-bts .mv3-bt-pag') && /Abrir artigo/.test(cc.textContent)
-    && /data-fav-t="mural" data-fav-k="'\+esc\(fk\)\+'"[\s\S]{0,80}?data-fav-rot="1"/.test(html) && !!cc.querySelector('.mv-car-bts [data-mv-share]'));  // favKey fica fora do bloco do Mural que o teste carrega
+  ok('🧨 dois slides: desenho (1); resultados, conclusão e botões (2)', JSON.stringify(ks(cc)) === JSON.stringify(['ficha', 'res', 'fim'])
+    && JSON.stringify([].map.call(cc.querySelectorAll('.mv-car-bl'), (b) => b.getAttribute('data-pg'))) === JSON.stringify(['1', '2', '2'])
+    && JSON.stringify([].map.call(cc.querySelectorAll('.mv-car-bl[data-s1]'), (b) => b.getAttribute('data-k'))) === JSON.stringify(['ficha']), JSON.stringify(ks(cc)));
+  const fi = cc.querySelector('.mv-car-bl[data-k="ficha"]');
+  ok('estudo original: faixa com tipo, N em destaque e seguimento curto', fi && !!fi.querySelector('.mvd-orig .mvd-sts-3') && /Coorte prospectiva/.test(fi.querySelector('.mvd-st').textContent)
+    && fi.querySelector('.mvd-st-n b').textContent === '178.791' && /participantes/i.test(fi.querySelector('.mvd-st-n').textContent) && /Seguimento13,3 anos/.test(fi.querySelector('.mvd-sts').textContent), fi ? fi.textContent : '');
+  ok('estudo original: desenho em fluxo P → E → D (coorte é Exposição, não Intervenção)', JSON.stringify([].map.call(fi.querySelectorAll('.mvd-flu i'), (x) => x.textContent)) === JSON.stringify(['P', 'E', 'D'])
+    && /Exposição × comparação/.test(fi.textContent) && !/Intervenção/.test(fi.textContent) && /Coorte prospectiva do UK Biobank/.test(fi.querySelector('.mvd-sub').textContent));
+  const rs = cc.querySelector('.mv-car-bl[data-k="res"]');
+  ok('🧨 resultados: os números-chave e só a frase que não repete um número deles', rs && rs.querySelectorAll('.mv-gr > div').length === 3 && /2\.763 casos/.test(rs.textContent) && !/1,20 vez maior/.test(rs.textContent));
+  const fm = cc.querySelector('.mv-car-bl[data-k="fim"]');
+  ok('conclusão e botões juntos, no fim do slide 2: Abrir artigo e Favoritar, sem Compartilhar', fm && !!fm.querySelector('.mv3-conc') && /o risco subiu/.test(fm.textContent)
+    && !!fm.querySelector('.mv3-bt-pag') && !fm.querySelector('[data-mv-share]') && !/Compartilhar/.test(cc.textContent)
+    && /data-fav-t="mural" data-fav-k="'\+esc\(fk\)\+'"[\s\S]{0,80}?data-fav-rot="1"/.test(html));  // favKey fica fora do bloco do Mural que o teste carrega
+  ok('🧨 contexto, referência, limitações e "Na prática" ficam na página do artigo', !/contexto um|só associação/.test(cc.textContent) && !cc.querySelector('.mv3-cab,[data-k="ref"],[data-k="ctx"]'));
   ok('sem medidas (aba escondida, teste), o card fica como o slide 1, sem paginar', !cc.hasAttribute('data-mv-pag'));
   const ALT = `muralCarVisivel=function(){return true;};muralCarCap=function(){return 340;};
-    muralCarAlt=function(el){var k=el.getAttribute&&el.getAttribute('data-k');if(k)return {caixas:50,vis:150,conc:70,ctx:90,des:150,ref:90,pts:120,bts:40}[k]||60;
+    muralCarAlt=function(el){var k=el.getAttribute&&el.getAttribute('data-k');if(k)return {ficha:200,res:150,fim:120,fig:220}[k]||60;
       if(el.classList&&el.classList.contains('mv-car-pg')){var t=0;[].forEach.call(el.children,function(b){t+=muralCarAlt(b);});return t+Math.max(0,el.children.length-1)*10;}return 0;};
     muralCarPaginarGrade(document.querySelector('#mural-pc .mv-grade'));`;
   run(ALT); cc = carEl();
   const pgs = () => [].map.call(carEl().querySelectorAll('.mv-car-pg'), (pg) => ks(pg).join(','));
-  ok('🧨 paginação: bloco que não cabe passa inteiro; conclusão logo abaixo do resumo; botões no último slide', cc.getAttribute('data-mv-pag') === '3'
-    && JSON.stringify(pgs()) === JSON.stringify(['caixas,vis,conc', 'ctx,des', 'ref,pts,bts']), JSON.stringify(pgs()));
+  ok('🧨 paginação: dois slides, como marcados', cc.getAttribute('data-mv-pag') === '2' && JSON.stringify(pgs()) === JSON.stringify(['ficha', 'res,fim']), JSON.stringify(pgs()));
+  ok('contador "1/2" e 2 bolinhas', cc.querySelector('.mv-car-ct').textContent === '1/2' && cc.querySelectorAll('.mv-car-d').length === 2);
+  ok('a sobra pequena vai para os espaços entre os blocos (até 18 px a mais), nunca num buraco só', cc.querySelectorAll('.mv-car-pg')[1].style.gap === '28px');
+  ok('no slide 1, a sobra vai para o espaço entre as linhas do desenho (até 14 px)', /14px/.test(cc.querySelector('.mvd-flu li').style.paddingTop));
+  // Figura original (artigo aberto, licença CC): slide 3, só com o crédito (sem legenda, professor 14/12/2026).
+  run(`(function(){var a=muralAchar("pubmed:101");a.img="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/x/1/y/f1.webp";a.img_legenda="legenda que não aparece";a.img_credito="Figura 1 do artigo · Autor X, et al. Revista. 2026 · CC BY 4.0";})();initMural();`);
+  run(ALT); cc = carEl();
+  ok('🧨 com figura: 3 slides, a figura sozinha no 3º, com o crédito e sem legenda', cc.getAttribute('data-mv-pag') === '3' && JSON.stringify(pgs()) === JSON.stringify(['ficha', 'res,fim', 'fig'])
+    && /CC BY 4\.0/.test(cc.querySelector('.mvd-fig figcaption').textContent) && !/legenda que não aparece/.test(cc.querySelector('.mvd-fig').textContent) && cc.querySelector('.mvd-fig img').getAttribute('referrerpolicy') === 'no-referrer', JSON.stringify(pgs()));
   ok('contador "1/3" no alto, 3 bolinhas, "anterior" desligado', cc.querySelector('.mv-car-ct').textContent === '1/3' && cc.querySelectorAll('.mv-car-d').length === 3
     && cc.querySelector('[data-mv-car="-1"]').disabled && !cc.querySelector('[data-mv-car="1"]').disabled && cc.querySelectorAll('.mv-car-d')[0].getAttribute('aria-current') === 'true');
-  ok('a sobra pequena vai para os espaços entre os blocos (até 18 px a mais), nunca num buraco só', cc.querySelectorAll('.mv-car-pg')[0].style.gap === '28px');
   ok('slides fora da tela escondidos para leitor de tela e teclado', [1, 2].every((i) => cc.querySelectorAll('.mv-car-pg')[i].hasAttribute('inert')) && !cc.querySelectorAll('.mv-car-pg')[0].hasAttribute('inert'));
   cc.querySelector('[data-mv-car="1"]').click(); cc = carEl();
   ok('🧨 "›" passa para o slide 2 sem abrir o artigo', cc.getAttribute('data-mv-pg') === '1' && run('muralDetalhe') === null && cc.querySelector('.mv-car-ct').textContent === '2/3'
@@ -341,17 +355,34 @@ const flush = () => new Promise((r) => setTimeout(r, 0));
   ok('de volta ao slide 1, sem estado guardado', cc.getAttribute('data-mv-pg') === '0' && !run('muralCarPg["pubmed:101"]'));
   cc.querySelector('h3').dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true }));
   ok('🧨 tocar no card abre a página do artigo', run('muralDetalhe') === 'pubmed:101' && !!pc.querySelector('.mv-det'));
+  run('muralDetalhe=null;(function(){var a=muralAchar("pubmed:101");delete a.img;delete a.img_credito;delete a.img_legenda;})();');
+  // Slide 1 e 2 por tipo: revisão (número de estudos, tema, etiquetas; pontos numerados) e diretriz (cabeçalho de
+  // documento, quem elaborou; recomendações com visto).
+  run(`BANCO["pubmed:101"]=Object.assign({},BANCO["pubmed:101"],{tipo_estudo:"sistematica",pe:"Revisão de escopo · 18 estudos",grupos:null,
+    desenho:[{rotulo:"Tipo",texto:"Revisão de escopo sobre a transição"},{rotulo:"População",texto:"jovens"},{rotulo:"Desfecho principal",texto:"prontidão, programas e lacunas"}]});
+    muralCards["pubmed:101"]=BANCO["pubmed:101"];initMural();`);
+  cc = carEl();
+  ok('revisão: número de estudos em destaque, o tema em citação e o que analisa em etiquetas', !!cc.querySelector('.mvd-rev') && cc.querySelector('.mvd-rev-n b').textContent === '18'
+    && /Revisão de escopo sobre a transição/.test(cc.querySelector('.mvd-tema').textContent) && JSON.stringify([].map.call(cc.querySelectorAll('.mvd-tags span'), (x) => x.textContent)) === JSON.stringify(['Prontidão', 'Programas', 'Lacunas']));
+  ok('revisão: pontos principais numerados no slide 2 (sem números-chave)', !!cc.querySelector('[data-k="res"] .mvd-pts') && !cc.querySelector('[data-k="res"] .mv-gr') && /Ponto A:/.test(cc.querySelector('[data-k="res"]').textContent));
+  run(`BANCO["pubmed:101"]=Object.assign({},BANCO["pubmed:101"],{tipo_estudo:"diretriz",pe:"Diretriz · força-tarefa",levar:null,
+    desenho:[{rotulo:"Tipo",texto:"Recomendações de prática clínica"},{rotulo:"Elaboração",texto:"Cardiologistas, nefrologistas e endocrinologistas"},{rotulo:"População",texto:"pessoas com diabetes"}],
+    resultados:["recomendação um","recomendação dois"]});muralCards["pubmed:101"]=BANCO["pubmed:101"];initMural();`);
+  cc = carEl();
+  ok('diretriz: cabeçalho de documento, quem elaborou em etiquetas e para quem', !!cc.querySelector('.mvd-dir .mvd-dir-cab') && /Recomendações de prática clínica/.test(cc.querySelector('.mvd-dir-cab').textContent)
+    && JSON.stringify([].map.call(cc.querySelectorAll('.mvd-tags span'), (x) => x.textContent)) === JSON.stringify(['Cardiologistas', 'Nefrologistas', 'Endocrinologistas']) && /Para quem/.test(cc.textContent));
+  ok('🧨 diretriz: o slide 2 traz o que o documento recomenda (nunca uma caixa vazia de resultado)', !!cc.querySelector('[data-k="res"] .mvd-chk') && cc.querySelectorAll('[data-k="res"] .mvd-chk li').length === 2
+    && /O que o documento recomenda/.test(cc.textContent) && !cc.querySelector('.mv2-res'));
   run('muralDetalhe=null;initMural();');
-  // Empacotamento e equilíbrio, direto.
-  ok('slide 1 que não cabe pede mais altura (a grade toda cresce junto)', run('muralCarEmpacotar([{k:"vis",s1:1,h:400},{k:"conc",s1:1,h:70}],340).falta') === 140);
-  ok('mais de 4 slides pede mais altura', run('muralCarEmpacotar([{k:"vis",s1:1,h:100}].concat([1,2,3,4,5].map(function(i){return {k:"b"+i,h:300};})),340).falta') > 0);
-  ok('os pontos principais sobem para o slide 1 quando cabem, antes da conclusão', run('JSON.stringify(muralCarEmpacotar([{k:"vis",s1:1,h:100},{k:"conc",s1:1,h:60},{k:"ctx",h:50},{k:"pts",h:80}],340).pags.map(function(p){return p.map(function(x){return x.k;}).join(",");}))') === '["vis,pts,conc","ctx"]');
-  ok('equilíbrio: o último slide não fica com um bloco só', run('JSON.stringify(muralCarEquilibrar([100,100,100,100,30].map(function(h){return {h:h};}),2,340).map(function(p){return p.length;}))') === '[2,3]');
+  // Empacotamento direto.
+  ok('slide marcado que não cabe pede mais altura (a grade toda cresce junto)', run('muralCarEmpacotar([{k:"ficha",pg:"1",h:400},{k:"res",pg:"2",h:100}],340).falta') === 62);
+  ok('slides marcados saem na ordem 1, 2, 3 (a figura por último)', run('JSON.stringify(muralCarEmpacotar([{k:"ficha",pg:"1",h:100},{k:"res",pg:"2",h:100},{k:"fim",pg:"2",h:60},{k:"fig",pg:"3",h:200}],340).pags.map(function(p){return p.map(function(x){return x.k;}).join(",");}))') === '["ficha","res,fim","fig"]');
+  ok('equilíbrio (cards sem slide marcado): o último slide não fica com um bloco só', run('JSON.stringify(muralCarEquilibrar([100,100,100,100,30].map(function(h){return {h:h};}),2,340).map(function(p){return p.length;}))') === '[2,3]');
   ok('artigo antigo e comunicado continuam sem slides', !pc.querySelector('[data-mural-abrir="pubmed:201"] .mv-car-nav') && !pc.querySelector('[data-mural-abrir="pubmed:201"]').classList.contains('mv-car'));
   carregar(BASE, BANCO); responderTudo(); g = grade(true);
   ok('painel do professor: o mesmo card em slides, com o menu ⋯', !!g.querySelector('[data-mural-abrir="pubmed:101"].mv-car .mv-car-nav') && !!g.querySelector('[data-mural-abrir="pubmed:101"] [data-adm-editav]'));
   ok('🧨 altura fixa e igual na grade do computador; automática no celular; título em 2 linhas', /@media\(min-width:701px\)\{\n  \.mv-grade>\.mv-card\.mv-car\{height:var\(--mv-car-h,540px\)\}/.test(html)
-    && /\n\.mv-card\.mv-car h3\{display:-webkit-box;-webkit-line-clamp:2;/.test(html) && /MURAL_CAR_H=540,MURAL_CAR_CEL=520/.test(html));
+    && /\n\.mv-card\.mv-car h3\{display:-webkit-box;-webkit-line-clamp:2;/.test(html) && /MURAL_CAR_H=320,MURAL_CAR_CEL=520/.test(html));
   ok('slide fora da tela some ao fim do deslize (sem filete do vizinho)', /\n\.mv-car-pg\[aria-hidden="true"\]\{visibility:hidden;transition:visibility 0s \.32s\}/.test(html));
   ok('pagina sozinha: grade nova, largura que muda, fontes e imagem do card', /new MutationObserver\(function\(ms\)/.test(html) && /new ResizeObserver\(/.test(html) && /document\.fonts\.ready\.then\(todas\)/.test(html)
     && /document\.addEventListener\('load',img,true\);document\.addEventListener\('error',img,true\);/.test(html));
