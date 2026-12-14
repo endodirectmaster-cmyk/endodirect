@@ -4723,6 +4723,23 @@ html[data-theme="dark"] .mv-ficha-nao{color:#fbbf24}
 .mv-car-ct:empty{display:none}
 .mv-car-ct+.mv-menu{margin-left:.4rem}
 /* Desenho do estudo em três caixas lado a lado (prévia 1, item 3). */
+/* Dois slides (14/12/2026): ficha do desenho no 1º; resultados, conclusão e botões no 2º. */
+.mvd-ficha dl{margin:.3rem 0 0;display:flex;flex-direction:column}
+.mvd-lin{display:grid;grid-template-columns:minmax(7.5rem,32%) minmax(0,1fr);gap:.15rem .8rem;padding:.5rem 0;border-top:1px solid var(--bd)}
+.mvd-lin:first-child{border-top:0}
+.mvd-lin dt{font-size:.64rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);line-height:1.35;padding-top:.12rem}
+.mvd-lin dd{margin:0;font-size:.82rem;line-height:1.45;color:var(--tx);text-align:justify}
+.mvd-lin-1 dd{font-weight:700;text-align:left}
+.mvd-res{display:flex;flex-direction:column;gap:.45rem}
+.mvd-res .mv-gr{margin:0}
+.mvd-li{margin:0}
+.mvd-pts{margin:0;padding:0;list-style:none;counter-reset:mvdp;display:flex;flex-direction:column;gap:.45rem}
+.mvd-pts li{counter-increment:mvdp;position:relative;padding-left:1.7rem;font-size:.8rem;line-height:1.45;color:var(--t2);text-align:justify}
+.mvd-pts li::before{content:counter(mvdp);position:absolute;left:0;top:.05rem;width:1.2rem;height:1.2rem;border-radius:5px;background:var(--gold-l);color:var(--gold-tx,var(--gold));font-size:.68rem;font-weight:800;display:flex;align-items:center;justify-content:center}
+.mvd-pts li b{color:var(--tx)}
+.mvd-fig img{max-height:190px;width:auto;max-width:100%;display:block;margin:0 auto;border-radius:8px}
+.mv-car-bl[data-k="fim"] .mv3-conc+.mv3-bts{margin-top:.6rem} /* margem, não gap: a medição (display:block) e o slide montado dão a mesma altura */
+@media (max-width:700px){.mvd-lin{grid-template-columns:minmax(0,1fr)}.mvd-lin dd{text-align:left}}
 .mv-cx{display:grid;gap:.4rem}
 .mv-cx-3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .mv-cx-2{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -37785,55 +37802,63 @@ function muralCarCaixasHTML(a,c,vis){
   return '<div class="mv-cx mv-cx-'+l.length+'">'+l.map(function(x){
     return '<div><b>'+esc(String(x.rotulo).trim())+'</b><span>'+esc(String(x.texto).trim())+'</span></div>';}).join('')+'</div>';
 }
-function muralCarBlocosHTML(a,c){
-  var b=[],add=function(k,html,s1){if(html)b.push('<div class="mv-car-bl" data-k="'+k+'"'+(s1?' data-s1="1"':'')+'>'+html+'</div>');};
-  var tipo=muralTipoEstudo(a,c),link=(a.link&&safeHttpUrl(a.link))?a.link:'';
-  var bl=function(rot,inner,cls){return inner?'<section class="mv3-bl'+(cls?' '+cls:'')+'"><h4>'+rot+'</h4>'+inner+'</section>':'';};
-  var top=function(l){
-    l=(l||[]).filter(function(x){return x&&(typeof x==='string'?x.trim():String(x.texto||'').trim());});
-    if(!l.length)return '';
-    return '<ul class="mv3-top">'+l.map(function(x){
-      return typeof x==='string'?'<li>'+esc(x)+'</li>':'<li><b>'+esc(x.rotulo||'')+(x.rotulo?': ':'')+'</b>'+esc(x.texto)+'</li>';
-    }).join('')+'</ul>';
-  };
-  // SLIDE 1: resumo. A conclusão vai por último no slide 1, logo abaixo do conteúdo (a paginação a põe lá).
-  var vis=muralVisualCardHTML(a,c,true),conc=muralSemP(String(c.conclusao_frase||c.conclusao||'').trim());
-  add('caixas',muralCarCaixasHTML(a,c,vis),1);
-  add('vis',vis,1);
-  add('conc',conc?'<div class="mv3-conc"><span class="mv3-conc-tx"><b>Conclusão:</b> '+esc(conc)+'</span></div>':'',1);
-  // SLIDE 2: contexto, desenho detalhado e, no fim, o print do título do artigo.
-  add('ctx',bl('Contexto',top(c.contexto)));
-  var des='',inc='';
-  if(tipo==='metanalise'||tipo==='sistematica'){des=muralChipsHTML(c.pergunta,'mv-chips-q');inc=bl('Estudos incluídos',top(c.estudos_incluidos));}
-  if(!des&&c.desenho&&c.desenho.length)des=top(c.desenho);
-  if(!des){
-    var ets=[];
-    if(c.objetivo)ets.push({rotulo:c.objetivo_rotulo||'Objetivo',texto:c.objetivo});
-    if(c.desfecho)ets.push({rotulo:c.desfecho_rotulo||'Desfecho primário',texto:c.desfecho});
-    if(c.pe)ets.push({rotulo:'Desenho',texto:c.pe});
-    des=top(ets);
+// DOIS SLIDES POR CARD (professor, 14/12/2026): "deixar só 2 slides por card. Abaixo do título [...] colocar de forma
+// resumida o desenho do estudo [...] o tipo de estudo, a população, o tipo de intervenção e o desfecho principal. E aí,
+// no segundo slide, os principais resultados, sobretudo se for um artigo aberto, a principal figura [...] e o card da
+// conclusão seria no segundo slide. E no segundo slide estaria o botão de abrir artigo e favoritar."
+// Slide 1 = ficha do desenho (data-pg="1"); slide 2 = números-chave, resultados que não repetem os números, figura
+// original (acesso aberto), conclusão e os botões. Contexto, referência e "Compartilhar" saíram do card: quem quiser
+// se aprofundar abre o artigo.
+var MURAL_DES_ROT={'tipo':'Tipo de estudo','duracao':'Seguimento','duração':'Seguimento'};
+function muralCarDesenhoHTML(a,c){
+  var tipo=muralTipoEstudo(a,c),obs=tipo==='observacional';
+  var l=(c.desenho||[]).filter(function(x){return x&&String(x.texto||'').trim();}).map(function(x){return {r:String(x.rotulo||'').trim(),t:String(x.texto).trim()};});
+  if(!l.length){
+    (c.caixas||c.chips||[]).forEach(function(x){if(x&&String(x.texto||'').trim())l.push({r:String(x.rotulo||'').trim(),t:String(x.texto).trim()});});
+    if(c.objetivo)l.push({r:c.objetivo_rotulo||'Objetivo',t:String(c.objetivo)});
+    if(c.desfecho)l.push({r:c.desfecho_rotulo||'Desfecho principal',t:String(c.desfecho)});
   }
-  add('des',bl('Desenho do estudo',des?des+muralFonteNumHTML(c):''));
-  add('inc',inc);
-  var orig=String(a.titulo||'').trim(),ref=muralRefCurta(a,c),doi=muralDoiDe(a),autor=String(c.autor||'').trim();
-  add('ref','<div class="mv3-cab"><small>'+esc(muralFonteDe(a))+(muralAnoDe(a)?' · '+esc(muralAnoDe(a)):'')+'</small>'
-    +(orig?'<p>'+esc(orig)+'</p>':'')+((autor||ref)?'<em>'+esc((autor&&ref.indexOf(autor)!==0)?(autor+'. '+ref):(ref||autor))+'</em>':'')
-    +((doi&&link)?'<a class="mv3-doi-l" href="'+esc(link)+'" target="_blank" rel="noopener">doi '+esc(doi)+' ↗</a>':'')+'</div>');
-  // SLIDE 3: os pontos principais JUNTOS (sem "continuação"): no slide 1 eles saem todos quando são o bloco dele.
-  var lev=(c.levar||c.pratica||[]).filter(function(x){return x&&String(x.texto||'').trim()&&String(x.rotulo||x.titulo||'').trim();});
-  if(lev.length&&vis.indexOf('class="mv-lev"')<0)add('pts','<div class="mv-lev"><small class="mv-rot">'+esc(muralLevarRot(a,c)||'Pontos principais')+'</small><ol>'
-    +lev.map(function(x){return '<li><span>'+esc(x.rotulo||x.titulo)+':</span> '+esc(x.texto)+'</li>';}).join('')+'</ol></div>');
-  if(vis.indexOf('class="mv-esc"')>=0)add('esc2',bl('Mais degraus da escada',muralEscadaHTML(c.escada,0,3)));
-  if(c.tabela&&vis.indexOf('mv-tb')>=0)add('tab2',bl('Demais linhas da tabela',muralTabelaCardHTML(c.tabela,0,4)));
-  // Figura principal: SÓ a original do artigo (acesso aberto), nunca redesenhada.
-  if(a.img&&safeHttpUrl(a.img))add('fig',bl('Figura principal','<figure class="mv3-img"><img src="'+esc(a.img)+'" alt="Figura principal do artigo" loading="lazy" referrerpolicy="no-referrer" onerror="var b=this.closest(\'.mv-car-bl\');if(b)b.remove()"></figure>'));
-  // Resultados detalhados, limitações e "Na prática" ficam na página do artigo ("Abrir artigo"): a lista de blocos
-  // do card é a das prévias de 13/12/2026, para caber em até 4 slides de altura fixa.
-  // Botões: "Abrir artigo" é o próprio card (o clique sobe até ele), "Favoritar" usa os favoritos de sempre.
+  if(!l.length&&c.pe)l.push({r:'Desenho',t:String(c.pe)});
+  if(!l.length)return '';
+  return '<div class="mvd-ficha"><small class="mv-rot">Desenho do estudo</small><dl>'+l.slice(0,6).map(function(x,k){
+    var r=MURAL_DES_ROT[x.r.toLowerCase()]||x.r;
+    if(obs&&/^interven/i.test(r))r=r.replace(/^interven[cç][aã]o/i,'Exposição');
+    return '<div class="mvd-lin'+(k===0?' mvd-lin-1':'')+'"><dt>'+esc(r||'Desenho')+'</dt><dd>'+esc(x.t)+'</dd></div>';
+  }).join('')+'</dl></div>';
+}
+// Resultados do slide 2: os números-chave (fora de revisão e diretriz) e até 2 frases que não repetem esses números;
+// sem números, até 3 pontos principais (revisão, diretriz) ou 3 frases de resultado.
+function muralCarResultHTML(a,c0){
+  var c=muralSemPObj(c0),tp=muralTipoEstudo(a,c),semNum=(tp==='revisao'||tp==='sistematica'||tp==='diretriz');
+  var gr=semNum?'':muralGruposHTML((c.grupos||[]).slice(0,3)),h='';
+  var ns=function(v){return (String(v==null?'':v).match(/\d[\d.,]*\d|\d/g)||[]).filter(function(n){return n.length>2;});};
+  var vistos={};(c.grupos||[]).forEach(function(x){ns(x.valor).concat(ns(x.nota)).forEach(function(n){vistos[n]=1;});});
+  var res=(c.resultados||[]).filter(function(t){return String(t||'').trim();});
+  if(gr){
+    var fr=res.filter(function(t){return !ns(t).some(function(n){return vistos[n];});}).slice(0,2);
+    h=gr+(fr.length?'<ul class="mv3-li mvd-li">'+fr.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>':'');
+  }else{
+    var lev=(c.levar||[]).filter(function(x){return x&&String(x.texto||'').trim()&&String(x.rotulo||x.titulo||'').trim();}).slice(0,3);
+    if(lev.length)h='<ol class="mvd-pts">'+lev.map(function(x){return '<li><b>'+esc(x.rotulo||x.titulo)+':</b> '+esc(x.texto)+'</li>';}).join('')+'</ol>';
+    else if(res.length)h='<ul class="mv3-li mvd-li">'+res.slice(0,3).map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>';
+    else if(gr)h=gr;
+  }
+  return h?'<div class="mvd-res"><small class="mv-rot">Principais resultados</small>'+h+'</div>':'';
+}
+function muralCarBlocosHTML(a,c){
+  var b=[],add=function(k,html,pg){if(html)b.push('<div class="mv-car-bl" data-k="'+k+'" data-pg="'+pg+'"'+(pg===1?' data-s1="1"':'')+'>'+html+'</div>');};
+  // SLIDE 1: o desenho do estudo, resumido.
+  add('ficha',muralCarDesenhoHTML(a,c),1);
+  // SLIDE 2: resultados, figura original (só a do artigo, acesso aberto, nunca redesenhada), conclusão e botões.
+  add('res',muralCarResultHTML(a,c),2);
+  if(a.img&&safeHttpUrl(a.img))add('fig','<figure class="mv3-img mvd-fig"><img src="'+esc(a.img)+'" alt="Figura principal do artigo" loading="lazy" referrerpolicy="no-referrer" onerror="var b=this.closest(\'.mv-car-bl\');if(b)b.remove()"></figure>',2);
+  var conc=muralSemP(String(c.conclusao_frase||c.conclusao||'').trim());
   var fk=(typeof favKey==='function')?favKey('mural',a):'',fon=!!fk&&typeof favIdx==='function'&&favIdx('mural',fk)>=0;
-  add('bts','<div class="mv3-bts mv-car-bts"><span class="mv3-bt mv3-bt-pag" role="button" tabindex="0">Abrir artigo</span>'
+  // Conclusão e botões num bloco só: os dois ficam sempre juntos, no fim do slide 2.
+  add('fim',(conc?'<div class="mv3-conc"><span class="mv3-conc-tx"><b>Conclusão:</b> '+esc(conc)+'</span></div>':'')
+    +'<div class="mv3-bts mv-car-bts"><span class="mv3-bt mv3-bt-pag" role="button" tabindex="0">Abrir artigo</span>'
     +(fk?'<button type="button" class="mv3-bt mv-car-fav'+(fon?' on':'')+'" data-fav-t="mural" data-fav-k="'+esc(fk)+'" data-fav-tit="'+esc(muralTitulo(a)||'')+'" data-fav-rot="1" aria-pressed="'+(fon?'true':'false')+'">'+(fon?'★ Nos favoritos':'☆ Favoritar')+'</button>':'')
-    +'<button type="button" class="mv3-bt" data-mv-share>Compartilhar</button></div>');
+    +'</div>',2);
   return '<div class="mv-car-fila">'+b.join('')+'</div>';
 }
 // Compartilhar: a folha do aparelho (celular) ou o link copiado (computador). Vai o link do artigo original.
@@ -37966,7 +37991,7 @@ var muralCardsAbertos={};
 // PAGINAÇÃO DOS SLIDES (professor, 13/12/2026). Mede cada bloco na largura real e enche os slides: altura fixa e
 // igual para todos os cards da grade no computador (540 px; cresce para a grade toda só se algum card não couber em
 // 4 slides ou tiver um bloco maior que o slide), altura automática no celular. A página aberta fica em muralCarPg.
-var MURAL_CARROSSEL=true,muralCarPg={},MURAL_CAR_H=540,MURAL_CAR_CEL=520,MURAL_CAR_GAP=10,MURAL_CAR_MAXPG=4;
+var MURAL_CARROSSEL=true,muralCarPg={},MURAL_CAR_H=320,MURAL_CAR_CEL=520,MURAL_CAR_GAP=10,MURAL_CAR_MAXPG=4;
 function muralCarAlt(el){return el.offsetHeight;}            // os testes trocam por alturas simuladas
 function muralCarCap(card,vp,cel){return cel?(card._mvCapCel||MURAL_CAR_CEL):vp.clientHeight;}
 function muralCarVisivel(g){return !!(g.offsetWidth||g.getClientRects().length);}
@@ -37987,6 +38012,11 @@ function muralCarEquilibrar(l,P,C){
 }
 // Slide 1 = resumo (+ os pontos principais, se couberem) e a conclusão no fim; o resto em slides cheios.
 function muralCarEmpacotar(it,C){
+  if(it.some(function(x){return x.pg;})){
+    var fx=[it.filter(function(x){return x.pg==='1';}),it.filter(function(x){return x.pg!=='1';})].filter(function(p){return p.length;}),fl=0;
+    fx.forEach(function(p){var sm=muralCarSoma(p)+2;if(sm>C)fl=Math.max(fl,sm-C);}); // +2: arredondamento das medidas
+    return {pags:fx,falta:fl};
+  }
   var s1=[],resto=[],conc=null,falta=0;
   it.forEach(function(x){if(x.k==='conc')conc=x;else if(x.s1)s1.push(x);else resto.push(x);});
   var cc=conc?[conc]:[],base=muralCarSoma(s1.concat(cc));
@@ -38017,7 +38047,7 @@ function muralCarRecolher(card){
 }
 function muralCarMedir(card,o,cel){
   card.classList.add('mv-car-medindo');
-  var it=o.bs.map(function(b){return {el:b,k:b.getAttribute('data-k'),s1:b.hasAttribute('data-s1'),h:muralCarAlt(b)};});
+  var it=o.bs.map(function(b){return {el:b,k:b.getAttribute('data-k'),s1:b.hasAttribute('data-s1'),pg:b.getAttribute('data-pg'),h:muralCarAlt(b)};});
   var C=muralCarCap(card,o.vp,cel);
   card.classList.remove('mv-car-medindo');
   return {it:it,C:C};
@@ -38054,12 +38084,15 @@ function muralCarMontar(card,o,pags,C){
   // Folga no slide 1 com os números grandes: os números crescem (prévia 1, item 6). Se passar do slide, volta.
   var p0=tr.children[0];
   if(p0&&p0.querySelector('.mv-gr')&&C-muralCarAlt(p0)>70){card.classList.add('mv-car-folga');if(muralCarAlt(p0)>C)card.classList.remove('mv-car-folga');}
+  // Ficha do desenho no slide 1: a sobra vai para o espaço entre as linhas (até 14 px a mais em cada).
+  var fi=p0&&p0.querySelector('.mvd-ficha');
+  if(fi){var ls=fi.querySelectorAll('.mvd-lin'),sob=C-muralCarAlt(p0);if(ls.length&&sob>0){var ad=Math.min(14,Math.floor(sob/(ls.length*2)));[].forEach.call(ls,function(x){x.style.paddingTop=x.style.paddingBottom='calc(.5rem + '+ad+'px)';});}}
   // A sobra pequena vai para os espaços entre os blocos (até 18 px a mais em cada), nunca num buraco só.
   [].forEach.call(tr.children,function(pg){
     var n=pg.children.length;if(n<2)return;
     var usado=0;[].forEach.call(pg.children,function(b){usado+=muralCarAlt(b);});
     usado+=(n-1)*MURAL_CAR_GAP;
-    var extra=Math.min(18,Math.max(0,Math.floor((C-usado)/(n-1))));
+    var extra=Math.min(18,Math.max(0,Math.floor((C-usado-2)/(n-1))));
     if(extra>0)pg.style.gap=(MURAL_CAR_GAP+extra)+'px';
   });
   card.setAttribute('data-mv-pag',String(pags.length));
