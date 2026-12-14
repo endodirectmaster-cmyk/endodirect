@@ -1,6 +1,6 @@
 ---
 tags: [cofre, processo]
-atualizado: 2026-12-12
+atualizado: 2026-12-14
 ---
 
 # Convenções de Trabalho
@@ -44,6 +44,15 @@ Lista viva: o que já foi julgado e NÃO volta a ser trazido. Cada entrada nova 
   e da página do Mural (protótipo de 06/12). Não é bordão.
 - **"liga/ligar" no sentido literal:** o hormônio se liga ao receptor, a proteína ligadora, "liga o acompanhamento"
   no sentido de acionar. Só sai o "liga" de associação ("X liga obesidade a câncer").
+- **"essencial" no sentido de necessidade biológica** (14/12/2026, decisão dele): "a vitamina D e seu receptor são
+  essenciais para a homeostase do cálcio", "vias essenciais para o desenvolvimento dos neurônios de GnRH", "células
+  satélites, essenciais para a regeneração muscular". Fica. Já "órgãos/tecidos essenciais (cérebro)" sai: vira
+  "dependentes de glicose".
+- **"papel central" atribuído pelos autores** (14/12/2026): no card que relata o que o artigo afirma ("os autores
+  apontam papel central do hipercortisolismo…"), fica. Quando é a nossa descrição de mecanismo, sai: verbo direto
+  ("STAT3 medeia essa contenção", "os macrófagos participam desse processo").
+- **"na prática" no sentido de prática clínica, dentro do texto do card** (14/12/2026): também sai, vira "na rotina".
+  O veto de card novo (07/12) passou a valer para os antigos. O RÓTULO "Na prática" do card continua.
 - **Campo interno de código nunca entra no pente** (12/12/2026): `nota_tipo`, `veredito`, `icone`, `tipo_estudo`,
   `resultado_tipo`, `metanalise_base`, `certeza`, `origem` das questões, `tipo` dos fluxogramas. O valor sem
   acento é comparado no código ("extensao"): pôr acento apaga o bloco na tela sem erro nenhum.
