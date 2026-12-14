@@ -116,7 +116,8 @@ ok('o gancho da seção é o de areas', /if\(sec==='areas'\)\{/.test(bind));
 // 'resumos', e o apelido novo devolvia o recorte para Capítulos a cada clique. O re-render da
 // ferramenta tem de entrar pela seção 'areas', senão o apelido desfaz a aba que o professor escolheu.
 ok('🧨 rerenderRef entra por "areas" (o apelido não pode desfazer a aba escolhida)',
-  /function rerenderRef\(\)\{renderAdmSec\('areas'\);\}/.test(html));
+  // 14/12/2026: no item Videoaulas do painel, o mesmo editor redesenha a área aberta ali (não leva para Áreas).
+  /function rerenderRef\(\)\{if\(vidsEditandoNoPainel\(\)\)\{vidsAdmRedesenha\(\);return;\}renderAdmSec\('areas'\);\}/.test(html));
 ok('o título da ferramenta no painel é Áreas, não Diretrizes nem Resumos',
   /<div class="adm-crumb">Conteúdo<\/div><h1>Áreas<\/h1>/.test(html));
 

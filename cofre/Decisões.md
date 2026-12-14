@@ -8,6 +8,24 @@ atualizado: 2026-12-13
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🎬 EDITAR AS VIDEOAULAS PELO ITEM VIDEOAULAS DO PAINEL (2026-12-14, v631).** Professor: *"Sim, pode colocar para
+  editar pelo item videoaulas do painel também."* No painel, as áreas incluem as que ainda não têm vídeo (contam vídeos
+  e capítulos, com rascunho e sem artigo). A área aberta lista os capítulos dela, cada um num bloco que abre e fecha;
+  dentro, o MESMO editor de Áreas (`admRefVideoHTML`): subir vídeo, título, "Nesta aula", 🎁 degustação, ordem e
+  excluir. Abre quem já tem vídeo; o editor só é montado no capítulo aberto (`vidsAdmAbertos`).
+  - Os ouvintes `data-advid-*` saíram de dentro do bloco de Áreas em `bindAdmSec` e servem às duas seções
+    (`if(sec==='areas'||sec==='vids')`), uma vez só. Quem liga em Videoaulas é o `renderVids` (ligar também no
+    `renderAdmSec` duplicaria cada ação).
+  - `rerenderRef` (chamado depois de salvar) redesenha a área ali mesmo quando a seção é Videoaulas, sem perder a
+    rolagem e sem levar para Áreas. O estado que chega do servidor não redesenha a seção no meio de uma digitação ou
+    de um envio (`vidsAdmOcupado`).
+- **💳 PAGAMENTO PELA WISE PASSA A CONTAR COMO ASSINANTE PAGO (2026-12-14).** Professor, com o print de Estudantes (65
+  assinantes), perguntou se a aluna estrangeira de 13/12 já entrava na conta, "pois ela já pagou". Não entrava: o
+  painel (e mais quatro funções do banco: `endodirect_ja_pagou`, renovação, reengajamento e e-mails da degustação)
+  trata `provider='manual'` como cortesia. O acesso de 13/12 passou de `provider='manual'` para `provider='wise'`
+  (backup em `endodirect_tarefa_cc_bkp`, etapa `acesso_provider`; guarda por id, `wise:` e md5; só mudaram `provider`
+  e o `updated_at` do gatilho). Pagantes pela regra do painel: 66. **Regra daqui em diante:** pagamento fora do
+  pagar.me (Wise, Pix direto) grava `provider` com o nome do meio, nunca `manual`, que fica só para cortesia.
 - **🎬 SAI O ATALHO "VIDEOAULAS DOS CAPÍTULOS" DO ALTO DE ÁREAS (2026-12-13, v630).** Professor, com o print de Áreas:
   *"Retirar esse botão e colocar essa ferramenta de videoaulas também no painel do professor."* Saíram
   `vidsAtalhoHTML`, o `[data-vids-ir]` e o CSS `.vids-atalho`. A tela fica no menu (Estudar › Videoaulas; no celular,
