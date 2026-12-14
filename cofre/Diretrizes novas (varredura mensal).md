@@ -1,6 +1,6 @@
 ---
 tags: [cofre, diretrizes, automacao]
-atualizado: 2026-12-02
+atualizado: 2026-12-14
 ---
 
 # Diretrizes novas (varredura mensal)
@@ -13,6 +13,7 @@ Registro da tarefa agendada "Diretrizes novas do PubMed: varredura mensal", pedi
 - **Quando roda:** todo dia 1º, às 22h43 (horário de Brasília), nesta mesma sessão.
 - **Última varredura:** 02/12/2026 (janela de 26/10 a 02/12, por data de entrada no PubMed). A próxima olha de 27/11 em diante.
 - **Inseridas em 02/12/2026:** 2 (ETA 2026 calcitonina, posição 344; consenso PAIO 2026, posição 345). Restam 1 de cota em dezembro.
+- **Inserida em 14/12/2026, a pedido do professor (fora da varredura):** Febrasgo Position Statement nº 22/2026 (Febrasgo + SBEM), hipotireoidismo na gestação, posição 347, a partir do PDF que ele enviou. Conta na cota de dezembro: a cota do mês está esgotada (3 de 3).
 - **Limite:** até 3 diretrizes escritas por mês; as outras ficam na fila.
 
 ## Teste da busca (30/11/2026)

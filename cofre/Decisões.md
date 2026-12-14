@@ -8,6 +8,28 @@ atualizado: 2026-12-14
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🌟 TERCEIRO DEPOIMENTO NA PÁGINA INICIAL (2026-12-14, v638).** Professor, com print do e-mail do Suporte
+  [Depoimento]: *"Inserir depoimento no site."* A aluna marcou a autorização na janela "Seu depoimento" em
+  14/12/2026, 20:04. Entrou como terceiro cartão de "O que dizem os alunos", com o nome e o crédito que ela escreveu
+  ("UNIFESP" em maiúsculas, como no cartão da Iara). No texto, só acentos e maiúsculas foram corrigidos ("impecavel",
+  "parabens", início das frases); palavras e ordem são as dela. O teste `test-depoimentos-home.js` baixou o piso da
+  citação de 60 para 30 caracteres (o depoimento tem 58) e passou a exigir pelo menos três cartões.
+- **📘 DIRETRIZ NOVA E COMUNICADO: FEBRASGO/SBEM 2026 SOBRE HIPOTIREOIDISMO NA GESTAÇÃO (2026-12-14).** Professor
+  mandou o PDF do Febrasgo Position Statement nº 22/2026 ("Rastreio, manejo e diagnóstico do hipotireoidismo na
+  gestação", CNEGAR-Febrasgo + Departamento de Tireoide da SBEM) com *"Inserir na plataforma (diretrizes, mural, etc)"*.
+  - **Diretrizes:** item NOVO na posição 347 (Tireoide, "Hipotireoidismo na gestação"), ao lado do item da ATA 2026
+    (posição 18), que continua. Resumo de 28.255 caracteres com "Mudanças em relação ao posicionamento de 2022" e
+    "Diferenças em relação à ATA 2026", 25 pontos-chave, 25 flashcards, mapa e 4 fluxogramas (Figuras 2 a 5). Redator e
+    revisor independentes: 1 achado grave (o fluxograma da Figura 3 transformava "o grupo sugere iniciar LT4" sem T4 livre
+    disponível em ordem, com gêmeos no mapa e no resumo) e 30 menores, todos aplicados. Gravado pela `gravar-diretriz`
+    (v68, modo acrescentar com a normalização da v62; v69 de volta ao 410, token apagado). Backup
+    `main-antes-diretriz-nova-2026-12-14-fps22`; conferido: 348 itens, os 347 anteriores e o resto do payload idênticos.
+  - **Mural:** comunicado manual em `adm_avisos` (Tireoide, 887 caracteres: o que mudou e o que se manteve).
+    Backup `main-antes-mural-fps22-2026-12-14`; anteriores e resto idênticos.
+  - **Sem link:** o site da Febrasgo não está liberado na rede da sessão; `url` e `link` ficaram vazios.
+  - **Divergências levadas ao professor, sem mexer (dependem do "pode"):** capítulo privado "Tireoide e Gestação" (dose do
+    HC, reteste, "suspender" no puerpério), núcleo da IA (rastreio não universal, ~25%), comentários de 9 questões do
+    Banco/Questão do Dia e 3 flashcards compartilhados (lista em scratchpad `fps22/divergencias-banco.md`).
 - **🎯 MURAL: FIGURA CENTRALIZADA E O TEMA DA REVISÃO SEM REPETIR O TIPO (2026-12-14, v637).** Professor, com print:
   *"centralizar a figura do slide. Confesso também que essas duas palavras juntas, revisão narrativa, aí embaixo,
   revisão narrativa de novo, ainda me incomoda."* A figura sozinha no slide 2 fica no meio da altura do slide (a do

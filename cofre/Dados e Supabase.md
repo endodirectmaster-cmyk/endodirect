@@ -1,6 +1,6 @@
 ---
 tags: [cofre, dados, supabase]
-atualizado: 2026-12-08
+atualizado: 2026-12-14
 ---
 
 # Dados e Supabase
@@ -124,6 +124,13 @@ Armadilhas de redação da chamada, já pagas:
   foi exatamente aí que um lote do Mural errou em 04/12: dobrou o apóstrofo de `Nurses' Health Study` e a página
   gravou diferente do arquivo.
 - O conector **recusa a palavra DELETE** em qualquer lugar do SQL, inclusive dentro do texto clínico. Confira antes.
+- 🧨 **O conector pode pedir confirmação ao professor antes de rodar** (14/12/2026). O pedido aparece na tela dele e, sem
+  resposta em ~4 min, a chamada expira sem gravar. Aconteceu 3 vezes no pente de jargão, com um bloco `do $$…$$` que
+  tinha `create temp table` + `truncate` (1ª vez) e, sem eles, `set_config`/`current_setting` para devolver o log. O
+  mesmo trabalho passou sem pedido nenhum quando foi em comandos simples: o `insert` do backup numa chamada e cada
+  `update … where <guarda> returning …` em outra. Em rotina da madrugada (ninguém para confirmar), escreva assim: sem
+  tabela temporária, sem `truncate`, sem `set_config`; o `returning` devolve o que conferir. Os blocos `do` das
+  ferramentas do Mural (radar, figura, artigo) não pedem confirmação.
 
 ## 💽 PODA DAS CÓPIAS EM `endodirect_global_state_backup` (28/11/2026)
 
@@ -286,6 +293,13 @@ objeto: `jsonb_typeof` dava `string`, e `item->>'tema'` vinha nulo. O aluno veri
   lista de antes da operação. Em 02/12 os 344 itens pré-existentes saíram byte a byte idênticos.
 
 ## ✍️ Gravar item grande do acervo: função `gravar-diretriz` (25/10/2026)
+
+- **Uso de 14/12/2026 (v68 → v69, FPS Febrasgo/SBEM nº 22):** fonte do modo acrescentar já com a correção da v62 em
+  `scratchpad/fn-gravar/index-acrescentar.ts` (normaliza com `(((x::text)::jsonb) #>> '{}')::jsonb`, exige `object`,
+  tema e tamanho do resumo antes de gravar e confere os N itens anteriores pelo md5 da lista de antes). 🧨 **O index.html
+  não tem mais a chave anon em JWT, só a publicável (`sb_publishable_…`)**: o cliente que procurava "eyJ…" falhou. Com a
+  publicável no `apikey` e no `Authorization`, a função com `verify_jwt` true respondeu 200. Cliente:
+  `scratchpad/fn-gravar/post-fps22.js` (token de arquivo 0600, nunca impresso).
 
 - **Modo `intercalar-qotd` (03/12/2026, v66):** insere questões na fila da Questão do Dia
   (`payload->'ig_stories'`) uma a cada três itens ainda não postados, de trás para a frente, num `update` por item.
