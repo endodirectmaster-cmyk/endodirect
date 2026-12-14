@@ -87,7 +87,7 @@ const bloco = html.slice(iB, fB + 1);
 const auxiliares = ['esc', 'safeHttpUrl', 'ytId', 'vimeoId', 'dirVideosDe', 'dirVideoDur', 'dirVideoPlayerHTML', 'dirVideoCabHTML',
   'dirVideoLiberado', 'dirTipoOf', 'dirIsRascunho', 'dirTemaOf', 'estSubDe', 'capsNormaliza', 'aulaCaps', 'capsFmt', 'aulaCapsHTML',
   'dirVideoCapsHTML', 'podSelHTML', 'acervoEhNovo', 'tituloSentenca', 'rotuloSubesp', 'dirSubIcon', 'podeVerCapitulos', 'hasScope',
-  'isDegustacao', 'isAdminUser', 'currentPlanKey', 'refAbaSet', 'refComAba', 'dirTemaList', 'dirIsVisible', 'dirSoNosResumos'].map(corpo).join('\n');
+  'isDegustacao', 'isAdminUser', 'currentPlanKey', 'rerenderRef', 'refAbaSet', 'refComAba', 'dirTemaList', 'dirIsVisible', 'dirSoNosResumos'].map(corpo).join('\n');
 const vars = ['SUBESP_ROTULO', 'DIR_SUBS', 'TIT_PROPRIOS', 'ACERVO_NOVO_DIAS'].map(variavel).join('\n');
 
 const vc = new VirtualConsole();
@@ -117,6 +117,10 @@ function notify(m){avisos.push(m);}
 function showAssineScreen(){upsell++;}
 function goPanel(id){abriu.push(id);}
 function renderAdmSec(sec){abriu.push('adm:'+sec);}
+var admCurrentSec='vids',ligou=0;
+function bindAdmSec(sec){ligou++;}
+// O editor de vídeos de Áreas (admRefVideoHTML) fica fora do bloco: aqui, o mínimo que mostra o capítulo e os vídeos.
+function admRefVideoHTML(d,i){return '<div class="dir-card" data-ed="'+i+'">'+dirVideosDe(d).map(function(v,j){return '<button data-advid-save="'+i+'-'+j+'">'+esc(v.titulo)+'</button>';}).join('')+'<button data-advid-add="'+i+'">Adicionar</button></div>';}
 function areasBody(){return document.getElementById('resu-body');}
 function renderDiretrizesInto(el){el.setAttribute('data-aberto',refAba+'|'+refSubSel+'|'+refTemaSel+'|'+refFormat);}
 ` + bloco);
@@ -339,21 +343,42 @@ const secsAdm = [...sbAdm.matchAll(/data-asec="([a-z]+)"/g)].map((x) => x[1]);
 ok(secsAdm.indexOf('vids') === secsAdm.indexOf('areas') + 1, '🧨 painel do professor: Videoaulas logo abaixo de Áreas: ' + secsAdm.join(','));
 ok(/data-asec="vids"><svg class="sb-ic"[^>]*>[\s\S]*?<\/svg><span class="sb-tx">Videoaulas<\/span>/.test(sbAdm), 'item com ícone de traço');
 const ras = corpo('renderAdmSec');
-ok(/if\(sec==='vids'\)\{m\.innerHTML='<div class="adm-pc" id="adm-vids-body"><\/div>';renderVids\(\);/.test(ras), 'renderAdmSec desenha a seção no #adm-vids-body');
-ok(/if\(sec==='vids'&&admCurrentSec==='vids'&&vidsAberto&&document\.getElementById\('adm-vids-body'\)\)return;/.test(ras), '🧨 vídeo aberto no painel não é redesenhado quando chega estado do servidor');
+ok(/if\(sec==='vids'\)\{m\.innerHTML='<div class="adm-pc" id="adm-vids-body"><\/div>';renderVids\(\);return;\}/.test(ras), '🧨 renderAdmSec desenha a seção no #adm-vids-body, e quem liga o editor é o renderVids (ligar duas vezes duplicaria cada ação)');
+ok(/if\(sec==='vids'&&admCurrentSec==='vids'&&document\.getElementById\('adm-vids-body'\)&&\(vidsAberto\|\|vidsAdmOcupado\(\)\)\)return;/.test(ras), '🧨 vídeo aberto, digitação ou envio no editor: o estado que chega do servidor não redesenha');
+const bas = corpo('bindAdmSec');
+ok(/^function bindAdmSec\(sec\)\{\n  var main=document\.getElementById\('adm-main'\);\n[^\n]*\n  if\(sec==='areas'\|\|sec==='vids'\)\{/.test(bas) && /montarVideosHls\(main\);\n    if\(sec==='vids'\)return;/.test(bas), 'os ouvintes do editor de vídeos servem a Áreas e a Videoaulas');
+ok((bas.match(/admRefVideoAcao\('caps',b\.dataset\.advidCaps\)/g) || []).length === 1, 'e só uma vez (sem ligar duplicado em Áreas)');
+ok(/function rerenderRef\(\)\{if\(vidsEditandoNoPainel\(\)\)\{vidsAdmRedesenha\(\);return;\}renderAdmSec\('areas'\);\}/.test(html), 'salvar no editor dentro de Videoaulas redesenha ali mesmo (não leva para Áreas)');
 ok(/vids:'Videoaulas'/.test(ras) && /'provas','vids'/.test(corpo('admRestoreSec')), 'título da seção e volta à seção depois de recarregar');
 ok(/if\(b\.dataset\.asec==='vids'\)\{vidsAberto='';vidsAbrirEm=0;vidsBusca='';vidsArea='';\}renderAdmSec\(b\.dataset\.asec\)/.test(html), 'o item do menu do professor sempre abre nas áreas');
 conta('admin');
 w.document.body.insertAdjacentHTML('beforeend', '<div id="adm-main"><div class="adm-pc" id="adm-vids-body"></div></div>');
 const admB = () => w.document.getElementById('adm-vids-body');
+// Um capítulo de Tireoide sem vídeo: no painel ele aparece (para subir o primeiro).
+E("diretrizes.push({sub:'Tireoide',tema:'Hipotireoidismo',titulo:'Hipotireoidismo',privado:true,tipo:'capitulo'});");
 E('renderVids()');
 ok(E('vidsHost().id') === 'adm-vids-body' && !body().innerHTML && admB().querySelectorAll('[data-vids-area]').length === 3, 'professor: a tela vai para o painel dele, abrindo pelas áreas');
-ok(/6 videoaulas dos resumos dos capítulos, de 3 áreas\./.test(admB().innerHTML) && !/data-vids-upsell/.test(admB().innerHTML), 'professor: vê todas, sem convite de plano');
-admB().querySelector('[data-vids-area="Obesidade"]').click();
-admB().querySelector('[data-vids-abre$="/glp1/playlist.m3u8"]').click();
-ok(admB().querySelector('.dir-video video') && !admB().querySelector('[data-vids-cap]'), 'professor: o vídeo abre, sem o botão do capítulo do aluno');
-admB().querySelector('[data-vids-volta]').click();
+ok(/6 videoaulas dos resumos dos capítulos, de 3 áreas\./.test(admB().innerHTML) && /incluir ou editar/.test(admB().innerHTML) && !/data-vids-upsell/.test(admB().innerHTML), 'professor: vê todas, sem convite de plano, e sabe que edita por ali');
+ok(/2 videoaulas · 2 capítulos/.test(admB().querySelector('[data-vids-area="Adrenal"]').textContent), 'professor: a área conta vídeos e capítulos (com o rascunho, sem artigo): ' + admB().querySelector('[data-vids-area="Adrenal"]').textContent);
+ok(E('ligou') >= 1, 'professor: o editor é ligado (bindAdmSec)');
+admB().querySelector('[data-vids-area="Tireoide"]').click();
+const capsAdm = () => [...admB().querySelectorAll('[data-vids-adm-cap]')];
+ok(capsAdm().length === 2 && capsAdm()[0].open && !capsAdm()[1].open && capsAdm()[0].querySelector('[data-ed]') && !capsAdm()[1].querySelector('[data-ed]'), 'professor: a área lista os capítulos; o que tem vídeo abre com o editor, o vazio fica fechado');
+ok(/sem videoaula/.test(capsAdm()[1].textContent) && /2 videoaulas/.test(capsAdm()[0].textContent), 'cada capítulo diz quantas videoaulas tem');
+E("vidsAdmAbertos[" + capsAdm()[1].getAttribute('data-vids-adm-cap') + "]=true;vidsAdmRedesenha();");
+ok(capsAdm()[1].open && capsAdm()[1].querySelector('[data-advid-add]'), 'o capítulo vazio aberto mostra o envio da primeira videoaula');
+E('rerenderRef()');
+ok(capsAdm().length === 2 && capsAdm()[1].open && E('abriu.join()').indexOf('adm:areas') < 0, '🧨 salvar no editor redesenha a área ali mesmo, sem fechar o capítulo aberto e sem levar para Áreas');
 admB().querySelector('[data-vids-areas]').click();
+admB().querySelector('[data-vids-area="Adrenal"]').click();
+ok(/Rascunho/.test(admB().innerHTML), 'capítulo em rascunho aparece marcado');
+admB().querySelector('[data-vids-areas]').click();
+const buA = admB().querySelector('#vids-busca');
+buA.value = 'agonistas'; buA.dispatchEvent(new w.Event('input'));
+admB().querySelector('[data-vids-abre$="/glp1/playlist.m3u8"]').click();
+ok(admB().querySelector('.dir-video video') && !admB().querySelector('[data-vids-cap]'), 'professor: pela busca, o vídeo abre, sem o botão do capítulo do aluno');
+admB().querySelector('[data-vids-volta]').click();
+E("vidsBusca='';vidsArea='';renderVids();");
 admB().querySelector('[data-vids-cursos]').click();
 ok(E('abriu.join()') === 'adm:cursos', 'professor: "Cursos" abre a seção Cursos do painel dele');
 w.document.getElementById('adm-main').remove();

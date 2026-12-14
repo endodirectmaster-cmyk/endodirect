@@ -218,6 +218,9 @@ Professor: *"as videoaulas dos resumos tá muito escondido"*. Prévia aprovada (
 - **No painel do professor:** `data-asec="vids"` (Conteúdo, abaixo de Áreas); `renderAdmSec('vids')` cria
   `#adm-vids-body` e chama `renderVids()`, que escolhe o corpo por `vidsHost()`. O item do menu zera o estado (abre
   nas áreas); com vídeo aberto, `renderAdmSec` não redesenha (estado do servidor chegando).
+- **Editar pelo painel (14/12/2026, v631):** na seção Videoaulas do professor, a área aberta lista os capítulos
+  (`vidsAdmCaps`), cada um num `<details data-vids-adm-cap>` com o editor de Áreas (`admRefVideoHTML`). Salvar chama
+  `rerenderRef`, que ali redesenha a área (`vidsAdmRedesenha`).
 - **Teste:** `scripts/test-videoaulas-atalho.js` (no `ci-validate.js`); `test-menu-lateral.js` espera 29 itens; `test-menu-professor.js`, 23 seções.
 
 ## Pontos de atenção

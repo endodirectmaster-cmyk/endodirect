@@ -3687,6 +3687,18 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 .vids-area .vids-nome{font-size:.95rem}
 .vids-voltar-areas{margin-top:1rem}
 #adm-vids-body>.ph{padding-left:0;padding-right:0}
+/* Painel do professor: a área aberta lista os capítulos com o editor de vídeos de Áreas (14/12/2026). */
+.vids-adm-dica{font-size:.74rem;color:var(--t2);line-height:1.55;margin:.15rem 0 .7rem;max-width:78ch}
+.vids-adm-cap{border:1px solid var(--bd);border-radius:var(--r);background:var(--surface);margin-top:.55rem;overflow:hidden}
+.vids-adm-cap>summary{display:flex;align-items:center;gap:.6rem;padding:.8rem 1rem;cursor:pointer;list-style:none;font-size:.9rem;font-weight:700;color:var(--tx);-webkit-user-select:none;user-select:none}
+.vids-adm-cap>summary::-webkit-details-marker{display:none}
+.vids-adm-cap>summary::before{content:'›';font-size:1.15rem;line-height:1;color:var(--t3);transition:transform .15s}
+.vids-adm-cap[open]>summary::before{transform:rotate(90deg)}
+.vids-adm-cap>summary:hover{background:var(--s2)}
+.vids-adm-cap>summary:focus-visible{outline:2px solid var(--blue2);outline-offset:-2px}
+.vids-adm-cap-n{margin-left:auto;font-size:.72rem;font-weight:600;color:var(--t3);white-space:nowrap}
+.vids-adm-rasc{font-size:.6rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--t2);background:var(--s2);border:1px solid var(--bd);border-radius:999px;padding:.1rem .45rem}
+.vids-adm-cap>.dir-card{margin:0;border:0;border-top:1px solid var(--bd);border-radius:0;box-shadow:none}
 @media (max-width:1100px){.vids-ver{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:700px){
   .vids-grade,.vids-areas{grid-template-columns:minmax(0,1fr)}
@@ -26593,7 +26605,63 @@ function vidsListaHTML(col){
 // Sem busca e sem área escolhida, a tela mostra só as áreas (pedido do professor, 13/12/2026: "deixa aberto só,
 // primeiramente, as áreas, que contém as aulas, e aí quando você clica na área, é que abre as aulas disponíveis").
 // Com busca, a lista dos achados (de todas as áreas, ou só da área aberta).
-function vidsCorpoHTML(col){return (!vidsArea&&!vidsBusca.trim())?vidsAreasHTML(col):vidsListaHTML(col);}
+// No painel do professor (14/12/2026: "pode colocar para editar pelo item videoaulas do painel também"), as áreas
+// incluem as que ainda não têm vídeo, e a área aberta mostra os capítulos dela com o editor de Áreas.
+function vidsCorpoHTML(col){
+  var adm=vidsNoPainel(),busca=vidsBusca.trim();
+  if(!vidsArea&&!busca)return adm?vidsAdmAreasHTML():vidsAreasHTML(col);
+  if(adm&&!busca)return vidsAdmAreaHTML(vidsArea);
+  return vidsListaHTML(col);
+}
+// Capítulos do professor (com rascunho, sem artigo e sem diretriz pública), na ordem de Áreas.
+function vidsAdmCaps(sub){
+  var out=[];
+  diretrizes.forEach(function(d,i){if(d&&d.privado===true&&dirTipoOf(d)==='capitulo'&&(!sub||estSubDe(d)===sub))out.push({d:d,i:i});});
+  return out;
+}
+function vidsAdmAreasHTML(){
+  var por={},subs=[];
+  vidsAdmCaps('').forEach(function(c){var s=estSubDe(c.d);if(!por[s]){por[s]={caps:0,vids:0};subs.push(s);}por[s].caps++;por[s].vids+=dirVideosDe(c.d).length;});
+  if(!subs.length)return '<div class="vids-vazio">Nenhum capítulo ainda. Crie os capítulos em Áreas.</div>';
+  return '<div class="vids-areas">'+vidsOrdemSubs(subs).map(function(sub){
+    var x=por[sub];
+    return '<button type="button" class="vids-area" data-vids-area="'+esc(sub)+'">'
+      +'<span class="vids-area-ico" aria-hidden="true">'+dirSubIcon(sub)+'</span>'
+      +'<span class="vids-txt"><span class="vids-nome">'+esc(rotuloSubesp(sub))+'</span>'
+      +'<span class="vids-meta">'+(x.vids?x.vids+(x.vids===1?' videoaula':' videoaulas'):'nenhuma videoaula')+' · '+x.caps+(x.caps===1?' capítulo':' capítulos')+'</span></span>'
+      +'<span class="vids-seta" aria-hidden="true">›</span></button>';
+  }).join('')+'</div>';
+}
+// Capítulo aberto no editor (pela posição em `diretrizes`): o redesenho depois de salvar não fecha o que estava aberto.
+// Sem escolha do professor, abre quem já tem vídeo.
+var vidsAdmAbertos={};
+function vidsAdmAreaHTML(sub){
+  var cs=vidsAdmCaps(sub);
+  var nv=cs.reduce(function(a,c){return a+dirVideosDe(c.d).length;},0);
+  var cab='<h2 class="vids-grp-cab"><span class="vids-grp-ico">'+dirSubIcon(sub)+'</span><span>'+esc(rotuloSubesp(sub))+'</span><i>'+nv+'</i></h2>';
+  if(!cs.length)return cab+'<div class="vids-vazio">Nenhum capítulo nesta área ainda. Crie o capítulo em Áreas.</div>';
+  return cab+'<div class="vids-adm-dica">Abra um capítulo para subir videoaula, mudar o título, os tópicos “Nesta aula”, a degustação (🎁) ou a ordem. É o mesmo editor de Áreas: o que muda aqui muda lá.</div>'
+    +cs.map(function(c){
+      var n=dirVideosDe(c.d).length,ab=(c.i in vidsAdmAbertos)?vidsAdmAbertos[c.i]:n>0;
+      return '<details class="vids-adm-cap" data-vids-adm-cap="'+c.i+'"'+(ab?' open':'')+'>'
+        +'<summary><span>'+esc(tituloSentenca(dirTemaOf(c.d)))+'</span>'+(dirIsRascunho(c.d)?'<span class="vids-adm-rasc">Rascunho</span>':'')
+        +'<span class="vids-adm-cap-n">'+(n?n+(n===1?' videoaula':' videoaulas'):'sem videoaula')+'</span></summary>'
+        +(ab?admRefVideoHTML(c.d,c.i):'')+'</details>';
+    }).join('');
+}
+// Depois de salvar no editor (rerenderRef), redesenha a área sem perder a rolagem.
+function vidsAdmOcupado(){
+  var b=document.getElementById('adm-vids-body');if(!b)return false;
+  var a=document.activeElement;
+  if(a&&b.contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;
+  return !!b.querySelector('[data-advid-add][disabled]'); // vídeo subindo
+}
+function vidsEditandoNoPainel(){return admCurrentSec==='vids'&&vidsNoPainel();}
+function vidsAdmRedesenha(){
+  var am=document.getElementById('adm-main'),y=am?am.scrollTop:0,wy=window.scrollY||0;
+  renderVids();
+  try{if(am)am.scrollTop=y;window.scrollTo(0,wy);}catch(e){}
+}
 function vidsAreasHTML(col){
   var por={},subs=[],m=vidsPosTodas();
   col.itens.forEach(function(x){if(!por[x.sub]){por[x.sub]=[];subs.push(x.sub);}por[x.sub].push(x);});
@@ -26640,18 +26708,20 @@ function vidsViewHTML(){
   col.itens.forEach(function(x){subs[x.sub]=(subs[x.sub]||0)+1;});
   var lista=vidsOrdemSubs(Object.keys(subs)),n=col.itens.length,lib=col.acesso==='liberada';
   var _de=', de '+lista.length+(lista.length===1?' área.':' áreas.');
+  var adm=vidsNoPainel();
   var cab='<div class="ph"><h1>Videoaulas</h1><p>'+(!n?'As videoaulas dos resumos dos capítulos.'
     :lib?(n+(n===1?' videoaula liberada para você':' videoaulas liberadas para você')+_de)
-    :(n+(n===1?' videoaula dos resumos dos capítulos':' videoaulas dos resumos dos capítulos')+_de))+'</p></div>';
+    :(n+(n===1?' videoaula dos resumos dos capítulos':' videoaulas dos resumos dos capítulos')+_de))
+    +(adm?' Toque numa área para incluir ou editar as videoaulas dos capítulos dela.':'')+'</p></div>';
   if(col.acesso==='nenhuma')return cab+'<div class="dir-deg-note" style="margin-top:1rem">🔒 As videoaulas dos capítulos fazem parte dos pacotes. <button class="btn btn-primary btn-sm" data-vids-upsell style="margin-top:.6rem">Ver planos</button></div>';
-  if(!n&&!Object.keys(col.tranc).length){
+  if(!n&&!Object.keys(col.tranc).length&&!adm){
     if(!remoteStateLoaded)return cab+'<div style="margin-top:1rem">'+ldHTML('Carregando as videoaulas…')+'</div>';
     return cab+'<div class="vids-vazio">Ainda não há videoaula publicada nos capítulos.</div>';
   }
   var ab=vidsAberto?col.itens.filter(function(x){return x.v.src===vidsAberto;})[0]:null;
   if(ab)return vidsPlayerHTML(ab,col);
   vidsAberto='';vidsAbrirEm=0;
-  if(vidsArea&&!subs[vidsArea])vidsArea='';
+  if(vidsArea&&!subs[vidsArea]&&!adm)vidsArea='';
   var aviso='';
   if(lib){
     var std=currentPlanKey()==='standard';
@@ -26728,6 +26798,13 @@ function renderVids(tocar){
   var vAnt=el.querySelector('.dir-video video');
   if(vAnt&&!vAnt.paused&&currentUser&&currentUser.role==='aluno')try{vidsPosDoVideo(vAnt,true,false);}catch(e){}
   el.innerHTML=vidsViewHTML();bindVids(el);montarVideosHls(el);
+  if(vidsNoPainel()){
+    try{bindAdmSec('vids');}catch(e){}
+    el.querySelectorAll('[data-vids-adm-cap]').forEach(function(det){det.addEventListener('toggle',function(){
+      var i=+det.getAttribute('data-vids-adm-cap');vidsAdmAbertos[i]=det.open;
+      if(det.open&&!det.querySelector('.dir-card'))vidsAdmRedesenha(); // o editor só é montado no capítulo aberto
+    });});
+  }
   if(!vidsAberto)return;
   // Abre no minuto certo (onde parou, ou o tópico achado na busca) e já toca: um toque do aluno basta.
   var v=el.querySelector('.dir-video video'),r=el.querySelector('[data-vids-retoma]'),t=r?+r.getAttribute('data-vids-retoma'):0;
@@ -30340,7 +30417,8 @@ function renderAdmSec(sec){
   // que a ferramenta abre.
   if(sec==='ref'||sec==='resumos'){try{admAbaSet(sec==='resumos'?'capitulo':'diretriz');}catch(e){}sec='areas';}
   // Videoaulas com um vídeo aberto: o estado que chega do servidor não redesenha a tela (o vídeo não volta ao início).
-  if(sec==='vids'&&admCurrentSec==='vids'&&vidsAberto&&document.getElementById('adm-vids-body'))return;
+  // Também não redesenha no meio de uma digitação ou de um envio no editor.
+  if(sec==='vids'&&admCurrentSec==='vids'&&document.getElementById('adm-vids-body')&&(vidsAberto||vidsAdmOcupado()))return;
   try{if(grifoAuto&&admCurrentSec!==sec)grifoAutoLiga(false);}catch(e){} // o grifo contínuo não acompanha para outra seção
   admCurrentSec=sec;
   try{lsSet('adm_sec',sec);}catch(e){}
@@ -30357,7 +30435,7 @@ function renderAdmSec(sec){
   try{restoreRxPanel();}catch(e){}
   try{restoreMMLive();}catch(e){}
   if(sec==='avisos'){admCongrAbriu();m.innerHTML=admAvisosAlunosHTML();bindAdmAvisosAlunos();bindAdmCongr();bindAdmSec(sec);if(!admCongr.carregando&&(Date.now()-admCongr.at)>60000)carregaCongressosAdmin();return;}
-  if(sec==='vids'){m.innerHTML='<div class="adm-pc" id="adm-vids-body"></div>';renderVids();bindAdmSec(sec);return;}
+  if(sec==='vids'){m.innerHTML='<div class="adm-pc" id="adm-vids-body"></div>';renderVids();return;} // renderVids liga o editor (bindAdmSec)
   if(sec==='parcerias'){m.innerHTML=admParceriasHTML();bindAdmParcerias();if(!admParc.dados&&!admParc.carregando)carregaParcerias();bindAdmSec(sec);return;}
   if(sec==='cme'){
     m.innerHTML=admCabHTML('Gestão','Enquete da Educação Médica Continuada','<span class="adm-chip">Aparece no Dashboard dos assinantes Gold</span><button type="button" class="btn btn-outline btn-sm adm-btn-ic" id="adm-cme-atualizar">'+admIco('refresh')+'Atualizar</button>')
@@ -31224,7 +31302,7 @@ function refLabels(){
 // recorte em artigo, o re-render entrava como 'resumos' e o apelido devolvia a Capítulos. O professor
 // viu exatamente isso: "não estou conseguindo clicar no botão dos artigos". A seção é 'areas', e a
 // aba é quem manda no recorte.
-function rerenderRef(){renderAdmSec('areas');}
+function rerenderRef(){if(vidsEditandoNoPainel()){vidsAdmRedesenha();return;}renderAdmSec('areas');}
 // Bolhas do chat do assistente de IA no editor de diretrizes.
 function refChatMsgsHTML(){
   if(!admRefChat.length)return '<div style="font-size:.74rem;color:var(--t3);line-height:1.5">Converse com a IA para desenvolver os textos. Ex.: “resuma os fármacos em 4 bullets”, “gere 3 flashcards sobre contraindicações”, “reescreva o resumo mais didático”. Copie a resposta para o campo desejado.</div>';
@@ -33657,6 +33735,17 @@ function admCursosHTML(){
 
 function bindAdmSec(sec){
   var main=document.getElementById('adm-main');
+  // Videoaulas do capítulo: o mesmo editor em Áreas e no item Videoaulas do painel (14/12/2026).
+  if(sec==='areas'||sec==='vids'){
+    main.querySelectorAll('[data-advid-add]').forEach(function(b){b.addEventListener('click',function(){admAddRefVideo(parseInt(b.dataset.advidAdd,10),b);});});
+    main.querySelectorAll('[data-advid-save]').forEach(function(b){b.addEventListener('click',function(){admRefVideoAcao('save',b.dataset.advidSave);});});
+    main.querySelectorAll('[data-advid-del]').forEach(function(b){b.addEventListener('click',function(){admRefVideoAcao('del',b.dataset.advidDel);});});
+    main.querySelectorAll('[data-advid-mv]').forEach(function(b){b.addEventListener('click',function(){admRefVideoAcao('mv',b.dataset.advidMv);});});
+    main.querySelectorAll('[data-advid-deg]').forEach(function(b){b.addEventListener('click',function(){admRefVideoAcao('deg',b.dataset.advidDeg);});});
+    main.querySelectorAll('[data-advid-caps]').forEach(function(b){b.addEventListener('click',function(){admRefVideoAcao('caps',b.dataset.advidCaps);});});
+    montarVideosHls(main);
+    if(sec==='vids')return;
+  }
   if(sec==='mapas'){
     // Edição/criação visual: move o editor do aluno (#mm-live) para dentro do admin.
     if(admMMDraft){
@@ -34508,14 +34597,6 @@ function bindAdmSec(sec){
     main.querySelectorAll('[data-reffc-add]').forEach(function(b){b.addEventListener('click',function(){admAddRefFlash(parseInt(b.dataset.reffcAdd));});});
     main.querySelectorAll('[data-reffc-mode]').forEach(function(b){b.addEventListener('click',function(){admRefFlashMode=b.dataset.reffcMode;rerenderRef();});});
     main.querySelectorAll('[data-refmapa-save]').forEach(function(b){b.addEventListener('click',function(){admSaveRefMapa(parseInt(b.dataset.refmapaSave));});});
-    // Videoaulas do capítulo.
-    main.querySelectorAll('[data-advid-add]').forEach(function(b){b.addEventListener('click',function(){admAddRefVideo(parseInt(b.dataset.advidAdd,10),b);});});
-    main.querySelectorAll('[data-advid-save]').forEach(function(b){b.addEventListener('click',function(){admRefVideoAcao('save',b.dataset.advidSave);});});
-    main.querySelectorAll('[data-advid-del]').forEach(function(b){b.addEventListener('click',function(){admRefVideoAcao('del',b.dataset.advidDel);});});
-    main.querySelectorAll('[data-advid-mv]').forEach(function(b){b.addEventListener('click',function(){admRefVideoAcao('mv',b.dataset.advidMv);});});
-    main.querySelectorAll('[data-advid-deg]').forEach(function(b){b.addEventListener('click',function(){admRefVideoAcao('deg',b.dataset.advidDeg);});});
-    main.querySelectorAll('[data-advid-caps]').forEach(function(b){b.addEventListener('click',function(){admRefVideoAcao('caps',b.dataset.advidCaps);});});
-    montarVideosHls(main);
     main.querySelectorAll('[data-refmapa-addnode]').forEach(function(b){b.addEventListener('click',function(){admRefMapaAddNode(parseInt(b.dataset.refmapaAddnode));});});
     main.querySelectorAll('[data-refmapa-addchild]').forEach(function(b){b.addEventListener('click',function(){var p=b.dataset.refmapaAddchild.split('-');admRefMapaAddChild(parseInt(p[0]),parseInt(p[1]));});});
     main.querySelectorAll('[data-refmapa-addgc]').forEach(function(b){b.addEventListener('click',function(){var p=b.dataset.refmapaAddgc.split('-');admRefMapaAddGrandchild(parseInt(p[0]),parseInt(p[1]),parseInt(p[2]));});});
