@@ -17,8 +17,10 @@ Log de decisões de produto e técnicas (mais recentes no topo).
     quando tratar"); parágrafo "📌 Observação (posicionamento Febrasgo/SBEM 2026)" no comentário de 7 questões (3008,
     1721, 1509, 1149, 1151, 3853, 1150) e da Questão do Dia `ig_stories[5]`; nota "📌 No Brasil" no verso de 3 flashcards
     compartilhados (254, 407, 413). Conferido contra o backup: só esses campos mudaram, cada um começando pelo texto antigo.
-  - **Núcleo da IA:** uma frase "⚠️ BRASIL (posicionamento Febrasgo/SBEM 2026…)" no fim do item de tireoide na gestação,
-    mandando apresentar as duas posições em pergunta sobre o Brasil ou o TEEM. O selo do núcleo mudou; os 26 fatos do
+  - **Núcleo da IA:** uma frase "⚠️ BRASIL (Febrasgo/SBEM 2026) diverge da ATA…" no fim do item de tireoide na
+    gestação (rastreio universal, doses por peso, +30%, sem reteste), mandando dar as duas posições em pergunta sobre o
+    Brasil ou o TEEM. 🧨 A primeira versão, com ~770 caracteres, derrubou o `teto do bloco clínico` (sobraram 128 de
+    folga até 82.000; o mínimo é 500): ficou com 315 e o núcleo em 81.213. O selo do núcleo mudou; os 26 fatos do
     acervo que o restituem foram relidos (nenhum trata do que foi acrescentado) e selados de novo.
   - A questão 2356 (pré-concepção) e a 2574 (infertilidade) ficaram sem nota: o posicionamento não cobre esses cenários.
 - **🌟 TERCEIRO DEPOIMENTO NA PÁGINA INICIAL (2026-12-14, v638).** Professor, com print do e-mail do Suporte
