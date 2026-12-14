@@ -294,6 +294,13 @@ objeto: `jsonb_typeof` dava `string`, e `item->>'tema'` vinha nulo. O aluno veri
 
 ## ✍️ Gravar item grande do acervo: função `gravar-diretriz` (25/10/2026)
 
+- **Uso de 14/12/2026 (v68 → v69, FPS Febrasgo/SBEM nº 22):** fonte do modo acrescentar já com a correção da v62 em
+  `scratchpad/fn-gravar/index-acrescentar.ts` (normaliza com `(((x::text)::jsonb) #>> '{}')::jsonb`, exige `object`,
+  tema e tamanho do resumo antes de gravar e confere os N itens anteriores pelo md5 da lista de antes). 🧨 **O index.html
+  não tem mais a chave anon em JWT, só a publicável (`sb_publishable_…`)**: o cliente que procurava "eyJ…" falhou. Com a
+  publicável no `apikey` e no `Authorization`, a função com `verify_jwt` true respondeu 200. Cliente:
+  `scratchpad/fn-gravar/post-fps22.js` (token de arquivo 0600, nunca impresso).
+
 - **Modo `intercalar-qotd` (03/12/2026, v66):** insere questões na fila da Questão do Dia
   (`payload->'ig_stories'`) uma a cada três itens ainda não postados, de trás para a frente, num `update` por item.
   A guarda é o md5 da fila inteira; a conferência relê cada posição final e exige md5 igual, `jsonb_typeof = 'object'`,
