@@ -8,6 +8,11 @@ atualizado: 2026-12-13
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🎬 VIDEOAULAS NO PAINEL: SÓ O NÚMERO DE VIDEOAULAS E OS TEMAS RECOLHIDOS (2026-12-14, v634).** Professor, com prints
+  da seção: *"não precisa colocar o número de capítulos, só falar o número de videoaulas. E dentro de cada área [...]
+  deixar todos os temas recolhidos como estão e destacar aqueles que têm uma videoaula [...] a palavra em negrito,
+  destacada"*. Cartão da área: só "N videoaulas". Na área, todos os capítulos começam recolhidos; o que tem vídeo ganha
+  a borda azul à esquerda e "N videoaulas" em pílula azul e negrito (`vids-adm-tem`, `vids-adm-cap-v`).
 - **🐞 "REVISÃO NARRATIVA" DUAS VEZES NO SLIDE 1 (2026-12-14, v633).** Professor, com prints: *"Ficou repetida a palavra
   revisão narrativa."* Nas revisões em que o `Tipo` do desenho é só "Revisão narrativa", o cabeçalho (do `pe`) e a
   citação do tema diziam a mesma coisa. `muralDesRepete` tira a linha do tipo quando ela só repete o cabeçalho (vale
