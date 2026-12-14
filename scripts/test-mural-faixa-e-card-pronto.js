@@ -340,6 +340,8 @@ const flush = () => new Promise((r) => setTimeout(r, 0));
   ok('🧨 com figura: 3 slides, a figura sozinha no 2º e a conclusão no 3º; sem rótulo, sem legenda e sem crédito na tela', cc.getAttribute('data-mv-pag') === '3' && JSON.stringify(pgs()) === JSON.stringify(['ficha', 'fig', 'res,fim'])
     && cc.querySelector('.mvd-fig').textContent.trim() === '' && !cc.querySelector('.mvd-fig figcaption') && !/Figura principal do artigo/.test(cc.textContent)
     && /CC BY 4\.0/.test(cc.querySelector('.mvd-fig img').getAttribute('alt')) && cc.querySelector('.mvd-fig img').getAttribute('referrerpolicy') === 'no-referrer', JSON.stringify(pgs()));
+  ok('🧨 figura sozinha centralizada na altura do slide (a do slide mais alto do card)', (() => { const pg = cc.querySelector('.mvd-fig').closest('.mv-car-pg'); return pg.style.justifyContent === 'center' && pg.style.minHeight === '280px'; })(),
+    (() => { const pg = cc.querySelector('.mvd-fig').closest('.mv-car-pg'); return pg.style.minHeight + ' ' + pg.style.justifyContent; })());
   ok('contador "1/3" no alto, 3 bolinhas, "anterior" desligado', cc.querySelector('.mv-car-ct').textContent === '1/3' && cc.querySelectorAll('.mv-car-d').length === 3
     && cc.querySelector('[data-mv-car="-1"]').disabled && !cc.querySelector('[data-mv-car="1"]').disabled && cc.querySelectorAll('.mv-car-d')[0].getAttribute('aria-current') === 'true');
   ok('🧨 setas no meio do card, junto à borda (fora do slide, que corta o que passa da borda); no rodapé só as bolinhas',
@@ -367,11 +369,18 @@ const flush = () => new Promise((r) => setTimeout(r, 0));
     muralCards["pubmed:101"]=BANCO["pubmed:101"];initMural();`);
   cc = carEl();
   ok('revisão: número de estudos em destaque, o tema em citação e o que analisa em etiquetas', !!cc.querySelector('.mvd-rev') && cc.querySelector('.mvd-rev-n b').textContent === '18'
-    && /Revisão de escopo sobre a transição/.test(cc.querySelector('.mvd-tema').textContent) && JSON.stringify([].map.call(cc.querySelectorAll('.mvd-tags span'), (x) => x.textContent)) === JSON.stringify(['Prontidão', 'Programas', 'Lacunas']));
+    && cc.querySelector('.mvd-tema').textContent === 'Transição' && JSON.stringify([].map.call(cc.querySelectorAll('.mvd-tags span'), (x) => x.textContent)) === JSON.stringify(['Prontidão', 'Programas', 'Lacunas']));
   run(`BANCO["pubmed:101"]=Object.assign({},BANCO["pubmed:101"],{pe:"Revisão narrativa",desenho:[{rotulo:"Tipo",texto:"Revisão narrativa"},{rotulo:"População",texto:"jovens"}]});
     muralCards["pubmed:101"]=BANCO["pubmed:101"];initMural();`);
   cc = carEl();
   ok('🧨 revisão: o tipo do desenho que só repete o do cabeçalho não aparece duas vezes', (cc.querySelector('.mvd-rev').textContent.match(/Revisão narrativa/g) || []).length === 1 && !cc.querySelector('.mvd-tema'));
+  run(`BANCO["pubmed:101"]=Object.assign({},BANCO["pubmed:101"],{pe:"Revisão narrativa",desenho:[{rotulo:"Tipo",texto:"Revisão narrativa sobre agonistas do receptor de GLP-1 e metformina na osteoartrite metabólica"},{rotulo:"População",texto:"jovens"}]});
+    muralCards["pubmed:101"]=BANCO["pubmed:101"];initMural();`);
+  cc = carEl();
+  ok('🧨 revisão: o tema em citação não começa repetindo o tipo do quadro de cima ("revisão narrativa [...] de novo")', (cc.querySelector('.mvd-rev').textContent.match(/Revisão narrativa/gi) || []).length === 1
+    && cc.querySelector('.mvd-tema').textContent === 'Agonistas do receptor de GLP-1 e metformina na osteoartrite metabólica', cc.querySelector('.mvd-rev').textContent);
+  ok('tema de outro tipo que o do quadro fica inteiro; sem tipo no quadro, nada é cortado', run('muralDesSemTipo("Revisão sistemática de ensaios","Revisão narrativa")') === 'Revisão sistemática de ensaios'
+    && run('muralDesSemTipo("Revisão sistemática de ensaios","")') === 'Revisão sistemática de ensaios' && run('muralDesSemTipo("Revisão de escopo: a transição","Revisão de escopo")') === 'Transição');
   run(`BANCO["pubmed:101"]=Object.assign({},BANCO["pubmed:101"],{pe:"Revisão de escopo · 18 estudos",
     desenho:[{rotulo:"Tipo",texto:"Revisão de escopo sobre a transição"},{rotulo:"População",texto:"jovens"},{rotulo:"Desfecho principal",texto:"prontidão, programas e lacunas"}]});
     muralCards["pubmed:101"]=BANCO["pubmed:101"];initMural();`);
