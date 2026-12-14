@@ -37863,6 +37863,8 @@ function muralDesPe(c){
   for(var k=1;k<ps.length;k++){var m=ps[k].match(/^(\d[\d.,]*)\s+(.+)$/);if(m){o.n=m[1];o.nRot=m[2];break;}}
   return o;
 }
+// O "Tipo" do desenho que só repete o tipo do cabeçalho ("Revisão narrativa" duas vezes, professor 14/12/2026) não entra.
+function muralDesRepete(t,base){var a=muralPlain(String(t||'')).replace(/[^a-z0-9 ]/g,'').trim(),b=muralPlain(String(base||'')).replace(/[^a-z0-9 ]/g,'').trim();return !a||(!!b&&a===b);}
 function muralDesCurto(t){return String(t||'').replace(/^seguimento\s+(m[ée]dio\s+)?de\s+/i,'').split(/,\s/)[0].trim();}
 function muralDesChips(t){
   return String(t||'').split(/,\s*|\s+e\s+|;\s*/).map(function(x){x=x.trim();return x?x.charAt(0).toUpperCase()+x.slice(1):'';}).filter(Boolean).slice(0,6);
@@ -37889,7 +37891,7 @@ function muralDesOriginalHTML(a,c,l,tp){
   var letra=function(r){return /^popula/i.test(r)?'P':/^interven/i.test(r)?'I':/^exposi/i.test(r)?'E':/^desfecho/i.test(r)?'D':r.charAt(0).toUpperCase();};
   return '<div class="mvd mvd-orig"><small class="mv-rot">Desenho do estudo</small>'
     +'<div class="mvd-sts mvd-sts-'+st.length+'">'+st.join('')+'</div>'
-    +(tipo?'<p class="mvd-sub">'+esc(tipo.t)+'</p>':'')
+    +(tipo&&!muralDesRepete(tipo.t,pe.tipo)?'<p class="mvd-sub">'+esc(tipo.t)+'</p>':'')
     +'<ol class="mvd-flu">'+l.slice(0,4).map(function(x){return '<li><i aria-hidden="true">'+esc(letra(x.r))+'</i><span><small>'+esc(x.r)+'</small>'+esc(x.t)+'</span></li>';}).join('')+'</ol></div>';
 }
 function muralDesRevisaoHTML(a,c,l){
@@ -37898,7 +37900,7 @@ function muralDesRevisaoHTML(a,c,l){
     :('<div class="mvd-rev-n mvd-rev-sem"><span>'+esc(pe.tipo||'Revisão')+'</span></div>');
   var ch=des?muralDesChips(des.t):[];
   return '<div class="mvd mvd-rev"><small class="mv-rot">Desenho da revisão</small>'+cab
-    +(tipo?'<blockquote class="mvd-tema">'+esc(tipo.t)+'</blockquote>':'')
+    +(tipo&&!muralDesRepete(tipo.t,pe.tipo)?'<blockquote class="mvd-tema">'+esc(tipo.t)+'</blockquote>':'')
     +(pop?'<div class="mvd-lin2"><small>População</small><span>'+esc(pop.t)+'</span></div>':'')
     +l.slice(0,2).map(function(x){return '<div class="mvd-lin2"><small>'+esc(x.r)+'</small><span>'+esc(x.t)+'</span></div>';}).join('')
     +(ch.length?'<div class="mvd-tags"><small>O que a revisão analisa</small><div>'+ch.map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+'</div></div>':'')
