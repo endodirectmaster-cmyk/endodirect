@@ -359,12 +359,13 @@ E("diretrizes.push({sub:'Tireoide',tema:'Hipotireoidismo',titulo:'Hipotireoidism
 E('renderVids()');
 ok(E('vidsHost().id') === 'adm-vids-body' && !body().innerHTML && admB().querySelectorAll('[data-vids-area]').length === 3, 'professor: a tela vai para o painel dele, abrindo pelas áreas');
 ok(/6 videoaulas dos resumos dos capítulos, de 3 áreas\./.test(admB().innerHTML) && /incluir ou editar/.test(admB().innerHTML) && !/data-vids-upsell/.test(admB().innerHTML), 'professor: vê todas, sem convite de plano, e sabe que edita por ali');
-ok(/2 videoaulas · 2 capítulos/.test(admB().querySelector('[data-vids-area="Adrenal"]').textContent), 'professor: a área conta vídeos e capítulos (com o rascunho, sem artigo): ' + admB().querySelector('[data-vids-area="Adrenal"]').textContent);
+ok(/2 videoaulas/.test(admB().querySelector('[data-vids-area="Adrenal"]').textContent) && !/capítulo/.test(admB().querySelector('[data-vids-area="Adrenal"]').textContent), 'professor: a área diz só quantas videoaulas tem (com o rascunho, sem artigo; sem contar capítulos): ' + admB().querySelector('[data-vids-area="Adrenal"]').textContent);
 ok(E('ligou') >= 1, 'professor: o editor é ligado (bindAdmSec)');
 admB().querySelector('[data-vids-area="Tireoide"]').click();
 const capsAdm = () => [...admB().querySelectorAll('[data-vids-adm-cap]')];
-ok(capsAdm().length === 2 && capsAdm()[0].open && !capsAdm()[1].open && capsAdm()[0].querySelector('[data-ed]') && !capsAdm()[1].querySelector('[data-ed]'), 'professor: a área lista os capítulos; o que tem vídeo abre com o editor, o vazio fica fechado');
-ok(/sem videoaula/.test(capsAdm()[1].textContent) && /2 videoaulas/.test(capsAdm()[0].textContent), 'cada capítulo diz quantas videoaulas tem');
+ok(capsAdm().length === 2 && !capsAdm()[0].open && !capsAdm()[1].open && !admB().querySelector('[data-ed]'), '🧨 professor: a área lista os capítulos, todos recolhidos');
+ok(/sem videoaula/.test(capsAdm()[1].textContent) && capsAdm()[0].classList.contains('vids-adm-tem') && !capsAdm()[1].classList.contains('vids-adm-tem')
+  && capsAdm()[0].querySelector('.vids-adm-cap-v') && /2 videoaulas/.test(capsAdm()[0].querySelector('.vids-adm-cap-v').textContent), 'o capítulo com videoaula ganha destaque ("2 videoaulas" em negrito)');
 E("vidsAdmAbertos[" + capsAdm()[1].getAttribute('data-vids-adm-cap') + "]=true;vidsAdmRedesenha();");
 ok(capsAdm()[1].open && capsAdm()[1].querySelector('[data-advid-add]'), 'o capítulo vazio aberto mostra o envio da primeira videoaula');
 E('rerenderRef()');

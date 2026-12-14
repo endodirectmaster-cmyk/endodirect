@@ -3697,6 +3697,8 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 .vids-adm-cap>summary:hover{background:var(--s2)}
 .vids-adm-cap>summary:focus-visible{outline:2px solid var(--blue2);outline-offset:-2px}
 .vids-adm-cap-n{margin-left:auto;font-size:.72rem;font-weight:600;color:var(--t3);white-space:nowrap}
+.vids-adm-tem{border-left:3px solid var(--blue)}
+.vids-adm-cap-v{font-weight:800;color:var(--blue2);background:var(--blue-l);border:1px solid color-mix(in srgb,var(--blue) 35%,var(--bd));border-radius:999px;padding:.18rem .65rem}
 .vids-adm-rasc{font-size:.6rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--t2);background:var(--s2);border:1px solid var(--bd);border-radius:999px;padding:.1rem .45rem}
 .vids-adm-cap>.dir-card{margin:0;border:0;border-top:1px solid var(--bd);border-radius:0;box-shadow:none}
 @media (max-width:1100px){.vids-ver{grid-template-columns:minmax(0,1fr)}}
@@ -26676,12 +26678,13 @@ function vidsAdmAreasHTML(){
     return '<button type="button" class="vids-area" data-vids-area="'+esc(sub)+'">'
       +'<span class="vids-area-ico" aria-hidden="true">'+dirSubIcon(sub)+'</span>'
       +'<span class="vids-txt"><span class="vids-nome">'+esc(rotuloSubesp(sub))+'</span>'
-      +'<span class="vids-meta">'+(x.vids?x.vids+(x.vids===1?' videoaula':' videoaulas'):'nenhuma videoaula')+' · '+x.caps+(x.caps===1?' capítulo':' capítulos')+'</span></span>'
+      +'<span class="vids-meta">'+(x.vids?x.vids+(x.vids===1?' videoaula':' videoaulas'):'nenhuma videoaula')+'</span></span>'
       +'<span class="vids-seta" aria-hidden="true">›</span></button>';
   }).join('')+'</div>';
 }
 // Capítulo aberto no editor (pela posição em `diretrizes`): o redesenho depois de salvar não fecha o que estava aberto.
-// Sem escolha do professor, abre quem já tem vídeo.
+// Todos começam recolhidos; o que tem videoaula ganha o destaque (professor, 14/12/2026: "deixar todos os temas
+// recolhidos como estão e destacar aqueles que têm uma videoaula [...] a palavra em negrito, destacada").
 var vidsAdmAbertos={};
 function vidsAdmAreaHTML(sub){
   var cs=vidsAdmCaps(sub);
@@ -26690,10 +26693,10 @@ function vidsAdmAreaHTML(sub){
   if(!cs.length)return cab+'<div class="vids-vazio">Nenhum capítulo nesta área ainda. Crie o capítulo em Áreas.</div>';
   return cab+'<div class="vids-adm-dica">Abra um capítulo para subir videoaula, mudar o título, os tópicos “Nesta aula”, a degustação (🎁) ou a ordem. É o mesmo editor de Áreas: o que muda aqui muda lá.</div>'
     +cs.map(function(c){
-      var n=dirVideosDe(c.d).length,ab=(c.i in vidsAdmAbertos)?vidsAdmAbertos[c.i]:n>0;
-      return '<details class="vids-adm-cap" data-vids-adm-cap="'+c.i+'"'+(ab?' open':'')+'>'
+      var n=dirVideosDe(c.d).length,ab=(c.i in vidsAdmAbertos)?vidsAdmAbertos[c.i]:false;
+      return '<details class="vids-adm-cap'+(n?' vids-adm-tem':'')+'" data-vids-adm-cap="'+c.i+'"'+(ab?' open':'')+'>'
         +'<summary><span>'+esc(tituloSentenca(dirTemaOf(c.d)))+'</span>'+(dirIsRascunho(c.d)?'<span class="vids-adm-rasc">Rascunho</span>':'')
-        +'<span class="vids-adm-cap-n">'+(n?n+(n===1?' videoaula':' videoaulas'):'sem videoaula')+'</span></summary>'
+        +(n?'<span class="vids-adm-cap-n vids-adm-cap-v">'+n+(n===1?' videoaula':' videoaulas')+'</span>':'<span class="vids-adm-cap-n">sem videoaula</span>')+'</summary>'
         +(ab?admRefVideoHTML(c.d,c.i):'')+'</details>';
     }).join('');
 }
