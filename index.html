@@ -4723,23 +4723,54 @@ html[data-theme="dark"] .mv-ficha-nao{color:#fbbf24}
 .mv-car-ct:empty{display:none}
 .mv-car-ct+.mv-menu{margin-left:.4rem}
 /* Desenho do estudo em três caixas lado a lado (prévia 1, item 3). */
-/* Dois slides (14/12/2026): ficha do desenho no 1º; resultados, conclusão e botões no 2º. */
-.mvd-ficha dl{margin:.3rem 0 0;display:flex;flex-direction:column}
-.mvd-lin{display:grid;grid-template-columns:minmax(7.5rem,32%) minmax(0,1fr);gap:.15rem .8rem;padding:.5rem 0;border-top:1px solid var(--bd)}
-.mvd-lin:first-child{border-top:0}
-.mvd-lin dt{font-size:.64rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);line-height:1.35;padding-top:.12rem}
-.mvd-lin dd{margin:0;font-size:.82rem;line-height:1.45;color:var(--tx);text-align:justify}
-.mvd-lin-1 dd{font-weight:700;text-align:left}
+/* Dois ou três slides (14/12/2026): slide 1 com um desenho por tipo de artigo; resultados; figura original. */
+.mvd{display:flex;flex-direction:column;gap:.5rem}
+.mvd small{font-size:.62rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--t3)}
+.mvd-sts{display:grid;gap:.45rem}
+.mvd-sts-3{grid-template-columns:repeat(3,minmax(0,1fr))}.mvd-sts-2{grid-template-columns:repeat(2,minmax(0,1fr))}.mvd-sts-1{grid-template-columns:minmax(0,1fr)}
+.mvd-st{background:var(--s2);border:1px solid var(--bd);border-radius:10px;padding:.5rem .65rem;min-width:0;display:flex;flex-direction:column;gap:.15rem}
+.mvd-st b{font-size:.86rem;line-height:1.25;color:var(--tx)}
+.mvd-st-n{border-color:var(--mvf,var(--blue));background:var(--surface)}
+.mvd-st-n b{font-size:1.45rem;line-height:1.05;color:var(--mvf,var(--blue));font-variant-numeric:tabular-nums}
+.mvd-sub{margin:0;font-size:.76rem;line-height:1.45;color:var(--t2);font-style:italic}
+.mvd-flu{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.mvd-flu li{position:relative;display:grid;grid-template-columns:1.7rem minmax(0,1fr);gap:.6rem;padding:.4rem 0}
+.mvd-flu li::before{content:'';position:absolute;left:.82rem;top:2.05rem;bottom:-.45rem;width:2px;background:var(--bd)}
+.mvd-flu li:last-child::before{display:none}
+.mvd-flu i{font-style:normal;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--mvf,var(--blue));color:var(--surface);font-size:.74rem;font-weight:800;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.mvd-flu span{font-size:.82rem;line-height:1.45;color:var(--tx);text-align:justify}
+.mvd-flu span small{display:block;margin-bottom:.08rem}
+.mvd-rev-n{display:flex;align-items:center;gap:.7rem;padding:.55rem .75rem;border-radius:12px;background:var(--s2);border:1px solid var(--bd)}
+.mvd-rev-n b{font-size:2.1rem;line-height:1;font-weight:800;color:var(--mvf,var(--blue));font-variant-numeric:tabular-nums}
+.mvd-rev-n span{display:flex;flex-direction:column;font-size:.92rem;font-weight:700;color:var(--tx);line-height:1.2}
+.mvd-rev-n span small{margin-top:.15rem;text-transform:none;letter-spacing:0;font-size:.72rem;font-weight:600}
+.mvd-rev-sem span{font-size:1.05rem}
+.mvd-tema{margin:0;padding:.15rem 0 .15rem .75rem;border-left:3px solid var(--mvf,var(--blue));font-size:.88rem;line-height:1.45;font-weight:600;color:var(--tx)}
+.mvd-lin2{display:flex;flex-direction:column;gap:.1rem;padding:.4rem 0;border-top:1px solid var(--bd)}
+.mvd-lin2 span{font-size:.82rem;line-height:1.45;color:var(--tx);text-align:justify}
+.mvd-tags{display:flex;flex-direction:column;gap:.3rem}
+.mvd-tags>div{display:flex;flex-wrap:wrap;gap:.3rem}
+.mvd-tags span{font-size:.74rem;font-weight:600;line-height:1.3;color:var(--tx);background:var(--s2);border:1px solid var(--bd);border-radius:999px;padding:.22rem .6rem}
+.mvd-dir-cab{display:flex;flex-direction:column;gap:.25rem;padding:.7rem .85rem;border-radius:12px;border:1px solid var(--bd);border-top:4px solid var(--mvf,var(--blue));background:var(--s2)}
+.mvd-dir-cab small{color:var(--mvf,var(--blue))}
+.mvd-dir-cab b{font-size:.98rem;line-height:1.35;color:var(--tx)}
 .mvd-res{display:flex;flex-direction:column;gap:.45rem}
 .mvd-res .mv-gr{margin:0}
 .mvd-li{margin:0}
 .mvd-pts{margin:0;padding:0;list-style:none;counter-reset:mvdp;display:flex;flex-direction:column;gap:.45rem}
 .mvd-pts li{counter-increment:mvdp;position:relative;padding-left:1.7rem;font-size:.8rem;line-height:1.45;color:var(--t2);text-align:justify}
-.mvd-pts li::before{content:counter(mvdp);position:absolute;left:0;top:.05rem;width:1.2rem;height:1.2rem;border-radius:5px;background:var(--gold-l);color:var(--gold-tx,var(--gold));font-size:.68rem;font-weight:800;display:flex;align-items:center;justify-content:center}
-.mvd-pts li b{color:var(--tx)}
-.mvd-fig img{max-height:190px;width:auto;max-width:100%;display:block;margin:0 auto;border-radius:8px}
+.mvd-pts li::before{content:counter(mvdp);position:absolute;left:0;top:.05rem;width:1.2rem;height:1.2rem;border-radius:5px;background:var(--gold-l);color:var(--gold);font-size:.68rem;font-weight:800;display:flex;align-items:center;justify-content:center}
+.mvd-pts li b,.mvd-chk li b{color:var(--tx)}
+.mvd-chk{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.mvd-chk li{position:relative;padding-left:1.75rem;font-size:.8rem;line-height:1.45;color:var(--t2);text-align:justify}
+.mvd-chk li::before{content:'';position:absolute;left:0;top:.05rem;width:1.15rem;height:1.15rem;border-radius:50%;background:var(--mvf,var(--blue))}
+.mvd-chk li::after{content:'';position:absolute;left:.4rem;top:.27rem;width:.3rem;height:.55rem;border:solid var(--surface);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.mvd-fig{margin:0;display:flex;flex-direction:column;gap:.4rem}
+.mvd-fig img{max-height:300px;width:auto;max-width:100%;display:block;margin:0 auto;border-radius:8px;background:var(--surface);border:1px solid var(--bd)}
+.mvd-fig figcaption{font-size:.72rem;line-height:1.4;color:var(--t2)}
+.mvd-fig figcaption em{display:block;font-style:normal;color:var(--t3);margin-top:.15rem}
 .mv-car-bl[data-k="fim"] .mv3-conc+.mv3-bts{margin-top:.6rem} /* margem, não gap: a medição (display:block) e o slide montado dão a mesma altura */
-@media (max-width:700px){.mvd-lin{grid-template-columns:minmax(0,1fr)}.mvd-lin dd{text-align:left}}
+@media (max-width:700px){.mvd-flu span,.mvd-lin2 span{text-align:left}.mvd-sts-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .mv-cx{display:grid;gap:.4rem}
 .mv-cx-3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .mv-cx-2{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -37810,48 +37841,109 @@ function muralCarCaixasHTML(a,c,vis){
 // original (acesso aberto), conclusão e os botões. Contexto, referência e "Compartilhar" saíram do card: quem quiser
 // se aprofundar abre o artigo.
 var MURAL_DES_ROT={'tipo':'Tipo de estudo','duracao':'Seguimento','duração':'Seguimento'};
-function muralCarDesenhoHTML(a,c){
-  var tipo=muralTipoEstudo(a,c),obs=tipo==='observacional';
+// Linhas do desenho {r: rótulo, t: texto}, do campo `desenho` (ou, nos cards antigos, das caixas, chips, objetivo e desfecho).
+function muralDesLinhas(a,c){
+  var obs=muralTipoEstudo(a,c)==='observacional';
   var l=(c.desenho||[]).filter(function(x){return x&&String(x.texto||'').trim();}).map(function(x){return {r:String(x.rotulo||'').trim(),t:String(x.texto).trim()};});
   if(!l.length){
     (c.caixas||c.chips||[]).forEach(function(x){if(x&&String(x.texto||'').trim())l.push({r:String(x.rotulo||'').trim(),t:String(x.texto).trim()});});
     if(c.objetivo)l.push({r:c.objetivo_rotulo||'Objetivo',t:String(c.objetivo)});
     if(c.desfecho)l.push({r:c.desfecho_rotulo||'Desfecho principal',t:String(c.desfecho)});
   }
-  if(!l.length&&c.pe)l.push({r:'Desenho',t:String(c.pe)});
-  if(!l.length)return '';
-  return '<div class="mvd-ficha"><small class="mv-rot">Desenho do estudo</small><dl>'+l.slice(0,6).map(function(x,k){
-    var r=MURAL_DES_ROT[x.r.toLowerCase()]||x.r;
+  return l.map(function(x){
+    var r=MURAL_DES_ROT[x.r.toLowerCase()]||x.r||'Desenho';
     if(obs&&/^interven/i.test(r))r=r.replace(/^interven[cç][aã]o/i,'Exposição');
-    return '<div class="mvd-lin'+(k===0?' mvd-lin-1':'')+'"><dt>'+esc(r||'Desenho')+'</dt><dd>'+esc(x.t)+'</dd></div>';
-  }).join('')+'</dl></div>';
+    return {r:r,t:x.t};
+  });
+}
+function muralDesTira(l,re){for(var k=0;k<l.length;k++)if(re.test(l[k].r)){return l.splice(k,1)[0];}return null;}
+// "Coorte prospectiva · 178.791 participantes" → {tipo:'Coorte prospectiva', n:'178.791', nRot:'participantes'}.
+function muralDesPe(c){
+  var ps=String(c.pe||'').split(/\s+·\s+/),o={tipo:(ps[0]||'').trim(),n:'',nRot:''};
+  for(var k=1;k<ps.length;k++){var m=ps[k].match(/^(\d[\d.,]*)\s+(.+)$/);if(m){o.n=m[1];o.nRot=m[2];break;}}
+  return o;
+}
+function muralDesCurto(t){return String(t||'').replace(/^seguimento\s+(m[ée]dio\s+)?de\s+/i,'').split(/,\s/)[0].trim();}
+function muralDesChips(t){
+  return String(t||'').split(/,\s*|\s+e\s+|;\s*/).map(function(x){x=x.trim();return x?x.charAt(0).toUpperCase()+x.slice(1):'';}).filter(Boolean).slice(0,6);
+}
+// SLIDE 1 POR TIPO DE ARTIGO (professor, 14/12/2026: "a monotonia de praticamente o mesmo tipo de imagem em todos
+// os cards [...] mudar o layout de acordo com o tipo de artigo, diretriz de um jeito, artigo de revisão de outro").
+//  - estudo original (ensaio, coorte, transversal...): faixa com tipo, N e seguimento + o desenho em fluxo P → I → D;
+//  - revisão: o número de estudos em destaque, o tema em citação e o que a revisão analisou em etiquetas;
+//  - diretriz: cabeçalho de documento, quem elaborou (etiquetas), para quem e o formato.
+function muralCarDesenhoHTML(a,c){
+  var tp=muralTipoEstudo(a,c),l=muralDesLinhas(a,c);
+  if(!l.length&&!c.pe)return '';
+  if(tp==='diretriz')return muralDesDiretrizHTML(a,c,l);
+  if(tp==='revisao'||tp==='sistematica')return muralDesRevisaoHTML(a,c,l);
+  return muralDesOriginalHTML(a,c,l,tp);
+}
+function muralDesOriginalHTML(a,c,l,tp){
+  var pe=muralDesPe(c),tipo=muralDesTira(l,/^tipo/i),seg=muralDesTira(l,/^seguimento|^dura/i);
+  var segT=seg?muralDesCurto(seg.t):String(c.seguimento||'').trim();
+  var st=[];
+  st.push('<div class="mvd-st"><small>Tipo de estudo</small><b>'+esc(pe.tipo||(tipo?tipo.t.split(/\s+(?:do|da|de|em|com|sobre)\s+/)[0]:'Estudo'))+'</b></div>');
+  if(pe.n)st.push('<div class="mvd-st mvd-st-n"><small>'+esc(pe.nRot)+'</small><b>'+esc(pe.n)+'</b></div>');
+  if(segT)st.push('<div class="mvd-st"><small>Seguimento</small><b>'+esc(segT)+'</b></div>');
+  var letra=function(r){return /^popula/i.test(r)?'P':/^interven/i.test(r)?'I':/^exposi/i.test(r)?'E':/^desfecho/i.test(r)?'D':r.charAt(0).toUpperCase();};
+  return '<div class="mvd mvd-orig"><small class="mv-rot">Desenho do estudo</small>'
+    +'<div class="mvd-sts mvd-sts-'+st.length+'">'+st.join('')+'</div>'
+    +(tipo?'<p class="mvd-sub">'+esc(tipo.t)+'</p>':'')
+    +'<ol class="mvd-flu">'+l.slice(0,4).map(function(x){return '<li><i aria-hidden="true">'+esc(letra(x.r))+'</i><span><small>'+esc(x.r)+'</small>'+esc(x.t)+'</span></li>';}).join('')+'</ol></div>';
+}
+function muralDesRevisaoHTML(a,c,l){
+  var pe=muralDesPe(c),tipo=muralDesTira(l,/^tipo/i),des=muralDesTira(l,/^desfecho|^foco/i),pop=muralDesTira(l,/^popula/i);
+  var cab=pe.n?('<div class="mvd-rev-n"><b>'+esc(pe.n)+'</b><span>'+esc(pe.nRot)+'<small>'+esc(pe.tipo)+'</small></span></div>')
+    :('<div class="mvd-rev-n mvd-rev-sem"><span>'+esc(pe.tipo||'Revisão')+'</span></div>');
+  var ch=des?muralDesChips(des.t):[];
+  return '<div class="mvd mvd-rev"><small class="mv-rot">Desenho da revisão</small>'+cab
+    +(tipo?'<blockquote class="mvd-tema">'+esc(tipo.t)+'</blockquote>':'')
+    +(pop?'<div class="mvd-lin2"><small>População</small><span>'+esc(pop.t)+'</span></div>':'')
+    +l.slice(0,2).map(function(x){return '<div class="mvd-lin2"><small>'+esc(x.r)+'</small><span>'+esc(x.t)+'</span></div>';}).join('')
+    +(ch.length?'<div class="mvd-tags"><small>O que a revisão analisa</small><div>'+ch.map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+'</div></div>':'')
+    +'</div>';
+}
+function muralDesDiretrizHTML(a,c,l){
+  var tipo=muralDesTira(l,/^tipo/i),ela=muralDesTira(l,/^elabora|^autores|^sociedade/i),pop=muralDesTira(l,/^popula|^para quem/i);
+  var ch=ela?muralDesChips(ela.t):[];
+  return '<div class="mvd mvd-dir"><div class="mvd-dir-cab"><small>Diretriz'+(muralAnoDe(a)?' · '+esc(muralAnoDe(a)):'')+'</small><b>'+esc(tipo?tipo.t:(c.pe||'Recomendações de prática clínica'))+'</b></div>'
+    +(ch.length?'<div class="mvd-tags"><small>Quem elaborou</small><div>'+ch.map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+'</div></div>':'')
+    +(pop?'<div class="mvd-lin2"><small>Para quem</small><span>'+esc(pop.t)+'</span></div>':'')
+    +l.slice(0,2).map(function(x){return '<div class="mvd-lin2"><small>'+esc(x.r)+'</small><span>'+esc(x.t)+'</span></div>';}).join('')
+    +'</div>';
 }
 // Resultados do slide 2: os números-chave (fora de revisão e diretriz) e até 2 frases que não repetem esses números;
-// sem números, até 3 pontos principais (revisão, diretriz) ou 3 frases de resultado.
+// revisão: até 3 pontos principais numerados; diretriz: até 3 recomendações em lista de checagem.
 function muralCarResultHTML(a,c0){
   var c=muralSemPObj(c0),tp=muralTipoEstudo(a,c),semNum=(tp==='revisao'||tp==='sistematica'||tp==='diretriz');
-  var gr=semNum?'':muralGruposHTML((c.grupos||[]).slice(0,3)),h='';
+  var gr=semNum?'':muralGruposHTML((c.grupos||[]).slice(0,3)),h='',rot='Principais resultados';
   var ns=function(v){return (String(v==null?'':v).match(/\d[\d.,]*\d|\d/g)||[]).filter(function(n){return n.length>2;});};
   var vistos={};(c.grupos||[]).forEach(function(x){ns(x.valor).concat(ns(x.nota)).forEach(function(n){vistos[n]=1;});});
   var res=(c.resultados||[]).filter(function(t){return String(t||'').trim();});
-  if(gr){
+  var lev=(c.levar||[]).filter(function(x){return x&&String(x.texto||'').trim()&&String(x.rotulo||x.titulo||'').trim();}).slice(0,3);
+  if(tp==='diretriz'){
+    rot='O que o documento recomenda';
+    var it=lev.length?lev.map(function(x){return '<b>'+esc(x.rotulo||x.titulo)+':</b> '+esc(x.texto);}):res.slice(0,3).map(esc);
+    if(it.length)h='<ul class="mvd-chk">'+it.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
+  }else if(gr){
     var fr=res.filter(function(t){return !ns(t).some(function(n){return vistos[n];});}).slice(0,2);
     h=gr+(fr.length?'<ul class="mv3-li mvd-li">'+fr.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>':'');
   }else{
-    var lev=(c.levar||[]).filter(function(x){return x&&String(x.texto||'').trim()&&String(x.rotulo||x.titulo||'').trim();}).slice(0,3);
     if(lev.length)h='<ol class="mvd-pts">'+lev.map(function(x){return '<li><b>'+esc(x.rotulo||x.titulo)+':</b> '+esc(x.texto)+'</li>';}).join('')+'</ol>';
     else if(res.length)h='<ul class="mv3-li mvd-li">'+res.slice(0,3).map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>';
-    else if(gr)h=gr;
   }
-  return h?'<div class="mvd-res"><small class="mv-rot">Principais resultados</small>'+h+'</div>':'';
+  return h?'<div class="mvd-res"><small class="mv-rot">'+rot+'</small>'+h+'</div>':'';
 }
 function muralCarBlocosHTML(a,c){
   var b=[],add=function(k,html,pg){if(html)b.push('<div class="mv-car-bl" data-k="'+k+'" data-pg="'+pg+'"'+(pg===1?' data-s1="1"':'')+'>'+html+'</div>');};
   // SLIDE 1: o desenho do estudo, resumido.
   add('ficha',muralCarDesenhoHTML(a,c),1);
-  // SLIDE 2: resultados, figura original (só a do artigo, acesso aberto, nunca redesenhada), conclusão e botões.
+  // SLIDE 2: resultados, conclusão e botões. SLIDE 3 (só com figura): a figura original do artigo.
   add('res',muralCarResultHTML(a,c),2);
-  if(a.img&&safeHttpUrl(a.img))add('fig','<figure class="mv3-img mvd-fig"><img src="'+esc(a.img)+'" alt="Figura principal do artigo" loading="lazy" referrerpolicy="no-referrer" onerror="var b=this.closest(\'.mv-car-bl\');if(b)b.remove()"></figure>',2);
+  // Figura original (acesso aberto com licença que permite reproduzir): ganha o slide 3, sozinha, com legenda e crédito.
+  // A conclusão e os botões ficam sempre no slide 2 (quem não passa dele já tem o essencial).
+  var fig=(a.img&&safeHttpUrl(a.img))?a.img:'';
   var conc=muralSemP(String(c.conclusao_frase||c.conclusao||'').trim());
   var fk=(typeof favKey==='function')?favKey('mural',a):'',fon=!!fk&&typeof favIdx==='function'&&favIdx('mural',fk)>=0;
   // Conclusão e botões num bloco só: os dois ficam sempre juntos, no fim do slide 2.
@@ -37859,6 +37951,8 @@ function muralCarBlocosHTML(a,c){
     +'<div class="mv3-bts mv-car-bts"><span class="mv3-bt mv3-bt-pag" role="button" tabindex="0">Abrir artigo</span>'
     +(fk?'<button type="button" class="mv3-bt mv-car-fav'+(fon?' on':'')+'" data-fav-t="mural" data-fav-k="'+esc(fk)+'" data-fav-tit="'+esc(muralTitulo(a)||'')+'" data-fav-rot="1" aria-pressed="'+(fon?'true':'false')+'">'+(fon?'★ Nos favoritos':'☆ Favoritar')+'</button>':'')
     +'</div>',2);
+  if(fig)add('fig','<figure class="mvd-fig"><small class="mv-rot">Figura principal do artigo</small><img src="'+esc(fig)+'" alt="'+esc(a.img_legenda||'Figura principal do artigo')+'" loading="lazy" referrerpolicy="no-referrer" onerror="var b=this.closest(\'.mv-car-bl\');if(b)b.remove()">'
+    +((a.img_legenda||a.img_credito)?'<figcaption>'+(a.img_legenda?esc(a.img_legenda):'')+(a.img_credito?'<em>'+esc(a.img_credito)+'</em>':'')+'</figcaption>':'')+'</figure>',3);
   return '<div class="mv-car-fila">'+b.join('')+'</div>';
 }
 // Compartilhar: a folha do aparelho (celular) ou o link copiado (computador). Vai o link do artigo original.
@@ -38013,7 +38107,7 @@ function muralCarEquilibrar(l,P,C){
 // Slide 1 = resumo (+ os pontos principais, se couberem) e a conclusão no fim; o resto em slides cheios.
 function muralCarEmpacotar(it,C){
   if(it.some(function(x){return x.pg;})){
-    var fx=[it.filter(function(x){return x.pg==='1';}),it.filter(function(x){return x.pg!=='1';})].filter(function(p){return p.length;}),fl=0;
+    var fx=['1','2','3'].map(function(n){return it.filter(function(x){return (x.pg||'2')===n;});}).filter(function(p){return p.length;}),fl=0;
     fx.forEach(function(p){var sm=muralCarSoma(p)+2;if(sm>C)fl=Math.max(fl,sm-C);}); // +2: arredondamento das medidas
     return {pags:fx,falta:fl};
   }
@@ -38085,8 +38179,8 @@ function muralCarMontar(card,o,pags,C){
   var p0=tr.children[0];
   if(p0&&p0.querySelector('.mv-gr')&&C-muralCarAlt(p0)>70){card.classList.add('mv-car-folga');if(muralCarAlt(p0)>C)card.classList.remove('mv-car-folga');}
   // Ficha do desenho no slide 1: a sobra vai para o espaço entre as linhas (até 14 px a mais em cada).
-  var fi=p0&&p0.querySelector('.mvd-ficha');
-  if(fi){var ls=fi.querySelectorAll('.mvd-lin'),sob=C-muralCarAlt(p0);if(ls.length&&sob>0){var ad=Math.min(14,Math.floor(sob/(ls.length*2)));[].forEach.call(ls,function(x){x.style.paddingTop=x.style.paddingBottom='calc(.5rem + '+ad+'px)';});}}
+  var fi=p0&&p0.querySelector('.mvd');
+  if(fi){var ls=fi.querySelectorAll('.mvd-flu>li,.mvd-lin2'),sob=C-muralCarAlt(p0);if(ls.length&&sob>0){var ad=Math.min(14,Math.floor(sob/(ls.length*2)));[].forEach.call(ls,function(x){x.style.paddingTop=x.style.paddingBottom='calc(.4rem + '+ad+'px)';});}}
   // A sobra pequena vai para os espaços entre os blocos (até 18 px a mais em cada), nunca num buraco só.
   [].forEach.call(tr.children,function(pg){
     var n=pg.children.length;if(n<2)return;
