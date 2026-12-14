@@ -364,6 +364,14 @@ const flush = () => new Promise((r) => setTimeout(r, 0));
   cc = carEl();
   ok('revisão: número de estudos em destaque, o tema em citação e o que analisa em etiquetas', !!cc.querySelector('.mvd-rev') && cc.querySelector('.mvd-rev-n b').textContent === '18'
     && /Revisão de escopo sobre a transição/.test(cc.querySelector('.mvd-tema').textContent) && JSON.stringify([].map.call(cc.querySelectorAll('.mvd-tags span'), (x) => x.textContent)) === JSON.stringify(['Prontidão', 'Programas', 'Lacunas']));
+  run(`BANCO["pubmed:101"]=Object.assign({},BANCO["pubmed:101"],{pe:"Revisão narrativa",desenho:[{rotulo:"Tipo",texto:"Revisão narrativa"},{rotulo:"População",texto:"jovens"}]});
+    muralCards["pubmed:101"]=BANCO["pubmed:101"];initMural();`);
+  cc = carEl();
+  ok('🧨 revisão: o tipo do desenho que só repete o do cabeçalho não aparece duas vezes', (cc.querySelector('.mvd-rev').textContent.match(/Revisão narrativa/g) || []).length === 1 && !cc.querySelector('.mvd-tema'));
+  run(`BANCO["pubmed:101"]=Object.assign({},BANCO["pubmed:101"],{pe:"Revisão de escopo · 18 estudos",
+    desenho:[{rotulo:"Tipo",texto:"Revisão de escopo sobre a transição"},{rotulo:"População",texto:"jovens"},{rotulo:"Desfecho principal",texto:"prontidão, programas e lacunas"}]});
+    muralCards["pubmed:101"]=BANCO["pubmed:101"];initMural();`);
+  cc = carEl();
   ok('revisão: pontos principais numerados no slide 2 (sem números-chave)', !!cc.querySelector('[data-k="res"] .mvd-pts') && !cc.querySelector('[data-k="res"] .mv-gr') && /Ponto A:/.test(cc.querySelector('[data-k="res"]').textContent));
   run(`BANCO["pubmed:101"]=Object.assign({},BANCO["pubmed:101"],{tipo_estudo:"diretriz",pe:"Diretriz · força-tarefa",levar:null,
     desenho:[{rotulo:"Tipo",texto:"Recomendações de prática clínica"},{rotulo:"Elaboração",texto:"Cardiologistas, nefrologistas e endocrinologistas"},{rotulo:"População",texto:"pessoas com diabetes"}],

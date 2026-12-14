@@ -8,6 +8,10 @@ atualizado: 2026-12-13
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🐞 "REVISÃO NARRATIVA" DUAS VEZES NO SLIDE 1 (2026-12-14, v633).** Professor, com prints: *"Ficou repetida a palavra
+  revisão narrativa."* Nas revisões em que o `Tipo` do desenho é só "Revisão narrativa", o cabeçalho (do `pe`) e a
+  citação do tema diziam a mesma coisa. `muralDesRepete` tira a linha do tipo quando ela só repete o cabeçalho (vale
+  também para a linha em itálico do estudo original).
 - **🗂️ MURAL EM DOIS SLIDES, COM DESENHO POR TIPO DE ARTIGO E A FIGURA ORIGINAL NO 3º (2026-12-14, v632).** Três
   rodadas com o professor no mesmo dia, depois da v629 (slides paginados por blocos):
   1. *"deixar só 2 slides por card. Abaixo do título [...] colocar de forma resumida o desenho do estudo [...] e aí, no
