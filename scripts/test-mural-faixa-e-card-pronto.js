@@ -341,6 +341,9 @@ const flush = () => new Promise((r) => setTimeout(r, 0));
     && /CC BY 4\.0/.test(cc.querySelector('.mvd-fig figcaption').textContent) && !/legenda que não aparece/.test(cc.querySelector('.mvd-fig').textContent) && cc.querySelector('.mvd-fig img').getAttribute('referrerpolicy') === 'no-referrer', JSON.stringify(pgs()));
   ok('contador "1/3" no alto, 3 bolinhas, "anterior" desligado', cc.querySelector('.mv-car-ct').textContent === '1/3' && cc.querySelectorAll('.mv-car-d').length === 3
     && cc.querySelector('[data-mv-car="-1"]').disabled && !cc.querySelector('[data-mv-car="1"]').disabled && cc.querySelectorAll('.mv-car-d')[0].getAttribute('aria-current') === 'true');
+  ok('🧨 setas no meio do card, junto à borda (fora do slide, que corta o que passa da borda); no rodapé só as bolinhas',
+    [].every.call(cc.querySelectorAll('[data-mv-car]'), (x) => x.classList.contains('mv-car-sa') && x.parentNode === cc) && cc.querySelectorAll('[data-mv-car]').length === 2
+    && !cc.querySelector('.mv-car-vp [data-mv-car]') && !cc.querySelector('.mv-car-nav [data-mv-car]') && cc.querySelector('.mv-car-nav .mv-car-dots'));
   ok('slides fora da tela escondidos para leitor de tela e teclado', [1, 2].every((i) => cc.querySelectorAll('.mv-car-pg')[i].hasAttribute('inert')) && !cc.querySelectorAll('.mv-car-pg')[0].hasAttribute('inert'));
   cc.querySelector('[data-mv-car="1"]').click(); cc = carEl();
   ok('🧨 "›" passa para o slide 2 sem abrir o artigo', cc.getAttribute('data-mv-pg') === '1' && run('muralDetalhe') === null && cc.querySelector('.mv-car-ct').textContent === '2/3'

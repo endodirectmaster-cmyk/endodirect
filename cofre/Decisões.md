@@ -8,6 +8,14 @@ atualizado: 2026-12-14
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **➡️ MURAL: SETAS DO CARROSSEL NO MEIO DO CARD, JUNTO À BORDA (2026-12-14, v636).** Professor: *"Esse botão de
+  passar o slide, será que não ficaria melhor ali no meio do slide [...] meio transparente, como se fosse uma marca
+  d'água? [...] do jeito que está, fica muito escondido lá embaixo."* Prévia aprovada ("pode"), com o ajuste de encostar
+  as setas na borda. Botões redondos `.mv-car-sa` (anterior à esquerda, próximo à direita) a 50% da altura, opacidade
+  0,6, 0,95 com o mouse no card e azul cheio com o mouse na seta; no toque, 0,8 e menores. Ficam como filhos do card,
+  não do slide: o `.mv-car-vp` tem `overflow:hidden` e cortaria a seta que avança sobre a margem do card. A "anterior"
+  some no slide 1 e a "próxima" no último (disabled → display:none). No rodapé ficam só as bolinhas. Mesmos
+  `data-mv-car`: clique, teclado e `muralCarIr` não mudaram.
 - **✂️ VIDEOAULAS NO PAINEL: SAIU A FRASE DE INSTRUÇÃO DA ÁREA (2026-12-14, v635).** Professor, com print da área
   aberta: *"Retirar essa frase."* Saiu o texto "Abra um capítulo para subir videoaula [...] o que muda aqui muda lá."
   abaixo do título da área (`vids-adm-dica`, com o CSS). A lista de capítulos vem logo depois do título.

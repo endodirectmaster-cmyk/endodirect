@@ -4799,6 +4799,14 @@ html[data-theme="dark"] .mv-ficha-nao{color:#fbbf24}
 .mv-car-nav .mv-car-b:hover:not(:disabled){background:var(--blue);color:#fff;border-color:var(--blue)}
 .mv-car-nav .mv-car-b:disabled{opacity:.35;cursor:default}
 .mv-car-dots{display:flex;align-items:center;gap:.3rem}
+.mv-card.mv-car>.mv-car-sa{position:absolute;top:50%;z-index:3;width:2.75rem;height:2.75rem;margin-top:-1.375rem;border-radius:50%;border:1px solid color-mix(in srgb,var(--blue) 35%,var(--bd));background:color-mix(in srgb,var(--blue) 9%,var(--surface));color:var(--blue);padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:.6;box-shadow:0 4px 14px color-mix(in srgb,var(--tx) 16%,transparent);transition:opacity .2s,background .2s,color .2s,transform .2s}
+.mv-car-sa svg{width:1.45rem;height:1.45rem;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.mv-car-sa-ant{left:.2rem}.mv-car-sa-prox{right:.2rem}
+.mv-card.mv-car:hover>.mv-car-sa,.mv-card.mv-car>.mv-car-sa:focus-visible{opacity:.95}
+.mv-card.mv-car>.mv-car-sa:hover{opacity:1;background:var(--blue);color:var(--surface);border-color:var(--blue);transform:scale(1.06)}
+.mv-card.mv-car>.mv-car-sa:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.mv-card.mv-car>.mv-car-sa:disabled,.mv-car:not([data-mv-pag]) .mv-car-sa,.mv-car[data-mv-pag="1"] .mv-car-sa{display:none}
+@media (hover:none){.mv-card.mv-car>.mv-car-sa{opacity:.8;width:2.3rem;height:2.3rem;margin-top:-1.15rem}.mv-car-sa svg{width:1.2rem;height:1.2rem}}
 .mv-car-d{width:.5rem;height:.5rem;border-radius:999px;border:0;padding:0;background:var(--bd);cursor:pointer;transition:width .25s,background .25s}
 .mv-car-d[aria-current]{width:1.15rem;background:var(--blue)}
 .mv-car-nav .mv-car-b:focus-visible,.mv-car-d:focus-visible,.mv-car-bts .mv3-bt:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
@@ -38058,7 +38066,12 @@ muralNoticeCardHTML=function(a,admin){
   var dataTx=v3?muralDataPub(a):muralDataBR(a.at);
   // Setas e bolinhas no lugar de "Ver card completo ▾" (professor, 13/12/2026). As bolinhas e o contador do alto
   // ("1/3") saem da paginação (muralCarPaginarGrade), que é quem sabe quantos slides o card tem.
-  var navCar=car?'<div class="mv-car-nav" role="group" aria-label="Slides do card"><button type="button" class="mv-car-b" data-mv-car="-1" aria-label="Slide anterior" disabled>‹</button><span class="mv-car-dots"></span><button type="button" class="mv-car-b" data-mv-car="1" aria-label="Próximo slide">›</button></div>':'';
+  // Setas no MEIO do slide, semitransparentes como marca d'água, mais visíveis com o mouse em cima (professor,
+  // 14/12/2026: "do jeito que está, fica muito escondido lá embaixo. Não sei se o aluno veria que dá para passar").
+  // No rodapé ficam só as bolinhas. Os mesmos data-mv-car de antes: o clique, o teclado e o muralCarIr não mudam.
+  // Ao publicar, as setas saíram de dentro do slide (que corta o que passa da borda) para o card, junto à borda dele.
+  var navCar=car?'<div class="mv-car-nav" role="group" aria-label="Slides do card"><span class="mv-car-dots"></span></div>':'';
+  var setasCar=car?'<button type="button" class="mv-car-sa mv-car-sa-ant" data-mv-car="-1" aria-label="Slide anterior" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" class="mv-car-sa mv-car-sa-prox" data-mv-car="1" aria-label="Próximo slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>':'';
   var tg=car?navCar:rec?'<button type="button" class="mv-tg" data-mv-expandir aria-expanded="'+(aberto?'true':'false')+'" aria-controls="'+esc(idc)+'">'+muralTgRotulo(aberto)+'</button>':'';
   // "Acesso aberto" no RODAPÉ, ao lado do nível de evidência, e a etiqueta de resultado sai do topo
   // (professor, 07/12/2026, v2: o resultado fica no gráfico, nos números e na conclusão).
@@ -38074,7 +38087,7 @@ muralNoticeCardHTML=function(a,admin){
        :('<div class="mv-meta"><span>'+esc(muralFonteDe(a))+'</span>'+(dataTx?'<span>· '+esc(dataTx)+'</span>':'')+'</div>'))
     +(estNome?'<div class="mv-est">'+esc(estNome)+'</div>':'')
     +'<h3 title="'+esc(muralTitulo(a)||'')+'">'+esc((c&&c.titulo_card)||muralTitulo(a)||'Aviso aos alunos')+'</h3><div class="mv-corpo'+(v3?' mv-corpo3':'')+(car?' mv-car-vp':'')+'"'+(idc?' id="'+esc(idc)+'"':'')+'>'+img+corpo+'</div>'
-    +pe+'</article>';
+    +pe+setasCar+'</article>';
 };
 var muralCardsAbertos={};
 // PAGINAÇÃO DOS SLIDES (professor, 13/12/2026). Mede cada bloco na largura real e enche os slides: altura fixa e
