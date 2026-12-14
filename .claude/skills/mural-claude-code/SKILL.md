@@ -311,9 +311,11 @@ corte é da ferramenta.
 5. Rode `gravar.sql` (ou os `<slug>.gravar.sql`). Confira `status ok`, `card_confere`, `pagina_confere` e
    `card_infografico` true. Rode o `ocultar.sql`, se houver (fora das janelas do radar).
 
-6. **Figura original do artigo de acesso aberto (slide 3 do card).** Professor, 14/12/2026: *"você não consegue deixar
-   nos resultados a principal figura original do artigo?"*; a prévia aprovada pôs a figura sozinha no slide 3, **sem
-   legenda** (*"não precisa colocar a legenda da figura"*), só com o crédito, que a licença CC exige. Para cada artigo
+6. **Figura original do artigo de acesso aberto (slide 2 do card).** Professor, 14/12/2026: *"você não consegue deixar
+   nos resultados a principal figura original do artigo?"*. A figura fica sozinha no slide 2, e resultados, conclusão
+   e botões vão para o 3 (*"A figura principal do artigo deve vir no segundo slide [...] O terceiro slide deve ser o que
+   já contém a conclusão"*). Na tela, sem rótulo, sem legenda e sem crédito; o `img_credito` (com a licença CC) vai no
+   texto alternativo da imagem e fica no banco. Grave o `img_credito` sempre. Para cada artigo
    gravado nesta rodada com `link` do PMC (`pmc/articles/PMC…`; `oa` true):
    - `node $F/figura.js listar PMC… PMC… > $T/mural/figuras.json`: licença, figuras (rótulo e legenda em inglês, só
      para escolher) e o endereço de cada imagem em cdn.ncbi.nlm.nih.gov. A ferramenta já pausa entre os pedidos (o NCBI
