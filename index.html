@@ -37941,7 +37941,7 @@ function muralCarBlocosHTML(a,c){
   add('ficha',muralCarDesenhoHTML(a,c),1);
   // SLIDE 2: resultados, conclusão e botões. SLIDE 3 (só com figura): a figura original do artigo.
   add('res',muralCarResultHTML(a,c),2);
-  // Figura original (acesso aberto com licença que permite reproduzir): ganha o slide 3, sozinha, com legenda e crédito.
+  // Figura original (acesso aberto com licença que permite reproduzir): ganha o slide 3, sozinha, com o crédito.
   // A conclusão e os botões ficam sempre no slide 2 (quem não passa dele já tem o essencial).
   var fig=(a.img&&safeHttpUrl(a.img))?a.img:'';
   var conc=muralSemP(String(c.conclusao_frase||c.conclusao||'').trim());
@@ -37952,17 +37952,8 @@ function muralCarBlocosHTML(a,c){
     +(fk?'<button type="button" class="mv3-bt mv-car-fav'+(fon?' on':'')+'" data-fav-t="mural" data-fav-k="'+esc(fk)+'" data-fav-tit="'+esc(muralTitulo(a)||'')+'" data-fav-rot="1" aria-pressed="'+(fon?'true':'false')+'">'+(fon?'★ Nos favoritos':'☆ Favoritar')+'</button>':'')
     +'</div>',2);
   if(fig)add('fig','<figure class="mvd-fig"><small class="mv-rot">Figura principal do artigo</small><img src="'+esc(fig)+'" alt="'+esc(a.img_legenda||'Figura principal do artigo')+'" loading="lazy" referrerpolicy="no-referrer" onerror="var b=this.closest(\'.mv-car-bl\');if(b)b.remove()">'
-    +((a.img_legenda||a.img_credito)?'<figcaption>'+(a.img_legenda?esc(a.img_legenda):'')+(a.img_credito?'<em>'+esc(a.img_credito)+'</em>':'')+'</figcaption>':'')+'</figure>',3);
+    +(a.img_credito?'<figcaption><em>'+esc(a.img_credito)+'</em></figcaption>':'')+'</figure>',3); // sem legenda (professor, 14/12/2026); o crédito fica: a licença CC exige
   return '<div class="mv-car-fila">'+b.join('')+'</div>';
-}
-// Compartilhar: a folha do aparelho (celular) ou o link copiado (computador). Vai o link do artigo original.
-function muralCompartilhar(card){
-  var a=card&&muralAchar(card.getAttribute('data-mural-abrir')||'');if(!a)return;
-  var c=muralCards[String(a.sourceId||'')]||{},tit=String(c.titulo_card||muralTitulo(a)||'Artigo').trim();
-  var url=(a.link&&safeHttpUrl(a.link))?a.link:'https://www.endodirect.com.br/',txt=tit+' ('+muralFonteDe(a)+')';
-  try{if(navigator.share){navigator.share({title:tit,text:txt,url:url}).catch(function(){});return;}}catch(e){}
-  var cp=txt+'\n'+url;
-  try{navigator.clipboard.writeText(cp).then(function(){notify('Link do artigo copiado.','ok');},function(){notify(cp,'ok');});}catch(e){notify(cp,'ok');}
 }
 // "Os estudos concordam entre si?": régua verde → vermelha com a heterogeneidade em linguagem simples.
 // 🧨 Sem I² no texto (professor, 07/12/2026): a régua mostra o grau, a frase explica o que isso significa.
@@ -38621,7 +38612,6 @@ function muralAdmGerarPagina(sid,btn){
     }
     if(!t.closest('.mv-menu-l')){document.querySelectorAll('.mv-menu-l').forEach(function(x){x.hidden=true;});
       document.querySelectorAll('[data-mv-menu]').forEach(function(x){x.setAttribute('aria-expanded','false');});}
-    var sh=t.closest('[data-mv-share]');if(sh){ev.preventDefault();ev.stopPropagation();muralCompartilhar(sh.closest('[data-mural-abrir]'));return;}
     var cb=t.closest('[data-mv-car],[data-mv-car-ir]');if(cb){ev.preventDefault();ev.stopPropagation();muralCarIr(cb.closest('.mv-card'),cb.hasAttribute('data-mv-car-ir')?Number(cb.getAttribute('data-mv-car-ir')):null,Number(cb.getAttribute('data-mv-car'))||0);return;}
     var tg=t.closest('[data-mv-expandir]');if(tg){ev.preventDefault();ev.stopPropagation();muralCardAlternar(tg.closest('.mv-card'));return;}
     var ir=t.closest('[data-mv-ir]');if(ir){ev.preventDefault();ev.stopPropagation();var al=document.getElementById(ir.getAttribute('data-mv-ir'));if(al)try{al.scrollIntoView({block:'start',behavior:'smooth'});}catch(e2){al.scrollIntoView();}return;}

@@ -311,6 +311,24 @@ corte é da ferramenta.
 5. Rode `gravar.sql` (ou os `<slug>.gravar.sql`). Confira `status ok`, `card_confere`, `pagina_confere` e
    `card_infografico` true. Rode o `ocultar.sql`, se houver (fora das janelas do radar).
 
+6. **Figura original do artigo de acesso aberto (slide 3 do card).** Professor, 14/12/2026: *"você não consegue deixar
+   nos resultados a principal figura original do artigo?"*; a prévia aprovada pôs a figura sozinha no slide 3, **sem
+   legenda** (*"não precisa colocar a legenda da figura"*), só com o crédito, que a licença CC exige. Para cada artigo
+   gravado nesta rodada com `link` do PMC (`pmc/articles/PMC…`; `oa` true):
+   - `node $F/figura.js listar PMC… PMC… > $T/mural/figuras.json`: licença, figuras (rótulo e legenda em inglês, só
+     para escolher) e o endereço de cada imagem em cdn.ncbi.nlm.nih.gov. A ferramenta já pausa entre os pedidos (o NCBI
+     corta pedidos seguidos); `url` vazia = página do PMC não respondeu: tente de novo uma vez, depois deixe.
+   - Só entra com `pode: true` (licença Creative Commons). Sem licença CC, sem figura ou sem `url`, o card fica com 2
+     slides. Artigo aberto só no site da revista (fora do PMC) também não entra.
+   - Escolha UMA figura: a que mostra o resultado principal (curva, barras, forest plot, gráfico de desfecho). Em
+     revisão e diretriz, o esquema central. Evite fluxograma de seleção (CONSORT, PRISMA), tabela de características,
+     foto de microscopia sem contexto e figura suplementar. Na dúvida entre duas, a de menor número.
+   - Crédito: `Figura N do artigo · <autor do card>, et al. <revista abreviada>. <ano> · CC BY 4.0` (a licença
+     exatamente como veio: CC BY, CC BY-NC…).
+   - `$T/mural/figuras-escolhas.json` = `[{"sid":"pubmed:…","img":"<url>","credito":"…"}]` → `node $F/figura.js sql
+     $T/mural/figuras-escolhas.json > $T/mural/figuras.sql` → rode fora das janelas do radar e confira `confere` true
+     (backup do item em `endodirect_tarefa_cc_bkp`, etapa `mural_figura`; só grava item aberto e ainda sem figura).
+
 Refazer cards antigos no formato card-infográfico é outra ferramenta (`card-v2.js`, só a pedido do professor).
 
 ## 5. Discussões automáticas
