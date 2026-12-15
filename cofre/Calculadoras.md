@@ -1,11 +1,29 @@
 ---
 tags: [cofre, calculadoras]
-atualizado: 2026-11-23
+atualizado: 2026-12-15
 ---
 
 # Calculadoras
 
 ## 📈 TRAJETÓRIA DO PESO NO TRATAMENTO (2026-11-18, sw v450)
+
+> ☑️ **Parâmetros marcáveis num gráfico só, medidas corporais e dinamometria (2026-12-15, v640).** Pedido do Dr.
+> Eduardo, encaminhado pelo professor: "se desse pra tickar cada um dos parametros pra inserir ou nao no grafico", "se
+> eu quiser que apareça só peso e percentual de gordura eu ticko os dois itens", "faltou um campo pra medidas corporais
+> tb (circunferencia abdominal, pelvica, relacao C/Q, cintura/altura, etc)", "Panturrilha é bom tb", "E dinamometria".
+> Prévia aprovada ("Assim mesmo"), com o pedido de deixar os dados embaixo do gráfico recolhíveis.
+> - Botões de marcar (`TP_PAR`, `tpSel`, `tpVista`) no lugar das escalas Peso/IMC/Variação/Composição. Só aparecem os
+>   parâmetros com 2 medidas ou mais; o último marcado não sai.
+> - Peso sozinho, IMC, variação e massa gorda + magra (a "Composição" de antes) mantêm o desenho antigo. O resto: a 1ª
+>   curva marcada é a principal (setas das doses nela; modo `ser` quando não é peso/IMC/variação). Mesma unidade divide
+>   o eixo; a 2ª unidade vai ao eixo da direita, na cor da curva; da 3ª em diante, escala própria com o valor nos pontos.
+>   Amplitude mínima do eixo por parâmetro (`min`: 10 cm, 10 kgf, 0,1 nas relações), para variação pequena não parecer
+>   grande. Com várias curvas, saem as faixas de IMC.
+> - Chave "Medidas corporais e dinamometria" (`pac.medidas`): `ca`, `cq`, `cp` (cm) e `din` (kgf) em cada pesagem
+>   (`TP_MCAMPOS`, `tpMedidas`); cintura/quadril e cintura/altura calculadas. Quadros, resumo copiado e impressão com as
+>   medidas. Sem ponto de corte (dependem de sexo, que a calculadora não pergunta).
+> - Quadros, marcos e medicações num bloco "Resumo dos dados" que recolhe (aberto de início; recolhido, segue assim ao
+>   redesenhar e ao trocar de paciente). Guarda na seção 5 de `test-trajetoria-peso.js`.
 
 > ✂️ **Rodapé sem a frase da bariátrica e das faixas de IMC (2026-11-23, v483).** Professor, com print do rodapé e a
 > frase marcada: "Retirar". Saiu "Não se aplica à cirurgia bariátrica. Faixas de IMC da OMS: 25 sobrepeso; 30, 35 e 40,

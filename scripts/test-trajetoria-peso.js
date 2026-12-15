@@ -170,16 +170,20 @@ const res = root.querySelector('[data-tp-res]');
 ok(/Semaglutida SC/.test(res.textContent) && /−8,5 kg/.test(res.textContent) && /−8,1%/.test(res.textContent) && /obesidade grau I/.test(res.textContent), 'resumo: variação total, IMC atual e a medicação');
 ok(/Aos 3 meses/.test(res.textContent) && /resposta \(perda ≥ 5%\)/.test(res.textContent), 'resposta aos 3 meses');
 ok(res.classList.contains('tp-col-res') && root.querySelector('.tp > .tp-col-ent') && res.querySelectorAll('.tp-med .tp-med-grid .tp-med-st').length === 3, 'resultado em coluna própria; medicação em faixa com período, peso e 3 meses');
-res.querySelector('[data-tp-modo="pct"]').click();
-ok(!!res.querySelector('[data-tp-base]') && /variação do peso/.test(res.innerHTML), 'modo %: escolhe o ponto de partida');
+// parâmetros marcáveis (Dr. Eduardo, 15/12/2026): marca a variação e desmarca o peso = o gráfico de variação de antes
+ok(res.querySelector('[data-tp-par="kg"]').getAttribute('aria-pressed') === 'true' && res.querySelector('[data-tp-par="pct"]').getAttribute('aria-pressed') === 'false' && !!res.querySelector('[data-tp-par="imc"]'), 'botões de marcar: peso marcado de início; IMC e variação disponíveis');
+res.querySelector('[data-tp-par="pct"]').click(); res.querySelector('[data-tp-par="kg"]').click();
+ok(!!res.querySelector('[data-tp-base]') && /variação do peso/.test(res.innerHTML) && run('tpModo') === 'pct', 'modo %: escolhe o ponto de partida');
+run('avisos.length=0'); res.querySelector('[data-tp-par="pct"]').click();
+ok(res.querySelector('[data-tp-par="pct"]').getAttribute('aria-pressed') === 'true' && /ao menos um parâmetro/.test(run('String(avisos[0]&&avisos[0][0])')), 'o último parâmetro marcado não sai (aviso)');
 const sb = res.querySelector('[data-tp-base]'); sb.value = 'semaglutida sc'; sb.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
 ok(run('tpBase') === 'semaglutida sc' && /início de Semaglutida SC/.test(res.querySelector('[data-tp-base] option[selected]').textContent), 'modo %: a partir do início da medicação');
 // tela cheia: clicar no gráfico abre a camada com o gráfico grande; × e Esc fecham
 res.querySelector('.tp-graf[data-tp-cheia]').click();
 let cheia = doc.querySelector('.tp-cheia');
 ok(!!cheia && !!cheia.querySelector('[data-tp-cheia-g] svg') && cheia.getAttribute('role') === 'dialog' && /Trajetória do peso · AB/.test(cheia.textContent), 'clicar no gráfico abre a tela cheia com o gráfico');
-cheia.querySelector('[data-tp-modo="kg"]').click();
-ok(run('tpModo') === 'kg' && cheia.querySelector('[data-tp-modo="kg"]').getAttribute('aria-pressed') === 'true' && res.querySelector('[data-tp-modo="kg"]').getAttribute('aria-pressed') === 'true', 'tela cheia: troca a escala ali e no cartão');
+cheia.querySelector('[data-tp-par="kg"]').click();
+ok(run('tpModo') === 'kg' && cheia.querySelector('[data-tp-par="kg"]').getAttribute('aria-pressed') === 'true' && res.querySelector('[data-tp-par="kg"]').getAttribute('aria-pressed') === 'true' && (cheia.querySelector('[data-tp-cheia-g]').innerHTML.match(/<polyline /g) || []).length === 2, 'tela cheia: marca o parâmetro ali e no cartão (peso e variação juntos)');
 cheia.querySelector('[data-tp-fecha]').click();
 ok(!doc.querySelector('.tp-cheia') && doc.body.style.overflow === '', '× fecha a tela cheia e devolve a rolagem');
 res.querySelector('.tp-graf[data-tp-cheia]').click();
@@ -203,7 +207,7 @@ ok(!doc.querySelector('.tp-cheia'), 'Esc fecha a tela cheia');
   ok(chamadas.length === 0, 'com "reduzir movimento" no aparelho, sem animação');
   delete dom.window.matchMedia; delete dom.window.Element.prototype.animate; box.remove();
 }
-res.querySelector('[data-tp-modo="pct"]').click();
+res.querySelector('[data-tp-par="kg"]').click();
 const txt = run('tpResumoTexto(tpCarrega().pac[0])');
 ok(/^Trajetória do peso — AB \(altura 1,65 m\)/.test(txt) && /Semaglutida SC \(0,25 mg\/sem → 0,5 mg\/sem\)/.test(txt) && /aos 3 meses −/.test(txt), 'resumo em texto para o prontuário');
 root.querySelector('[data-tp-exemplo]').click();
@@ -317,7 +321,7 @@ ok(root.querySelector('[data-tp-pac]').options.length === 1 && root.querySelecto
   ok(run('RC.comp.length') === 2 && Math.abs(run('tpCompResumo(RC).fMagra') - 20) < 1e-9, 'composição da perda: 2 kg de massa magra em 10 kg perdidos = 20%');
   const kp = run('tpKpisHTML(RC)');
   ok(/Gordura corporal/.test(kp) && /40,0 → 35,6%/.test(kp) && /Massa gorda/.test(kp) && /40,0 → 32,0 kg/.test(kp) && /Massa magra/.test(kp) && /60,0 → 58,0 kg/.test(kp) && /Composição da perda/.test(kp) && /20% <small>massa magra/.test(kp), 'quadros: % de gordura, massa gorda, massa magra e composição da perda');
-  ok(/Composição/.test(run('tpModosHTML(RC)')) && !/Composição/.test(run("tpModosHTML(tpAnalisa({pesos:[{d:'2026-01-01',p:'100',gp:'40'},{d:'2026-02-01',p:'98'}],meds:[]}))")), 'escala "Composição" só com duas medidas ou mais');
+  ok(/data-tp-par="mg"/.test(run('tpParamsHTML(tpVista(RC,RC.pts[0].t))')) && !/data-tp-par="mg"/.test(run("(function(){var x=tpAnalisa({pesos:[{d:'2026-01-01',p:'100',gp:'40'},{d:'2026-02-01',p:'98'}],meds:[]});return tpParamsHTML(tpVista(x,x.pts[0].t));})()")), 'botões de composição só com duas medidas ou mais');
   const sc = run("tpGraficoSVG(RC,'comp',RC.pts[0].t,900)");
   ok((sc.match(/<polyline /g) || []).length === 2 && /stroke="#fb923c"/.test(sc) && /stroke="#34d399"/.test(sc) && /massa gorda \(% de gordura\)/.test(sc) && /massa magra/.test(sc) && />40,0 kg \(40,0%\)</.test(sc) && />58,0 kg</.test(sc) && /massa \(kg\)/.test(sc), 'gráfico de composição: massa gorda (com %) e massa magra, com legenda');
   ok((sc.match(/class="tp-seta"/g) || []).length === 1 && !/tp-seta-p/.test(sc), 'na composição, a seta da medicação fica na curva da massa gorda, sem o peso ao lado');
@@ -349,15 +353,15 @@ ok(root.querySelector('[data-tp-pac]').options.length === 1 && root.querySelecto
   ok(r4.querySelector('[data-tp-pc="mg"][data-tp-pci="0"]').placeholder === '≈ 40,0 kg' && r4.querySelector('[data-tp-pc="gp"][data-tp-pci="1"]').placeholder === '≈ 35,6%', 'na lista, os valores calculados aparecem como sugestão');
   setv(r4.querySelector('[data-tp-pc="gp"][data-tp-pci="1"]'), '35');
   ok(J("ls['trajpeso_u4'].pac[0].pesos[1].gp") === '35' && r4.querySelector('[data-tp-pc="mg"][data-tp-pci="1"]').placeholder === '≈ 31,5 kg', 'editar na lista recalcula a sugestão');
-  ok(/Massa magra/.test(r4.querySelector('[data-tp-res]').textContent) && !!r4.querySelector('[data-tp-modo="comp"]'), 'quadros e escala "Composição" na tela');
-  r4.querySelector('[data-tp-modo="comp"]').click();
-  ok(/massa gorda \(% de gordura\)/.test(r4.querySelector('.tp-graf').innerHTML), 'escala "Composição" desenha as duas massas');
+  ok(/Massa magra/.test(r4.querySelector('[data-tp-res]').textContent) && !!r4.querySelector('[data-tp-par="mg"]') && !!r4.querySelector('[data-tp-par="mm"]') && !!r4.querySelector('[data-tp-par="gp"]'), 'quadros e botões da composição na tela');
+  run("tpSel=['kg']"); r4.querySelector('[data-tp-par="mg"]').click(); r4.querySelector('[data-tp-par="mm"]').click(); r4.querySelector('[data-tp-par="kg"]').click();
+  ok(/massa gorda \(% de gordura\)/.test(r4.querySelector('.tp-graf').innerHTML) && run('tpModo') === 'comp', 'massa gorda + massa magra marcadas: o gráfico de composição de antes, com as duas massas');
   // tela cheia com os quadros embaixo (professor, 19/11/2026)
   r4.querySelector('.tp-graf[data-tp-cheia]').click();
   const ch = doc.querySelector('.tp-cheia');
   ok(!!ch && /Peso inicial → atual/.test(ch.querySelector('[data-tp-cheia-kpis]').textContent) && /Variação total/.test(ch.textContent) && /Menor peso/.test(ch.textContent) && /Massa magra/.test(ch.textContent), 'tela cheia: quadros do resumo embaixo do gráfico');
   ch.querySelector('[data-tp-fecha]').click();
-  run("tpModo='kg'");
+  run("tpSel=['kg']");
   // desligar esconde os campos, mas guarda os valores
   const cb2 = r4.querySelector('[data-tp-comp]'); cb2.checked = false; cb2.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
   ok(!r4.querySelector('[data-tp-nc]') && J("ls['trajpeso_u4'].pac[0].pesos[0].gp") === '40', 'desligar esconde os campos e guarda o que foi anotado');
@@ -442,6 +446,57 @@ ok(/Math\.min\(1200,Math\.round\(larg\)\)/.test(html) && /y1=208\+faixa\+Math\.m
 // Professor, 23/11/2026 (print do rodapé com a frase marcada): "Retirar". Sai do rodapé a frase da cirurgia
 // bariátrica e das faixas de IMC da OMS; o critério dos 3 meses e a referência ficam.
 ok(!/Não se aplica à cirurgia bariátrica\. Faixas de IMC da OMS/.test(html) && /J Clin Endocrinol Metab 2015;100:342-62\)\.'\},/.test(html), 'rodapé sem a frase da bariátrica e das faixas de IMC (pedido do professor)');
+
+// 5) PARÂMETROS NUM GRÁFICO SÓ E MEDIDAS CORPORAIS (Dr. Eduardo, pelo professor, 15/12/2026: "se desse pra tickar cada um
+// dos parametros pra inserir ou nao no grafico", "faltou um campo pra medidas corporais tb (circunferencia abdominal,
+// pelvica, relacao C/Q, cintura/altura, etc)", "Panturrilha é bom tb", "E dinamometria")
+{
+  const M = J("tpMedidas({ca:'100',cq:'125',cp:'38',din:'30,5'},1.6)");
+  ok(M.ca === 100 && Math.abs(M.rcq - 0.8) < 1e-9 && Math.abs(M.rce - 0.625) < 1e-9 && M.din === 30.5, 'medidas: cintura/quadril e cintura/altura calculadas');
+  ok(J("tpMedidas({ca:'900'},1.6)") === null && J("tpMedidas({},1.6)") === null && run("isNaN(tpMedidas({ca:'100'},NaN).rce)"), 'medida absurda ou vazia não conta; sem altura não há cintura/altura');
+  run(`var RM=tpAnalisa({alt:'160',pesos:[{d:'2026-01-01',p:'100',gp:'40',ca:'110',cq:'120',din:'20'},{d:'2026-03-01',p:'94',ca:'104'},{d:'2026-06-01',p:'90',gp:'36',ca:'100',cq:'116',din:'22'}],meds:[{n:'Tirzepatida',dose:'2,5 mg/sem',ini:'2026-01-01'}]});`);
+  const S = run('Object.keys(tpSeries(RM,RM.pts[0].t)).join()');
+  ok(S === 'kg,imc,pct,gp,mg,mm,ca,cq,rcq,rce,din', 'só viram botão os parâmetros com 2 medidas ou mais', S);
+  const V = (sel) => run(`(function(){tpSel=${JSON.stringify(sel)};var v=tpVista(RM,RM.pts[0].t);return v.modo+'|'+v.extras.map(function(x){return x.k;}).join(',');})()`);
+  ok(V(['kg']) === 'kg|' && V(['kg', 'gp']) === 'kg|gp' && V(['gp', 'ca']) === 'ser|ca' && V(['mg', 'mm']) === 'comp|' && V(['gp', 'mg', 'mm']) === 'comp|' && V(['xx']) === 'kg|', 'combinações: peso sozinho, peso + gordura, só medidas, composição de antes');
+  run("tpSel=['kg','gp']"); const s1 = run("tpGraficoSVG(RM,'kg',RM.pts[0].t,900,0,tpVista(RM,RM.pts[0].t))");
+  ok((s1.match(/<polyline /g) || []).length === 2 && /stroke="#f472b6"/.test(s1) && /% de gordura \(%, eixo à direita\)/.test(s1) && /fill="#f472b6" fill-opacity=".85">3[4-9]/.test(s1) && !/>IMC 30</.test(s1), 'peso + % de gordura: duas curvas, o % com o eixo da direita na cor dele; sem as faixas de IMC');
+  ok(/>40,0%</.test(s1) && />36,0%</.test(s1), 'valores da gordura no 1º e no último ponto');
+  run("tpSel=['kg','mg','mm','ca','din']"); const s2 = run("tpGraficoSVG(RM,'kg',RM.pts[0].t,900,0,tpVista(RM,RM.pts[0].t))");
+  ok((s2.match(/<polyline /g) || []).length === 5 && /massa gorda \(kg\)/.test(s2) && /circunferência abdominal \(cm, eixo à direita\)/.test(s2) && /dinamometria \(kgf, escala própria\)/.test(s2), 'mesma unidade divide o eixo (kg); a 2ª unidade vai à direita; a 3ª, escala própria');
+  run("tpSel=['rcq','rce']"); const s3 = run("tpGraficoSVG(RM,'ser',RM.pts[0].t,900,0,tpVista(RM,RM.pts[0].t))");
+  ok(/>0,9[0-9]</.test(s3) && /cintura\/quadril/.test(s3) && /aria-label="Curva do cintura\/quadril, cintura\/altura/.test(s3) && (s3.match(/class="tp-seta"/g) || []).length === 1, 'só as relações: eixo com centésimos e a seta da medicação na 1ª curva');
+  run("tpSel=['kg']");
+  const kpm = run('tpKpisHTML(RM)');
+  ok(/Circunferência abdominal/.test(kpm) && /110,0 → 100,0 <small>cm/.test(kpm) && /Cintura\/quadril/.test(kpm) && /0,92 → 0,86/.test(kpm) && /Dinamometria/.test(kpm) && /\+2,0 kgf/.test(kpm), 'quadros das medidas: início → atual e a variação');
+  ok(/Medidas: circ\. abdominal 110,0 → 100,0 cm \(01\/01\/26 → 01\/06\/26\)/.test(run('tpResumoTexto({alt:"160",pesos:[{d:"2026-01-01",p:"100",ca:"110"},{d:"2026-06-01",p:"90",ca:"100"}],meds:[]})')), 'resumo copiado com as medidas');
+  // tela: a chave das medidas abre os 4 campos; o peso leva as medidas junto
+  const r9 = doc.createElement('div'); r9.id = 'calc-medidas'; doc.body.appendChild(r9);
+  run("currentUser={id:'u-medidas',role:'admin'};tpRender(document.getElementById('calc-medidas'))");
+  ok(!r9.querySelector('[data-tp-nm]') && !!r9.querySelector('[data-tp-medidas]'), 'medidas desligadas: só a chave');
+  const cm = r9.querySelector('[data-tp-medidas]'); cm.checked = true; cm.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+  ok(r9.querySelectorAll('[data-tp-nm]').length === 4 && J("ls['trajpeso_u-medidas'].pac[0].medidas") === true, 'ligada: abdominal, quadril, panturrilha e dinamometria na linha de adicionar');
+  setv(r9.querySelector('[data-tp-nd]'), '2026-01-01', 'change'); setv(r9.querySelector('[data-tp-np]'), '100'); setv(r9.querySelector('[data-tp-nm="ca"]'), '110'); setv(r9.querySelector('[data-tp-nm="din"]'), '20');
+  r9.querySelector('[data-tp-addp]').click();
+  setv(r9.querySelector('[data-tp-nd]'), '2026-04-01', 'change'); setv(r9.querySelector('[data-tp-np]'), '95'); setv(r9.querySelector('[data-tp-nm="ca"]'), '104');
+  r9.querySelector('[data-tp-np]').dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+  ok(J("ls['trajpeso_u-medidas'].pac[0].pesos").map((x) => (x.ca || '') + '/' + (x.din || '')).join() === '110/20,104/' && r9.querySelector('[data-tp-nm="ca"]').value === '', 'as medidas vão junto com o peso e os campos se limpam');
+  ok(r9.querySelectorAll('[data-tp-pm][data-tp-pmi="1"]').length === 4, 'na lista, cada pesagem tem as 4 medidas para editar');
+  setv(r9.querySelector('[data-tp-pm="din"][data-tp-pmi="1"]'), '21');
+  ok(J("ls['trajpeso_u-medidas'].pac[0].pesos[1].din") === '21' && !!r9.querySelector('[data-tp-par="ca"]') && !!r9.querySelector('[data-tp-par="din"]') && /Dinamometria/.test(r9.querySelector('[data-tp-res]').textContent), 'editar na lista: botões e quadros das medidas aparecem');
+  r9.querySelector('[data-tp-par="ca"]').click();
+  ok((r9.querySelector('.tp-graf').innerHTML.match(/<polyline /g) || []).length === 2 && /circunferência abdominal/.test(r9.querySelector('.tp-graf').innerHTML), 'marcar a circunferência põe a curva dela no mesmo gráfico do peso');
+  // dados embaixo do gráfico recolhem (professor, 15/12/2026: "deixa na opção de recolher essas informações")
+  const det = r9.querySelector('details.tp-res-det');
+  ok(!!det && det.open && !!det.querySelector('.tp-kpis') && /Resumo dos dados/.test(det.querySelector('summary').textContent) && !det.contains(r9.querySelector('.tp-graf')), 'quadros, marcos e medicações num bloco que recolhe, aberto de início; o gráfico fica fora');
+  det.open = false; det.dispatchEvent(new dom.window.Event('toggle'));
+  r9.querySelector('[data-tp-par="kg"]').click();
+  ok(!r9.querySelector('details.tp-res-det').open && run('tpAbertos.resumo') === false, 'recolhido, continua recolhido quando o gráfico é redesenhado');
+  r9.querySelector('[data-tp-novo]').click();
+  ok(run('tpAbertos.resumo') === false, 'trocar de paciente não reabre o bloco recolhido');
+  run("tpAbertos.resumo=true;tpSel=['kg']");
+  ok(/p\.medidas=true/.test(html) && /x\.ca=c\[1\];x\.cq=c\[2\];x\.cp=c\[3\];x\.din=c\[4\]/.test(html), 'o exemplo traz medidas e dinamometria');
+}
 
 if (falhas.length) {
   console.error('✗ Trajetória do peso:');
