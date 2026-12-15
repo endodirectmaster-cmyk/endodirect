@@ -8,6 +8,13 @@ atualizado: 2026-12-15
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **📎 TRAJETÓRIA DO PESO: "IMPORTAR ARQUIVO", FOTO OU PDF DO LAUDO (2026-12-15, v646).** Professor: *"ao invés de ser
+  importar foto ... pode ser importar arquivo ... Porque pode ser uma foto, pode ser um PDF também que ele mande da
+  bioimpedância"*. O botão virou "📎 Importar arquivo" e aceita imagem e PDF. Cada página do PDF vira um JPEG do tamanho da
+  foto (lado maior 1600 px) pelo leitor de PDF da importação de diretriz (`abrirPdf`, pdf.js do jsDelivr sob demanda) e
+  vai na mesma leitura das fotos; o PDF não sai inteiro. Teto por leitura: 6 imagens e ~3,4 MB de base64 (limite do
+  corpo da função), com aviso de quantas páginas ficaram de fora. Custo por página ≈ o de uma foto. Continua só no
+  painel do professor (piloto).
 - **🏷️ TRAJETÓRIA DO PESO: CARD 2 "AVALIAÇÃO CORPORAL" (2026-12-15, v645).** Professor: *"No lugar do nome 'Peso' desse
   segundo card ... não é só o peso que a gente está avaliando"*. Das três sugestões (Avaliação corporal; Peso e composição
   corporal; Antropometria e composição corporal), escolheu *"Avaliação corporal"*. Só o título mudou.

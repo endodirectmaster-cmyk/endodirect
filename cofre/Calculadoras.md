@@ -7,6 +7,11 @@ atualizado: 2026-12-15
 
 ## 📈 TRAJETÓRIA DO PESO NO TRATAMENTO (2026-11-18, sw v450)
 
+> 📎 **v646 (15/12/2026):** "Importar foto" virou **"Importar arquivo"** (foto ou PDF). `tpEhPdf` reconhece o PDF;
+> `tpPdfPaginas(file,max)` abre com `abrirPdf` e renderiza cada página em JPEG (1600 px, 0,85); `tpArqCabe` junta fotos e
+> páginas até 6 imagens e ~3,4 MB, contando o que ficou de fora (aviso na tabela). `TP_FOTO_SYS` fala de "foto ou páginas
+> de PDF" e de páginas do mesmo laudo. Teste de ponta a ponta no Chromium com um PDF de 2 páginas (pdf.js 3.11.174).
+>
 > 🏷️ **v645 (15/12/2026):** o card 2 (peso, composição, medidas e dinamometria) passou a se chamar **"Avaliação corporal"**, escolha do professor.
 >
 > 🧹 **v644 (15/12/2026):** saiu o "Colar lista" (pedido do professor; `tpLerLista` e `colarLista` removidos). Na

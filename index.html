@@ -9988,7 +9988,7 @@ function tpAddMedHTML(sug){
 // consentimento) só para a leitura; nada fica guardado no servidor. O que a IA leu volta numa tabela que o médico
 // confere e corrige antes de gravar no aparelho. O OCR no próprio aparelho (testado em 15/12 com dois laudos InBody
 // fotografados) perdeu peso, IMC, % de gordura e massa muscular; por isso a leitura é pela IA.
-var TP_FOTO_SYS='Você lê fotos de laudos de bioimpedância (InBody, Tanita, Omron e outros) e devolve SOMENTE um objeto JSON, sem texto fora dele, no formato:\n'
+var TP_FOTO_SYS='Você lê laudos de bioimpedância (InBody, Tanita, Omron e outros), em foto ou em páginas de PDF, e devolve SOMENTE um objeto JSON, sem texto fora dele, no formato:\n'
   +'{"exames":[{"data":"AAAA-MM-DD","origem":"exame","peso_kg":0,"massa_muscular_esqueletica_kg":null,"massa_gordura_kg":null,"percentual_gordura":null,"massa_livre_gordura_kg":null,"imc":null,"altura_cm":null}],"aparelho":"","aviso":""}\n'
   +'Regras:\n'
   +'- Copie só números impressos no laudo. Nunca calcule, estime nem invente: o que não estiver no laudo fica null.\n'
@@ -9997,7 +9997,8 @@ var TP_FOTO_SYS='Você lê fotos de laudos de bioimpedância (InBody, Tanita, Om
   +'- Se o laudo trouxer o histórico de exames anteriores (por exemplo, o "Histórico da Composição Corporal" da InBody, com peso, massa muscular esquelética e PGC por data), inclua cada exame anterior como item separado, com "origem":"historico" e só os valores que aparecem nele. Data do histórico em DD.MM.AA: o ano é 20AA.\n'
   +'- Massa muscular esquelética é a "Massa Muscular Esquelética"/"Skeletal Muscle Mass" (não é a massa magra). Massa livre de gordura é a "Massa Livre de Gordura"/"Fat Free Mass". Percentual de gordura é o "PGC"/"Percentual de Gordura"/"PBF".\n'
   +'- Use ponto decimal. Não transcreva nome, ID, telefone, idade nem qualquer identificador do paciente.\n'
-  +'- Se a foto não for um laudo de composição corporal ou estiver ilegível, devolva "exames":[] e explique em "aviso", em português, numa frase.';
+  +'- Várias imagens podem ser páginas do mesmo laudo: o mesmo exame (mesma data) entra uma vez só.\n'
+  +'- Se a imagem não for um laudo de composição corporal ou estiver ilegível, devolva "exames":[] e explique em "aviso", em português, numa frase.';
 function tpFotoNum(v,lo,hi){var n=typeof v==='number'?v:cliqLe(v);return isFinite(n)&&n>=lo&&n<=hi?Math.round(n*10)/10:NaN;}
 // resposta da IA → linhas para conferir: uma por data (o exame vence o histórico da mesma data), da mais antiga à mais nova
 function tpFotoLinhas(raw){
@@ -10014,14 +10015,38 @@ function tpFotoLinhas(raw){
   });
   return {linhas:Object.keys(porData).sort().map(function(k){return porData[k];}),aviso:String(o.aviso||''),aparelho:String(o.aparelho||'')};
 }
+// Laudo em PDF (professor, 15/12/2026: "pode ser uma foto, pode ser um PDF também"): cada página vira um JPEG do mesmo
+// tamanho da foto, pelo leitor de PDF da importação de diretriz (abrirPdf, pdf.js sob demanda). O PDF não sai inteiro.
+function tpEhPdf(f){return !!f&&(f.type==='application/pdf'||/\.pdf$/i.test(String(f.name||'')));}
+function tpPdfPaginas(file,max){
+  return new Promise(function(res,rej){var fr=new FileReader();fr.onerror=function(){rej(new Error('não foi possível abrir o PDF'));};fr.onload=function(){res(fr.result);};fr.readAsArrayBuffer(file);})
+    .then(function(buf){return abrirPdf(buf);})
+    .then(function(pdf){
+      var n=Math.min(pdf.numPages||0,max||4),imgs=[],chain=Promise.resolve();
+      for(var i=1;i<=n;i++)(function(pg){chain=chain.then(function(){return pdf.getPage(pg).then(function(page){
+        var b=page.getViewport({scale:1}),k=Math.min(3,1600/Math.max(b.width||1,b.height||1)),vp=page.getViewport({scale:k}),cv=document.createElement('canvas');
+        cv.width=Math.max(1,Math.round(vp.width));cv.height=Math.max(1,Math.round(vp.height));
+        var g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height); // JPEG sem fundo sai preto
+        return page.render({canvasContext:g,viewport:vp}).promise.then(function(){var b64=String(cv.toDataURL('image/jpeg',0.85)).split(',')[1]||'';cv.width=cv.height=1;if(b64)imgs.push(b64);});
+      });});})(i);
+      return chain.then(function(){return imgs;});
+    },function(e){throw new Error((e&&e.message)||'não foi possível abrir o PDF');});
+}
+// teto do envio: até 6 imagens (fotos e páginas) e ~3,4 MB de base64, abaixo do limite do corpo da função (~4,5 MB)
+var TP_ARQ_MAX_IMG=6,TP_ARQ_ORCAMENTO=3400000;
+function tpArqCabe(listas){
+  var out=[],total=0,fora=0;
+  (listas||[]).forEach(function(l){(l||[]).forEach(function(b){if(!b)return;if(out.length>=TP_ARQ_MAX_IMG||(out.length&&total+b.length>TP_ARQ_ORCAMENTO)){fora++;return;}out.push(b);total+=b.length;});});
+  return {imgs:out,fora:fora};
+}
 // a foto vai reduzida (lado maior até 1600 px, JPEG): basta para ler os números e não pesa no envio
 function tpFotoReduz(file){
   return new Promise(function(res,rej){
     var fr=new FileReader();
-    fr.onerror=function(){rej(new Error('não foi possível abrir a foto'));};
+    fr.onerror=function(){rej(new Error('não foi possível abrir o arquivo'));};
     fr.onload=function(){
       var img=new Image();
-      img.onerror=function(){rej(new Error('formato de foto não suportado (use JPG ou PNG)'));};
+      img.onerror=function(){rej(new Error('formato não suportado (use foto JPG ou PNG, ou PDF)'));};
       img.onload=function(){
         var M=1600,w=img.naturalWidth||1,h=img.naturalHeight||1,k=Math.min(1,M/Math.max(w,h)),c=document.createElement('canvas');
         c.width=Math.round(w*k);c.height=Math.round(h*k);
@@ -10081,10 +10106,10 @@ function tpRender(root){
         +'<label class="rcv-num"><span>Altura (cm)</span><input type="text" inputmode="decimal" autocomplete="off" data-tp-campo="alt" value="'+esc(pac.alt||'')+'"></label>'
         +'<label class="rcv-num"><span>Peso-meta (kg, opcional)</span><input type="text" inputmode="decimal" autocomplete="off" data-tp-campo="meta" value="'+esc(pac.meta||'')+'"></label></div>'
         +'<div class="tp-dup" data-tp-dup role="status" hidden></div>'
-        +'<div class="rcv-nota" style="margin:-.2rem 0 .5rem">🔒 Só você vê estes pacientes: ficam neste aparelho, na sua conta, e não vão para o servidor. Professores e outros usuários não têm acesso. Não use o nome do paciente.'+(tpFotoLiberada()?' A foto importada passa pela IA só para a leitura e não fica guardada.':'')+'</div></section>'
+        +'<div class="rcv-nota" style="margin:-.2rem 0 .5rem">🔒 Só você vê estes pacientes: ficam neste aparelho, na sua conta, e não vão para o servidor. Professores e outros usuários não têm acesso. Não use o nome do paciente.'+(tpFotoLiberada()?' O arquivo importado passa pela IA só para a leitura e não fica guardado.':'')+'</div></section>'
       +'<section class="rcv-sec"><div class="tp-sec-cab"><div class="rcv-sec-t"><span class="tp-num" aria-hidden="true">2</span>Avaliação corporal</div>'
-        +(tpFotoLiberada()?'<div class="tp-sec-acoes"><button type="button" class="btn btn-outline btn-sm" data-tp-foto title="Ler os dados da foto do laudo de bioimpedância com a IA">📷 Importar foto</button></div>':'')+'</div>'
-        +(tpFotoLiberada()?'<input type="file" accept="image/*" multiple hidden data-tp-foto-in aria-label="Fotos do laudo de bioimpedância">'
+        +(tpFotoLiberada()?'<div class="tp-sec-acoes"><button type="button" class="btn btn-outline btn-sm" data-tp-foto title="Ler os dados do laudo de bioimpedância (foto ou PDF) com a IA">📎 Importar arquivo</button></div>':'')+'</div>'
+        +(tpFotoLiberada()?'<input type="file" accept="image/*,application/pdf,.pdf" multiple hidden data-tp-foto-in aria-label="Laudo de bioimpedância: fotos ou PDF">'
         +'<div class="tp-caixa tp-foto" data-tp-foto-box aria-live="polite" hidden></div>':'')
         +'<div class="tp-add">'+tpCampoData('data-tp-nd',tpHojeISO(),'Data do peso')+'<span class="tp-add-p"><input type="text" inputmode="decimal" autocomplete="off" data-tp-np placeholder="Peso (kg)" aria-label="Peso em kg">'
         +'<button type="button" class="btn btn-primary btn-sm" data-tp-addp>Adicionar</button></span></div>'
@@ -10160,20 +10185,21 @@ function tpRender(root){
     return corpo
       +(isFinite(alt)&&!isFinite(tpAltura(pac.alt))?'<label class="tp-foto-alt"><input type="checkbox" checked data-tp-falt value="'+alt+'"> Usar a altura do laudo ('+tpFmt(alt,0)+' cm) para este paciente</label>':'')
       +'<div class="tp-caixa-acoes"><button type="button" class="btn btn-primary btn-sm" data-tp-foto-ok>Adicionar ao paciente</button><button type="button" class="btn btn-outline btn-sm" data-tp-foto-fecha>Cancelar</button>'
-      +'<span class="rcv-nota">Valores lidos pela IA: confira com o laudo antes de adicionar. O IMC é o do laudo; a plataforma recalcula pela altura.'+(calc?' Com ≈: calculado pelo peso e pelos outros dados da mesma data, que o laudo não imprime.':'')+'</span></div>';
+      +'<span class="rcv-nota">Valores lidos pela IA: confira com o laudo antes de adicionar. O IMC é o do laudo; a plataforma recalcula pela altura.'+(calc?' Com ≈: calculado pelo peso e pelos outros dados da mesma data, que o laudo não imprime.':'')+(r.fora?' '+r.fora+' página'+(r.fora>1?'s ficaram':' ficou')+' de fora (limite do envio): se faltar algum exame, importe esse arquivo sozinho.':'')+'</span></div>';
   }
   function fotoLer(files){
     files=Array.prototype.slice.call(files||[],0,4);if(!files.length)return;
     fotoLinhas=null;
-    fotoBox('<div class="tp-foto-lendo"><span class="tp-foto-spin" aria-hidden="true"></span>Lendo '+(files.length>1?'as '+files.length+' fotos':'a foto')+' com a IA… A foto vai ao servidor só para a leitura e não fica guardada.</div>');
-    Promise.all(files.map(tpFotoReduz)).then(function(imgs){
-      imgs=imgs.filter(Boolean);if(!imgs.length)throw new Error('não foi possível abrir a foto');
-      return aiRequest({system:TP_FOTO_SYS,prompt:'Extraia os dados '+(imgs.length>1?'destes '+imgs.length+' laudos':'deste laudo')+' de bioimpedância. Responda só com o JSON.',imagesBase64:imgs,mediaType:'image/jpeg',maxTokens:1500,model:'claude-sonnet-5-5'});
+    fotoBox('<div class="tp-foto-lendo"><span class="tp-foto-spin" aria-hidden="true"></span>Lendo '+(files.length>1?'os '+files.length+' arquivos':'o arquivo')+' com a IA… O arquivo vai ao servidor só para a leitura e não fica guardado.</div>');
+    var fora=0;
+    Promise.all(files.map(function(f){return tpEhPdf(f)?tpPdfPaginas(f,TP_ARQ_MAX_IMG):tpFotoReduz(f).then(function(b){return [b];});})).then(function(listas){
+      var c=tpArqCabe(listas),imgs=c.imgs;fora=c.fora;if(!imgs.length)throw new Error('não foi possível abrir o arquivo');
+      return aiRequest({system:TP_FOTO_SYS,prompt:'Extraia os dados de bioimpedância '+(imgs.length>1?'destas '+imgs.length+' imagens (fotos ou páginas de PDF, de um ou mais laudos)':'desta imagem do laudo')+'. Responda só com o JSON.',imagesBase64:imgs,mediaType:'image/jpeg',maxTokens:1500,model:'claude-sonnet-5-5'});
     }).then(function(raw){
-      var r=tpFotoLinhas(raw);
-      if(!r.linhas.length){fotoErro(r.aviso||'Nenhum exame com data e peso encontrado na foto.');return;}
+      var r=tpFotoLinhas(raw);if(fora)r.fora=fora;
+      if(!r.linhas.length){fotoErro(r.aviso||'Nenhum exame com data e peso encontrado no arquivo.');return;}
       fotoLinhas=r.linhas;fotoBox(fotoTabela(r));
-    }).catch(function(e){fotoErro('Não foi possível ler a foto: '+((e&&e.message)||e)+'.');});
+    }).catch(function(e){fotoErro('Não foi possível ler o arquivo: '+String((e&&e.message)||e).replace(/\.+$/,'')+'.');});
   }
   function fotoAdiciona(){
     if(!fotoLinhas)return;var n=0,comp=false;
