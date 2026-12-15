@@ -10058,10 +10058,9 @@ function tpFotoReduz(file){
     fr.readAsDataURL(file);
   });
 }
-// PILOTO SÓ DO PROFESSOR (15/12/2026: "Publica apenas inicialmente no painel do professor para que a gente possa
-// testar essa ferramenta se está funcionando ... depois eu autorizo você posteriormente liberar também no painel do
-// aluno"). Para liberar a todos os médicos, esta função passa a devolver true.
-function tpFotoLiberada(){return typeof isAdminUser==='function'&&isAdminUser();}
+// Foi piloto só do professor (15/12/2026: "Publica apenas inicialmente no painel do professor"). Liberado para todos que veem a calculadora (os médicos), depois do piloto do professor (15/12/2026: "Pode liberar
+// para os alunos"). Para voltar ao piloto: return typeof isAdminUser==='function'&&isAdminUser();
+function tpFotoLiberada(){return true;}
 var TP_FCOLS=[['p','Peso (kg)'],['mme','M. muscular (kg)'],['mg','M. gorda (kg)'],['gp','% gordura'],['mm','M. magra (kg)']];
 var TP_CROT={gp:'% gordura',mg:'M. gorda',mm:'M. magra',mme:'M. muscular'},TP_CROT_L={gp:'Percentual de gordura',mg:'Massa gorda em kg',mm:'Massa magra (livre de gordura) em kg',mme:'Massa muscular esquelética em kg'};
 function tpNorm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\s.\-_\/]+/g,'');}

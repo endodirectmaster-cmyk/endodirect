@@ -8,6 +8,10 @@ atualizado: 2026-12-15
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **✅ TRAJETÓRIA DO PESO: "IMPORTAR ARQUIVO" LIBERADO AOS MÉDICOS (2026-12-15, v647).** Depois do teste dele com os dois
+  laudos InBody (a IA leu todos os números certos) e dos ajustes v644–v646, o professor: *"Pode liberar para os alunos."*
+  `tpFotoLiberada()` passou a devolver `true`: todos que veem a calculadora (os médicos, regra de 23/11) têm o botão. Cada
+  leitura usa a API paga (≈ US$ 0,01 por foto ou página), autorizada por ele em 15/12. A IA exige estar logado.
 - **📎 TRAJETÓRIA DO PESO: "IMPORTAR ARQUIVO", FOTO OU PDF DO LAUDO (2026-12-15, v646).** Professor: *"ao invés de ser
   importar foto ... pode ser importar arquivo ... Porque pode ser uma foto, pode ser um PDF também que ele mande da
   bioimpedância"*. O botão virou "📎 Importar arquivo" e aceita imagem e PDF. Cada página do PDF vira um JPEG do tamanho da

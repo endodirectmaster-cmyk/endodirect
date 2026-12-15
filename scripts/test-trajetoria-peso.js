@@ -547,11 +547,11 @@ ok(!/Não se aplica à cirurgia bariátrica\. Faixas de IMC da OMS/.test(html) &
   ok(J("tpFotoLinhas('nada')").linhas.length === 0 && /legíveis/.test(J("tpFotoLinhas('nada')").aviso), 'resposta sem JSON: nada entra, com aviso');
   ok(/Nunca calcule, estime nem invente/.test(run('TP_FOTO_SYS')) && /Não transcreva nome, ID, telefone, idade/.test(run('TP_FOTO_SYS')) && /historico/.test(run('TP_FOTO_SYS')), 'instrução: só números impressos, sem identificar o paciente, com o histórico do laudo');
   // tela: botão, leitura (IA e redução da foto simuladas), conferência e gravação
-  // piloto só do professor (15/12/2026): aluno médico não vê o botão
+  // foi piloto só do professor; liberado aos médicos em 15/12/2026 ("Pode liberar para os alunos")
   run("function isAdminUser(){return !!(currentUser&&currentUser.role==='admin');}");
   const ra = doc.createElement('div'); ra.id = 'calc-foto-aluno'; doc.body.appendChild(ra);
   run("currentUser={id:'u-foto-aluno',role:'aluno'};tpRender(document.getElementById('calc-foto-aluno'))");
-  ok(!ra.querySelector('[data-tp-foto]') && !ra.querySelector('[data-tp-foto-in]') && !/passa pela IA/.test(ra.textContent) && !ra.querySelector('.tp-sec-acoes [data-tp-foto]') && !!ra.querySelector('[data-tp-np]'), 'piloto: o aluno não vê "Importar arquivo" (só o professor)');
+  ok(!!ra.querySelector('[data-tp-foto]') && !!ra.querySelector('[data-tp-foto-in]') && /O arquivo importado passa pela IA/.test(ra.textContent), 'liberado: o aluno médico também vê "Importar arquivo" e o aviso de privacidade');
   run(`var pedidoIA=null;function aiRequest(p){pedidoIA=p;return Promise.resolve(${JSON.stringify(RESP)});}tpFotoReduz=function(){return Promise.resolve('QUJD');};var pdfPedido=null;tpPdfPaginas=function(f,max){pdfPedido=[f.name,max];return Promise.resolve(['UERGMQ','UERGMg']);};tpSel=['kg'];`);
   const rf = doc.createElement('div'); rf.id = 'calc-foto'; doc.body.appendChild(rf);
   run("currentUser={id:'u-foto',role:'admin'};tpRender(document.getElementById('calc-foto'))");

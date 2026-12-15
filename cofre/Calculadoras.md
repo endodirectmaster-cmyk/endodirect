@@ -7,6 +7,9 @@ atualizado: 2026-12-15
 
 ## 📈 TRAJETÓRIA DO PESO NO TRATAMENTO (2026-11-18, sw v450)
 
+> ✅ **v647 (15/12/2026): liberado aos médicos** ("Pode liberar para os alunos"): `tpFotoLiberada()` devolve `true`. Para
+> voltar ao piloto, a linha comentada acima da função.
+>
 > 📎 **v646 (15/12/2026):** "Importar foto" virou **"Importar arquivo"** (foto ou PDF). `tpEhPdf` reconhece o PDF;
 > `tpPdfPaginas(file,max)` abre com `abrirPdf` e renderiza cada página em JPEG (1600 px, 0,85); `tpArqCabe` junta fotos e
 > páginas até 6 imagens e ~3,4 MB, contando o que ficou de fora (aviso na tabela). `TP_FOTO_SYS` fala de "foto ou páginas

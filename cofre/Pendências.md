@@ -5,13 +5,13 @@ atualizado: 2026-12-15
 
 # Pendências
 
-## 📎 IMPORTAR ARQUIVO DO LAUDO, FOTO OU PDF (TRAJETÓRIA DO PESO): PILOTO DO PROFESSOR (15/12/2026, v643–v646)
+## 📎 IMPORTAR ARQUIVO DO LAUDO, FOTO OU PDF (TRAJETÓRIA DO PESO): LIBERADO AOS MÉDICOS (15/12/2026, v643–v647)
 
 - [x] O professor testou com os dois laudos InBody dele (15/12): a IA leu todos os números certos; vieram os ajustes da v644
   (≈ no que o laudo não imprime, peso do meio no gráfico, sem "Colar lista"), v645 (card "Avaliação corporal") e v646
   ("Importar arquivo", foto ou PDF).
 - [ ] Testar um PDF de laudo de verdade (exportado do aparelho ou do LookinBody).
-- [ ] Com o "pode" dele, liberar para os médicos: `tpFotoLiberada()` passa a devolver `true` (ver [[Calculadoras]]).
+- [x] Liberado para os médicos em 15/12 (v647), com o "pode" dele: `tpFotoLiberada()` devolve `true` (ver [[Calculadoras]]).
 
 ## ⏰ RENOVAÇÃO DA ALUNA ESTRANGEIRA (FUNDADORA, PAGA POR WISE): AVISAR ANTES DE 13/12/2027
 
