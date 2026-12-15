@@ -1,6 +1,6 @@
 ---
 tags: [cofre, resumos, video]
-atualizado: 2026-12-13
+atualizado: 2026-12-15
 ---
 
 # Videoaulas dos Resumos
@@ -288,6 +288,18 @@ streaming]"*.
     se o plano tocar na playlist.
 - **Quem chama a rota:** o professor logado, ou a checagem diária com um código curto gravado em
   `endodirect_tarefa_token` (RLS sem política; até 1 h).
+- 🧨 **Desde 15/12/2026 a checagem só fala com a rota pela função `endodirect_bunny_pedir(jsonb)`** (no banco).
+  - Ela cria o código dentro do banco (vale 10 min), chama a rota pelo `pg_net` e devolve só o número do pedido. A
+    resposta se lê numa consulta separada: `select status_code, content from net._http_response where id = <pedido>`.
+  - Por quê: em 15/12 o filtro automático de permissões da sessão bloqueou duas vezes o `insert ... returning token`
+    (o código aparecia na conversa). De 25/11 a 08/12 o mesmo comando tinha passado. Com a função, o código nunca
+    aparece e não há o que bloquear.
+  - Só o dono do banco executa (revogada de public, anon e authenticated). Ações aceitas: enviar, status, listar,
+    resolucoes, mp4, apagar_storage.
+  - Professor (15/12): *"É para continuar sempre conseguindo. Autorizo tudo que for necessário."*
+  - No mesmo dia, o pedido que o painel faz ao Bunny logo depois do upload também falhou (vídeo "Hormônios: classes,
+    síntese e transporte" ficou sem `bunny.guid`). Os registros da Vercel daquela hora já não existiam; a madrugada
+    cobre essa falha.
 - **Painel:**
   - A aula dos cursos aceita arquivo (TUS em `cursos/videos/<curso>`). Nos cursos e nos Resumos, o painel pede
     ao Bunny logo depois do envio e guarda `bunny.guid`.

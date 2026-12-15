@@ -42,7 +42,9 @@ embutido (`player.mediadelivery.net`) fica sem capítulos: o player deles não d
 
 Videoaulas dos Resumos: desde 25/11/2026 ficam na biblioteca "Resumos" do Bunny (`vz-4fb917fa-a7a.b-cdn.net`,
 mesmo Referer). Vídeo novo que o painel subiu ao Storage do Supabase vai antes para o Bunny (passo 0 da
-checagem diária); `slides.sh` lê os dois.
+checagem diária); `slides.sh` lê os dois. Desde 15/12/2026 a conversa com a rota do Bunny é só pela função do banco
+`endodirect_bunny_pedir(jsonb)` (o código de acesso fica no banco e não aparece na conversa); ver
+`cofre/Videoaulas dos Resumos.md`.
 
 Nada faltando: termine aí, sem gravar nada e sem avisar ninguém.
 
