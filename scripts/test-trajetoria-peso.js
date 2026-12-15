@@ -464,6 +464,15 @@ ok(!/Não se aplica à cirurgia bariátrica\. Faixas de IMC da OMS/.test(html) &
   ok(/>40,0%</.test(s1) && />36,0%</.test(s1), 'valores da gordura no 1º e no último ponto');
   run("tpSel=['kg','mg','mm','ca','din']"); const s2 = run("tpGraficoSVG(RM,'kg',RM.pts[0].t,900,0,tpVista(RM,RM.pts[0].t))");
   ok((s2.match(/<polyline /g) || []).length === 5 && /massa gorda \(kg\)/.test(s2) && /circunferência abdominal \(cm, eixo à direita\)/.test(s2) && /dinamometria \(kgf, escala própria\)/.test(s2), 'mesma unidade divide o eixo (kg); a 2ª unidade vai à direita; a 3ª, escala própria');
+  // valores do meio da massa gorda e da massa magra com várias curvas (professor, 15/12/2026: "Não apareceu os valores
+  // intermediários no meio do gráfico, de massa gorda e massa magra")
+  run(`var RG=tpAnalisa({alt:'168',pesos:[{d:'2026-03-05',p:'102',mg:'44',mm:'57'},{d:'2026-05-05',p:'98',mg:'41',mm:'56,5'},{d:'2026-07-05',p:'93',mg:'37',mm:'56'},{d:'2026-09-05',p:'87',mg:'33',mm:'55'},{d:'2026-11-05',p:'82',mg:'30',mm:'53'}],meds:[{n:'Semaglutida SC',dose:'0,25 mg/sem',ini:'2026-03-05'}]});`);
+  run("tpSel=['kg','imc','pct','gp','mg','mm']");
+  for (const larg of [1900, 900]) {
+    const sg = run(`tpGraficoSVG(RG,'kg',RG.pts[0].t,${larg},0,tpVista(RG,RG.pts[0].t))`);
+    const meioG = ['41,0 kg', '37,0 kg', '33,0 kg'].filter((t) => sg.indexOf('>' + t + '<') >= 0), meioM = ['56,5 kg', '56,0 kg', '55,0 kg'].filter((t) => sg.indexOf('>' + t + '<') >= 0);
+    ok(meioG.length === 3 && meioM.length === 3, 'com 6 curvas (' + larg + ' px): massa gorda e massa magra com o valor de cada medida do meio', meioG.join(' | ') + ' · ' + meioM.join(' | '));
+  }
   run("tpSel=['rcq','rce']"); const s3 = run("tpGraficoSVG(RM,'ser',RM.pts[0].t,900,0,tpVista(RM,RM.pts[0].t))");
   ok(/>0,9[0-9]</.test(s3) && /cintura\/quadril/.test(s3) && /aria-label="Curva do cintura\/quadril, cintura\/altura/.test(s3) && (s3.match(/class="tp-seta"/g) || []).length === 1, 'só as relações: eixo com centésimos e a seta da medicação na 1ª curva');
   run("tpSel=['kg']");

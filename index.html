@@ -9702,8 +9702,13 @@ function tpGraficoSVG(r,modo,baseT,larg,alto,vis){
       [[7,15,'start'],[-7,15,'end'],[0,16,'middle'],[7,-6,'start'],[-7,-6,'end']]);
     if(xy2)for(var jM=1;jM<xy2.length-1;jM++)rotMeio(xy2[jM],tpFmt(r.s2[jM].p,1)+' kg',[[0,-8,'middle'],[7,-7,'start'],[-7,-7,'end'],[0,16,'middle']]);
   }
-  // com até 2 parâmetros, também o número de cada medida do meio das curvas de cima (o que não couber fica na dica)
-  if(ex.length===1)ex.forEach(function(sx,ie){var q=xyEx[ie];for(var k=1;k<q.length-1;k++)rotMeio(q[k],tpFmtPar(sx,sx.pts[k].v),[[0,-8,'middle'],[7,-7,'start'],[-7,-7,'end'],[0,16,'middle']]);});
+  // O número de cada medida do meio das curvas de cima (professor, 15/12/2026, com peso, IMC, variação e composição
+  // marcados: "Não apareceu os valores intermediários no meio do gráfico, de massa gorda e massa magra"). Composição e
+  // medidas sempre, primeiro (têm a vez na disputa por espaço); IMC e variação, que repetem o peso, só quando são a
+  // única curva de cima. O que não couber sem encostar em outro número fica na dica do ponto.
+  var ordMeio=[];ex.forEach(function(sx,ie){if(!/^(imc|pct|kg)$/.test(sx.k))ordMeio.push(ie);});
+  if(ex.length===1&&!ordMeio.length)ordMeio.push(0);
+  ordMeio.forEach(function(ie){var sx=ex[ie],q=xyEx[ie];for(var k=1;k<q.length-1;k++)rotMeio(q[k],tpFmtPar(sx,sx.pts[k].v),[[0,-8,'middle'],[7,-7,'start'],[-7,-7,'end'],[0,16,'middle'],[7,14,'start'],[-7,14,'end']]);});
   // o peso em cada seta (professor, 19/11/2026: "faltou o peso na dose de 0,5 mg por semana, no gráfico, e também não
   // está registrado na dose de 1 mg"): acima e à direita do ponto; se bater, à esquerda ou embaixo. Sem pesagem no
   // dia, o valor é o da curva (≈; no celular, só os pesados de fato). Vem depois do 1º, do último e do menor peso, que têm
