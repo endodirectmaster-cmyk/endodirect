@@ -10048,6 +10048,10 @@ function tpFotoReduz(file){
     fr.readAsDataURL(file);
   });
 }
+// PILOTO SÓ DO PROFESSOR (15/12/2026: "Publica apenas inicialmente no painel do professor para que a gente possa
+// testar essa ferramenta se está funcionando ... depois eu autorizo você posteriormente liberar também no painel do
+// aluno"). Para liberar a todos os médicos, esta função passa a devolver true.
+function tpFotoLiberada(){return typeof isAdminUser==='function'&&isAdminUser();}
 var TP_FCOLS=[['p','Peso (kg)'],['mme','M. muscular (kg)'],['mg','M. gorda (kg)'],['gp','% gordura'],['mm','M. magra (kg)']];
 var TP_CROT={gp:'% gordura',mg:'M. gorda',mm:'M. magra',mme:'M. muscular'},TP_CROT_L={gp:'Percentual de gordura',mg:'Massa gorda em kg',mm:'Massa magra (livre de gordura) em kg',mme:'Massa muscular esquelética em kg'};
 function tpNorm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\s.\-_\/]+/g,'');}
@@ -10092,11 +10096,11 @@ function tpRender(root){
         +'<label class="rcv-num"><span>Altura (cm)</span><input type="text" inputmode="decimal" autocomplete="off" data-tp-campo="alt" value="'+esc(pac.alt||'')+'"></label>'
         +'<label class="rcv-num"><span>Peso-meta (kg, opcional)</span><input type="text" inputmode="decimal" autocomplete="off" data-tp-campo="meta" value="'+esc(pac.meta||'')+'"></label></div>'
         +'<div class="tp-dup" data-tp-dup role="status" hidden></div>'
-        +'<div class="rcv-nota" style="margin:-.2rem 0 .5rem">🔒 Só você vê estes pacientes: ficam neste aparelho, na sua conta, e não vão para o servidor. Professores e outros usuários não têm acesso. Não use o nome do paciente. A foto importada passa pela IA só para a leitura e não fica guardada.</div></section>'
+        +'<div class="rcv-nota" style="margin:-.2rem 0 .5rem">🔒 Só você vê estes pacientes: ficam neste aparelho, na sua conta, e não vão para o servidor. Professores e outros usuários não têm acesso. Não use o nome do paciente.'+(tpFotoLiberada()?' A foto importada passa pela IA só para a leitura e não fica guardada.':'')+'</div></section>'
       +'<section class="rcv-sec"><div class="tp-sec-cab"><div class="rcv-sec-t"><span class="tp-num" aria-hidden="true">2</span>Peso</div>'
-        +'<div class="tp-sec-acoes"><button type="button" class="btn btn-outline btn-sm" data-tp-foto title="Ler os dados da foto do laudo de bioimpedância com a IA">📷 Importar foto</button><button type="button" class="btn btn-outline btn-sm" data-tp-colar>Colar lista</button></div></div>'
-        +'<input type="file" accept="image/*" multiple hidden data-tp-foto-in aria-label="Fotos do laudo de bioimpedância">'
-        +'<div class="tp-caixa tp-foto" data-tp-foto-box aria-live="polite" hidden></div>'
+        +'<div class="tp-sec-acoes">'+(tpFotoLiberada()?'<button type="button" class="btn btn-outline btn-sm" data-tp-foto title="Ler os dados da foto do laudo de bioimpedância com a IA">📷 Importar foto</button>':'')+'<button type="button" class="btn btn-outline btn-sm" data-tp-colar>Colar lista</button></div></div>'
+        +(tpFotoLiberada()?'<input type="file" accept="image/*" multiple hidden data-tp-foto-in aria-label="Fotos do laudo de bioimpedância">'
+        +'<div class="tp-caixa tp-foto" data-tp-foto-box aria-live="polite" hidden></div>':'')
         +'<div class="tp-add">'+tpCampoData('data-tp-nd',tpHojeISO(),'Data do peso')+'<span class="tp-add-p"><input type="text" inputmode="decimal" autocomplete="off" data-tp-np placeholder="Peso (kg)" aria-label="Peso em kg">'
         +'<button type="button" class="btn btn-primary btn-sm" data-tp-addp>Adicionar</button></span></div>'
         +(pac.comp?'<div class="tp-add tp-add-comp">'+['gp','mg','mm','mme'].map(function(c){return '<input type="text" inputmode="decimal" autocomplete="off" data-tp-nc="'+c+'" placeholder="'+TP_CROT[c]+'" aria-label="'+TP_CROT_L[c]+', desta pesagem">';}).join('')+'</div>':'')

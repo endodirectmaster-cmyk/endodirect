@@ -5,6 +5,12 @@ atualizado: 2026-12-15
 
 # Pendências
 
+## 📷 IMPORTAR FOTO DO LAUDO (TRAJETÓRIA DO PESO): PILOTO DO PROFESSOR (15/12/2026, v643)
+
+- [ ] O professor testa com os dois laudos InBody dele (29/10/2025 e 15/07/2026, com o histórico de 11/03/2026) e confere
+  os números lidos pela IA.
+- [ ] Com o "pode" dele, liberar para os médicos: `tpFotoLiberada()` passa a devolver `true` (ver [[Calculadoras]]).
+
 ## ⏰ RENOVAÇÃO DA ALUNA ESTRANGEIRA (FUNDADORA, PAGA POR WISE): AVISAR ANTES DE 13/12/2027
 
 Acesso Gold anual de Sócio-fundador liberado à mão em 13/12/2026 (`endodirect_acessos`, `provider='manual'`,

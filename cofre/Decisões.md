@@ -8,6 +8,16 @@ atualizado: 2026-12-15
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **📷 TRAJETÓRIA DO PESO: IMPORTAR A FOTO DO LAUDO DE BIOIMPEDÂNCIA PELA IA, PILOTO DO PROFESSOR (2026-12-15, v643).**
+  Professor, com dois laudos InBody dele: *"importar os dados por IA a partir de fotos ... extrair esses dados sem
+  precisar que eu digite na plataforma"*. Prévia aprovada: *"Publica apenas inicialmente no painel do professor ... depois
+  eu autorizo você posteriormente liberar também no painel do aluno"* e *"a intenção é ser vinculada a IA, sendo cobrada
+  na API paga"* (exceção autorizada à regra de 30/11). Botão "Importar foto" (só `isAdminUser`, função
+  `tpFotoLiberada`); a foto reduzida (1600 px, JPEG) vai pelo `aiRequest` (`TP_FOTO_SYS`) só para a leitura;
+  tabela para conferir/corrigir antes de gravar no aparelho; lê também o histórico do laudo. OCR no aparelho testado
+  antes e descartado (perdeu peso, IMC, % de gordura e massa muscular). Junto: massa muscular esquelética (`mme`) como
+  campo da composição e parâmetro do gráfico; "Composição da perda" só quando a gordura caiu (dava 189% nos laudos dele).
+  Próximo: o professor testa com os laudos dele; com o "pode", `tpFotoLiberada` passa a `true` para os médicos.
 - **🔢 TRAJETÓRIA DO PESO: VALORES DO MEIO TAMBÉM NO IMC E NA VARIAÇÃO (2026-12-15, v642).** Professor, com novo print
   da tela cheia: "O dado no meio do gráfico de IMC e variação do peso também não apareceram." Toda curva de cima ganha o
   valor de cada medida do meio (composição e medidas primeiro, depois IMC e variação), com 8 posições possíveis ao
