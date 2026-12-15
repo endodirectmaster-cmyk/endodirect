@@ -326,6 +326,9 @@ ok(root.querySelector('[data-tp-pac]').options.length === 1 && root.querySelecto
   ok((sc.match(/<polyline /g) || []).length === 2 && /stroke="#fb923c"/.test(sc) && /stroke="#34d399"/.test(sc) && /massa gorda \(% de gordura\)/.test(sc) && /massa magra/.test(sc) && />40,0 kg \(40,0%\)</.test(sc) && />58,0 kg</.test(sc) && /massa \(kg\)/.test(sc), 'gráfico de composição: massa gorda (com %) e massa magra, com legenda');
   ok((sc.match(/class="tp-seta"/g) || []).length === 1 && !/tp-seta-p/.test(sc), 'na composição, a seta da medicação fica na curva da massa gorda, sem o peso ao lado');
   ok(/Composição corporal \(01\/01\/26 → 01\/06\/26\): gordura 40,0 → 35,6%; massa gorda 40,0 → 32,0 kg; massa magra 60,0 → 58,0 kg \(20% do peso perdido foi massa magra\)/.test(run('tpResumoTexto({alt:"168",pesos:[{d:"2026-01-01",p:"100",gp:"40"},{d:"2026-06-01",p:"90",mg:"32",mm:"58"}],meds:[]})')), 'resumo copiado com a composição');
+  // gordura subindo com perda de peso: sem "Composição da perda" (laudos do professor, 15/12/2026, davam "189%")
+  run(`var RCF=tpAnalisa({alt:'184',pesos:[{d:'2025-10-29',p:'89,5',mg:'15,9',mm:'73,6'},{d:'2026-07-15',p:'87,7',mg:'17,5',mm:'70,2'}],meds:[]});`);
+  ok(!isFinite(run('tpCompResumo(RCF).fMagra')) && !/Composição da perda/.test(run('tpKpisHTML(RCF)')) && /Massa magra/.test(run('tpKpisHTML(RCF)')), 'gordura subiu: sem o quadro "Composição da perda" (a conta passaria de 100%)');
   // número em cada medida do meio, não só na 1ª e na última (professor, 19/11/2026: "faltou os percentuais de gordura,
   // massa gorda e massa magra no meio do tratamento também")
   run(`var RC5=tpAnalisa({alt:'168',comp:true,pesos:[{d:'2025-11-10',p:'98',gp:'45',mg:'44',mm:'53'},{d:'2026-01-10',p:'90',mg:'38',mm:'52'},
@@ -344,15 +347,15 @@ ok(root.querySelector('[data-tp-pac]').options.length === 1 && root.querySelecto
   run("currentUser={id:'u4',role:'admin'};tpRender(document.getElementById('calc4'))");
   ok(!r4.querySelector('[data-tp-nc]') && !!r4.querySelector('[data-tp-comp]'), 'composição desligada: só a caixa para ligar');
   const cb = r4.querySelector('[data-tp-comp]'); cb.checked = true; cb.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
-  ok(r4.querySelectorAll('[data-tp-nc]').length === 3 && J("ls['trajpeso_u4'].pac[0].comp") === true, 'ligada: % de gordura, massa gorda e massa magra na linha de adicionar');
+  ok(r4.querySelectorAll('[data-tp-nc]').length === 4 && !!r4.querySelector('[data-tp-nc="mme"]') && J("ls['trajpeso_u4'].pac[0].comp") === true, 'ligada: % de gordura, massa gorda, massa magra e massa muscular na linha de adicionar');
   setv(r4.querySelector('[data-tp-nd]'), '2026-01-01', 'change'); setv(r4.querySelector('[data-tp-np]'), '100'); setv(r4.querySelector('[data-tp-nc="gp"]'), '40');
   r4.querySelector('[data-tp-addp]').click();
   setv(r4.querySelector('[data-tp-nd]'), '2026-06-01', 'change'); setv(r4.querySelector('[data-tp-np]'), '90'); setv(r4.querySelector('[data-tp-nc="mm"]'), '58');
   r4.querySelector('[data-tp-addp]').click();
   ok(J("ls['trajpeso_u4'].pac[0].pesos").map((x) => (x.gp || '') + '/' + (x.mm || '')).join() === '40/,/58' && r4.querySelector('[data-tp-nc="gp"]').value === '', 'a composição vai junto com o peso e os campos se limpam');
-  ok(r4.querySelector('[data-tp-pc="mg"][data-tp-pci="0"]').placeholder === '≈ 40,0 kg' && r4.querySelector('[data-tp-pc="gp"][data-tp-pci="1"]').placeholder === '≈ 35,6%', 'na lista, os valores calculados aparecem como sugestão');
+  ok(r4.querySelector('[data-tp-pc="mg"][data-tp-pci="0"]').placeholder === '≈ 40,0' && r4.querySelector('[data-tp-pc="gp"][data-tp-pci="1"]').placeholder === '≈ 35,6%', 'na lista, os valores calculados aparecem como sugestão');
   setv(r4.querySelector('[data-tp-pc="gp"][data-tp-pci="1"]'), '35');
-  ok(J("ls['trajpeso_u4'].pac[0].pesos[1].gp") === '35' && r4.querySelector('[data-tp-pc="mg"][data-tp-pci="1"]').placeholder === '≈ 31,5 kg', 'editar na lista recalcula a sugestão');
+  ok(J("ls['trajpeso_u4'].pac[0].pesos[1].gp") === '35' && r4.querySelector('[data-tp-pc="mg"][data-tp-pci="1"]').placeholder === '≈ 31,5', 'editar na lista recalcula a sugestão');
   ok(/Massa magra/.test(r4.querySelector('[data-tp-res]').textContent) && !!r4.querySelector('[data-tp-par="mg"]') && !!r4.querySelector('[data-tp-par="mm"]') && !!r4.querySelector('[data-tp-par="gp"]'), 'quadros e botões da composição na tela');
   run("tpSel=['kg']"); r4.querySelector('[data-tp-par="mg"]').click(); r4.querySelector('[data-tp-par="mm"]').click(); r4.querySelector('[data-tp-par="kg"]').click();
   ok(/massa gorda \(% de gordura\)/.test(r4.querySelector('.tp-graf').innerHTML) && run('tpModo') === 'comp', 'massa gorda + massa magra marcadas: o gráfico de composição de antes, com as duas massas');
@@ -517,9 +520,57 @@ ok(!/Não se aplica à cirurgia bariátrica\. Faixas de IMC da OMS/.test(html) &
   ok(/p\.medidas=true/.test(html) && /x\.ca=c\[1\];x\.cq=c\[2\];x\.cp=c\[3\];x\.din=c\[4\]/.test(html), 'o exemplo traz medidas e dinamometria');
 }
 
-if (falhas.length) {
-  console.error('✗ Trajetória do peso:');
-  falhas.forEach((f) => console.error('  - ' + f));
-  process.exit(1);
-}
-console.log('✓ Trajetória do peso: curva de peso/IMC/% com uma seta na curva em cada dose, perda desde cada início, 3 meses, menor peso e reganho; dados só no aparelho');
+// 6) IMPORTAR DA FOTO DO LAUDO (professor, 15/12/2026: "importar os dados por IA a partir de fotos ... extrair esses
+// dados sem precisar que eu digite na plataforma")
+(async () => {
+  const RESP = JSON.stringify({ aparelho: 'InBody 270', aviso: '', exames: [
+    { data: '2026-07-15', origem: 'exame', peso_kg: 87.7, massa_muscular_esqueletica_kg: 39.8, massa_gordura_kg: 17.5, percentual_gordura: 20.0, massa_livre_gordura_kg: 70.2, imc: 25.9, altura_cm: 184 },
+    { data: '2026-03-11', origem: 'historico', peso_kg: 110.9, massa_muscular_esqueletica_kg: 43.3, percentual_gordura: 30.9 },
+    { data: '2025-10-29', origem: 'exame', peso_kg: 89.5, massa_muscular_esqueletica_kg: 42.0, massa_gordura_kg: 15.9, percentual_gordura: 17.8, massa_livre_gordura_kg: 73.6, imc: 26.2, altura_cm: 185 },
+    { data: '2025-10-29', origem: 'historico', peso_kg: 89.5 },
+    { data: 'sem data', peso_kg: 80 }, { data: '2026-01-01', peso_kg: 900 }] });
+  const L = J('tpFotoLinhas(' + JSON.stringify('Aqui está: ' + RESP) + ')');
+  ok(L.linhas.map((x) => x.d + (x.hist ? 'h' : '')).join() === '2025-10-29,2026-03-11h,2026-07-15' && L.aparelho === 'InBody 270', 'leitura: uma linha por data, o exame vence o histórico, sem data ou peso absurdo fica fora');
+  ok(L.linhas[0].mme === 42 && L.linhas[0].mg === 15.9 && L.linhas[0].gp === 17.8 && L.linhas[0].mm === 73.6 && L.linhas[2].alt === 184, 'leitura: massa muscular, massa gorda, % de gordura, massa magra e altura');
+  ok(J("tpFotoLinhas('nada')").linhas.length === 0 && /legíveis/.test(J("tpFotoLinhas('nada')").aviso), 'resposta sem JSON: nada entra, com aviso');
+  ok(/Nunca calcule, estime nem invente/.test(run('TP_FOTO_SYS')) && /Não transcreva nome, ID, telefone, idade/.test(run('TP_FOTO_SYS')) && /historico/.test(run('TP_FOTO_SYS')), 'instrução: só números impressos, sem identificar o paciente, com o histórico do laudo');
+  // tela: botão, leitura (IA e redução da foto simuladas), conferência e gravação
+  run(`var pedidoIA=null;function aiRequest(p){pedidoIA=p;return Promise.resolve(${JSON.stringify(RESP)});}tpFotoReduz=function(){return Promise.resolve('QUJD');};tpSel=['kg'];`);
+  const rf = doc.createElement('div'); rf.id = 'calc-foto'; doc.body.appendChild(rf);
+  run("currentUser={id:'u-foto',role:'admin'};tpRender(document.getElementById('calc-foto'))");
+  ok(!!rf.querySelector('[data-tp-foto]') && !!rf.querySelector('input[type=file][data-tp-foto-in][accept="image/*"][multiple]') && rf.querySelector('[data-tp-foto-box]').hidden, 'botão "Importar foto" na seção do peso, com a escolha de fotos');
+  ok(/A foto importada passa pela IA só para a leitura e não fica guardada/.test(rf.textContent), 'aviso de privacidade fala da foto');
+  const fin = rf.querySelector('[data-tp-foto-in]');
+  Object.defineProperty(fin, 'files', { value: [{ name: 'a.jpg' }, { name: 'b.jpg' }], configurable: true });
+  fin.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+  ok(/Lendo as 2 fotos com a IA/.test(rf.querySelector('[data-tp-foto-box]').textContent), 'mostra que está lendo');
+  await new Promise((r) => setTimeout(r, 30));
+  const ped = run('pedidoIA');
+  ok(ped && ped.imagesBase64.length === 2 && ped.mediaType === 'image/jpeg' && ped.model === 'claude-sonnet-5-5' && ped.system === run('TP_FOTO_SYS'), 'pedido à IA: as fotos reduzidas, com a instrução de leitura');
+  const box = rf.querySelector('[data-tp-foto-box]');
+  ok(box.querySelectorAll('.tp-foto-l:not(.tp-foto-h)').length === 3 && /histórico do laudo/.test(box.textContent) && /InBody 270/.test(box.textContent) && box.querySelector('[data-tp-fv="mme"][data-tp-fi="0"]').value === '42,0', 'tabela para conferir: 3 exames, o do histórico marcado, valores editáveis');
+  ok(!!box.querySelector('[data-tp-falt][value="184"]'), 'oferece a altura do laudo (o exame mais recente) quando o paciente está sem altura');
+  setv(box.querySelector('[data-tp-fv="p"][data-tp-fi="2"]'), '87,6');
+  box.querySelector('[data-tp-fsel="1"]').checked = false;
+  box.querySelector('[data-tp-foto-ok]').click();
+  const pf = J("ls['trajpeso_u-foto'].pac[0]");
+  ok(pf.pesos.map((x) => x.d + '=' + x.p).join() === '2025-10-29=89,5,2026-07-15=87,6' && pf.comp === true && pf.alt === '184', 'grava só os marcados, com a correção do médico, liga a composição e põe a altura');
+  ok(pf.pesos[0].mme === '42,0' && pf.pesos[0].mg === '15,9' && pf.pesos[0].gp === '17,8' && pf.pesos[0].mm === '73,6', 'massa muscular, massa gorda, % de gordura e massa magra gravadas na pesagem');
+  ok(!!rf.querySelector('[data-tp-par="mme"]') === true || run("Object.keys(tpSeries(tpAnalisa(tpCarrega().pac[0]),0)).indexOf('mme')>=0"), 'massa muscular vira parâmetro do gráfico');
+  ok(/Massa muscular esquelética/.test(rf.querySelector('[data-tp-res]').textContent) && /42,0 → 39,8/.test(rf.querySelector('[data-tp-res]').textContent), 'quadro da massa muscular esquelética');
+  // erro da IA: aviso, nada gravado
+  run("aiRequest=function(){return Promise.reject(new Error('Entre na sua conta para usar os recursos de IA.'));}");
+  const fin2 = rf.querySelector('[data-tp-foto-in]');
+  Object.defineProperty(fin2, 'files', { value: [{ name: 'c.jpg' }], configurable: true });
+  fin2.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+  await new Promise((r) => setTimeout(r, 30));
+  ok(/Não foi possível ler a foto: Entre na sua conta/.test(rf.querySelector('[data-tp-foto-box]').textContent) && J("ls['trajpeso_u-foto'].pac[0].pesos").length === 2, 'falha da IA: avisa e não grava nada');
+  run("tpSel=['kg']");
+
+  if (falhas.length) {
+    console.error('✗ Trajetória do peso:');
+    falhas.forEach((f) => console.error('  - ' + f));
+    process.exit(1);
+  }
+  console.log('✓ Trajetória do peso: curva de peso/IMC/% com uma seta na curva em cada dose, perda desde cada início, 3 meses, menor peso e reganho; dados só no aparelho');
+})();

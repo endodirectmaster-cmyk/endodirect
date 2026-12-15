@@ -766,6 +766,22 @@ html[data-theme="light"] #login-screen{box-shadow:inset 0 env(safe-area-inset-to
   .tp-add-med .tp-am-n{grid-column:auto}
 }
 .tp-add-comp input{flex:1 1 0;width:auto;min-width:0}
+.tp-foto-lendo{display:flex;align-items:center;gap:.5rem;font-size:.78rem;color:var(--t2);line-height:1.4}
+.tp-foto-spin{flex:none;width:1rem;height:1rem;border-radius:50%;border:2px solid var(--bd2);border-top-color:var(--blue2);animation:tpGira .8s linear infinite}
+@keyframes tpGira{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.tp-foto-spin{animation:none}}
+.tp-foto-erro{font-size:.78rem;color:var(--tx);line-height:1.4}
+.tp-foto-cab{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem;margin-bottom:.45rem;font-size:.8rem}
+.tp-foto-cab span{font-size:.72rem;color:var(--t3)}
+.tp-foto-tab{overflow-x:auto;display:flex;flex-direction:column;gap:.3rem;padding-bottom:2px}
+.tp-foto-l{display:grid;grid-template-columns:1.2rem 6.4rem repeat(5,minmax(4.1rem,1fr)) 2.6rem;gap:.3rem;align-items:center;min-width:35rem}
+.tp-foto-l input[type=text]{width:100%;min-width:0;padding-left:.45rem;padding-right:.3rem;font-variant-numeric:tabular-nums}
+.tp-foto-h span{font-size:.64rem;font-weight:700;letter-spacing:.03em;color:var(--t3);text-transform:uppercase;line-height:1.2}
+.tp-foto-d{font-size:.78rem;font-weight:600;color:var(--tx);display:flex;flex-direction:column;line-height:1.25;font-variant-numeric:tabular-nums}
+.tp-foto-d small{font-size:.64rem;font-weight:500;color:var(--t3)}
+.tp-foto-d .tp-foto-sub{color:var(--gold)}
+.tp-foto-imc{font-size:.76rem;color:var(--t2);font-variant-numeric:tabular-nums;text-align:center}
+.tp-foto-alt{display:flex;align-items:center;gap:.45rem;font-size:.76rem;color:var(--t2);margin-top:.5rem}
 .tp-pars{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem;margin:0 0 .6rem}
 .tp-pars-t{font-size:.7rem;color:var(--t3);margin-right:.1rem}
 .tp-pars button{display:inline-flex;align-items:center;gap:.32rem;font:inherit;font-size:.72rem;font-weight:600;border:1px solid var(--bd2);background:transparent;color:var(--t2);border-radius:999px;padding:.26rem .62rem .26rem .45rem;cursor:pointer;white-space:nowrap;line-height:1.2}
@@ -778,14 +794,14 @@ html[data-theme="light"] #login-screen{box-shadow:inset 0 env(safe-area-inset-to
 .tp-add-mc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem;margin-top:-.25rem}
 .tp-add-mc input{width:100%;min-width:0}
 .tp-lpc.tp-lpm{grid-template-columns:repeat(4,minmax(0,1fr))}
-.tp-lpm label{display:flex;flex-direction:column;gap:.12rem;min-width:0}
-.tp-lpm label>span{font-size:.62rem;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tp-lpm input{width:100%;min-width:0}
-@media (max-width:560px){.tp-add-mc,.tp-lpc.tp-lpm{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tp-lpm label,.tp-lpcomp label{display:flex;flex-direction:column;gap:.12rem;min-width:0}
+.tp-lpm label>span,.tp-lpcomp label>span{font-size:.62rem;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tp-lpm input,.tp-lpcomp input{width:100%;min-width:0}
+@media (max-width:560px){.tp-add-mc,.tp-lpc,.tp-lpc.tp-lpm{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tp-res-sec>.tp-pars{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
   .tp-res-sec>.tp-pars::-webkit-scrollbar{display:none}
   .tp-res-sec>.tp-pars button,.tp-res-sec>.tp-pars .tp-pars-t{flex:none}}
-.tp-lpc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;margin:-.05rem 2.4rem .35rem 0;padding:0 0 .45rem .55rem;border-left:2px solid var(--bd2);border-bottom:1px dashed var(--bd)}
+.tp-lpc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem;margin:-.05rem 2.4rem .35rem 0;padding:0 0 .45rem .55rem;border-left:2px solid var(--bd2);border-bottom:1px dashed var(--bd)}
 .tp-vazio{font-size:.78rem;color:var(--t3);padding:.7rem 0}
 .tp-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.5rem;margin-bottom:.6rem}
 .tp-kpi{border:1px solid var(--bd);border-radius:var(--rs);padding:.55rem .65rem;background:var(--s2);min-width:0}
@@ -9313,7 +9329,9 @@ function tpComp(x,p){
 function tpCompResumo(r){
   var l=r.comp||[];if(!l.length)return null;
   var a=l[0],z=l[l.length-1],o={a:a,z:z,um:l.length===1};
-  if(!o.um){o.dMg=z.c.mg-a.c.mg;o.dMm=z.c.mm-a.c.mm;o.dP=z.p-a.p;if(o.dP<=-1)o.fMagra=Math.max(0,-o.dMm)/(-o.dP)*100;}
+  // "Composição da perda" só quando houve perda de peso E de gordura: com a gordura subindo (laudos reais do professor,
+  // 15/12/2026: −1,8 kg de peso, +1,6 kg de gordura, −3,4 kg de massa magra) a conta dava "189% massa magra".
+  if(!o.um){o.dMg=z.c.mg-a.c.mg;o.dMm=z.c.mm-a.c.mm;o.dP=z.p-a.p;if(o.dP<=-1&&o.dMg<0)o.fMagra=Math.min(100,Math.max(0,-o.dMm)/(-o.dP)*100);}
   return o;
 }
 // MEDIDAS CORPORAIS E DINAMOMETRIA (opcional; Dr. Eduardo, pelo professor, 15/12/2026: "faltou um campo pra
@@ -9348,6 +9366,7 @@ var TP_PAR=[
   {k:'gp',chip:'% gordura',nome:'% de gordura',un:'%',dec:1,g:'gp',cor:'#f472b6',min:5},
   {k:'mg',chip:'Massa gorda',nome:'massa gorda',un:' kg',dec:1,g:'kg',cor:'#fb923c',min:5},
   {k:'mm',chip:'Massa magra',nome:'massa magra',un:' kg',dec:1,g:'kg',cor:'#34d399',min:5},
+  {k:'mme',chip:'Massa muscular',nome:'massa muscular esquelética',un:' kg',dec:1,g:'kg',cor:'#a3e635',min:5},
   {k:'ca',chip:'Circ. abdominal',nome:'circunferência abdominal',un:' cm',dec:1,g:'cm',cor:'#f59e0b',min:10},
   {k:'cq',chip:'Quadril',nome:'quadril',un:' cm',dec:1,g:'cm',cor:'#a78bfa',min:10},
   {k:'cp',chip:'Panturrilha',nome:'panturrilha',un:' cm',dec:1,g:'cm',cor:'#2dd4bf',min:10},
@@ -9366,7 +9385,7 @@ function tpSeries(r,baseT){
     var l=[];
     r.pts.forEach(function(x){
       var v=s.k==='kg'?x.p:s.k==='imc'?(isFinite(r.alt)?x.p/(r.alt*r.alt):NaN):s.k==='pct'?(x.p-base)/base*100
-        :(s.k==='gp'||s.k==='mg'||s.k==='mm')?(x.c?x.c[s.k]:NaN):(x.m?x.m[s.k]:NaN);
+        :(s.k==='gp'||s.k==='mg'||s.k==='mm')?(x.c?x.c[s.k]:NaN):s.k==='mme'?x.mme:(x.m?x.m[s.k]:NaN);
       if(isFinite(v))l.push({t:x.t,v:v});
     });
     if(l.length>1){var c={};for(var a in s)c[a]=s[a];c.pts=l;o[s.k]=c;}
@@ -9416,7 +9435,7 @@ function tpMedResumo(r){
 }
 function tpAnalisa(pac){
   var alt=tpAltura(pac&&pac.alt);
-  var pts=((pac&&pac.pesos)||[]).map(function(x){var p=cliqLe(x.p);return {t:tpDia(x.d),p:p,c:tpComp(x,p),m:tpMedidas(x,alt)};})
+  var pts=((pac&&pac.pesos)||[]).map(function(x){var p=cliqLe(x.p),me=cliqLe(x.mme);return {t:tpDia(x.d),p:p,c:tpComp(x,p),m:tpMedidas(x,alt),mme:me>=5&&me<=120?me:NaN};})
     .filter(function(x){return isFinite(x.t)&&x.p>=20&&x.p<=400;}).sort(function(a,b){return a.t-b.t;});
   var u=[];pts.forEach(function(x){if(u.length&&u[u.length-1].t===x.t)u[u.length-1]=x;else u.push(x);});pts=u;
   var meta=cliqLe(pac&&pac.meta);
@@ -9768,6 +9787,10 @@ function tpKpisHTML(r){
     if(isFinite(cr.fMagra))k.push(tpKpi('Composição da perda',Math.round(cr.fMagra)+'% <small>massa magra</small>',
       (cr.dMm>=0?'massa magra mantida · ':Math.round(100-cr.fMagra)+'% gordura · ')+'dos '+tpSinal(cr.dP,1,' kg')+' entre as medidas'));
   }
+  var lme=r.pts.filter(function(x){return isFinite(x.mme);});
+  if(lme.length){var ma=lme[0],mz=lme[lme.length-1];
+    k.push(lme.length===1?tpKpi('Massa muscular esquelética',tpFmt(mz.mme,1)+' <small>kg</small>',tpData(mz.t))
+      :tpKpi('Massa muscular esquelética',tpFmt(ma.mme,1)+' → '+tpFmt(mz.mme,1)+' <small>kg</small>',tpSinal(mz.mme-ma.mme,1,' kg')+' · '+tpData(ma.t)+' → '+tpData(mz.t)));}
   tpMedResumo(r).forEach(function(d){
     k.push(d.um?tpKpi(d.rot,tpFmt(d.z.v,d.dec)+(d.un?' <small>'+d.un.trim()+'</small>':''),tpData(d.z.t))
       :tpKpi(d.rot,tpFmt(d.a.v,d.dec)+' → '+tpFmt(d.z.v,d.dec)+(d.un?' <small>'+d.un.trim()+'</small>':''),tpSinal(d.z.v-d.a.v,d.dec,d.un)+' · '+tpData(d.a.t)+' → '+tpData(d.z.t)));
@@ -9865,6 +9888,8 @@ function tpResumoTexto(pac){
   if(cr&&cr.um)l.push('Composição corporal ('+tpData(cr.a.t)+'): '+tpFmt(cr.a.c.gp,1)+'% de gordura; massa gorda '+tpFmt(cr.a.c.mg,1)+' kg; massa magra '+tpFmt(cr.a.c.mm,1)+' kg');
   else if(cr)l.push('Composição corporal ('+tpData(cr.a.t)+' → '+tpData(cr.z.t)+'): gordura '+tpFmt(cr.a.c.gp,1)+' → '+tpFmt(cr.z.c.gp,1)+'%; massa gorda '+tpFmt(cr.a.c.mg,1)+' → '+tpFmt(cr.z.c.mg,1)+' kg; massa magra '+tpFmt(cr.a.c.mm,1)+' → '+tpFmt(cr.z.c.mm,1)+' kg'
     +(isFinite(cr.fMagra)?' ('+Math.round(cr.fMagra)+'% do peso perdido foi massa magra)':''));
+  var lme=r.pts.filter(function(x){return isFinite(x.mme);});
+  if(lme.length)l.push('Massa muscular esquelética: '+(lme.length===1?tpFmt(lme[0].mme,1)+' kg ('+tpData(lme[0].t)+')':tpFmt(lme[0].mme,1)+' → '+tpFmt(lme[lme.length-1].mme,1)+' kg ('+tpData(lme[0].t)+' → '+tpData(lme[lme.length-1].t)+')'));
   var md=tpMedResumo(r);
   if(md.length)l.push('Medidas: '+md.map(function(d){return d.rot.toLowerCase().replace('circunferência ','circ. ')+' '+(d.um?tpFmt(d.z.v,d.dec)+d.un+' ('+tpData(d.z.t)+')':tpFmt(d.a.v,d.dec)+' → '+tpFmt(d.z.v,d.dec)+d.un+' ('+tpData(d.a.t)+' → '+tpData(d.z.t)+')');}).join('; '));
   r.grupos.forEach(function(gr){
@@ -9972,7 +9997,59 @@ function tpAddMedHTML(sug){
     +'<div class="rcv-num tp-am-i"><span>Início</span>'+tpCampoData('data-tp-am-i',sug.ini,'Início da dose')+'</div>'
     +'<button type="button" class="btn btn-primary btn-sm" data-tp-addm>Adicionar</button></div>';
 }
-var TP_CROT={gp:'% gordura',mg:'M. gorda',mm:'M. magra'},TP_CROT_L={gp:'Percentual de gordura',mg:'Massa gorda em kg',mm:'Massa magra em kg'};
+// IMPORTAR DA FOTO DO LAUDO (professor, 15/12/2026: "importar os dados por IA a partir de fotos que o paciente anexa
+// ... extrair esses dados sem precisar que eu digite na plataforma ... peso, massa muscular, a massa de gordura, IMC,
+// percentual de gordura, obviamente a data"). A foto vai pelo canal de IA da plataforma (aiRequest, com o aviso de
+// consentimento) só para a leitura; nada fica guardado no servidor. O que a IA leu volta numa tabela que o médico
+// confere e corrige antes de gravar no aparelho. O OCR no próprio aparelho (testado em 15/12 com dois laudos InBody
+// fotografados) perdeu peso, IMC, % de gordura e massa muscular; por isso a leitura é pela IA.
+var TP_FOTO_SYS='Você lê fotos de laudos de bioimpedância (InBody, Tanita, Omron e outros) e devolve SOMENTE um objeto JSON, sem texto fora dele, no formato:\n'
+  +'{"exames":[{"data":"AAAA-MM-DD","origem":"exame","peso_kg":0,"massa_muscular_esqueletica_kg":null,"massa_gordura_kg":null,"percentual_gordura":null,"massa_livre_gordura_kg":null,"imc":null,"altura_cm":null}],"aparelho":"","aviso":""}\n'
+  +'Regras:\n'
+  +'- Copie só números impressos no laudo. Nunca calcule, estime nem invente: o que não estiver no laudo fica null.\n'
+  +'- Ignore as faixas de referência entre parênteses e as barras dos gráficos.\n'
+  +'- "data" é a data do exame ("Data do Exame"), em AAAA-MM-DD; laudos brasileiros escrevem DD.MM.AAAA.\n'
+  +'- Se o laudo trouxer o histórico de exames anteriores (por exemplo, o "Histórico da Composição Corporal" da InBody, com peso, massa muscular esquelética e PGC por data), inclua cada exame anterior como item separado, com "origem":"historico" e só os valores que aparecem nele. Data do histórico em DD.MM.AA: o ano é 20AA.\n'
+  +'- Massa muscular esquelética é a "Massa Muscular Esquelética"/"Skeletal Muscle Mass" (não é a massa magra). Massa livre de gordura é a "Massa Livre de Gordura"/"Fat Free Mass". Percentual de gordura é o "PGC"/"Percentual de Gordura"/"PBF".\n'
+  +'- Use ponto decimal. Não transcreva nome, ID, telefone, idade nem qualquer identificador do paciente.\n'
+  +'- Se a foto não for um laudo de composição corporal ou estiver ilegível, devolva "exames":[] e explique em "aviso", em português, numa frase.';
+function tpFotoNum(v,lo,hi){var n=typeof v==='number'?v:cliqLe(v);return isFinite(n)&&n>=lo&&n<=hi?Math.round(n*10)/10:NaN;}
+// resposta da IA → linhas para conferir: uma por data (o exame vence o histórico da mesma data), da mais antiga à mais nova
+function tpFotoLinhas(raw){
+  var o=null;try{var t=String(raw||''),i=t.indexOf('{'),j=t.lastIndexOf('}');o=JSON.parse(t.slice(i,j+1));}catch(e){o=null;}
+  if(!o||!Array.isArray(o.exames))return {linhas:[],aviso:(o&&o.aviso)||'A IA não devolveu dados legíveis.',aparelho:''};
+  var porData={};
+  o.exames.forEach(function(e){
+    var d=tpDeBR(String((e&&e.data)||''));if(!isFinite(tpDia(d)))return;
+    var l={d:d,hist:e.origem==='historico',p:tpFotoNum(e.peso_kg,20,400),mme:tpFotoNum(e.massa_muscular_esqueletica_kg,5,120),
+      mg:tpFotoNum(e.massa_gordura_kg,1,300),gp:tpFotoNum(e.percentual_gordura,2,75),mm:tpFotoNum(e.massa_livre_gordura_kg,10,250),
+      imc:tpFotoNum(e.imc,10,90),alt:tpFotoNum(e.altura_cm,100,250)};
+    if(!isFinite(l.p))return;
+    var ja=porData[d];if(!ja||(ja.hist&&!l.hist))porData[d]=l;
+  });
+  return {linhas:Object.keys(porData).sort().map(function(k){return porData[k];}),aviso:String(o.aviso||''),aparelho:String(o.aparelho||'')};
+}
+// a foto vai reduzida (lado maior até 1600 px, JPEG): basta para ler os números e não pesa no envio
+function tpFotoReduz(file){
+  return new Promise(function(res,rej){
+    var fr=new FileReader();
+    fr.onerror=function(){rej(new Error('não foi possível abrir a foto'));};
+    fr.onload=function(){
+      var img=new Image();
+      img.onerror=function(){rej(new Error('formato de foto não suportado (use JPG ou PNG)'));};
+      img.onload=function(){
+        var M=1600,w=img.naturalWidth||1,h=img.naturalHeight||1,k=Math.min(1,M/Math.max(w,h)),c=document.createElement('canvas');
+        c.width=Math.round(w*k);c.height=Math.round(h*k);
+        var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
+        res(String(c.toDataURL('image/jpeg',0.85)).split(',')[1]||'');
+      };
+      img.src=fr.result;
+    };
+    fr.readAsDataURL(file);
+  });
+}
+var TP_FCOLS=[['p','Peso (kg)'],['mme','M. muscular (kg)'],['mg','M. gorda (kg)'],['gp','% gordura'],['mm','M. magra (kg)']];
+var TP_CROT={gp:'% gordura',mg:'M. gorda',mm:'M. magra',mme:'M. muscular'},TP_CROT_L={gp:'Percentual de gordura',mg:'Massa gorda em kg',mm:'Massa magra (livre de gordura) em kg',mme:'Massa muscular esquelética em kg'};
 function tpNorm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\s.\-_\/]+/g,'');}
 function tpRender(root){
   var est=tpCarrega(),pac=null;
@@ -10015,19 +10092,21 @@ function tpRender(root){
         +'<label class="rcv-num"><span>Altura (cm)</span><input type="text" inputmode="decimal" autocomplete="off" data-tp-campo="alt" value="'+esc(pac.alt||'')+'"></label>'
         +'<label class="rcv-num"><span>Peso-meta (kg, opcional)</span><input type="text" inputmode="decimal" autocomplete="off" data-tp-campo="meta" value="'+esc(pac.meta||'')+'"></label></div>'
         +'<div class="tp-dup" data-tp-dup role="status" hidden></div>'
-        +'<div class="rcv-nota" style="margin:-.2rem 0 .5rem">🔒 Só você vê estes pacientes: ficam neste aparelho, na sua conta, e não vão para o servidor. Professores e outros usuários não têm acesso. Não use o nome do paciente.</div></section>'
+        +'<div class="rcv-nota" style="margin:-.2rem 0 .5rem">🔒 Só você vê estes pacientes: ficam neste aparelho, na sua conta, e não vão para o servidor. Professores e outros usuários não têm acesso. Não use o nome do paciente. A foto importada passa pela IA só para a leitura e não fica guardada.</div></section>'
       +'<section class="rcv-sec"><div class="tp-sec-cab"><div class="rcv-sec-t"><span class="tp-num" aria-hidden="true">2</span>Peso</div>'
-        +'<div class="tp-sec-acoes"><button type="button" class="btn btn-outline btn-sm" data-tp-colar>Colar lista</button></div></div>'
+        +'<div class="tp-sec-acoes"><button type="button" class="btn btn-outline btn-sm" data-tp-foto title="Ler os dados da foto do laudo de bioimpedância com a IA">📷 Importar foto</button><button type="button" class="btn btn-outline btn-sm" data-tp-colar>Colar lista</button></div></div>'
+        +'<input type="file" accept="image/*" multiple hidden data-tp-foto-in aria-label="Fotos do laudo de bioimpedância">'
+        +'<div class="tp-caixa tp-foto" data-tp-foto-box aria-live="polite" hidden></div>'
         +'<div class="tp-add">'+tpCampoData('data-tp-nd',tpHojeISO(),'Data do peso')+'<span class="tp-add-p"><input type="text" inputmode="decimal" autocomplete="off" data-tp-np placeholder="Peso (kg)" aria-label="Peso em kg">'
         +'<button type="button" class="btn btn-primary btn-sm" data-tp-addp>Adicionar</button></span></div>'
-        +(pac.comp?'<div class="tp-add tp-add-comp">'+['gp','mg','mm'].map(function(c){return '<input type="text" inputmode="decimal" autocomplete="off" data-tp-nc="'+c+'" placeholder="'+TP_CROT[c]+(c==='gp'?'':' (kg)')+'" aria-label="'+TP_CROT_L[c]+', desta pesagem">';}).join('')+'</div>':'')
+        +(pac.comp?'<div class="tp-add tp-add-comp">'+['gp','mg','mm','mme'].map(function(c){return '<input type="text" inputmode="decimal" autocomplete="off" data-tp-nc="'+c+'" placeholder="'+TP_CROT[c]+'" aria-label="'+TP_CROT_L[c]+', desta pesagem">';}).join('')+'</div>':'')
         +(pac.medidas?'<div class="tp-add tp-add-mc">'+TP_MCAMPOS.map(function(c){return '<input type="text" inputmode="decimal" autocomplete="off" data-tp-nm="'+c.k+'" placeholder="'+c.ph+'" aria-label="'+c.l+', desta pesagem">';}).join('')+'</div>':'')
         +'<div class="tp-atalhos"><span>Data:</span><button type="button" data-tp-dt="0">hoje</button><button type="button" data-tp-dt="1" title="a partir do último peso">+1 mês</button><button type="button" data-tp-dt="2" title="a partir do último peso">+2 meses</button>'
           +'<button type="button" data-tp-dt="3" title="a partir do último peso">+3 meses</button><button type="button" data-tp-dt="6" title="a partir do último peso">+6 meses</button>'
           +'</div>'
         +'<div class="tp-caixa" data-tp-colar-box hidden><textarea rows="5" data-tp-lista placeholder="Uma medida por linha, com data e peso (e, se quiser, o % de gordura). Ex.:&#10;05/04/26  82&#10;15/06/2026  77,9  31,5"></textarea>'
           +'<div class="tp-caixa-acoes"><button type="button" class="btn btn-primary btn-sm" data-tp-colar-ok>Adicionar estes pesos</button><span class="rcv-nota">Data em dd/mm/aa ou dd/mm/aaaa; o mesmo dia troca o peso.</span></div></div>'
-        +'<label class="tp-chk"><input type="checkbox" role="switch" data-tp-comp'+(pac.comp?' checked':'')+'><span><b>Composição corporal</b> (bioimpedância, opcional)'+(pac.comp?'<small>% de gordura, massa gorda ou massa magra: preencha o que tiver; com o peso, o resto é calculado.</small>':'')+'</span></label>'
+        +'<label class="tp-chk"><input type="checkbox" role="switch" data-tp-comp'+(pac.comp?' checked':'')+'><span><b>Composição corporal</b> (bioimpedância, opcional)'+(pac.comp?'<small>% de gordura, massa gorda ou massa magra: preencha o que tiver; com o peso, o resto é calculado. A massa muscular esquelética (como no laudo da InBody) é opcional.</small>':'')+'</span></label>'
         +'<label class="tp-chk"><input type="checkbox" role="switch" data-tp-medidas'+(pac.medidas?' checked':'')+'><span><b>Medidas corporais e dinamometria</b> (opcional)'+(pac.medidas?'<small>Circunferências abdominal, do quadril e da panturrilha (cm) e força de preensão palmar (kgf): preencha o que tiver. As relações cintura/quadril e cintura/altura são calculadas.</small>':'')+'</span></label>'
         +'<div data-tp-pesos></div></section>'
       // Linha de adicionar como a do peso (professor, 23/11/2026: "ao invés do botão de mais medicação ou nova dose,
@@ -10066,12 +10145,60 @@ function tpRender(root){
         +'<input type="text" inputmode="decimal" autocomplete="off" value="'+esc(x.p)+'" data-tp-pp="'+i+'" aria-label="Peso em kg">'
         +'<span class="tp-imc" data-tp-pi="'+i+'">'+tpImcTxt(x.p,alt)+'</span>'
         +'<button type="button" class="tp-x" data-tp-delp="'+i+'" aria-label="Remover este peso">×</button></div>'
-        +(pac.comp?'<div class="tp-lpc">'+['gp','mg','mm'].map(function(c){return '<input type="text" inputmode="decimal" autocomplete="off" value="'+esc(x[c]||'')+'" data-tp-pc="'+c+'" data-tp-pci="'+i+'" placeholder="'+esc(compPh(x,c))+'" aria-label="'+TP_CROT_L[c]+'">';}).join('')+'</div>':'')
+        +(pac.comp?'<div class="tp-lpc tp-lpcomp">'+['gp','mg','mm','mme'].map(function(c){return '<label><span>'+(c==='mme'?'M. musc. (kg)':TP_CROT[c]+(c==='gp'?'':' (kg)'))+'</span><input type="text" inputmode="decimal" autocomplete="off" value="'+esc(x[c]||'')+'" data-tp-pc="'+c+'" data-tp-pci="'+i+'" placeholder="'+esc(compPh(x,c))+'" aria-label="'+TP_CROT_L[c]+'"></label>';}).join('')+'</div>':'')
         +(pac.medidas?'<div class="tp-lpc tp-lpm">'+TP_MCAMPOS.map(function(c){return '<label><span>'+c.cur+'</span><input type="text" inputmode="decimal" autocomplete="off" value="'+esc(x[c.k]||'')+'" data-tp-pm="'+c.k+'" data-tp-pmi="'+i+'" aria-label="'+c.l+'"></label>';}).join('')+'</div>':'');
     }).join('')+'</div></details>':'<div class="rcv-nota" style="margin:0 0 .5rem">Nenhum peso ainda. Comece pelo peso do início do acompanhamento.</div>';
     addMedSugere();
   }
-  function compPh(x,c){var v=String(x[c]||'').trim();if(v)return TP_CROT[c];var k=tpComp(x,cliqLe(x.p));return k?'≈ '+tpFmt(k[c],1)+(c==='gp'?'%':' kg'):TP_CROT[c];}
+  // importar da foto: lê com a IA, mostra a tabela para conferir e só então grava
+  var fotoLinhas=null;
+  function fotoBox(html){var b=q('[data-tp-foto-box]');if(!b)return;b.hidden=!html;b.innerHTML=html||'';}
+  function fotoErro(m){fotoBox('<div class="tp-foto-erro">'+esc(m)+'</div><div class="tp-caixa-acoes"><button type="button" class="btn btn-outline btn-sm" data-tp-foto-fecha>Fechar</button></div>');}
+  function fotoTabela(r){
+    var datas={};(pac.pesos||[]).forEach(function(x){datas[x.d]=1;});
+    var alt=NaN;r.linhas.forEach(function(l){if(isFinite(l.alt)&&!l.hist)alt=l.alt;});
+    return '<div class="tp-foto-cab"><b>Confira antes de adicionar</b>'+(r.aparelho?'<span>'+esc(r.aparelho)+'</span>':'')+'</div>'
+      +'<div class="tp-foto-tab" role="table"><div class="tp-foto-l tp-foto-h" role="row"><span></span><span>Data</span>'+TP_FCOLS.map(function(c){return '<span>'+c[1]+'</span>';}).join('')+'<span>IMC</span></div>'
+      +r.linhas.map(function(l,i){
+        return '<div class="tp-foto-l" role="row"><input type="checkbox" checked data-tp-fsel="'+i+'" aria-label="Incluir o exame de '+tpBR(l.d)+'">'
+          +'<span class="tp-foto-d">'+tpBR(l.d)+(l.hist?'<small>histórico do laudo</small>':'')+(datas[l.d]?'<small class="tp-foto-sub">substitui o desta data</small>':'')+'</span>'
+          +TP_FCOLS.map(function(c){var v=l[c[0]];return '<input type="text" inputmode="decimal" autocomplete="off" value="'+(isFinite(v)?tpFmt(v,1):'')+'" data-tp-fv="'+c[0]+'" data-tp-fi="'+i+'" aria-label="'+c[1]+' em '+tpBR(l.d)+'">';}).join('')
+          +'<span class="tp-foto-imc">'+(isFinite(l.imc)?tpFmt(l.imc,1):'—')+'</span></div>';
+      }).join('')+'</div>'
+      +(isFinite(alt)&&!isFinite(tpAltura(pac.alt))?'<label class="tp-foto-alt"><input type="checkbox" checked data-tp-falt value="'+alt+'"> Usar a altura do laudo ('+tpFmt(alt,0)+' cm) para este paciente</label>':'')
+      +'<div class="tp-caixa-acoes"><button type="button" class="btn btn-primary btn-sm" data-tp-foto-ok>Adicionar ao paciente</button><button type="button" class="btn btn-outline btn-sm" data-tp-foto-fecha>Cancelar</button>'
+      +'<span class="rcv-nota">Valores lidos pela IA: confira com o laudo antes de adicionar. O IMC é o do laudo; a plataforma recalcula pela altura.</span></div>';
+  }
+  function fotoLer(files){
+    files=Array.prototype.slice.call(files||[],0,4);if(!files.length)return;
+    fotoLinhas=null;
+    fotoBox('<div class="tp-foto-lendo"><span class="tp-foto-spin" aria-hidden="true"></span>Lendo '+(files.length>1?'as '+files.length+' fotos':'a foto')+' com a IA… A foto vai ao servidor só para a leitura e não fica guardada.</div>');
+    Promise.all(files.map(tpFotoReduz)).then(function(imgs){
+      imgs=imgs.filter(Boolean);if(!imgs.length)throw new Error('não foi possível abrir a foto');
+      return aiRequest({system:TP_FOTO_SYS,prompt:'Extraia os dados '+(imgs.length>1?'destes '+imgs.length+' laudos':'deste laudo')+' de bioimpedância. Responda só com o JSON.',imagesBase64:imgs,mediaType:'image/jpeg',maxTokens:1500,model:'claude-sonnet-5-5'});
+    }).then(function(raw){
+      var r=tpFotoLinhas(raw);
+      if(!r.linhas.length){fotoErro(r.aviso||'Nenhum exame com data e peso encontrado na foto.');return;}
+      fotoLinhas=r.linhas;fotoBox(fotoTabela(r));
+    }).catch(function(e){fotoErro('Não foi possível ler a foto: '+((e&&e.message)||e)+'.');});
+  }
+  function fotoAdiciona(){
+    if(!fotoLinhas)return;var n=0,comp=false;
+    fotoLinhas.forEach(function(l,i){
+      var sel=q('[data-tp-fsel="'+i+'"]');if(sel&&!sel.checked)return;
+      var v={};root.querySelectorAll('[data-tp-fi="'+i+'"]').forEach(function(f){v[f.getAttribute('data-tp-fv')]=f.value.trim();});
+      var pv=cliqLe(v.p);if(!(pv>=20&&pv<=400))return;
+      var ja=null;pac.pesos.forEach(function(x){if(x.d===l.d)ja=x;});
+      if(!ja){ja={d:l.d};pac.pesos.push(ja);}
+      ja.p=v.p;['mme','mg','gp','mm'].forEach(function(c){if(v[c]){ja[c]=v[c];comp=true;}});
+      n++;
+    });
+    var fa=q('[data-tp-falt]');if(fa&&fa.checked)pac.alt=String(fa.value);
+    if(comp)pac.comp=true;
+    fotoLinhas=null;tpOrdena(pac);tpAbertos.pesos=true;salva();form();
+    try{notify(n?(n+' exame'+(n===1?'':'s')+' da foto adicionado'+(n===1?'':'s')+'.'):'Nenhum exame marcado.',n?'ok':'err');}catch(e){}
+  }
+  function compPh(x,c){var v=String(x[c]||'').trim();if(v||c==='mme')return '';var k=tpComp(x,cliqLe(x.p));return k?'≈ '+tpFmt(k[c],1)+(c==='gp'?'%':''):'';}
   function compPhLinha(i){var x=pac.pesos[i];if(x)root.querySelectorAll('[data-tp-pci="'+i+'"]').forEach(function(f){f.placeholder=compPh(x,f.getAttribute('data-tp-pc'));});}
   // HTML (só número formatado): no celular estreito, "IMC" vai pequeno em cima do número, para caber ao lado da data.
   function tpImcTxt(p,alt){var v=cliqLe(p);return isFinite(alt)&&v>0?'<span class="tp-imc-p">IMC </span>'+tpFmt(v/(alt*alt),1):'';}
@@ -10243,6 +10370,7 @@ function tpRender(root){
   }
   root.addEventListener('change',function(ev){
     var t=ev.target;
+    if(t.hasAttribute('data-tp-foto-in')){var fs=t.files;fotoLer(fs);try{t.value='';}catch(e){}return;}
     if(t.hasAttribute('data-tp-comp')){pac.comp=!!t.checked;if(pac.comp)tpAbertos.pesos=true;salva();form();var cb=q('[data-tp-comp]');try{cb.focus();}catch(e){}return;}
     if(t.hasAttribute('data-tp-medidas')){pac.medidas=!!t.checked;if(pac.medidas)tpAbertos.pesos=true;salva();form();var cmd=q('[data-tp-medidas]');try{cmd.focus();}catch(e){}return;}
     if(t.hasAttribute('data-tp-esc-med')){var a=q('[data-tp-esc-alvo]');if(a)a.innerHTML=tpEscalaAlvos(t.value);return;}
@@ -10293,6 +10421,9 @@ function tpRender(root){
       var n=+b.getAttribute('data-tp-dt'),l=pac.pesos||[],ult=l.length?l[l.length-1].d:'';
       tpPoeData(q('[data-tp-nd]'),n?tpMaisMeses(ult||tpHojeISO(),n):tpHojeISO());try{q('[data-tp-np]').focus();}catch(e){}return;
     }
+    if(b.hasAttribute('data-tp-foto')){var fi=q('[data-tp-foto-in]');if(fi)fi.click();return;}
+    if(b.hasAttribute('data-tp-foto-ok')){fotoAdiciona();return;}
+    if(b.hasAttribute('data-tp-foto-fecha')){fotoLinhas=null;fotoBox('');return;}
     if(b.hasAttribute('data-tp-colar')){var cb=q('[data-tp-colar-box]');cb.hidden=!cb.hidden;if(!cb.hidden){try{q('[data-tp-lista]').focus();}catch(e){}}return;}
     if(b.hasAttribute('data-tp-colar-ok')){colarLista();return;}
     if(b.hasAttribute('data-tp-esc')){var eb=q('[data-tp-esc-box]');eb.hidden=!eb.hidden;if(!eb.hidden){var pi=proxPesagem('');if(pi)q('[data-tp-esc-ini]').value=pi;q('[data-tp-esc-datas]').value=(pac.pesos||[]).length>1?'pesos':'bula';}return;}
