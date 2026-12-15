@@ -762,6 +762,25 @@ html[data-theme="light"] #login-screen{box-shadow:inset 0 env(safe-area-inset-to
   .tp-add-med .tp-am-n{grid-column:auto}
 }
 .tp-add-comp input{flex:1 1 0;width:auto;min-width:0}
+.tp-pars{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem;margin:0 0 .6rem}
+.tp-pars-t{font-size:.7rem;color:var(--t3);margin-right:.1rem}
+.tp-pars button{display:inline-flex;align-items:center;gap:.32rem;font:inherit;font-size:.72rem;font-weight:600;border:1px solid var(--bd2);background:transparent;color:var(--t2);border-radius:999px;padding:.26rem .62rem .26rem .45rem;cursor:pointer;white-space:nowrap;line-height:1.2}
+.tp-pars button::before{content:'';flex:none;width:.78rem;height:.78rem;box-sizing:border-box;border-radius:3px;border:1.5px solid var(--tp-pc);font-size:.6rem;line-height:.62rem;text-align:center;color:#fff;font-weight:800}
+.tp-pars button[aria-pressed="true"]{color:var(--tx);border-color:var(--tp-pc);background:rgba(96,165,250,.08)}
+.tp-pars button[aria-pressed="true"]::before{content:'✓';background:var(--tp-pc)}
+.tp-pars button:hover{border-color:var(--tp-pc);color:var(--tx)}
+.tp-pars button:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.tp-cheia-cab .tp-pars{margin:0}
+.tp-add-mc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem;margin-top:-.25rem}
+.tp-add-mc input{width:100%;min-width:0}
+.tp-lpc.tp-lpm{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tp-lpm label{display:flex;flex-direction:column;gap:.12rem;min-width:0}
+.tp-lpm label>span{font-size:.62rem;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tp-lpm input{width:100%;min-width:0}
+@media (max-width:560px){.tp-add-mc,.tp-lpc.tp-lpm{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tp-res-sec>.tp-pars{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  .tp-res-sec>.tp-pars::-webkit-scrollbar{display:none}
+  .tp-res-sec>.tp-pars button,.tp-res-sec>.tp-pars .tp-pars-t{flex:none}}
 .tp-lpc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;margin:-.05rem 2.4rem .35rem 0;padding:0 0 .45rem .55rem;border-left:2px solid var(--bd2);border-bottom:1px dashed var(--bd)}
 .tp-vazio{font-size:.78rem;color:var(--t3);padding:.7rem 0}
 .tp-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.5rem;margin-bottom:.6rem}
@@ -9293,9 +9312,107 @@ function tpCompResumo(r){
   if(!o.um){o.dMg=z.c.mg-a.c.mg;o.dMm=z.c.mm-a.c.mm;o.dP=z.p-a.p;if(o.dP<=-1)o.fMagra=Math.max(0,-o.dMm)/(-o.dP)*100;}
   return o;
 }
+// MEDIDAS CORPORAIS E DINAMOMETRIA (opcional; Dr. Eduardo, pelo professor, 15/12/2026: "faltou um campo pra
+// medidas corporais tb (circunferência abdominal, pélvica, relação C/Q, cintura/altura, etc)", "Panturrilha é bom
+// tb", "E dinamometria"). Em cada pesagem: ca (circunferência abdominal, cm), cq (quadril, cm), cp (panturrilha, cm)
+// e din (força de preensão palmar, kgf). As relações cintura/quadril e cintura/altura são calculadas.
+var TP_MCAMPOS=[
+  {k:'ca',ph:'Abdominal (cm)',cur:'Abdominal (cm)',l:'Circunferência abdominal em cm',lo:40,hi:250},
+  {k:'cq',ph:'Quadril (cm)',cur:'Quadril (cm)',l:'Circunferência do quadril em cm',lo:50,hi:250},
+  {k:'cp',ph:'Panturrilha (cm)',cur:'Panturrilha (cm)',l:'Circunferência da panturrilha em cm',lo:15,hi:80},
+  {k:'din',ph:'Dinamometria (kgf)',cur:'Dinam. (kgf)',l:'Força de preensão palmar (dinamometria) em kgf',lo:2,hi:120}
+];
+function tpMedidas(x,alt){
+  if(!x)return null;
+  var o={},tem=false;
+  TP_MCAMPOS.forEach(function(c){var v=cliqLe(x[c.k]);o[c.k]=isFinite(v)&&v>=c.lo&&v<=c.hi?v:NaN;if(isFinite(o[c.k]))tem=true;});
+  if(!tem)return null;
+  o.rcq=isFinite(o.ca)&&isFinite(o.cq)?o.ca/o.cq:NaN;
+  o.rce=isFinite(o.ca)&&isFinite(alt)?o.ca/(alt*100):NaN;
+  return o;
+}
+// PARÂMETROS DO GRÁFICO (Dr. Eduardo, 15/12/2026: "se desse pra tickar cada um dos parametros pra inserir ou nao no
+// grafico", "se eu quiser que apareça só peso e percentual de gordura eu ticko os dois itens"). Um botão de marcar
+// por parâmetro; os marcados entram juntos no mesmo gráfico. Parâmetros da mesma unidade dividem o eixo (peso, massa
+// gorda e massa magra em kg; as circunferências em cm); a 2ª unidade ganha o eixo da direita; da 3ª em diante, cada
+// curva tem escala própria e o valor escrito nos pontos. `g`: grupo da unidade; `min`: menor amplitude do eixo das
+// curvas de cima (dinamometria de 24 para 23 kgf não pode parecer uma queda do alto até o pé do gráfico).
+var TP_PAR=[
+  {k:'kg',chip:'Peso',nome:'peso',un:' kg',dec:1,g:'kg',cor:'#60a5fa',min:5},
+  {k:'imc',chip:'IMC',nome:'IMC',un:'',dec:1,g:'imc',cor:'#818cf8',min:2},
+  {k:'pct',chip:'Variação (%)',nome:'variação do peso',un:'%',dec:1,g:'pct',cor:'#38bdf8',min:5},
+  {k:'gp',chip:'% gordura',nome:'% de gordura',un:'%',dec:1,g:'gp',cor:'#f472b6',min:5},
+  {k:'mg',chip:'Massa gorda',nome:'massa gorda',un:' kg',dec:1,g:'kg',cor:'#fb923c',min:5},
+  {k:'mm',chip:'Massa magra',nome:'massa magra',un:' kg',dec:1,g:'kg',cor:'#34d399',min:5},
+  {k:'ca',chip:'Circ. abdominal',nome:'circunferência abdominal',un:' cm',dec:1,g:'cm',cor:'#f59e0b',min:10},
+  {k:'cq',chip:'Quadril',nome:'quadril',un:' cm',dec:1,g:'cm',cor:'#a78bfa',min:10},
+  {k:'cp',chip:'Panturrilha',nome:'panturrilha',un:' cm',dec:1,g:'cm',cor:'#2dd4bf',min:10},
+  {k:'rcq',chip:'Cintura/quadril',nome:'cintura/quadril',un:'',dec:2,g:'raz',cor:'#e879f9',min:.1},
+  {k:'rce',chip:'Cintura/altura',nome:'cintura/altura',un:'',dec:2,g:'raz',cor:'#facc15',min:.1},
+  {k:'din',chip:'Dinamometria',nome:'dinamometria',un:' kgf',dec:1,g:'din',cor:'#22d3ee',min:10}
+];
+var TP_UNID={kg:'kg',imc:'kg/m²',pct:'%',gp:'%',cm:'cm',raz:'razão',din:'kgf'};
+var tpSel=['kg'];
+function tpFmtPar(s,v){return s.k==='pct'?tpSinal(v,1,'%'):tpFmt(v,s.dec)+s.un;}
+// as séries com 2 medidas ou mais (só elas viram botão e curva); a variação conta a partir de baseT
+function tpSeries(r,baseT){
+  var o={};if(!r.pts.length)return o;
+  var bp=tpPesoEm(r.pts,baseT),base=bp?bp.p:r.pts[0].p;
+  TP_PAR.forEach(function(s){
+    var l=[];
+    r.pts.forEach(function(x){
+      var v=s.k==='kg'?x.p:s.k==='imc'?(isFinite(r.alt)?x.p/(r.alt*r.alt):NaN):s.k==='pct'?(x.p-base)/base*100
+        :(s.k==='gp'||s.k==='mg'||s.k==='mm')?(x.c?x.c[s.k]:NaN):(x.m?x.m[s.k]:NaN);
+      if(isFinite(v))l.push({t:x.t,v:v});
+    });
+    if(l.length>1){var c={};for(var a in s)c[a]=s[a];c.pts=l;o[s.k]=c;}
+  });
+  return o;
+}
+// O que desenhar com os parâmetros marcados. Um só de peso, IMC ou variação: o gráfico de sempre. Massa gorda e
+// massa magra (com ou sem o % de gordura): a escala "Composição" de antes. O resto: a 1ª curva marcada é a principal
+// (setas das medicações nela) e as outras entram por cima (modo 'ser' quando a principal não é peso, IMC ou variação).
+function tpVista(r,baseT){
+  var S=tpSeries(r,baseT),sel=TP_PAR.filter(function(s){return tpSel.indexOf(s.k)>=0&&S[s.k];}).map(function(s){return s.k;});
+  if(!sel.length)sel=['kg'];
+  var so=function(a){return sel.length===a.length&&a.every(function(k){return sel.indexOf(k)>=0;});};
+  if(sel.length===1&&/^(kg|imc|pct)$/.test(sel[0]))return {modo:sel[0],sel:sel,S:S,extras:[]};
+  if(so(['mg','mm'])||so(['gp','mg','mm']))return {modo:'comp',sel:sel,S:S,extras:[]};
+  var prim=S[sel[0]];
+  return {modo:/^(kg|imc|pct)$/.test(prim.k)?prim.k:'ser',prim:prim,sel:sel,S:S,extras:sel.slice(1).map(function(k){return S[k];})};
+}
+// escala para qualquer unidade (as relações vão de centésimo em centésimo)
+function tpEscalaG(lo,hi,minSpan){
+  var span=Math.max(hi-lo,minSpan||1),c=[0.01,0.02,0.025,0.05,0.1,0.2,0.25,0.5,1,2,2.5,5,10,20,25,50,100],passo=100;
+  for(var i=0;i<c.length;i++){if(span/c[i]<=5){passo=c[i];break;}}
+  var a=Math.floor((lo-passo*0.25)/passo)*passo,z=Math.ceil((hi+passo*0.25)/passo)*passo;
+  if(z-a<passo*2)z=a+passo*2;
+  var m=[];for(var v=a;v<=z+1e-9;v+=passo)m.push(Math.round(v*1000)/1000);
+  return {lo:a,hi:z,marcas:m,passo:passo};
+}
+function tpParamsHTML(vis){
+  return '<div class="tp-pars" role="group" aria-label="Parâmetros no gráfico"><span class="tp-pars-t">No gráfico:</span>'
+    +TP_PAR.filter(function(s){return vis.S[s.k];}).map(function(s){var on=vis.sel.indexOf(s.k)>=0;
+      return '<button type="button" data-tp-par="'+s.k+'" aria-pressed="'+on+'" style="--tp-pc:'+s.cor+'">'+esc(s.chip)+'</button>';}).join('')+'</div>';
+}
+// marca ou desmarca um parâmetro; o último marcado não sai
+function tpTrocaPar(k){
+  var i=tpSel.indexOf(k);
+  if(i<0)tpSel.push(k);else if(tpSel.length>1)tpSel.splice(i,1);
+  else{try{notify('Deixe ao menos um parâmetro marcado.','info');}catch(e){}return false;}
+  return true;
+}
+function tpMedResumo(r){
+  var l=[];
+  [['ca','Circunferência abdominal',1,' cm'],['cq','Quadril',1,' cm'],['rcq','Cintura/quadril',2,''],['rce','Cintura/altura',2,''],['cp','Panturrilha',1,' cm'],['din','Dinamometria',1,' kgf']].forEach(function(d){
+    var v=r.pts.filter(function(x){return x.m&&isFinite(x.m[d[0]]);});
+    if(v.length)l.push({k:d[0],rot:d[1],dec:d[2],un:d[3],a:{t:v[0].t,v:v[0].m[d[0]]},z:{t:v[v.length-1].t,v:v[v.length-1].m[d[0]]},um:v.length===1});
+  });
+  return l;
+}
 function tpAnalisa(pac){
   var alt=tpAltura(pac&&pac.alt);
-  var pts=((pac&&pac.pesos)||[]).map(function(x){var p=cliqLe(x.p);return {t:tpDia(x.d),p:p,c:tpComp(x,p)};})
+  var pts=((pac&&pac.pesos)||[]).map(function(x){var p=cliqLe(x.p);return {t:tpDia(x.d),p:p,c:tpComp(x,p),m:tpMedidas(x,alt)};})
     .filter(function(x){return isFinite(x.t)&&x.p>=20&&x.p<=400;}).sort(function(a,b){return a.t-b.t;});
   var u=[];pts.forEach(function(x){if(u.length&&u[u.length-1].t===x.t)u[u.length-1]=x;else u.push(x);});pts=u;
   var meta=cliqLe(pac&&pac.meta);
@@ -9359,20 +9476,28 @@ function tpValor(v,modo){return modo==='pct'?tpSinal(v,1,'%'):(modo==='imc'?tpFm
 function tpEixo(v,modo,passo){var c=passo<1?1:0;return modo==='pct'?tpSinal(v,c,'%'):tpFmt(v,c);}
 // `larg`: largura do contêiner em px. O desenho é feito nessa largura (1 unidade = 1 px), para a letra ter o mesmo
 // tamanho no celular e no computador; sem medida (teste), 640.
-function tpGraficoSVG(r,modo,baseT,larg,alto){
+function tpGraficoSVG(r,modo,baseT,larg,alto,vis){
   // Composição: a curva principal vira a massa gorda (com o % de gordura no rótulo) e a massa magra entra como 2ª linha
   if(modo==='comp')r={alt:NaN,meta:NaN,iMin:-1,grupos:r.grupos,pts:r.comp.map(function(x){return {t:x.t,p:x.c.mg,gp:x.c.gp};}),
     s2:r.comp.map(function(x){return {t:x.t,p:x.c.mm};})};
+  // Vários parâmetros (`vis`, de tpVista): `ex` são as curvas de cima. No modo 'ser', a principal é a 1ª marcada
+  // (% de gordura, circunferência...), com a unidade dela.
+  var ex=(vis&&vis.extras)||[],prim=vis&&vis.prim;
+  if(modo==='ser')r={alt:NaN,meta:NaN,iMin:-1,grupos:r.grupos,pts:prim.pts.map(function(x){return {t:x.t,p:x.v};})};
   var pts=r.pts,alt=r.alt,G=r.grupos;
   var bp=tpPesoEm(pts,baseT),base=bp?bp.p:pts[0].p;
   var val=function(p){return modo==='imc'?p/(alt*alt):(modo==='pct'?(p-base)/base*100:p);};
+  var fv=function(v){return modo==='ser'?tpFmtPar(prim,v):tpValor(v,modo);};
+  var gPrim=modo==='ser'?prim.g:(modo==='comp'?'kg':modo);
+  // grupos de unidade das curvas de cima: a mesma da principal usa o eixo dela; a 1ª diferente, o eixo da direita
+  var gOutros=[];ex.forEach(function(sx){if(sx.g!==gPrim&&gOutros.indexOf(sx.g)<0)gOutros.push(sx.g);});
   var t0=pts[0].t,t1=pts[pts.length-1].t;
   G.forEach(function(gr){t0=Math.min(t0,gr.ini);t1=Math.max(t1,gr.fimDesenho);});
   if(t1-t0<60*TP_DIA){var c=(t0+t1)/2;t0=c-30*TP_DIA;t1=c+30*TP_DIA;}
   var folga=(t1-t0)*0.03;t0-=folga;t1+=folga;
   var W=larg>0?Math.max(320,Math.min(1200,Math.round(larg))):640;
   if(alto>0&&larg>1200)W=Math.round(Math.min(larg,2400)); // tela cheia: desenha na largura da tela
-  var x0=46,x1=W-((modo==='kg'&&isFinite(alt))?50:16);
+  var x0=46,x1=W-(gOutros.length?44:((modo==='kg'&&isFinite(alt)&&!ex.length)?50:16));
   var xs=function(t){return x0+(t-t0)/(t1-t0)*(x1-x0);};
   // SETAS NA CURVA (professor, 18/11/2026: "ao invés de ficar lá embaixo, essa barra azul, colocar uma seta na curva,
   // no gráfico, onde foi iniciado"; 19/11: "as setas ficaram muito longas. Colocar uma seta menor, mais discreta,
@@ -9390,26 +9515,50 @@ function tpGraficoSVG(r,modo,baseT,larg,alto){
   });
   mk.sort(function(a,b){return a.t-b.t;});
   // no celular, com o nome em toda seta, os rótulos de doses próximas precisam de mais degraus (até 6) e de mais folga no alto
-  var nDeg=curto?6:4,faixa=Math.max(mk.length?(curto&&mk.length>3?56:26):0,modo==='comp'?18:0),y0=14+faixa,y1=208+faixa+Math.max(0,Math.min(120,Math.round((W-640)*0.25))),H=y1+26;
+  // legenda dos vários parâmetros, no alto: uma ou mais linhas, conforme a largura
+  var leg=[];
+  if(ex.length){
+    var sP=modo==='ser'?prim:vis.S[modo],xl=6,yl=11;
+    [sP].concat(ex).forEach(function(sx,i){
+      var u=TP_UNID[sx.g],dir=i>0&&sx.g!==gPrim?(sx.g===gOutros[0]?', eixo à direita':', escala própria'):'';
+      var t='● '+sx.nome+(u&&u!=='razão'?' ('+u+dir+')':(dir?' ('+dir.slice(2)+')':'')),w=t.length*5;
+      if(xl>6&&xl+w>W-6){xl=6;yl+=12;}
+      leg.push({x:xl,y:yl,t:t,cor:i?sx.cor:(modo==='ser'||ex.length?sx.cor:'#60a5fa'),w:w});xl+=w+12;
+    });
+  }
+  var faixaLeg=leg.length?leg[leg.length-1].y+7:0;
+  var nDeg=curto?6:4,faixa=Math.max(mk.length?(curto&&mk.length>3?56:26):0,modo==='comp'?18:0,faixaLeg+(mk.length?14:0)),y0=14+faixa,y1=208+faixa+Math.max(0,Math.min(120,Math.round((W-640)*0.25))),H=y1+26;
   if(alto>0){y1=Math.max(160+faixa,Math.round(alto)-26);H=y1+26;} // tela cheia: ocupa a altura disponível
   var vs=pts.map(function(x){return val(x.p);});
   if(r.s2)r.s2.forEach(function(x){vs.push(x.p);});
+  ex.forEach(function(sx){if(sx.g===gPrim)sx.pts.forEach(function(x){vs.push(x.v);});});
   if(isFinite(r.meta))vs.push(val(r.meta));
   var lo=Math.min.apply(null,vs),hi=Math.max.apply(null,vs);
   if(modo==='pct'){lo=Math.min(lo,0);hi=Math.max(hi,0);}
-  var e=tpEscala(lo,hi);
+  var e=modo==='ser'?tpEscalaG(lo,hi,prim.min):tpEscala(lo,hi);
   var ys=function(v){return y1-(v-e.lo)/(e.hi-e.lo)*(y1-y0);};
   var f1=function(n){return n.toFixed(1);};
   var g=[];
   e.marcas.forEach(function(v){
     var y=ys(v);
     g.push('<line x1="'+x0+'" y1="'+f1(y)+'" x2="'+x1+'" y2="'+f1(y)+'" stroke="currentColor" stroke-opacity="'+(modo==='pct'&&v===0?'.4':'.1')+'"/>');
-    g.push('<text x="'+(x0-6)+'" y="'+f1(y+3.2)+'" text-anchor="end" font-size="9.5" fill="currentColor" fill-opacity=".55">'+tpEixo(v,modo,e.passo)+'</text>');
+    g.push('<text x="'+(x0-6)+'" y="'+f1(y+3.2)+'" text-anchor="end" font-size="9.5" fill="currentColor" fill-opacity=".55">'+(modo==='ser'?tpFmt(v,e.passo<0.1?2:(e.passo<1?1:0)):tpEixo(v,modo,e.passo))+'</text>');
   });
   var ym=f1((y0+y1)/2);
-  g.push('<text x="11" y="'+ym+'" font-size="9" fill="currentColor" fill-opacity=".5" text-anchor="middle" transform="rotate(-90 11 '+ym+')">'+(modo==='kg'?'peso (kg)':modo==='imc'?'IMC (kg/m²)':modo==='comp'?'massa (kg)':'variação do peso')+'</text>');
+  g.push('<text x="11" y="'+ym+'" font-size="9" fill="currentColor" fill-opacity=".5" text-anchor="middle" transform="rotate(-90 11 '+ym+')">'+(modo==='ser'?prim.nome+(TP_UNID[prim.g]&&TP_UNID[prim.g]!=='razão'?' ('+TP_UNID[prim.g]+')':''):modo==='kg'?'peso (kg)':modo==='imc'?'IMC (kg/m²)':modo==='comp'?'massa (kg)':'variação do peso')+'</text>');
+  // escalas das curvas de cima de outra unidade; a 1ª com os números no eixo da direita, na cor da curva
+  var esc2={};
+  gOutros.forEach(function(gk,ig){
+    var v2=[],mn=0;ex.forEach(function(sx){if(sx.g===gk){mn=Math.max(mn,sx.min);sx.pts.forEach(function(x){v2.push(x.v);});}});
+    var e2=tpEscalaG(Math.min.apply(null,v2),Math.max.apply(null,v2),mn);
+    esc2[gk]=function(v){return y1-(v-e2.lo)/(e2.hi-e2.lo)*(y1-y0);};
+    if(ig)return;
+    var cor=null;ex.forEach(function(sx){if(sx.g===gk&&!cor)cor=sx.cor;});
+    var c2=e2.passo<0.1?2:(e2.passo<1?1:0);
+    e2.marcas.forEach(function(v){g.push('<text x="'+(x1+5)+'" y="'+f1(esc2[gk](v)+3.2)+'" font-size="9.5" fill="'+cor+'" fill-opacity=".85">'+(gk==='pct'?tpSinal(v,c2,'%'):tpFmt(v,c2))+'</text>');});
+  });
   // Referências: limites de IMC (kg e IMC) e marcos de perda (%)
-  if(isFinite(alt)&&modo!=='pct'){
+  if(isFinite(alt)&&modo!=='pct'&&!ex.length){
     [[25,'sobrepeso'],[30,'obesidade I'],[35,'obesidade II'],[40,'obesidade III']].forEach(function(f){
       var v=modo==='imc'?f[0]:f[0]*alt*alt;if(v<e.lo||v>e.hi)return;var y=ys(v);
       g.push('<line x1="'+x0+'" y1="'+f1(y)+'" x2="'+x1+'" y2="'+f1(y)+'" stroke="#f59e0b" stroke-opacity=".5" stroke-dasharray="3 4"/>');
@@ -9426,7 +9575,8 @@ function tpGraficoSVG(r,modo,baseT,larg,alto){
     var vMeta=val(r.meta);
     if(vMeta>=e.lo&&vMeta<=e.hi){var yMeta=ys(vMeta);
       g.push('<line x1="'+x0+'" y1="'+f1(yMeta)+'" x2="'+x1+'" y2="'+f1(yMeta)+'" stroke="#34d399" stroke-width="1.6" stroke-dasharray="7 4"/>');
-      g.push('<text x="'+(x1-4)+'" y="'+f1(yMeta-5)+'" text-anchor="end" font-size="9.5" font-weight="700" fill="#34d399">meta '+tpValor(vMeta,modo)+'</text>');}
+      g.push('<text x="'+(x1-4)+'" y="'+f1(yMeta-5)+'" text-anchor="end" font-size="9.5" font-weight="700" fill="#34d399">meta '+fv(vMeta)+'</text>');
+      var wMeta=('meta '+fv(vMeta)).length*5.4;if(ex.length)var caixaMeta=[x1-4-wMeta,x1-4,yMeta-13,yMeta-3];}
   }
   // eixo do tempo: meses, de 1 em 1 até de 24 em 24, no máximo ~6 marcas
   g.push('<line x1="'+x0+'" y1="'+y1+'" x2="'+x1+'" y2="'+y1+'" stroke="currentColor" stroke-opacity=".3"/>');
@@ -9452,7 +9602,9 @@ function tpGraficoSVG(r,modo,baseT,larg,alto){
   var nOcup=function(b){var n=0;for(var k=0;k<ocup.length;k++)if(cruza(b,ocup[k]))n++;return n;};
   var nTxt=function(b){var n=0;for(var k=0;k<ocup.length;k++)if(!ocup[k][4]&&cruza(b,ocup[k]))n++;return n;};
   var naCurva=function(b){for(var x=Math.max(b[0],xpi);x<=Math.min(b[1],xpf);x+=3){var yv=ys(vCurva(inv(x)));if(yv>=b[2]-2&&yv<=b[3]+2)return true;}return false;};
-  var COR_P=modo==='comp'?'#fb923c':'#60a5fa',COR_S2='#34d399';
+  var COR_P=modo==='comp'?'#fb923c':((modo==='ser'||ex.length)?(modo==='ser'?prim:vis.S[modo]).cor:'#60a5fa'),COR_S2='#34d399';
+  leg.forEach(function(l){g.push('<text x="'+f1(l.x)+'" y="'+l.y+'" font-size="9.5" font-weight="700" fill="'+l.cor+'">'+esc(l.t)+'</text>');ocup.push([l.x,l.x+l.w,l.y-10,l.y+2]);});
+  if(typeof caixaMeta!=='undefined'&&caixaMeta)ocup.push(caixaMeta);
   if(modo==='comp'){
     // legenda no alto, à esquerda
     var lg1='● massa gorda (% de gordura)',lg2='● massa magra',xl2=x0+lg1.length*5.2+14;
@@ -9482,15 +9634,22 @@ function tpGraficoSVG(r,modo,baseT,larg,alto){
     q.forEach(function(a,i){
       var p=l[i],eMin=dica&&i===r.iMin&&l.length>1;
       g.push('<circle cx="'+f1(a[0])+'" cy="'+f1(a[1])+'" r="'+(eMin?4.6:3.4)+'" fill="'+(eMin?'#34d399':cor)+'" stroke="var(--surface)" stroke-width="1.4"><title>'
-        +tpData(p.t)+': '+tpFmt(p.p,1)+' kg'+(dica&&isFinite(alt)?' · IMC '+tpFmt(p.p/(alt*alt),1):'')+(isFinite(p.gp)?' · '+tpFmt(p.gp,1)+'% de gordura':'')+'</title></circle>');
+        +tpData(p.t)+': '+(modo==='ser'?prim.nome+' '+fv(p.p):tpFmt(p.p,1)+' kg'+(dica&&isFinite(alt)?' · IMC '+tpFmt(p.p/(alt*alt),1):'')+(isFinite(p.gp)?' · '+tpFmt(p.gp,1)+'% de gordura':''))+'</title></circle>');
     });
     return q;
   };
   var xy2=r.s2?linha(r.s2,COR_S2,false):null;
+  var xyEx=ex.map(function(sx){
+    var yf=sx.g===gPrim?function(v){return ys(v);}:esc2[sx.g];
+    var q=sx.pts.map(function(x){return [xs(x.t),yf(x.v)];});
+    g.push('<polyline points="'+q.map(function(a){return f1(a[0])+','+f1(a[1]);}).join(' ')+'" fill="none" stroke="'+sx.cor+'" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>');
+    q.forEach(function(a,i){g.push('<circle cx="'+f1(a[0])+'" cy="'+f1(a[1])+'" r="3.2" fill="'+sx.cor+'" stroke="var(--surface)" stroke-width="1.4"><title>'+tpData(sx.pts[i].t)+': '+sx.nome+' '+tpFmtPar(sx,sx.pts[i].v)+'</title></circle>');});
+    return q;
+  });
   linha(pts,COR_P,true);
   // rótulos do 1º, do último e do menor peso: fogem das setas e uns dos outros
-  var rot=function(i,acima,a,txt,anc){
-    a=a||xy[i];txt=txt||(tpValor(val(pts[i].p),modo)+(isFinite(pts[i].gp)?' ('+tpFmt(pts[i].gp,1)+'%)':''));
+  var rot=function(i,acima,a,txt,anc,opc){
+    a=a||xy[i];txt=txt||(fv(val(pts[i].p))+(isFinite(pts[i].gp)?' ('+tpFmt(pts[i].gp,1)+'%)':''));
     var w=txt.length*5.4+2;
     anc=anc||(i===0?'start':(i===xy.length-1?'end':'middle'));var des=anc==='start'?7:(anc==='end'?-7:0);
     var cima=a[1]-8,baixo=a[1]+15,ops=acima?[[0,cima],[des,cima],[0,baixo]]:[[0,baixo],[0,cima]];
@@ -9504,6 +9663,7 @@ function tpGraficoSVG(r,modo,baseT,larg,alto){
       if(!ct)break;
     }
     if(!esc0)esc0=[0,acima?baixo:cima,a[0]];
+    if(opc&&custo0>=4)return;
     var cx3=[esc0[2],esc0[2]+w,esc0[1]-8,esc0[1]+2];
     // no celular, o número do peso vence: o nome de seta que ficaria por baixo dele sai (fica a seta e a dica)
     if(curto)mk.forEach(function(m){if(m.caixa&&cruza(cx3,m.caixa)){m.oculto=true;ocup.splice(ocup.indexOf(m.caixa),1);m.caixa=null;}});
@@ -9514,37 +9674,41 @@ function tpGraficoSVG(r,modo,baseT,larg,alto){
   if(r.iMin>0&&r.iMin!==xy.length-1){rot(r.iMin,false);jaRot[r.iMin]=1;}
   rot(0,true);jaRot[0]=1;if(xy.length>1){rot(xy.length-1,true);jaRot[xy.length-1]=1;}
   if(xy2){var s2=r.s2,u2=s2.length-1;rot(0,true,xy2[0],tpFmt(s2[0].p,1)+' kg','start');if(u2>0)rot(u2,true,xy2[u2],tpFmt(s2[u2].p,1)+' kg','end');}
+  ex.forEach(function(sx,ie){var q=xyEx[ie],u=q.length-1;rot(0,true,q[0],tpFmtPar(sx,sx.pts[0].v),'start',true);rot(u,true,q[u],tpFmtPar(sx,sx.pts[u].v),'end',true);});
   // Composição: o número em CADA medida, não só na 1ª e na última (professor, 19/11/2026: "faltou os percentuais de
   // gordura, massa gorda e massa magra no meio do tratamento também"). Massa gorda com o % ao lado do ponto laranja,
   // de preferência embaixo (a seta da dose chega por cima); massa magra acima da linha verde. Posição que encosta em
   // outro número é descartada; entre as livres, vence a que não cruza nenhuma das duas linhas. O que não couber fica
   // só na dica do ponto.
+  var cruzaLinha=function(b,q){if(!q)return false;for(var k=0;k+1<q.length;k++){var p0=q[k],p1=q[k+1];if(p1[0]<b[0]||p0[0]>b[1])continue;
+    for(var x=Math.max(b[0],p0[0]);x<=Math.min(b[1],p1[0]);x+=3){var yv=p1[0]===p0[0]?p0[1]:p0[1]+(p1[1]-p0[1])*(x-p0[0])/(p1[0]-p0[0]);if(yv>=b[2]-2&&yv<=b[3]+2)return true;}}return false;};
+  var rotMeio=function(a,txt,ops){
+    var w=txt.length*5.4+2,livre=null,limpo=null;
+    ops.forEach(function(o){
+      var x=a[0]+o[0],y=a[1]+o[1],xa=o[2]==='start'?x:(o[2]==='end'?x-w:x-w/2),b=[xa,xa+w,y-8,y+2];
+      if(xa<2||xa+w>W-2||y<y0+4||y>y1-3||nOcup(b))return;
+      if(!livre)livre=[x,y,o[2],b];if(!limpo&&!cruzaLinha(b,xy)&&!cruzaLinha(b,xy2)&&!xyEx.some(function(q){return cruzaLinha(b,q);}))limpo=[x,y,o[2],b];
+    });
+    var e=limpo||livre;if(!e)return;
+    ocup.push(e[3]);
+    g.push('<text class="tp-comp-p" x="'+f1(e[0])+'" y="'+f1(e[1])+'" text-anchor="'+e[2]+'" font-size="9.5" font-weight="700" fill="currentColor" stroke="var(--surface)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">'+txt+'</text>');
+  };
   if(modo==='comp'){
-    var cruzaLinha=function(b,q){if(!q)return false;for(var k=0;k+1<q.length;k++){var p0=q[k],p1=q[k+1];if(p1[0]<b[0]||p0[0]>b[1])continue;
-      for(var x=Math.max(b[0],p0[0]);x<=Math.min(b[1],p1[0]);x+=3){var yv=p1[0]===p0[0]?p0[1]:p0[1]+(p1[1]-p0[1])*(x-p0[0])/(p1[0]-p0[0]);if(yv>=b[2]-2&&yv<=b[3]+2)return true;}}return false;};
-    var rotMeio=function(a,txt,ops){
-      var w=txt.length*5.4+2,livre=null,limpo=null;
-      ops.forEach(function(o){
-        var x=a[0]+o[0],y=a[1]+o[1],xa=o[2]==='start'?x:(o[2]==='end'?x-w:x-w/2),b=[xa,xa+w,y-8,y+2];
-        if(xa<2||xa+w>W-2||y<y0+4||y>y1-3||nOcup(b))return;
-        if(!livre)livre=[x,y,o[2],b];if(!limpo&&!cruzaLinha(b,xy)&&!cruzaLinha(b,xy2))limpo=[x,y,o[2],b];
-      });
-      var e=limpo||livre;if(!e)return;
-      ocup.push(e[3]);
-      g.push('<text class="tp-comp-p" x="'+f1(e[0])+'" y="'+f1(e[1])+'" text-anchor="'+e[2]+'" font-size="9.5" font-weight="700" fill="currentColor" stroke="var(--surface)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">'+txt+'</text>');
-    };
     for(var iM=1;iM<xy.length-1;iM++)rotMeio(xy[iM],tpValor(val(pts[iM].p),modo)+(isFinite(pts[iM].gp)?' ('+tpFmt(pts[iM].gp,1)+'%)':''),
       [[7,15,'start'],[-7,15,'end'],[0,16,'middle'],[7,-6,'start'],[-7,-6,'end']]);
     if(xy2)for(var jM=1;jM<xy2.length-1;jM++)rotMeio(xy2[jM],tpFmt(r.s2[jM].p,1)+' kg',[[0,-8,'middle'],[7,-7,'start'],[-7,-7,'end'],[0,16,'middle']]);
   }
+  // com até 2 parâmetros, também o número de cada medida do meio das curvas de cima (o que não couber fica na dica)
+  if(ex.length===1)ex.forEach(function(sx,ie){var q=xyEx[ie];for(var k=1;k<q.length-1;k++)rotMeio(q[k],tpFmtPar(sx,sx.pts[k].v),[[0,-8,'middle'],[7,-7,'start'],[-7,-7,'end'],[0,16,'middle']]);});
   // o peso em cada seta (professor, 19/11/2026: "faltou o peso na dose de 0,5 mg por semana, no gráfico, e também não
   // está registrado na dose de 1 mg"): acima e à direita do ponto; se bater, à esquerda ou embaixo. Sem pesagem no
   // dia, o valor é o da curva (≈; no celular, só os pesados de fato). Vem depois do 1º, do último e do menor peso, que têm
   // prioridade; o que não couber sem encostar em outro rótulo fica só na dica da seta.
-  if(modo!=='comp')mk.forEach(function(m){
+  // (só nas escalas do peso: numa medida esparsa, como a circunferência, o valor interpolado na data da dose não ajuda)
+  if(modo!=='comp'&&modo!=='ser')mk.forEach(function(m){
     var perto=-1;for(var k=0;k<pts.length;k++){if(Math.abs(pts[k].t-m.t)<TP_DIA){perto=k;break;}}
     if(perto>=0?jaRot[perto]:curto)return;
-    var txt=(perto<0?'≈':'')+tpValor(vCurva(m.t),modo),w=txt.length*5.4+2,livre=null,semCurva=null;
+    var txt=(perto<0?'≈':'')+fv(vCurva(m.t)),w=txt.length*5.4+2,livre=null,semCurva=null;
     [[m.x+5,'start',m.yc-6],[m.x-5,'end',m.yc-6],[m.x,'middle',m.yc+15]].forEach(function(o){
       var xa=o[1]==='start'?o[0]:(o[1]==='end'?o[0]-w:o[0]-w/2),b=[xa,xa+w,o[2]-8,o[2]+2];
       if(xa<2||xa+w>W-2||o[2]>y1-3||nOcup(b))return;
@@ -9559,13 +9723,14 @@ function tpGraficoSVG(r,modo,baseT,larg,alto){
   var gs=[];
   mk.forEach(function(m){
     var x=f1(m.x),ya=m.yb+4,yp=m.yc-8;
-    gs.push('<g class="tp-seta"><title>'+esc(m.tit+' · '+tpValor(vCurva(m.t),modo))+'</title>'
+    gs.push('<g class="tp-seta"><title>'+esc(m.tit+' · '+fv(vCurva(m.t)))+'</title>'
       +(m.oculto?'':'<text x="'+f1(m.cx)+'" y="'+f1(m.yb)+'" text-anchor="middle" font-size="8.5" font-weight="600" fill="'+m.cor+'" stroke="var(--surface)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke"'+(m.fim?' font-style="italic"':'')+'>'+esc(m.rot)+'</text>')
       +(yp>ya+1?'<line x1="'+x+'" y1="'+f1(ya)+'" x2="'+x+'" y2="'+f1(yp)+'" stroke="'+m.cor+'" stroke-width="1.2" stroke-opacity=".8"'+(m.fim?' stroke-dasharray="2 2"':'')+'/>':'')
       +'<path d="M'+f1(m.x-3)+' '+f1(yp)+' L'+f1(m.x+3)+' '+f1(yp)+' L'+x+' '+f1(m.yc-3)+' Z" fill="'+m.cor+'"/></g>');
   });
   g.splice.apply(g,[iSetas,0].concat(gs));
-  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Curva do '+(modo==='imc'?'IMC':'peso')+' ao longo do tempo, com uma seta no início de cada dose">'+g.join('')+'</svg>';
+  var nomeG=ex.length||modo==='ser'?[(modo==='ser'?prim:vis.S[modo]).nome].concat(ex.map(function(sx){return sx.nome;})).join(', '):(modo==='imc'?'IMC':'peso');
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Curva do '+esc(nomeG)+' ao longo do tempo, com uma seta no início de cada dose">'+g.join('')+'</svg>';
 }
 function tpKpi(l,v,s,c){return '<div class="tp-kpi'+(c?' '+c:'')+'"><div class="tp-kpi-l">'+l+'</div><div class="tp-kpi-v">'+v+'</div>'+(s?'<div class="tp-kpi-s">'+s+'</div>':'')+'</div>';}
 function tpKpisHTML(r){
@@ -9594,6 +9759,10 @@ function tpKpisHTML(r){
     if(isFinite(cr.fMagra))k.push(tpKpi('Composição da perda',Math.round(cr.fMagra)+'% <small>massa magra</small>',
       (cr.dMm>=0?'massa magra mantida · ':Math.round(100-cr.fMagra)+'% gordura · ')+'dos '+tpSinal(cr.dP,1,' kg')+' entre as medidas'));
   }
+  tpMedResumo(r).forEach(function(d){
+    k.push(d.um?tpKpi(d.rot,tpFmt(d.z.v,d.dec)+(d.un?' <small>'+d.un.trim()+'</small>':''),tpData(d.z.t))
+      :tpKpi(d.rot,tpFmt(d.a.v,d.dec)+' → '+tpFmt(d.z.v,d.dec)+(d.un?' <small>'+d.un.trim()+'</small>':''),tpSinal(d.z.v-d.a.v,d.dec,d.un)+' · '+tpData(d.a.t)+' → '+tpData(d.z.t)));
+  });
   return '<div class="tp-kpis">'+k.join('')+'</div>';
 }
 function tpResumoHTML(r){
@@ -9634,8 +9803,6 @@ function tpResumoHTML(r){
   }
   return h;
 }
-// escala válida para o paciente (sem altura não há IMC; sem duas medidas de composição, não há a escala Composição)
-function tpModoOk(r){if((tpModo==='imc'&&!isFinite(r.alt))||(tpModo==='comp'&&r.comp.length<2))tpModo='kg';return tpModo;}
 // ANIMAÇÃO DA TELA CHEIA (professor, 19/11/2026: "Deixa uma animação quando o gráfico abrir em tela cheia"): a curva se
 // desenha da esquerda para a direita, cada ponto acende quando a linha passa por ele, e setas e números surgem no fim.
 // Sem Web Animations (ou com "reduzir movimento" ligado no aparelho) o gráfico aparece pronto, como antes.
@@ -9661,22 +9828,16 @@ function tpBaseT(r){
   if(!gb)tpBase='';
   return gb?gb.ini:r.pts[0].t;
 }
-function tpModosHTML(r){
-  var temImc=isFinite(r.alt);
-  return '<div class="rcv-seg" role="group" aria-label="Escala do gráfico">'+[['kg','Peso (kg)'],['imc','IMC'],['pct','Variação (%)'],['comp','Composição']].filter(function(m){return (m[0]!=='imc'||temImc)&&(m[0]!=='comp'||r.comp.length>1);}).map(function(m){return '<button type="button" data-tp-modo="'+m[0]+'" aria-pressed="'+(tpModo===m[0])+'">'+m[1]+'</button>';}).join('')+'</div>';
-}
 function tpResultadoHTML(pac,larg){
   var r=tpAnalisa(pac);
   if(!r.pts.length)return '<div class="tp-vazio">Anote os pesos (data e kg) para ver a curva.</div>';
-  var temImc=isFinite(r.alt);
-  tpModoOk(r);
-  var baseT=tpBaseT(r);
-  var seg=tpModosHTML(r);
-  var sel=tpModo==='pct'&&r.grupos.length?'<label class="tp-base"><span>Contar a partir de</span><select data-tp-base><option value="">primeiro peso ('+tpData(r.pts[0].t)+')</option>'
+  var baseT=tpBaseT(r),vis=tpVista(r,baseT);tpModo=vis.modo;
+  var seg=r.pts.length>1?tpParamsHTML(vis):'';
+  var sel=vis.sel.indexOf('pct')>=0&&r.grupos.length?'<label class="tp-base"><span>Contar a partir de</span><select data-tp-base><option value="">primeiro peso ('+tpData(r.pts[0].t)+')</option>'
     +r.grupos.map(function(x){return '<option value="'+esc(x.k)+'"'+(x.k===tpBase?' selected':'')+'>início de '+esc(x.nome)+' ('+tpData(x.ini)+')</option>';}).join('')+'</select></label>':'';
-  var graf=r.pts.length>1?'<div class="tp-graf" data-tp-cheia tabindex="0" role="button" aria-label="Ampliar o gráfico em tela cheia" title="Toque para ampliar em tela cheia">'+tpGraficoSVG(r,tpModo,baseT,larg)+'</div>':'<div class="tp-vazio">Com um peso só ainda não há curva: anote o próximo.</div>';
+  var graf=r.pts.length>1?'<div class="tp-graf" data-tp-cheia tabindex="0" role="button" aria-label="Ampliar o gráfico em tela cheia" title="Toque para ampliar em tela cheia">'+tpGraficoSVG(r,vis.modo,baseT,larg,0,vis)+'</div>':'<div class="tp-vazio">Com um peso só ainda não há curva: anote o próximo.</div>';
   var amp=r.pts.length>1?'<button type="button" class="tp-cheia-btn" data-tp-cheia title="Ampliar em tela cheia" aria-label="Ampliar o gráfico em tela cheia">⤢ Tela cheia</button>':'';
-  return '<section class="rcv-sec tp-res-sec"><div class="tp-cab"><div class="rcv-sec-t" style="margin:0">Trajetória</div><div class="tp-cab-dir">'+seg+amp+'</div></div>'+sel+graf+tpResumoHTML(r)+'</section>';
+  return '<section class="rcv-sec tp-res-sec"><div class="tp-cab"><div class="rcv-sec-t" style="margin:0">Trajetória</div><div class="tp-cab-dir">'+amp+'</div></div>'+seg+sel+graf+tpResumoHTML(r)+'</section>';
 }
 function tpResumoTexto(pac){
   var r=tpAnalisa(pac);if(!r.pts.length)return '';
@@ -9692,6 +9853,8 @@ function tpResumoTexto(pac){
   if(cr&&cr.um)l.push('Composição corporal ('+tpData(cr.a.t)+'): '+tpFmt(cr.a.c.gp,1)+'% de gordura; massa gorda '+tpFmt(cr.a.c.mg,1)+' kg; massa magra '+tpFmt(cr.a.c.mm,1)+' kg');
   else if(cr)l.push('Composição corporal ('+tpData(cr.a.t)+' → '+tpData(cr.z.t)+'): gordura '+tpFmt(cr.a.c.gp,1)+' → '+tpFmt(cr.z.c.gp,1)+'%; massa gorda '+tpFmt(cr.a.c.mg,1)+' → '+tpFmt(cr.z.c.mg,1)+' kg; massa magra '+tpFmt(cr.a.c.mm,1)+' → '+tpFmt(cr.z.c.mm,1)+' kg'
     +(isFinite(cr.fMagra)?' ('+Math.round(cr.fMagra)+'% do peso perdido foi massa magra)':''));
+  var md=tpMedResumo(r);
+  if(md.length)l.push('Medidas: '+md.map(function(d){return d.rot.toLowerCase().replace('circunferência ','circ. ')+' '+(d.um?tpFmt(d.z.v,d.dec)+d.un+' ('+tpData(d.z.t)+')':tpFmt(d.a.v,d.dec)+' → '+tpFmt(d.z.v,d.dec)+d.un+' ('+tpData(d.a.t)+' → '+tpData(d.z.t)+')');}).join('; '));
   r.grupos.forEach(function(gr){
     var s=gr.nome+(gr.doses.length?' ('+gr.doses.join(' → ')+')':'')+', '+tpData(gr.ini)+(gr.aberto?' em diante':' a '+tpData(gr.fim));
     if(gr.pIni&&gr.pFim)s+=': '+tpFmt(gr.pIni.p,1)+' → '+tpFmt(gr.pFim.p,1)+' kg ('+tpSinal((gr.pFim.p-gr.pIni.p)/gr.pIni.p*100,1,'%')+')';
@@ -9705,8 +9868,8 @@ function tpImprimir(pac){
   var r=tpAnalisa(pac);
   if(!r.pts.length){try{notify('Anote ao menos um peso.','err');}catch(e){}return;}
   var gb=null;r.grupos.forEach(function(x){if(x.k===tpBase)gb=x;});
-  var modo=tpModoOk(r);
-  var graf=r.pts.length>1?tpGraficoSVG(r,modo,gb?gb.ini:r.pts[0].t,900):'';
+  var bT=gb?gb.ini:r.pts[0].t,vis=tpVista(r,bT);
+  var graf=r.pts.length>1?tpGraficoSVG(r,vis.modo,bT,900,0,vis):'';
   var css=':root{--surface:#fff;--tx:#1a2744;--t2:#4a5873;--t3:#7a869c;--bd:#d5dbe8;--s2:#f5f7fb;--rs:8px}'
     +'body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1a2744;margin:0;padding:22px;font-size:12px;background:#fff}'
     +'h1{font-size:18px;margin:0 0 2px}.sub{color:#66728c;font-size:11px;margin-bottom:10px}.graf svg{width:100%;height:auto;color:#1a2744;display:block;margin-bottom:10px}'
@@ -9741,6 +9904,8 @@ function tpExemplo(){
    [-160,'97,2'],[-130,'96,0'],[-100,'95,1'],[-75,'94,6'],[-50,'96,2'],[-28,'97,9'],[0,'97,1']].forEach(function(x){p.pesos.push({d:iso(x[0]),p:x[1]});});
   // composição corporal (bioimpedância) em 4 consultas
   p.comp=true;[[0,'44,0'],[7,'41,5'],[12,'38,5'],[15,'39,8']].forEach(function(c){p.pesos[c[0]].gp=c[1];});
+  // medidas corporais e dinamometria nas mesmas consultas
+  p.medidas=true;[[0,'118','124','41','24'],[7,'110','119','40','23'],[12,'103','115','39,5','23,5'],[15,'105','116','39,5','24']].forEach(function(c){var x=p.pesos[c[0]];x.ca=c[1];x.cq=c[2];x.cp=c[3];x.din=c[4];});
   p.meds=[{n:'Semaglutida SC',dose:'0,25 mg/sem',ini:iso(-355),fim:''},{n:'Semaglutida SC',dose:'0,5 mg/sem',ini:iso(-327),fim:''},
     {n:'Semaglutida SC',dose:'1 mg/sem',ini:iso(-299),fim:''},{n:'Semaglutida SC',dose:'1,7 mg/sem',ini:iso(-271),fim:''},
     {n:'Semaglutida SC',dose:'2,4 mg/sem',ini:iso(-243),fim:iso(-75)},{n:'Tirzepatida',dose:'2,5 mg/sem',ini:iso(-28),fim:''}];
@@ -9844,12 +10009,14 @@ function tpRender(root){
         +'<div class="tp-add">'+tpCampoData('data-tp-nd',tpHojeISO(),'Data do peso')+'<span class="tp-add-p"><input type="text" inputmode="decimal" autocomplete="off" data-tp-np placeholder="Peso (kg)" aria-label="Peso em kg">'
         +'<button type="button" class="btn btn-primary btn-sm" data-tp-addp>Adicionar</button></span></div>'
         +(pac.comp?'<div class="tp-add tp-add-comp">'+['gp','mg','mm'].map(function(c){return '<input type="text" inputmode="decimal" autocomplete="off" data-tp-nc="'+c+'" placeholder="'+TP_CROT[c]+(c==='gp'?'':' (kg)')+'" aria-label="'+TP_CROT_L[c]+', desta pesagem">';}).join('')+'</div>':'')
+        +(pac.medidas?'<div class="tp-add tp-add-mc">'+TP_MCAMPOS.map(function(c){return '<input type="text" inputmode="decimal" autocomplete="off" data-tp-nm="'+c.k+'" placeholder="'+c.ph+'" aria-label="'+c.l+', desta pesagem">';}).join('')+'</div>':'')
         +'<div class="tp-atalhos"><span>Data:</span><button type="button" data-tp-dt="0">hoje</button><button type="button" data-tp-dt="1" title="a partir do último peso">+1 mês</button><button type="button" data-tp-dt="2" title="a partir do último peso">+2 meses</button>'
           +'<button type="button" data-tp-dt="3" title="a partir do último peso">+3 meses</button><button type="button" data-tp-dt="6" title="a partir do último peso">+6 meses</button>'
           +'</div>'
         +'<div class="tp-caixa" data-tp-colar-box hidden><textarea rows="5" data-tp-lista placeholder="Uma medida por linha, com data e peso (e, se quiser, o % de gordura). Ex.:&#10;05/04/26  82&#10;15/06/2026  77,9  31,5"></textarea>'
           +'<div class="tp-caixa-acoes"><button type="button" class="btn btn-primary btn-sm" data-tp-colar-ok>Adicionar estes pesos</button><span class="rcv-nota">Data em dd/mm/aa ou dd/mm/aaaa; o mesmo dia troca o peso.</span></div></div>'
         +'<label class="tp-chk"><input type="checkbox" role="switch" data-tp-comp'+(pac.comp?' checked':'')+'><span><b>Composição corporal</b> (bioimpedância, opcional)'+(pac.comp?'<small>% de gordura, massa gorda ou massa magra: preencha o que tiver; com o peso, o resto é calculado.</small>':'')+'</span></label>'
+        +'<label class="tp-chk"><input type="checkbox" role="switch" data-tp-medidas'+(pac.medidas?' checked':'')+'><span><b>Medidas corporais e dinamometria</b> (opcional)'+(pac.medidas?'<small>Circunferências abdominal, do quadril e da panturrilha (cm) e força de preensão palmar (kgf): preencha o que tiver. As relações cintura/quadril e cintura/altura são calculadas.</small>':'')+'</span></label>'
         +'<div data-tp-pesos></div></section>'
       // Linha de adicionar como a do peso (professor, 23/11/2026: "ao invés do botão de mais medicação ou nova dose,
       // deixar o botão de adicionar como existe no peso. E aí deixar só o botão de escalonamento padrão").
@@ -9887,7 +10054,8 @@ function tpRender(root){
         +'<input type="text" inputmode="decimal" autocomplete="off" value="'+esc(x.p)+'" data-tp-pp="'+i+'" aria-label="Peso em kg">'
         +'<span class="tp-imc" data-tp-pi="'+i+'">'+tpImcTxt(x.p,alt)+'</span>'
         +'<button type="button" class="tp-x" data-tp-delp="'+i+'" aria-label="Remover este peso">×</button></div>'
-        +(pac.comp?'<div class="tp-lpc">'+['gp','mg','mm'].map(function(c){return '<input type="text" inputmode="decimal" autocomplete="off" value="'+esc(x[c]||'')+'" data-tp-pc="'+c+'" data-tp-pci="'+i+'" placeholder="'+esc(compPh(x,c))+'" aria-label="'+TP_CROT_L[c]+'">';}).join('')+'</div>':'');
+        +(pac.comp?'<div class="tp-lpc">'+['gp','mg','mm'].map(function(c){return '<input type="text" inputmode="decimal" autocomplete="off" value="'+esc(x[c]||'')+'" data-tp-pc="'+c+'" data-tp-pci="'+i+'" placeholder="'+esc(compPh(x,c))+'" aria-label="'+TP_CROT_L[c]+'">';}).join('')+'</div>':'')
+        +(pac.medidas?'<div class="tp-lpc tp-lpm">'+TP_MCAMPOS.map(function(c){return '<label><span>'+c.cur+'</span><input type="text" inputmode="decimal" autocomplete="off" value="'+esc(x[c.k]||'')+'" data-tp-pm="'+c.k+'" data-tp-pmi="'+i+'" aria-label="'+c.l+'"></label>';}).join('')+'</div>':'');
     }).join('')+'</div></details>':'<div class="rcv-nota" style="margin:0 0 .5rem">Nenhum peso ainda. Comece pelo peso do início do acompanhamento.</div>';
     addMedSugere();
   }
@@ -9943,12 +10111,12 @@ function tpRender(root){
     var foco=document.activeElement,emFS=false,ovf=document.body.style.overflow;document.body.style.overflow='hidden';
     cheia={ov:ov,desenha:function(anima){
       var r=tpAnalisa(pac),g=ov.querySelector('[data-tp-cheia-g]');if(r.pts.length<2){fecha();return;}
-      tpModoOk(r);ov.querySelector('[data-tp-cheia-modos]').innerHTML=tpModosHTML(r);
+      var bT=tpBaseT(r),vis=tpVista(r,bT);tpModo=vis.modo;ov.querySelector('[data-tp-cheia-modos]').innerHTML=tpParamsHTML(vis);
       // os quadros do resumo embaixo (professor, 19/11/2026: "quando colocar em tela cheia, coloca também no canto
       // inferior esses dados ... do peso inicial para o atual, IMC ..., a variação total, menor peso, ritmo recente")
       ov.querySelector('[data-tp-cheia-kpis]').innerHTML=tpKpisHTML(r);
       var w=g.clientWidth||0,h=g.clientHeight||0,k=w>=1000?1.3:1;
-      g.innerHTML=tpGraficoSVG(r,tpModo,tpBaseT(r),w/k,h/k);
+      g.innerHTML=tpGraficoSVG(r,vis.modo,bT,w/k,h/k,vis);
       if(anima)tpAnimaGrafico(g);
       var gi=ov.querySelector('[data-tp-gire]');if(gi)gi.hidden=!(window.innerHeight>window.innerWidth&&window.innerWidth<700);
     }};
@@ -9969,7 +10137,7 @@ function tpRender(root){
     ov.addEventListener('click',function(ev){
       var b=ev.target.closest('button');
       if(ev.target===ov||(b&&b.hasAttribute('data-tp-fecha'))){fecha();return;}
-      if(b&&b.hasAttribute('data-tp-modo')){tpModo=b.getAttribute('data-tp-modo');cheia.desenha(true);resultado();}
+      if(b&&b.hasAttribute('data-tp-par')){if(tpTrocaPar(b.getAttribute('data-tp-par'))){cheia.desenha(true);resultado();}}
     });
     window.addEventListener('resize',redesenha);document.addEventListener('keydown',tecla,true);document.addEventListener('fullscreenchange',saiuFS);
     // a tela cheia cresce a partir do gráfico do cartão (na camada interna: a tela cheia do navegador trava o
@@ -10003,6 +10171,7 @@ function tpRender(root){
     var ja=null;pac.pesos.forEach(function(x){if(x.d===d)ja=x;});
     if(ja)ja.p=np.value.trim();else{ja={d:d,p:np.value.trim()};pac.pesos.push(ja);}
     if(pac.comp)root.querySelectorAll('[data-tp-nc]').forEach(function(f){var v=f.value.trim();if(v)ja[f.getAttribute('data-tp-nc')]=v;f.value='';});
+    if(pac.medidas)root.querySelectorAll('[data-tp-nm]').forEach(function(f){var v=f.value.trim();if(v)ja[f.getAttribute('data-tp-nm')]=v;f.value='';});
     tpOrdena(pac);salva();pesos();resultado();np.value='';try{np.focus();}catch(e){}
   }
   root.addEventListener('input',function(ev){
@@ -10023,6 +10192,7 @@ function tpRender(root){
     }
     if(t.hasAttribute('data-tp-busca')){buscaPac(t.value);return;}
     if(t.hasAttribute('data-tp-pc')){var xc=pac.pesos[+t.getAttribute('data-tp-pci')];if(xc){xc[t.getAttribute('data-tp-pc')]=t.value;salva();compPhLinha(+t.getAttribute('data-tp-pci'));resultado();}return;}
+    if(t.hasAttribute('data-tp-pm')){var xm=pac.pesos[+t.getAttribute('data-tp-pmi')];if(xm){xm[t.getAttribute('data-tp-pm')]=t.value;salva();resultado();}return;}
     if(t.hasAttribute('data-tp-pp')){var x=pac.pesos[+t.getAttribute('data-tp-pp')];if(x){x.p=t.value;salva();pesosImc();compPhLinha(+t.getAttribute('data-tp-pp'));var pr=q('[data-tp-pres]');if(pr)pr.textContent=pesosResumo();resultado();}return;}
     if(t.hasAttribute('data-tp-m')){
       var m=pac.meds[+t.getAttribute('data-tp-mi')],c=t.getAttribute('data-tp-m');if(!m)return;
@@ -10062,6 +10232,7 @@ function tpRender(root){
   root.addEventListener('change',function(ev){
     var t=ev.target;
     if(t.hasAttribute('data-tp-comp')){pac.comp=!!t.checked;if(pac.comp)tpAbertos.pesos=true;salva();form();var cb=q('[data-tp-comp]');try{cb.focus();}catch(e){}return;}
+    if(t.hasAttribute('data-tp-medidas')){pac.medidas=!!t.checked;if(pac.medidas)tpAbertos.pesos=true;salva();form();var cmd=q('[data-tp-medidas]');try{cmd.focus();}catch(e){}return;}
     if(t.hasAttribute('data-tp-esc-med')){var a=q('[data-tp-esc-alvo]');if(a)a.innerHTML=tpEscalaAlvos(t.value);return;}
     if(t.hasAttribute('data-tp-pac')){est.pac.forEach(function(p){if(p.id===t.value)pac=p;});tpBase='';tpAbertos={pesos:false,meds:false};salva();form();return;}
     if(t.hasAttribute('data-tp-cal')){
@@ -10096,7 +10267,7 @@ function tpRender(root){
     }
   });
   root.addEventListener('keydown',function(ev){
-    if(ev.key==='Enter'&&(ev.target.hasAttribute('data-tp-np')||ev.target.hasAttribute('data-tp-nc'))){ev.preventDefault();adicionaPeso();return;}
+    if(ev.key==='Enter'&&(ev.target.hasAttribute('data-tp-np')||ev.target.hasAttribute('data-tp-nc')||ev.target.hasAttribute('data-tp-nm'))){ev.preventDefault();adicionaPeso();return;}
     if(ev.key==='Enter'&&(ev.target.hasAttribute('data-tp-am-i')||ev.target.hasAttribute('data-tp-am-nt')||ev.target.hasAttribute('data-tp-am-dt'))){ev.preventDefault();adicionaMed();return;}
     if((ev.key==='Enter'||ev.key===' ')&&ev.target.hasAttribute('data-tp-cheia')){ev.preventDefault();abreCheia();}
   });
@@ -10118,7 +10289,7 @@ function tpRender(root){
     if(b.hasAttribute('data-tp-delp')){pac.pesos.splice(+b.getAttribute('data-tp-delp'),1);salva();pesos();resultado();return;}
     if(b.hasAttribute('data-tp-addm')){adicionaMed();return;}
     if(b.hasAttribute('data-tp-delm')){pac.meds.splice(+b.getAttribute('data-tp-delm'),1);salva();meds();resultado();return;}
-    if(b.hasAttribute('data-tp-modo')){tpModo=b.getAttribute('data-tp-modo');resultado();return;}
+    if(b.hasAttribute('data-tp-par')){if(tpTrocaPar(b.getAttribute('data-tp-par')))resultado();return;}
     if(b.hasAttribute('data-tp-novo')){pac=tpNovoPac('');est.pac.push(pac);tpBase='';tpAbertos={pesos:false,meds:false};salva();form();try{q('[data-tp-campo="rot"]').focus();}catch(e){}return;}
     if(b.hasAttribute('data-tp-exemplo')){pac=tpExemplo();est.pac.push(pac);tpBase='';tpAbertos={pesos:false,meds:false};salva();form();return;}
     if(b.hasAttribute('data-tp-copiar')){var txt=tpResumoTexto(pac);if(txt)tpCopiar(txt);else{try{notify('Anote ao menos um peso.','err');}catch(e){}}return;}
