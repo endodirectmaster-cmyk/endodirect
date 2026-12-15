@@ -293,6 +293,8 @@ ok(root.querySelector('[data-tp-pac]').options.length === 1 && root.querySelecto
   // tela cheia no iPhone/iPad: sem a tela cheia do sistema, que punha um × cinza por cima do título (21/11/2026)
   ok(/iosFS=\/iPad\|iPhone\|iPod\|EndodirectApp\/\.test\(uaFS\)/.test(html) && /if\(!iosFS\)\{try\{if\(ov\.requestFullscreen\)/.test(html), 'tela cheia: no iPhone/iPad não pede a tela cheia do sistema');
   ok(!r3.querySelector('[data-tp-colar]'), 'seção do peso sem o botão "Colar lista"');
+  // título do card 2 (professor, 15/12/2026: não é só o peso; escolheu "Avaliação corporal")
+  ok(Array.from(r3.querySelectorAll('.rcv-sec-t')).map((x) => x.textContent.trim()).indexOf('2Avaliação corporal') >= 0, 'card 2 se chama "Avaliação corporal"');
   setv(r3.querySelector('[data-tp-nd]'), '2026-04-10', 'change'); setv(r3.querySelector('[data-tp-np]'), '86,5'); r3.querySelector('[data-tp-addp]').click();
   setv(r3.querySelector('[data-tp-nd]'), '2026-03-10', 'change'); setv(r3.querySelector('[data-tp-np]'), '88'); r3.querySelector('[data-tp-addp]').click();
   ok(J("ls['trajpeso_u3'].pac[0].pesos").map((x) => x.d).join() === '2026-02-10,2026-03-10,2026-04-10', 'pesos adicionados fora de ordem ficam em ordem de data');

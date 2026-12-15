@@ -7,6 +7,8 @@ atualizado: 2026-12-15
 
 ## 📈 TRAJETÓRIA DO PESO NO TRATAMENTO (2026-11-18, sw v450)
 
+> 🏷️ **v645 (15/12/2026):** o card 2 (peso, composição, medidas e dinamometria) passou a se chamar **"Avaliação corporal"**, escolha do professor.
+>
 > 🧹 **v644 (15/12/2026):** saiu o "Colar lista" (pedido do professor; `tpLerLista` e `colarLista` removidos). Na
 > tabela da foto, o que o laudo não imprime naquela data (o histórico da InBody só traz peso, massa muscular e % de
 > gordura) aparece como placeholder "≈ x,x" via `tpComp`, e o IMC "≈" pela altura do paciente ou do laudo. No gráfico, a
