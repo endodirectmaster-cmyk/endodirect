@@ -8,6 +8,9 @@ atualizado: 2026-12-15
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🏷️ TRAJETÓRIA DO PESO: CARD 2 "AVALIAÇÃO CORPORAL" (2026-12-15, v645).** Professor: *"No lugar do nome 'Peso' desse
+  segundo card ... não é só o peso que a gente está avaliando"*. Das três sugestões (Avaliação corporal; Peso e composição
+  corporal; Antropometria e composição corporal), escolheu *"Avaliação corporal"*. Só o título mudou.
 - **🧹 TRAJETÓRIA DO PESO: SEM "COLAR LISTA", ≈ NA FOTO E PESO DO MEIO NO GRÁFICO (2026-12-15, v644).** Professor, depois
   de testar a foto com os dois laudos dele: *"Retirar esse botão colar lista"*; *"alguns dados ficaram em branco"* (a linha
   de 11/03/2026 vem do histórico do laudo, que só imprime peso, massa muscular e % de gordura); *"o peso não saiu nessa
