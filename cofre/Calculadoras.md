@@ -7,6 +7,14 @@ atualizado: 2026-12-15
 
 ## 📈 TRAJETÓRIA DO PESO NO TRATAMENTO (2026-11-18, sw v450)
 
+> 📷 **Importar a foto do laudo de bioimpedância pela IA (2026-12-15, v643, PILOTO SÓ DO PROFESSOR).** "Importar foto"
+> na seção do peso (até 4 fotos): `tpFotoReduz` (1600 px, JPEG 0,85) → `aiRequest` com `TP_FOTO_SYS` (só
+> números impressos, nada de nome/ID/telefone, inclui o histórico do laudo como `origem:"historico"`) → `tpFotoLinhas`
+> (uma linha por data, o exame vence o histórico, faixas plausíveis) → tabela editável → "Adicionar ao paciente" grava
+> peso, `mme`, `mg`, `gp`, `mm` e, se o paciente não tiver, a altura do laudo. API paga autorizada pelo professor.
+> Liberar aos médicos: `tpFotoLiberada()` → `true`, depois do teste dele. A promessa de privacidade ganhou a frase "A foto
+> importada passa pela IA só para a leitura e não fica guardada". Testes na seção 6 de `test-trajetoria-peso.js`.
+
 > ☑️ **Parâmetros marcáveis num gráfico só, medidas corporais e dinamometria (2026-12-15, v640).** Pedido do Dr.
 > Eduardo, encaminhado pelo professor: "se desse pra tickar cada um dos parametros pra inserir ou nao no grafico", "se
 > eu quiser que apareça só peso e percentual de gordura eu ticko os dois itens", "faltou um campo pra medidas corporais
