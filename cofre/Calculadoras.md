@@ -24,6 +24,9 @@ atualizado: 2026-12-15
 >   medidas. Sem ponto de corte (dependem de sexo, que a calculadora não pergunta).
 > - Quadros, marcos e medicações num bloco "Resumo dos dados" que recolhe (aberto de início; recolhido, segue assim ao
 >   redesenhar e ao trocar de paciente). Guarda na seção 5 de `test-trajetoria-peso.js`.
+> - **Valores do meio em todas as curvas (v641–v642, prints do professor na tela cheia):** cada curva de cima mostra o
+>   valor de cada medida do meio (composição e medidas primeiro, depois IMC e variação), depois do peso nas setas das
+>   doses; o que não couber sem encostar em outro número fica na dica do ponto.
 
 > ✂️ **Rodapé sem a frase da bariátrica e das faixas de IMC (2026-11-23, v483).** Professor, com print do rodapé e a
 > frase marcada: "Retirar". Saiu "Não se aplica à cirurgia bariátrica. Faixas de IMC da OMS: 25 sobrepeso; 30, 35 e 40,

@@ -33,6 +33,25 @@ Professor, com o app do iPhone já na App Store: *"me de o passo a passo para in
 - **Depois:** teste interno → SHA-256 da chave de assinatura do app (Integridade do app) → eu publico
   `/.well-known/assetlinks.json` (sem ele, a barra do Chrome aparece) → produção → atualizar o FAQ "Tem app para iPhone
   e Android?" com o link da Play Store.
+- **Como preencher o cadastro (dados do e-mail da D&B de 29/10, mandado em print pelo professor em 15/12):**
+  - tipo Organização; D-U-N-S 763009852; nome legal exatamente como na D&B;
+  - endereço do perfil de pagamentos: linha 1 com a avenida e o número, linha 2 com o apartamento, cidade SAO PAULO,
+    estado SP e o CEP completo do e-mail da D&B (o print cortou o CEP);
+  - telefone e e-mail de contato do desenvolvedor: podem diferir da D&B (o Google cruza nome e endereço); os dois
+    recebem código, então celular com SMS e o contato@ (código no Zoho);
+  - site: https://www.endodirect.com.br.
+  Se algo não bater, o Google pede documento (cartão CNPJ) e a aprovação atrasa alguns dias.
+- **Alternativa ao e-mail próprio:** entrar no Play Console com a conta Gmail do professor e cadastrar o contato@ só
+  como e-mail de contato. O Google recomenda que a conta da empresa não fique numa conta pessoal; ficou combinado o
+  e-mail próprio, como na Apple.
+- **Como a sessão nova continua:** o professor cola a mensagem de abertura (estado de 15/12, com os dados da D&B, que
+  não entram no repositório) e a sessão lê esta seção, "Caminho técnico" e "Decisões do professor". Nunca pedir nem
+  guardar senha, chave (`signing.keystore`) ou código de verificação; o SHA-256 da chave é público e pode vir pela
+  conversa.
+- **Fontes oficiais lidas em 15/12/2026:** conta no Play Console (support.google.com/googleplay/android-developer/answer/13628312),
+  verificação de identidade (…/answer/10841920), teste de 12 testadores só para conta pessoal (…/answer/14151465),
+  nível de API (…/answer/11926878), declaração de app de saúde (…/answer/14738291), política de saúde
+  (…/answer/16679511), segurança dos dados (…/answer/10787469).
 
 ## 🎬 Versão 1.4: gravação de tela, áudio com a tela bloqueada e widget (25/11/2026)
 

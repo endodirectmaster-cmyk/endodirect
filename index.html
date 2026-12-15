@@ -9702,13 +9702,6 @@ function tpGraficoSVG(r,modo,baseT,larg,alto,vis){
       [[7,15,'start'],[-7,15,'end'],[0,16,'middle'],[7,-6,'start'],[-7,-6,'end']]);
     if(xy2)for(var jM=1;jM<xy2.length-1;jM++)rotMeio(xy2[jM],tpFmt(r.s2[jM].p,1)+' kg',[[0,-8,'middle'],[7,-7,'start'],[-7,-7,'end'],[0,16,'middle']]);
   }
-  // O número de cada medida do meio das curvas de cima (professor, 15/12/2026, com peso, IMC, variação e composição
-  // marcados: "Não apareceu os valores intermediários no meio do gráfico, de massa gorda e massa magra"). Composição e
-  // medidas sempre, primeiro (têm a vez na disputa por espaço); IMC e variação, que repetem o peso, só quando são a
-  // única curva de cima. O que não couber sem encostar em outro número fica na dica do ponto.
-  var ordMeio=[];ex.forEach(function(sx,ie){if(!/^(imc|pct|kg)$/.test(sx.k))ordMeio.push(ie);});
-  if(ex.length===1&&!ordMeio.length)ordMeio.push(0);
-  ordMeio.forEach(function(ie){var sx=ex[ie],q=xyEx[ie];for(var k=1;k<q.length-1;k++)rotMeio(q[k],tpFmtPar(sx,sx.pts[k].v),[[0,-8,'middle'],[7,-7,'start'],[-7,-7,'end'],[0,16,'middle'],[7,14,'start'],[-7,14,'end']]);});
   // o peso em cada seta (professor, 19/11/2026: "faltou o peso na dose de 0,5 mg por semana, no gráfico, e também não
   // está registrado na dose de 1 mg"): acima e à direita do ponto; se bater, à esquerda ou embaixo. Sem pesagem no
   // dia, o valor é o da curva (≈; no celular, só os pesados de fato). Vem depois do 1º, do último e do menor peso, que têm
@@ -9728,6 +9721,13 @@ function tpGraficoSVG(r,modo,baseT,larg,alto,vis){
     ocup.push(e2[1]);
     g.push('<text class="tp-seta-p" x="'+f1(e2[0][0])+'" y="'+f1(e2[0][2])+'" text-anchor="'+e2[0][1]+'" font-size="9.5" font-weight="700" fill="currentColor" stroke="var(--surface)" stroke-width="3" stroke-linejoin="round" paint-order="stroke">'+txt+'</text>');
   });
+  // Depois do peso nas setas (que tem a vez), o número de cada medida do meio de todas as curvas de cima (professor, 15/12/2026, com peso, IMC, variação e
+  // composição marcados: "Não apareceu os valores intermediários no meio do gráfico, de massa gorda e massa magra" e "O
+  // dado no meio do gráfico de IMC e variação do peso também não apareceram"). Composição e medidas primeiro (têm a vez
+  // na disputa por espaço), depois IMC e variação. O que não couber sem encostar em outro número fica na dica do ponto.
+  var ordMeio=[];ex.forEach(function(sx,ie){if(!/^(imc|pct|kg)$/.test(sx.k))ordMeio.push(ie);});
+  ex.forEach(function(sx,ie){if(/^(imc|pct|kg)$/.test(sx.k))ordMeio.push(ie);});
+  ordMeio.forEach(function(ie){var sx=ex[ie],q=xyEx[ie];for(var k=1;k<q.length-1;k++)rotMeio(q[k],tpFmtPar(sx,sx.pts[k].v),[[0,-8,'middle'],[7,-7,'start'],[-7,-7,'end'],[0,16,'middle'],[7,14,'start'],[-7,14,'end'],[9,4,'start'],[-9,4,'end']]);});
   // as setas vão por baixo dos números (desenhadas aqui, depois de decidir quais nomes cabem; inseridas antes deles)
   var gs=[];
   mk.forEach(function(m){
