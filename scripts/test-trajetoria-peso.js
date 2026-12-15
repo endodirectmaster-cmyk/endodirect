@@ -551,16 +551,17 @@ ok(!/Não se aplica à cirurgia bariátrica\. Faixas de IMC da OMS/.test(html) &
   run("function isAdminUser(){return !!(currentUser&&currentUser.role==='admin');}");
   const ra = doc.createElement('div'); ra.id = 'calc-foto-aluno'; doc.body.appendChild(ra);
   run("currentUser={id:'u-foto-aluno',role:'aluno'};tpRender(document.getElementById('calc-foto-aluno'))");
-  ok(!ra.querySelector('[data-tp-foto]') && !ra.querySelector('[data-tp-foto-in]') && !/passa pela IA/.test(ra.textContent) && !ra.querySelector('.tp-sec-acoes [data-tp-foto]') && !!ra.querySelector('[data-tp-np]'), 'piloto: o aluno não vê "Importar foto" (só o professor)');
-  run(`var pedidoIA=null;function aiRequest(p){pedidoIA=p;return Promise.resolve(${JSON.stringify(RESP)});}tpFotoReduz=function(){return Promise.resolve('QUJD');};tpSel=['kg'];`);
+  ok(!ra.querySelector('[data-tp-foto]') && !ra.querySelector('[data-tp-foto-in]') && !/passa pela IA/.test(ra.textContent) && !ra.querySelector('.tp-sec-acoes [data-tp-foto]') && !!ra.querySelector('[data-tp-np]'), 'piloto: o aluno não vê "Importar arquivo" (só o professor)');
+  run(`var pedidoIA=null;function aiRequest(p){pedidoIA=p;return Promise.resolve(${JSON.stringify(RESP)});}tpFotoReduz=function(){return Promise.resolve('QUJD');};var pdfPedido=null;tpPdfPaginas=function(f,max){pdfPedido=[f.name,max];return Promise.resolve(['UERGMQ','UERGMg']);};tpSel=['kg'];`);
   const rf = doc.createElement('div'); rf.id = 'calc-foto'; doc.body.appendChild(rf);
   run("currentUser={id:'u-foto',role:'admin'};tpRender(document.getElementById('calc-foto'))");
-  ok(!!rf.querySelector('[data-tp-foto]') && !!rf.querySelector('input[type=file][data-tp-foto-in][accept="image/*"][multiple]') && rf.querySelector('[data-tp-foto-box]').hidden, 'botão "Importar foto" na seção do peso, com a escolha de fotos');
-  ok(/A foto importada passa pela IA só para a leitura e não fica guardada/.test(rf.textContent), 'aviso de privacidade fala da foto');
+  // foto ou PDF (professor, 15/12/2026: "ao invés de ser importar foto ... importar arquivo ... pode ser um PDF também")
+  ok(/Importar arquivo/.test(rf.querySelector('[data-tp-foto]').textContent) && !!rf.querySelector('input[type=file][data-tp-foto-in][accept="image/*,application/pdf,.pdf"][multiple]') && rf.querySelector('[data-tp-foto-box]').hidden, 'botão "Importar arquivo" na avaliação corporal, aceitando foto e PDF');
+  ok(/O arquivo importado passa pela IA só para a leitura e não fica guardado/.test(rf.textContent), 'aviso de privacidade fala do arquivo');
   const fin = rf.querySelector('[data-tp-foto-in]');
   Object.defineProperty(fin, 'files', { value: [{ name: 'a.jpg' }, { name: 'b.jpg' }], configurable: true });
   fin.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
-  ok(/Lendo as 2 fotos com a IA/.test(rf.querySelector('[data-tp-foto-box]').textContent), 'mostra que está lendo');
+  ok(/Lendo os 2 arquivos com a IA/.test(rf.querySelector('[data-tp-foto-box]').textContent), 'mostra que está lendo');
   await new Promise((r) => setTimeout(r, 30));
   const ped = run('pedidoIA');
   ok(ped && ped.imagesBase64.length === 2 && ped.mediaType === 'image/jpeg' && ped.model === 'claude-sonnet-5-5' && ped.system === run('TP_FOTO_SYS'), 'pedido à IA: as fotos reduzidas, com a instrução de leitura');
@@ -587,7 +588,21 @@ ok(!/Não se aplica à cirurgia bariátrica\. Faixas de IMC da OMS/.test(html) &
   Object.defineProperty(fin2, 'files', { value: [{ name: 'c.jpg' }], configurable: true });
   fin2.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
   await new Promise((r) => setTimeout(r, 30));
-  ok(/Não foi possível ler a foto: Entre na sua conta/.test(rf.querySelector('[data-tp-foto-box]').textContent) && J("ls['trajpeso_u-foto'].pac[0].pesos").length === 2, 'falha da IA: avisa e não grava nada');
+  ok(/Não foi possível ler o arquivo: Entre na sua conta/.test(rf.querySelector('[data-tp-foto-box]').textContent) && J("ls['trajpeso_u-foto'].pac[0].pesos").length === 2, 'falha da IA: avisa e não grava nada');
+  // PDF: as páginas vão como imagens, junto das fotos, na mesma leitura
+  ok(run("tpEhPdf({type:'application/pdf',name:'x'})") === true && run("tpEhPdf({type:'',name:'Laudo.PDF'})") === true && run("tpEhPdf({type:'image/jpeg',name:'a.jpg'})") === false, 'reconhece PDF pelo tipo ou pela extensão');
+  run(`aiRequest=function(p){pedidoIA=p;return Promise.resolve(${JSON.stringify(RESP)});}`);
+  const fin3 = rf.querySelector('[data-tp-foto-in]');
+  Object.defineProperty(fin3, 'files', { value: [{ name: 'a.jpg', type: 'image/jpeg' }, { name: 'laudo.pdf', type: 'application/pdf' }], configurable: true });
+  fin3.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+  await new Promise((r) => setTimeout(r, 30));
+  const ped2 = run('pedidoIA');
+  ok(ped2.imagesBase64.join() === 'QUJD,UERGMQ,UERGMg' && J('pdfPedido').join() === 'laudo.pdf,6' && /páginas de PDF/.test(ped2.prompt) && /páginas de PDF/.test(run('TP_FOTO_SYS')) && rf.querySelectorAll('[data-tp-foto-box] .tp-foto-l:not(.tp-foto-h)').length === 3, 'foto + PDF: a foto e as 2 páginas do PDF na mesma leitura, e a tabela para conferir');
+  const cabe = J("tpArqCabe([['a'],['b','c','d','e','f','g','h']])");
+  ok(cabe.imgs.length === 6 && cabe.fora === 2, 'teto: até 6 imagens por leitura; o que sobra é contado');
+  const cabe2 = J("tpArqCabe([[new Array(3000001).join('x')],[new Array(500001).join('y')],['z']])");
+  ok(cabe2.imgs.length === 2 && cabe2.fora === 1, 'teto: ~3,4 MB de envio (a 1ª imagem entra sempre)');
+  ok(html.indexOf("' de fora (limite do envio): se faltar algum exame, importe esse arquivo sozinho.'") > 0, 'avisa quantas páginas ficaram de fora');
   run("tpSel=['kg']");
 
   if (falhas.length) {
