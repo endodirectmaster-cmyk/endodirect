@@ -8,6 +8,16 @@ atualizado: 2026-12-15
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🔢 TRAJETÓRIA DO PESO: VALORES DO MEIO TAMBÉM NO IMC E NA VARIAÇÃO (2026-12-15, v642).** Professor, com novo print
+  da tela cheia: "O dado no meio do gráfico de IMC e variação do peso também não apareceram." Toda curva de cima ganha o
+  valor de cada medida do meio (composição e medidas primeiro, depois IMC e variação), com 8 posições possíveis ao
+  redor do ponto. O peso escrito nas setas das doses passou a ser decidido antes, para não perder a vez. Teste com o
+  caso do print (6 curvas, tela cheia): IMC, variação, % de gordura e as duas massas em todas as medidas do meio.
+- **🤖 GOOGLE PLAY: ABERTURA DA CONTA INICIADA (2026-12-15).** Professor: *"Agora que o app do endodirect já está na
+  apple store, me de o passo a passo para inserir na google play store"*. O Eduardo (sócio) faz a conta com ele, numa
+  sessão própria ("Abertura de conta Google"). Combinado: conta de organização com o D-U-N-S da empresa e login com o
+  próprio contato@endodirect.com.br (criar a conta Google com o e-mail atual; ainda não existia). Roteiro, dados do
+  cadastro e próximos passos em [[App nas Lojas]] (seção de 15/12) e em [[Pendências]].
 - **🔢 TRAJETÓRIA DO PESO: VALORES DO MEIO DA MASSA GORDA E DA MASSA MAGRA COM VÁRIAS CURVAS (2026-12-15, v641).**
   Professor, com print da tela cheia (peso, IMC, variação, % de gordura e as duas massas marcados): "Não apareceu os
   valores intermediários no meio do gráfico, de massa gorda e massa magra." Com mais de uma curva de cima, só o 1º e o

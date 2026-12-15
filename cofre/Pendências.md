@@ -1,6 +1,6 @@
 ---
 tags: [cofre, pendencias]
-atualizado: 2026-12-13
+atualizado: 2026-12-15
 ---
 
 # Pendências
@@ -1204,7 +1204,15 @@ a renovação do limite semanal. Processo e números em [[Ilustrações dos Resu
    - Conta de organização no Google Play (US$ 25) e na Apple (US$ 99/ano), com o mesmo D-U-N-S, a mesma razão social e o mesmo endereço.
      - [x] **Apple: inscrição enviada em 31/10, 11h27 de Brasília**, como Company / Organization, com contato@endodirect.com.br. A Apple pediu documentos, e eles foram enviados às 11h34. Está em análise.
      - [ ] Apple: aprovação, contrato e pagamento de US$ 99; depois, ele me manda o Team ID.
-     - [ ] Google Play: conta de organização (US$ 25).
+     - [ ] Google Play: conta de organização (US$ 25). **EM ANDAMENTO (15/12/2026), feita pelo Eduardo (sócio) com o
+       professor; continua na sessão "Abertura de conta Google".** Roteiro completo, dados da D&B a usar e o problema do
+       e-mail em [[App nas Lojas]], seção "Google Play: abertura da conta (15/12/2026)". Primeiro passo: criar a conta
+       Google com o e-mail contato@endodirect.com.br (caixa do Zoho; ainda não é conta Google).
+     - [ ] Google Play depois da conta: gerar o .aab no PWABuilder → criar o app → fichas de "Conteúdo do app" → ficha da
+       loja → teste interno → SHA-256 da chave de assinatura → `assetlinks.json` (eu) → produção → FAQ do site com o link.
+     - [ ] Oferecido em 15/12, à espera do "pode": eu preparo os textos da ficha da loja (curta até 80 caracteres e
+       completa até 4.000, com o aviso de que não é dispositivo médico), a imagem de destaque 1024×500, os prints de
+       celular e as respostas de "Segurança dos dados" e da declaração de app de saúde, para eles só copiarem.
    - [x] **Supabase:** `br.com.endodirect.app://login-callback` acrescentado às Redirect URLs pelo professor em 30/10 (23h06 de Brasília). Conferido no servidor: o pedido com esse retorno fica guardado com ele; o de um app inventado cai no site.
 2. **Eu, na plataforma** (detalhes em [[App nas Lojas]], seção "Ajustes da plataforma"):
    - [x] exclusão de conta no app, mais a página pública `/excluir-conta` (19/10);

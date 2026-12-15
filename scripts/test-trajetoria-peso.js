@@ -10,7 +10,7 @@ const { JSDOM, VirtualConsole } = require('jsdom');
 const raiz = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(raiz, 'index.html'), 'utf8');
 const falhas = [];
-function ok(cond, msg) { if (!cond) falhas.push(msg); }
+function ok(cond, msg, det) { if (!cond) falhas.push(msg + (det ? ' [' + det + ']' : '')); }
 function corpo(nome) {
   const i = html.indexOf('\nfunction ' + nome + '(');
   if (i < 0) throw new Error('função ' + nome + ' não encontrada');
@@ -466,12 +466,22 @@ ok(!/Não se aplica à cirurgia bariátrica\. Faixas de IMC da OMS/.test(html) &
   ok((s2.match(/<polyline /g) || []).length === 5 && /massa gorda \(kg\)/.test(s2) && /circunferência abdominal \(cm, eixo à direita\)/.test(s2) && /dinamometria \(kgf, escala própria\)/.test(s2), 'mesma unidade divide o eixo (kg); a 2ª unidade vai à direita; a 3ª, escala própria');
   // valores do meio da massa gorda e da massa magra com várias curvas (professor, 15/12/2026: "Não apareceu os valores
   // intermediários no meio do gráfico, de massa gorda e massa magra")
-  run(`var RG=tpAnalisa({alt:'168',pesos:[{d:'2026-03-05',p:'102',mg:'44',mm:'57'},{d:'2026-05-05',p:'98',mg:'41',mm:'56,5'},{d:'2026-07-05',p:'93',mg:'37',mm:'56'},{d:'2026-09-05',p:'87',mg:'33',mm:'55'},{d:'2026-11-05',p:'82',mg:'30',mm:'53'}],meds:[{n:'Semaglutida SC',dose:'0,25 mg/sem',ini:'2026-03-05'}]});`);
+  // (o caso do print: 5 consultas, peso, IMC, variação, % de gordura e as duas massas marcados, na tela cheia)
+  run(`var RG=tpAnalisa({alt:'168',pesos:[{d:'2026-03-05',p:'102',gp:'44',mg:'44',mm:'57'},{d:'2026-05-05',p:'98',gp:'42',mg:'41',mm:'56,5'},{d:'2026-07-05',p:'93',gp:'40',mg:'37',mm:'56'},{d:'2026-09-05',p:'87',gp:'39',mg:'33',mm:'55'},{d:'2026-11-05',p:'82',gp:'37',mg:'30',mm:'53'}],
+    meds:[{n:'Semaglutida SC',dose:'0,25 mg/sem',ini:'2026-03-05'},{n:'Semaglutida SC',dose:'0,5 mg/sem',ini:'2026-07-05'},{n:'Semaglutida SC',dose:'1 mg/sem',ini:'2026-11-05'}]});`);
   run("tpSel=['kg','imc','pct','gp','mg','mm']");
   for (const larg of [1900, 900]) {
     const sg = run(`tpGraficoSVG(RG,'kg',RG.pts[0].t,${larg},0,tpVista(RG,RG.pts[0].t))`);
-    const meioG = ['41,0 kg', '37,0 kg', '33,0 kg'].filter((t) => sg.indexOf('>' + t + '<') >= 0), meioM = ['56,5 kg', '56,0 kg', '55,0 kg'].filter((t) => sg.indexOf('>' + t + '<') >= 0);
+    const tem = (l) => l.filter((t) => sg.indexOf('>' + t + '<') >= 0);
+    const meioG = tem(['41,0 kg', '37,0 kg', '33,0 kg']), meioM = tem(['56,5 kg', '56,0 kg', '55,0 kg']);
     ok(meioG.length === 3 && meioM.length === 3, 'com 6 curvas (' + larg + ' px): massa gorda e massa magra com o valor de cada medida do meio', meioG.join(' | ') + ' · ' + meioM.join(' | '));
+  }
+  {
+    const sg = run("tpGraficoSVG(RG,'kg',RG.pts[0].t,1900,700,tpVista(RG,RG.pts[0].t))");
+    const tem = (l) => l.filter((t) => sg.indexOf('>' + t + '<') >= 0);
+    const meioI = tem(['34,7', '33,0', '30,8']), meioP = tem(['−3,9%', '−8,8%', '−14,7%']), meioG = tem(['42,0%', '40,0%', '39,0%']);
+    ok(meioI.length === 3 && meioP.length === 3 && meioG.length === 3, 'com 6 curvas na tela cheia: IMC, variação e % de gordura com o valor de cada medida do meio', meioI.join(' | ') + ' · ' + meioP.join(' | ') + ' · ' + meioG.join(' | '));
+    ok(/class="tp-seta-p"[^>]*>93,0 kg</.test(sg), 'o peso na seta da dose continua com a vez');
   }
   run("tpSel=['rcq','rce']"); const s3 = run("tpGraficoSVG(RM,'ser',RM.pts[0].t,900,0,tpVista(RM,RM.pts[0].t))");
   ok(/>0,9[0-9]</.test(s3) && /cintura\/quadril/.test(s3) && /aria-label="Curva do cintura\/quadril, cintura\/altura/.test(s3) && (s3.match(/class="tp-seta"/g) || []).length === 1, 'só as relações: eixo com centésimos e a seta da medicação na 1ª curva');
