@@ -486,7 +486,15 @@ ok(!/Não se aplica à cirurgia bariátrica\. Faixas de IMC da OMS/.test(html) &
   ok(J("ls['trajpeso_u-medidas'].pac[0].pesos[1].din") === '21' && !!r9.querySelector('[data-tp-par="ca"]') && !!r9.querySelector('[data-tp-par="din"]') && /Dinamometria/.test(r9.querySelector('[data-tp-res]').textContent), 'editar na lista: botões e quadros das medidas aparecem');
   r9.querySelector('[data-tp-par="ca"]').click();
   ok((r9.querySelector('.tp-graf').innerHTML.match(/<polyline /g) || []).length === 2 && /circunferência abdominal/.test(r9.querySelector('.tp-graf').innerHTML), 'marcar a circunferência põe a curva dela no mesmo gráfico do peso');
-  run("tpSel=['kg']");
+  // dados embaixo do gráfico recolhem (professor, 15/12/2026: "deixa na opção de recolher essas informações")
+  const det = r9.querySelector('details.tp-res-det');
+  ok(!!det && det.open && !!det.querySelector('.tp-kpis') && /Resumo dos dados/.test(det.querySelector('summary').textContent) && !det.contains(r9.querySelector('.tp-graf')), 'quadros, marcos e medicações num bloco que recolhe, aberto de início; o gráfico fica fora');
+  det.open = false; det.dispatchEvent(new dom.window.Event('toggle'));
+  r9.querySelector('[data-tp-par="kg"]').click();
+  ok(!r9.querySelector('details.tp-res-det').open && run('tpAbertos.resumo') === false, 'recolhido, continua recolhido quando o gráfico é redesenhado');
+  r9.querySelector('[data-tp-novo]').click();
+  ok(run('tpAbertos.resumo') === false, 'trocar de paciente não reabre o bloco recolhido');
+  run("tpAbertos.resumo=true;tpSel=['kg']");
   ok(/p\.medidas=true/.test(html) && /x\.ca=c\[1\];x\.cq=c\[2\];x\.cp=c\[3\];x\.din=c\[4\]/.test(html), 'o exemplo traz medidas e dinamometria');
 }
 

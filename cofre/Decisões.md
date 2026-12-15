@@ -8,6 +8,12 @@ atualizado: 2026-12-15
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **☑️ TRAJETÓRIA DO PESO: PARÂMETROS MARCÁVEIS NUM GRÁFICO SÓ, MEDIDAS CORPORAIS E DINAMOMETRIA (2026-12-15, v640).**
+  Pedido do Dr. Eduardo pelo professor ("se desse pra tickar cada um dos parametros pra inserir ou nao no grafico";
+  medidas corporais, panturrilha e dinamometria). Prévia aprovada: "Assim mesmo. Deixa só a opção desses dados abaixo do
+  gráfico, deixa na opção de recolher essas informações." Um botão de marcar por parâmetro; mesma unidade divide o eixo,
+  a 2ª unidade vai à direita; chave nova com abdominal, quadril, panturrilha e dinamometria; relações calculadas; resumo
+  embaixo do gráfico recolhível. Ver [[Calculadoras]].
 - **🎬 BUNNY: A CHECAGEM DAS VIDEOAULAS FALA COM A ROTA PELA FUNÇÃO DO BANCO (2026-12-15).** A videoaula nova dos
   Resumos ("Hormônios: classes, síntese e transporte") não passou ao Bunny: o pedido do painel no upload falhou e, na
   madrugada, o filtro automático de permissões da sessão bloqueou a criação do código de acesso à rota (o código

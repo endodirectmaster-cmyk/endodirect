@@ -687,6 +687,10 @@ html[data-theme="light"] #login-screen{box-shadow:inset 0 env(safe-area-inset-to
 .tp-det>summary::-webkit-details-marker{display:none}
 .tp-det>summary:focus-visible{outline:2px solid var(--blue2);outline-offset:2px;border-radius:4px}
 .tp-det[open]>summary .cid-caret{transform:rotate(90deg)}
+.tp-res-det{margin:0}
+.tp-res-det>summary{display:flex;align-items:baseline;gap:.35rem;flex-wrap:wrap;padding:.35rem 0 .5rem}
+.tp-res-det>summary b{color:var(--tx);font-weight:700;font-size:.8rem}
+.tp-res-det-s{color:var(--t3);font-size:.72rem}
 .tp-cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.55rem}
 .tp-base{display:flex;align-items:center;gap:.45rem;margin:0 0 .5rem;font-size:.72rem;color:var(--t2)}
 .tp-base select{width:auto;max-width:100%;min-width:0}
@@ -9837,7 +9841,10 @@ function tpResultadoHTML(pac,larg){
     +r.grupos.map(function(x){return '<option value="'+esc(x.k)+'"'+(x.k===tpBase?' selected':'')+'>início de '+esc(x.nome)+' ('+tpData(x.ini)+')</option>';}).join('')+'</select></label>':'';
   var graf=r.pts.length>1?'<div class="tp-graf" data-tp-cheia tabindex="0" role="button" aria-label="Ampliar o gráfico em tela cheia" title="Toque para ampliar em tela cheia">'+tpGraficoSVG(r,vis.modo,baseT,larg,0,vis)+'</div>':'<div class="tp-vazio">Com um peso só ainda não há curva: anote o próximo.</div>';
   var amp=r.pts.length>1?'<button type="button" class="tp-cheia-btn" data-tp-cheia title="Ampliar em tela cheia" aria-label="Ampliar o gráfico em tela cheia">⤢ Tela cheia</button>':'';
-  return '<section class="rcv-sec tp-res-sec"><div class="tp-cab"><div class="rcv-sec-t" style="margin:0">Trajetória</div><div class="tp-cab-dir">'+amp+'</div></div>'+seg+sel+graf+tpResumoHTML(r)+'</section>';
+  // Dados embaixo do gráfico num bloco que recolhe (professor, 15/12/2026: "Deixa só a opção desses dados abaixo do
+  // gráfico, deixa na opção de recolher essas informações"). Aberto de início; fechado, fica assim enquanto a tela vive.
+  var res='<details class="tp-det tp-res-det" data-tp-det="resumo"'+(tpAbertos.resumo===false?'':' open')+'><summary><span class="cid-caret">▸</span> <b>Resumo dos dados</b> <span class="tp-res-det-s">quadros, marcos e medicações</span></summary>'+tpResumoHTML(r)+'</details>';
+  return '<section class="rcv-sec tp-res-sec"><div class="tp-cab"><div class="rcv-sec-t" style="margin:0">Trajetória</div><div class="tp-cab-dir">'+amp+'</div></div>'+seg+sel+graf+res+'</section>';
 }
 function tpResumoTexto(pac){
   var r=tpAnalisa(pac);if(!r.pts.length)return '';
@@ -10234,7 +10241,7 @@ function tpRender(root){
     if(t.hasAttribute('data-tp-comp')){pac.comp=!!t.checked;if(pac.comp)tpAbertos.pesos=true;salva();form();var cb=q('[data-tp-comp]');try{cb.focus();}catch(e){}return;}
     if(t.hasAttribute('data-tp-medidas')){pac.medidas=!!t.checked;if(pac.medidas)tpAbertos.pesos=true;salva();form();var cmd=q('[data-tp-medidas]');try{cmd.focus();}catch(e){}return;}
     if(t.hasAttribute('data-tp-esc-med')){var a=q('[data-tp-esc-alvo]');if(a)a.innerHTML=tpEscalaAlvos(t.value);return;}
-    if(t.hasAttribute('data-tp-pac')){est.pac.forEach(function(p){if(p.id===t.value)pac=p;});tpBase='';tpAbertos={pesos:false,meds:false};salva();form();return;}
+    if(t.hasAttribute('data-tp-pac')){est.pac.forEach(function(p){if(p.id===t.value)pac=p;});tpBase='';tpAbertos={pesos:false,meds:false,resumo:tpAbertos.resumo};salva();form();return;}
     if(t.hasAttribute('data-tp-cal')){
       var tx=t.parentNode&&t.parentNode.parentNode&&t.parentNode.parentNode.querySelector('input[type=text]');
       if(tx&&isFinite(tpDia(t.value))){tx.value=tpBR(t.value,tx.hasAttribute('data-tp-pd'));if(tx.hasAttribute('data-tp-pd'))mudaDataLinha(tx);else if(tx.hasAttribute('data-tp-am-i')){amMexido=true;try{q('[data-tp-addm]').focus();}catch(e){}}else try{q('[data-tp-np]').focus();}catch(e){}}
@@ -10276,7 +10283,7 @@ function tpRender(root){
     var gc=ev.target.closest('[data-tp-cheia]');if(gc&&root.contains(gc)){abreCheia();return;}
     var b=ev.target.closest('button');if(!b||!root.contains(b))return;
     if(b.hasAttribute('data-tp-addp')){adicionaPeso();return;}
-    if(b.hasAttribute('data-tp-ir')){var id=b.getAttribute('data-tp-ir');est.pac.forEach(function(p){if(p.id===id)pac=p;});tpBase='';tpAbertos={pesos:false,meds:false};salva();form();return;}
+    if(b.hasAttribute('data-tp-ir')){var id=b.getAttribute('data-tp-ir');est.pac.forEach(function(p){if(p.id===id)pac=p;});tpBase='';tpAbertos={pesos:false,meds:false,resumo:tpAbertos.resumo};salva();form();return;}
     if(b.hasAttribute('data-tp-dt')){
       var n=+b.getAttribute('data-tp-dt'),l=pac.pesos||[],ult=l.length?l[l.length-1].d:'';
       tpPoeData(q('[data-tp-nd]'),n?tpMaisMeses(ult||tpHojeISO(),n):tpHojeISO());try{q('[data-tp-np]').focus();}catch(e){}return;
@@ -10290,8 +10297,8 @@ function tpRender(root){
     if(b.hasAttribute('data-tp-addm')){adicionaMed();return;}
     if(b.hasAttribute('data-tp-delm')){pac.meds.splice(+b.getAttribute('data-tp-delm'),1);salva();meds();resultado();return;}
     if(b.hasAttribute('data-tp-par')){if(tpTrocaPar(b.getAttribute('data-tp-par')))resultado();return;}
-    if(b.hasAttribute('data-tp-novo')){pac=tpNovoPac('');est.pac.push(pac);tpBase='';tpAbertos={pesos:false,meds:false};salva();form();try{q('[data-tp-campo="rot"]').focus();}catch(e){}return;}
-    if(b.hasAttribute('data-tp-exemplo')){pac=tpExemplo();est.pac.push(pac);tpBase='';tpAbertos={pesos:false,meds:false};salva();form();return;}
+    if(b.hasAttribute('data-tp-novo')){pac=tpNovoPac('');est.pac.push(pac);tpBase='';tpAbertos={pesos:false,meds:false,resumo:tpAbertos.resumo};salva();form();try{q('[data-tp-campo="rot"]').focus();}catch(e){}return;}
+    if(b.hasAttribute('data-tp-exemplo')){pac=tpExemplo();est.pac.push(pac);tpBase='';tpAbertos={pesos:false,meds:false,resumo:tpAbertos.resumo};salva();form();return;}
     if(b.hasAttribute('data-tp-copiar')){var txt=tpResumoTexto(pac);if(txt)tpCopiar(txt);else{try{notify('Anote ao menos um peso.','err');}catch(e){}}return;}
     if(b.hasAttribute('data-tp-excluir')){
       if(!confirm('Excluir deste aparelho os dados de "'+(pac.rot||'este paciente')+'"?'))return;
