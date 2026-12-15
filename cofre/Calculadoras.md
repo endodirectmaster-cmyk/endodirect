@@ -7,6 +7,11 @@ atualizado: 2026-12-15
 
 ## 📈 TRAJETÓRIA DO PESO NO TRATAMENTO (2026-11-18, sw v450)
 
+> 🧹 **v644 (15/12/2026):** saiu o "Colar lista" (pedido do professor; `tpLerLista` e `colarLista` removidos). Na
+> tabela da foto, o que o laudo não imprime naquela data (o histórico da InBody só traz peso, massa muscular e % de
+> gordura) aparece como placeholder "≈ x,x" via `tpComp`, e o IMC "≈" pela altura do paciente ou do laudo. No gráfico, a
+> curva principal tem o número em cada medida do meio (`rotMeio`, depois do peso nas setas, antes das outras curvas).
+>
 > 📷 **Importar a foto do laudo de bioimpedância pela IA (2026-12-15, v643, PILOTO SÓ DO PROFESSOR).** "Importar foto"
 > na seção do peso (até 4 fotos): `tpFotoReduz` (1600 px, JPEG 0,85) → `aiRequest` com `TP_FOTO_SYS` (só
 > números impressos, nada de nome/ID/telefone, inclui o histórico do laudo como `origem:"historico"`) → `tpFotoLinhas`
