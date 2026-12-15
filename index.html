@@ -9252,25 +9252,6 @@ function tpCampoData(attr,iso,rotulo,curto){
 function tpPoeData(inp,iso){if(!inp)return;inp.value=tpBR(iso,inp.hasAttribute('data-tp-pd'));var c=inp.parentNode&&inp.parentNode.querySelector('[data-tp-cal]');if(c)c.value=isFinite(tpDia(iso))?iso:'';}
 // data + n meses (atalhos "+1 mês", "+3 meses"... a partir do último peso)
 function tpMaisMeses(iso,n){var t=tpDia(iso);if(!isFinite(t))t=tpDia(tpHojeISO());var d=new Date(t);d.setUTCMonth(d.getUTCMonth()+n);return tpIsoUTC(d.getTime());}
-// "Colar lista": uma medida por linha, com data (dd/mm/aa, dd/mm/aaaa ou aaaa-mm-dd) e peso, como vem do prontuário
-// ou de uma planilha. Linha sem data válida ou com peso fora de 20–400 kg é contada como ignorada.
-function tpLerLista(txt){
-  var ok=[],ruins=0;
-  String(txt||'').split(/\r?\n/).forEach(function(l){
-    l=l.trim();if(!l)return;
-    var m=/(\d{4})-(\d{1,2})-(\d{1,2})/.exec(l),y,mo,d;
-    if(m){y=+m[1];mo=+m[2];d=+m[3];}
-    else{m=/(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})/.exec(l);if(m){d=+m[1];mo=+m[2];y=+m[3];if(y<100)y+=2000;}}
-    if(!m){ruins++;return;}
-    var resto=l.slice(0,m.index)+' '+l.slice(m.index+m[0].length);
-    var w=/(\d{2,3}(?:[.,]\d{1,2})?)/.exec(resto),p=w?cliqLe(w[1]):NaN;
-    var gm=w?/(\d{1,2}(?:[.,]\d{1,2})?)\s*%?/.exec(resto.slice(w.index+w[0].length)):null,gp=gm?cliqLe(gm[1]):NaN;
-    var t=Date.UTC(y,mo-1,d),dd=new Date(t);
-    if(!(p>=20&&p<=400)||y<1950||y>2100||dd.getUTCMonth()!==mo-1||dd.getUTCDate()!==d){ruins++;return;}
-    var it={d:tpIsoUTC(t),p:w[1]};if(gp>=2&&gp<=75)it.gp=gm[1];ok.push(it);
-  });
-  return {ok:ok,ruins:ruins};
-}
 // `datas` (opcional): as datas das pesagens a partir do início; cada dose nova cai numa pesagem (a consulta em que se
 // sobe a dose). Sem `datas`, o intervalo de bula. Com datas, para na última pesagem (as próximas doses entram quando
 // houver peso novo, pela linha de adicionar dose).
@@ -9744,6 +9725,10 @@ function tpGraficoSVG(r,modo,baseT,larg,alto,vis){
   // composição marcados: "Não apareceu os valores intermediários no meio do gráfico, de massa gorda e massa magra" e "O
   // dado no meio do gráfico de IMC e variação do peso também não apareceram"). Composição e medidas primeiro (têm a vez
   // na disputa por espaço), depois IMC e variação. O que não couber sem encostar em outro número fica na dica do ponto.
+  // A curva principal também (professor, 15/12/2026, sem medicação cadastrada: "o peso não saiu nessa data intermediária,
+  // ficou o pontinho sem um valor lá em cima"). Sem dose, nenhuma seta punha o número; tem a vez sobre as outras curvas.
+  if(modo!=='comp')for(var iP=1;iP<xy.length-1;iP++){if(jaRot[iP])continue;rotMeio(xy[iP],fv(val(pts[iP].p))+(isFinite(pts[iP].gp)?' ('+tpFmt(pts[iP].gp,1)+'%)':''),
+    [[0,-8,'middle'],[7,-7,'start'],[-7,-7,'end'],[0,16,'middle'],[7,14,'start'],[-7,14,'end'],[9,4,'start'],[-9,4,'end']]);}
   var ordMeio=[];ex.forEach(function(sx,ie){if(!/^(imc|pct|kg)$/.test(sx.k))ordMeio.push(ie);});
   ex.forEach(function(sx,ie){if(/^(imc|pct|kg)$/.test(sx.k))ordMeio.push(ie);});
   ordMeio.forEach(function(ie){var sx=ex[ie],q=xyEx[ie];for(var k=1;k<q.length-1;k++)rotMeio(q[k],tpFmtPar(sx,sx.pts[k].v),[[0,-8,'middle'],[7,-7,'start'],[-7,-7,'end'],[0,16,'middle'],[7,14,'start'],[-7,14,'end'],[9,4,'start'],[-9,4,'end']]);});
@@ -10098,7 +10083,7 @@ function tpRender(root){
         +'<div class="tp-dup" data-tp-dup role="status" hidden></div>'
         +'<div class="rcv-nota" style="margin:-.2rem 0 .5rem">🔒 Só você vê estes pacientes: ficam neste aparelho, na sua conta, e não vão para o servidor. Professores e outros usuários não têm acesso. Não use o nome do paciente.'+(tpFotoLiberada()?' A foto importada passa pela IA só para a leitura e não fica guardada.':'')+'</div></section>'
       +'<section class="rcv-sec"><div class="tp-sec-cab"><div class="rcv-sec-t"><span class="tp-num" aria-hidden="true">2</span>Peso</div>'
-        +'<div class="tp-sec-acoes">'+(tpFotoLiberada()?'<button type="button" class="btn btn-outline btn-sm" data-tp-foto title="Ler os dados da foto do laudo de bioimpedância com a IA">📷 Importar foto</button>':'')+'<button type="button" class="btn btn-outline btn-sm" data-tp-colar>Colar lista</button></div></div>'
+        +(tpFotoLiberada()?'<div class="tp-sec-acoes"><button type="button" class="btn btn-outline btn-sm" data-tp-foto title="Ler os dados da foto do laudo de bioimpedância com a IA">📷 Importar foto</button></div>':'')+'</div>'
         +(tpFotoLiberada()?'<input type="file" accept="image/*" multiple hidden data-tp-foto-in aria-label="Fotos do laudo de bioimpedância">'
         +'<div class="tp-caixa tp-foto" data-tp-foto-box aria-live="polite" hidden></div>':'')
         +'<div class="tp-add">'+tpCampoData('data-tp-nd',tpHojeISO(),'Data do peso')+'<span class="tp-add-p"><input type="text" inputmode="decimal" autocomplete="off" data-tp-np placeholder="Peso (kg)" aria-label="Peso em kg">'
@@ -10108,8 +10093,6 @@ function tpRender(root){
         +'<div class="tp-atalhos"><span>Data:</span><button type="button" data-tp-dt="0">hoje</button><button type="button" data-tp-dt="1" title="a partir do último peso">+1 mês</button><button type="button" data-tp-dt="2" title="a partir do último peso">+2 meses</button>'
           +'<button type="button" data-tp-dt="3" title="a partir do último peso">+3 meses</button><button type="button" data-tp-dt="6" title="a partir do último peso">+6 meses</button>'
           +'</div>'
-        +'<div class="tp-caixa" data-tp-colar-box hidden><textarea rows="5" data-tp-lista placeholder="Uma medida por linha, com data e peso (e, se quiser, o % de gordura). Ex.:&#10;05/04/26  82&#10;15/06/2026  77,9  31,5"></textarea>'
-          +'<div class="tp-caixa-acoes"><button type="button" class="btn btn-primary btn-sm" data-tp-colar-ok>Adicionar estes pesos</button><span class="rcv-nota">Data em dd/mm/aa ou dd/mm/aaaa; o mesmo dia troca o peso.</span></div></div>'
         +'<label class="tp-chk"><input type="checkbox" role="switch" data-tp-comp'+(pac.comp?' checked':'')+'><span><b>Composição corporal</b> (bioimpedância, opcional)'+(pac.comp?'<small>% de gordura, massa gorda ou massa magra: preencha o que tiver; com o peso, o resto é calculado. A massa muscular esquelética (como no laudo da InBody) é opcional.</small>':'')+'</span></label>'
         +'<label class="tp-chk"><input type="checkbox" role="switch" data-tp-medidas'+(pac.medidas?' checked':'')+'><span><b>Medidas corporais e dinamometria</b> (opcional)'+(pac.medidas?'<small>Circunferências abdominal, do quadril e da panturrilha (cm) e força de preensão palmar (kgf): preencha o que tiver. As relações cintura/quadril e cintura/altura são calculadas.</small>':'')+'</span></label>'
         +'<div data-tp-pesos></div></section>'
@@ -10161,17 +10144,23 @@ function tpRender(root){
   function fotoTabela(r){
     var datas={};(pac.pesos||[]).forEach(function(x){datas[x.d]=1;});
     var alt=NaN;r.linhas.forEach(function(l){if(isFinite(l.alt)&&!l.hist)alt=l.alt;});
-    return '<div class="tp-foto-cab"><b>Confira antes de adicionar</b>'+(r.aparelho?'<span>'+esc(r.aparelho)+'</span>':'')+'</div>'
+    // o histórico do laudo traz só peso, massa muscular e % de gordura: massa gorda, massa magra e IMC saem calculados
+    // (≈ em cinza, como na lista de pesos; o gráfico usa o mesmo cálculo). Fica gravado só o que o laudo imprime.
+    var altM=tpAltura(pac.alt);if(!(altM>0)&&isFinite(alt))altM=alt/100;var calc=false;
+    var corpo='<div class="tp-foto-cab"><b>Confira antes de adicionar</b>'+(r.aparelho?'<span>'+esc(r.aparelho)+'</span>':'')+'</div>'
       +'<div class="tp-foto-tab" role="table"><div class="tp-foto-l tp-foto-h" role="row"><span></span><span>Data</span>'+TP_FCOLS.map(function(c){return '<span>'+c[1]+'</span>';}).join('')+'<span>IMC</span></div>'
       +r.linhas.map(function(l,i){
+        var k=tpComp({gp:l.gp,mg:l.mg,mm:l.mm},l.p),ia=isFinite(l.imc)?tpFmt(l.imc,1):(altM>0&&l.p>0?'≈ '+tpFmt(l.p/(altM*altM),1):'—');
         return '<div class="tp-foto-l" role="row"><input type="checkbox" checked data-tp-fsel="'+i+'" aria-label="Incluir o exame de '+tpBR(l.d)+'">'
           +'<span class="tp-foto-d">'+tpBR(l.d)+(l.hist?'<small>histórico do laudo</small>':'')+(datas[l.d]?'<small class="tp-foto-sub">substitui o desta data</small>':'')+'</span>'
-          +TP_FCOLS.map(function(c){var v=l[c[0]];return '<input type="text" inputmode="decimal" autocomplete="off" value="'+(isFinite(v)?tpFmt(v,1):'')+'" data-tp-fv="'+c[0]+'" data-tp-fi="'+i+'" aria-label="'+c[1]+' em '+tpBR(l.d)+'">';}).join('')
-          +'<span class="tp-foto-imc">'+(isFinite(l.imc)?tpFmt(l.imc,1):'—')+'</span></div>';
-      }).join('')+'</div>'
+          +TP_FCOLS.map(function(c){var v=l[c[0]],ph=!isFinite(v)&&k&&c[0] in k?'≈ '+tpFmt(k[c[0]],1):'';if(ph)calc=true;
+            return '<input type="text" inputmode="decimal" autocomplete="off" value="'+(isFinite(v)?tpFmt(v,1):'')+'"'+(ph?' placeholder="'+ph+'"':'')+' data-tp-fv="'+c[0]+'" data-tp-fi="'+i+'" aria-label="'+c[1]+' em '+tpBR(l.d)+'">';}).join('')
+          +'<span class="tp-foto-imc">'+ia+'</span></div>';
+      }).join('')+'</div>';
+    return corpo
       +(isFinite(alt)&&!isFinite(tpAltura(pac.alt))?'<label class="tp-foto-alt"><input type="checkbox" checked data-tp-falt value="'+alt+'"> Usar a altura do laudo ('+tpFmt(alt,0)+' cm) para este paciente</label>':'')
       +'<div class="tp-caixa-acoes"><button type="button" class="btn btn-primary btn-sm" data-tp-foto-ok>Adicionar ao paciente</button><button type="button" class="btn btn-outline btn-sm" data-tp-foto-fecha>Cancelar</button>'
-      +'<span class="rcv-nota">Valores lidos pela IA: confira com o laudo antes de adicionar. O IMC é o do laudo; a plataforma recalcula pela altura.</span></div>';
+      +'<span class="rcv-nota">Valores lidos pela IA: confira com o laudo antes de adicionar. O IMC é o do laudo; a plataforma recalcula pela altura.'+(calc?' Com ≈: calculado pelo peso e pelos outros dados da mesma data, que o laudo não imprime.':'')+'</span></div>';
   }
   function fotoLer(files){
     files=Array.prototype.slice.call(files||[],0,4);if(!files.length)return;
@@ -10344,16 +10333,7 @@ function tpRender(root){
       resultado();
     }
   });
-  function colarLista(){
-    var ta=q('[data-tp-lista]'),r=tpLerLista(ta&&ta.value);
-    var comGp=false;
-    r.ok.forEach(function(x){var ja=null;pac.pesos.forEach(function(y){if(y.d===x.d)ja=y;});if(x.gp)comGp=true;if(ja){ja.p=x.p;if(x.gp)ja.gp=x.gp;}else pac.pesos.push(x);});
-    if(r.ok.length){
-      tpOrdena(pac);if(comGp&&!pac.comp){pac.comp=true;tpAbertos.pesos=true;}salva();
-      if(comGp){form();}else{pesos();resultado();ta.value='';q('[data-tp-colar-box]').hidden=true;}
-    }
-    try{notify(r.ok.length?(r.ok.length+' peso'+(r.ok.length===1?'':'s')+' adicionado'+(r.ok.length===1?'':'s')+(r.ruins?' · '+r.ruins+' linha'+(r.ruins===1?'':'s')+' ignorada'+(r.ruins===1?'':'s'):'')):'Nenhuma linha com data e peso reconhecidos.',r.ok.length?'ok':'err');}catch(e){}
-  }
+
   function criaEscala(){
     var nome=q('[data-tp-esc-med]').value,ini=q('[data-tp-esc-ini]').value,alvo=+q('[data-tp-esc-alvo]').value;
     var pelasPesagens=q('[data-tp-esc-datas]').value==='pesos',datas=pelasPesagens?(pac.pesos||[]).map(function(x){return x.d;}):null;
@@ -10428,8 +10408,6 @@ function tpRender(root){
     if(b.hasAttribute('data-tp-foto')){var fi=q('[data-tp-foto-in]');if(fi)fi.click();return;}
     if(b.hasAttribute('data-tp-foto-ok')){fotoAdiciona();return;}
     if(b.hasAttribute('data-tp-foto-fecha')){fotoLinhas=null;fotoBox('');return;}
-    if(b.hasAttribute('data-tp-colar')){var cb=q('[data-tp-colar-box]');cb.hidden=!cb.hidden;if(!cb.hidden){try{q('[data-tp-lista]').focus();}catch(e){}}return;}
-    if(b.hasAttribute('data-tp-colar-ok')){colarLista();return;}
     if(b.hasAttribute('data-tp-esc')){var eb=q('[data-tp-esc-box]');eb.hidden=!eb.hidden;if(!eb.hidden){var pi=proxPesagem('');if(pi)q('[data-tp-esc-ini]').value=pi;q('[data-tp-esc-datas]').value=(pac.pesos||[]).length>1?'pesos':'bula';}return;}
     if(b.hasAttribute('data-tp-esc-ok')){criaEscala();return;}
     if(b.hasAttribute('data-tp-imprimir')){tpImprimir(pac);return;}

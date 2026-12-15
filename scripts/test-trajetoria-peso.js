@@ -222,8 +222,8 @@ ok(root.querySelector('[data-tp-pac]').options.length === 1 && root.querySelecto
 
 // 3b) preencher mais rápido (professor, 18/11/2026: "mais fluida, mais prática, mais rápida de preencher" → "Vamos ver como fica")
 {
-  const L = J("tpLerLista('05/04/26 82\\n15/06/2026\\t77,9 kg\\n2026-08-01: 75.5\\nabril 80\\n31/02/26 70\\n10/10/26 5\\n\\n')");
-  ok(L.ok.map((x) => x.d + '=' + x.p).join() === '2026-04-05=82,2026-06-15=77,9,2026-08-01=75.5' && L.ruins === 3, 'colar lista: dd/mm/aa, dd/mm/aaaa com tab e kg, aaaa-mm-dd; ignora sem data, data impossível e peso absurdo: ' + JSON.stringify(L));
+  // "Colar lista" saiu (professor, 15/12/2026: "Retirar esse botão colar lista")
+  ok(run('typeof tpLerLista') === 'undefined' && !/data-tp-colar/.test(html), 'sem o "Colar lista"');
   ok(run("tpMaisMeses('2026-01-31',1)") === '2026-03-03' || run("tpMaisMeses('2026-01-31',1)") === '2026-03-02', '+1 mês segue o calendário');
   ok(run("tpMaisMeses('2026-05-10',3)") === '2026-08-10', '+3 meses');
   const E = J("tpEscalaLinhas('Semaglutida SC','2026-01-05',4)");
@@ -292,11 +292,10 @@ ok(root.querySelector('[data-tp-pac]').options.length === 1 && root.querySelecto
   run("currentUser={id:'u3',role:'admin'}");
   // tela cheia no iPhone/iPad: sem a tela cheia do sistema, que punha um × cinza por cima do título (21/11/2026)
   ok(/iosFS=\/iPad\|iPhone\|iPod\|EndodirectApp\/\.test\(uaFS\)/.test(html) && /if\(!iosFS\)\{try\{if\(ov\.requestFullscreen\)/.test(html), 'tela cheia: no iPhone/iPad não pede a tela cheia do sistema');
-  r3.querySelector('[data-tp-colar]').click();
-  ok(r3.querySelector('[data-tp-colar-box]').hidden === false, 'colar lista abre a caixa');
-  r3.querySelector('[data-tp-lista]').value = '10/03/26 88\n10/04/26 86,5\nxx';
-  run('avisos.length=0'); r3.querySelector('[data-tp-colar-ok]').click();
-  ok(J("ls['trajpeso_u3'].pac[0].pesos").map((x) => x.d).join() === '2026-02-10,2026-03-10,2026-04-10' && /2 pesos adicionados · 1 linha ignorada/.test(run('avisos[0][0]')) && r3.querySelector('[data-tp-colar-box]').hidden === true, 'colar lista grava em ordem e avisa quantos entraram');
+  ok(!r3.querySelector('[data-tp-colar]'), 'seção do peso sem o botão "Colar lista"');
+  setv(r3.querySelector('[data-tp-nd]'), '2026-04-10', 'change'); setv(r3.querySelector('[data-tp-np]'), '86,5'); r3.querySelector('[data-tp-addp]').click();
+  setv(r3.querySelector('[data-tp-nd]'), '2026-03-10', 'change'); setv(r3.querySelector('[data-tp-np]'), '88'); r3.querySelector('[data-tp-addp]').click();
+  ok(J("ls['trajpeso_u3'].pac[0].pesos").map((x) => x.d).join() === '2026-02-10,2026-03-10,2026-04-10', 'pesos adicionados fora de ordem ficam em ordem de data');
   r3.querySelector('[data-tp-esc]').click();
   const sel = r3.querySelector('[data-tp-esc-med]'); sel.value = 'Tirzepatida'; sel.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
   ok(r3.querySelectorAll('[data-tp-esc-alvo] option').length === 6 && r3.querySelector('[data-tp-esc-alvo]').value === '5', 'escalonamento: doses da medicação escolhida, dose máxima pré-selecionada');
@@ -340,8 +339,6 @@ ok(root.querySelector('[data-tp-pac]').options.length === 1 && root.querySelecto
     const magra = (s5.match(/class="tp-comp-p"[^>]*>5[23],0 kg</g) || []).length;
     ok(meio.length === 3 && magra === 3, 'composição (' + nome + '): massa gorda com % e massa magra em cada medida do meio', meio.join(' | ') + ' · magra ' + magra);
   }
-  const L = J("tpLerLista('05/04/26 82 31,5\\n15/06/2026 77,9')");
-  ok(L.ok.length === 2 && L.ok[0].gp === '31,5' && !L.ok[1].gp, 'lista colada: 3º número é o % de gordura (opcional)');
   // tela
   const r4 = doc.createElement('div'); r4.id = 'calc4'; doc.body.appendChild(r4);
   run("currentUser={id:'u4',role:'admin'};tpRender(document.getElementById('calc4'))");
@@ -486,6 +483,19 @@ ok(!/Não se aplica à cirurgia bariátrica\. Faixas de IMC da OMS/.test(html) &
     ok(meioI.length === 3 && meioP.length === 3 && meioG.length === 3, 'com 6 curvas na tela cheia: IMC, variação e % de gordura com o valor de cada medida do meio', meioI.join(' | ') + ' · ' + meioP.join(' | ') + ' · ' + meioG.join(' | '));
     ok(/class="tp-seta-p"[^>]*>93,0 kg</.test(sg), 'o peso na seta da dose continua com a vez');
   }
+  {
+    // sem medicação, o peso do meio também ganha o número (professor, 15/12/2026: "o peso não saiu nessa data intermediária")
+    run("tpSel=['kg','gp','mg']");
+    const RS = "tpAnalisa({alt:'184',comp:true,pesos:[{d:'2025-10-29',p:'89,5',gp:'17,8',mg:'15,9'},{d:'2026-03-11',p:'110,9',gp:'30,9'},{d:'2026-07-15',p:'87,7',gp:'20,0',mg:'17,5'}],meds:[]})";
+    run('var RS0=' + RS);
+    for (const larg of [1900, 700]) {
+      const sv = run("tpGraficoSVG(RS0,'kg',RS0.pts[0].t," + larg + ',0,tpVista(RS0,RS0.pts[0].t))');
+      ok(/class="tp-comp-p"[^>]*>110,9 kg</.test(sv) && /class="tp-comp-p"[^>]*>34,3 kg</.test(sv) && /class="tp-comp-p"[^>]*>30,9%</.test(sv), 'sem medicação (' + larg + ' px): o peso do meio com o número, junto com % e massa gorda', (sv.match(/<text[^>]*>[^<]*(kg|%)<\/text>/g) || []).map((t) => t.replace(/<text[^>]*?(class="[^"]*")?[^>]*>/, '$1 ').replace('</text>', '')).join(' | '));
+    }
+    run("tpSel=['kg']");
+    const s1 = run("tpGraficoSVG(RS0,'kg',RS0.pts[0].t,900,0,tpVista(RS0,RS0.pts[0].t))");
+    ok(/>110,9 kg</.test(s1), 'só o peso marcado: o do meio também com o número');
+  }
   run("tpSel=['rcq','rce']"); const s3 = run("tpGraficoSVG(RM,'ser',RM.pts[0].t,900,0,tpVista(RM,RM.pts[0].t))");
   ok(/>0,9[0-9]</.test(s3) && /cintura\/quadril/.test(s3) && /aria-label="Curva do cintura\/quadril, cintura\/altura/.test(s3) && (s3.match(/class="tp-seta"/g) || []).length === 1, 'só as relações: eixo com centésimos e a seta da medicação na 1ª curva');
   run("tpSel=['kg']");
@@ -539,7 +549,7 @@ ok(!/Não se aplica à cirurgia bariátrica\. Faixas de IMC da OMS/.test(html) &
   run("function isAdminUser(){return !!(currentUser&&currentUser.role==='admin');}");
   const ra = doc.createElement('div'); ra.id = 'calc-foto-aluno'; doc.body.appendChild(ra);
   run("currentUser={id:'u-foto-aluno',role:'aluno'};tpRender(document.getElementById('calc-foto-aluno'))");
-  ok(!ra.querySelector('[data-tp-foto]') && !ra.querySelector('[data-tp-foto-in]') && !/passa pela IA/.test(ra.textContent) && !!ra.querySelector('[data-tp-colar]'), 'piloto: o aluno não vê "Importar foto" (só o professor)');
+  ok(!ra.querySelector('[data-tp-foto]') && !ra.querySelector('[data-tp-foto-in]') && !/passa pela IA/.test(ra.textContent) && !ra.querySelector('.tp-sec-acoes [data-tp-foto]') && !!ra.querySelector('[data-tp-np]'), 'piloto: o aluno não vê "Importar foto" (só o professor)');
   run(`var pedidoIA=null;function aiRequest(p){pedidoIA=p;return Promise.resolve(${JSON.stringify(RESP)});}tpFotoReduz=function(){return Promise.resolve('QUJD');};tpSel=['kg'];`);
   const rf = doc.createElement('div'); rf.id = 'calc-foto'; doc.body.appendChild(rf);
   run("currentUser={id:'u-foto',role:'admin'};tpRender(document.getElementById('calc-foto'))");
@@ -554,6 +564,12 @@ ok(!/Não se aplica à cirurgia bariátrica\. Faixas de IMC da OMS/.test(html) &
   ok(ped && ped.imagesBase64.length === 2 && ped.mediaType === 'image/jpeg' && ped.model === 'claude-sonnet-5-5' && ped.system === run('TP_FOTO_SYS'), 'pedido à IA: as fotos reduzidas, com a instrução de leitura');
   const box = rf.querySelector('[data-tp-foto-box]');
   ok(box.querySelectorAll('.tp-foto-l:not(.tp-foto-h)').length === 3 && /histórico do laudo/.test(box.textContent) && /InBody 270/.test(box.textContent) && box.querySelector('[data-tp-fv="mme"][data-tp-fi="0"]').value === '42,0', 'tabela para conferir: 3 exames, o do histórico marcado, valores editáveis');
+  // o histórico do laudo traz só peso, massa muscular e % de gordura (professor, 15/12/2026: "alguns dados ficaram em
+  // branco"): massa gorda, massa magra e IMC aparecem calculados, com ≈, e não são gravados como lidos
+  const ph = (c, i) => box.querySelector('[data-tp-fv="' + c + '"][data-tp-fi="' + i + '"]');
+  const imcs = Array.from(box.querySelectorAll('.tp-foto-imc')).map((x) => x.textContent);
+  ok(ph('mg', 1).value === '' && ph('mg', 1).placeholder === '≈ 34,3' && ph('mm', 1).placeholder === '≈ 76,6' && ph('gp', 1).value === '30,9' && imcs.join('|') === '26,2|≈ 32,8|25,9' && !ph('mg', 0).placeholder && /Com ≈: calculado pelo peso/.test(box.textContent),
+    'histórico do laudo: massa gorda, massa magra e IMC calculados (≈), sem campo em branco', ph('mg', 1).placeholder + ' · ' + ph('mm', 1).placeholder + ' · ' + imcs.join('|'));
   ok(!!box.querySelector('[data-tp-falt][value="184"]'), 'oferece a altura do laudo (o exame mais recente) quando o paciente está sem altura');
   setv(box.querySelector('[data-tp-fv="p"][data-tp-fi="2"]'), '87,6');
   box.querySelector('[data-tp-fsel="1"]').checked = false;

@@ -8,6 +8,13 @@ atualizado: 2026-12-15
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🧹 TRAJETÓRIA DO PESO: SEM "COLAR LISTA", ≈ NA FOTO E PESO DO MEIO NO GRÁFICO (2026-12-15, v644).** Professor, depois
+  de testar a foto com os dois laudos dele: *"Retirar esse botão colar lista"*; *"alguns dados ficaram em branco"* (a linha
+  de 11/03/2026 vem do histórico do laudo, que só imprime peso, massa muscular e % de gordura); *"o peso não saiu nessa
+  data intermediária, ficou o pontinho sem um valor lá em cima"* (sem medicação cadastrada, nenhuma seta punha o número).
+  O botão e o leitor da lista saíram. Na tabela da foto, massa gorda, massa magra e IMC que o laudo não traz aparecem com
+  "≈" em cinza (mesmo cálculo do gráfico); fica gravado só o que o laudo imprime. No gráfico, a curva principal ganha o
+  número em cada medida do meio, depois do peso nas setas e antes das outras curvas. A IA leu certo todos os números.
 - **📷 TRAJETÓRIA DO PESO: IMPORTAR A FOTO DO LAUDO DE BIOIMPEDÂNCIA PELA IA, PILOTO DO PROFESSOR (2026-12-15, v643).**
   Professor, com dois laudos InBody dele: *"importar os dados por IA a partir de fotos ... extrair esses dados sem
   precisar que eu digite na plataforma"*. Prévia aprovada: *"Publica apenas inicialmente no painel do professor ... depois
