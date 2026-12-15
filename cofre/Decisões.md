@@ -8,6 +8,11 @@ atualizado: 2026-12-15
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🔢 TRAJETÓRIA DO PESO: VALORES DO MEIO DA MASSA GORDA E DA MASSA MAGRA COM VÁRIAS CURVAS (2026-12-15, v641).**
+  Professor, com print da tela cheia (peso, IMC, variação, % de gordura e as duas massas marcados): "Não apareceu os
+  valores intermediários no meio do gráfico, de massa gorda e massa magra." Com mais de uma curva de cima, só o 1º e o
+  último ponto ganhavam número. Agora composição e medidas recebem o valor de cada medida do meio (antes das outras
+  na disputa por espaço); IMC e variação, que repetem o peso, só quando são a única curva de cima. Teste com 6 curvas.
 - **☑️ TRAJETÓRIA DO PESO: PARÂMETROS MARCÁVEIS NUM GRÁFICO SÓ, MEDIDAS CORPORAIS E DINAMOMETRIA (2026-12-15, v640).**
   Pedido do Dr. Eduardo pelo professor ("se desse pra tickar cada um dos parametros pra inserir ou nao no grafico";
   medidas corporais, panturrilha e dinamometria). Prévia aprovada: "Assim mesmo. Deixa só a opção desses dados abaixo do

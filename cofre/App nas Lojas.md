@@ -1,6 +1,6 @@
 ---
 tags: [cofre, app, lojas]
-atualizado: 2026-11-25
+atualizado: 2026-12-15
 ---
 
 # App nas Lojas (Google Play e App Store)
@@ -9,6 +9,30 @@ Pedido do professor (18/10/2026): *"Quero deixar transformar a plataforma do ED 
 aplicativo no google play e apple store. Me de o passo a passo"*. A pesquisa (fontes
 oficiais da Apple, do Google e do gov.br, lidas em 18/10) e o passo a passo foram
 entregues na conversa. Aqui ficam o resumo, as decisões e o que falta.
+
+## 🤖 Google Play: abertura da conta (15/12/2026)
+
+Professor, com o app do iPhone já na App Store: *"me de o passo a passo para inserir na google play store"*. O Eduardo
+(sócio) está criando a conta com ele; a continuação foi para a sessão "Abertura de conta Google".
+- **Conta:** Organização, US$ 25, D-U-N-S 763009852, nome legal ENDODIRECT CURSOS EM ENDOCRINOLOGIA E METABOLOGIA LTDA.
+  Nome e endereço do perfil de pagamentos do Google **idênticos** aos da D&B (o endereço e o telefone estão no e-mail
+  da D&B, fora do repositório). O telefone da D&B tem 8 dígitos; o de contato do desenvolvedor precisa receber SMS.
+  Conta de organização não tem o teste fechado de 12 testadores por 14 dias (só conta pessoal criada após 13/11/2023).
+- 🧨 **contato@endodirect.com.br não é conta Google.** É caixa do Zoho Mail (o Resend só envia). Em 15/12, ao
+  adicioná-lo no Android: "Não foi possível encontrar essa conta". Caminho: accounts.google.com/signup → "Para trabalho
+  ou minha empresa" → "Usar meu endereço de e-mail atual" (código chega no Zoho) → verificação em duas etapas →
+  play.google.com/console/signup.
+- **Pacote:** PWABuilder → Android: pacote `br.com.endodirect.app` (o mesmo do iPhone), nome "Endodirect
+  Endocrinologia", ícone "Endodirect", abertura `/?app=android`, "Notification delegation" ligado, chave nova. A chave
+  (`signing.keystore`) e as senhas ficam com eles, nunca na conversa nem no repositório. Desde 31/08/2026 o pacote mira
+  a API 36.
+- **Fichas do Play Console:** privacidade (`/privacidade`), acesso ao app (conta de revisão), anúncios (não),
+  classificação IARC (referência/educação), público 18+, segurança dos dados com a exclusão em `/excluir-conta`,
+  declaração de app de saúde (obrigatória para todos; sem dispositivo médico) e, na descrição, o aviso "não é um
+  dispositivo médico e não diagnostica, trata, cura nem previne doenças" + procurar um profissional de saúde.
+- **Depois:** teste interno → SHA-256 da chave de assinatura do app (Integridade do app) → eu publico
+  `/.well-known/assetlinks.json` (sem ele, a barra do Chrome aparece) → produção → atualizar o FAQ "Tem app para iPhone
+  e Android?" com o link da Play Store.
 
 ## 🎬 Versão 1.4: gravação de tela, áudio com a tela bloqueada e widget (25/11/2026)
 
