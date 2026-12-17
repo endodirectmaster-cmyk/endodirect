@@ -19,7 +19,7 @@ uma tabela `bkp_acesso_…_20261217` (RLS ligada) e nota em `notes`. Resposta à
 
 **Causa: não achada.** O webhook só escreve no log quando não acha a linha (aviso) ou falha antes de responder; o evento
 pago bem-sucedido e o 500 do `catch` não deixam linha no log da Vercel. Não há tabela de eventos. Quem pode ver é o painel
-do pagar.me (Configurações → Webhooks → entregas de 30/11, perto das 03h43 UTC): código de resposta e quantas tentativas.
+do pagar.me (Configurações → Webhooks → histórico de envios de 30/11, perto das 03h43 UTC): código de resposta e quantas tentativas.
 
 **Armadilha de desenho, vista no caminho:** `expires_at` vinha de `next_billing_at` (00:00 UTC do dia da cobrança), mas o
 pagar.me cobra por volta das 03h40 UTC. Todo mês o assinante mensal ficava umas 3 h e meia sem acesso até o webhook

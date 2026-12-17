@@ -42,7 +42,7 @@ module.exports = async function handler(req, res) {
         await sendAlert('Assinatura religada pela conferência diária', [
           assinaturas.religadas.length + ' assinatura(s) mensal(is) estava(m) paga(s) no pagar.me e sem acesso no site: o aviso de pagamento (webhook) não chegou. O acesso foi religado automaticamente.',
           'Assinaturas: ' + assinaturas.religadas.map((x) => x.assinatura + ' (' + x.scope + ', até ' + String(x.ate).slice(0, 10) + ')').join('; '),
-          'Vale conferir no painel do pagar.me (Configurações → Webhooks) se as entregas estão falhando.'
+          'Vale conferir no painel do pagar.me (Configurações → Webhooks) se os envios do aviso estão falhando.'
         ]);
       } catch (_) {}
     }
