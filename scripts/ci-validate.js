@@ -1465,6 +1465,16 @@ try {
   fail('regressão de Chat/escolhas/Feedback falhou:\n' + out);
 }
 
+// 17c-undecies-bl2. HISTÓRICO DO CHAT (17/12/2026; professor: "Deixar a opção do histórico"). Conversas só no
+//      aparelho, por conta; reabrir, continuar, apagar; a resposta entra na conversa certa mesmo trocando no meio.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-chat-historico.js')], { stdio: 'pipe' });
+  ok('Histórico do chat (no aparelho, por conta)');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão do histórico do chat falhou:\n' + out);
+}
+
 // 17c-undecies-bm. PROPOSTAS 6, 8 E 15 DA REVISÃO DE FORMATAÇÃO (17/11/2026): Questão do Dia do aluno no formato
 //      do professor, contadores numa linha no celular, Calculadoras compactas.
 try {
