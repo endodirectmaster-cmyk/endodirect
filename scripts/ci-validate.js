@@ -1465,6 +1465,17 @@ try {
   fail('regressão de Chat/escolhas/Feedback falhou:\n' + out);
 }
 
+// 17c-undecies-bl3. FOLGA NO VENCIMENTO DO MENSAL E CONFERÊNCIA DIÁRIA COM O PAGAR.ME (17/12/2026; professor: "Pode
+//      fazer a folga e resolver isso automaticamente"). Renovação paga com webhook perdido é religada pelo cron;
+//      cobrança recusada ou assinatura cancelada não.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-assinatura-folga.js')], { stdio: 'pipe' });
+  ok('Folga do mensal e conferência diária das assinaturas');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão da folga/conferência das assinaturas falhou:\n' + out);
+}
+
 // 17c-undecies-bl2. HISTÓRICO DO CHAT (17/12/2026; professor: "Deixar a opção do histórico"). Conversas só no
 //      aparelho, por conta; reabrir, continuar, apagar; a resposta entra na conversa certa mesmo trocando no meio.
 try {

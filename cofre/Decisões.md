@@ -8,7 +8,13 @@ atualizado: 2026-12-17
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
-- **🕘 HISTÓRICO DO CHAT, SÓ NO APARELHO (2026-12-17, v648; prévia aguardando o OK).** Uma aluna perguntou ao suporte se
+- **💳 FOLGA DE 2 DIAS NO MENSAL E CONFERÊNCIA DIÁRIA COM O PAGAR.ME (2026-12-17, v648).** Uma assinante do Standard
+  mensal ficou 17 dias sem acesso: a renovação de 30/11 foi paga (comprovante) e o webhook não chegou. O acesso foi
+  religado à mão com o comprovante. Professor: *"Pode fazer a folga e resolver isso automaticamente. Eu estou fora, sem
+  acesso, pode resolver todos esses problemas."* O vencimento do mensal passou a ser a próxima cobrança + 2 dias, e o
+  cron diário confere no pagar.me as assinaturas que vencem até o dia seguinte: paga e sem registro → religa e avisa o
+  professor. Detalhes em [[Pagamentos pagar.me]].
+- **🕘 HISTÓRICO DO CHAT, SÓ NO APARELHO (2026-12-17, v648; publicado com o "pode resolver todos esses problemas").** Uma aluna perguntou ao suporte se
   as pesquisas feitas no chat ficavam salvas. Não ficavam: a conversa só existia na tela. Professor: *"Deixar a opção do
   histórico e responder que estamos trabalhando na atualização da plataforma"*. Ao lado do Enviar, dois botões com ícone:
   relógio (abre "Conversas salvas" no lugar da conversa: abrir, apagar uma, apagar todas) e "+" (nova conversa; a atual

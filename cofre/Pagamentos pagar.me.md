@@ -21,10 +21,24 @@ uma tabela `bkp_acesso_…_20261217` (RLS ligada) e nota em `notes`. Resposta à
 pago bem-sucedido e o 500 do `catch` não deixam linha no log da Vercel. Não há tabela de eventos. Quem pode ver é o painel
 do pagar.me (Configurações → Webhooks → entregas de 30/11, perto das 03h43 UTC): código de resposta e quantas tentativas.
 
-**Armadilha de desenho, vista no caminho:** `expires_at` vem de `next_billing_at` (00:00 UTC do dia da cobrança), mas o
-pagar.me cobra por volta das 03h40 UTC. Todo mês o assinante mensal fica umas 3 h e meia sem acesso até o webhook chegar,
-e, se o webhook não chega, perde o acesso de vez. Uma folga de 1 a 2 dias em `computePeriodEnd` resolveria os dois casos
-(proposta, não feita).
+**Armadilha de desenho, vista no caminho:** `expires_at` vinha de `next_billing_at` (00:00 UTC do dia da cobrança), mas o
+pagar.me cobra por volta das 03h40 UTC. Todo mês o assinante mensal ficava umas 3 h e meia sem acesso até o webhook
+chegar e, se o webhook não chegasse, perdia o acesso de vez.
+
+**Correção (17/12/2026, v648; professor: *"Pode fazer a folga e resolver isso automaticamente"*):**
+`lib/assinaturas-reconcilia.js`.
+- **Folga de 2 dias** (`RENOVACAO_FOLGA_DIAS`): o vencimento gravado é a próxima cobrança + 2 dias, no webhook
+  (`computePeriodEnd`) e no checkout mensal (`subscribe.js`). A trava de nova compra (`vigenteBloqueia`) desconta a
+  folga: quem teve a renovação recusada pode assinar de novo na hora.
+- **Conferência diária**, no cron do radar (10h30 UTC), ANTES do radar: para cada linha mensal `active`/`past_due` que
+  vence até amanhã ou venceu há até 40 dias (no máximo 25), lê no pagar.me a assinatura e a cobrança mais recente.
+  Assinatura `active` + última cobrança `paid` do ciclo → vencimento = próxima cobrança + folga. Recusada, pendente,
+  cancelada, cobrança de meses atrás → não mexe. Grava com guarda no vencimento lido (não sobrescreve o webhook que
+  chegou no meio). Religar acesso vencido ou `past_due` põe nota em `notes` e manda alerta ao professor (sinal de
+  webhook perdido). Sem a chave do pagar.me no ambiente, não roda.
+- O webhook agora deixa rastro no log da Vercel em cada pagamento (`[webhook] <tipo> ativado assinatura=…`) e em cada
+  500 (`[webhook] erro tipo=…`), só com ids.
+- Teste `scripts/test-assinatura-folga.js` (no CI).
 
 ## 🧨 CANCELAR A ASSINATURA NÃO CORTA O PERÍODO JÁ PAGO (2026-12-07, v590)
 
