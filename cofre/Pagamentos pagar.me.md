@@ -1,9 +1,44 @@
 ---
 tags: [cofre, pagamentos, area/pagamentos]
-atualizado: 2026-12-07
+atualizado: 2026-12-17
 ---
 
 # Pagamentos pagar.me
+
+## 🧨 RENOVAÇÃO MENSAL PAGA E NÃO REGISTRADA (2026-12-17)
+
+**O relato:** uma assinante do Standard mensal (renovação todo dia 30) escreveu ao suporte em 17/12: a assinatura foi
+cobrada e ela estava sem acesso. O banco mostrava a linha `active` com `expires_at` em 30/11 00:00 UTC e `updated_at` de
+30/10: a renovação de outubro entrou pelo webhook; a de novembro não deixou rastro nenhum (nem pago, nem `past_due`).
+Ela mandou o comprovante do cartão: R$ 69,00, "PG *ENDODIRECT", 30/11 às 00h43 de Brasília, o mesmo horário da cobrança
+de outubro (00h38). As renovações de outros assinantes em novembro e dezembro entraram normalmente.
+
+**O que foi feito:** com o comprovante e o aval do professor (*"uma vez se ela estiver correta, liberar o acesso dela"*),
+a linha foi religada até 31/12 00:00 UTC (o ciclo pago vai até 30/12; um dia de folga), com backup em
+uma tabela `bkp_acesso_…_20261217` (RLS ligada) e nota em `notes`. Resposta à aluna enviada.
+
+**Causa: não achada.** O webhook só escreve no log quando não acha a linha (aviso) ou falha antes de responder; o evento
+pago bem-sucedido e o 500 do `catch` não deixam linha no log da Vercel. Não há tabela de eventos. Quem pode ver é o painel
+do pagar.me (Configurações → Webhooks → histórico de envios de 30/11, perto das 03h43 UTC): código de resposta e quantas tentativas.
+
+**Armadilha de desenho, vista no caminho:** `expires_at` vinha de `next_billing_at` (00:00 UTC do dia da cobrança), mas o
+pagar.me cobra por volta das 03h40 UTC. Todo mês o assinante mensal ficava umas 3 h e meia sem acesso até o webhook
+chegar e, se o webhook não chegasse, perdia o acesso de vez.
+
+**Correção (17/12/2026, v648; professor: *"Pode fazer a folga e resolver isso automaticamente"*):**
+`lib/assinaturas-reconcilia.js`.
+- **Folga de 2 dias** (`RENOVACAO_FOLGA_DIAS`): o vencimento gravado é a próxima cobrança + 2 dias, no webhook
+  (`computePeriodEnd`) e no checkout mensal (`subscribe.js`). A trava de nova compra (`vigenteBloqueia`) desconta a
+  folga: quem teve a renovação recusada pode assinar de novo na hora.
+- **Conferência diária**, no cron do radar (10h30 UTC), ANTES do radar: para cada linha mensal `active`/`past_due` que
+  vence até amanhã ou venceu há até 40 dias (no máximo 25), lê no pagar.me a assinatura e a cobrança mais recente.
+  Assinatura `active` + última cobrança `paid` do ciclo → vencimento = próxima cobrança + folga. Recusada, pendente,
+  cancelada, cobrança de meses atrás → não mexe. Grava com guarda no vencimento lido (não sobrescreve o webhook que
+  chegou no meio). Religar acesso vencido ou `past_due` põe nota em `notes` e manda alerta ao professor (sinal de
+  webhook perdido). Sem a chave do pagar.me no ambiente, não roda.
+- O webhook agora deixa rastro no log da Vercel em cada pagamento (`[webhook] <tipo> ativado assinatura=…`) e em cada
+  500 (`[webhook] erro tipo=…`), só com ids.
+- Teste `scripts/test-assinatura-folga.js` (no CI).
 
 ## 🧨 CANCELAR A ASSINATURA NÃO CORTA O PERÍODO JÁ PAGO (2026-12-07, v590)
 

@@ -1,6 +1,6 @@
 ---
 tags: [cofre, decisoes]
-atualizado: 2026-12-15
+atualizado: 2026-12-17
 ---
 
 # Decisões
@@ -8,6 +8,22 @@ atualizado: 2026-12-15
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **💳 FOLGA DE 2 DIAS NO MENSAL E CONFERÊNCIA DIÁRIA COM O PAGAR.ME (2026-12-17, v648).** Uma assinante do Standard
+  mensal ficou 17 dias sem acesso: a renovação de 30/11 foi paga (comprovante) e o webhook não chegou. O acesso foi
+  religado à mão com o comprovante. Professor: *"Pode fazer a folga e resolver isso automaticamente. Eu estou fora, sem
+  acesso, pode resolver todos esses problemas."* O vencimento do mensal passou a ser a próxima cobrança + 2 dias, e o
+  cron diário confere no pagar.me as assinaturas que vencem até o dia seguinte: paga e sem registro → religa e avisa o
+  professor. Detalhes em [[Pagamentos pagar.me]].
+- **🕘 HISTÓRICO DO CHAT, SÓ NO APARELHO (2026-12-17, v648; publicado com o "pode resolver todos esses problemas").** Uma aluna perguntou ao suporte se
+  as pesquisas feitas no chat ficavam salvas. Não ficavam: a conversa só existia na tela. Professor: *"Deixar a opção do
+  histórico e responder que estamos trabalhando na atualização da plataforma"*. Ao lado do Enviar, dois botões com ícone:
+  relógio (abre "Conversas salvas" no lugar da conversa: abrir, apagar uma, apagar todas) e "+" (nova conversa; a atual
+  já está salva). O antigo 🗑 foi trocado pelo "+". As conversas ficam **só no aparelho**, numa chave por conta
+  (`endodirect_chat_v1:<id>`), fora do `lsSet` e do estado sincronizado: o texto é do médico e pode trazer dados de caso.
+  Guarda as 30 mais recentes; cota estourada tira as mais antigas. A resposta que chega depois de o aluno trocar de
+  conversa entra na conversa da pergunta (`chatConvMem`). Outra conta no mesmo navegador não vê a conversa da anterior.
+  O chat continua mandando à IA só a pergunta atual (não manda a conversa). O chat do painel do professor não mudou.
+  Teste `scripts/test-chat-historico.js` (no CI).
 - **✅ TRAJETÓRIA DO PESO: "IMPORTAR ARQUIVO" LIBERADO AOS MÉDICOS (2026-12-15, v647).** Depois do teste dele com os dois
   laudos InBody (a IA leu todos os números certos) e dos ajustes v644–v646, o professor: *"Pode liberar para os alunos."*
   `tpFotoLiberada()` passou a devolver `true`: todos que veem a calculadora (os médicos, regra de 23/11) têm o botão. Cada

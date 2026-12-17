@@ -357,16 +357,21 @@ function pickScopes(info) {
   return []; // desconhecido -> nao provisiona (evita liberar errado)
 }
 
+// Folga no vencimento do mensal (17/12/2026): ver lib/assinaturas-reconcilia.js.
+const { comFolga } = require('../../lib/assinaturas-reconcilia');
+
 function computePeriodEnd(scope, info) {
   // Curso avulso, OU plano comprado avulso (combo/one-time, sem assinatura
   // recorrente): acesso fixo (padrao 365 dias).
   if ((scope && scope.indexOf('curso:') === 0) || !info.subscriptionId) {
     return new Date(Date.now() + AVULSO_DIAS * 86400000).toISOString();
   }
-  // Plano recorrente: usa a proxima cobranca, se vier no payload.
+  // Plano recorrente: a proxima cobranca, se vier no payload, MAIS a folga (17/12/2026). O pagar.me cobra por volta
+  // das 03h40 UTC do dia e o vencimento era 00:00 UTC: todo mes o assinante ficava horas sem acesso ate o webhook
+  // chegar, e sem acesso de vez se ele nao chegasse. Com a folga, a conferencia diaria (cron) alcanca o webhook perdido.
   if (info.nextBilling) {
-    const t = Date.parse(info.nextBilling);
-    if (!isNaN(t)) return new Date(t).toISOString();
+    const fim = comFolga(info.nextBilling);
+    if (fim) return fim;
   }
   return null; // recorrente sem data informada => ativo ate cancelar
 }
@@ -442,6 +447,9 @@ module.exports = async function handler(req, res) {
           valor_cheio: info.valorCheio || info.amount, valor_pago: info.amount, order_id: info.orderId });
       }
       await sendSetPasswordEmail(info.email);
+      // Rastro de cada pagamento que chegou (17/12/2026): sem ele, um webhook perdido era indistinguível de um que
+      // nunca veio. Só ids do pagar.me, nunca e-mail.
+      console.log('[webhook] ' + type + ' ativado assinatura=' + (info.subscriptionId || '-') + ' pedido=' + (info.orderId || '-') + ' escopos=' + scopes.join(','));
       return json(res, 200, { ok: true, action: 'activated', email: info.email, scopes: scopes, authConfigured: auth !== null });
     }
 
@@ -474,6 +482,8 @@ module.exports = async function handler(req, res) {
 
     return json(res, 200, { ok: true, ignored: type || '(sem type)', authConfigured: auth !== null });
   } catch (e) {
+    // Antes este 500 não deixava linha nenhuma no log da Vercel (17/12/2026).
+    console.error('[webhook] erro tipo=' + (type || '-') + ' assinatura=' + (info.subscriptionId || '-') + ' pedido=' + (info.orderId || '-') + ':', (e && e.message) || e);
     return json(res, 500, { ok: false, error: (e && e.message) || 'Falha ao processar o webhook.' });
   }
 };

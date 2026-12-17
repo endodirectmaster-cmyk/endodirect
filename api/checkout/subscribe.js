@@ -29,6 +29,7 @@
 // para confirmarmos no 1o teste de sandbox (lendo a resposta da API).
 // =====================================================================
 
+const { comFolga } = require('../../lib/assinaturas-reconcilia');
 const PAGARME_API = 'https://api.pagar.me/core/v5';
 const SECRET_KEY = process.env.PAGARME_SECRET_KEY || '';
 
@@ -268,7 +269,7 @@ module.exports = async function handler(req, res) {
       const nextBilling = sub.next_billing_at || (sub.current_cycle && sub.current_cycle.end_at) || null;
       await upsertAcesso({
         user_id: user.id, email: email, scope: cfg.scope, status: 'active', tipo: 'recorrente',
-        expires_at: nextBilling ? new Date(Date.parse(nextBilling)).toISOString() : null,
+        expires_at: nextBilling ? comFolga(nextBilling) : null, // próxima cobrança + folga (17/12/2026)
         provider: 'pagarme', provider_customer_id: customer.id || null,
         provider_subscription_id: sub.id || null,
         notes: planKey, updated_at: new Date().toISOString()

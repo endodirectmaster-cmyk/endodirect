@@ -13,6 +13,7 @@ const { sendLembreteEnquete } = require('../../lib/enquete-lembrete');
 // importa é a primeira invocação ter começado.
 const { dispararCadeia, dispararArtigos } = require('../../lib/discussao-kick');
 const { sendAlert, alertarFeedsMudos } = require('../../lib/alert');
+const { conferirAssinaturas } = require('../../lib/assinaturas-reconcilia');
 
 function json(res, status, body) {
   res.statusCode = status;
@@ -30,6 +31,22 @@ module.exports = async function handler(req, res) {
     return json(res, 401, { ok: false, error: 'Nao autorizado.' });
   }
   const t0 = Date.now(); // marca o início: o orçamento da etapa lenta sai daqui
+  // ASSINATURAS MENSAIS (17/12/2026): confere no pagar.me quem vence até amanhã e religa quem pagou e cujo webhook não
+  // chegou. Vem ANTES do radar (o acesso do aluno não pode esperar a etapa lenta) e nunca derruba o cron. Religar um
+  // acesso vencido avisa o professor: é webhook perdido.
+  let assinaturas = { conferidas: 0, reason: 'skipped' };
+  try {
+    assinaturas = await conferirAssinaturas();
+    if (assinaturas.religadas && assinaturas.religadas.length) {
+      try {
+        await sendAlert('Assinatura religada pela conferência diária', [
+          assinaturas.religadas.length + ' assinatura(s) mensal(is) estava(m) paga(s) no pagar.me e sem acesso no site: o aviso de pagamento (webhook) não chegou. O acesso foi religado automaticamente.',
+          'Assinaturas: ' + assinaturas.religadas.map((x) => x.assinatura + ' (' + x.scope + ', até ' + String(x.ate).slice(0, 10) + ')').join('; '),
+          'Vale conferir no painel do pagar.me (Configurações → Webhooks) se os envios do aviso estão falhando.'
+        ]);
+      } catch (_) {}
+    }
+  } catch (e) { console.error('[cron-radar] assinaturas erro:', (e && e.stack) || e); assinaturas = { conferidas: 0, reason: 'error' }; }
   try {
     const result = await runRadar();
     // Publica a Questão do Dia ANTES da newsletter, para que o e-mail do dia traga a
@@ -149,7 +166,7 @@ module.exports = async function handler(req, res) {
     let artigos = { partida: false };
     try { artigos = { partida: await dispararArtigos() }; }
     catch (e) { console.error('[cron-radar] cadeia artigos erro:', (e && e.stack) || e); }
-    return json(res, 200, { ok: true, ...result, qotd, newsletter, podcasts, trialEmails, novidades, reengajamento, aovivo, enqueteLembrete, igStory, discussoes, artigos });
+    return json(res, 200, { ok: true, ...result, assinaturas, qotd, newsletter, podcasts, trialEmails, novidades, reengajamento, aovivo, enqueteLembrete, igStory, discussoes, artigos });
   } catch (error) {
     console.error('[cron-radar] erro:', (error && error.stack) || error);
     try { await sendAlert('Radar diário falhou', ['O cron endocrine-radar lançou erro e NÃO atualizou o mural hoje.', 'Erro: ' + ((error && error.message) || error)]); } catch (_) {}

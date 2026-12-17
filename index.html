@@ -1904,6 +1904,25 @@ html[data-theme="light"] .mural-text .mural-h1,html[data-theme="light"] .mural-t
 #panel-chat .chat-em-conversa .chat-sugg{display:none}
 .chat-aviso{margin:.6rem 0 .5rem;font-size:.7rem;line-height:1.45;color:var(--t3);text-align:left}
 @media(max-width:620px){#panel-chat .chat-sugg,#adm-chat-sugg.chat-sugg{grid-template-columns:minmax(0,1fr)}}
+/* ── HISTÓRICO DO CHAT (17/12/2026) ── a lista abre no lugar da conversa; as sugestões somem enquanto ela está aberta. */
+#panel-chat .chat-vendo-hist .chat-sugg{display:none}
+.chat-ico-btn{flex:0 0 auto;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:1px solid var(--bd2);border-radius:10px;background:var(--surface);color:var(--t2);cursor:pointer}
+.chat-ico-btn:hover,.chat-ico-btn:focus-visible{color:var(--blue);border-color:var(--blue)}
+@media(max-width:620px){#panel-chat .chat-input-row{gap:.35rem}#panel-chat .chat-ico-btn{width:34px;height:34px}#panel-chat #btn-send-chat{padding-left:.7rem;padding-right:.7rem}}
+.chat-hist{display:flex;flex-direction:column;gap:.5rem;width:100%;max-width:760px}
+.chat-hist-cab{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.chat-hist-tit{font-size:.92rem;font-weight:800;color:var(--tx)}
+.chat-hist-nota{margin:0 0 .2rem;font-size:.7rem;line-height:1.45;color:var(--t3)}
+.chat-hist-item{display:flex;align-items:stretch;border:1px solid var(--bd);border-radius:12px;background:var(--surface);overflow:hidden}
+.chat-hist-item.atual{border-color:var(--blue)}
+.chat-hist-abrir{flex:1;min-width:0;text-align:left;background:none;border:0;padding:.6rem .8rem;cursor:pointer;font-family:var(--font);color:var(--tx)}
+.chat-hist-abrir b{display:block;font-size:.8rem;font-weight:700;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-hist-abrir span{display:block;margin-top:2px;font-size:.68rem;color:var(--t3)}
+.chat-hist-abrir:hover b,.chat-hist-abrir:focus-visible b{color:var(--blue)}
+.chat-hist-apagar{flex:0 0 auto;background:none;border:0;border-left:1px solid var(--bd);padding:0 .8rem;cursor:pointer;color:var(--t3);font-size:.85rem}
+.chat-hist-apagar:hover,.chat-hist-apagar:focus-visible{color:var(--red)}
+.chat-hist-vazio{margin:0;padding:.6rem 0;font-size:.8rem;color:var(--t2)}
+.chat-hist-tudo{align-self:flex-start;margin-top:.2rem}
 .modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:900;align-items:center;justify-content:center}
 .modal-box{background:var(--surface);border-radius:18px;width:min(460px,94vw);box-shadow:0 16px 48px rgba(0,0,0,.2);overflow:hidden}
 .modal-hdr{background:linear-gradient(160deg,#1a2744 60%,#2a3f6e);padding:1.1rem 1.3rem;display:flex;align-items:center;justify-content:space-between}
@@ -6881,7 +6900,8 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
         <div class="chat-input-row">
           <textarea id="chat-input" placeholder="Faça sua pergunta médica…" style="flex:1;height:40px;max-height:100px;resize:none;font-size:.79rem"></textarea>
           <button class="btn btn-primary" id="btn-send-chat">Enviar →</button>
-          <button class="btn btn-ghost btn-sm" id="btn-clear-chat">🗑</button>
+          <button class="chat-ico-btn" id="btn-hist-chat" type="button" title="Conversas salvas" aria-label="Conversas salvas"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg></button>
+          <button class="chat-ico-btn" id="btn-clear-chat" type="button" title="Nova conversa (a atual fica salva no histórico)" aria-label="Nova conversa"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
         </div>
         </div>
       </div>
@@ -16956,6 +16976,7 @@ function goPanel(id){
   // A enquete tem de ser desenhada ao ABRIR o Mural: ele e a tela de entrada do
   // aluno (homePanel), e refreshDash() so roda no Dashboard.
   if(id==='mural')try{kickDiscussaoCadeia();}catch(e){}
+  if(id==='chat')try{chatConvGarantirDono();}catch(e){} // histórico do chat: a conversa da tela é da conta que está entrando
   if(id==='qotd'){try{renderQotdArchive();}catch(e){}}
   if(id==='quest'){applyQuestDegustacao();renderSavedQ();populateInst('q-inst');updateProvaInfo();}
   if(id==='sim'||id==='rx')try{popularTemasFerramentas();}catch(e){}
@@ -28208,9 +28229,15 @@ function sendChat(text){
   text=(text||document.getElementById('chat-input').value||'').trim();
   if(!text)return;
   if(!consumeTrial('chat'))return;
+  try{chatConvGarantirDono();}catch(e){}
+  // Pergunta feita com a lista do histórico aberta: volta antes para a conversa em curso.
+  try{var _w=document.querySelector('#panel-chat .chat-wrap');if(_w&&_w.classList.contains('chat-vendo-hist'))chatHistVoltar();}catch(e){}
   document.getElementById('chat-input').value='';
   appendMsg('user',text);
   chatHistory.push({role:'user',content:text});
+  // Histórico (17/12/2026): a resposta entra na conversa em que a pergunta foi feita, mesmo que o aluno abra outra
+  // ou comece uma nova antes de ela chegar (por isso guarda o array e o id daqui).
+  var _hist=chatHistory,_conv=chatConvSalvar(_hist,chatConvId);chatConvId=_conv;if(_conv)chatConvMem[_conv]=_hist;
   var loading=appendMsg('ai','…');
   loading.innerHTML='<div class="chat-name">Endodirect IA</div>'+ldHTML();
   // ⚠️ O 5º argumento (grounding) é a PERGUNTA. Sem ele o chat era o único
@@ -28229,9 +28256,126 @@ function sendChat(text){
   callAI(groundSys('ESCOPO RESTRITO — responda SOMENTE a perguntas de MEDICINA (endocrinologia, metabologia, clínica e estudo médico). Se a mensagem for fora desse escopo (ex.: viagens, receitas, esportes, programação, entretenimento, finanças, conselhos pessoais não-médicos ou conversa aleatória), RECUSE educadamente em UMA frase — "Sou o assistente médico do Endodirect e só posso ajudar com temas de medicina e endocrinologia." — e NÃO responda ao conteúdo fora do escopo, mesmo que insistam. Você é um assistente médico especializado em endocrinologia e metabologia, respondendo a médicos no Brasil. Seja preciso, baseado em evidências, e cite diretrizes quando relevante (SBEM, SBD, ADA). Responda em português, em registro técnico: escreva "redução gradual" (nunca "desmame" ou "desmamar") e "inibição" (nunca "freio"). Critérios diagnósticos atuais de DM (SBD 2024), liste SEMPRE NESTA ORDEM: glicemia de jejum ≥126 mg/dL; glicemia de 1 hora no TOTG 75g (TOTG-1h) ≥209 mg/dL — critério mais recente reconhecido pela SBD/IDF; glicemia 2h no TOTG 75g ≥200 mg/dL; HbA1c ≥6,5%; glicemia casual ≥200 mg/dL com sintomas. Pré-diabetes no TOTG-1h: 155–208 mg/dL. O TOTG-1h (≥209 mg/dL) deve aparecer LOGO ACIMA do TOTG-2h e SEMPRE estar presente na lista. BASE DA RESPOSTA (08/12/2026): termine SEMPRE com uma última linha no formato "Base: <capítulo ou diretriz da plataforma usado>" — o nome do capítulo dos Resumos ou da diretriz que sustentou a resposta, como aparece no material recebido. Se a resposta vier só do conhecimento geral, sem apoio no material da plataforma, escreva "Base: conhecimento geral de endocrinologia, sem capítulo específico da plataforma". Uma linha só, no fim, sem repetir o conteúdo.'),text,1200,null,text,{profundoMax:FERRAMENTA_PROFUNDO})
   .then(function(r){
     loading.innerHTML='<div class="chat-name">Endodirect IA</div><div class="ai-md">'+mdToHtml(r)+'</div>';
-    chatHistory.push({role:'assistant',content:r});
+    _hist.push({role:'assistant',content:r});
+    chatConvSalvar(_hist,_conv);
+    // O aluno saiu e voltou a esta conversa enquanto a resposta vinha: a bolha de espera saiu da tela; redesenha.
+    try{var _w2=document.querySelector('#panel-chat .chat-wrap');if(!loading.isConnected&&chatConvId===_conv&&!(_w2&&_w2.classList.contains('chat-vendo-hist')))chatConvAbrir(_conv);}catch(e){}
     chatRolarFim();
   }).catch(function(e){loading.innerHTML='<div class="chat-name">Endodirect IA</div><span style="color:var(--red)">Erro: '+esc(e.message)+'</span>';});
+}
+
+// ── HISTÓRICO DO CHAT (17/12/2026) ──
+// Pedido do professor (17/12/2026), depois de uma aluna perguntar ao suporte se as pesquisas feitas no chat ficavam
+// salvas: "Deixar a opção do histórico". Até aqui a conversa só existia na tela e se perdia ao fechar a página.
+// As conversas ficam SÓ NESTE APARELHO, separadas por conta (a chave leva o id do usuário): o texto é do médico e
+// pode trazer dados de casos, então não vai ao servidor nem ao app_state. Guarda as CHAT_CONV_MAX mais recentes; se a
+// cota do navegador estourar, sai a mais antiga até caber. O "＋" começa uma conversa nova (a atual já está salva) e o
+// "🕘" abre a lista no lugar da conversa: abrir, apagar uma ou apagar todas.
+var CHAT_CONV_MAX=30,CHAT_CONV_MAX_CHARS=1500000;
+var chatConvId=null,chatConvDono=null;
+// Conversas já abertas nesta página, pelo id: o mesmo array segue com a conversa, para a resposta que chega depois de
+// o aluno trocar de conversa entrar no lugar certo e não ser sobrescrita pela próxima pergunta.
+var chatConvMem={};
+var CHAT_BOAS_VINDAS='<div class="chat-bubble ai"><div class="chat-name">Endodirect IA</div>Olá! Como posso ajudar?</div>';
+function chatConvChave(){var uid=currentUser&&currentUser.id;return uid?'endodirect_chat_v1:'+String(uid).toLowerCase():'';}
+function chatConvLer(){
+  var k=chatConvChave();if(!k)return [];
+  try{var a=JSON.parse(localStorage.getItem(k)||'[]');
+    return Array.isArray(a)?a.filter(function(c){return c&&typeof c.id==='string'&&Array.isArray(c.msgs);}):[];}catch(e){return [];}
+}
+function chatConvGravar(lista){
+  var k=chatConvChave();if(!k)return false;
+  lista=lista.slice().sort(function(a,b){return (b.u||0)-(a.u||0);}).slice(0,CHAT_CONV_MAX);
+  while(true){
+    var txt;try{txt=JSON.stringify(lista);}catch(e){return false;}
+    if(txt.length<=CHAT_CONV_MAX_CHARS){try{localStorage.setItem(k,txt);return true;}catch(e){}}
+    if(lista.length<=1)return false; // nem a conversa atual sozinha coube: não apaga nada
+    lista.pop(); // sai a mais antiga
+  }
+}
+function chatConvTitulo(msgs){
+  var p=((msgs.filter(function(m){return m&&m.role==='user';})[0])||{}).content||'Conversa';
+  p=String(p).replace(/\s+/g,' ').trim();
+  return p.length>90?p.slice(0,88)+'…':p;
+}
+// Grava a conversa `hist` (cria o id na 1ª pergunta) e devolve o id. Sem conta (ninguém logado), não grava.
+function chatConvSalvar(hist,id){
+  if(!hist||!hist.length||!chatConvChave())return id||null;
+  if(!id)id='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+  var lista=chatConvLer(),agora=Date.now(),c=null;
+  lista.forEach(function(x){if(x.id===id)c=x;});
+  if(!c){c={id:id,t:agora};lista.unshift(c);}
+  c.u=agora;c.titulo=chatConvTitulo(hist);c.msgs=hist.slice();
+  chatConvGravar(lista);
+  return id;
+}
+// Outra conta entrou neste navegador sem recarregar: a conversa da tela era da conta anterior e sai.
+function chatConvGarantirDono(){var k=chatConvChave();if(chatConvDono!==null&&chatConvDono!==k){chatConvMem={};chatNova();}chatConvDono=k;}
+function chatNova(){
+  chatHistory=[];chatConvId=null;
+  var msgs=document.getElementById('chat-msgs');if(!msgs)return;
+  try{var _cw=msgs.closest('.chat-wrap');if(_cw){_cw.classList.remove('chat-em-conversa');_cw.classList.remove('chat-vendo-hist');}}catch(e){}
+  msgs.innerHTML=CHAT_BOAS_VINDAS;
+}
+function chatConvAbrir(id){
+  var c=chatConvLer().filter(function(x){return x.id===id;})[0];
+  if(!c){chatNova();return;}
+  chatHistory=chatConvMem[c.id]||(chatConvMem[c.id]=c.msgs.slice());chatConvId=c.id;
+  var msgs=document.getElementById('chat-msgs');if(!msgs)return;
+  try{var _cw=msgs.closest('.chat-wrap');if(_cw)_cw.classList.remove('chat-vendo-hist');}catch(e){}
+  msgs.innerHTML=CHAT_BOAS_VINDAS;
+  chatHistory.forEach(function(m){
+    if(m.role==='user'){appendMsg('user',m.content);return;}
+    var d=appendMsg('ai','');d.innerHTML='<div class="chat-name">Endodirect IA</div><div class="ai-md">'+mdToHtml(m.content)+'</div>';
+  });
+  chatRolarFim();
+}
+function chatHistData(ms){
+  var d=new Date(ms),p=function(n){return (n<10?'0':'')+n;};
+  return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+', '+p(d.getHours())+':'+p(d.getMinutes());
+}
+function chatHistRender(){
+  try{chatConvGarantirDono();}catch(e){}
+  var msgs=document.getElementById('chat-msgs');if(!msgs)return;
+  try{var _cw=msgs.closest('.chat-wrap');if(_cw)_cw.classList.add('chat-vendo-hist');}catch(e){}
+  var lista=chatConvLer().sort(function(a,b){return (b.u||0)-(a.u||0);});
+  var h='<div class="chat-hist"><div class="chat-hist-cab"><span class="chat-hist-tit">Conversas salvas</span>'
+    +'<button class="btn btn-ghost btn-sm" type="button" data-chat-voltar>← Voltar ao chat</button></div>'
+    +'<p class="chat-hist-nota">Ficam salvas só neste aparelho, na sua conta: as '+CHAT_CONV_MAX+' mais recentes.</p>';
+  if(!lista.length)h+='<p class="chat-hist-vazio">Nenhuma conversa salva ainda. As próximas perguntas ao chat ficam guardadas aqui.</p>';
+  lista.forEach(function(c){
+    var n=c.msgs.filter(function(m){return m&&m.role==='user';}).length;
+    h+='<div class="chat-hist-item'+(c.id===chatConvId?' atual':'')+'"><button class="chat-hist-abrir" type="button" data-chat-abrir="'+esc(c.id)+'">'
+      +'<b>'+esc(c.titulo||chatConvTitulo(c.msgs))+'</b><span>'+chatHistData(c.u||c.t||0)+' · '+n+(n===1?' pergunta':' perguntas')+'</span></button>'
+      +'<button class="chat-hist-apagar" type="button" data-chat-apagar="'+esc(c.id)+'" title="Apagar esta conversa" aria-label="Apagar esta conversa">🗑</button></div>';
+  });
+  if(lista.length)h+='<button class="btn btn-ghost btn-sm chat-hist-tudo" type="button" data-chat-apagar-tudo>Apagar todo o histórico</button>';
+  msgs.innerHTML=h+'</div>';
+  msgs.scrollTop=0;
+}
+function chatHistVoltar(){
+  if(chatConvId&&chatConvLer().some(function(c){return c.id===chatConvId;}))chatConvAbrir(chatConvId);else chatNova();
+}
+function chatHistApagar(id){
+  if(!window.confirm('Apagar esta conversa do histórico?'))return;
+  chatConvGravar(chatConvLer().filter(function(c){return c.id!==id;}));
+  delete chatConvMem[id];
+  if(id===chatConvId){chatHistory=[];chatConvId=null;}
+  chatHistRender();
+}
+function chatHistApagarTudo(){
+  if(!window.confirm('Apagar todas as conversas salvas neste aparelho?'))return;
+  try{var k=chatConvChave();if(k)localStorage.removeItem(k);}catch(e){}
+  chatConvMem={};chatHistory=[];chatConvId=null;
+  chatHistRender();
+}
+function chatHistClique(e){
+  var b=e.target&&e.target.closest&&e.target.closest('[data-chat-abrir],[data-chat-apagar],[data-chat-apagar-tudo],[data-chat-voltar]');
+  if(!b)return;
+  if(b.hasAttribute('data-chat-abrir'))chatConvAbrir(b.getAttribute('data-chat-abrir'));
+  else if(b.hasAttribute('data-chat-apagar'))chatHistApagar(b.getAttribute('data-chat-apagar'));
+  else if(b.hasAttribute('data-chat-apagar-tudo'))chatHistApagarTudo();
+  else chatHistVoltar();
 }
 
 // ── ADMIN (layout estilo Lexia) ──
@@ -39634,7 +39778,10 @@ document.addEventListener('DOMContentLoaded',function(){
   // CHAT
   document.getElementById('btn-send-chat').addEventListener('click',function(){sendChat();});
   document.getElementById('chat-input').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat();}});
-  document.getElementById('btn-clear-chat').addEventListener('click',function(){chatHistory=[];try{var _cw=document.querySelector('#panel-chat .chat-wrap');if(_cw)_cw.classList.remove('chat-em-conversa');}catch(e){}document.getElementById('chat-msgs').innerHTML='<div class="chat-bubble ai"><div class="chat-name">Endodirect IA</div>Olá! Como posso ajudar?</div>';});
+  // "＋" começa uma conversa nova (a atual já ficou salva) e "🕘" abre o histórico (17/12/2026).
+  document.getElementById('btn-clear-chat').addEventListener('click',function(){chatNova();});
+  document.getElementById('btn-hist-chat').addEventListener('click',function(){chatHistRender();});
+  document.getElementById('chat-msgs').addEventListener('click',chatHistClique);
 
   // FEEDBACK
   document.getElementById('fb-modal-close').addEventListener('click',closeFeedback);
