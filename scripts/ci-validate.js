@@ -3210,5 +3210,16 @@ try {
   fail('regressão da legenda da imagem (igShortRef/igFormatImgRef) falhou:\n' + out);
 }
 
+// TAMANHO DO TEXTO (19/12/2026). Um aluno pediu ao suporte para aumentar a letra ao ler no celular. Normal, Grande e
+// Maior no card "Aparência" do Perfil, guardado só no aparelho e aplicado no <html> ANTES de pintar (tudo em rem
+// acompanha). 🧨 Valor estranho no aparelho tem de virar "normal", não um font-size inválido.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-tamanho-texto.js')], { stdio: 'pipe' });
+  ok('tamanho do texto: aplicado antes de pintar (100%, 112,5%, 125%), valor inválido = normal, botões no Perfil ligados');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão do tamanho do texto (script do <head>, card Aparência do Perfil) falhou:\n' + out);
+}
+
 if (errors) { console.error(`\n${errors} verificação(ões) falharam.`); process.exit(1); }
 console.log('\nTodas as verificações passaram.');

@@ -48,6 +48,10 @@ const ctx = vm.createContext(dom.getInternalVMContext());
 const run = (c) => vm.runInContext(c, ctx);
 const doc = dom.window.document;
 const D = 86400000, HOJE = Date.UTC(2026, 10, 30, 15);
+// Relógio do app preso em HOJE (19/12/2026). O destaque do topo só aceita comunicado dos últimos 21 dias
+// (muralDestaqueItem usa Date.now()), e os dados daqui são relativos a HOJE: com o relógio real, o comunicado de 27/11
+// saiu da janela em 18/12 e o teste passou a falhar sozinho, sem mudança no código.
+run(`(function(){var dif=Date.now()-${HOJE},real=Date.now;Date.now=function(){return real()-dif;};})();`);
 
 // Ambiente mínimo do app (o que o bloco do Mural usa de fora).
 run(`

@@ -1,6 +1,6 @@
 ---
 tags: [cofre, decisoes]
-atualizado: 2026-12-17
+atualizado: 2026-12-19
 ---
 
 # Decisões
@@ -8,6 +8,19 @@ atualizado: 2026-12-17
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🔠 TAMANHO DO TEXTO NO PERFIL (2026-12-19, v649; prévia aguardando o OK do professor).** Um aluno escreveu ao
+  suporte em 18/12: no celular, lendo questões, artigos e resumos, falta a opção de aumentar a letra (ele revisa deitado,
+  antes de dormir). O card "🎨 Tema" do Perfil (aluno e professor) passou a se chamar "🎨 Aparência", com dois grupos:
+  Tema (Claro e Escuro, como antes) e Tamanho do texto, com Normal (100%), Grande (112,5%) e Maior (125%). A escolha fica
+  **só no aparelho** (`localStorage` `endodirect_fonte`), como o tema, e é aplicada no mesmo script do `<head>`, antes de
+  pintar: muda o `font-size` do `<html>`, e tudo o que está em rem (quase todo o CSS) acompanha. Valor desconhecido vale
+  como Normal. O que está em px não muda (a barra de baixo do celular, os ícones). Conferido no Chromium a 390 px em
+  Maior: barra de baixo, menu, chat com a caixa presa embaixo, questão em tela cheia, Mural e Perfil, sem nada saindo da
+  tela. Um ajuste só: no computador, o menu lateral (largura em px) alarga para 280 px em Grande e 310 px em Maior, porque
+  "Ctrl K" e Perfil/Suporte/Feedback saíam da caixa. O texto justificado (convenção) abre mais espaço entre as palavras
+  em Maior na coluna estreita do celular; ficou como está. Teste `scripts/test-tamanho-texto.js` (no CI). Fora do
+  pedido: `scripts/test-mural-faixa-e-card-pronto.js` falhava desde 18/12 por causa da data (o destaque do topo só aceita
+  comunicado dos últimos 21 dias, e os dados do teste são de 27/11); o relógio do teste ficou preso em 30/11/2026.
 - **💳 FOLGA DE 2 DIAS NO MENSAL E CONFERÊNCIA DIÁRIA COM O PAGAR.ME (2026-12-17, v648).** Uma assinante do Standard
   mensal ficou 17 dias sem acesso: a renovação de 30/11 foi paga (comprovante) e o webhook não chegou. O acesso foi
   religado à mão com o comprovante. Professor: *"Pode fazer a folga e resolver isso automaticamente. Eu estou fora, sem
