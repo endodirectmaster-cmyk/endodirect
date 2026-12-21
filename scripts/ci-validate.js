@@ -2797,6 +2797,16 @@ try {
   const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
   fail('regressão da barra de baixo do painel do professor (index.html) falhou:\n' + out);
 }
+// ANIMAÇÃO NA TROCA ENTRE OS BOTÕES DAS BARRAS DE BAIXO (21/12/2026). Professor: "As trocas entre os botões dá para fazer
+// em formato de animação?" e "essa animação sendo tanto no painel do professor como também do aluno". Destaque que
+// desliza, ícone que cresce e volta, tela que entra esmaecendo; "reduzir movimento" deixa tudo instantâneo.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-tabbar-animacao.js')], { stdio: 'pipe' });
+  ok('Animação das barras de baixo (aluno e professor): destaque desliza até o botão tocado, ícone cresce, tela esmaece; reduzir movimento zera');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão da animação das barras de baixo do celular (index.html) falhou:\n' + out);
+}
 // MENU LATERAL NOVO (29/11/2026). Professor, entre duas prévias (escura e clara): "a clara". Ícones de traço, grupos que
 // recolhem, um só item aceso, busca no topo (Ctrl K), faixa só de ícones, Chat IA em destaque e rodapé com Perfil/Suporte/Feedback.
 try {

@@ -8,6 +8,26 @@ atualizado: 2026-12-21
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **✨ ANIMAÇÃO NA TROCA ENTRE OS BOTÕES DAS BARRAS DE BAIXO (2026-12-21, v653; publicado com o OK do professor
+  sobre o vídeo de prévia: *"Pode publicar"*).** Professor, depois da barra de baixo do painel dele: *"As trocas entre os botões dá para fazer em formato
+  de animação?"*; sobre a proposta (destaque que desliza, ícone que cresce e volta, tela que entra esmaecendo): *"essa
+  animação sendo tanto no painel do professor como também do aluno"*. Nas duas barras (`#tabbar` e `#tabbar-adm`) o
+  fundo do botão aceso virou **um destaque só** (`.tb-ind`, primeiro filho de cada `<nav>`) que desliza até o botão
+  tocado em 0,25 s, por `transform` e largura medidos na hora (`tabbarIndicador`, chamada por `tabbarSync` e
+  `tabbarAdmSync` depois de pintar o `.on`). **Vai direto, sem deslizar**, no primeiro desenho, quando a barra reaparece
+  (teclado, vídeo, telas sem barra) e quando muda de tamanho (girar o celular; `ResizeObserver` em
+  `tabbarIndicadorObservar`). O destaque segue sempre o `.on` de hoje: "Mais" só abre o menu e não move nada; uma tela do
+  menu fora da barra acende "Mais" e o destaque vai junto. Enquanto não está posto (`.tb-ind-on`), vale o fundo do
+  próprio botão aceso (se o JS falhar, fica como antes). O ícone tocado vai de 1 a 1,12 e volta em 0,2 s (`.tb-salta`);
+  a tela aberta pela barra (aluno: o `.panel` novo; professor: o `#adm-main`) entra em 0,18 s de opacidade 0 e 5 px
+  abaixo (`.tb-entra`), numa classe que sai sozinha: não atrasa a navegação, não mexe em `display`, não toca no topo e
+  a rolagem continua indo ao topo; tocar no botão já aceso não esmaece. Só no corte do celular; no computador nada
+  muda. Com "reduzir movimento" no aparelho, tudo instantâneo (CSS e JS). Conferido no Chromium a 390×844 e 320 px,
+  claro e escuro, normal e com reduzir movimento: destaque no lugar certo em cada toque das duas barras, chegada em
+  ~250 ms, nada pisca (barra, destaque e topo à vista em todos os quadros), rolagem ao topo, teclado e vídeo escondendo
+  a barra e ela voltando com o destaque no lugar, nada atrás da barra no fim da tela. Nenhum elemento fixo dentro das
+  telas que esmaecem (o deslocamento não desloca nada fixo). Prévia em vídeo (aluno e professor) e dois quadros PNG.
+  Teste `scripts/test-tabbar-animacao.js` (no CI; checagem de mutação com 28 quebras, todas pegas).
 - **📱 BARRA DE BAIXO NO PAINEL DO PROFESSOR (2026-12-21, v652; publicado com o OK do professor
   sobre a prévia: *"Pode publicar"*).** Professor, olhando a tela Estudantes do painel dele no iPhone: *"No painel do
   professor no iPhone, acho que vale a pena também, de forma semelhante, deixar aqueles botões suspensos que fica no
