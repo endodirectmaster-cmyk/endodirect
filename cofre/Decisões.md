@@ -8,8 +8,8 @@ atualizado: 2026-12-21
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
-- **✨ ANIMAÇÃO NA TROCA ENTRE OS BOTÕES DAS BARRAS DE BAIXO (2026-12-21, v653; prévia aguardando o OK do
-  professor).** Professor, depois da barra de baixo do painel dele: *"As trocas entre os botões dá para fazer em formato
+- **✨ ANIMAÇÃO NA TROCA ENTRE OS BOTÕES DAS BARRAS DE BAIXO (2026-12-21, v653; publicado com o OK do professor
+  sobre o vídeo de prévia: *"Pode publicar"*).** Professor, depois da barra de baixo do painel dele: *"As trocas entre os botões dá para fazer em formato
   de animação?"*; sobre a proposta (destaque que desliza, ícone que cresce e volta, tela que entra esmaecendo): *"essa
   animação sendo tanto no painel do professor como também do aluno"*. Nas duas barras (`#tabbar` e `#tabbar-adm`) o
   fundo do botão aceso virou **um destaque só** (`.tb-ind`, primeiro filho de cada `<nav>`) que desliza até o botão
