@@ -122,6 +122,14 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 try{document.documentElement.setAttribute('data-theme',localStorage.getItem('endodirect_theme')||'dark');}catch(e){try{document.documentElement.setAttribute('data-theme','dark');}catch(_){}}
 function setTheme(t){t=(t==='light')?'light':'dark';try{document.documentElement.setAttribute('data-theme',t);localStorage.setItem('endodirect_theme',t);}catch(e){}try{document.querySelectorAll('[data-theme-opt]').forEach(function(b){b.classList.toggle('on',b.dataset.themeOpt===t);});}catch(e){}}
 function currentTheme(){try{return localStorage.getItem('endodirect_theme')||'dark';}catch(e){return 'dark';}}
+// Tamanho do texto (19/12/2026; pedido de um aluno que lê no celular). Fica só no aparelho, como o tema, e também é
+// aplicado ANTES de pintar: o font-size do <html> muda e tudo o que está em rem acompanha. Valor desconhecido = normal.
+var FONTE_TEXTO={normal:'100%',grande:'112.5%',maior:'125%'};
+function fonteTextoValida(v){return Object.prototype.hasOwnProperty.call(FONTE_TEXTO,v)?v:'normal';}
+function aplicaFonteTexto(v){v=fonteTextoValida(v);try{document.documentElement.style.fontSize=FONTE_TEXTO[v];document.documentElement.setAttribute('data-fonte',v);}catch(e){}return v;}
+try{aplicaFonteTexto(localStorage.getItem('endodirect_fonte'));}catch(e){aplicaFonteTexto('normal');}
+function setFonteTexto(v){v=aplicaFonteTexto(v);try{localStorage.setItem('endodirect_fonte',v);}catch(e){}try{document.querySelectorAll('[data-fonte-opt]').forEach(function(b){var on=b.dataset.fonteOpt===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});}catch(e){}}
+function currentFonteTexto(){try{return fonteTextoValida(localStorage.getItem('endodirect_fonte'));}catch(e){return 'normal';}}
 </script>
 <!-- 🛰️ SENTRY (20/11/2026). O professor perguntou que conector enriqueceria a plataforma; o Sentry
      recolhe os erros de JavaScript do navegador e do app do iPhone (o app abre este mesmo site) e
@@ -329,6 +337,10 @@ html[data-theme="light"] #login-screen{background:linear-gradient(135deg,#e8ecf5
 .pf-theme-opt{border:1.5px solid var(--bd2);background:var(--surface);border-radius:10px;padding:.5rem 1.15rem;font-size:.83rem;font-weight:600;color:var(--tx);cursor:pointer;font-family:var(--font);transition:border-color .12s,background .12s,color .12s}
 .pf-theme-opt:hover{border-color:var(--blue)}
 .pf-theme-opt.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.pf-ap-lbl{font-size:.74rem;font-weight:700;color:var(--t2);margin:.85rem 0 .4rem}
+.pf-fonte-opt{display:inline-flex;align-items:baseline;gap:.4rem}
+.pf-fonte-a{font-weight:800;line-height:1}
+.pf-fonte-a1{font-size:.85em}.pf-fonte-a2{font-size:1.05em}.pf-fonte-a3{font-size:1.3em}
 html,body{height:100%;overflow:hidden;font-family:var(--font)}
 body{background:var(--bg);color:var(--tx);display:flex;flex-direction:column}
 #login-screen{position:fixed;inset:0;z-index:1000;background:linear-gradient(135deg,#0c1426,#101c34 60%,#0b1325);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 16px}
@@ -2089,6 +2101,10 @@ html[data-theme="light"] .cat-pill.on{background:var(--blue);border-color:var(--
 }
 @media (min-width:821px){
   :root{--sb-w:248px}
+  /* Tamanho do texto (19/12/2026): o menu tem largura em px e o texto dele em rem; com o texto maior, o menu acompanha
+     para "Ctrl K" e Perfil/Suporte/Feedback não saírem da caixa. */
+  html[data-fonte="grande"]{--sb-w:280px}
+  html[data-fonte="maior"]{--sb-w:310px}
   body.sb-recolhido{--sb-w:68px}
   .tb-logo{width:var(--sb-w);background:var(--surface);border-right:1px solid var(--bd);box-shadow:0 1px 0 var(--surface);transition:width .18s ease;overflow:hidden}
   .tb-logo span{color:var(--tx);white-space:nowrap}
@@ -31278,13 +31294,20 @@ if(!window.__admEstIniciado){
 var admPerfil=lsGet('adm_perfil')||{nome:'Administrador',email:'admin@endodirect.com.br',contato:'',instituicao:'',cpf:''};
 function persistPerfil(){lsSet('adm_perfil',admPerfil);queueRemoteStateSave();}
 var admPerfilEdit=false;
-// Card e fiação do seletor de tema (claro/escuro) — Perfil do aluno e do professor.
+// Card e fiação da Aparência — tema (claro/escuro) e tamanho do texto (19/12/2026) — Perfil do aluno e do professor.
 function themeCardHTML(){
-  return '<div class="card" style="margin-top:1rem"><div class="card-head"><span class="card-title">🎨 Tema</span></div>'
-    +'<p style="font-size:.78rem;color:var(--t2);margin:.1rem 0 .75rem">Escolha a aparência da plataforma — claro ou escuro.</p>'
-    +'<div class="pf-theme-grid">'
+  return '<div class="card" style="margin-top:1rem"><div class="card-head"><span class="card-title">🎨 Aparência</span></div>'
+    +'<p style="font-size:.78rem;color:var(--t2);margin:.1rem 0 .75rem">Tema e tamanho do texto. As escolhas valem para este aparelho.</p>'
+    +'<div class="pf-ap-lbl">Tema</div>'
+    +'<div class="pf-theme-grid" role="group" aria-label="Tema">'
     +'<button type="button" data-theme-opt="light" class="pf-theme-opt">☀️ Claro</button>'
     +'<button type="button" data-theme-opt="dark" class="pf-theme-opt">🌙 Escuro</button>'
+    +'</div>'
+    +'<div class="pf-ap-lbl">Tamanho do texto</div>'
+    +'<div class="pf-theme-grid" role="group" aria-label="Tamanho do texto">'
+    +'<button type="button" data-fonte-opt="normal" class="pf-theme-opt pf-fonte-opt" aria-pressed="false"><span class="pf-fonte-a pf-fonte-a1" aria-hidden="true">A</span>Normal</button>'
+    +'<button type="button" data-fonte-opt="grande" class="pf-theme-opt pf-fonte-opt" aria-pressed="false"><span class="pf-fonte-a pf-fonte-a2" aria-hidden="true">A</span>Grande</button>'
+    +'<button type="button" data-fonte-opt="maior" class="pf-theme-opt pf-fonte-opt" aria-pressed="false"><span class="pf-fonte-a pf-fonte-a3" aria-hidden="true">A</span>Maior</button>'
     +'</div></div>';
 }
 function wireThemeToggle(){
@@ -31292,6 +31315,15 @@ function wireThemeToggle(){
   document.querySelectorAll('[data-theme-opt]').forEach(function(b){
     b.classList.toggle('on',b.dataset.themeOpt===t);
     if(b.dataset.wired!=='1'){b.dataset.wired='1';b.addEventListener('click',function(){setTheme(b.dataset.themeOpt);});}
+  });
+  wireFonteTexto();
+}
+function wireFonteTexto(){
+  var f=(typeof currentFonteTexto==='function')?currentFonteTexto():'normal';
+  document.querySelectorAll('[data-fonte-opt]').forEach(function(b){
+    var on=b.dataset.fonteOpt===f;
+    b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');
+    if(b.dataset.wired!=='1'){b.dataset.wired='1';b.addEventListener('click',function(){setFonteTexto(b.dataset.fonteOpt);});}
   });
 }
 function admPerfilHTML(){
