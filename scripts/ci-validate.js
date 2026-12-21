@@ -3251,5 +3251,16 @@ try {
   fail('regressão do tamanho do texto (script do <head>, card Aparência do Perfil) falhou:\n' + out);
 }
 
+// QUESTÃO DO DIA NO PAINEL DO PROFESSOR (21/12/2026). Professor, no iPhone: os botões "Como o aluno vê", "Nova questão"
+// e "Pedir lote de questões" lado a lado, e no lugar da arte do story a próxima da fila "descrita por inteiro"; "se for
+// preciso editar, clica no botão editar". 🧨 O Editar abre o formulário de sempre, não um editor novo.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-qotd-painel-texto.js')], { stdio: 'pipe' });
+  ok('Questão do Dia (professor): três botões numa linha, a próxima da fila inteira com o gabarito, Editar no formulário de sempre, sem a arte do story de cara');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão da Questão do Dia no painel do professor falhou:\n' + out);
+}
+
 if (errors) { console.error(`\n${errors} verificação(ões) falharam.`); process.exit(1); }
 console.log('\nTodas as verificações passaram.');
