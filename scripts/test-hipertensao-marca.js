@@ -30,6 +30,19 @@ semNucleo.split('\n').forEach((l, n) => {
 });
 ok('index.html sem "hipertenso(a)" para a pessoa' + (achados.length ? ':\n   ' + achados.join('\n   ') : ''), !achados.length);
 
+// 2b) Núcleo CLINICAL_GUIDELINES e base de referência da IA (lib/clinical-deep-data.js): trocados com o OK do
+// professor em 21/12/2026 ("Mude só as ocorrências, as 9 ocorrências de hipertensos"). Ficam "anti-hipertensivo" e
+// "crise hipertensiva" (outra palavra).
+const nucleo = html.slice(i, j);
+const deep = ler('lib/clinical-deep-data.js');
+const reH = /(^|[^a-zà-ú\-])(hipertens[oa]s?)(?![a-zà-ú])/gi;
+const sobra = [];
+[['CLINICAL_GUIDELINES', nucleo], ['lib/clinical-deep-data.js', deep]].forEach(([nome, t]) => {
+  let m; reH.lastIndex = 0;
+  while ((m = reH.exec(t))) sobra.push(nome + ': …' + t.slice(Math.max(0, m.index - 40), m.index + 40) + '…');
+});
+ok('núcleo e base de referência da IA sem "hipertenso(a)"' + (sobra.length ? ':\n   ' + sobra.join('\n   ') : ''), !sobra.length);
+
 // 3) Mural: o SISTEMA pede as duas regras e o temVetada barra "hipertenso(a)" para a pessoa.
 const M = require(path.join(raiz, 'lib', 'mural-artigo.js'));
 const mural = ler('lib/mural-artigo.js');

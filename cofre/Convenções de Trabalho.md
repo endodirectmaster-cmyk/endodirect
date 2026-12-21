@@ -18,7 +18,10 @@ medicação, colocar [...] o símbolo de marca registrada."*
   "Normotenso" não entrou no pedido.
 - **Marca registrada:** o nome comercial de medicamento, quando citado, leva ® logo depois do nome, sem espaço
   ("orforglipron (Foundayo®)", "Puran T4®"). A DCB vem antes e não leva símbolo; nome de estudo, de empresa e de
-  dispositivo também não. Marca que já tem ™ fica com ™.
+  dispositivo também não. Marca que já tem ™ fica com ™. **DDAVP fica sem ®** (professor, 21/12: "A do DDAVP pode
+  deixar"), porque no texto é o nome do teste da desmopressina.
+- **Texto de referência da IA:** o núcleo `CLINICAL_GUIDELINES` e `lib/clinical-deep-data.js` também foram trocados,
+  com o OK dele (21/12); o teste confere os dois.
 - **Onde a regra mora:** regra 6 e regra 11 do `CLINICAL_AUTHORING` (todos os geradores de IA, inclusive a Questão do
   Dia), o SISTEMA do Mural e o `temVetada` em `lib/mural-artigo.js`, o prompt do radar (`radar.js`), as skills
   (mural-claude-code, diretriz-nova-pubmed, trilha-aula-emc) e o `scripts/pente-ia.js`, que acusa os dois (lista
