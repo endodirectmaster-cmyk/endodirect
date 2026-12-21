@@ -8,6 +8,14 @@ atualizado: 2026-12-21
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **✍️ REGRAS DE ESCRITA EM 8 COMENTÁRIOS DA FILA DA QUESTÃO DO DIA (2026-12-21).** Na conferência da fila (81 questões
+  fora de Diabetes, pedida pelo professor para aproveitar a cota de fim de ano: *"Começar pelas 3"*), nenhum gabarito
+  errado; 8 comentários tinham termo vetado e foram corrigidos (só `explanation`; a arte do story, que mostra enunciado
+  e alternativas, não muda): "Basta razão" → "é suficiente" (1ª, 22/12), "undecanoato" → "undecilato" (DCB),
+  "não basta:" → "não é suficiente, porque", três "Na prática," cortados, "pedem pesquisa" → "precisam de
+  pesquisa", "liga" → "associa". Backup `main-antes-escrita-fila-qotd-20261221`; guarda pelo id e pelo trecho; os
+  8 campos conferem com o backup + troca, e o resto do payload com md5 igual. Conteúdo e dúvidas (Delphi 26 de 31,
+  questões quase iguais, letra B 7 vezes em 10 dias, cosintropina) ficaram para o professor decidir.
 - **📝 QUESTÃO DO DIA DO PAINEL DO PROFESSOR: BOTÕES NUMA LINHA E A PRÓXIMA DA FILA POR INTEIRO (2026-12-21, v655;
   publicado com o OK do professor sobre a prévia justificada: *"Pode publicar"*).** Professor, olhando a tela no iPhone: *"Vamos fazer algumas mudanças aqui.
   Primeiro, deixar os botões de como o aluno vê, nova questão e pedir lote de questões um do lado do outro. Segundo, no
