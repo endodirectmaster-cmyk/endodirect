@@ -8,8 +8,8 @@ atualizado: 2026-12-21
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
-- **📱 BARRA DE BAIXO NO PAINEL DO PROFESSOR (2026-12-21, v652; branch `claude/open-access-article-discussion-zrgpkp`,
-  prévia aguardando o OK do professor).** Professor, olhando a tela Estudantes do painel dele no iPhone: *"No painel do
+- **📱 BARRA DE BAIXO NO PAINEL DO PROFESSOR (2026-12-21, v652; publicado com o OK do professor
+  sobre a prévia: *"Pode publicar"*).** Professor, olhando a tela Estudantes do painel dele no iPhone: *"No painel do
   professor no iPhone, acho que vale a pena também, de forma semelhante, deixar aqueles botões suspensos que fica no
   canto inferior, que existe no painel do aluno. [...] O de videoaulas, o painel analítico ou de estudantes, que a gente
   usa muito para ver quantos estudantes tem na plataforma, quantos assinantes, né? Então deixar pelo menos esses 2
