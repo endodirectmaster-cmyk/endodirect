@@ -400,8 +400,10 @@ oculto, a discussão ficou órfã e precisa ser retirada.
 ## 6. Regras de escrita (todas as etapas)
 
 - Português do Brasil, registro técnico e sóbrio; fármacos pela DCB (semaglutida, tirzepatida, levotiroxina…).
-- Nunca "diabético(a)" ou "obeso(a)" para a pessoa ("pessoa com diabetes", "pessoa com obesidade"); "retinopatia
-  diabética", "cetoacidose diabética" valem. Sem "freio", "desmame/desmamar", "justamente". "T4 livre", nunca "FT4".
+- Nunca "diabético(a)", "obeso(a)" ou "hipertenso(a)" para a pessoa ("pessoa com diabetes", "pessoa com obesidade",
+  "com hipertensão"; professor, 21/12/2026); "retinopatia diabética", "cetoacidose diabética", "crise hipertensiva" valem.
+- Nome comercial de medicamento, quando citado, sempre com ® logo depois, sem espaço: "orforglipron (Foundayo®)"
+  (professor, 21/12/2026). A DCB vem antes; estudo, empresa e dispositivo não levam ®. O `pente-ia.js` acusa os dois. Sem "freio", "desmame/desmamar", "justamente". "T4 livre", nunca "FT4".
   "Mimetizar", nunca "imitar". Sem frase de efeito nem superlativo vago. As ferramentas recusam o que escapar.
 - **🧨 NADA DE EXPRESSÃO DE IA (04/12/2026).** O professor, ao ler o título "O que o escore decide, e o que não
   decide" no capítulo de apoplexia: *"Isso é termo de IA, expressão genérica, frase de efeito de IA. Troque essa e

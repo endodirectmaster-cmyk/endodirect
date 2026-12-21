@@ -207,7 +207,7 @@ async function escreverLote(dir, itens, k, total, regra) {
     'Para CADA item, escreva o JSON pedido nas instruções do grupo dele, usando SÓ o texto do item. Grave tudo em',
     '`' + path.join(dir, 'respostas.json') + '` assim: {"itens":[{"id":"<id exato>", ...campos do JSON pedido...}]}.',
     'Depois: node .claude/skills/mural-claude-code/radar.js validar ' + dir + ' e rode o gravar.sql dessa pasta (fora das janelas do radar).',
-    'Português do Brasil; fármacos pela DCB; nunca "diabético(a)"/"obeso(a)" para a pessoa; sem "freio", "desmame/desmamar", "justamente".',
+    'Português do Brasil; fármacos pela DCB (nome comercial, se citado, com ® logo depois: "Foundayo®"); nunca "diabético(a)"/"obeso(a)"/"hipertenso(a)" para a pessoa; sem "freio", "desmame/desmamar", "justamente".',
     'Regra do professor (30/11/2026): carta, resposta a carta, editorial, comentário, Perspective e errata NUNCA vão ao Mural,',
     'mesmo com resumo. Se o texto mostrar que o artigo é um desses, responda só {"id":"<id>","ocultar":"carta|resposta a carta|',
     'editorial|comentário|perspectiva|errata"} (vai para o radar_hidden). "tipoMural" Perspectiva Clínica com "tipo" começando por',

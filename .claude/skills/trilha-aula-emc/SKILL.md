@@ -64,7 +64,9 @@ slides**, na ordem da aula, e a literatura só confere números.
   `PERSPECTIVAS`, adaptando ao tema), subtítulo opcional numa linha simples, e itens começando
   por "• ". De 4.000 a 10.000 caracteres.
 - **Registro impessoal**: sem metáfora, sem caixa alta de ênfase no meio da frase, sem emoji,
-  sem "você". Rode `node scripts/checa-jargao.js <arquivo>` e corrija o que ele apontar.
+  sem "você". Nunca "diabético(a)", "obeso(a)" ou "hipertenso(a)" para a pessoa ("com hipertensão"); nome
+  comercial de medicamento, se citado, com ® logo depois ("Foundayo®"), depois da DCB (professor, 21/12/2026).
+  Rode `node scripts/checa-jargao.js <arquivo>` e `node scripts/pente-ia.js <arquivo>` e corrija o que apontarem.
 - **Número só com fonte**: o que está no slide entra atribuído ao estudo do slide; confira por
   amostragem no PubMed (`mcp__PubMed__*`). Divergência entre slide e artigo: fica o do artigo
   e o professor é avisado. Resultado ainda sem publicação (ex.: congresso) entra atribuído à

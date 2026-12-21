@@ -28,6 +28,22 @@
 'use strict';
 const fs = require('fs');
 
+// Nomes comerciais de medicamento (21/12/2026). Mais longos antes ("Puran T4" antes de "Puran"), sem acento.
+const MARCAS_REGISTRADAS = ['Puran T4', 'Vykat XR', 'Galvus Met', 'Glifage XR', 'Wegovy HD', 'Eutropin Plus', 'Ozempic', 'Wegovy', 'Rybelsus', 'Mounjaro', 'Zepbound',
+  'Foundayo', 'Saxenda', 'Victoza', 'Trulicity', 'Byetta', 'Bydureon', 'Lyxumia', 'Soliqua', 'Xultophy', 'Kyinsu', 'Awiqli',
+  'Onswik', 'Tresiba', 'Lantus', 'Toujeo', 'Basaglar', 'Levemir', 'Fiasp', 'NovoRapid', 'Humalog', 'Lyumjev', 'Apidra',
+  'Afrezza', 'Jardiance', 'Forxiga', 'Farxiga', 'Invokana', 'Steglatro', 'Xigduo', 'Synjardy', 'Glyxambi', 'Qtern',
+  'Januvia', 'Janumet', 'Galvus', 'Trayenta', 'Tradjenta', 'Onglyza', 'Nesina', 'Glifage', 'Diamicron', 'Amaryl',
+  'Xenical', 'Contrave', 'Qsymia', 'Imcivree', 'Leqvio', 'Repatha', 'Praluent', 'Nexletol', 'Nexlizet', 'Evkeeza',
+  'Juxtapid', 'Vascepa', 'Prolia', 'Xgeva', 'Evenity', 'Forteo', 'Tymlos', 'Aclasta', 'Fosamax', 'Natpara',
+  'Yorvipath', 'Synthroid', 'Euthyrox', 'Levoid', 'Tapazol', 'Cytomel', 'Thyrogen', 'Somatuline', 'Sandostatin',
+  'Signifor', 'Mycapssa', 'Somavert', 'Isturisa', 'Recorlev', 'Korlym', 'Dostinex', 'Parlodel', 'Genotropin',
+  'Norditropin', 'Omnitrope', 'Skytrofa', 'Sogroya', 'Ngenla', 'Increlex', 'Lupron', 'Eligard', 'Firmagon', 'Androgel',
+  'Nebido', 'Deposteron', 'Durateston', 'Jatenzo', 'Veozah', 'Lynkuet', 'Crenessity', 'Tzield', 'Glemway', 'Olire',
+  'Lirux', 'Poviztra', 'Extensior', 'Exubera', 'Synacthen', 'Jintrolong', 'Eutropin', 'Octreoscan', 'Regranex', 'REGRANEX', 'Lojuxta', 'Lumvoa', 'Samsca', 'Florinef',
+  'Edistride', 'Lipfendra', 'Moduclick', 'Conlira', 'Rezdiffra', 'Myalept', 'Waylivra', 'Irenat', 'Caprelsa', 'Cometriq',
+  'Sephience', 'Ozivy', 'Glinovy', 'Lutathera', 'Emcitate', 'Plenadren'];
+
 const PADROES = [
   // ── 1. antítese de efeito ───────────────────────────────────────────────────
   ['antítese de efeito ("X; não Y" como fecho)', /\b[a-zà-ú]{3,}\s*;\s*não\s+[a-zà-ú]{3,}\s*[.!]/giu],
@@ -107,6 +123,15 @@ const PADROES = [
   // artigo, quantificador e "não", e a exceção de doença/animal vem da palavra seguinte
   // não existir: o que vem ANTES é que decide.
   ['pessoa chamada de diabético/obeso', /(?<![\p{L}\p{N}_])(pacientes?|pessoas?|indiv[íi]duos?|homens?|mulheres?|crian[çc]as?|adultos?|idosos?|gestantes?|participantes?|jovens?|adolescentes?|meninos?|meninas?|sujeitos?|volunt[áa]rios?|portadores?|doadores?|candidatos?|controles?|casos?|grupos?|popula[çc][õo]es|popula[çc][ãa]o|em|entre|de|dos?|das?|aos?|[àa]s?|nos?|nas?|os|as|e|ou|versus|vs\.?|com|para|todos?|todas?|cada|alguns|algumas|muitos|muitas|v[áa]rios|v[áa]rias|ambos|ambas|n[ãa]o)\s+(diab[ée]tic|obes)[oa]s?(?![\p{L}\p{N}_])/giu],
+  // Professor, 21/12/2026: "Sempre trocar na plataforma hipertensa por portadora de hipertensão ou com
+  // hipertensão. [...] Entra na mesma linha de obeso." Diferente de "diabético" (retinopatia diabética), "hipertenso"
+  // quase só qualifica a pessoa, então o gatilho é a palavra solta; fica o modelo animal (ratos espontaneamente
+  // hipertensos, SHR). "Crise hipertensiva" e "anti-hipertensivo" não casam (outra palavra).
+  ['pessoa chamada de hipertenso/hipertensa (escreva "com hipertensão")', /(?<![\p{L}\p{N}_])(?<!(?:ratos?|ratas?|camundongos?|animais|espontaneamente)\s)hipertens[oa]s?(?![\p{L}\p{N}_])/giu],
+  // Professor, 21/12/2026: "se tiver o nome da medicação, colocar [...] o símbolo de marca registrada" — o nome
+  // comercial leva ® logo depois ("orforglipron (Foundayo®)"). Lista de marcas de medicamento de endocrinologia;
+  // a DCB, o nome de estudo e o de empresa não levam.
+  ['nome comercial sem ® (escreva "Foundayo®")', new RegExp('(?<![\\p{L}\\p{N}_])(' + MARCAS_REGISTRADAS.join('|') + ')(?![\\p{L}\\p{N}_®™])(?!\\s+(?:HD|XR|Met|Plus|T4)[®™])', 'gu')],
 ];
 
 function strings(v, saco) {
