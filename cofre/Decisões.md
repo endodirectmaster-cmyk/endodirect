@@ -14,6 +14,9 @@ Log de decisões de produto e técnicas (mais recentes no topo).
   painel do professor não precisa aparecer de cara a visualização da questão do dia como o aluno vê. Apenas a questão
   descrita por inteiro, porque atualmente só aparece uma parte da questão do dia. Então deixa ela por inteiro. E aí, se
   for preciso editar, clica no botão editar. Me manda uma prévia de como ficaria antes de a gente publicar."*
+  Na primeira prévia: *"Boa, lembrando de colocar todo o texto em modo justificado. Me manda prévia."* Enunciado,
+  pergunta, alternativas e comentário ficaram com `text-align:justify;text-align-last:left` (o padrão da plataforma,
+  igual ao cartão do aluno); o teste confere as quatro classes.
   **Botões:** no celular (até 760 px) os três ficam numa grade de três colunas iguais (`.adm-ph-acts.adm-st-acoes`),
   com o mesmo estilo; o rótulo quebra em duas linhas dentro do botão e o terceiro diz só **"Pedir lote"** (o resto do
   nome num `<span class="adm-st-resto">` que some ali; o `aria-label` e o computador seguem com "Pedir lote de

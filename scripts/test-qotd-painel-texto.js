@@ -47,6 +47,12 @@ ok(med.includes('.adm-st-acoes .adm-st-resto{display:none}'), 'no celular o terc
 ok(!/ig-hero-prev|ig-hero-arte|ig-hero-story|ig-hs-[a-z]/.test(html), '🧨 nada da arte do story no destaque: nem marcação, nem CSS (ig-hero-prev/-arte/-story, ig-hs-*)');
 const rHero = (html.match(/\n\.ig-hero\{([^}]*)\}/) || [])[1] || '';
 ok(rHero && !/grid-template-columns/.test(rHero), 'o destaque é uma coluna só (saiu a coluna de 230 px da arte)');
+// Texto justificado (professor, 21/12/2026: "lembrando de colocar todo o texto em modo justificado"), no padrão da
+// plataforma (justify com a última linha à esquerda): enunciado, pergunta, alternativas e comentário.
+['ig-prox-caso', 'ig-prox-perg', 'ig-prox-ot', 'ig-prox-com-tx'].forEach(function (c) {
+  const r = html.match(new RegExp('\\n\\.' + c + '\\{([^}]*)\\}'));
+  ok(r && /text-align:justify/.test(r[1]) && /text-align-last:left/.test(r[1]), '🧨 .' + c + ' justificado (text-align:justify; text-align-last:left)');
+});
 ok(/\n\.ig-prox-op\.certa\{/.test(html) && /\nhtml\[data-theme="light"\] \.ig-prox-gab\{/.test(html), 'a alternativa correta tem destaque próprio, nos dois temas');
 
 // ── Montagem num DOM simulado ──────────────────────────────────────────────────────────────────────────────────────
