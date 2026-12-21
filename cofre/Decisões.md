@@ -8,6 +8,25 @@ atualizado: 2026-12-21
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **📱 BARRA DE BAIXO NO PAINEL DO PROFESSOR (2026-12-21, v652; publicado com o OK do professor
+  sobre a prévia: *"Pode publicar"*).** Professor, olhando a tela Estudantes do painel dele no iPhone: *"No painel do
+  professor no iPhone, acho que vale a pena também, de forma semelhante, deixar aqueles botões suspensos que fica no
+  canto inferior, que existe no painel do aluno. [...] O de videoaulas, o painel analítico ou de estudantes, que a gente
+  usa muito para ver quantos estudantes tem na plataforma, quantos assinantes, né? Então deixar pelo menos esses 2
+  botões. E algo que você sugira também. Mostra uma prévia antes de publicar."* Cinco botões, no mesmo vidro da barra
+  do aluno: **Painel** (Analytics), **Estudantes**, **Videoaulas**, **Q. do Dia** (a sugestão: é o que ele mais gerencia
+  no dia a dia; quem não é dono do gerador abre o arquivo, como no menu) e **Mais** (abre o menu do professor, o mesmo do
+  ☰). O ativo segue a seção aberta; qualquer outra seção acende "Mais". `<nav id="tabbar-adm" class="tabbar">` separada,
+  ligada por `body.tabbar-adm-on` (`tabbarAdmSync`, chamada por `renderAdmSec` e por `tabbarSync`); a barra do aluno
+  segue desligada no modo professor e ficou igual pixel a pixel (prints antes e depois). **Corte de 760 px, não 820:** é
+  onde o menu do professor vira gaveta; acima disso o menu fica aberto ao lado e o "Mais" não teria o que abrir. Fica
+  abaixo da cortina e da gaveta do menu (z 25 < 30 < 40), como a do aluno fica abaixo do menu dele. Some com o teclado
+  aberto e com vídeo tocando; no Chat do professor fica (a caixa de texto está dentro do cartão, não presa embaixo).
+  Folga no fim do `#adm-main` (no celular a página cresce com ele e é ela que rola); avisos, grifo e "Nova versão" sobem
+  acima da barra. Em 320 px a letra e as folgas diminuem um pouco ("Estudantes" e "Videoaulas" encostavam). Conferido no
+  Chromium a 390×844, claro e escuro: Painel, Estudantes, Videoaulas, Questão do Dia, Consultório, Calculadoras, Chat e
+  o menu pelo "Mais", sem nada escondido no fim da página e sem rolagem lateral. Teste
+  `scripts/test-tabbar-professor.js` (no CI; checagem de mutação com 7 quebras, todas pegas).
 - **🩺 "COM HIPERTENSÃO" E ® NO NOME COMERCIAL (2026-12-21, v650).** Professor, vendo a Questão do Dia de 21/12:
   *"Sempre trocar na plataforma hipertensa por portadora de hipertensão ou com hipertensão. [...] Entra na mesma linha
   de obeso. E a outra coisa, se tiver o nome da medicação, colocar [...] o símbolo de marca registrada."*
