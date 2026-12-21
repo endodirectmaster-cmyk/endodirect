@@ -75,6 +75,8 @@ do host com `update_environment` (`doi.org` e `etj.bioscientifica.com` entraram 
    lá serve às duas conversas. Procure pelo DOI, pelo PMID e por palavras do título; leia o PDF com
    `download_file_content` ou `read_file_content`.
 4. As outras pastas do Drive (diretrizes antigas e `livros/`).
+Baixou o PDF por 1, 2 ou 4? **Suba à pasta comum** (skill `artigos-do-drive`, "Os dois sentidos"), com o nome
+   no padrão de lá (professor, 21/12/2026: *"quando baixar um artigo novo, inserir também no drive"*).
 5. Sem texto completo: **não escreve**. Registra "à espera do PDF" e pede no relato — dizendo o DOI, para ele
    deixar o arquivo na pasta comum.
 

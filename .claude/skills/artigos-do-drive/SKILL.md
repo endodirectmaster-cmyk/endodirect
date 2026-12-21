@@ -96,7 +96,9 @@ Poucas linhas, em português, tratando-o por "o senhor":
 ## Os dois sentidos: o que chega aqui também sobe para a pasta
 
 **Artigo que o professor manda NESTA conversa vai para a pasta do Drive**, para a conversa do Claude Chat ter
-acesso sem ele subir duas vezes. Faça na hora, sem perguntar:
+acesso sem ele subir duas vezes. **E também todo artigo novo que EU baixo** (PDF de diretriz, consenso ou artigo
+para atualizar a plataforma; professor, 21/12/2026: *"quando baixar um artigo novo, inserir também no drive"*):
+antes de subir, procure pelo identificador (DOI ou código) para não duplicar. Faça na hora, sem perguntar:
 
 `create_file` com `parentId` = o id da pasta, `contentMimeType` = `application/pdf`,
 `disableConversionToGoogleType` = true e `base64Content` = a referência do arquivo
