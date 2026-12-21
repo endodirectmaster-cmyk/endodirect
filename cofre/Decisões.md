@@ -19,9 +19,14 @@ Log de decisões de produto e técnicas (mais recentes no topo).
   hipertensiva, anti-hipertensivo, normotenso, tabela reproduzida do artigo em inglês, URL, título literal de artigo
   citado. "Pré-hipertenso" virou "com pré-hipertensão". **Código:** regras 6 e 11 do `CLINICAL_AUTHORING` (todos os
   geradores, inclusive a Questão do Dia), SISTEMA e `temVetada` do Mural, prompt do radar, skills e `pente-ia.js`
-  (lista `MARCAS_REGISTRADAS`). Teste `scripts/test-hipertensao-marca.js`. O núcleo `CLINICAL_GUIDELINES` (2 ocorrências)
-  e a base de referência da IA `lib/clinical-deep-data.js` (7) ficaram como estavam, à espera do "pode" (em 28/11 a
-  base de referência só mudou com o "pode" dele). Ver [[Convenções de Trabalho]].
+  (lista `MARCAS_REGISTRADAS`). Teste `scripts/test-hipertensao-marca.js`. **v651, mesmo dia:** com o OK do professor (*"Mude só as
+  ocorrências, as 9 ocorrências de hipertensos. A do DDAVP pode deixar"*), trocadas as 9 do texto de referência da IA:
+  1 no núcleo `CLINICAL_GUIDELINES`, 7 em `lib/clinical-deep-data.js` e 1 num comentário do `index.html`; o teste
+  passou a conferir também o núcleo e a base. A base vem dos extratos: a troca foi feita no extrato
+  `13LROrA3…` e `monta-base-profunda.js --conferir` confirmou que a base montada é a commitada. Mudar o núcleo
+  envelheceu o selo de 26 fatos que o restituem (vitamina D, paratireoide, tireoide, DM1, mitotano); relidos, nenhum
+  trata do rastreio de hiperaldosteronismo (a única frase mudada), e foram selados de novo. **DDAVP fica sem ®** (decisão dele: funciona como nome do teste da
+  desmopressina). Ver [[Convenções de Trabalho]].
 - **🔠 TAMANHO DO TEXTO NO PERFIL (2026-12-19, v649; publicado em 21/12 com o OK do professor: *"Dou OK"*).** Um aluno escreveu ao
   suporte em 18/12: no celular, lendo questões, artigos e resumos, falta a opção de aumentar a letra (ele revisa deitado,
   antes de dormir). O card "🎨 Tema" do Perfil (aluno e professor) passou a se chamar "🎨 Aparência", com dois grupos:
