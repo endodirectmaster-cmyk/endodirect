@@ -2787,6 +2787,16 @@ try {
   const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
   fail('regressão da barra de baixo do celular (index.html) falhou:\n' + out);
 }
+// BARRA DE BAIXO NO PAINEL DO PROFESSOR (21/12/2026). Professor, no iPhone: "deixar aqueles botões suspensos [...] que
+// existe no painel do aluno [...] O de videoaulas, o painel analítico ou de estudantes [...] E algo que você sugira também".
+// Painel, Estudantes, Videoaulas, Questão do Dia e Mais (menu do professor); a barra do aluno segue desligada ali.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-tabbar-professor.js')], { stdio: 'pipe' });
+  ok('Barra de baixo do professor no celular: Painel, Estudantes, Videoaulas, Questão do Dia e Mais (abre o menu), só no modo professor');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão da barra de baixo do painel do professor (index.html) falhou:\n' + out);
+}
 // MENU LATERAL NOVO (29/11/2026). Professor, entre duas prévias (escura e clara): "a clara". Ícones de traço, grupos que
 // recolhem, um só item aceso, busca no topo (Ctrl K), faixa só de ícones, Chat IA em destaque e rodapé com Perfil/Suporte/Feedback.
 try {
