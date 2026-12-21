@@ -6,11 +6,11 @@
   "tipo": "revisao",
   "ano": 2023,
   "tema": "diabetes tipo 1 — revisao geral: epidemiologia, diagnostico, genetica e imunologia, estadiamento (estagios 1, 2 e 3), insulinoterapia e tecnologia (bomba/CGM), metas glicemicas, dieta, obesidade e adjuvantes, hipoglicemia, glucagon de resgate, cetoacidose, tabela de rastreio de comorbidades em crianca e adolescente, rastreio de autoanticorpos, terapias modificadoras (teplizumabe, golimumabe), remissao parcial e reposicao de celulas beta",
-  "conflito": "DUAS DIVERGENCIAS REAIS com o NUCLEO, ambas de numero/limiar, e o nucleo (ADA 2026 / NEJM 2023-24) e MAIS NOVO que este Seminar de abril de 2023 — onde discordarem, prevalece o nucleo. (1) TEPLIZUMABE, tamanho do atraso: este artigo diz \"delayed progression from stage 2 to stage 3 diabetes by a median of 3 years\"; o nucleo registra atraso mediano de ~2 anos. Ao ensinar, dizer \"cerca de 2 a 3 anos, conforme o seguimento\" e nunca um numero unico — os dois vem do mesmo ensaio TN-10 com tempos de seguimento diferentes. O restante bate: anti-CD3, estagio 2 -> estagio 3, aprovacao FDA de 2022 e idade minima de 8 anos aparecem identicos nas duas fontes. (2) UM UNICO AUTOANTICORPO: este artigo (2023) afirma que \"Individuals with a single islet autoantibody are at low risk of type 1 diabetes\" e so valoriza a conversao para multiplos autoanticorpos; o nucleo traz a atualizacao de 2026 de que um unico anti-IA-2 confirmado ja justifica monitorizacao semelhante a do estagio 2. NAO ensinar \"um autoanticorpo isolado e de baixo risco\" sem essa ressalva — o corte de 2026 e mais novo e mais seguro. O estadiamento em si e CONCORDANTE nas duas fontes (estagio 1 autoimunidade/normoglicemia, estagio 2 disglicemia pre-sintomatica, estagio 3 clinico), assim como a meta de A1C <7%, o tempo no alvo >70% e a classificacao de hipoglicemia em niveis 1, 2 e 3. LACUNA (conteudo que o nucleo nao tem e este artigo preenche): insulite e orgaos linfoides terciarios, endotipos por idade ao diagnostico, peptideos hibridos de insulina, IPEX e PERK como extremos monogenicos, TrialNet e rastreio populacional por autoanticorpos com seus rendimentos numericos, periodo de remissao parcial (lua de mel), abatacepte/rituximabe/globulina antitimocito, golimumabe, pramlintida como unico adjuvante aprovado no DM1, glucagon nasal e dasiglucagon, insulina inalada, densidade mineral ossea no DM1 e a tabela de rastreio de comorbidades pediatricas.",
+  "conflito": "DUAS DIVERGENCIAS REAIS com o NUCLEO, ambas de numero/limiar, e o nucleo (ADA 2027 / NEJM 2023-24) e MAIS NOVO que este Seminar de abril de 2023 — onde discordarem, prevalece o nucleo. (1) TEPLIZUMABE, tamanho do atraso: este artigo diz \"delayed progression from stage 2 to stage 3 diabetes by a median of 3 years\"; o nucleo registra atraso mediano de ~2 anos. Ao ensinar, dizer \"cerca de 2 a 3 anos, conforme o seguimento\" e nunca um numero unico — os dois vem do mesmo ensaio TN-10 com tempos de seguimento diferentes. O restante bate: anti-CD3, estagio 2 -> estagio 3 e aprovacao FDA de 2022 a partir de 8 anos aparecem nas duas fontes; o nucleo acrescenta o que veio depois deste artigo (idade minima no FDA reduzida para 1 ano e, desde jun/2026, aprovacao acelerada no estagio 3 recem-diagnosticado, de 8 a 17 anos). (2) UM UNICO AUTOANTICORPO: este artigo (2023) afirma que \"Individuals with a single islet autoantibody are at low risk of type 1 diabetes\" e so valoriza a conversao para multiplos autoanticorpos; o nucleo traz a regra da ADA (rec. 2.9, mantida em 2027) de que um unico anti-IA-2 confirmado deve ser acompanhado como quem tem multiplos autoanticorpos. NAO ensinar \"um autoanticorpo isolado e de baixo risco\" sem essa ressalva — a regra da ADA e mais nova e mais segura. O estadiamento em si e CONCORDANTE nas duas fontes (estagio 1 autoimunidade/normoglicemia, estagio 2 disglicemia pre-sintomatica, estagio 3 clinico), assim como a meta de A1C <7%, o tempo no alvo >70% e a classificacao de hipoglicemia em niveis 1, 2 e 3. LACUNA (conteudo que o nucleo nao tem e este artigo preenche): insulite e orgaos linfoides terciarios, endotipos por idade ao diagnostico, peptideos hibridos de insulina, IPEX e PERK como extremos monogenicos, TrialNet e rastreio populacional por autoanticorpos com seus rendimentos numericos, periodo de remissao parcial (lua de mel), abatacepte/rituximabe/globulina antitimocito, golimumabe, pramlintida como unico adjuvante aprovado no DM1, glucagon nasal e dasiglucagon, insulina inalada, densidade mineral ossea no DM1 e a tabela de rastreio de comorbidades pediatricas.",
   "conflito_direcao": "misto",
   "nucleo_citado": [
-    "para o estágio 3 clínico (atraso mediano ~2 anos), em ≥8 anos",
-    "NOVIDADE 2026: um único anti-IA-2 confirmado já justifica monitorização semelhante à do estágio 2",
+    "aprovado (FDA 2022, de início a partir de 8 anos; hoje a partir de 1 ano)",
+    "Um único anti-IA-2 confirmado deve ser acompanhado como quem tem múltiplos autoanticorpos (rec. 2.9)",
     "estágio 1 (≥2 autoanticorpos, normoglicemia, pré-sintomático), estágio 2 (autoanticorpos + disglicemia, pré-sintomático), estágio 3 (clínico/sintomático)"
   ],
   "nucleo_ausente": [
@@ -574,7 +574,7 @@
       "cit_sha": "52d3b0aab2a66096"
     },
     {
-      "afirmacao": "No diabetes tipo 1, quem tem UM ÚNICO autoanticorpo de ilhota está sob BAIXO risco; é a conversão para positividade de MÚLTIPLOS autoanticorpos de ilhota que marca claramente aumento do risco de progressão ao estágio 3 (diabetes clínico). ⚠️ Posição deste Seminar de 2023 — o ADA de 2026 (núcleo) já considera que um único anti-IA-2 confirmado justifica monitorização semelhante à do estágio 2; não ensinar \"autoanticorpo isolado é sempre de baixo risco\" sem essa ressalva.",
+      "afirmacao": "No diabetes tipo 1, quem tem UM ÚNICO autoanticorpo de ilhota está sob BAIXO risco; é a conversão para positividade de MÚLTIPLOS autoanticorpos de ilhota que marca claramente aumento do risco de progressão ao estágio 3 (diabetes clínico). ⚠️ Posição deste Seminar de 2023 — o ADA (núcleo, regra mantida em 2027) manda acompanhar um único anti-IA-2 confirmado como quem tem múltiplos autoanticorpos; não ensinar \"autoanticorpo isolado é sempre de baixo risco\" sem essa ressalva.",
       "secao": "Imunologia — estadiamento",
       "cit": [
         [
@@ -599,7 +599,7 @@
         ]
       ],
       "cit_sha": "33cb68442c160fa7",
-      "nucleo_sha": "40cab01fc511"
+      "nucleo_sha": "36b207ffa33c"
     },
     {
       "afirmacao": "Em modelos murinos, tanto os linfócitos T CD4+ quanto os CD8+ são necessários para o desenvolvimento do diabetes.",
@@ -2931,7 +2931,7 @@
         ]
       ],
       "cit_sha": "6b7358aabde94c40",
-      "nucleo_sha": "40cab01fc511"
+      "nucleo_sha": "36b207ffa33c"
     },
     {
       "afirmacao": "O tratamento com teplizumabe no diabetes tipo 1 EXIGE 14 dias de infusão intravenosa.",
