@@ -8,6 +8,24 @@ atualizado: 2026-12-21
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🧩 10 QUESTÕES DO ADA 2027 NA FILA DA QUESTÃO DO DIA + CORREÇÕES DE CONTEÚDO DA FILA (2026-12-21).** Professor:
+  *"fazer algumas questões [do ADA 2027] para colocar como a questão do dia [...] E aí vai intercalando com as questões
+  que já existem"*; diante da prévia e da lista da conferência: *"Pode aplicar tudo"*.
+  - **10 questões** (redator + revisor independente às cegas, mesmas letras; 6 com redação corrigida para ficar fiel ao
+    texto): escolha no DM2 (metformina em geral 3ª linha, SBD ao lado), CGM desde o diagnóstico, AID no DM1, Tabela 9.3
+    com tirzepatida, dois anti-hipertensivos a partir de 140/90, "tipo 5", insulinas semanais, LDL pelo PREVENT,
+    teplizumabe no estágio 3, retina a cada 2 anos. Gabaritos B D A C B A D C A B. Ids `ig-17979000000NN-0NN`.
+    Intercaladas uma depois de cada três da fila, deslocadas ±1 para não encostar em outra de Diabetes: saem em 26/12,
+    31/12, 03/01, 07/01, 10/01, 14/01, 18/01, 22/01, 26/01 e 30/01. Entram sem `storyArte`: o painel gera a arte quando
+    o professor abre Questão do Dia.
+  - **Conteúdo da fila:** Delphi (26 das 31 declarações); comentário completado em 3 questões de imagem (alternativas
+    erradas sem explicação); "cortrosina" → "cosintropina" (enunciado, alternativa B e comentário; a arte é refeita
+    pelo hash); "desprescrição" → "suspensão"/"suspensão supervisionada"; "O contexto paranaense pesa:" cortado; a
+    questão de Diabetes sobre as novidades de 2026 ganhou o fecho de 2027 (8.29 revista, 7.8a → 7.9, 10.32 → 10.31).
+  - **Ordem:** a 88ª (proteína e treino resistido com incretina, gabarito B) trocou de lugar com a questão de adrenal da
+    107ª, para não repetir a mensagem da 82ª seis dias depois e quebrar a sequência de B em março.
+  - Backup `main-antes-fila-qotd-conteudo-ada2027-20261221`. Conferência: as 10 novas nas posições previstas, a ordem
+    das antigas igual à do backup (com a troca), só os 8 itens corrigidos diferentes e o resto do payload com md5 igual.
 - **✍️ REGRAS DE ESCRITA EM 8 COMENTÁRIOS DA FILA DA QUESTÃO DO DIA (2026-12-21).** Na conferência da fila (81 questões
   fora de Diabetes, pedida pelo professor para aproveitar a cota de fim de ano: *"Começar pelas 3"*), nenhum gabarito
   errado; 8 comentários tinham termo vetado e foram corrigidos (só `explanation`; a arte do story, que mostra enunciado

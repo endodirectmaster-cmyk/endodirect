@@ -5,6 +5,13 @@ atualizado: 2026-12-21
 
 # Instagram Stories — "Questão do Dia"
 
+## 🩺 LOTE DO ADA 2027 E CONFERÊNCIA DA FILA (21/12/2026)
+
+10 questões do ADA Standards of Care 2027 intercaladas (26/12 a 30/01), uma depois de cada três, sem encostar em outra
+de Diabetes. A fila inteira (111) foi conferida: nenhum gabarito errado; 16 comentários com termo vetado corrigidos e 8
+correções de conteúdo aprovadas. Regra que ficou: antes de intercalar, ver os vizinhos (sub e letra) e os temas já na
+fila (teplizumabe, CGM, AID e insulina semanal já tinham questão). Detalhes em [[Decisões]] (2026-12-21).
+
 ## 📝 NO PAINEL, A PRÓXIMA DA FILA POR INTEIRO (21/12/2026, v655)
 
 Pedido do professor, no iPhone: os três botões ("Como o aluno vê", "Nova questão", "Pedir lote") lado a lado e, no
