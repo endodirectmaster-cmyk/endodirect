@@ -1,6 +1,6 @@
 ---
 tags: [cofre, decisoes]
-atualizado: 2026-12-19
+atualizado: 2026-12-21
 ---
 
 # Decisões
@@ -8,7 +8,7 @@ atualizado: 2026-12-19
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
-- **🔠 TAMANHO DO TEXTO NO PERFIL (2026-12-19, v649; prévia aguardando o OK do professor).** Um aluno escreveu ao
+- **🔠 TAMANHO DO TEXTO NO PERFIL (2026-12-19, v649; publicado em 21/12 com o OK do professor: *"Dou OK"*).** Um aluno escreveu ao
   suporte em 18/12: no celular, lendo questões, artigos e resumos, falta a opção de aumentar a letra (ele revisa deitado,
   antes de dormir). O card "🎨 Tema" do Perfil (aluno e professor) passou a se chamar "🎨 Aparência", com dois grupos:
   Tema (Claro e Escuro, como antes) e Tamanho do texto, com Normal (100%), Grande (112,5%) e Maior (125%). A escolha fica
