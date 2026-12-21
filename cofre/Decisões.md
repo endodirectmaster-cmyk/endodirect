@@ -14,7 +14,7 @@ Log de decisões de produto e técnicas (mais recentes no topo).
   propósito a SBD, a SBD fica e a regra do ADA entra ao lado.
   - **Núcleo da IA** (`CLINICAL_GUIDELINES`, 18 tópicos, rótulos "ADA Standards of Care 2027"): metformina passa a ser
     em geral de 3ª linha no ADA (iSGLT2 e terapia baseada em AR GLP-1 primeiro), com a Diretriz SBD 2026 (R5, I-A:
-    metformina desde o 1º dia) ao lado; AID preferido no DM1; tabela 9.3 de redução da insulina ao associar AR GLP-1;
+    metformina desde o 1º dia) ao lado (frase além da lista aprovada; o professor confirmou: *"Mantenha"*); AID preferido no DM1; tabela 9.3 de redução da insulina ao associar AR GLP-1;
     hospital com meta de 100–180 mg/dL fora da UTI (140–180 na UTI); hiperglicemia por antineoplásico pela classe
     (metformina 1ª linha só com inibidor de mTOR ou de PI3Kα; anti-PD-1/PD-L1 → avaliar insulina imediata; corticoide →
     em geral insulina); efsitora alfa aprovada pela FDA para DM2; orforgliprona **não** passou a ser recomendação para DM2.
