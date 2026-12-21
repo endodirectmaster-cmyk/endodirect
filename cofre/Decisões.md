@@ -8,6 +8,44 @@ atualizado: 2026-12-21
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🩺 VARREDURA DO ADA 2027 APLICADA NO RESTO DA PLATAFORMA (2026-12-21, v656).** Professor, diante da lista da
+  varredura (o que ainda citava o ADA 2026 ou contradizia o 2027 fora do que já tinha sido trocado no dia): *"Pode
+  aplicar as duas"*. Cada troca foi relida no texto do ADA 2027 antes de gravar; os itens "a conferir" da lista ficaram
+  como estavam, mesmo dentro de um campo trocado (a metformina como "base" no capítulo do glicocorticoide segue igual).
+  - **Banco (74 campos em 72 questões):** ENDODIRECT-1124 (alternativa D passa a falar da UTI; gabarito C mantido; o
+    comentário traz UTI 140–180 e fora dela 100–180, rec. 16.5a/b), TEEM2019-045 (comentário) e ENDODIRECT-2221
+    (enunciado com meta de 100–180 na enfermaria; retina a cada 2 anos, rec. 12.5b). Nas 69 que citavam o ADA 2026 como
+    referência atual, o ano passou a 2027 e a paginação da seção também (Diabetes Care 2027;50[Suppl 1], ex.: seção 16
+    S383–S399), com a afirmação conferida no texto de 2027. Na ENDODIRECT-3112, "pede decisão" passou a "recomenda decisão".
+    🧨 **ENDODIRECT-3149 não tem `id`:** a chave de mescla dela é `stem|answer|inst`, então o enunciado ("metas da ADA
+    2026") ficou; o comentário registra que as metas foram mantidas na ADA 2027 (13.7b, Tabela 13.2).
+  - **Capítulos (15 campos):** `diretrizes[49]` com a meta hospitalar nos 4 campos (resumo, pts[6], fluxograma, mapa);
+    `[48]` com o AID como método preferido (resumo, pts[5], flashcard 4) e o teplizumabe no estágio 3 recém-diagnosticado
+    (resumo, pts[7]); `[28]` com a retina a cada 2 anos (5 lugares) e a rec. 12.10 no pts[7]; a fonte do fluxograma de
+    `[134]` e `[135]` passou a 2027. `fonte`/`tema` do topo não mudaram (chave `fonte|tema|sub`); a fonte do fluxograma
+    de `[48]` e `[28]` ("ADA/ISPAD 2024", "ADA/AAO 2024–2025") também ficou, porque o fluxograma não foi refeito.
+  - **Flashcards (14 versos) e mapas (25 campos + 1 folha):** 🧨 **a frente do `fc_shared` é chave no baralho do aluno**
+    (`seedFlashcards` e `sharedMeta` casam pela frente em minúsculas): trocar a frente semearia um card novo e deixaria o
+    antigo. Por isso só o verso mudou, e os cards cuja frente diz "(ADA 2026)" ganharam "Na ADA 2027, …" no verso; as
+    frentes ficaram (92, 93, 97, 98, 100, 102, 110, 112, 116, 121, 136, 146). ⚠️ O verso do `fc_shared` não chega a quem
+    já tem o card: não há `reconcile()` para os publicados, só para `FC_SEED`/`FC_MEMBER`. Nos mapas `mm-dia-*-ada2026`
+    (`id`, `topic` e `sub` intactos), o título passou a "(ADA 2027)" nos 11, com as folhas de CGM/AID, metformina,
+    prevenção, PA/estatina pelo PREVENT (sem a meta de ≥ 50%), retina e meta hospitalar, e a folha nova do diabetes
+    relacionado à desnutrição ("tipo 5", rec. 2.26) no mapa de diagnóstico.
+  - **Código:** os dois cards de `FC_MEMBER` (internado não crítico; quando iniciar insulina no DM2) com o mesmo texto
+    do `fc_shared[224]` e `[229]`, porque o `reconcile()` reaplica o verso do código a cada carga. Fora do
+    `CLINICAL_GUIDELINES`. `sw.js` em `endodirect-v656`.
+  - **Cursos (6 campos):** comentário da `aulaQ[1]` de "Hiperglicemia na Internação"; nota sobre o AID na `aulaQ[4]` de
+    "Insulinoterapia no DM2 e DM1"; na aula da EMC "Análogo do GLP-1 no Diabetes tipo 1", um bloco "ATUALIZAÇÃO ADA 2027"
+    no fim do resumo (o resto segue os slides) e a questão 7 com a 8.29 revista (IMC ≥ 30, grau B; 27–30, grau C), letra
+    D mantida. `src` e `title` (chave) intactos.
+  - **Mural (3 discussões):** efsitora depois aprovada pela FDA no DM2 (pubmed:42825923) e o ano dos Standards em
+    pubmed:42977539 e pubmed:42666156. Backup de cada linha em `endodirect_tarefa_cc_bkp` (etapa `discussao`).
+  - **Ficou de fora:** os itens "a conferir"; o rótulo "ADA 2025" das aulas (item 5.4 da lista) e os rótulos do código
+    (calculadora de risco CV e exemplo "ADA 2026" das regras de autoria), que não entraram no pedido.
+  - Backup `main-antes-ada2027-varredura-20261221`. Conferência: os 135 campos iguais ao replace do backup; com eles
+    devolvidos, provas (sem as 29 da FUVEST 2023), diretrizes, fc_shared, mm_shared e adm_cursos têm md5 igual ao do
+    backup, e o resto do payload também; as 3 discussões conferem com o backup + troca.
 - **🧩 10 QUESTÕES DO ADA 2027 NA FILA DA QUESTÃO DO DIA + CORREÇÕES DE CONTEÚDO DA FILA (2026-12-21).** Professor:
   *"fazer algumas questões [do ADA 2027] para colocar como a questão do dia [...] E aí vai intercalando com as questões
   que já existem"*; diante da prévia e da lista da conferência: *"Pode aplicar tudo"*.
