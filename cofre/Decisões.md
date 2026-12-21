@@ -8,13 +8,41 @@ atualizado: 2026-12-21
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **📝 QUESTÃO DO DIA DO PAINEL DO PROFESSOR: BOTÕES NUMA LINHA E A PRÓXIMA DA FILA POR INTEIRO (2026-12-21, v655;
+  publicado com o OK do professor sobre a prévia justificada: *"Pode publicar"*).** Professor, olhando a tela no iPhone: *"Vamos fazer algumas mudanças aqui.
+  Primeiro, deixar os botões de como o aluno vê, nova questão e pedir lote de questões um do lado do outro. Segundo, no
+  painel do professor não precisa aparecer de cara a visualização da questão do dia como o aluno vê. Apenas a questão
+  descrita por inteiro, porque atualmente só aparece uma parte da questão do dia. Então deixa ela por inteiro. E aí, se
+  for preciso editar, clica no botão editar. Me manda uma prévia de como ficaria antes de a gente publicar."*
+  Na primeira prévia: *"Boa, lembrando de colocar todo o texto em modo justificado. Me manda prévia."* Enunciado,
+  pergunta, alternativas e comentário ficaram com `text-align:justify;text-align-last:left` (o padrão da plataforma,
+  igual ao cartão do aluno); o teste confere as quatro classes.
+  **Botões:** no celular (até 760 px) os três ficam numa grade de três colunas iguais (`.adm-ph-acts.adm-st-acoes`),
+  com o mesmo estilo; o rótulo quebra em duas linhas dentro do botão e o terceiro diz só **"Pedir lote"** (o resto do
+  nome num `<span class="adm-st-resto">` que some ali; o `aria-label` e o computador seguem com "Pedir lote de
+  questões"). 🧨 A regra precisa de três classes: `.adm-ph-acts .btn{white-space:nowrap}` vem depois na folha e, na
+  primeira prévia, venceu e fez "Como o aluno vê" vazar do botão a 320 px. **Destaque:** saiu a arte do story (e o
+  desenho de reserva "arte ainda não gerada"), com o CSS dela (`.ig-hero-prev/-arte/-story`, `.ig-hs-*`); no lugar,
+  `igProxQuestaoHTML`: enunciado inteiro (na ordem do cartão do aluno: caso, figura, pergunta; com a atribuição do
+  TEEM), as alternativas A–D inteiras com a correta marcada em verde e "✓ Gabarito" (só o professor vê esta tela) e o
+  comentário inteiro com a figura. Antes o destaque cortava o enunciado em 320 caracteres e o desenho, em 170 e 70.
+  **Editar** no canto do cartão, à vista sem rolar a questão: é o mesmo `data-ig-load` do ícone da fila e abre o
+  formulário de sempre (`#ig-form-card` em modo de edição, com "Salvar alterações"); nenhum editor novo. "Baixar
+  imagem" (a arte do story) e "Marcar como postada" ficam no fim do cartão; "arte pronta" entrou na linha da posição
+  na fila. "Como o aluno vê" abre a mesma aba de antes (o arquivo do aluno, não a arte do story); como a questão
+  inteira fica entre o botão e a aba, o toque nos três botões do topo agora rola até o que abriu (as abas Fila e
+  Postadas não rolam). As figuras do destaque ampliam ao toque (`ensureLightbox`). Fila, Postadas, pedidos de lote e o
+  aluno: nada mudou. Conferido no Chromium a 390×844 e 320 px, claro e escuro: três botões na mesma linha, questão
+  inteira, Editar abrindo o formulário certo, "Como o aluno vê" abrindo a aba do aluno, nada atrás da barra de baixo do
+  professor e sem rolagem lateral. Teste `scripts/test-qotd-painel-texto.js` (no CI; checagem de mutação com 29
+  quebras, todas pegas); `test-painel-telas-novas.js` acompanha o 5º argumento de `acao` e o destaque sem a arte.
 - **📘 ADA 2027 NA PLATAFORMA (2026-12-21, v654).** Professor: *"o ADA 2027 foi atualizado. Você consegue baixar o
   arquivo e atualizar a plataforma baseado nele?"*; diante do relatório de divergências (seções 1 a 17, conferido no PDF
   completo que ele mandou): *"Aplicar tudo"*, inclusive o núcleo da IA. Regra mantida: onde a plataforma segue de
   propósito a SBD, a SBD fica e a regra do ADA entra ao lado.
   - **Núcleo da IA** (`CLINICAL_GUIDELINES`, 18 tópicos, rótulos "ADA Standards of Care 2027"): metformina passa a ser
     em geral de 3ª linha no ADA (iSGLT2 e terapia baseada em AR GLP-1 primeiro), com a Diretriz SBD 2026 (R5, I-A:
-    metformina desde o 1º dia) ao lado; AID preferido no DM1; tabela 9.3 de redução da insulina ao associar AR GLP-1;
+    metformina desde o 1º dia) ao lado (frase além da lista aprovada; o professor confirmou: *"Mantenha"*); AID preferido no DM1; tabela 9.3 de redução da insulina ao associar AR GLP-1;
     hospital com meta de 100–180 mg/dL fora da UTI (140–180 na UTI); hiperglicemia por antineoplásico pela classe
     (metformina 1ª linha só com inibidor de mTOR ou de PI3Kα; anti-PD-1/PD-L1 → avaliar insulina imediata; corticoide →
     em geral insulina); efsitora alfa aprovada pela FDA para DM2; orforgliprona **não** passou a ser recomendação para DM2.

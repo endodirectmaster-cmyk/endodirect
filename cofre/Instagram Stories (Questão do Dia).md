@@ -1,9 +1,18 @@
 ---
 tags: [cofre, integracoes, marketing]
-atualizado: 2026-12-03
+atualizado: 2026-12-21
 ---
 
 # Instagram Stories — "Questão do Dia"
+
+## 📝 NO PAINEL, A PRÓXIMA DA FILA POR INTEIRO (21/12/2026, v655)
+
+Pedido do professor, no iPhone: os três botões ("Como o aluno vê", "Nova questão", "Pedir lote") lado a lado e, no
+destaque, a questão inteira em vez da arte do story. O cartão "Próxima publicação" mostra o enunciado, as
+alternativas com a correta em verde e o comentário, tudo sem corte e com o texto justificado ("lembrando de colocar
+todo o texto em modo justificado"). "Editar" fica no canto do cartão e abre o formulário de sempre. A arte do story
+sai só pelo "Baixar imagem". Código: `igProxQuestaoHTML`; teste: `scripts/test-qotd-painel-texto.js`. Detalhes em
+[[Decisões]] (2026-12-21).
 
 ## 🖼️ UMA QUESTÃO COM IMAGEM A CADA TRÊS DE TEXTO (03/12/2026)
 
