@@ -2759,6 +2759,16 @@ try {
   fail('regressão da linguagem centrada na pessoa (index.html) falhou:\n' + out);
 }
 
+// "COM HIPERTENSÃO" E ® NO NOME COMERCIAL (21/12/2026). Professor: "Sempre trocar na plataforma hipertensa por
+// portadora de hipertensão ou com hipertensão [...] se tiver o nome da medicação, colocar [...] o símbolo de marca registrada."
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-hipertensao-marca.js')], { stdio: 'pipe' });
+  ok('Linguagem: "com hipertensão" em vez de "hipertenso(a)" e ® no nome comercial (IA, Mural, radar, skills, pente-ia)');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão de "hipertenso(a)" / marca registrada falhou:\n' + out);
+}
+
 // OSCE EM MÚLTIPLA ESCOLHA (29/11/2026). Professor: "não tem sentido esse pontos a melhorar, tendo em vista que foi formato
 // de múltipla escolha" e, sobre "Faltou explicitar…" na Conduta, "o aluno não teve a opção de escrever e detalhar".
 try {

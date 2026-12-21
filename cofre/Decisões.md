@@ -8,6 +8,20 @@ atualizado: 2026-12-21
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🩺 "COM HIPERTENSÃO" E ® NO NOME COMERCIAL (2026-12-21, v650).** Professor, vendo a Questão do Dia de 21/12:
+  *"Sempre trocar na plataforma hipertensa por portadora de hipertensão ou com hipertensão. [...] Entra na mesma linha
+  de obeso. E a outra coisa, se tiver o nome da medicação, colocar [...] o símbolo de marca registrada."*
+  **Banco (três subagentes, cada um com backup, guarda por campo e md5):** questões 73 "hipertenso(a)" e 42 ® em 85
+  questões (inclusive provas oficiais copiadas, como em 28/11); resumos, cursos, Questão do Dia, radar, avisos,
+  flashcards e mapas 55 "hipertenso(a)" e 83 ®; Mural 28 + 4 em 8 artigos e discussões 17 + 11 em 14. Backups
+  `main-antes-hipertensao-marca-provas-20261221`, `main-antes-hipertensao-marca-payload-20261221`,
+  `main-antes-synacthen-provas-20261221` e `endodirect_tarefa_cc_bkp` etapa `hipertensao_marca`. Ficaram: crise
+  hipertensiva, anti-hipertensivo, normotenso, tabela reproduzida do artigo em inglês, URL, título literal de artigo
+  citado. "Pré-hipertenso" virou "com pré-hipertensão". **Código:** regras 6 e 11 do `CLINICAL_AUTHORING` (todos os
+  geradores, inclusive a Questão do Dia), SISTEMA e `temVetada` do Mural, prompt do radar, skills e `pente-ia.js`
+  (lista `MARCAS_REGISTRADAS`). Teste `scripts/test-hipertensao-marca.js`. O núcleo `CLINICAL_GUIDELINES` (2 ocorrências)
+  e a base de referência da IA `lib/clinical-deep-data.js` (7) ficaram como estavam, à espera do "pode" (em 28/11 a
+  base de referência só mudou com o "pode" dele). Ver [[Convenções de Trabalho]].
 - **🔠 TAMANHO DO TEXTO NO PERFIL (2026-12-19, v649; publicado em 21/12 com o OK do professor: *"Dou OK"*).** Um aluno escreveu ao
   suporte em 18/12: no celular, lendo questões, artigos e resumos, falta a opção de aumentar a letra (ele revisa deitado,
   antes de dormir). O card "🎨 Tema" do Perfil (aluno e professor) passou a se chamar "🎨 Aparência", com dois grupos:

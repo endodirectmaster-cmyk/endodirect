@@ -1,9 +1,28 @@
 ---
 tags: [cofre, processo]
-atualizado: 2026-12-14
+atualizado: 2026-12-21
 ---
 
 # Convenções de Trabalho
+
+## 🩺 "COM HIPERTENSÃO", NUNCA "HIPERTENSO(A)"; NOME COMERCIAL COM ® (21/12/2026)
+
+Professor, vendo a Questão do Dia de 21/12 ("hipertensa controlada com losartana", "orforglipron (Foundayo)"):
+*"Sempre trocar na plataforma hipertensa por portadora de hipertensão ou com hipertensão. Esse termo hipertensa é um
+termo vago também, que hoje em dia não se usa mais. Entra na mesma linha de obeso. E a outra coisa, se tiver o nome da
+medicação, colocar [...] o símbolo de marca registrada."*
+
+- **Hipertenso(a):** vale para todo texto que o aluno lê, como "diabético" e "obeso" (28/11/2026). Escreva "com
+  hipertensão" ("mulher de 29 anos, com hipertensão controlada por losartana", "em pessoas com hipertensão", "sem
+  hipertensão"). Ficam: crise hipertensiva, anti-hipertensivo, modelo animal (ratos espontaneamente hipertensos, SHR).
+  "Normotenso" não entrou no pedido.
+- **Marca registrada:** o nome comercial de medicamento, quando citado, leva ® logo depois do nome, sem espaço
+  ("orforglipron (Foundayo®)", "Puran T4®"). A DCB vem antes e não leva símbolo; nome de estudo, de empresa e de
+  dispositivo também não. Marca que já tem ™ fica com ™.
+- **Onde a regra mora:** regra 6 e regra 11 do `CLINICAL_AUTHORING` (todos os geradores de IA, inclusive a Questão do
+  Dia), o SISTEMA do Mural e o `temVetada` em `lib/mural-artigo.js`, o prompt do radar (`radar.js`), as skills
+  (mural-claude-code, diretriz-nova-pubmed, trilha-aula-emc) e o `scripts/pente-ia.js`, que acusa os dois (lista
+  `MARCAS_REGISTRADAS`: marca nova entra nela). Teste: `scripts/test-hipertensao-marca.js`.
 
 ## 🧹 PENTE FINO DE JARGÃO: VARREDURA SEMANAL, NÃO FERRAMENTA NO PAINEL (09/12/2026)
 

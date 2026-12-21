@@ -133,7 +133,8 @@ Portanto, no passo 5:
 - `fluxogramas`: só dos algoritmos que existem no documento, `[{nos:[{tipo:"inicio"|"acao"|"decisao"|"fim",
   texto, ramos:[{tipo, texto, rotulo}]}]}]`. O redator vê a figura em imagem (`pdftoppm` da página), porque o
   texto extraído perde as setas.
-- Linguagem: português do Brasil; fármacos pela DCB; nunca "diabético(a)" ou "obeso(a)" para a pessoa; evitar
+- Linguagem: português do Brasil; fármacos pela DCB (nome comercial, se citado, com ® logo depois: "Foundayo®");
+  nunca "diabético(a)", "obeso(a)" ou "hipertenso(a)" para a pessoa; evitar
   "freio", "desmame/desmamar" e "justamente".
 
 **Revisor** (outro subagente, sem ver o raciocínio do redator): confere cada recomendação e cada número
