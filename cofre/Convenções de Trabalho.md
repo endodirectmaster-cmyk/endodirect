@@ -5,6 +5,14 @@ atualizado: 2026-12-21
 
 # Convenções de Trabalho
 
+## 📥 ARTIGO QUE EU BAIXO TAMBÉM VAI PARA A PASTA DO DRIVE (21/12/2026)
+
+Professor, sobre o ADA 2027: *"você é quem faz isso, lembra? Olhe na sua skill"* e *"quando baixar um artigo novo,
+inserir também no drive"*. Eu mesmo busco o texto completo (PMC, página aberta da editora, pasta comum), sem pedir o
+PDF a ele; e todo PDF novo que eu baixo sobe para a pasta comum "Endodirect – Artigos para a IA", com o nome no padrão
+da skill `artigos-do-drive` e conferindo antes se já não está lá. Os textos que o Mural lê do PMC todo dia não são
+"baixar artigo" neste sentido (não há PDF).
+
 ## 🩺 "COM HIPERTENSÃO", NUNCA "HIPERTENSO(A)"; NOME COMERCIAL COM ® (21/12/2026)
 
 Professor, vendo a Questão do Dia de 21/12 ("hipertensa controlada com losartana", "orforglipron (Foundayo)"):
