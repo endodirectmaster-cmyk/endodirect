@@ -17,7 +17,7 @@ Log de decisões de produto e técnicas (mais recentes no topo).
     metformina desde o 1º dia) ao lado; AID preferido no DM1; tabela 9.3 de redução da insulina ao associar AR GLP-1;
     hospital com meta de 100–180 mg/dL fora da UTI (140–180 na UTI); hiperglicemia por antineoplásico pela classe
     (metformina 1ª linha só com inibidor de mTOR ou de PI3Kα; anti-PD-1/PD-L1 → avaliar insulina imediata; corticoide →
-    em geral insulina); efsitora alfa aprovada pela FDA para DM2; orforgliprona **não** virou recomendação para DM2.
+    em geral insulina); efsitora alfa aprovada pela FDA para DM2; orforgliprona **não** passou a ser recomendação para DM2.
     Também: CGM em qualquer tratamento, cetonas e DRC/diálise; GMI, frutosamina e albumina glicada; glucagon; MRDM
     ("tipo 5"); anti-IA-2 como múltiplos autoanticorpos; pré-diabetes de maior risco; PA ≥140/90 → dois fármacos;
     estatina pelo PREVENT com metas de LDL, não HDL e apoB; Lp(a), CAC e rastreio de IC; iSGLT2 na prevenção da DRC;
@@ -29,7 +29,18 @@ Log de decisões de produto e técnicas (mais recentes no topo).
     bariátrica, pré-diabetes, obesidade e risco CV, corticoide) e o fato do anti-IA-2 corrigido no extrato e em
     `lib/clinical-deep-data.js` (`monta-base-profunda.js --conferir` verde); os 26 fatos que restituem o núcleo foram
     relidos e selados de novo.
-  - **Aba Diretrizes, capítulos (Resumos) e questões:** atualizados no banco por outros dois subagentes.
+  - **Aba Diretrizes** (itens 5 e 6: ano, fonte, "Novidades ADA 2027", pontos-chave, flashcards, mapa e
+    fluxogramas) e **13 comentários de questões** do Banco, sem troca de gabarito (backup
+    `main-antes-ada2027-diretrizes-questoes-20261221`). Na 3132, o corte do BNP passou a 35 pg/mL. A
+    USPFMUSPFUVEST-2023-9 manteve a B e tem o campo `revisar_gabarito`.
+  - **16 capítulos de Diabetes dos Resumos** (128, 129, 130, 131, 132, 133, 136, 137, 138, 139, 220, 221, 222, 223,
+    226, 229): 61 campos em 23 gravações, md5 conferido campo a campo (backup `main-antes-ada2027-capitulos-20261221`).
+    Correção da meta hospitalar no 139 (UTI 140–180; fora da UTI 100–180) em resumo, pontos, flashcard, mapa e
+    fluxograma; quadro da Tabela 9.3 no 130 e no 131; hierarquia da MASH no 226 (a atribuição "ADA e SBD 2024"
+    estava errada). O AAS do 136 vem das Diretrizes Brasileiras (EndoTEEM 2026, 12–28 semanas) e ficou atribuído,
+    com a regra do ADA ao lado (100–150 mg/dia, início entre 12 e 16 semanas). Os campos `fonte` e `tema` do topo
+    ficaram como estavam ("ADA 2026" em 129–132, 137, 138), porque formam a chave de mescla `fonte|tema|sub` e a
+    troca com o painel aberto duplicaria o capítulo; só mudar com F5 antes.
 - **✨ ANIMAÇÃO NA TROCA ENTRE OS BOTÕES DAS BARRAS DE BAIXO (2026-12-21, v653; publicado com o OK do professor
   sobre o vídeo de prévia: *"Pode publicar"*).** Professor, depois da barra de baixo do painel dele: *"As trocas entre os botões dá para fazer em formato
   de animação?"*; sobre a proposta (destaque que desliza, ícone que cresce e volta, tela que entra esmaecendo): *"essa
