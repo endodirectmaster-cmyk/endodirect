@@ -2325,19 +2325,32 @@ html[data-theme="light"] .adm-seg{background:#e7ebf3;border-color:transparent}
 .adm-seg.seg-anim .adm-seg-it.on{background:none;box-shadow:none}
 .seg-ind{position:absolute;left:0;top:0;z-index:0;pointer-events:none;transition:transform .32s cubic-bezier(.4,0,.2,1),width .32s cubic-bezier(.4,0,.2,1),height .32s cubic-bezier(.4,0,.2,1)}
 .adm-st-acao[aria-pressed="true"]{box-shadow:0 0 0 2px rgba(85,133,232,.35)}
-.ig-hero{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:1.4rem;margin-bottom:1rem;padding:1.1rem 1.2rem}
+/* A PRÓXIMA DA FILA POR INTEIRO (21/12/2026; professor, no iPhone: "não precisa aparecer de cara a visualização da
+   questão do dia como o aluno vê. Apenas a questão descrita por inteiro [...] se for preciso editar, clica no botão
+   editar"). A arte do story saiu do destaque (continua no "Baixar imagem"); no lugar, enunciado, figura, alternativas
+   com o gabarito marcado (só o professor vê esta tela) e o comentário, sem corte. */
+.ig-hero{margin-bottom:1rem;padding:1.1rem 1.2rem}
+.ig-prox-cab{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem}
+.ig-prox-cab .btn{flex:none}
 .ig-hero-tit{font-size:1rem;font-weight:700;color:var(--tx);margin-top:.25rem}
 .ig-hero-meta{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-top:.5rem}
-.ig-hero-stem{margin-top:.7rem;font-size:.86rem;line-height:1.55;color:var(--tx);max-width:68ch}
-.ig-hero-prev{display:flex;justify-content:center;align-items:flex-start}
-.ig-hero-arte{width:100%;max-width:230px;border-radius:14px;border:1px solid var(--bd);display:block}
-.ig-hero-story{width:100%;background:linear-gradient(170deg,#1a2744 0%,#22345c 100%);border-radius:14px;padding:.85rem .8rem;color:#fff;display:flex;flex-direction:column;gap:.4rem;font-size:.66rem}
-.ig-hs-top{display:flex;justify-content:space-between;gap:.4rem;font-size:.56rem;letter-spacing:.08em}
-.ig-hs-top b{color:#f5c542}.ig-hs-top span{opacity:.7;letter-spacing:0;text-align:right}
-.ig-hs-q{font-size:.72rem;font-weight:600;line-height:1.45;margin:.2rem 0}
-.ig-hs-o{display:flex;gap:.45rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:7px;padding:.3rem .45rem;line-height:1.35}
-.ig-hs-o b{color:#f5c542}
-.ig-hs-f{text-align:center;opacity:.55;font-size:.58rem;margin-top:.2rem}
+.ig-prox-q{margin-top:.9rem;max-width:76ch}
+.ig-prox-caso{font-size:.88rem;line-height:1.6;color:var(--tx);overflow-wrap:break-word}
+.ig-prox-perg{font-size:.9rem;line-height:1.55;font-weight:700;color:var(--tx);margin-top:.55rem;overflow-wrap:break-word}
+.ig-prox-q .qp-fig{margin:.7rem 0 .2rem}
+.ig-prox-ops{display:grid;gap:.4rem;margin-top:.85rem}
+.ig-prox-op{display:flex;gap:.6rem;align-items:flex-start;padding:.55rem .7rem;border-radius:10px;border:1px solid var(--bd);background:var(--s2);font-size:.85rem;line-height:1.45;color:var(--tx)}
+.ig-prox-l{flex:none;width:1.5rem;height:1.5rem;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:.74rem;background:rgba(85,133,232,.16);color:var(--blue2)}
+.ig-prox-ot{flex:1;min-width:0;overflow-wrap:break-word}
+.ig-prox-op.certa{border-color:rgba(34,197,94,.55);background:rgba(34,197,94,.1)}
+.ig-prox-op.certa .ig-prox-l{background:#16a34a;color:#fff}
+.ig-prox-gab{display:block;margin-top:.2rem;font-size:.68rem;font-weight:700;color:#4ade80}
+html[data-theme="light"] .ig-prox-l{color:#2f5fc4}
+html[data-theme="light"] .ig-prox-gab{color:#15803d}
+.ig-prox-com{margin-top:.9rem;padding:.75rem .85rem;border-radius:10px;background:var(--s2);border:1px solid var(--bd)}
+.ig-prox-com .adm-sect{margin:0 0 .35rem}
+.ig-prox-com-tx{font-size:.84rem;line-height:1.6;color:var(--t2);overflow-wrap:break-word}
+.ig-prox-acts{margin-top:.9rem}
 .ig-abas{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin-bottom:.7rem}
 .ig-abas .adm-mini .adm-ic{width:12px;height:12px;vertical-align:-2px}
 .ig-fila-card-lista{padding:.3rem .6rem}
@@ -2357,7 +2370,13 @@ html[data-theme="light"] .ig-pos-1{color:#2f5fc4}
 .ig-ic-btn.ig-ic-del:hover{color:var(--red);border-color:var(--red)}
 .ig-ic-btn .adm-ic{width:15px;height:15px}
 @media(max-width:760px){
-  .ig-hero{grid-template-columns:1fr}.ig-hero-prev{order:-1}.ig-hero-arte,.ig-hero-story{max-width:220px}
+  /* Os três botões do topo numa linha só (21/12/2026; professor: "deixar os botões de como o aluno vê, nova questão e
+     pedir lote de questões um do lado do outro"). Três colunas iguais; o rótulo quebra em duas linhas dentro do botão,
+     e o terceiro fica "Pedir lote" (o nome inteiro segue no aria-label e no título do cartão). */
+  .adm-ph-acts.adm-st-acoes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;width:100%}
+  .adm-ph-acts.adm-st-acoes .adm-st-acao{justify-content:center;text-align:center;white-space:normal;text-wrap:balance;line-height:1.25;min-height:2.5rem;padding:.35rem .4rem;gap:.3rem;min-width:0}
+  .adm-st-acoes .adm-st-resto{display:none}
+  .ig-hero{padding:1rem}
   .ig-fila-linha{flex-wrap:wrap;row-gap:.4rem}.ig-pos{width:auto}.ig-fila-tx{flex-basis:calc(100% - 60px)}.ig-fila-stem{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
   .ig-fila-ic{width:100%;justify-content:flex-end}
 }
@@ -29831,6 +29850,23 @@ function admPostadosHTML(){
     +'<div style="font-size:.74rem;color:var(--t2);margin-top:.35rem;line-height:1.55">Distribuição por <b>subespecialidade</b> e <b>tema</b> — use para equilibrar o que está sub-representado.</div></div>'
     +cards+gapsHTML;
 }
+// A próxima da fila escrita por inteiro, no destaque da Questão do Dia do painel do professor (21/12/2026). Na
+// ordem do cartão do aluno (qotdCardHTML: caso, figura, pergunta), mas sem corte nenhum e com o que o aluno só vê
+// depois de responder: a alternativa correta marcada e o comentário com a figura. É leitura; editar é no "Editar"
+// do cartão, que abre o formulário de sempre (data-ig-load).
+function igProxQuestaoHTML(it){
+  var p=qotdPartes(it.stem),ops=it.options||{};
+  return '<div class="ig-prox-q">'
+    +'<div class="ig-prox-caso">'+esc((it.teem?String(it.teem).trim()+' ':'')+p.caso)+'</div>'
+    +qFigHTML(it)
+    +(p.perg?'<div class="ig-prox-perg">'+esc(p.perg)+'</div>':'')
+    +'<div class="ig-prox-ops">'+['A','B','C','D'].filter(function(L){return String(ops[L]||'').trim();}).map(function(L){
+      var ok=(L===it.answer);
+      return '<div class="ig-prox-op'+(ok?' certa':'')+'" data-letra="'+L+'"><span class="ig-prox-l">'+L+'</span><span class="ig-prox-ot">'+esc(ops[L])+(ok?'<span class="ig-prox-gab">✓ Gabarito</span>':'')+'</span></div>';
+    }).join('')+'</div>'
+    +((it.explanation||qExpFigHTML(it))?'<div class="ig-prox-com"><div class="adm-sect">Comentário</div>'+(it.explanation?'<div class="ig-prox-com-tx">'+esc(it.explanation)+'</div>':'')+qExpFigHTML(it)+'</div>':'')
+    +'</div>';
+}
 function admStoriesHTML(){
   var subs=DIR_SUBS.map(function(s){return '<option>'+esc(s)+'</option>';}).join('');
   var ansOpts=['A','B','C','D'].map(function(L){return '<option value="'+L+'">'+L+'</option>';}).join('');
@@ -29869,26 +29905,25 @@ function admStoriesHTML(){
   function vs(id){return (view===id)?'':'display:none';}
   // LAYOUT NOVO (29/11/2026, prévia aprovada): "Pedir lote de questões" (era "Gerar lote com IA" até
   // 04/12/2026, quando a geração saiu da API), "Nova questão" e "Como o aluno vê" no topo;
-  // em destaque, a próxima da fila com a arte do story (ou um desenho da questão, se a arte ainda não saiu);
-  // abaixo, as abas Fila e Postadas.
-  function acao(id,ico,label,pri){return '<button type="button" class="btn btn-sm adm-btn-ic adm-st-acao '+(pri?'btn-primary':'btn-outline')+'" data-stview="'+id+'" aria-pressed="'+(view===id?'true':'false')+'">'+admIco(ico)+label+'</button>';}
+  // em destaque, a próxima da fila; abaixo, as abas Fila e Postadas.
+  // 21/12/2026 (professor, no iPhone): os três botões numa linha só também no celular (.adm-st-acoes) e, no destaque,
+  // a próxima da fila POR INTEIRO (igProxQuestaoHTML) no lugar da arte do story, com "Editar" no canto do cartão.
+  // `curto`: o rótulo no celular; o resto do nome fica num <span> que some ali, e o aria-label guarda o nome inteiro.
+  function acao(id,ico,label,pri,curto){var rot=(curto&&label.indexOf(curto)===0)?curto+'<span class="adm-st-resto">'+label.slice(curto.length)+'</span>':label;return '<button type="button" class="btn btn-sm adm-btn-ic adm-st-acao '+(pri?'btn-primary':'btn-outline')+'" data-stview="'+id+'" aria-pressed="'+(view===id?'true':'false')+'"'+(rot!==label?' aria-label="'+esc(label)+'"':'')+'>'+admIco(ico)+'<span>'+rot+'</span></button>';}
   function aba(id,label,n){return '<button type="button" class="adm-seg-it'+(view===id?' on':'')+'" data-stview="'+id+'">'+label+(n!=null?' <i>'+n+'</i>':'')+'</button>';}
   var prox=q[0],destaque='';
   if(prox){
-    var pi=igStories.indexOf(prox),ops=prox.options||{};
-    var arte=igArteOk(prox)?'<img class="ig-hero-arte" src="'+esc(prox.storyArte.url)+'" alt="Arte do story">'
-      :'<div class="ig-hero-story"><div class="ig-hs-top"><b>QUESTÃO DO DIA</b><span>'+esc(prox.sub||'')+'</span></div><div class="ig-hs-q">'+esc(String(prox.stem||'').replace(/\s+/g,' ').slice(0,170))+(String(prox.stem||'').length>170?'…':'')+'</div>'
-        +['A','B','C','D'].filter(function(L){return ops[L];}).map(function(L){return '<div class="ig-hs-o"><b>'+L+'</b>'+esc(String(ops[L]).slice(0,70))+'</div>';}).join('')+'<div class="ig-hs-f">arte ainda não gerada</div></div>';
-    destaque='<div class="card ig-hero"><div class="ig-hero-tx"><div class="adm-sect" style="margin:0">Próxima publicação</div>'
-      +'<div class="ig-hero-tit">Story das 18h e Questão do Dia do app</div>'
-      +'<div class="ig-hero-meta"><span class="adm-chip">'+esc(prox.sub||'')+'</span><span class="adm-mini">1ª da fila · '+q.length+' na fila</span></div>'
-      +'<div class="ig-hero-stem">'+esc(String(prox.stem||'').replace(/\s+/g,' ').slice(0,320))+(String(prox.stem||'').length>320?'…':'')+'</div>'
-      +'<div class="adm-ph-acts" style="margin-top:.9rem"><button class="btn btn-outline btn-sm adm-btn-ic" data-ig-dlq="'+pi+'">'+admIco('down')+'Baixar imagem</button><button class="btn btn-outline btn-sm adm-btn-ic" data-ig-load="'+pi+'">'+admIco('edit')+'Editar</button><button class="btn btn-outline btn-sm adm-btn-ic" data-ig-toggle="'+pi+'">'+admIco('check')+'Marcar como postada</button></div>'
-      +'<div class="adm-mini" style="margin-top:.8rem" id="ig-auto-status">'+igAutoStatusHTML()+'</div></div>'
-      +'<div class="ig-hero-prev">'+arte+'</div></div>';
+    var pi=igStories.indexOf(prox);
+    destaque='<div class="card ig-hero" id="ig-prox"><div class="ig-prox-cab"><div><div class="adm-sect" style="margin:0">Próxima publicação</div>'
+      +'<div class="ig-hero-tit">Story das 18h e Questão do Dia do app</div></div>'
+      +'<button type="button" class="btn btn-outline btn-sm adm-btn-ic" data-ig-load="'+pi+'">'+admIco('edit')+'Editar</button></div>'
+      +'<div class="ig-hero-meta"><span class="adm-chip">'+esc(prox.sub||'')+'</span><span class="adm-mini">1ª da fila · '+q.length+' na fila'+(igArteOk(prox)?' · arte pronta':'')+'</span></div>'
+      +igProxQuestaoHTML(prox)
+      +'<div class="adm-ph-acts ig-prox-acts"><button type="button" class="btn btn-outline btn-sm adm-btn-ic" data-ig-dlq="'+pi+'">'+admIco('down')+'Baixar imagem</button><button type="button" class="btn btn-outline btn-sm adm-btn-ic" data-ig-toggle="'+pi+'">'+admIco('check')+'Marcar como postada</button></div>'
+      +'<div class="adm-mini" style="margin-top:.8rem" id="ig-auto-status">'+igAutoStatusHTML()+'</div></div>';
   }
-  return '<div class="adm-ph adm-ph2"><div><div class="adm-crumb">Comunicação</div><h1>Questão do Dia</h1></div><div class="adm-ph-acts">'
-     +acao('aluno','eye','Como o aluno vê')+acao('manual','edit','Nova questão')+acao('lote','spark','Pedir lote de questões',true)+'</div></div><div class="adm-pc">'
+  return '<div class="adm-ph adm-ph2"><div><div class="adm-crumb">Comunicação</div><h1>Questão do Dia</h1></div><div class="adm-ph-acts adm-st-acoes">'
+     +acao('aluno','eye','Como o aluno vê')+acao('manual','edit','Nova questão')+acao('lote','spark','Pedir lote de questões',true,'Pedir lote')+'</div></div><div class="adm-pc">'
    +destaque
    +'<div class="ig-abas"><div class="adm-seg" role="tablist">'+aba('fila','Fila',q.length)+aba('postados','Postadas',nPosted)+'</div>'
    +'<span class="adm-mini">A ordem é a de publicação: uma por dia, às 18h. Segure a alça ⠿ e arraste para mudar a ordem.</span></div>'
@@ -30558,8 +30593,14 @@ function bindAdmStories(){
     }).catch(function(e){notify((e&&e.message)||'Falha ao enviar a notificação.','err');}).then(function(){qp.disabled=false;});
   });
   // Navegação por abas (Gerar lote / Manual / Fila / Postados / Como o aluno vê / Divulgação).
-  document.querySelectorAll('[data-stview]').forEach(function(b){b.addEventListener('click',function(){stShowView(b.dataset.stview);});});
+  document.querySelectorAll('[data-stview]').forEach(function(b){b.addEventListener('click',function(){
+    stShowView(b.dataset.stview);
+    // Os três botões do topo levam até o que abriram: com a próxima da fila por inteiro no meio (21/12/2026), a tela
+    // aberta ficava fora da vista no celular e o toque parecia não fazer nada.
+    if(b.classList.contains('adm-st-acao')&&document.getElementById('ig-prox')){var alvo=document.getElementById('stview-'+b.dataset.stview);if(alvo)try{alvo.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}}
+  });});
   if(admStoriesView==='aluno')renderAdmQotdAluno();
+  try{ensureLightbox();}catch(e){} // as figuras da próxima da fila (enunciado e comentário) ampliam ao toque
   var qalLimpar=document.getElementById('adm-qal-limpar');
   if(qalLimpar)qalLimpar.addEventListener('click',function(){admQotdAlunoAns={};renderAdmQotdAluno();});
   // Tema do lote: popula conforme a subespecialidade (FC_SUBTOPICS).

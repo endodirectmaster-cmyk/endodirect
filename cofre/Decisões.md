@@ -8,6 +8,31 @@ atualizado: 2026-12-21
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **📝 QUESTÃO DO DIA DO PAINEL DO PROFESSOR: BOTÕES NUMA LINHA E A PRÓXIMA DA FILA POR INTEIRO (2026-12-21, v655;
+  prévia aguardando o OK do professor).** Professor, olhando a tela no iPhone: *"Vamos fazer algumas mudanças aqui.
+  Primeiro, deixar os botões de como o aluno vê, nova questão e pedir lote de questões um do lado do outro. Segundo, no
+  painel do professor não precisa aparecer de cara a visualização da questão do dia como o aluno vê. Apenas a questão
+  descrita por inteiro, porque atualmente só aparece uma parte da questão do dia. Então deixa ela por inteiro. E aí, se
+  for preciso editar, clica no botão editar. Me manda uma prévia de como ficaria antes de a gente publicar."*
+  **Botões:** no celular (até 760 px) os três ficam numa grade de três colunas iguais (`.adm-ph-acts.adm-st-acoes`),
+  com o mesmo estilo; o rótulo quebra em duas linhas dentro do botão e o terceiro diz só **"Pedir lote"** (o resto do
+  nome num `<span class="adm-st-resto">` que some ali; o `aria-label` e o computador seguem com "Pedir lote de
+  questões"). 🧨 A regra precisa de três classes: `.adm-ph-acts .btn{white-space:nowrap}` vem depois na folha e, na
+  primeira prévia, venceu e fez "Como o aluno vê" vazar do botão a 320 px. **Destaque:** saiu a arte do story (e o
+  desenho de reserva "arte ainda não gerada"), com o CSS dela (`.ig-hero-prev/-arte/-story`, `.ig-hs-*`); no lugar,
+  `igProxQuestaoHTML`: enunciado inteiro (na ordem do cartão do aluno: caso, figura, pergunta; com a atribuição do
+  TEEM), as alternativas A–D inteiras com a correta marcada em verde e "✓ Gabarito" (só o professor vê esta tela) e o
+  comentário inteiro com a figura. Antes o destaque cortava o enunciado em 320 caracteres e o desenho, em 170 e 70.
+  **Editar** no canto do cartão, à vista sem rolar a questão: é o mesmo `data-ig-load` do ícone da fila e abre o
+  formulário de sempre (`#ig-form-card` em modo de edição, com "Salvar alterações"); nenhum editor novo. "Baixar
+  imagem" (a arte do story) e "Marcar como postada" ficam no fim do cartão; "arte pronta" entrou na linha da posição
+  na fila. "Como o aluno vê" abre a mesma aba de antes (o arquivo do aluno, não a arte do story); como a questão
+  inteira fica entre o botão e a aba, o toque nos três botões do topo agora rola até o que abriu (as abas Fila e
+  Postadas não rolam). As figuras do destaque ampliam ao toque (`ensureLightbox`). Fila, Postadas, pedidos de lote e o
+  aluno: nada mudou. Conferido no Chromium a 390×844 e 320 px, claro e escuro: três botões na mesma linha, questão
+  inteira, Editar abrindo o formulário certo, "Como o aluno vê" abrindo a aba do aluno, nada atrás da barra de baixo do
+  professor e sem rolagem lateral. Teste `scripts/test-qotd-painel-texto.js` (no CI; checagem de mutação com 29
+  quebras, todas pegas); `test-painel-telas-novas.js` acompanha o 5º argumento de `acao` e o destaque sem a arte.
 - **✨ ANIMAÇÃO NA TROCA ENTRE OS BOTÕES DAS BARRAS DE BAIXO (2026-12-21, v653; publicado com o OK do professor
   sobre o vídeo de prévia: *"Pode publicar"*).** Professor, depois da barra de baixo do painel dele: *"As trocas entre os botões dá para fazer em formato
   de animação?"*; sobre a proposta (destaque que desliza, ícone que cresce e volta, tela que entra esmaecendo): *"essa

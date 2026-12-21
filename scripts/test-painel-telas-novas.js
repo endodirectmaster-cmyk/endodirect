@@ -106,11 +106,14 @@ ok(/var admStoriesView='fila';/.test(html), '🧨 a Questão do Dia abre na Fila
 // 04/12/2026: a aba virou "Pedir lote de questões" quando a geração saiu da API cobrada
 // à parte e passou a ser um pedido ao Claude Code. O que o teste protege é o trio de botões
 // no topo, na ordem; o nome do terceiro acompanha o que ele faz.
-ok(/acao\('aluno','eye','Como o aluno vê'\)\+acao\('manual','edit','Nova questão'\)\+acao\('lote','spark','Pedir lote de questões',true\)/.test(st), 'Como o aluno vê, Nova questão e Pedir lote de questões no topo');
+// 21/12/2026: no celular o terceiro diz só "Pedir lote" (5º argumento), com o nome inteiro no aria-label.
+ok(/acao\('aluno','eye','Como o aluno vê'\)\+acao\('manual','edit','Nova questão'\)\+acao\('lote','spark','Pedir lote de questões',true,'Pedir lote'\)/.test(st), 'Como o aluno vê, Nova questão e Pedir lote de questões no topo');
 ok(/aba\('fila','Fila',q\.length\)\+aba\('postados','Postadas',nPosted\)/.test(st), 'abas Fila e Postadas, com as contagens');
 ok(/<div class="ig-fila-card ig-fila-linha" data-ig-idx="'\+idx\+'">/.test(st) && /<span class="ig-drag" data-ig-drag="'\+idx\+'"/.test(st), '🧨 a linha da fila mantém o que o arrastar usa (.ig-fila-card, data-ig-idx, .ig-drag)');
 ['data-ig-load', 'data-ig-dlq', 'data-ig-toggle', 'data-ig-del'].forEach((k) => ok(new RegExp('class="ig-ic-btn[^"]*" ' + k + '="\'\\+idx\\+\'" title="[^"]+" aria-label="[^"]+"').test(st), 'botão de ícone com nome acessível: ' + k));
-ok(/igArteOk\(prox\)\?'<img class="ig-hero-arte" src="'\+esc\(prox\.storyArte\.url\)/.test(st), 'o destaque mostra a arte real do story quando ela já foi gerada');
+// 21/12/2026 (professor: "não precisa aparecer de cara a visualização da questão do dia como o aluno vê"): o destaque
+// deixou de mostrar a arte do story e passou a mostrar a próxima da fila por inteiro (scripts/test-qotd-painel-texto.js).
+ok(/\+igProxQuestaoHTML\(prox\)/.test(st) && !/storyArte\.url/.test(st), 'o destaque mostra a próxima da fila por inteiro, sem a arte do story');
 const d3 = new JSDOM('<!doctype html><body><button class="adm-seg-it on" data-stview="fila"></button><button class="adm-seg-it" data-stview="postados"></button><button class="btn btn-primary adm-st-acao" data-stview="lote" aria-pressed="false"></button>'
   + ['lote', 'manual', 'fila', 'postados', 'aluno', 'promo'].map((v) => '<div id="stview-' + v + '"></div>').join('') + '</body>', { runScripts: 'outside-only', virtualConsole: vc });
 d3.window.eval('var admStoriesView="fila";function renderAdmQotdAluno(){}');
