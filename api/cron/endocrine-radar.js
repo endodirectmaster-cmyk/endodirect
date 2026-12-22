@@ -3,7 +3,6 @@
 // Auth: a Vercel envia Authorization: Bearer $CRON_SECRET (defina essa env).
 const { runRadar } = require('../../lib/radar');
 const { sendDailyNewsletter } = require('../../lib/newsletter');
-const { refreshPodcastsFromFeed } = require('../../lib/podcasts');
 const { sendTrialEmails, sendWinbackNovidades, sendReengajamento, sendRenovacao, REENG_CEDO_DIAS, REENG_CEDO_COOLDOWN, REENG_CEDO_CHAVE } = require('../../lib/trial-emails');
 const { sendIgDailyNotice, autoPostDailyQotd } = require('../../lib/instagram');
 const { sendAvisoAoVivo } = require('../../lib/aovivo');
@@ -82,9 +81,11 @@ module.exports = async function handler(req, res) {
     // ao cron do radar (em vez de um cron próprio) porque o plano limita o
     // número de cron jobs; roda diariamente e só grava episódios novos (dedup).
     // Fail-safe: nunca derruba o cron do radar se a importação falhar.
-    let podcasts = { added: 0, reason: 'skipped' };
-    try { podcasts = await refreshPodcastsFromFeed(); }
-    catch (e) { console.error('[cron-radar] podcasts erro:', (e && e.stack) || e); podcasts = { added: 0, reason: 'error' }; }
+    // ⛔ DESLIGADA EM 21/12/2026 (professor: "no Spotify vai uma versão incompleta do episódio, a versão completa vai
+    // ficar só na nossa plataforma [...] não vai dar mais certo a gente importar o episódio do podcast do Spotify").
+    // O episódio novo entra pelo botão "Adicionar podcast" do painel, com o arquivo de áudio completo; importar o
+    // feed traria a versão incompleta para a lista. refreshPodcastsFromFeed segue em lib/podcasts.js, sem chamada.
+    const podcasts = { added: 0, reason: 'desligado' };
     // E-mails do ciclo de degustação: aviso ~48h antes do fim + win-back para quem
     // já terminou. Acoplado ao cron do radar (plano limita o nº de crons).
     // Fail-safe: nunca derruba o cron se o envio falhar.

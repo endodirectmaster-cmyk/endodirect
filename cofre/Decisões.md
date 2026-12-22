@@ -8,6 +8,21 @@ atualizado: 2026-12-21
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🎧 PODCAST PELO ARQUIVO DE ÁUDIO; IMPORTAÇÃO DO SPOTIFY DESLIGADA (2026-12-22, v659).** Professor: *"no Spotify vai
+  uma versão incompleta do episódio, a versão completa vai ficar só na nossa plataforma [...] não vai dar mais certo a gente
+  importar o episódio do podcast do Spotify [...] a gente vai ter que adicionar mesmo manualmente, através desse botão
+  [...] já mexe nesse botão que eu quero adicionar um podcast"*.
+  - **Botão "Adicionar podcast":** pede o arquivo de áudio (MP3/M4A; `podArquivoEhAudio` aceita tipo vazio pela
+    extensão), sobe por `uploadAdminAssetResumable` (TUS, blocos de 6 MB, retoma) para `endodirect-assets/podcasts/`
+    e grava `{title, area, desc, audio: URL pública, path, tipo:'arquivo', at}`; toca no player do site. O link do
+    Spotify, o card "Importar todos os episódios (RSS)" e o botão "Buscar episódios novos (RSS)" saíram.
+  - **Cron do radar:** não chama mais `refreshPodcastsFromFeed` (`podcasts.reason = 'desligado'`); a função segue em
+    `lib/podcasts.js`. Os episódios antigos do RSS continuam e tocam do anchor.fm.
+  - Testes: `scripts/test-podcast-arquivo.js` (novo, no ci-validate); `test-podcasts-descricao.js` passou a conferir
+    que o painel não importa mais o feed.
+  - **Automação semanal pedida** ("mandar para você e você importar"): ainda não feita. Subir áudio para o Storage
+    exige a sessão de admin no navegador; daqui não há como gravar arquivo no Storage sem chave. Opções levadas ao
+    professor.
 - **✍️ REGRAS DE ESCRITA NOS TEXTOS DA IA: VARREDURA (2026-12-22, v658).** Professor, na lista de fim de ano:
   *"Regras de escrita nos textos da IA [...] Acho que falta isso, confere?"*. Varridos o núcleo, o `CLINICAL_AUTHORING`,
   os prompts de `api/` e `lib/` e os 58 extratos que montam `lib/clinical-deep-data.js`, com `scripts/pente-ia.js` e

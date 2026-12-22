@@ -33619,6 +33619,8 @@ function bindAdmAvisosAlunos(){
     persistAvisosAlunos();notify('Aviso excluído.','ok');renderAdmSec('avisos');
   });});
 }
+// Áudio do episódio: pelo tipo que o navegador informa ou, se vier vazio (acontece no Windows com .m4a), pela extensão.
+function podArquivoEhAudio(f){return !!f&&(/^audio\//i.test(f.type||'')||/\.(mp3|m4a|aac|wav|ogg|oga|opus)$/i.test(f.name||''));}
 function admConteudoHTML(){
   var SUB=['Diabetes','Obesidade','Tireoide','Adrenal','Neuroendocrinologia','Osteometabolismo','Dislipidemia','Endocrinologia Pediátrica','Endocrinologia Esportiva','Endocrinologia Masculina','Endocrinologia Feminina','Transgeneridade'];
   var cont={};podcasts.forEach(function(p){if(p.area)cont[p.area]=(cont[p.area]||0)+1;});
@@ -33627,14 +33629,14 @@ function admConteudoHTML(){
   var formHTML='<div class="card" style="margin-bottom:1.1rem"><div style="font-size:1rem;font-weight:700;margin-bottom:.8rem">🎧 Adicionar podcast</div>'
     +'<div class="g2" style="margin-bottom:.7rem"><div class="fld2" style="margin:0"><label>Título</label><input type="text" id="adm-pod-title" placeholder="Ex: Atualização em DM2"></div><div class="fld2" style="margin:0"><label>Subespecialidade</label><select id="adm-pod-area">'+DEFAULT_SUBESP+'</select></div></div>'
     +'<div class="fld2"><label>Descrição</label><input type="text" id="adm-pod-desc" placeholder="Breve descrição"></div>'
-    +'<div class="fld2"><label>Link do Spotify (episódio ou show)</label><input type="text" id="adm-pod-link" placeholder="Ex: https://open.spotify.com/episode/..."><div style="font-size:.68rem;color:var(--t3);margin-top:.25rem">No Spotify, abra o episódio/show → botão <b>Compartilhar</b> → <b>Copiar link</b> e cole aqui. O player é incorporado direto do Spotify, sem ocupar armazenamento.</div></div>'
+    // EPISÓDIO PELO ARQUIVO DE ÁUDIO (21/12/2026; professor: "no Spotify vai uma versão incompleta do episódio, a versão
+    // completa vai ficar só na nossa plataforma [...] a gente vai ter que adicionar mesmo manualmente, através desse
+    // botão"). O arquivo sobe para o Storage (upload resumável, o mesmo das videoaulas) e o card toca no player do site.
+    // O link do Spotify e o card de importar pelo RSS saíram: o feed do Spotify traz a versão incompleta.
+    +'<div class="fld2"><label>Arquivo de áudio do episódio completo</label><input type="file" id="adm-pod-file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg">'
+    +'<div style="font-size:.68rem;color:var(--t3);margin-top:.25rem">MP3 ou M4A. O arquivo fica guardado na plataforma e toca no player do site; arquivos grandes sobem em partes e retomam se a internet cair.</div></div>'
     +'<div class="upload-status" id="adm-pod-upload-status"></div>'
-    +'<button class="btn btn-primary" id="btn-adm-addpod">+ Adicionar podcast</button></div>'
-    +'<div class="card"><div style="font-size:1rem;font-weight:700;margin-bottom:.5rem">📥 Importar todos os episódios (RSS)</div>'
-    +'<div style="font-size:.72rem;color:var(--t3);margin-bottom:.6rem">Cole o feed RSS do podcast (Spotify for Podcasters / Anchor têm um RSS público). Todos os episódios são importados de uma vez e tocam direto da fonte (sem ocupar armazenamento). A subespecialidade é detectada automaticamente pelo título; o padrão abaixo é usado quando não houver correspondência.</div>'
-    +'<div class="g2" style="margin-bottom:.6rem"><div class="fld2" style="margin:0"><label>Feed RSS</label><input type="text" id="adm-pod-rss" value="'+esc(lsGet('pod_rss_feed')||'https://anchor.fm/s/6e257fc4/podcast/rss')+'" placeholder="https://anchor.fm/s/.../podcast/rss"></div><div class="fld2" style="margin:0"><label>Subespecialidade (padrão)</label><select id="adm-pod-rss-area"><option value="">— sem categoria —</option>'+SUB.map(function(s){return '<option value="'+esc(s)+'">'+esc(s)+'</option>';}).join('')+'</select></div></div>'
-    +'<div class="upload-status" id="adm-pod-rss-status"></div>'
-    +'<button class="btn btn-primary" id="btn-adm-rss-import">🔄 Atualizar episódios (RSS)</button></div>';
+    +'<button class="btn btn-primary" id="btn-adm-addpod">+ Adicionar podcast</button></div>';
 
   // PODCASTS DO PROFESSOR NO LAYOUT DO ALUNO (30/11/2026; professor: "Deixe esse layout do podcast também igual no
   // painel do professor"). Os mesmos cards em grade, as mesmas caixas de filtro (com "Sem subespecialidade" na
@@ -33666,7 +33668,7 @@ function admConteudoHTML(){
   var nums='<p class="pod-sub-adm">'+podcasts.length+(podcasts.length===1?' episódio':' episódios')+(_du?' · o mais recente em '+esc(_du):'')+'</p>',barra=filtros;
   var noLista=admPodSubtab!=='adicionar';
   var cab=noLista
-    ?admCabHTML('Conteúdo','Podcasts','<button type="button" class="btn btn-outline btn-sm adm-btn-ic" data-podsub="adicionar">'+admIco('rss')+'Buscar episódios novos (RSS)</button><button type="button" class="btn btn-primary btn-sm adm-btn-ic" data-podsub="adicionar">'+admIco('plus')+'Adicionar podcast</button>')
+    ?admCabHTML('Conteúdo','Podcasts','<button type="button" class="btn btn-primary btn-sm adm-btn-ic" data-podsub="adicionar">'+admIco('plus')+'Adicionar podcast</button>')
     :admCabHTML('<button type="button" data-podsub="ouvir">Podcasts</button>'+admIco('chev')+'<b>Adicionar</b>','Adicionar podcast','<button type="button" class="btn btn-outline btn-sm adm-btn-ic" data-podsub="ouvir">'+admIco('chevl')+'Voltar à lista</button>');
   return cab+'<div class="adm-pc">'+(noLista?(nums+barra+tabela):formHTML)+'</div>';
 }
@@ -34904,54 +34906,21 @@ function bindAdmSec(sec){
       if(bp)bp.addEventListener('click',function(){
         var title=(document.getElementById('adm-pod-title').value||'').trim();
         if(!title){notify('Informe o título.','err');return;}
-        var link=(document.getElementById('adm-pod-link').value||'').trim();
-        if(!link){notify('Cole o link do Spotify.','err');return;}
-        if(!spotifyEmbedUrl(link)&&!/(?:open\.spotify\.com|spotify\.link)\//i.test(link)){notify('Link inválido. Use uma URL do Spotify (open.spotify.com) ou o atalho spotify.link.','err');return;}
-        podcasts.unshift({title:title,area:document.getElementById('adm-pod-area').value,desc:document.getElementById('adm-pod-desc').value,src:link,tipo:'spotify',at:Date.now()}); // novo no topo (lista é mais-novo-primeiro)
-        persistPodcasts();notify('Podcast adicionado!','ok');admPodSubtab='ouvir';renderAdmSec('conteudo');renderPodcasts();
-      });
-      var rssBtn=document.getElementById('btn-adm-rss-import');
-      if(rssBtn)rssBtn.addEventListener('click',function(){
-        var url=(document.getElementById('adm-pod-rss').value||'').trim();
-        if(!url){notify('Cole o feed RSS.','err');return;}
-        try{lsSet('pod_rss_feed',url);}catch(e){}
-        var area=document.getElementById('adm-pod-rss-area').value||'';
-        rssBtn.disabled=true;rssBtn.innerHTML=ldHTML('Importando...');
-        setUploadStatus('adm-pod-rss-status','Lendo o feed e importando episódios...','info');
-        fetch('/api/podcast-feed?url='+encodeURIComponent(url)).then(function(r){return r.json();}).then(function(d){
-          if(!d||!d.ok)throw new Error((d&&d.error)||'Falha ao ler o feed.');
-          var seen={};podcasts.forEach(function(p){seen[(p.audio||p.src||'').trim()]=1;seen[(p.title||'').trim().toLowerCase()]=1;});
-          var added=0;var novos=[];var atualizados=0;
-          // Descrição dos já importados ganha os parágrafos do feed, se for o mesmo texto só sem as
-          // quebras (ou cortado); descrição editada à mão não muda (a mesma regra de lib/podcasts.js).
-          var _semEsp=function(x){return String(x||'').replace(/&nbsp;/g,'').replace(/&amp;/g,'&').replace(/[\s•\u00a0]+/g,'').replace(/…$/,'');};
-          (d.episodes||[]).forEach(function(ep){
-            var nova=String(ep.desc||'');if(!nova)return;
-            podcasts.forEach(function(p){
-              if(p.tipo!=='rss'||(p.audio||'').trim()!==(ep.audio||'').trim())return;
-              var velha=String(p.desc||'');
-              if(nova===velha||(nova.indexOf('\n')<0&&nova.length<=velha.length))return;
-              if(_semEsp(nova).indexOf(_semEsp(velha))!==0)return;
-              p.desc=nova;atualizados++;
-            });
-          });
-          (d.episodes||[]).forEach(function(ep){
-            var key=(ep.audio||'').trim(),tk=(ep.title||'').trim().toLowerCase();
-            if(seen[key]||seen[tk])return;
-            var sub=inferPodcastSub((ep.title||'')+' '+(ep.desc||''))||area;
-            novos.push({title:ep.title,area:sub,desc:ep.desc||'',audio:ep.audio,tipo:'rss',at:ep.at||Date.now()});
-            seen[key]=1;seen[tk]=1;added++;
-          });
-          if(added)podcasts=novos.concat(podcasts); // novos episódios no topo
-          if(added||atualizados)persistPodcasts();
-          setUploadStatus('adm-pod-rss-status',added+' episódio(s) importado(s)'+(d.show?' de "'+d.show+'"':'')+'. '+Math.max(0,(d.count||0)-added)+' já existiam'+(atualizados?' ('+atualizados+' com a descrição refeita em parágrafos)':'')+'.','ok');
-          notify(added+' episódio(s) importado(s)!',added?'ok':'info');
-          if(added||atualizados){admPodSubtab='ouvir';renderAdmSec('conteudo');renderPodcasts();}
+        var fi=document.getElementById('adm-pod-file'),file=fi&&fi.files&&fi.files[0];
+        if(!file){notify('Escolha o arquivo de áudio do episódio.','err');return;}
+        if(!podArquivoEhAudio(file)){notify('O arquivo precisa ser de áudio (MP3 ou M4A).','err');return;}
+        var area=document.getElementById('adm-pod-area').value,desc=document.getElementById('adm-pod-desc').value;
+        bp.disabled=true;setUploadStatus('adm-pod-upload-status','Enviando o áudio… 0%','info');
+        uploadAdminAssetResumable(file,'podcasts',function(enviado,total){
+          var pct=total?Math.floor(enviado/total*100):0;setUploadStatus('adm-pod-upload-status','Enviando o áudio… '+pct+'%','info');
+        }).then(function(r){
+          podcasts.unshift({title:title,area:area,desc:desc,audio:r.url,path:r.path,tipo:'arquivo',at:Date.now()}); // novo no topo (lista é mais-novo-primeiro)
+          persistPodcasts();setUploadStatus('adm-pod-upload-status','Áudio enviado.','ok');notify('Podcast adicionado!','ok');admPodSubtab='ouvir';renderAdmSec('conteudo');renderPodcasts();
         }).catch(function(e){
-          setUploadStatus('adm-pod-rss-status',(e&&e.message)||'Erro ao importar.','err');
-          notify((e&&e.message)||'Erro ao importar.','err');
-        }).then(function(){rssBtn.disabled=false;rssBtn.innerHTML='📥 Importar episódios';});
+          bp.disabled=false;setUploadStatus('adm-pod-upload-status','Não consegui enviar o áudio: '+uploadErrorMessage(e),'err');
+        });
       });
+      // A importação pelo feed RSS do Spotify saiu em 21/12/2026 (versão incompleta do episódio): ver podArquivoEhAudio.
     }
     main.querySelectorAll('[data-adm-pod-cat]').forEach(function(sel){sel.addEventListener('change',function(){var idx=parseInt(sel.dataset.admPodCat);if(podcasts[idx]){podcasts[idx].area=sel.value;persistPodcasts();renderAdmSec('conteudo');renderPodcasts();}});});
     var recatBtn=document.getElementById('btn-adm-pod-recat');
