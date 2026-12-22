@@ -148,7 +148,7 @@
    "extracao": "Este fato existe para desarmar o defeito mais provável do artigo: ler \"DST tem 98.6% de sensibilidade\" como se fosse a sensibilidade de um corte definido. É a ressalva que acompanha todos os fatos de Tabela 1 e 2."
   },
   {
-   "afirmacao": "⚠️ SÍNDROME DE CUSHING — ONDE ESTÃO OS PONTOS DE CORTE DESTA METANÁLISE (JCEM 2020): na análise primária foram usados todos os dados disponíveis de cada estudo (juntando controles saudáveis, pseudo-Cushing e pacientes com features de Cushing) e VALORES DE CORTE TÃO PRÓXIMOS QUANTO POSSÍVEL DOS SUGERIDOS PELA DIRETRIZ, com os detalhes remetidos ao apêndice online. ⚠️ Ou seja: com uma única exceção (o corte do teste de 1 mg, adiante), os valores numéricos de corte de cada teste NÃO estão no corpo do artigo — estão no apêndice. Não invente o corte de UFC, salivar ou sérico a partir desta fonte.",
+   "afirmacao": "⚠️ SÍNDROME DE CUSHING — ONDE ESTÃO OS PONTOS DE CORTE DESTA METANÁLISE (JCEM 2020): na análise primária foram usados todos os dados disponíveis de cada estudo (juntando controles saudáveis, pseudo-Cushing e pacientes com features de Cushing) e VALORES DE CORTE TÃO PRÓXIMOS QUANTO POSSÍVEL DOS SUGERIDOS PELA DIRETRIZ, com os detalhes remetidos ao apêndice online. ⚠️ Ou seja, com uma única exceção (o corte do teste de 1 mg, adiante), os valores numéricos de corte de cada teste NÃO estão no corpo do artigo — estão no apêndice. Não invente o corte de UFC, salivar ou sérico a partir desta fonte.",
    "secao": "⚠️ Como ler — os cortes usados NÃO estão neste artigo",
    "cit": [
     [
@@ -318,7 +318,7 @@
    "extracao": "⚠️ A citação dá SÓ a sensibilidade neste corte — o artigo não publica a especificidade correspondente a 50 nmol/L. Em vez de deixar o par pela metade (que convidaria a usar o teste como confirmatório), a afirmação declara explicitamente que a especificidade nesse corte não está dada e remete ao fato do trade-off 50 x 138 nmol/L."
   },
   {
-   "afirmacao": "SÍNDROME DE CUSHING — COMPARAÇÃO ENTRE OS TESTES POR METARREGRESSÃO (JCEM 2020): a sensibilidade da supressão com 1 mg de dexametasona overnight (DST) foi MAIOR que a dos demais testes (p = 0.00042), enquanto a sensibilidade do cortisol livre urinário (UFC) foi MENOR que a dos demais (p = 0.0071). A sensibilidade dos demais testes e a ESPECIFICIDADE DE TODOS OS TESTES foram equivalentes entre si. Ou seja: a diferença medida entre os testes está na sensibilidade, não na especificidade.",
+   "afirmacao": "SÍNDROME DE CUSHING — COMPARAÇÃO ENTRE OS TESTES POR METARREGRESSÃO (JCEM 2020): a sensibilidade da supressão com 1 mg de dexametasona overnight (DST) foi MAIOR que a dos demais testes (p = 0.00042), enquanto a sensibilidade do cortisol livre urinário (UFC) foi MENOR que a dos demais (p = 0.0071). A sensibilidade dos demais testes e a ESPECIFICIDADE DE TODOS OS TESTES foram equivalentes entre si. Ou seja, a diferença medida entre os testes está na sensibilidade, não na especificidade.",
    "secao": "Comparação — metarregressão",
    "cit": [
     [
@@ -524,7 +524,7 @@
    "extracao": "A ressalva final (número de estudos reduzido limita conclusões) está provada em fato próprio, na discussão."
   },
   {
-   "afirmacao": "SÍNDROME DE CUSHING — LIMITE DA ANÁLISE MAIS PRÓXIMA DA PRÁTICA (metanálise JCEM 2020): a análise que incluiu somente estudos com cortes predefinidos e com grupo controle formado por pacientes com features de Cushing mostrou, como esperado, reduções substanciais de ESPECIFICIDADE e da razão de verossimilhança positiva, com mudanças relativamente pequenas na sensibilidade. Esses dados são os que MAIS se parecem com o teste na prática — mas o número de estudos nessa análise é significativamente menor que na análise primária, o que LIMITA a possibilidade de conclusões firmes.",
+   "afirmacao": "SÍNDROME DE CUSHING — LIMITE DA ANÁLISE MAIS PRÓXIMA DA PRÁTICA (metanálise JCEM 2020): a análise que incluiu somente estudos com cortes predefinidos e com grupo controle formado por pacientes com features de Cushing mostrou, como esperado, reduções substanciais de ESPECIFICIDADE e da razão de verossimilhança positiva, com mudanças relativamente pequenas na sensibilidade. Esses dados são os que MAIS se parecem com o teste na prática clínica — mas o número de estudos nessa análise é significativamente menor que na análise primária, o que LIMITA a possibilidade de conclusões firmes.",
    "secao": "Análise de sensibilidade — limite da análise mais próxima da prática",
    "cit": [
     [
@@ -649,7 +649,7 @@
    "cit_sha": "68ce2ee2178e6fb2"
   },
   {
-   "afirmacao": "SÍNDROME DE CUSHING — VIÉS DE PUBLICAÇÃO NA METANÁLISE (JCEM 2020): na maioria dos testes não houve assimetria dos gráficos de Deeks, MAS houve assimetria para o teste de supressão com dose baixa por 2 dias (p = 0.061) e para o teste de supressão com 1 mg de dexametasona overnight (p = 0.0062), sugerindo VIÉS DE PUBLICAÇÃO justamente nos dois testes com dexametasona. ⚠️ Ou seja: a sensibilidade altíssima do teste de 1 mg é o achado com maior suspeita de viés de publicação em toda a metanálise.",
+   "afirmacao": "SÍNDROME DE CUSHING — VIÉS DE PUBLICAÇÃO NA METANÁLISE (JCEM 2020): na maioria dos testes não houve assimetria dos gráficos de Deeks, MAS houve assimetria para o teste de supressão com dose baixa por 2 dias (p = 0.061) e para o teste de supressão com 1 mg de dexametasona overnight (p = 0.0062), sugerindo VIÉS DE PUBLICAÇÃO nos dois testes com dexametasona. ⚠️ Ou seja, a sensibilidade altíssima do teste de 1 mg é o achado com maior suspeita de viés de publicação em toda a metanálise.",
    "secao": "Limitação — viés de publicação",
    "cit": [
     [
@@ -698,7 +698,7 @@
    "cit_sha": "2d2f57acd32b47e5"
   },
   {
-   "afirmacao": "SÍNDROME DE CUSHING — LIMITAÇÃO DO PADRÃO DE REFERÊNCIA (metanálise JCEM 2020): a maioria dos estudos foi feita em ambiente ACADÊMICO, o que pode implicar prevalência mais alta de Cushing — isso, porém, não alteraria sensibilidade e especificidade, que dependem só das características do teste. ⚠️ Mais importante: o número de pacientes nos quais Cushing foi EXCLUÍDO é relativamente pequeno, e NÃO ESTÁ CLARO POR QUANTO TEMPO esses pacientes deveriam ser seguidos para garantir que de fato não têm Cushing. Ou seja: a especificidade medida depende de um \"não tem Cushing\" que pode não ter sido confirmado pelo tempo.",
+   "afirmacao": "SÍNDROME DE CUSHING — LIMITAÇÃO DO PADRÃO DE REFERÊNCIA (metanálise JCEM 2020): a maioria dos estudos foi feita em ambiente ACADÊMICO, o que pode implicar prevalência mais alta de Cushing — isso, porém, não alteraria sensibilidade e especificidade, que dependem só das características do teste. ⚠️ Mais importante: o número de pacientes nos quais Cushing foi EXCLUÍDO é relativamente pequeno, e NÃO ESTÁ CLARO POR QUANTO TEMPO esses pacientes deveriam ser seguidos para garantir que de fato não têm Cushing. Ou seja, a especificidade medida depende de um \"não tem Cushing\" que pode não ter sido confirmado pelo tempo.",
    "secao": "Limitação — quem foi classificado como sem Cushing",
    "cit": [
     [
@@ -710,7 +710,7 @@
    "cit_sha": "8066ce01f8d70ad8"
   },
   {
-   "afirmacao": "SÍNDROME DE CUSHING — QUALIDADE DOS ESTUDOS PELO QUADAS-2 (metanálise JCEM 2020): pouquíssimos estudos tinham ALTO risco de viés ou alta preocupação com aplicabilidade, e a maioria tinha BAIXO risco de viés para o padrão de referência. ⚠️ Entretanto, MUITOS estudos tinham risco de viés INCERTO para seleção de pacientes e para fluxo e tempo, e preocupação INCERTA com a aplicabilidade dos testes índice. \"Incerto\" não é o mesmo que \"baixo\": é informação que faltou.",
+   "afirmacao": "SÍNDROME DE CUSHING — QUALIDADE DOS ESTUDOS PELO QUADAS-2 (metanálise JCEM 2020): pouquíssimos estudos tinham ALTO risco de viés ou alta preocupação com aplicabilidade, e a maioria tinha BAIXO risco de viés para o padrão de referência. ⚠️ Entretanto, MUITOS estudos tinham risco de viés INCERTO para seleção de pacientes e para fluxo e tempo, e preocupação INCERTA com a aplicabilidade dos testes índice. \"Incerto\" não é o mesmo que \"baixo\"; é informação que faltou.",
    "secao": "Limitação — risco de viés incerto",
    "cit": [
     [
@@ -759,7 +759,7 @@
   },
   {
    "afirmacao": "SÍNDROME DE CUSHING — ESCOLHA PRÁTICA ENTRE OS TESTES (metanálise JCEM 2020): embora o CORTISOL SÉRICO DA MEIA-NOITE também tenha tido bom desempenho, o CUSTO e a INCONVENIÊNCIA da HOSPITALIZAÇÃO necessária para realizá-lo o tornam menos atrativo — mas ele pode ser útil em certas situações, por exemplo QUANDO O CORTISOL SALIVAR DA NOITE NÃO ESTÁ DISPONÍVEL. O teste de dexametasona-desmopressina (dex-DDAVP) tem evidência INSUFICIENTE para ser recomendado. São necessários mais estudos sobre esse teste e sobre a espectrometria de massa para o cortisol salivar e para o cortisol livre urinário.",
-   "secao": "Conclusão — cortisol sérico da meia-noite e dex-DDAVP na prática",
+   "secao": "Conclusão — cortisol sérico da meia-noite e dex-DDAVP na prática clínica",
    "cit": [
     [
      0,
@@ -864,7 +864,7 @@
    "cit_sha": "0c513bf58cb58a54"
   },
   {
-   "afirmacao": "SÍNDROME DE CUSHING — O QUE SIGNIFICA A COLUNA \"SUSPICION\" DA TABELA 1 DESTA METANÁLISE (JCEM 2020): a nota de rodapé da tabela define que \"suspicion\" é a PORCENTAGEM DOS PACIENTES SEM CUSHING QUE TINHAM FEATURES DE CUSHING — ou seja, quanto do grupo de comparação era de gente clinicamente suspeita, e não de controles saudáveis. ⚠️ Isto é o que fixa a leitura de todos os pares sensibilidade/especificidade da Tabela 1 deste bloco: quanto MENOR essa porcentagem, mais o grupo de comparação era formado por gente sadia e mais fácil ficou para o teste separar os dois grupos — logo, mais otimista é a especificidade publicada. Esse mecanismo não é suposição: está MEDIDO em fato próprio deste bloco, na análise que exclui os estudos com controles apenas saudáveis.",
+   "afirmacao": "SÍNDROME DE CUSHING — O QUE SIGNIFICA A COLUNA \"SUSPICION\" DA TABELA 1 DESTA METANÁLISE (JCEM 2020): a nota de rodapé da tabela define que \"suspicion\" é a PORCENTAGEM DOS PACIENTES SEM CUSHING QUE TINHAM FEATURES DE CUSHING — ou seja, quanto do grupo de comparação era de gente clinicamente suspeita, e não de controles saudáveis. ⚠️ Isto é o que fixa a leitura de todos os pares sensibilidade/especificidade da Tabela 1 deste bloco: quanto MENOR essa porcentagem, mais o grupo de comparação era formado por gente sadia e mais fácil ficou para o teste separar os dois grupos — logo, mais otimista é a especificidade publicada. Esse mecanismo está MEDIDO em fato próprio deste bloco, na análise que exclui os estudos com controles apenas saudáveis.",
    "secao": "Tabela 1 — o que é a coluna \"suspicion\"",
    "cit": [
     [

@@ -8,6 +8,36 @@ atualizado: 2026-12-21
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **✍️ REGRAS DE ESCRITA NOS TEXTOS DA IA: VARREDURA (2026-12-22, v658).** Professor, na lista de fim de ano:
+  *"Regras de escrita nos textos da IA [...] Acho que falta isso, confere?"*. Varridos o núcleo, o `CLINICAL_AUTHORING`,
+  os prompts de `api/` e `lib/` e os 58 extratos que montam `lib/clinical-deep-data.js`, com `scripts/pente-ia.js` e
+  as regras da lista (pessoa "diabética/obesa/hipertensa", DCB, ® no nome comercial, FT4, imitar, freio, desmame,
+  justamente, basta, gargalo, entregar, fator limitante, capturar, pede, virou, "o que importa é", "na prática" como
+  tique, "liga" no sentido de associar e dois-pontos dramáticos). Trocada só a palavra ou a construção.
+  - **Extratos (48 arquivos, 311 campos, ~390 ocorrências; 31 campos são `secao`):** desmame → redução gradual
+    (95), DCB octreotida / tolvaptana / conivaptana / propiltiouracila (97, com o artigo e a concordância), entrega →
+    infusão / administração / oferta / traz (43), "Ou seja:" → "Ou seja," (24), justamente (21, cortado), basta/bastar
+    → é suficiente (20),
+    virou/vira (15), "na prática" (19: 14 cortados, 5 passados a "na prática clínica"), imitar → mimetizar (8), pede (8),
+    ® nos nomes comerciais (11), freio (5), liga → associa (2), capturar (2), FT4/FT3 (3), "o que importa é" (1),
+    "fator limitante" (1) e mais 15 dois-pontos de efeito ("A ordem importa:", "Note a força:", "não é X: é Y").
+    `lib/clinical-deep-data.js` remontado dos extratos; `--conferir` ✓, 72 blocos, nenhum pedaço novo. Os 5 fatos com
+    `nucleo_sha` que mudaram (hipertireoidismo, Lancet 2023) foram relidos: o que dizem do núcleo segue certo, e o
+    selo segue válido porque o núcleo não mudou.
+  - **Ficaram, de propósito:** citação literal (aspas atribuídas à fonte, títulos de seção em inglês, a tabela de
+    fármacos em inglês do NEJM 2019), termo técnico ("sistema automatizado de entrega de insulina", "se liga ao
+    receptor", "na prática clínica", "cetoacidose diabética") e o `conflito` dos 3 extratos `alinhado`, que não vai à IA.
+  - 🧨 **A palavra do médico saiu da base, a pergunta continua com ela.** Sem "desmame" nos extratos, "desmame de
+    prednisona, como faço" deixou de achar a diretriz ESE/Endocrine Society 2024 (entravam HAC e feocromocitoma). O
+    `deepFor` passou a pontuar o termo "desmam…" da pergunta também por "gradual", e três perguntas assim entraram na
+    lista de ordem do `test-caminho-clinico.js` (reprovam sem o par).
+  - **Regras e prompts:** regra 9 do `CLINICAL_AUTHORING` ("virar questão" → "se tornar questão"); no prompt do card do
+    Mural, "pode virar a pergunta", "HR 0,78 vira" e "Conclusão na prática". Listas de palavras vetadas intactas.
+  - **Núcleo: só a lista, à espera do "pode"** — "basta um" e "a TC isolada NÃO basta", "é OBESA pela AAP/CDC",
+    "somatrogon", "fT4/fT3" (CH e Graves pediátricos), "A ORDEM IMPORTA:", "quem já sabe ser diabético", "em AID
+    bastam", "Ou seja:" (GIOP), "teplizumab", "no desmame. DESMAME:", "o tolvaptan", "NÃO é exceção ao teto:",
+    "registro não é disponibilidade:" e "Crenessity" sem ®. Cinco desses trechos são citados em `nucleo_citado` de
+    extratos (13LROrA3, 1ONbXDpp, 1R37X3uQ, 1vRlLOwy, hipo-3, 1N2A6cHW): trocar no núcleo exige trocar lá junto.
 - **🔗 LINKS QUEBRADOS: CONFERÊNCIA E 2 CONSERTOS (2026-12-22).** Professor, na lista de trabalhos de fim de ano:
   *"Links e imagens quebrados [...] confere?"*; diante do resultado: *"Pode corrigir"*. Conferidas 2.422 URLs e 27
   imagens embutidas: figuras dos Resumos, do Mural e das questões abrem, e os 137 vídeos do Bunny tocam (playlist,
