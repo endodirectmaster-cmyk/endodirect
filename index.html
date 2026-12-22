@@ -2344,6 +2344,7 @@ html[data-theme="light"] .adm-seg{background:#e7ebf3;border-color:transparent}
 .ig-prox-q .qp-expfig{max-width:400px;margin-left:auto;margin-right:auto}
 .ig-prox-q .qp-expfig img{max-height:260px}
 .ig-pag{display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap;margin:.8rem 0 .2rem}
+.ig-pag-qtd{display:inline-flex;align-items:center;gap:.35rem}.ig-pag-qtd select{width:auto;padding:.25rem .5rem;font-size:.78rem}
 .ig-prox-ops{display:grid;gap:.4rem;margin-top:.85rem}
 .ig-prox-op{display:flex;gap:.6rem;align-items:flex-start;padding:.55rem .7rem;border-radius:10px;border:1px solid var(--bd);background:var(--s2);font-size:.85rem;line-height:1.45;color:var(--tx)}
 .ig-prox-l{flex:none;width:1.5rem;height:1.5rem;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:.74rem;background:rgba(85,133,232,.16);color:var(--blue2)}
@@ -3099,6 +3100,8 @@ html[data-theme="light"] .dir-back{background:#f8f9fc;border-color:var(--bd2);co
 .pod-desc p{margin:0 0 .4rem}
 .pod-desc p:last-child{margin-bottom:0}
 .pod-desc .pod-desc-ref{font-weight:700;margin-top:.55rem;margin-bottom:.15rem;text-align:left}
+.pod-desc .pod-cap{margin:0 0 .12rem;text-align:left}
+.pod-desc .pod-cap b{display:inline-block;min-width:2.9em;margin-right:.35rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--tx)}
 .pod-adm{margin-bottom:.6rem;display:flex;flex-direction:column;gap:.65rem}
 .pod-adm-topo{display:flex;gap:.75rem;align-items:flex-start}
 .pod-adm-ico{width:40px;height:40px;border-radius:10px;background:var(--navy);display:flex;align-items:center;justify-content:center;font-size:1.15rem;flex-shrink:0}
@@ -20846,7 +20849,7 @@ function podCardHTML(p,adm){
     // aprende e pinta aqui. Antes o cartão não dizia quanto dura, e o player ficava em "0:00".
     +'<span class="pod-dur" data-pod-dur="'+esc(podKey(p))+'">'+esc(podDurTxt(p))+'</span></div>'
     +'<h3 class="pod-nome">'+esc(tp.tit).replace(/([A-Za-z])-(\d)/g,'$1&#8209;$2')+'</h3>'
-    +(pt.texto.length?'<div class="pod-desc">'+pt.texto.map(function(x){return '<p>'+esc(x)+'</p>';}).join('')+'</div>'
+    +(pt.texto.length?'<div class="pod-desc">'+pt.texto.map(podDescLinhaHTML).join('')+'</div>'
       +'<button type="button" class="pod-mais" data-pod-mais aria-expanded="false">Ler mais</button>':'')
     +podPlayerHTML(p)
     +'<div class="pod-pe">'+(pt.refs.length?'<details class="pod-refs"><summary>📚 Referências ('+pt.refs.length+')<span class="pr-caret" aria-hidden="true">▾</span></summary><ol>'+pt.refs.map(function(r){return '<li>'+esc(r)+'</li>';}).join('')+'</ol></details>':'<span></span>')
@@ -20913,6 +20916,14 @@ function renderPodcasts(){
 function podDescParagrafos(t){
   t=String(t||'').replace(/\r/g,'').trim();
   if(!t)return [];
+  // Descrição colada num campo de UMA linha perdia as quebras (21/12/2026, FD 114: "ficou como texto contínuo, corrido,
+  // e não em formato de tópicos"). Com capítulos no texto, refaz as linhas: parágrafos (espaço duplo), Acesse, Siga,
+  // o cabeçalho dos capítulos e um capítulo por linha.
+  if(t.indexOf('\n')<0&&/(?:cap[ií]tulos|minutagem)\s*:/i.test(t)){
+    t=t.replace(/\s{2,}/g,'\n').replace(/\s+(?=(?:Acesse|Siga)\s*:)/g,'\n')
+      .replace(/\s*((?:Cap[ií]tulos|Minutagem)\s*:)\s*/gi,'\n$1\n')
+      .replace(/\s+(?=(?:\d{1,2}:)?\d{1,2}:\d{2}\s+\S)/g,'\n');
+  }
   if(t.indexOf('\n')<0){
     t=t.replace(/([a-zà-ú0-9)])\.(?=[A-ZÀ-Ú])/g,'$1.\n')
       .replace(/(\S)(Refer[eê]ncias\s*:)/gi,'$1\n$2')
@@ -20960,13 +20971,21 @@ function podDescPartes(t){
 // numa lista numerada recolhida.
 function podDescCompletoHTML(t){
   var pt=podDescPartes(t);
-  return (pt.texto.length?'<div class="pod-desc">'+pt.texto.map(function(x){return '<p>'+esc(x)+'</p>';}).join('')+'</div>':'')
+  return (pt.texto.length?'<div class="pod-desc">'+pt.texto.map(podDescLinhaHTML).join('')+'</div>':'')
     +(pt.links.length?'<div class="pod-links">'+pt.links.map(esc).join(' · ')+'</div>':'')
     +(pt.refs.length?'<details class="pod-refs"><summary>📚 Referências ('+pt.refs.length+')<span class="pr-caret" aria-hidden="true">▾</span></summary><ol>'+pt.refs.map(function(r){return '<li>'+esc(r)+'</li>';}).join('')+'</ol></details>':'');
 }
+// Uma linha da descrição: capítulo ("00:51 A diretriz de 2027") com o tempo em destaque, cabeçalho dos capítulos
+// como título curto, o resto como parágrafo.
+function podDescLinhaHTML(x){
+  var m=String(x).match(/^((?:\d{1,2}:)?\d{1,2}:\d{2})\s+(.+)$/);
+  if(m)return '<p class="pod-cap"><b>'+esc(m[1])+'</b>'+esc(m[2])+'</p>';
+  if(/^(?:cap[ií]tulos|minutagem)\s*:?$/i.test(x))return '<p class="pod-desc-ref">'+esc(x)+'</p>';
+  return '<p>'+esc(x)+'</p>';
+}
 function podDescHTML(t){
   var ps=podDescParagrafos(t);if(!ps.length)return '';
-  return '<div class="pod-desc">'+ps.map(function(x){return /^refer[eê]ncias\s*:?$/i.test(x)?'<p class="pod-desc-ref">'+esc(x)+'</p>':'<p>'+esc(x)+'</p>';}).join('')+'</div>';
+  return '<div class="pod-desc">'+ps.map(function(x){return /^refer[eê]ncias\s*:?$/i.test(x)?'<p class="pod-desc-ref">'+esc(x)+'</p>':podDescLinhaHTML(x);}).join('')+'</div>';
 }
 
 // ── CURSOS (aluno) ──
@@ -29760,8 +29779,11 @@ function bindAdmPendencias(){
   host.querySelectorAll('[data-pend-ok]').forEach(function(b){b.addEventListener('click',function(){pendApprove(b.dataset.pendOk);});});
   host.querySelectorAll('[data-pend-del]').forEach(function(b){b.addEventListener('click',function(){pendDiscard(b.dataset.pendDel);});});
 }
-// Fila da Questão do Dia em páginas de 10 (professor, 21/12/2026: "filtra para aparecer só 10 questões por página").
-var IG_FILA_POR_PAG=10,igFilaPag=0;
+// Fila da Questão do Dia em páginas (professor, 21/12/2026: "filtra para aparecer só 10 questões por página"; e depois,
+// "Deixa 5 por página e coloca também a opção de um filtro de escolher quantos por página quer. 5, 10 ou 20").
+// O padrão é 5; a escolha fica guardada no aparelho (ig_fila_por_pag).
+var IG_FILA_OPCOES=[5,10,20],IG_FILA_PADRAO=5,igFilaPag=0;
+function igFilaPorPag(){var v=parseInt(lsGet('ig_fila_por_pag'),10);return IG_FILA_OPCOES.indexOf(v)>=0?v:IG_FILA_PADRAO;}
 var admStoriesView='fila'; // aba ativa da seção Questão do Dia (lote/manual/fila/postados/aluno/promo); abre na Fila desde 29/11/2026
 function igLoteTemas(sub){
   var temas=(typeof FC_SUBTOPICS!=='undefined'&&FC_SUBTOPICS[sub])?FC_SUBTOPICS[sub]:[];
@@ -29889,10 +29911,11 @@ function admStoriesHTML(){
   // questão SAI da fila e passa a aparecer na aba "Postados".
   var q=(igStories||[]).filter(function(it){return it&&it.status!=='posted';});
   var filaHint=''; // a explicação (ordem = publicação; arrastar para reordenar) fica na linha das abas desde 29/11/2026
-  var nPagFila=Math.max(1,Math.ceil(q.length/IG_FILA_POR_PAG));
+  var porPag=igFilaPorPag(),nPagFila=Math.max(1,Math.ceil(q.length/porPag));
   if(!(igFilaPag>=0))igFilaPag=0;if(igFilaPag>nPagFila-1)igFilaPag=nPagFila-1;
-  var iniFila=igFilaPag*IG_FILA_POR_PAG,pagFila=q.slice(iniFila,iniFila+IG_FILA_POR_PAG);
-  var pagerFila=nPagFila>1?('<div class="ig-pag" role="navigation" aria-label="Páginas da fila">'
+  var iniFila=igFilaPag*porPag,pagFila=q.slice(iniFila,iniFila+porPag);
+  var pagerFila=q.length?('<div class="ig-pag" role="navigation" aria-label="Páginas da fila">'
+    +'<label class="adm-mini ig-pag-qtd">Por página <select data-ig-porpag aria-label="Questões por página">'+IG_FILA_OPCOES.map(function(n){return '<option value="'+n+'"'+(n===porPag?' selected':'')+'>'+n+'</option>';}).join('')+'</select></label>'
     +'<button type="button" class="btn btn-outline btn-sm" data-ig-pag="-1"'+(igFilaPag?'':' disabled')+'>‹ Anterior</button>'
     +'<span class="adm-mini">Página '+(igFilaPag+1)+' de '+nPagFila+' · '+(iniFila+1)+'ª a '+(iniFila+pagFila.length)+'ª de '+q.length+'</span>'
     +'<button type="button" class="btn btn-outline btn-sm" data-ig-pag="1"'+(igFilaPag<nPagFila-1?'':' disabled')+'>Próxima ›</button></div>'):'';
@@ -30771,6 +30794,9 @@ function bindAdmStories(){
   // setas ↑/↓ saíram. `igMoveQueued` continua existindo: é a mesma troca de
   // posições, e serve de caminho testável sem simular ponteiro.
   bindIgFilaDrag(main);
+  main.querySelectorAll('[data-ig-porpag]').forEach(function(sel){sel.addEventListener('change',function(){
+    var n=parseInt(sel.value,10);if(IG_FILA_OPCOES.indexOf(n)<0)return;lsSet('ig_fila_por_pag',n);igFilaPag=0;renderAdmSec('stories');
+  });});
   main.querySelectorAll('[data-ig-pag]').forEach(function(b){b.addEventListener('click',function(){
     igFilaPag=Math.max(0,igFilaPag+(parseInt(b.getAttribute('data-ig-pag'),10)||0));renderAdmSec('stories');
     var el=document.getElementById('stview-fila');if(el&&el.scrollIntoView)el.scrollIntoView({block:'start'});
@@ -33628,7 +33654,7 @@ function admConteudoHTML(){
 
   var formHTML='<div class="card" style="margin-bottom:1.1rem"><div style="font-size:1rem;font-weight:700;margin-bottom:.8rem">🎧 Adicionar podcast</div>'
     +'<div class="g2" style="margin-bottom:.7rem"><div class="fld2" style="margin:0"><label>Título</label><input type="text" id="adm-pod-title" placeholder="Ex: Atualização em DM2"></div><div class="fld2" style="margin:0"><label>Subespecialidade</label><select id="adm-pod-area">'+DEFAULT_SUBESP+'</select></div></div>'
-    +'<div class="fld2"><label>Descrição</label><input type="text" id="adm-pod-desc" placeholder="Breve descrição"></div>'
+    +'<div class="fld2"><label>Descrição</label><textarea id="adm-pod-desc" rows="8" placeholder="Cole a descrição do episódio. As quebras de linha ficam como estão: parágrafos, Acesse, Siga e os capítulos (00:00 Abertura), um por linha."></textarea></div>'
     // EPISÓDIO PELO ARQUIVO DE ÁUDIO (21/12/2026; professor: "no Spotify vai uma versão incompleta do episódio, a versão
     // completa vai ficar só na nossa plataforma [...] a gente vai ter que adicionar mesmo manualmente, através desse
     // botão"). O arquivo sobe para o Storage (upload resumável, o mesmo das videoaulas) e o card toca no player do site.

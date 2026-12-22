@@ -3263,7 +3263,7 @@ try {
 }
 try {
   execFileSync(process.execPath, [path.join('scripts', 'test-qotd-fila-paginas.js')], { stdio: 'pipe' });
-  ok('Questão do Dia (professor): fila em páginas de 10 e figuras do cartão em tamanho contido');
+  ok('Questão do Dia (professor): fila em páginas (5, 10 ou 20; padrão 5) e figuras do cartão em tamanho contido');
 } catch (e) {
   const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
   fail('regressão da Questão do Dia no painel do professor falhou:\n' + out);

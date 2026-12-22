@@ -1,7 +1,9 @@
 // Regressão: fila da Questão do Dia do PAINEL DO PROFESSOR em páginas de 10 e figuras do cartão em tamanho contido
 // (21/12/2026). Professor, olhando a tela: "Essa imagem do comentário ficou muito grande, dá uma diminuída nela e nas
-// próximas também" e "filtra para aparecer só 10 questões por página".
-//  - a lista da Fila mostra 10 por vez, com "‹ Anterior" e "Próxima ›" e a contagem da página;
+// próximas também", "filtra para aparecer só 10 questões por página" e, depois, "Deixa 5 por página e coloca também a
+// opção de um filtro de escolher quantos por página quer. 5, 10 ou 20".
+//  - a lista da Fila mostra 5 por vez (padrão), com o seletor 5/10/20 guardado no aparelho, "‹ Anterior", "Próxima ›"
+//    e a contagem da página;
 //  - a posição (próxima, 2ª, 11ª...) continua sendo a da fila inteira, e os ícones usam o índice de igStories;
 //  - arrastar dentro da página troca só aquele trecho: igAplicarOrdemFila recebe a fila INTEIRA (senão recusa);
 //  - as figuras do cartão "Próxima publicação" ficam contidas (largura e altura), tocar amplia.
@@ -56,8 +58,9 @@ ok(w0.eval('igStories.map(function(x){return x.id;}).join(",")') === 'q0,q1,q2,q
 const vc = new VirtualConsole();
 const dom = new JSDOM('<!doctype html><body><div id="adm-main"></div><div id="stview-fila-ancora"></div></body>', { runScripts: 'outside-only', virtualConsole: vc });
 const w = dom.window, doc = w.document;
-ok(/\nvar IG_FILA_POR_PAG=10,igFilaPag=0;\n/.test(html), '🧨 10 questões por página (IG_FILA_POR_PAG=10)');
-w.eval('var IG_FILA_POR_PAG=10,igFilaPag=0;var igStories=[],admStoriesView="fila",igEditId=null,igDraftImg="",igDraftImgRef="",igDraftExpImg="",igDraftExpImgRef="",igDraftExpImgTema="",igDraftExpImgOrigem="",igDraftExpMotivo="";'
+ok(/\nvar IG_FILA_OPCOES=\[5,10,20\],IG_FILA_PADRAO=5,igFilaPag=0;\n/.test(html), '🧨 padrão de 5 por página, com as opções 5, 10 e 20');
+w.eval('var IG_FILA_OPCOES=[5,10,20],IG_FILA_PADRAO=5,igFilaPag=0;var __ls={};function lsGet(k){return k in __ls?__ls[k]:null;}function lsSet(k,v){__ls[k]=v;}'
+  + 'var igStories=[],admStoriesView="fila",igEditId=null,igDraftImg="",igDraftImgRef="",igDraftExpImg="",igDraftExpImgRef="",igDraftExpImgTema="",igDraftExpImgOrigem="",igDraftExpMotivo="";'
   + 'var rolou=[];'
   + 'function igAutoStatusHTML(){return "status do robô";}function admPostadosHTML(){return "<div class=\\"card\\">postadas</div>";}function admPendByProfHTML(){return "";}'
   + 'function renderAdmQotdAluno(){}function renderIgLote(){}function bindIgFilaDrag(){}function ensureLightbox(){}'
@@ -69,7 +72,7 @@ w.eval(trecho('var IG_TOOLS=[', '\n];'));
 w.eval(trecho('var ADM_ICONES={', '\n};'));
 ['esc', 'safeImgSrc', 'igShortRef', 'qFigHTML', 'qExpFigHTML', 'igExpCampos', 'qotdPartes', 'igLbl', 'admIco', 'igArteHash', 'igArteOk',
   'igProxQuestaoHTML', 'admStoriesHTML', 'admQotdAlunoHTML', 'stShowView', 'igLoteTemas', 'igSetV', 'igFillForm', 'igDraftExpLimpa',
-  'igRenderImgPrev', 'igRenderExpImgPrev', 'bindAdmStories'].forEach((n) => w.eval(corpo(n)));
+  'igRenderImgPrev', 'igRenderExpImgPrev', 'bindAdmStories', 'igFilaPorPag'].forEach((n) => w.eval(corpo(n)));
 w.eval('igStories.push({id:"p1",sub:"Tireoide",status:"posted",stem:"postada 1?",options:{A:"a",B:"b",C:"c",D:"d"},answer:"A",explanation:"x"});'
   + 'for(var k=1;k<=25;k++)igStories.push({id:"f"+k,sub:"Adrenal",status:"queued",stem:"Questão número "+k+" da fila?",options:{A:"a",B:"b",C:"c",D:"d"},answer:"B",explanation:"y"});'
   + 'igStories.push({id:"p2",sub:"Tireoide",status:"posted",stem:"postada 2?",options:{A:"a",B:"b",C:"c",D:"d"},answer:"A",explanation:"x"});');
@@ -77,12 +80,16 @@ w.eval('renderAdmSec("stories")');
 const main = doc.getElementById('adm-main');
 const linhas = () => [...main.querySelectorAll('#ig-fila-lista .ig-fila-card')];
 const stems = () => linhas().map((c) => norm((c.querySelector('.ig-fila-stem') || {}).textContent));
-const pag = () => norm((main.querySelector('.ig-pag .adm-mini') || {}).textContent);
+const pag = () => norm((main.querySelector('.ig-pag > span.adm-mini') || {}).textContent);
 const bt = (d) => main.querySelector('.ig-pag [data-ig-pag="' + d + '"]');
 
-ok(linhas().length === 10, '🧨 página 1 com 10 questões (eram todas de uma vez): ' + linhas().length);
-ok(stems()[0] === 'Questão número 1 da fila?' && stems()[9] === 'Questão número 10 da fila?', 'página 1 da 1ª à 10ª');
-ok(pag() === 'Página 1 de 3 · 1ª a 10ª de 25', 'contagem da página: ' + pag());
+const sel = () => main.querySelector('.ig-pag select[data-ig-porpag]');
+const muda = (n) => { const s = sel(); s.value = String(n); s.dispatchEvent(new w.Event('change', { bubbles: true })); };
+
+ok(linhas().length === 5, '🧨 página 1 com 5 questões (padrão): ' + linhas().length);
+ok(stems()[0] === 'Questão número 1 da fila?' && stems()[4] === 'Questão número 5 da fila?', 'página 1 da 1ª à 5ª');
+ok(pag() === 'Página 1 de 5 · 1ª a 5ª de 25', 'contagem da página: ' + pag());
+ok(sel() && [...sel().options].map((o) => o.value).join(',') === '5,10,20' && sel().value === '5', '🧨 seletor "Por página" com 5, 10 e 20 (5 marcado)');
 ok(bt(-1) && bt(-1).disabled && bt(1) && !bt(1).disabled, 'na 1ª página, "Anterior" desligado e "Próxima" ligado');
 ok(/próxima/.test(norm(linhas()[0].textContent)), 'a 1ª da página 1 é a "próxima"');
 ok(linhas()[0].getAttribute('data-ig-idx') === '1', 'o cartão usa o índice de igStories (a postada vem antes)');
@@ -90,24 +97,30 @@ ok(main.querySelector('#ig-fila-lista').getAttribute('data-ini') === '0', 'a lis
 ok(/1ª da fila · 25 na fila/.test(norm((main.querySelector('#ig-prox') || {}).textContent)), 'o destaque segue contando a fila inteira');
 
 bt(1).dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
-ok(stems()[0] === 'Questão número 11 da fila?' && linhas().length === 10, '🧨 "Próxima" mostra da 11ª à 20ª');
-ok(/11ª/.test(norm(linhas()[0].textContent)), 'a posição na página 2 é a da fila inteira (11ª)');
-ok(main.querySelector('#ig-fila-lista').getAttribute('data-ini') === '10', 'data-ini 10 na página 2');
+ok(stems()[0] === 'Questão número 6 da fila?' && linhas().length === 5, '🧨 "Próxima" mostra da 6ª à 10ª');
+ok(/6ª/.test(norm(linhas()[0].textContent)), 'a posição na página 2 é a da fila inteira (6ª)');
+ok(main.querySelector('#ig-fila-lista').getAttribute('data-ini') === '5', 'data-ini 5 na página 2');
 ok(w.eval('rolou').indexOf('stview-fila') >= 0, 'trocar de página leva a tela ao começo da lista');
 
+muda(10);
+ok(linhas().length === 10 && stems()[0] === 'Questão número 1 da fila?' && pag() === 'Página 1 de 3 · 1ª a 10ª de 25', '🧨 escolher 10 mostra 10 e volta à página 1: ' + pag());
+ok(w.eval('__ls.ig_fila_por_pag') === 10 && sel().value === '10', 'a escolha fica guardada no aparelho e marcada no seletor');
 bt(1).dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
-ok(linhas().length === 5 && stems()[4] === 'Questão número 25 da fila?', 'última página com as 5 que sobram');
-ok(pag() === 'Página 3 de 3 · 21ª a 25ª de 25' && bt(1).disabled && !bt(-1).disabled, 'na última página, "Próxima" desligado');
+bt(1).dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+ok(linhas().length === 5 && stems()[4] === 'Questão número 25 da fila?' && bt(1).disabled && !bt(-1).disabled, 'com 10 por página, a última página tem as 5 que sobram');
 
-bt(-1).dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
-ok(stems()[0] === 'Questão número 11 da fila?', '"Anterior" volta uma página');
+muda(20);
+ok(linhas().length === 20 && pag() === 'Página 1 de 2 · 1ª a 20ª de 25', '🧨 escolher 20 mostra 20: ' + pag());
 
-// Fila curta: sem barra de páginas.
-w.eval('igStories=igStories.slice(0,8);igFilaPag=2;renderAdmSec("stories")');
-ok(!main.querySelector('.ig-pag') && linhas().length === 7, 'com até 10 na fila, sem barra de páginas (e a página volta ao limite)');
+w.eval('__ls.ig_fila_por_pag=7;renderAdmSec("stories")');
+ok(linhas().length === 5 && sel().value === '5', 'valor guardado fora de 5/10/20 volta ao padrão de 5');
+
+// Fila curta: o seletor continua, sem páginas para virar.
+w.eval('__ls={};igStories=igStories.slice(0,4);igFilaPag=2;renderAdmSec("stories")');
+ok(linhas().length === 3 && sel() && bt(-1).disabled && bt(1).disabled && pag() === 'Página 1 de 1 · 1ª a 3ª de 3', 'com até 5 na fila, uma página só (e a página volta ao limite): ' + pag());
 
 if (falhas.length) {
   console.error('Fila da Questão do Dia em páginas: ' + falhas.length + ' falha(s):\n - ' + falhas.join('\n - '));
   process.exit(1);
 }
-console.log('ok: fila da Questão do Dia em páginas de 10 e figuras do cartão contidas');
+console.log('ok: fila da Questão do Dia em páginas (5, 10 ou 20; padrão 5) e figuras do cartão contidas');

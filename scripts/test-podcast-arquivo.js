@@ -59,6 +59,23 @@ ok(/<audio preload="none"[^>]*src="https:\/\/auth\.endodirect\.com\.br\/storage\
 ok(!/refreshPodcastsFromFeed\(/.test(cron), '🧨 o cron do radar não chama mais refreshPodcastsFromFeed (feed com a versão incompleta)');
 ok(/const podcasts = \{ added: 0, reason: 'desligado' \};/.test(cron), 'o resultado do cron registra a importação como desligada');
 
+// 6. Descrição em tópicos (21/12/2026; professor: "ficou como texto contínuo, corrido, e não em formato de tópicos").
+ok(/<textarea id="adm-pod-desc" rows="8"/.test(form) && !/<input type="text" id="adm-pod-desc"/.test(form), '🧨 a descrição é um campo de várias linhas (o de uma linha apagava as quebras)');
+const w2 = new JSDOM('', { runScripts: 'outside-only' }).window;
+w2.eval('function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}');
+w2.eval(html.slice(html.indexOf('var POD_REF_CAB='), html.indexOf('\n', html.indexOf('var POD_REF_CAB='))));
+w2.eval(html.slice(html.indexOf('var POD_ABERTURA='), html.indexOf('\n', html.indexOf('var POD_ABERTURA='))));
+['podDescParagrafos', 'podSemAbertura', 'podDescPartes', 'podDescLinhaHTML'].forEach((n) => w2.eval(corpo(n)));
+const colada = 'Neste FD vamos comentar as mudanças.  O episódio completo está na plataforma.  Acesse: endodirect.com.br Siga: @endodirect  Capítulos: 00:00 Abertura 00:51 A diretriz de 2027 1:02:10 Encerramento';
+const pc = w2.eval('podDescPartes(' + JSON.stringify(colada) + ')');
+ok(JSON.stringify(pc.texto) === JSON.stringify(['Neste FD vamos comentar as mudanças.', 'O episódio completo está na plataforma.', 'Capítulos:', '00:00 Abertura', '00:51 A diretriz de 2027', '1:02:10 Encerramento']), '🧨 descrição colada numa linha só volta a ter parágrafos e um capítulo por linha: ' + JSON.stringify(pc.texto));
+ok(JSON.stringify(pc.links) === JSON.stringify(['Acesse: endodirect.com.br', 'Siga: @endodirect']), 'Acesse e Siga em linhas próprias');
+ok(w2.eval('podDescLinhaHTML("00:51 A diretriz de 2027")') === '<p class="pod-cap"><b>00:51</b>A diretriz de 2027</p>', 'capítulo com o tempo em destaque');
+ok(w2.eval('podDescLinhaHTML("Capítulos:")') === '<p class="pod-desc-ref">Capítulos:</p>', 'cabeçalho dos capítulos como título curto');
+ok(JSON.stringify(w2.eval('podDescPartes("Texto às 18:00 de hoje. Acesse: endodirect.com.br").texto')) === JSON.stringify(['Texto às 18:00 de hoje. Acesse: endodirect.com.br']), 'sem "Capítulos:", um horário no meio do texto não quebra a linha');
+ok((html.match(/pt\.texto\.map\(podDescLinhaHTML\)/g) || []).length === 2, 'card e descrição completa usam a mesma linha (podDescLinhaHTML)');
+ok(/\n\.pod-desc \.pod-cap\{margin:0 0 \.12rem;text-align:left\}/.test(html), 'capítulo alinhado à esquerda, sem justificar');
+
 if (falhas.length) {
   console.error('Podcast pelo arquivo de áudio: ' + falhas.length + ' falha(s):\n - ' + falhas.join('\n - '));
   process.exit(1);
