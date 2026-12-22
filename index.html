@@ -39158,7 +39158,7 @@ function muralFichaHTML(a,c){
     +li('Tipo','<span class="tag mv-tipo '+tm.cls+'">'+esc(tm.nome)+'</span>')
     +li(tipo==='preclinico'?'Modelo':'Amostra',esc(modelo))
     +li('Dado humano',humanos==='sim'?'sim':'<b class="mv-ficha-nao">não</b>')
-    +li('Nível de evidência',muralNivelHTML(tm.nivel,tm.nivel+' de 5'))
+    +li('Nível de evidência',tm.nivel>0?muralNivelHTML(tm.nivel,tm.nivel+' de 5'):'') // diretriz e consenso não entram na escala: saía "0 de 5" (22/12/2026)
     +li('Revista',esc(muralFonteDe(a))+(muralAnoDe(a)?' · '+esc(muralAnoDe(a)):''))
     +'</dl></div>';
 }

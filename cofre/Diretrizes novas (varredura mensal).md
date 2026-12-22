@@ -203,6 +203,7 @@ farmacoterapia da obesidade) seguem na fila pelos mesmos motivos daquele dia.
 
 | PMID | Documento | Destino | Data |
 | --- | --- | --- | --- |
+| sem PMID | PCDT do Ministério da Saúde 2026, diabetes tipo 2 (Portaria SCTIE/MS nº 13, de 21/02/2026; Conitec) | **inserido**, posição 351 | 22/12/2026 |
 | 43221984 | FD/MAS 2027, recomendações internacionais (J Bone Miner Res) | **atualizado**, posição 63 | 22/12/2026 |
 | 43131056 | ISPAD 2026, CAD e EHH na criança e no adolescente (Horm Res Paediatr) | **inserido**, posição 349 | 22/12/2026 |
 | 43182126 | IFSO 2026, cirurgia metabólica e bariátrica na MASLD (Br J Surg) | **inserido**, posição 350 | 22/12/2026 |
