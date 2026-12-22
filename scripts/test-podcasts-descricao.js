@@ -57,7 +57,9 @@ const ent = pod.mergePodcasts([{ title: 'FD 1', tipo: 'rss', audio: 'https://exe
   [{ title: 'FD 1', audio: 'https://exemplo/fd1.mp3', desc: 'Siga.\nMinutagem:\n• Caso (01:00)\n• Revisão & meta' }], '');
 ok('🧨 o texto antigo com &nbsp;, &amp; e sem os "•" das listas conta como o mesmo texto (62 descrições cortadas no print)', ent.updated === 1, JSON.stringify(ent.podcasts[0].desc));
 ok('a atualização diária grava quando só a descrição mudou', /merged\.added > 0 \|\| merged\.updated > 0/.test(fs.readFileSync(path.join(__dirname, '..', 'lib', 'podcasts.js'), 'utf8')));
-ok('o "Importar episódios" do painel usa a mesma regra (mesmo texto sem as quebras)', /_semEsp\(nova\)\.indexOf\(_semEsp\(velha\)\)!==0/.test(html) && /if\(added\|\|atualizados\)persistPodcasts\(\);/.test(html));
+// 21/12/2026: o "Importar episódios" do painel saiu (o feed do Spotify traz a versão incompleta do episódio; o episódio
+// entra pelo arquivo de áudio, ver test-podcast-arquivo.js). A regra da descrição continua em lib/podcasts.js (acima).
+ok('o painel não importa mais o feed do Spotify (botão e campos do RSS fora do index.html)', !/btn-adm-rss-import|adm-pod-rss/.test(html));
 
 // ── 3. A tela do aluno ───────────────────────────────────────────────────────────────────
 const ctx = {};
