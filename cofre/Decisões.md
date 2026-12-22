@@ -8,6 +8,15 @@ atualizado: 2026-12-21
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🔗 LINKS QUEBRADOS: CONFERÊNCIA E 2 CONSERTOS (2026-12-22).** Professor, na lista de trabalhos de fim de ano:
+  *"Links e imagens quebrados [...] confere?"*; diante do resultado: *"Pode corrigir"*. Conferidas 2.422 URLs e 27
+  imagens embutidas: figuras dos Resumos, do Mural e das questões abrem, e os 137 vídeos do Bunny tocam (playlist,
+  variante e 1º segmento). Corrigidos: a fonte do FDA da questão `endodirect-480` (romosozumabe; a página citada não
+  existe) passou à bula do Evenity® no accessdata.fda.gov, e o DOI do FIT (1996) em `diretrizes[213].url` passou ao
+  certo (PMID 8950879). Backup `main-antes-links-quebrados-20261222`; provas e diretrizes, com os campos devolvidos,
+  iguais ao backup por md5. Ficou: a figura do aviso "Gastroparesis: A Review" aponta para um endereço do ChatGPT
+  que só abre logado (precisa do arquivo da imagem). Não deu para conferir daqui (proxy): anchor.fm (podcasts),
+  algumas revistas e os sites da SBD e da SBEM. Lista em scratchpad (sessão), sem dado de aluno.
 - **📄 FILA DA QUESTÃO DO DIA EM PÁGINAS DE 10 E FIGURAS DO CARTÃO MENORES (2026-12-21, v657).** Professor, com print
   do painel: *"Essa imagem do comentário ficou muito grande, dá uma diminuída nela e nas próximas também [...] filtra
   para aparecer só 10 questões por página"*. Pedido concreto, publicado direto.
