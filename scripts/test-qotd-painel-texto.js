@@ -59,7 +59,7 @@ ok(/\n\.ig-prox-op\.certa\{/.test(html) && /\nhtml\[data-theme="light"\] \.ig-pr
 const vc = new VirtualConsole();
 const dom = new JSDOM('<!doctype html><body><div id="adm-main"></div></body>', { runScripts: 'outside-only', virtualConsole: vc });
 const w = dom.window, doc = w.document;
-w.eval('var IG_FILA_POR_PAG=10,igFilaPag=0;var igStories=[],admStoriesView="fila",igEditId=null,igDraftImg="",igDraftImgRef="",igDraftExpImg="",igDraftExpImgRef="",igDraftExpImgTema="",igDraftExpImgOrigem="",igDraftExpMotivo="";'
+w.eval('var IG_FILA_OPCOES=[5,10,20],IG_FILA_PADRAO=5,igFilaPag=0;function lsGet(){return null;}function lsSet(){}function igFilaPorPag(){return 5;}var igStories=[],admStoriesView="fila",igEditId=null,igDraftImg="",igDraftImgRef="",igDraftExpImg="",igDraftExpImgRef="",igDraftExpImgTema="",igDraftExpImgOrigem="",igDraftExpMotivo="";'
   + 'var chamadas={aluno:0,lote:0,lightbox:0,avisos:[]},rolou=[];'
   + 'function igAutoStatusHTML(){return "status do robô";}function admPostadosHTML(){return "<div class=\\"card\\">postadas</div>";}function admPendByProfHTML(){return "";}'
   + 'function renderAdmQotdAluno(){chamadas.aluno++;}function renderIgLote(){chamadas.lote++;}function bindIgFilaDrag(){}function ensureLightbox(){chamadas.lightbox++;}'

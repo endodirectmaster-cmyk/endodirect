@@ -8,6 +8,11 @@ atualizado: 2026-12-21
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **📄 FILA DA QUESTÃO DO DIA: 5 POR PÁGINA E SELETOR 5/10/20 (2026-12-22, v660).** Professor, olhando a fila em páginas
+  de 10: *"Deixa 5 por página e coloca também a opção de um filtro de escolher quantos por página quer. 5, 10 ou 20."*
+  `IG_FILA_OPCOES=[5,10,20]`, padrão 5 (`igFilaPorPag`, guardado no aparelho em `ig_fila_por_pag`; valor fora das três
+  opções volta a 5). O seletor "Por página" fica na barra de páginas, que agora aparece sempre que há fila; trocar a
+  quantidade volta à página 1. Teste `test-qotd-fila-paginas.js` refeito (3 mutações pegas).
 - **🎧 PODCAST PELO ARQUIVO DE ÁUDIO; IMPORTAÇÃO DO SPOTIFY DESLIGADA (2026-12-22, v659).** Professor: *"no Spotify vai
   uma versão incompleta do episódio, a versão completa vai ficar só na nossa plataforma [...] não vai dar mais certo a gente
   importar o episódio do podcast do Spotify [...] a gente vai ter que adicionar mesmo manualmente, através desse botão

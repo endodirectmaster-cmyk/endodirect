@@ -2344,6 +2344,7 @@ html[data-theme="light"] .adm-seg{background:#e7ebf3;border-color:transparent}
 .ig-prox-q .qp-expfig{max-width:400px;margin-left:auto;margin-right:auto}
 .ig-prox-q .qp-expfig img{max-height:260px}
 .ig-pag{display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap;margin:.8rem 0 .2rem}
+.ig-pag-qtd{display:inline-flex;align-items:center;gap:.35rem}.ig-pag-qtd select{width:auto;padding:.25rem .5rem;font-size:.78rem}
 .ig-prox-ops{display:grid;gap:.4rem;margin-top:.85rem}
 .ig-prox-op{display:flex;gap:.6rem;align-items:flex-start;padding:.55rem .7rem;border-radius:10px;border:1px solid var(--bd);background:var(--s2);font-size:.85rem;line-height:1.45;color:var(--tx)}
 .ig-prox-l{flex:none;width:1.5rem;height:1.5rem;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:.74rem;background:rgba(85,133,232,.16);color:var(--blue2)}
@@ -29760,8 +29761,11 @@ function bindAdmPendencias(){
   host.querySelectorAll('[data-pend-ok]').forEach(function(b){b.addEventListener('click',function(){pendApprove(b.dataset.pendOk);});});
   host.querySelectorAll('[data-pend-del]').forEach(function(b){b.addEventListener('click',function(){pendDiscard(b.dataset.pendDel);});});
 }
-// Fila da Questão do Dia em páginas de 10 (professor, 21/12/2026: "filtra para aparecer só 10 questões por página").
-var IG_FILA_POR_PAG=10,igFilaPag=0;
+// Fila da Questão do Dia em páginas (professor, 21/12/2026: "filtra para aparecer só 10 questões por página"; e depois,
+// "Deixa 5 por página e coloca também a opção de um filtro de escolher quantos por página quer. 5, 10 ou 20").
+// O padrão é 5; a escolha fica guardada no aparelho (ig_fila_por_pag).
+var IG_FILA_OPCOES=[5,10,20],IG_FILA_PADRAO=5,igFilaPag=0;
+function igFilaPorPag(){var v=parseInt(lsGet('ig_fila_por_pag'),10);return IG_FILA_OPCOES.indexOf(v)>=0?v:IG_FILA_PADRAO;}
 var admStoriesView='fila'; // aba ativa da seção Questão do Dia (lote/manual/fila/postados/aluno/promo); abre na Fila desde 29/11/2026
 function igLoteTemas(sub){
   var temas=(typeof FC_SUBTOPICS!=='undefined'&&FC_SUBTOPICS[sub])?FC_SUBTOPICS[sub]:[];
@@ -29889,10 +29893,11 @@ function admStoriesHTML(){
   // questão SAI da fila e passa a aparecer na aba "Postados".
   var q=(igStories||[]).filter(function(it){return it&&it.status!=='posted';});
   var filaHint=''; // a explicação (ordem = publicação; arrastar para reordenar) fica na linha das abas desde 29/11/2026
-  var nPagFila=Math.max(1,Math.ceil(q.length/IG_FILA_POR_PAG));
+  var porPag=igFilaPorPag(),nPagFila=Math.max(1,Math.ceil(q.length/porPag));
   if(!(igFilaPag>=0))igFilaPag=0;if(igFilaPag>nPagFila-1)igFilaPag=nPagFila-1;
-  var iniFila=igFilaPag*IG_FILA_POR_PAG,pagFila=q.slice(iniFila,iniFila+IG_FILA_POR_PAG);
-  var pagerFila=nPagFila>1?('<div class="ig-pag" role="navigation" aria-label="Páginas da fila">'
+  var iniFila=igFilaPag*porPag,pagFila=q.slice(iniFila,iniFila+porPag);
+  var pagerFila=q.length?('<div class="ig-pag" role="navigation" aria-label="Páginas da fila">'
+    +'<label class="adm-mini ig-pag-qtd">Por página <select data-ig-porpag aria-label="Questões por página">'+IG_FILA_OPCOES.map(function(n){return '<option value="'+n+'"'+(n===porPag?' selected':'')+'>'+n+'</option>';}).join('')+'</select></label>'
     +'<button type="button" class="btn btn-outline btn-sm" data-ig-pag="-1"'+(igFilaPag?'':' disabled')+'>‹ Anterior</button>'
     +'<span class="adm-mini">Página '+(igFilaPag+1)+' de '+nPagFila+' · '+(iniFila+1)+'ª a '+(iniFila+pagFila.length)+'ª de '+q.length+'</span>'
     +'<button type="button" class="btn btn-outline btn-sm" data-ig-pag="1"'+(igFilaPag<nPagFila-1?'':' disabled')+'>Próxima ›</button></div>'):'';
@@ -30771,6 +30776,9 @@ function bindAdmStories(){
   // setas ↑/↓ saíram. `igMoveQueued` continua existindo: é a mesma troca de
   // posições, e serve de caminho testável sem simular ponteiro.
   bindIgFilaDrag(main);
+  main.querySelectorAll('[data-ig-porpag]').forEach(function(sel){sel.addEventListener('change',function(){
+    var n=parseInt(sel.value,10);if(IG_FILA_OPCOES.indexOf(n)<0)return;lsSet('ig_fila_por_pag',n);igFilaPag=0;renderAdmSec('stories');
+  });});
   main.querySelectorAll('[data-ig-pag]').forEach(function(b){b.addEventListener('click',function(){
     igFilaPag=Math.max(0,igFilaPag+(parseInt(b.getAttribute('data-ig-pag'),10)||0));renderAdmSec('stories');
     var el=document.getElementById('stview-fila');if(el&&el.scrollIntoView)el.scrollIntoView({block:'start'});
