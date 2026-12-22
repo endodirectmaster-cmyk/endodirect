@@ -6,7 +6,7 @@
  "tipo": "consenso",
  "ano": 2026,
  "tema": "CAD E EHH NA CRIANÇA E NO ADOLESCENTE: cetoacidose diabética e estado hiperglicêmico hiperosmolar (lactente, bebê, menino, menina), consenso pediátrico ISPAD 2026: critérios e gravidade, CAD euglicêmica, soro, expansão e déficit de fluido em mL/kg, potássio, fosfato, insulina em U/kg/h, CAD leve por via subcutânea, bicarbonato, transição, lesão cerebral e edema cerebral (critérios, manitol, salina a 3%), recorrência e CAD hiperosmolar",
- "conflito": "O núcleo traz, para a CRIANÇA, só a regra do potássio (ISPAD 2026, igual à desta fonte) e que o bicarbonato não é rotina. Todo o resto da CAD e do EHH pediátricos está aqui: critérios e gravidade, volumes em mL/kg, dose de insulina, glicose no soro, fosfato, CAD euglicêmica, CAD leve por via subcutânea, transição, lesão cerebral e seu tratamento, prevenção da recorrência, EHH e CAD hiperosmolar. ⚠️ VALE SÓ PARA CRIANÇA E ADOLESCENTE: não transporte estes números para o adulto (nele, siga o consenso ADA/EASD 2024 e o núcleo), nem o inverso. ⚠️ Os protocolos completos da CAD leve por via subcutânea (suplemento 2) e da CAD hiperosmolar (suplemento 4) não estão neste texto: se a pergunta exigir a dose deles, diga onde consultar e não estime.",
+ "conflito": "O núcleo traz, para a CRIANÇA, só a regra do potássio (ISPAD 2026, igual à desta fonte) e que o bicarbonato não é rotina. Todo o resto da CAD e do EHH pediátricos está aqui: critérios e gravidade, volumes em mL/kg, dose de insulina, glicose no soro, fosfato, CAD euglicêmica, CAD leve por via subcutânea, transição, lesão cerebral e seu tratamento, prevenção da recorrência, EHH e CAD hiperosmolar. ⚠️ VALE SÓ PARA CRIANÇA E ADOLESCENTE: não transporte estes números para o adulto (nele, siga o consenso ADA/EASD 2024 e o núcleo), nem o inverso. ⚠️ Os protocolos completos da CAD leve por via subcutânea (suplemento 2 e Figura 5 do consenso) e da CAD hiperosmolar (suplemento 4 e Figura 8) não estão transcritos aqui: se a pergunta exigir a dose, diga onde consultar, em vez de estimar.",
  "nucleo_citado": [
   "CRIANÇA (ISPAD 2026): K <3,5 mmol/L na chegada",
   "K 3,5–5,4 → 40 mmol/L na infusão após a expansão inicial, junto com a insulina",
@@ -22,16 +22,21 @@
  "conflito_direcao": "lacuna",
  "fatos": [
   {
-   "afirmacao": "CAD na criança e no adolescente (ISPAD 2026): o diagnóstico exige os TRÊS critérios bioquímicos, hiperglicemia (glicemia >200 mg/dL, ou 11 mmol/L), acidose (pH venoso <7,3 ou bicarbonato sérico <18 mmol/L) e cetonemia ou cetonúria.",
+   "afirmacao": "CAD na criança e no adolescente (ISPAD 2026): o diagnóstico exige os TRÊS critérios bioquímicos, hiperglicemia (glicemia >200 mg/dL, ou 11 mmol/L), acidose (pH venoso <7,3 ou bicarbonato sérico <18 mmol/L) e cetonemia ou cetonúria. Exceção rara: CAD euglicêmica, com glicemia normal.",
    "secao": "Definição e gravidade",
    "cit": [
     [
      0,
-     10434,
-     167
+     11316,
+     220
+    ],
+    [
+     0,
+     11763,
+     57
     ]
    ],
-   "cit_sha": "0d1e88a51b3c57d1"
+   "cit_sha": "228d95e440f08a69"
   },
   {
    "afirmacao": "Gravidade da CAD na criança (ISPAD 2026): LEVE, pH venoso <7,3 ou bicarbonato <18 mmol/L; MODERADA, pH <7,2 ou bicarbonato <10 mmol/L; GRAVE, pH <7,1 ou bicarbonato <5 mmol/L.",
@@ -46,16 +51,21 @@
    "cit_sha": "ef8dc9b086bceba0"
   },
   {
-   "afirmacao": "Na criança, o bicarbonato sérico <18 mmol/L é o corte bioquímico preferido para diagnosticar a CAD, por se correlacionar melhor com o pH venoso de 7,30; ele pode substituir o pH onde a gasometria não está disponível.",
+   "afirmacao": "Na criança, o bicarbonato sérico <18 mmol/L é o corte bioquímico preferido para diagnosticar a CAD, por se correlacionar melhor com o pH venoso de 7,30; ele pode substituir o pH, no diagnóstico e na gravidade, onde o pH não está disponível.",
    "secao": "Definição e gravidade",
    "cit": [
+    [
+     0,
+     14120,
+     122
+    ],
     [
      0,
      14423,
      163
     ]
    ],
-   "cit_sha": "a84669eb7d67b6e0"
+   "cit_sha": "559e37825a12c985"
   },
   {
    "afirmacao": "Criança com bicarbonato entre 5 e 8 mmol/L pode já ter CAD GRAVE (pH <7,1): a gravidade deve ser julgada pelo quadro clínico inteiro, e não só pelo bicarbonato.",
@@ -106,16 +116,28 @@
    "cit_sha": "081db350834c0dea"
   },
   {
+   "afirmacao": "Sem pH nem bicarbonato disponíveis, o diagnóstico de CAD pode ser presumido por hiperglicemia e cetonúria com clínica de acidose (respiração rápida, dor abdominal, náusea e vômitos): inicie o tratamento e transfira o quanto antes para centro de maior complexidade.",
+   "secao": "Definição e gravidade",
+   "cit": [
+    [
+     0,
+     12096,
+     323
+    ]
+   ],
+   "cit_sha": "461563c8eea5a624"
+  },
+  {
    "afirmacao": "A CAD euglicêmica na criança (glicemia normal ou pouco elevada) pode decorrer de tratamento parcial com insulina antes da chegada, jejum ou dieta com pouco carboidrato e muita gordura.",
    "secao": "CAD euglicêmica",
    "cit": [
     [
      0,
-     13222,
-     125
+     13075,
+     272
     ]
    ],
-   "cit_sha": "a321844b29cbf8b7"
+   "cit_sha": "8dd52781a44a6f5b"
   },
   {
    "afirmacao": "A CAD euglicêmica pode ocorrer em quem usa inibidor de SGLT2 ou agonista do receptor de GLP-1, sobretudo com restrição extrema de carboidrato ou interrupção inadvertida da insulina.",
@@ -148,10 +170,15 @@
     [
      0,
      13773,
-     93
+     103
+    ],
+    [
+     0,
+     13984,
+     135
     ]
    ],
-   "cit_sha": "8ff7eb525cb4d57d"
+   "cit_sha": "7294ac532b56421f"
   },
   {
    "afirmacao": "A frequência de CAD no diagnóstico do DM1 varia de 15% a 75% e aumentou recentemente em vários países.",
@@ -255,16 +282,16 @@
    "cit_sha": "104fd59b346d4600"
   },
   {
-   "afirmacao": "A insulina nunca deve correr em equipo por gravidade nem dividir extensão de múltiplas vias com infusão não controlada; ela precisa de bomba volumétrica própria.",
+   "afirmacao": "A insulina precisa de bomba volumétrica própria: nunca deve correr em equipo por gravidade nem dividir extensão de múltiplas vias com infusão não controlada.",
    "secao": "Avaliação inicial",
    "cit": [
     [
      0,
-     21385,
-     130
+     21187,
+     329
     ]
    ],
-   "cit_sha": "ee4df6347e9bba84"
+   "cit_sha": "d19c69818404d59e"
   },
   {
    "afirmacao": "Evite cateter venoso central na CAD da criança, salvo necessidade absoluta, pelo alto risco de trombose; se colocado, retire assim que o estado clínico permitir.",
@@ -327,16 +354,62 @@
    "cit_sha": "d7cf071ea647173b"
   },
   {
-   "afirmacao": "Os exames predizem a gravidade da desidratação melhor que os sinais clínicos.",
+   "afirmacao": "Os exames predizem a gravidade da desidratação melhor que os sinais clínicos: desidratação grave é mais provável com ureia nitrogenada >20 mg/dL (7,1 mmol/L) ou pH <7,1.",
    "secao": "Avaliação inicial",
    "cit": [
     [
      0,
      24618,
-     76
+     184
     ]
    ],
-   "cit_sha": "4a198ccd1db79328"
+   "cit_sha": "8ce2d4f29ea527ed"
+  },
+  {
+   "afirmacao": "Exceção à regra de evitar intubação: criança inconsciente ou muito obnubilada, sem reflexos de proteção da via aérea. Garanta a via aérea com intubação em sequência rápida e passe sonda nasogástrica com aspiração contínua. Dê oxigênio se houver choque ou comprometimento circulatório.",
+   "secao": "Avaliação inicial",
+   "cit": [
+    [
+     0,
+     19797,
+     289
+    ]
+   ],
+   "cit_sha": "75e48cf6478d35ea"
+  },
+  {
+   "afirmacao": "Avaliação inicial na suspeita de CAD: peso, sinais vitais, consciência, glicemia e cetona à beira do leito, pH venoso, pCO2, glicose, eletrólitos, ureia, creatinina, cálcio, magnésio e fosfato.",
+   "secao": "Avaliação inicial",
+   "cit": [
+    [
+     0,
+     18168,
+     89
+    ],
+    [
+     0,
+     18261,
+     166
+    ],
+    [
+     0,
+     18430,
+     32
+    ]
+   ],
+   "cit_sha": "d61aa0c6c618c012"
+  },
+  {
+   "afirmacao": "Sondagem vesical não é recomendada na CAD; considere-a só na criança inconsciente ou gravemente doente.",
+   "secao": "Avaliação inicial",
+   "cit": [
+    [
+     0,
+     24913,
+     107
+    ]
+   ],
+   "cit_sha": "33e7bf9b40c8b2a2"
   },
   {
    "afirmacao": "Considere terapia intensiva imediata na CAD grave com sinais de doença crítica: sintomas prolongados, circulação comprometida, consciência alterada ou fatores de risco para lesão cerebral (idade <5 anos, pH <7,1, pCO2 <21 mmHg, ureia nitrogenada >20 mg/dL ou osmolalidade efetiva >320 mOsm/kg).",
@@ -387,6 +460,35 @@
    "cit_sha": "356b6fc2a0841e0e"
   },
   {
+   "afirmacao": "Fora os casos leves e sem complicação, a CAD da criança deve ser tratada em terapia intensiva ou em unidade de diabetes experiente.",
+   "secao": "Onde tratar",
+   "cit": [
+    [
+     0,
+     60908,
+     93
+    ]
+   ],
+   "cit_sha": "bc5855ce3c083327"
+  },
+  {
+   "afirmacao": "Hiperglicemia com cetose pode ser tratada em casa quando a criança já tem diabetes conhecido, o cuidador foi treinado para dias de doença, não há vômitos nem desidratação importante e uma equipe de diabetes experiente orienta.",
+   "secao": "Onde tratar",
+   "cit": [
+    [
+     0,
+     26743,
+     172
+    ],
+    [
+     0,
+     26916,
+     197
+    ]
+   ],
+   "cit_sha": "5c17ff22132c904c"
+  },
+  {
    "afirmacao": "EXPANSÃO na CAD da criança: iniciar de imediato com salina a 0,9%, 10 a 20 mL/kg em 20 a 30 minutos; com perfusão periférica ruim, o bolus inicial é de 20 mL/kg, e pode ser repetido se a circulação seguir ruim.",
    "secao": "Fluidos",
    "cit": [
@@ -423,28 +525,28 @@
    "cit_sha": "38f96bfd3eb31c13"
   },
   {
-   "afirmacao": "O volume do bolus inicial é descontado do déficit a repor em 24 a 48 horas.",
+   "afirmacao": "Some a manutenção e reponha o déficit estimado em 24 a 48 horas, descontando dele o volume do bolus inicial (o volume dado para tratar choque é contado à parte).",
    "secao": "Fluidos",
    "cit": [
     [
      0,
-     35901,
-     66
+     35822,
+     145
     ]
    ],
-   "cit_sha": "26967287af9e7dfe"
+   "cit_sha": "ef28430438693317"
   },
   {
-   "afirmacao": "CHOQUE na CAD: ressuscitar como choque séptico pediátrico, com alíquotas de 10 a 20 mL/kg na primeira hora, reavaliando após cada bolus, antibiótico empírico e consideração precoce de droga vasoativa se o choque persistir.",
+   "afirmacao": "CHOQUE na CAD: ressuscitar como choque séptico pediátrico, com alíquotas de 10 a 20 mL/kg na primeira hora, reavaliando após cada bolus, antibiótico empírico e consideração precoce de droga vasoativa se o choque persistir apesar de volume adequado.",
    "secao": "Fluidos",
    "cit": [
     [
      0,
-     33445,
-     239
+     33358,
+     326
     ]
    ],
-   "cit_sha": "e4a4508f0bfcb9b1"
+   "cit_sha": "e0db716301a008dd"
   },
   {
    "afirmacao": "O volume dado para tratar o choque é contado à parte do cálculo do déficit.",
@@ -471,16 +573,16 @@
    "cit_sha": "000dce16a40715d4"
   },
   {
-   "afirmacao": "Solução balanceada exige cautela com hipercalemia (K >5,5 mmol/L) ou falência renal na chegada; nesses casos, a salina a 0,9% é preferida no bolus inicial.",
+   "afirmacao": "Solução balanceada (Ringer lactato, Hartmann ou Plasmalyte) pode ser usada na expansão como alternativa à salina, com cautela se houver hipercalemia (K >5,5 mmol/L) ou falência renal na chegada; nesses casos, a salina a 0,9% é preferida no bolus inicial.",
    "secao": "Fluidos",
    "cit": [
     [
      0,
-     34117,
-     194
+     33931,
+     380
     ]
    ],
-   "cit_sha": "21ae773a2e8a4ccb"
+   "cit_sha": "61a56dfffa639bac"
   },
   {
    "afirmacao": "O ensaio PECARN FLUID, com 1.389 crianças, comparou infusão lenta e rápida, com salina a 0,45% ou a 0,9%.",
@@ -488,11 +590,11 @@
    "cit": [
     [
      0,
-     30104,
-     127
+     30033,
+     198
     ]
    ],
-   "cit_sha": "4c93c2a573d3962b"
+   "cit_sha": "08cb0abe0f71823d"
   },
   {
    "afirmacao": "O PECARN FLUID não mostrou diferença entre os braços na frequência de alteração da consciência ou de lesão cerebral clínica, e o desfecho neurocognitivo de longo prazo foi semelhante.",
@@ -548,13 +650,13 @@
    "cit_sha": "6e7de4a1c12c815f"
   },
   {
-   "afirmacao": "Se o cálculo na criança com obesidade passar do habitual do adulto, usar o protocolo do adulto: máximo de 1 litro por bolus e de 500 mL/hora na infusão de manutenção.",
+   "afirmacao": "Se o cálculo na criança com obesidade passar do habitual do adulto, pode-se usar o protocolo do adulto: máximo de 1 litro por bolus e de 500 mL/hora na infusão de manutenção.",
    "secao": "Fluidos",
    "cit": [
     [
      0,
-     36898,
-     74
+     36804,
+     168
     ],
     [
      0,
@@ -562,7 +664,31 @@
      57
     ]
    ],
-   "cit_sha": "5539043da58ba0a5"
+   "cit_sha": "b6eebb73f4882100"
+  },
+  {
+   "afirmacao": "Fluido IV recebido em outro serviço antes da avaliação deve entrar no cálculo do déficit e da reposição.",
+   "secao": "Fluidos",
+   "cit": [
+    [
+     0,
+     34312,
+     90
+    ]
+   ],
+   "cit_sha": "97cea6fe8e64451e"
+  },
+  {
+   "afirmacao": "Solução balanceada não é recomendada de rotina no tratamento da CAD, porque a reposição de fosfato, se necessária, exige infusão separada.",
+   "secao": "Fluidos",
+   "cit": [
+    [
+     0,
+     57025,
+     158
+    ]
+   ],
+   "cit_sha": "05e580d14c8a3961"
   },
   {
    "afirmacao": "O potássio INTRACELULAR está depletado em toda criança com CAD, seja o potássio sérico normal, alto ou baixo na chegada.",
@@ -649,7 +775,7 @@
    "cit_sha": "eb591a1076fe4068"
   },
   {
-   "afirmacao": "Se a hipocalemia não corrigir logo e a acidose piorar, pode-se considerar insulina em dose baixa (basal subcutânea ou infusão IV em dose baixa) com o potássio correndo.",
+   "afirmacao": "Se a hipocalemia da chegada não corrigir logo e a acidose piorar, considere insulina em dose baixa (basal subcutânea ou infusão IV em dose baixa) com o potássio correndo.",
    "secao": "Potássio",
    "cit": [
     [
@@ -697,16 +823,16 @@
    "cit_sha": "d0b67a6e208e518e"
   },
   {
-   "afirmacao": "Fora da hipocalemia grave, não suspenda a insulina por completo: a cetogênese continuaria e agravaria a acidose.",
+   "afirmacao": "Na hipocalemia que não é grave, a insulina pode ser reduzida, mas não suspensa por completo: a cetogênese continuaria e agravaria a acidose.",
    "secao": "Potássio",
    "cit": [
     [
      0,
-     42595,
-     145
+     42487,
+     253
     ]
    ],
-   "cit_sha": "019cbe4de3b4cc34"
+   "cit_sha": "699dc070444aa87a"
   },
   {
    "afirmacao": "Potássio <3,0 mmol/L em qualquer momento do tratamento: segurar a insulina até K ≥3,0 mmol/L.",
@@ -721,16 +847,62 @@
    "cit_sha": "4290401761b4167b"
   },
   {
-   "afirmacao": "Sem dosagem rápida de potássio, o eletrocardiograma ajuda: onda T alta, apiculada e simétrica e QT curto sugerem hipercalemia.",
+   "afirmacao": "Sem dosagem rápida de potássio, o eletrocardiograma pode ajudar: onda T alta, apiculada e simétrica e QT curto sugerem hipercalemia; PR prolongado e QT aparentemente longo, por fusão das ondas T e U, indicam hipocalemia.",
    "secao": "Potássio",
    "cit": [
     [
      0,
-     41512,
-     95
+     41274,
+     161
+    ],
+    [
+     0,
+     41436,
+     171
     ]
    ],
-   "cit_sha": "7d760f8f961f1ff6"
+   "cit_sha": "8743b73d55d0a37c"
+  },
+  {
+   "afirmacao": "A reposição de potássio é necessária na CAD da criança, EXCETO se houver falência renal; salvo situação incomum, começa com 40 mmol/L no soro.",
+   "secao": "Potássio",
+   "cit": [
+    [
+     0,
+     37544,
+     178
+    ]
+   ],
+   "cit_sha": "35851f3bbc555c5c"
+  },
+  {
+   "afirmacao": "Potássio <3,0 mmol/L durante o tratamento: subir a concentração do soro para 60 mmol/L SÓ com acesso venoso central; em veia periférica, manter 40 mmol/L e aumentar a velocidade do fluido dentro do volume prescrito. Dosar o potássio a cada 30 a 60 minutos até K ≥3,0 mmol/L e vigiar a diurese: abaixo de 1 mL/kg/h há risco de hipercalemia de rebote.",
+   "secao": "Potássio",
+   "cit": [
+    [
+     0,
+     43102,
+     175
+    ],
+    [
+     0,
+     43278,
+     261
+    ]
+   ],
+   "cit_sha": "0ec32780a44123ee"
+  },
+  {
+   "afirmacao": "Na reposição de potássio da hipocalemia importante durante o tratamento, a velocidade não passa de 0,5 mmol/kg/h, com monitor cardíaco contínuo.",
+   "secao": "Potássio",
+   "cit": [
+    [
+     0,
+     44576,
+     73
+    ]
+   ],
+   "cit_sha": "34c41101e2d25878"
   },
   {
    "afirmacao": "Hipofosfatemia grave (<1,5 mg/dL, ou 0,48 mmol/L) deve ser tratada prontamente, mesmo sem sintomas.",
@@ -757,16 +929,21 @@
    "cit_sha": "6d5152b36307bd01"
   },
   {
-   "afirmacao": "A reposição rotineira de fosfato pode ser considerada onde estiver disponível.",
+   "afirmacao": "Considere a reposição rotineira de fosfato onde houver o recurso, e considere-a fortemente com acidose grave, CAD hiperosmolar, HbA1c mais alta, sintomas prolongados, anemia ou fosfato inicial baixo.",
    "secao": "Fosfato",
    "cit": [
     [
      0,
      43736,
-     68
+     241
+    ],
+    [
+     0,
+     44005,
+     86
     ]
    ],
-   "cit_sha": "8db3fd794e86e715"
+   "cit_sha": "6facfb86ae57141e"
   },
   {
    "afirmacao": "Durante a infusão de fosfato, monitorar cálcio e magnésio para evitar hipocalcemia.",
@@ -791,6 +968,18 @@
     ]
    ],
    "cit_sha": "c754d89a05ae45e1"
+  },
+  {
+   "afirmacao": "Na hipofosfatemia grave, com ou sem sintomas, a infusão de insulina pode precisar ser reduzida ou suspensa temporariamente até o fósforo subir.",
+   "secao": "Fosfato",
+   "cit": [
+    [
+     0,
+     45539,
+     212
+    ]
+   ],
+   "cit_sha": "c6498968b8a320f8"
   },
   {
    "afirmacao": "A infusão de insulina na criança só começa depois da ressuscitação volêmica inicial, passada pelo menos 1 hora do início dos fluidos, para reduzir complicação por hipovolemia.",
@@ -887,11 +1076,16 @@
    "cit": [
     [
      0,
+     47373,
+     89
+    ],
+    [
+     0,
      47465,
      149
     ]
    ],
-   "cit_sha": "90ae3aedb5ffa093"
+   "cit_sha": "84cf0395c42c1b42"
   },
   {
    "afirmacao": "GLICOSE no soro: acrescentar quando a glicemia cair abaixo de 300 mg/dL (17 mmol/L); enquanto houver cetoacidose, aumente a concentração de glicose em vez de parar ou reduzir a insulina.",
@@ -935,7 +1129,7 @@
    "cit_sha": "996181b630fdf6d0"
   },
   {
-   "afirmacao": "Reduzir a insulina só quando a hipoglicemia persiste apesar de glicose adequada, ou na hipocalemia ou hipofosfatemia grave: a redução precoce pode atrasar a resolução.",
+   "afirmacao": "Fora da sobreposição com a insulina basal subcutânea, considere reduzir a insulina IV só quando a hipoglicemia persistir apesar de glicose adequada, ou na hipocalemia ou hipofosfatemia grave: a redução precoce pode atrasar a resolução.",
    "secao": "Insulina",
    "cit": [
     [
@@ -995,6 +1189,71 @@
    "cit_sha": "691e734928407832"
   },
   {
+   "afirmacao": "A glicose entra no soro ANTES de a glicemia chegar a 300 mg/dL (17 mmol/L) se a queda for rápida, acima de 90 mg/dL por hora.",
+   "secao": "Insulina",
+   "cit": [
+    [
+     0,
+     51819,
+     117
+    ]
+   ],
+   "cit_sha": "6c3ef652a2dfda57"
+  },
+  {
+   "afirmacao": "A insulina IV começa 1 a 2 horas depois do início dos fluidos, desde que o potássio esteja ≥3,5 mmol/L.",
+   "secao": "Insulina",
+   "cit": [
+    [
+     0,
+     49084,
+     148
+    ]
+   ],
+   "cit_sha": "9ef6507bb829aa08"
+  },
+  {
+   "afirmacao": "A glicose acrescentada ao soro é, de início, a 5%, para evitar hipoglicemia e manter insulina suficiente para suprimir as cetonas.",
+   "secao": "Insulina",
+   "cit": [
+    [
+     0,
+     53296,
+     94
+    ]
+   ],
+   "cit_sha": "d04a4584c1291d92"
+  },
+  {
+   "afirmacao": "Não infunda insulina por acesso central, a menos que seja a única opção disponível: outras infusões podem interrompê-la.",
+   "secao": "Insulina",
+   "cit": [
+    [
+     0,
+     48892,
+     45
+    ],
+    [
+     0,
+     48986,
+     97
+    ]
+   ],
+   "cit_sha": "ba8391042faccefd"
+  },
+  {
+   "afirmacao": "Use via periférica dedicada para a insulina IV sempre que possível e preencha o equipo com a solução de insulina, para reduzir a perda por adsorção.",
+   "secao": "Insulina",
+   "cit": [
+    [
+     0,
+     50814,
+     226
+    ]
+   ],
+   "cit_sha": "b391081968cea96c"
+  },
+  {
    "afirmacao": "CAD LEVE sem complicação (pH >7,20 E bicarbonato de 10 a 18 mmol/L), com perfusão preservada e monitorização frequente: insulina subcutânea a cada 2 a 4 horas é alternativa viável quando a via IV não é possível ou falta leito de terapia intensiva.",
    "secao": "CAD leve por via subcutânea",
    "cit": [
@@ -1017,6 +1276,18 @@
     ]
    ],
    "cit_sha": "d43beb707d7e0c9a"
+  },
+  {
+   "afirmacao": "O protocolo detalhado da CAD leve com insulina subcutânea está no suplemento 2 e na Figura 5 do consenso ISPAD 2026.",
+   "secao": "CAD leve por via subcutânea",
+   "cit": [
+    [
+     0,
+     54978,
+     129
+    ]
+   ],
+   "cit_sha": "f46474f1a48ba2c6"
   },
   {
    "afirmacao": "BICARBONATO DE SÓDIO não é recomendado de rotina na CAD da criança: não acelera a resolução da acidose nem reduz a morbidade.",
@@ -1125,11 +1396,11 @@
    "cit": [
     [
      0,
-     58893,
-     163
+     58802,
+     254
     ]
    ],
-   "cit_sha": "dba2a62d5adb2202"
+   "cit_sha": "5fd4a3e7c8e7e15d"
   },
   {
    "afirmacao": "Quem usa bomba de insulina: religar a bomba 1 hora antes de parar a insulina IV; não aplicar basal subcutânea em quem vai voltar para a bomba.",
@@ -1144,7 +1415,7 @@
    "cit_sha": "857c94aae312b929"
   },
   {
-   "afirmacao": "Líquidos por via oral só depois de melhora clínica substancial e resolução da cetoacidose.",
+   "afirmacao": "Na CAD tratada por via intravenosa, líquidos por via oral só depois de melhora clínica substancial e resolução da cetoacidose.",
    "secao": "Transição",
    "cit": [
     [
@@ -1154,6 +1425,30 @@
     ]
    ],
    "cit_sha": "9cace537ab97c384"
+  },
+  {
+   "afirmacao": "Criança que ainda não tolera a via oral (intubada, com náusea ou vômitos): considere manter a insulina IV, porque só a basal subcutânea pode não evitar a volta da cetose.",
+   "secao": "Transição",
+   "cit": [
+    [
+     0,
+     59176,
+     202
+    ]
+   ],
+   "cit_sha": "a2777773bce30e61"
+  },
+  {
+   "afirmacao": "Depois da passagem para a insulina subcutânea, é preciso medir a glicemia antes de cada refeição, ao deitar e às 2 a 3 horas da manhã, ou usar CGM.",
+   "secao": "Transição",
+   "cit": [
+    [
+     0,
+     60663,
+     131
+    ]
+   ],
+   "cit_sha": "6a12e03da3fe95bf"
   },
   {
    "afirmacao": "Sinais vitais, estado neurológico, balanço hídrico e glicemia capilar: pelo menos de hora em hora.",
@@ -1180,16 +1475,16 @@
    "cit_sha": "7d683f4e5402f9f4"
   },
   {
-   "afirmacao": "Consciência e sinais vitais a cada 30 minutos podem ser necessários em menores de 2 anos, na acidose grave e em outras situações de alerta.",
+   "afirmacao": "Considere avaliar consciência e sinais vitais a cada 30 minutos em menores de 2 anos, na acidose grave, na alteração da consciência e na lesão renal aguda grave ou outra disfunção de órgão.",
    "secao": "Monitorização",
    "cit": [
     [
      0,
      62717,
-     172
+     261
     ]
    ],
-   "cit_sha": "bd7252fd4af09f9c"
+   "cit_sha": "4f002422d4a6fd69"
   },
   {
    "afirmacao": "O sensor de glicose (CGM) pode complementar, mas não substituir, a glicemia durante o tratamento da CAD.",
@@ -1197,11 +1492,16 @@
    "cit": [
     [
      0,
-     61138,
-     74
+     63798,
+     52
+    ],
+    [
+     0,
+     63851,
+     55
     ]
    ],
-   "cit_sha": "92eecbc49be1bb7f"
+   "cit_sha": "feedc26efba82d4a"
   },
   {
    "afirmacao": "O beta-hidroxibutirato capilar é confiável até 3 mmol/L e perde exatidão acima de 5 mmol/L.",
@@ -1214,6 +1514,18 @@
     ]
    ],
    "cit_sha": "5462ea85c9fb8cc3"
+  },
+  {
+   "afirmacao": "Monitorização cardíaca contínua é recomendada durante o tratamento da CAD na criança.",
+   "secao": "Monitorização",
+   "cit": [
+    [
+     0,
+     19410,
+     105
+    ]
+   ],
+   "cit_sha": "1b90aa0a5c349857"
   },
   {
    "afirmacao": "Lesão renal aguda ocorre em 41% a 83% das crianças internadas por CAD.",
@@ -1354,22 +1666,22 @@
     [
      0,
      73334,
-     185
+     256
     ]
    ],
-   "cit_sha": "2c709fae32eda30b"
+   "cit_sha": "3f0fc4dbb95204e4"
   },
   {
-   "afirmacao": "Não atrase o tratamento hiperosmolar para fazer imagem do crânio.",
+   "afirmacao": "Considere imagem do crânio para detectar infarto, hemorragia ou trombose cerebral, mas não atrase o tratamento hiperosmolar por causa dela.",
    "secao": "Lesão cerebral",
    "cit": [
     [
      0,
-     73937,
-     63
+     73798,
+     202
     ]
    ],
-   "cit_sha": "23f3845a9fbd7674"
+   "cit_sha": "1a4df649eaa2269e"
   },
   {
    "afirmacao": "Neuroimagem não é necessária para o diagnóstico: muitas crianças com lesão grave só mostram edema horas ou dias depois da piora neurológica.",
@@ -1384,16 +1696,57 @@
    "cit_sha": "9c4475af41b8a06b"
   },
   {
-   "afirmacao": "Se a intubação for inevitável, mantenha a pCO2 próxima da prevista para o grau de acidose; hipocapnia além disso associa-se a pior desfecho neurológico.",
+   "afirmacao": "Se a intubação for inevitável, mantenha a pCO2 próxima da prevista para o grau de acidose; evite hipocapnia além disso (pior desfecho neurológico), exceto quando necessária para tratar pressão intracraniana elevada clinicamente evidente.",
    "secao": "Lesão cerebral",
    "cit": [
     [
      0,
      74639,
-     190
+     292
     ]
    ],
-   "cit_sha": "e8ca1dadbb07bef4"
+   "cit_sha": "80eb058e94dd3bd5"
+  },
+  {
+   "afirmacao": "Critérios DIAGNÓSTICOS de lesão cerebral (um já fecha o diagnóstico): resposta motora ou verbal anormal à dor, postura de decorticação ou descerebração, paralisia de nervo craniano (sobretudo III, IV e VI) e padrão respiratório neurogênico anormal (gemência, taquipneia, Cheyne-Stokes, apneuse).",
+   "secao": "Lesão cerebral",
+   "cit": [
+    [
+     0,
+     72467,
+     103
+    ],
+    [
+     0,
+     72781,
+     152
+    ]
+   ],
+   "cit_sha": "5ed27653d42ed15e"
+  },
+  {
+   "afirmacao": "Na lesão cerebral, ajuste os fluidos para manter a pressão arterial normal: excesso de fluido pode aumentar o edema cerebral, e hipotensão pode comprometer a perfusão cerebral.",
+   "secao": "Lesão cerebral",
+   "cit": [
+    [
+     0,
+     74934,
+     217
+    ]
+   ],
+   "cit_sha": "39b2feefe5f4b51d"
+  },
+  {
+   "afirmacao": "Sem resposta ao manitol em 15 a 30 minutos, a salina hipertônica a 3% pode ser usada em acréscimo a ele.",
+   "secao": "Lesão cerebral",
+   "cit": [
+    [
+     0,
+     74247,
+     204
+    ]
+   ],
+   "cit_sha": "9247392151aeb683"
   },
   {
    "afirmacao": "Fatores de risco para CAD recorrente: CAD anterior, HbA1c mais alta, adolescência, comunidade desassistida, menor nível socioeconômico, insegurança alimentar e comorbidade psiquiátrica.",
@@ -1437,11 +1790,11 @@
    "cit": [
     [
      0,
-     78366,
-     202
+     78271,
+     375
     ]
    ],
-   "cit_sha": "3472eb6bd3660e71"
+   "cit_sha": "ef6c39677fed8d7e"
   },
   {
    "afirmacao": "As taxas de CAD com sistema automatizado (AID) são maiores que com bomba em alça aberta, e o esquema \"untethered\" ainda não foi avaliado com AID.",
@@ -1456,21 +1809,33 @@
    "cit_sha": "09eebad239797437"
   },
   {
-   "afirmacao": "EHH na criança e no adolescente: glicemia >600 mg/dL (33,3 mmol/L), pH venoso >7,30, bicarbonato >15 mmol/L, cetonemia ausente ou pequena e osmolalidade sérica efetiva >320 mOsm/kg.",
+   "afirmacao": "Assistente social e psicólogo clínico têm papel essencial no cuidado do jovem com CAD recorrente, sobretudo se houver suspeita de omissão de insulina.",
+   "secao": "Prevenção da recorrência",
+   "cit": [
+    [
+     0,
+     76184,
+     156
+    ]
+   ],
+   "cit_sha": "8aa18c6de6cae3f6"
+  },
+  {
+   "afirmacao": "EHH na criança e no adolescente: glicemia >600 mg/dL (33,3 mmol/L), pH venoso >7,30, bicarbonato >15 mmol/L, cetose ausente ou pequena (cetonúria <2+, beta-hidroxibutirato <1,5 mmol/L) e osmolalidade sérica efetiva >320 mOsm/kg.",
    "secao": "EHH na criança",
    "cit": [
     [
      0,
      10804,
-     211
+     268
     ],
     [
      0,
-     11088,
-     44
+     11075,
+     57
     ]
    ],
-   "cit_sha": "833ac1f7e0327b7b"
+   "cit_sha": "4d122279a4ef2f36"
   },
   {
    "afirmacao": "O corte de pH do EHH pediátrico passou a >7,30 (pH venoso) para se alinhar à maioria das diretrizes do adulto.",
@@ -1531,7 +1896,7 @@
    "cit_sha": "b4b52a34190ed156"
   },
   {
-   "afirmacao": "Metas de correção no EHH: osmolalidade 3 a 8 mOsm/kg/h, sódio <0,5 mmol/L/h e glicemia ≤5 mmol/L/h (≤90 mg/dL/h).",
+   "afirmacao": "EHH, velocidade recomendada de correção: osmolalidade 3 a 8 mOsm/kg/h, hipernatremia <0,5 mmol/L/h e glicemia ≤5 mmol/L/h (≤90 mg/dL/h).",
    "secao": "EHH na criança",
    "cit": [
     [
@@ -1603,9 +1968,14 @@
      0,
      88383,
      244
+    ],
+    [
+     0,
+     88744,
+     32
     ]
    ],
-   "cit_sha": "8f1d2ceec9853ca0"
+   "cit_sha": "b5aa4f5cb4cec561"
   },
   {
    "afirmacao": "No EHH, alteração da consciência é comum em adultos com osmolalidade acima de 320 mOsm/kg, mas o edema cerebral é raro.",
@@ -1632,6 +2002,151 @@
    "cit_sha": "caa43ebe51193a57"
   },
   {
+   "afirmacao": "A criança com EHH deve ser internada em terapia intensiva ou unidade equivalente, com equipe médica, enfermagem e laboratório especializados.",
+   "secao": "EHH na criança",
+   "cit": [
+    [
+     0,
+     82224,
+     144
+    ]
+   ],
+   "cit_sha": "b0c5a2a6f2f0bccb"
+  },
+  {
+   "afirmacao": "EHH, sódio: dosar com frequência, pelo menos a cada 2 horas, e ajustar a concentração de sódio do soro para uma queda gradual do sódio corrigido.",
+   "secao": "EHH na criança",
+   "cit": [
+    [
+     0,
+     83421,
+     86
+    ],
+    [
+     0,
+     83553,
+     85
+    ]
+   ],
+   "cit_sha": "abd12c56b2befd5f"
+  },
+  {
+   "afirmacao": "EHH: se a glicemia continuar caindo rápido, mais de 5 mmol/L (90 mg/dL) por hora, depois das primeiras horas, considere acrescentar glicose a 2,5% ou 5% ao soro de reidratação.",
+   "secao": "EHH na criança",
+   "cit": [
+    [
+     0,
+     84387,
+     170
+    ]
+   ],
+   "cit_sha": "daa7230c80a3ba72"
+  },
+  {
+   "afirmacao": "EHH: repita bolus de fluido rapidamente, se necessário, até restaurar a perfusão periférica, e volte à salina isotônica se a perfusão ou a hemodinâmica parecerem inadequadas enquanto a osmolalidade cai.",
+   "secao": "EHH na criança",
+   "cit": [
+    [
+     0,
+     83038,
+     85
+    ],
+    [
+     0,
+     83221,
+     197
+    ]
+   ],
+   "cit_sha": "dd6e3dfd040a738b"
+  },
+  {
+   "afirmacao": "EHH: ajuste a dose da insulina para a glicemia cair 3 a 4 mmol/L por hora (cerca de 50 a 75 mg/dL por hora).",
+   "secao": "EHH na criança",
+   "cit": [
+    [
+     0,
+     86341,
+     86
+    ],
+    [
+     0,
+     86430,
+     120
+    ]
+   ],
+   "cit_sha": "92b976925cdc40bb"
+  },
+  {
+   "afirmacao": "EHH, potássio: dosar a cada 2 a 3 horas com monitor cardíaco, e de hora em hora se houver hipocalemia; pode ser preciso repor mais, sobretudo depois de iniciar a insulina.",
+   "secao": "EHH na criança",
+   "cit": [
+    [
+     0,
+     86889,
+     284
+    ]
+   ],
+   "cit_sha": "42926eb36350b028"
+  },
+  {
+   "afirmacao": "EHH, fosfato: dosar a cada 2 a 3 horas; na hipofosfatemia, solução com metade de fosfato de potássio e metade de cloreto ou acetato de potássio repõe o fosfato sem hipocalcemia clinicamente relevante, em geral.",
+   "secao": "EHH na criança",
+   "cit": [
+    [
+     0,
+     87369,
+     254
+    ],
+    [
+     0,
+     87626,
+     70
+    ]
+   ],
+   "cit_sha": "fea5f69fba8859af"
+  },
+  {
+   "afirmacao": "EHH, magnésio: repor na hipomagnesemia grave (em geral <1,2 mg/dL, ou 0,5 mmol/L) com arritmia, hipocalemia refratária ou hipocalcemia: 25 a 50 mg/kg por dose, 3 a 4 doses, a cada 4 a 6 horas, no máximo 150 mg/minuto e 2 g/hora.",
+   "secao": "EHH na criança",
+   "cit": [
+    [
+     0,
+     87699,
+     403
+    ]
+   ],
+   "cit_sha": "941b35a728dd8ad2"
+  },
+  {
+   "afirmacao": "EHH, trombose venosa: considere profilaxia mecânica e farmacológica (heparina de baixo peso molecular), sobretudo acima de 12 anos e em quem tem cateter central e fica imóvel por mais de 24 a 48 horas.",
+   "secao": "EHH na criança",
+   "cit": [
+    [
+     0,
+     88128,
+     75
+    ],
+    [
+     0,
+     88206,
+     171
+    ]
+   ],
+   "cit_sha": "298daee3db1c011a"
+  },
+  {
+   "afirmacao": "No EHH, febre com elevação da creatinoquinase pode ser quadro semelhante à hipertermia maligna, de alta mortalidade: pode-se tratar com dantroleno, embora a mortalidade siga alta mesmo assim.",
+   "secao": "EHH na criança",
+   "cit": [
+    [
+     0,
+     88886,
+     441
+    ]
+   ],
+   "cit_sha": "56da4148f953481c"
+  },
+  {
    "afirmacao": "CAD HIPEROSMOLAR (quadro misto): preenche os critérios de CAD e tem glicemia >600 mg/dL (33,3 mmol/L) com osmolalidade efetiva >320 mOsm/kg; é pouco reconhecida, e o manejo inadequado pode aumentar as complicações.",
    "secao": "CAD hiperosmolar",
    "cit": [
@@ -1654,6 +2169,30 @@
     ]
    ],
    "cit_sha": "0b6590528e0485a6"
+  },
+  {
+   "afirmacao": "Na CAD hiperosmolar, a insulina provoca mais distúrbio eletrolítico e osmótico, com queda do volume circulante: pode ser preciso modificar o tratamento com insulina e intensificar a monitorização bioquímica e neurológica.",
+   "secao": "CAD hiperosmolar",
+   "cit": [
+    [
+     0,
+     52918,
+     377
+    ]
+   ],
+   "cit_sha": "36cd6aa1f8e34e65"
+  },
+  {
+   "afirmacao": "O protocolo da CAD hiperosmolar está no suplemento 4 e na Figura 8 do consenso ISPAD 2026.",
+   "secao": "CAD hiperosmolar",
+   "cit": [
+    [
+     0,
+     90204,
+     132
+    ]
+   ],
+   "cit_sha": "cd4a2c08d7116366"
   }
  ]
 }
