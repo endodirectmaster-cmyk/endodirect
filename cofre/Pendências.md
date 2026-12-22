@@ -66,7 +66,10 @@ o desenho, a segunda metade pode sair.
 O professor mandou o print da p. 15 do caderno. A alternativa A, a pergunta e a figura (eixos de idade e altura) entram
 com a lista de correções do Banco aprovada em 22/12 (*"pode aplicar tudo"*).
 
-## 🔄 Trilha das 68 aulas do EndoTEEM: em andamento (22/12/2026)
+## ✅ Trilha das 68 aulas do EndoTEEM: completa (22/12/2026)
+
+As 68 aulas têm tópicos, resumo e 8 questões (544), cada uma com redator e revisor independente. Primeira errata no ar
+(52 itens em 28 aulas). **Falta o ok do professor** para a segunda errata (114 itens) e para a segunda leva dos Resumos.
 
 Professor, 22/12: *"Pode começar as três"* (a terceira frente é esta). Vale no lugar do "não para agora" de 01/12.
 
