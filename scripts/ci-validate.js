@@ -3289,6 +3289,13 @@ try {
   const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
   fail('regressão do podcast só para assinantes falhou:\n' + out);
 }
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-duas-letras.js')], { stdio: 'pipe' });
+  ok('Banco, simulado, busca e caderno de erros: questão com duas letras aceitas pela banca');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão das duas letras aceitas falhou:\n' + out);
+}
 
 if (errors) { console.error(`\n${errors} verificação(ões) falharam.`); process.exit(1); }
 console.log('\nTodas as verificações passaram.');

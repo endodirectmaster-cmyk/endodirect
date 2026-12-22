@@ -1,6 +1,6 @@
 ---
 tags: [cofre, pendencias]
-atualizado: 2026-12-15
+atualizado: 2026-12-22
 ---
 
 # Pendências
@@ -61,45 +61,20 @@ Sobra uma observação de layout: o mapa `mm-ped-graves-2022` passou a ter um r�
 ("Dosar T4 livre, T3 livre e TSH; o T3 livre é o marcador mais sensível de hipertireoidismo franco"). Se estourar
 o desenho, a segunda metade pode sair.
 
-## ❓ TEEM2021-075: o OCR da prova engoliu a pergunta e uma alternativa (04/12/2026 — ESPERA O PROFESSOR)
+## ✅ TEEM2021-075: enunciado, alternativas e figura completos (22/12/2026)
 
-Questão de Endocrinologia Pediátrica (`provas[1552]`, code `TEEM2021-075`, gabarito C, ativa e gratuita). A
-importação por OCR da prova de 2021 quebrou em dois lugares:
+O professor mandou o print da p. 15 do caderno. A alternativa A, a pergunta e a figura (eixos de idade e altura) entram
+com a lista de correções do Banco aprovada em 22/12 (*"pode aplicar tudo"*).
 
-1. **A frase de fecho do enunciado ficou presa na alternativa A**, junto com o ruído do gráfico de crescimento:
-   `"3rd sB+ 145 1405) sá 135 130 125/50] … Age (years) Caso necessário, utilize o gráfico acima e escolha a conduta
-   CORRETA neste momento:"`. O `stem` termina em *"A curva de crescimento da paciente está na figura abaixo."* — sem
-   a pergunta. O ruído é redundante: o gráfico está em `/figuras/teem2021-q75.png` (268 KB, no ar).
-2. **A alternativa D guarda duas alternativas numa só:** `"Avaliar a função hipofisária completa e conduzir o
-   tratamento conforme os achados. D) Pela idade cronológica, iniciar estrogênio por 6 meses e a seguir, adicionar
-   progesterona."` O comentário discute B, C e D e chama de D a primeira metade ("a avaliação restrita à função
-   hipofisária não contempla a causa gonadal sugerida pelo FSH"), o que deixa a segunda metade órfã.
+## 🔄 Trilha das 68 aulas do EndoTEEM: em andamento (22/12/2026)
 
-**O que eu faria (e não fiz):** levar `"Caso necessário, utilize o gráfico acima e escolha a conduta CORRETA neste
-momento:"` para o fim do `stem`, separar a alternativa órfã e pôr o texto certo em A.
+Professor, 22/12: *"Pode começar as três"* (a terceira frente é esta). Vale no lugar do "não para agora" de 01/12.
 
-**O que só o professor decide:** se a alternativa A da prova original é mesmo *"Pela idade cronológica, iniciar
-estrogênio por 6 meses e a seguir, adicionar progesterona."* Nem o OCR nem o comentário guardam a A, e isto é prova
-oficial — reconstruir alternativa por dedução seria inventar. Com o "pode" dele e a confirmação da A, a gravação
-sai com backup, guarda por md5 do enunciado e das alternativas atuais, e conferência de que o resto do payload
-ficou idêntico.
-
-## 💤 ADORMECIDA — Trilha das 68 aulas do EndoTEEM (01/12/2026, "não para agora")
-
-Professor, 01/12: *"A ideia seria essa, mas não para agora. Vamos primeiro amadurecer. Se realmente prosseguirmos com
-essa ideia, a gente pode avançar para essa ideia. Mas já deixe no seu radar e na sua programação isso daí
-futuramente."* **NÃO COMEÇAR sem o "pode" dele.**
-
-- **O quê:** dar às 68 aulas do EndoTEEM a mesma trilha das aulas da EMC — tópicos "Nesta aula" (capítulos),
-  resumo fiel aos slides e 8 questões próprias por aula. Hoje as 68 têm só o vídeo (`caps`, `resumo` e `aulaQ` vazios).
-- **Como:** skills `capitulos-videoaula` (slides.sh + OCR) e `trilha-aula-emc` (redator e revisor independentes),
-  as mesmas já usadas nas aulas 105–107 da EMC. Pelo Claude Code, dentro do limite semanal; nunca pela API à parte.
-- **Tamanho:** 68 aulas × (ler slides + resumo + 8 questões revisadas) = vários dias de trabalho e uma fatia grande do
-  limite semanal. Fazer em lotes, no máximo 3 subagentes por vez, e medir o limite antes de cada lote.
-- **Por que importa:** é o que dá conforto para cobrar na faixa de R$ 3.000 a R$ 4.700 pelo curso (ver [[Decisões]],
-  01/12/2026). Sem isso, o EndoTEEM é vídeo + banco de questões.
-- **A checagem diária das videoaulas NÃO faz isso sozinha:** ela cobre capítulos dos Resumos, da EMC e do
-  Endocrinologia Essencial, e resumo/questões só da EMC; o EndoTEEM está fora de propósito. Confirmado em 01/12.
+- Tópicos "Nesta aula": nas 68 aulas desde 22/12.
+- Resumo e 8 questões por aula: redator e revisor independentes, gravação em lotes, no máximo 3 agentes por vez. O que já
+  entrou está no próprio banco (`adm_cursos[k].resumo` não vazio, curso `endoteem`).
+- O resumo e as questões trazem o valor vigente quando o slide erra ou ficou superado; o vídeo não muda. Os erros de slide
+  de maior risco vão para uma linha de errata embaixo do vídeo, com prévia antes (lista aprovada, decisão 11).
 
 ## 🤖 Rotina diária do Claude Code (Mural sem a API) — 30/11
 

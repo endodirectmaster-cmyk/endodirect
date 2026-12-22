@@ -99,7 +99,7 @@ function ambiente(provas, valores) {
     DB: { perf: {}, sf_results: [] }, comparou: null,
   };
   vm.createContext(ctx);
-  const fontes = ['stemTexto', 'stemHTML', 'canonSub', 'qChaveTeem', 'semCopiaTeem', 'provasPool', 'filterProvas',
+  const fontes = ['stemTexto', 'stemHTML', 'qLetras', 'qAcerta', 'qGabarito', 'canonSub', 'qChaveTeem', 'semCopiaTeem', 'provasPool', 'filterProvas',
     'sfEhDisc', 'sfPtsTxt', 'sfRespondida', 'sfQtd', 'sfTipoEscolhido', 'sfFiltros', 'sfPools', 'sfEmbaralha', 'sfComposicao', 'sfSorteia',
     'sfTempoMin', 'sfTempoProva', 'sfDuracaoTxt', 'sfTempoHTML', 'sfQtdEscolhida', 'sfQtdOpcoes', 'startSFTimer',
     'sfMsgVazia', 'sfDispAtualiza', 'renderSFPrev', 'startSimFull', 'buildSFNav', 'sfContaRespondidas', 'renderSFQuestion',
