@@ -283,6 +283,9 @@ ok('sem data de publicação, a hora do radar serve de reserva', dp({ at: 1 }) =
   ok('🧨 artigo antigo: "Na prática" sem veredito mostra o que os autores concluem, sem carimbar nada',
     /conclusão do card antigo/.test($('.mv-lado-np').textContent) && !$('.mv-np-v'));
   ok('artigo sem texto completo é marcado como "Baseado no resumo"', /Baseado no resumo/.test(alvo.textContent));
+  // Diretriz e consenso ficam fora da escala: a ficha saía com "Nível de evidência: 0 de 5" (22/12/2026).
+  alvo.innerHTML = vm.runInContext('(function(){var t=muralTipoMeta;muralTipoMeta=function(){return {nome:"Consenso",cls:"x",nivel:0,rot:"Consenso ISPAD 2026",humanos:true};};var h=muralFichaHTML(' + JSON.stringify(ART) + ',{});muralTipoMeta=t;return h;})()', ctx);
+  ok('🧨 diretriz e consenso: a ficha não mostra "0 de 5"', !/0 de 5|Nível de evidência/.test(alvo.textContent) && /Consenso/.test(alvo.textContent));
 }
 
 // ── 4. CSS: sem hifenização, coluna fixa e a ordem do celular ────────────────
