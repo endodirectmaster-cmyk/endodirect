@@ -8,6 +8,38 @@ atualizado: 2026-12-22
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **✍️ REGRAS DE ESCRITA NO NÚCLEO DA IA (2026-12-22, v661).** Professor, diante de "Núcleo da IA: espera o seu
+  'pode'" (a lista do item v658, logo abaixo): *"pode"*. No `CLINICAL_GUIDELINES` só mudou a palavra ou a
+  construção; nenhuma conduta, número ou indicação mudou.
+  - **A lista (17 itens, 20 trechos):** "basta um" → "um deles é suficiente"; "a TC isolada NÃO basta" → "NÃO é
+    suficiente"; "é OBESA pela AAP/CDC" → "tem OBESIDADE"; somatrogon → somatrogona; fT4 (4× no CH congênito) e
+    "fT4, fT3" (Graves pediátrica) → T4 livre / T3 livre; "⚠️ A ORDEM IMPORTA:" → "⚠️ SEQUÊNCIA:"; "quem já sabe ser
+    diabético" → "ter diabetes"; "em AID bastam 8–10 g" → "em AID, 8–10 g são suficientes"; "Ou seja:" (GIOP) →
+    "Ou seja,"; teplizumab → teplizumabe; "no desmame. DESMAME:" → "na redução gradual. REDUÇÃO GRADUAL:"; "o
+    tolvaptan" → "a tolvaptana"; "NÃO é exceção ao teto: o teto dele é MENOR" → "Nesse paciente o teto é MENOR";
+    "registro não é disponibilidade:" → "o registro não garante disponibilidade;"; Crenessity®; "ICFEp obesa" →
+    "ICFEp com obesidade".
+  - **DCB conferida na Anvisa (gov.br):** somatrogona é a DCB 12612 (voto da ROP 14/2023, que cita o produto
+    registrado no país como Genryzon®) e está na lista consolidada de ago/2024, junto de tolvaptana, teplizumabe,
+    insulina icodeca e volanesorsena. Orforgliprona (DCB 12946) e insulina alfaefsitora (DCB 12952) entraram pelo
+    Voto 279/2025 (ROP 16/2025).
+  - **Extra da mesma regra, fora da lista:** "costumam bastar" (TSH do 3º trimestre, ATA 2026) → "costumam ser
+    suficientes".
+  - **Nomes que FICAM como estão (professor, 22/12, sobre as trocas extras propostas):** *"Os abaixo pode manter:
+    icodec, efsitora alfa, orforglipron, volanesorsen"*. O agente tinha trocado para icodeca, alfaefsitora,
+    orforgliprona e volanesorsena (DCB da Anvisa); as 10 ocorrências voltaram ao nome original antes de publicar.
+    Não trocar esses quatro nomes por DCB no núcleo. As entradas que já escreviam orforgliprona e volanesorsena
+    ficaram como estavam.
+  - **Amarras:** o mesmo trecho trocado no `nucleo_citado` de 13LROrA3, 1N2A6cHW, 1ONbXDpp, 1R37X3uQ, 1vRlLOwy e
+    hipo-3 e no `conflito` de 1N2A6cHW e 1R37X3uQ. Em `lib/clinical-deep-data.js` só havia o Crenessity (vem do
+    `conflito` de 1N2A6cHW), trocado à mão porque o corpus dos artigos não fica nesta máquina; `--conferir` ✓ (72
+    blocos). Os 26 fatos com `nucleo_sha` foram relidos contra o núcleo novo (gestação ATA 2026, Graves pediátrica,
+    teplizumabe ~2 anos, HPT 5º Workshop, vitamina D, fosfatase alcalina, mitotano) e seguem certos; selo
+    36b207ffa33c → 92c42ce4b978. 44 ressalvas ✓. Núcleo com 90.283 de 92.000 caracteres (folga 1.717).
+    `test-hipoglicemia.js` passou a procurar a frase nova da ressalva do AID.
+  - **Ficaram, para ele decidir:** FEZOLINETANTE e ELINZANETANTE (DCB fezolinetanto e elinzanetanto; o primeiro já
+    está nas Pendências), "icosapenta de etila" (DCB icosapente) e olezarsen (sem DCB achada no gov.br; a base
+    profunda escreve olezarsena). Não são nome em inglês, ou não têm DCB confirmada.
 - **🎙️ DESCRIÇÃO DO PODCAST EM TÓPICOS (2026-12-22, v660).** Professor, vendo o cartão do FD 114: *"A descrição do
   episódio aqui ficou esquisita, ficou como texto contínuo, corrido, e não em formato de tópicos, como da imagem anexo
   sugestiva do Claude Chat."*
