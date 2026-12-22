@@ -8,7 +8,7 @@ atualizado: 2026-12-22
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
-- **✍️ REGRAS DE ESCRITA NO NÚCLEO DA IA (2026-12-22, v659).** Professor, diante de "Núcleo da IA: espera o seu
+- **✍️ REGRAS DE ESCRITA NO NÚCLEO DA IA (2026-12-22, v661).** Professor, diante de "Núcleo da IA: espera o seu
   'pode'" (a lista do item v658, logo abaixo): *"pode"*. No `CLINICAL_GUIDELINES` só mudou a palavra ou a
   construção; nenhuma conduta, número ou indicação mudou.
   - **A lista (17 itens, 20 trechos):** "basta um" → "um deles é suficiente"; "a TC isolada NÃO basta" → "NÃO é
