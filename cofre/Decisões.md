@@ -8,6 +8,7 @@ atualizado: 2026-12-22
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🧹 DESTAQUE DA QUESTÃO DO DIA NO PAINEL (2026-12-22, v665).** Professor, por voz, com print: *"retirar essa parte que tem primeiro da fila, 120 na fila, arte pronta [...] não precisa aparecer isso"* e *"trocar a ordem da informação do título"*. O cartão "Próxima publicação" passa a dizer "Questão do Dia e Story das 18h" e mostra só a subespecialidade. O total da fila continua na aba Fila, e a situação da arte, no rodapé do cartão e em cada linha da fila.
 - **✅ LISTA DE CORREÇÕES DO BANCO, DOS RESUMOS E DA IA: APROVADA INTEIRA (2026-12-22, v664).** Professor: *"pode aplicar tudo"*. Vale para as 528 questões e as 14 decisões da página de aprovação.
   - **Duas letras aceitas:** a questão guarda `answer` e `aceitas` (TEEM 2021, q. 31, e TEEM 2023, q. 18: A e D). `qAcerta`/`qLetras`/`qGabarito` valem no Banco, no simulado, na busca e no caderno de erros. Se o gabarito for editado para fora de `aceitas`, vale só o novo. Teste: `scripts/test-duas-letras.js`.
   - **Prova oficial guarda a palavra da banca:** a revisão de escrita não troca texto de enunciado nem de alternativa do TEEM, ENARE e USP. Continuam "com hipertensão", "com diabetes" e "com obesidade". Erro impresso no caderno (unidade, lado) é corrigido no enunciado e avisado no comentário.

@@ -94,7 +94,7 @@ ok(bt(-1) && bt(-1).disabled && bt(1) && !bt(1).disabled, 'na 1ª página, "Ante
 ok(/próxima/.test(norm(linhas()[0].textContent)), 'a 1ª da página 1 é a "próxima"');
 ok(linhas()[0].getAttribute('data-ig-idx') === '1', 'o cartão usa o índice de igStories (a postada vem antes)');
 ok(main.querySelector('#ig-fila-lista').getAttribute('data-ini') === '0', 'a lista diz onde a página começa (data-ini)');
-ok(/1ª da fila · 25 na fila/.test(norm((main.querySelector('#ig-prox') || {}).textContent)), 'o destaque segue contando a fila inteira');
+ok(main.querySelector('#ig-prox') && !/da fila|na fila/.test(norm(main.querySelector('#ig-prox .ig-hero-meta').textContent)), 'o destaque não repete a posição nem o total da fila (professor, 22/12/2026)');
 
 bt(1).dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
 ok(stems()[0] === 'Questão número 6 da fila?' && linhas().length === 5, '🧨 "Próxima" mostra da 6ª à 10ª');
