@@ -53,6 +53,7 @@ vm.runInContext(`
   var goPanel=function(){};
   function admIco(n){return '<svg data-ico="'+n+'"></svg>';}
   function textoCompra(site,app){return site;}
+  function podTelaLigar(){} // a tela do episódio tem teste próprio: test-podcast-tela.js
 `, ctx);
 const cab = (html.match(/\nvar POD_REF_CAB=[^\n]+\n/) || [''])[0]
   + (html.match(/\nvar POD_ABERTURA=[^\n]+\n/) || [''])[0]
