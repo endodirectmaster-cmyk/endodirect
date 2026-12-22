@@ -157,7 +157,7 @@ async function main() {
   ok(/id="adm-curso-file" accept="video\//.test(html), 'formulário da aula dos cursos aceita arquivo');
   ok(/uploadAdminAssetResumable\(arq,'cursos\/videos\/'\+/.test(html), 'arquivo da aula sobe em cursos/videos/<curso>');
   ok(/if\(arqNovo&&aulaSalva\)bunnyEnviarAula\(aulaSalva\.curso,aulaSalva,'src',aulaSalva\.title,persistCursos\);/.test(html), 'aula salva com arquivo novo: pede ao Bunny do curso');
-  ok(/if\(arqNovo&&arqNovo\.trocaVideo\)\{delete aulaSalva\.caps;delete aulaSalva\.bunny;\}/.test(html), 'vídeo trocado: tópicos e pedido antigos saem');
+  ok(/if\(arqNovo&&arqNovo\.trocaVideo\)\{delete aulaSalva\.caps;delete aulaSalva\.errata;delete aulaSalva\.bunny;\}/.test(html), 'vídeo trocado: tópicos, errata e pedido antigos saem');
   ok(/grava\(v\);bunnyEnviarAula\('resumos',v,'src',titulo,persistDiretrizes\);/.test(html), 'Resumos: pede ao Bunny depois do envio');
   ok(/if\(videoNoStorage\(c\.src\)\)meta\+=/.test(html), 'cartão da aula no painel mostra que ainda está no Storage');
 

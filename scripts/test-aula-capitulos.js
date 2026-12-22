@@ -42,7 +42,7 @@ const caixa = { console };
 vm.createContext(caixa);
 vm.runInContext(
   ['esc', 'ytId', 'vimeoId', 'playerEmbed',
-   'capSegundos', 'capsParse', 'capsNormaliza', 'capsFmt', 'capsTexto', 'aulaCaps', 'aulaCapsHTML']
+   'capSegundos', 'capsParse', 'capsNormaliza', 'capsFmt', 'capsTexto', 'aulaCaps', 'aulaCapsHTML', 'aulaErrataHTML']
     .map(corpo).join('\n'), caixa);
 const { playerEmbed, capsParse, capsFmt, capsTexto, aulaCapsHTML } = caixa;
 
@@ -153,13 +153,14 @@ const { playerEmbed, capsParse, capsFmt, capsTexto, aulaCapsHTML } = caixa;
 
   // A ORDEM NA TELA é o pedido: vídeo em cima, capítulos embaixo. Desde 14/11/2026 (pedido do
   // professor: o texto da aula "logo abaixo da videoaula e acima dos tópicos"), a descrição vem
-  // entre o vídeo e os capítulos — e nada mais.
+  // entre o vídeo e os capítulos; e, desde 22/12/2026 (professor: "Publicar a errata"), a errata, só nas
+  // aulas que têm uma, entre o texto e os tópicos — e nada mais.
   ['aula-tab-body', 'adm-aula-tab-body'].forEach(function (id) {
     const corpoTab = html.slice(0, html.indexOf("'<div id=\"" + id + "\">'"));
     const ultimo = corpoTab.lastIndexOf('playerEmbed(c)');
     const entre = ultimo > 0 ? corpoTab.slice(ultimo + 'playerEmbed(c)'.length, corpoTab.indexOf('aulaCapsHTML(c)', ultimo)) : '';
     ok(ultimo > 0 && corpoTab.indexOf('aulaCapsHTML(c)', ultimo) > ultimo
-      && /^\+'<\/div>'\+\(c\.desc\?'<div class="aula-desc"[^']*'\+esc\(c\.desc\)\+'<\/div>':''\)\+$/.test(entre),
+      && /^\+'<\/div>'\+\(c\.desc\?'<div class="aula-desc"[^']*'\+esc\(c\.desc\)\+'<\/div>':''\)\+aulaErrataHTML\(c\)\+$/.test(entre),
       '🧨 em `' + id + '` os capítulos não vêm logo depois do vídeo e da descrição — o professor pediu a aula em cima, o texto da aula e os capítulos embaixo (' + entre + ')');
   });
 }
@@ -173,6 +174,19 @@ const { playerEmbed, capsParse, capsFmt, capsTexto, aulaCapsHTML } = caixa;
     '🧨 o campo de capítulos existe mas NÃO é lido ao salvar — o professor digitaria e perderia');
   ok(/capsTexto\(ed\.caps\)/.test(html),
     '🧨 ao reabrir a aula para editar o campo volta vazio — salvar de novo apagaria os capítulos');
+}
+
+// ── ERRATA DA VIDEOAULA (22/12/2026; professor: "Publicar a errata") ───────────
+{
+  const h = caixa.aulaErrataHTML({ errata: [{ t: 125, txt: 'Segundo <b>' }, { t: 61, txt: 'Primeiro' }, { t: 5, txt: '' }] });
+  ok(h.indexOf('Primeiro') > 0 && h.indexOf('Primeiro') < h.indexOf('Segundo'), '⚠️ a errata não sai na ordem do vídeo');
+  ok(/data-cap="61"/.test(h) && h.includes(capsFmt(61)), '⚠️ a errata perdeu o minuto que leva o vídeo ao slide');
+  ok(h.includes('Segundo &lt;b&gt;'), '🧨 o texto da errata entra sem escape');
+  ok((h.match(/class="aula-err"/g) || []).length === 2, '⚠️ item sem texto aparece na errata');
+  ok(caixa.aulaErrataHTML({}) === '' && caixa.aulaErrataHTML({ errata: [] }) === '', '⚠️ aula sem errata mostra o quadro vazio');
+  ok(!/aula-cap"/.test(h), '⚠️ o minuto da errata entrou na lista de tópicos e marcaria capítulo');
+  ok((html.match(/\+aulaErrataHTML\(c\)\+aulaCapsHTML\(c\)/g) || []).length === 2, '⚠️ a errata não está nos dois players (aluno e professor)');
+  ok(/delete aulaSalva\.caps;delete aulaSalva\.errata;/.test(html), '⚠️ trocar o vídeo da aula mantém a errata do vídeo antigo');
 }
 
 if (falhas.length) { console.error('✗ ' + falhas.length + ' falha(s):\n - ' + falhas.join('\n - ')); process.exit(1); }

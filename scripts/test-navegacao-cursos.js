@@ -102,7 +102,7 @@ const render = corpo('renderCursosAluno');
   // 08/12/2026: segue justificado; a hifenização saiu da plataforma inteira.
   ok(/\.rsm li\{[^}]*text-align:justify[^}]*hyphens:none/.test(html) && /\.rsm p\{[^}]*text-align:justify/.test(html),
     '🧨 o resumo da aula deixou de ser justificado (tópicos e parágrafos)');
-  ok((html.match(/playerEmbed\(c\)\+'<\/div>'\+\(c\.desc\?'<div class="aula-desc"[^']*'\+esc\(c\.desc\)\+'<\/div>':''\)\+aulaCapsHTML\(c\)/g) || []).length === 2,
+  ok((html.match(/playerEmbed\(c\)\+'<\/div>'\+\(c\.desc\?'<div class="aula-desc"[^']*'\+esc\(c\.desc\)\+'<\/div>':''\)\+aulaErrataHTML\(c\)\+aulaCapsHTML\(c\)/g) || []).length === 2, // a errata (22/12/2026) só sai na aula que tem uma
     '🧨 a descrição da aula voltou para depois dos capítulos (o professor pediu logo abaixo do vídeo, acima dos tópicos)');
   // O que fica no cartão: amostra grátis e concluída.
   ok(/Amostra grátis/.test(cartao),

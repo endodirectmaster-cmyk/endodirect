@@ -1361,6 +1361,13 @@ body.mm-tela-cheia.mm-adm-inline #mm-live{position:relative;inset:auto;z-index:1
    e um botao (clicar salta o video para o minuto) e o capitulo em curso fica
    marcado enquanto o video anda. */
 .aula-caps{margin-top:.95rem}
+.aula-errata{margin-top:.95rem;padding:.75rem .9rem .8rem;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--bd));border-radius:var(--rs);background:color-mix(in srgb,var(--gold) 7%,var(--surface))}
+.aula-errata-lbl{font-size:.66rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--gold-tx);margin-bottom:.45rem}
+.aula-err{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.7rem;align-items:baseline;font-size:.8rem;line-height:1.5;color:var(--tx)}
+.aula-err+.aula-err{margin-top:.4rem}
+.aula-err-h{min-width:4.35rem;padding:.14rem .5rem;border:1px solid var(--bd2);border-radius:999px;background:var(--surface);color:var(--tx);font:700 .74rem var(--font);font-variant-numeric:tabular-nums;cursor:pointer}
+.aula-err-h:hover{border-color:var(--gold)}
+.aula-err-h:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
 .aula-caps-lbl{font-size:.66rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--t3);margin-bottom:.5rem}
 .aula-caps-list{display:flex;flex-direction:column;gap:.3rem}
 .aula-cap{display:flex;align-items:center;gap:.7rem;width:100%;text-align:left;padding:.6rem .8rem;border:1px solid var(--bd);border-left:3px solid transparent;border-radius:var(--rs);background:var(--s2);color:var(--tx);font-family:var(--font);font-size:.8rem;cursor:pointer;transition:background .15s,border-color .15s}
@@ -21473,7 +21480,7 @@ function renderAulaPlayer(){
   var body;
   if(curAulaTab==='resumo')body=aulaResumoHTML(c);
   else if(curAulaTab==='quest')body='<div id="aula-quest-box"></div>';
-  else body='<div style="background:#000;border-radius:var(--r);overflow:hidden">'+playerEmbed(c)+'</div>'+(c.desc?'<div class="aula-desc" style="font-size:.78rem;color:var(--t2);line-height:1.6;margin-top:.6rem">'+esc(c.desc)+'</div>':'')+aulaCapsHTML(c)+'<div style="margin-top:.8rem"><button class="btn '+(done?'btn-outline':'btn-primary')+' btn-sm" id="aula-done">'+(done?'✓ Concluída (desfazer)':'Marcar como concluída')+'</button></div>';
+  else body='<div style="background:#000;border-radius:var(--r);overflow:hidden">'+playerEmbed(c)+'</div>'+(c.desc?'<div class="aula-desc" style="font-size:.78rem;color:var(--t2);line-height:1.6;margin-top:.6rem">'+esc(c.desc)+'</div>':'')+aulaErrataHTML(c)+aulaCapsHTML(c)+'<div style="margin-top:.8rem"><button class="btn '+(done?'btn-outline':'btn-primary')+' btn-sm" id="aula-done">'+(done?'✓ Concluída (desfazer)':'Marcar como concluída')+'</button></div>';
   aulaSoltarHls();
   box.innerHTML='<button class="dir-back" id="curso-player-back" style="margin-bottom:.6rem">← Voltar</button>'
     +'<div class="card">'+head+tabs+'<div id="aula-tab-body">'+body+'</div></div>';
@@ -21567,6 +21574,16 @@ function capsFmt(seg){
 }
 // Volta ao formato de uma linha por capítulo, para o campo do admin.
 function capsTexto(caps){return capsNormaliza(caps).map(function(x){return capsFmt(x.t)+' '+x.titulo;}).join('\n');}
+// ERRATA DA VIDEOAULA (22/12/2026; lista aprovada pelo professor, decisão 11: "mostrar uma linha de errata embaixo do
+// vídeo, só nessas aulas"). `errata: [{t, txt}]` na aula: o minuto do slide e o dado certo. O minuto leva o vídeo até lá,
+// como nos tópicos. O vídeo não muda; o Resumo e as Questões da aula já trazem o valor certo.
+function aulaErrataHTML(c){
+  var l=(c&&Array.isArray(c.errata)?c.errata:[]).filter(function(x){return x&&x.txt;});if(!l.length)return '';
+  l=l.slice().sort(function(a,b){return (+a.t||0)-(+b.t||0);});
+  return '<div class="aula-errata"><div class="aula-errata-lbl">Errata</div>'+l.map(function(x){
+    return '<div class="aula-err"><button type="button" class="aula-err-h" data-cap="'+(+x.t||0)+'" aria-label="Ir para '+capsFmt(x.t)+'">'+capsFmt(x.t)+'</button><span>'+esc(x.txt)+'</span></div>';
+  }).join('')+'</div>';
+}
 function aulaCapsHTML(c){
   var caps=aulaCaps(c);if(!caps.length)return '';
   return '<div class="aula-caps"><div class="aula-caps-lbl">Nesta aula</div><div class="aula-caps-list">'
@@ -21592,6 +21609,9 @@ function aulaCapAtivo(raiz,seg){
 }
 function ligarAulaCaps(raiz){
   if(!raiz)return;
+  raiz.querySelectorAll('.aula-err-h').forEach(function(b){ // minuto da errata: só leva o vídeo, não marca tópico
+    b.addEventListener('click',function(){aulaSeek(raiz.querySelector('#aula-video'),parseFloat(b.getAttribute('data-cap'))||0);});
+  });
   var btns=raiz.querySelectorAll('.aula-cap');
   if(!btns.length)return;
   var v=raiz.querySelector('#aula-video');
@@ -21774,7 +21794,7 @@ function admRenderAulaPlayer(c){
     }
   }
   else if(admAulaTab==='quest')body='<div id="aula-quest-box"></div>';
-  else body='<div style="background:#000;border-radius:var(--r);overflow:hidden">'+playerEmbed(c)+'</div>'+(c.desc?'<div class="aula-desc" style="font-size:.78rem;color:var(--t2);line-height:1.6;margin-top:.6rem">'+esc(c.desc)+'</div>':'')+aulaCapsHTML(c);
+  else body='<div style="background:#000;border-radius:var(--r);overflow:hidden">'+playerEmbed(c)+'</div>'+(c.desc?'<div class="aula-desc" style="font-size:.78rem;color:var(--t2);line-height:1.6;margin-top:.6rem">'+esc(c.desc)+'</div>':'')+aulaErrataHTML(c)+aulaCapsHTML(c);
   aulaSoltarHls();
   box.innerHTML='<div class="card">'+head+tabs+'<div id="adm-aula-tab-body">'+body+'</div></div>';
   if(admAulaTab==='aula'){montarAulaHls(box);ligarAulaCaps(box);}
@@ -34962,7 +34982,7 @@ function bindAdmSec(sec){
       if(admCursoEditIdx!=null&&admCursos[admCursoEditIdx]){
         aulaSalva=admCursos[admCursoEditIdx]=Object.assign({},admCursos[admCursoEditIdx],dados);
         // Vídeo trocado por arquivo novo: os tópicos eram do vídeo antigo; a madrugada refaz.
-        if(arqNovo&&arqNovo.trocaVideo){delete aulaSalva.caps;delete aulaSalva.bunny;}
+        if(arqNovo&&arqNovo.trocaVideo){delete aulaSalva.caps;delete aulaSalva.errata;delete aulaSalva.bunny;} // errata: era dos slides do vídeo antigo
         admCursoEditIdx=null;
         persistCursos();notify('Aula atualizada!','ok');
       }else{
