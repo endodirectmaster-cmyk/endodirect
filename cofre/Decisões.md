@@ -40,6 +40,37 @@ Log de decisões de produto e técnicas (mais recentes no topo).
   - **Ficaram, para ele decidir:** FEZOLINETANTE e ELINZANETANTE (DCB fezolinetanto e elinzanetanto; o primeiro já
     está nas Pendências), "icosapenta de etila" (DCB icosapente) e olezarsen (sem DCB achada no gov.br; a base
     profunda escreve olezarsena). Não são nome em inglês, ou não têm DCB confirmada.
+- **🎙️ DESCRIÇÃO DO PODCAST EM TÓPICOS (2026-12-22, v660).** Professor, vendo o cartão do FD 114: *"A descrição do
+  episódio aqui ficou esquisita, ficou como texto contínuo, corrido, e não em formato de tópicos, como da imagem anexo
+  sugestiva do Claude Chat."*
+  - **Causa:** o campo "Descrição" do formulário novo (v659) era `<input type="text">`, que apaga as quebras de linha ao
+    colar. O FD 114 foi gravado numa linha só, com dois espaços onde havia parágrafo e os capítulos emendados.
+  - **Correção:** o campo passou a `<textarea>` (8 linhas). Na tela, `podDescLinhaHTML` mostra cada capítulo
+    (`00:51 A diretriz de 2027`) numa linha própria, com o minuto em negrito e alinhado à esquerda; "Capítulos:" ou
+    "Minutagem:" sai como título. Descrição antiga sem quebra mas com "Capítulos:" é separada nos dois espaços, antes de
+    "Acesse/Siga" e antes de cada minuto (`podDescParagrafos`).
+  - **Teste:** seção 6 de `scripts/test-podcast-arquivo.js`; os testes antigos de descrição passaram a carregar a
+    função nova.
+- **📄 FILA DA QUESTÃO DO DIA: 5 POR PÁGINA E SELETOR 5/10/20 (2026-12-22, v660).** Professor, olhando a fila em páginas
+  de 10: *"Deixa 5 por página e coloca também a opção de um filtro de escolher quantos por página quer. 5, 10 ou 20."*
+  `IG_FILA_OPCOES=[5,10,20]`, padrão 5 (`igFilaPorPag`, guardado no aparelho em `ig_fila_por_pag`; valor fora das três
+  opções volta a 5). O seletor "Por página" fica na barra de páginas, que agora aparece sempre que há fila; trocar a
+  quantidade volta à página 1. Teste `test-qotd-fila-paginas.js` refeito (3 mutações pegas).
+- **🎧 PODCAST PELO ARQUIVO DE ÁUDIO; IMPORTAÇÃO DO SPOTIFY DESLIGADA (2026-12-22, v659).** Professor: *"no Spotify vai
+  uma versão incompleta do episódio, a versão completa vai ficar só na nossa plataforma [...] não vai dar mais certo a gente
+  importar o episódio do podcast do Spotify [...] a gente vai ter que adicionar mesmo manualmente, através desse botão
+  [...] já mexe nesse botão que eu quero adicionar um podcast"*.
+  - **Botão "Adicionar podcast":** pede o arquivo de áudio (MP3/M4A; `podArquivoEhAudio` aceita tipo vazio pela
+    extensão), sobe por `uploadAdminAssetResumable` (TUS, blocos de 6 MB, retoma) para `endodirect-assets/podcasts/`
+    e grava `{title, area, desc, audio: URL pública, path, tipo:'arquivo', at}`; toca no player do site. O link do
+    Spotify, o card "Importar todos os episódios (RSS)" e o botão "Buscar episódios novos (RSS)" saíram.
+  - **Cron do radar:** não chama mais `refreshPodcastsFromFeed` (`podcasts.reason = 'desligado'`); a função segue em
+    `lib/podcasts.js`. Os episódios antigos do RSS continuam e tocam do anchor.fm.
+  - Testes: `scripts/test-podcast-arquivo.js` (novo, no ci-validate); `test-podcasts-descricao.js` passou a conferir
+    que o painel não importa mais o feed.
+  - **Automação semanal pedida** ("mandar para você e você importar"): ainda não feita. Subir áudio para o Storage
+    exige a sessão de admin no navegador; daqui não há como gravar arquivo no Storage sem chave. Opções levadas ao
+    professor.
 - **✍️ REGRAS DE ESCRITA NOS TEXTOS DA IA: VARREDURA (2026-12-22, v658).** Professor, na lista de fim de ano:
   *"Regras de escrita nos textos da IA [...] Acho que falta isso, confere?"*. Varridos o núcleo, o `CLINICAL_AUTHORING`,
   os prompts de `api/` e `lib/` e os 58 extratos que montam `lib/clinical-deep-data.js`, com `scripts/pente-ia.js` e

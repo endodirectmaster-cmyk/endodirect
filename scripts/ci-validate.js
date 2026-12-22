@@ -3263,10 +3263,17 @@ try {
 }
 try {
   execFileSync(process.execPath, [path.join('scripts', 'test-qotd-fila-paginas.js')], { stdio: 'pipe' });
-  ok('Questão do Dia (professor): fila em páginas de 10 e figuras do cartão em tamanho contido');
+  ok('Questão do Dia (professor): fila em páginas (5, 10 ou 20; padrão 5) e figuras do cartão em tamanho contido');
 } catch (e) {
   const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
   fail('regressão da Questão do Dia no painel do professor falhou:\n' + out);
+}
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-podcast-arquivo.js')], { stdio: 'pipe' });
+  ok('Podcasts: episódio pelo arquivo de áudio completo, sem importar o feed do Spotify');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão do podcast pelo arquivo de áudio falhou:\n' + out);
 }
 
 if (errors) { console.error(`\n${errors} verificação(ões) falharam.`); process.exit(1); }
