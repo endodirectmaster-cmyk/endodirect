@@ -23,10 +23,13 @@ Log de decisões de produto e técnicas (mais recentes no topo).
     registrado no país como Genryzon®) e está na lista consolidada de ago/2024, junto de tolvaptana, teplizumabe,
     insulina icodeca e volanesorsena. Orforgliprona (DCB 12946) e insulina alfaefsitora (DCB 12952) entraram pelo
     Voto 279/2025 (ROP 16/2025).
-  - **Extras da mesma regra, fora da lista (9 trechos):** "costumam bastar" (TSH do 3º trimestre, ATA 2026) →
-    "costumam ser suficientes"; icodec → icodeca (5×); efsitora alfa → alfaefsitora (3×); orforglipron →
-    orforgliprona (entrada das incretinas; a do próprio fármaco já dizia orforgliprona); volanesorsen → volanesorsena
-    (a entrada da quilomicronemia já dizia volanesorsena).
+  - **Extra da mesma regra, fora da lista:** "costumam bastar" (TSH do 3º trimestre, ATA 2026) → "costumam ser
+    suficientes".
+  - **Nomes que FICAM como estão (professor, 22/12, sobre as trocas extras propostas):** *"Os abaixo pode manter:
+    icodec, efsitora alfa, orforglipron, volanesorsen"*. O agente tinha trocado para icodeca, alfaefsitora,
+    orforgliprona e volanesorsena (DCB da Anvisa); as 10 ocorrências voltaram ao nome original antes de publicar.
+    Não trocar esses quatro nomes por DCB no núcleo. As entradas que já escreviam orforgliprona e volanesorsena
+    ficaram como estavam.
   - **Amarras:** o mesmo trecho trocado no `nucleo_citado` de 13LROrA3, 1N2A6cHW, 1ONbXDpp, 1R37X3uQ, 1vRlLOwy e
     hipo-3 e no `conflito` de 1N2A6cHW e 1R37X3uQ. Em `lib/clinical-deep-data.js` só havia o Crenessity (vem do
     `conflito` de 1N2A6cHW), trocado à mão porque o corpus dos artigos não fica nesta máquina; `--conferir` ✓ (72
