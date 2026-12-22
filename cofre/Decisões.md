@@ -1,6 +1,6 @@
 ---
 tags: [cofre, decisoes]
-atualizado: 2026-12-21
+atualizado: 2026-12-22
 ---
 
 # Decisões
@@ -8,6 +8,17 @@ atualizado: 2026-12-21
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🎙️ DESCRIÇÃO DO PODCAST EM TÓPICOS (2026-12-22, v660).** Professor, vendo o cartão do FD 114: *"A descrição do
+  episódio aqui ficou esquisita, ficou como texto contínuo, corrido, e não em formato de tópicos, como da imagem anexo
+  sugestiva do Claude Chat."*
+  - **Causa:** o campo "Descrição" do formulário novo (v659) era `<input type="text">`, que apaga as quebras de linha ao
+    colar. O FD 114 foi gravado numa linha só, com dois espaços onde havia parágrafo e os capítulos emendados.
+  - **Correção:** o campo passou a `<textarea>` (8 linhas). Na tela, `podDescLinhaHTML` mostra cada capítulo
+    (`00:51 A diretriz de 2027`) numa linha própria, com o minuto em negrito e alinhado à esquerda; "Capítulos:" ou
+    "Minutagem:" sai como título. Descrição antiga sem quebra mas com "Capítulos:" é separada nos dois espaços, antes de
+    "Acesse/Siga" e antes de cada minuto (`podDescParagrafos`).
+  - **Teste:** seção 6 de `scripts/test-podcast-arquivo.js`; os testes antigos de descrição passaram a carregar a
+    função nova.
 - **📄 FILA DA QUESTÃO DO DIA: 5 POR PÁGINA E SELETOR 5/10/20 (2026-12-22, v660).** Professor, olhando a fila em páginas
   de 10: *"Deixa 5 por página e coloca também a opção de um filtro de escolher quantos por página quer. 5, 10 ou 20."*
   `IG_FILA_OPCOES=[5,10,20]`, padrão 5 (`igFilaPorPag`, guardado no aparelho em `ig_fila_por_pag`; valor fora das três
