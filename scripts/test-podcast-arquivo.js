@@ -3,7 +3,7 @@
 // manualmente, através desse botão, adicionar podcast".
 //  - o formulário "Adicionar podcast" pede o arquivo de áudio (não mais o link do Spotify) e sobe pelo upload
 //    resumável das videoaulas (uploadAdminAssetResumable, pasta 'podcasts');
-//  - o episódio entra como tipo 'arquivo', com audio = URL pública, e toca no player do site;
+//  - o episódio entra como tipo 'arquivo', no bucket privado (22/12/2026, "Só assinantes"; ver test-podcast-assinantes.js);
 //  - o card "Importar todos os episódios (RSS)" e o botão "Buscar episódios novos (RSS)" saíram;
 //  - o cron do radar não importa mais o feed do Spotify (traria a versão incompleta).
 const fs = require('fs');
@@ -37,7 +37,7 @@ ok(/id="btn-adm-addpod">\+ Adicionar podcast</.test(form) && /id="adm-pod-upload
 const i = html.indexOf("var bp=document.getElementById('btn-adm-addpod');");
 const h = i > 0 ? html.slice(i, html.indexOf('\n      });\n', i) + 10) : '';
 ok(/uploadAdminAssetResumable\(file,'podcasts',function\(enviado,total\)/.test(h), '🧨 o arquivo sobe pelo upload resumável, na pasta podcasts, com progresso');
-ok(/podcasts\.unshift\(\{title:title,area:area,desc:desc,audio:r\.url,path:r\.path,tipo:'arquivo',at:Date\.now\(\)\}\)/.test(h), '🧨 o episódio entra com audio = URL pública e tipo "arquivo"');
+ok(/podcasts\.unshift\(\{title:title,area:area,desc:desc,audio:'',bucket:r\.bucket,path:r\.path,tipo:'arquivo',at:Date\.now\(\)\}\)/.test(h), '🧨 o episódio entra com o caminho no bucket privado, sem endereço público, e tipo "arquivo"');
 ok(/persistPodcasts\(\)/.test(h) && /bp\.disabled=true/.test(h) && /bp\.disabled=false/.test(h), 'grava e trava o botão durante o envio (destrava se falhar)');
 ok(/if\(!file\)\{notify\('Escolha o arquivo de áudio do episódio\.','err'\);return;\}/.test(h), 'sem arquivo, avisa e não grava');
 
@@ -51,7 +51,7 @@ ok(!t('video/mp4', 'aula.mp4') && !t('application/pdf', 'x.pdf') && !t('', 'foto
 // 4. O player do site toca o episódio do tipo "arquivo"
 w.eval('var POD_ICO_PLAY="",podVel=1;function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");}'
   + 'function podKey(p){return p.audio;}function podTempoInicial(){return "0:00";}function podVelTxt(){return "1×";}function podcastPlayerHTML(){return "spotify";}');
-w.eval(corpo('podPlayerHTML'));
+['podTrancado', 'podPrivado', 'podPlayerHTML'].forEach((n) => w.eval(corpo(n)));
 const ph = w.eval('podPlayerHTML({title:"FD 114",tipo:"arquivo",audio:"https://auth.endodirect.com.br/storage/v1/object/public/endodirect-assets/podcasts/fd114.m4a"})');
 ok(/<audio preload="none"[^>]*src="https:\/\/auth\.endodirect\.com\.br\/storage\/v1\/object\/public\/endodirect-assets\/podcasts\/fd114\.m4a"/.test(ph) && /data-pod-play/.test(ph), '🧨 o episódio do tipo "arquivo" toca no player do site');
 

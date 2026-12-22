@@ -4244,6 +4244,12 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 #pod-list .pod-tempo,#adm-pod-lista .pod-tempo{font-size:.7rem;color:var(--t3);font-variant-numeric:tabular-nums;white-space:nowrap}
 #pod-list .pod-vel,#adm-pod-lista .pod-vel{border:1px solid var(--bd2);background:transparent;color:var(--t2);border-radius:8px;padding:.12rem .38rem;font:700 .66rem var(--font);cursor:pointer;font-variant-numeric:tabular-nums;flex:0 0 auto}
 #pod-list .pod-spotify,#adm-pod-lista .pod-spotify{margin-top:auto}
+/* Episódio completo, para quem não assina (22/12/2026): cadeado no lugar do player. */
+#pod-list .pod-lk{display:flex;align-items:center;gap:.6rem;margin-top:auto;padding:.45rem .5rem .45rem .45rem;border:1px dashed var(--bd2);border-radius:999px;background:var(--s2)}
+#pod-list .pod-lk-ico{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--bd2);background:var(--surface);color:var(--t2)}
+#pod-list .pod-lk-ico svg{width:16px;height:16px}
+#pod-list .pod-lk-tx{flex:1;min-width:0;font-size:.76rem;line-height:1.3;font-weight:600;color:var(--t2);text-wrap:balance}
+#pod-list .pod-lk .btn{flex:0 0 auto;border-radius:999px;white-space:nowrap}
 #pod-list .pod-pe,#adm-pod-lista .pod-pe{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:.5rem}
 #pod-list .pod-pe>*,#adm-pod-lista .pod-pe>*{grid-row:1}
 #pod-list .pod-pe>.pod-refs,#adm-pod-lista .pod-pe>.pod-refs{grid-column:1;margin:0;padding-top:.2rem}
@@ -10884,6 +10890,9 @@ function normalizeAdmEstudantes(list){
 var SUPABASE_URL='https://auth.endodirect.com.br';
 var SUPABASE_PUBLISHABLE_KEY='sb_publishable_wm27KaGZ0qKHFjTx80c23A_LMLH7DEU';
 var SUPABASE_ASSET_BUCKET='endodirect-assets';
+// Bucket PRIVADO: o que só o assinante abre (22/12/2026, episódio completo de podcast). Não há endereço público; quem
+// lê é a conta com plano, por um endereço assinado que expira (ver podLink e supabase/podcasts-so-assinantes.sql).
+var SUPABASE_SUBS_BUCKET='assinantes';
 var MAX_VIDEO_UPLOAD_BYTES=5*1024*1024*1024;
 var RESUMABLE_THRESHOLD_BYTES=20*1024*1024;
 var MAX_AUDIO_UPLOAD_BYTES=200*1024*1024;
@@ -11148,7 +11157,15 @@ function setUploadStatus(id,msg,type){
   el.textContent=msg||'';
   el.className='upload-status '+(type||'info');
 }
-function uploadAdminAsset(file,folder){
+// `bucket` é opcional; no privado, `url` volta vazio.
+function assetUrlPublica(client,bucket,path){
+  if(bucket===SUPABASE_SUBS_BUCKET)return '';
+  var pub=client.storage.from(bucket).getPublicUrl(path),url=pub&&pub.data&&pub.data.publicUrl;
+  if(!url)throw new Error('Upload concluido, mas nao foi possivel gerar URL publica.');
+  return url;
+}
+function uploadAdminAsset(file,folder,bucket){
+  bucket=bucket||SUPABASE_ASSET_BUCKET;
   var client=getSupabaseClient();
   if(!client||!client.storage)return Promise.reject(new Error('Supabase Storage nao esta disponivel.'));
   if(!currentUser||currentUser.role!=='admin')return Promise.reject(new Error('Apenas administradores podem subir arquivos.'));
@@ -11156,28 +11173,26 @@ function uploadAdminAsset(file,folder){
   var sessionPromise=client.auth&&client.auth.getSession?client.auth.getSession():Promise.resolve({data:{session:null}});
   return sessionPromise.then(function(res){
     if(!res.data||!res.data.session)throw new Error('Entre como admin pelo Google para subir arquivos no Supabase Storage.');
-    return client.storage.from(SUPABASE_ASSET_BUCKET).upload(path,file,{
+    return client.storage.from(bucket).upload(path,file,{
       cacheControl:'3600',
       upsert:false,
       contentType:file.type||undefined
     });
   }).then(function(res){
     if(res.error)throw res.error;
-    var pub=client.storage.from(SUPABASE_ASSET_BUCKET).getPublicUrl(path);
-    var url=pub&&pub.data&&pub.data.publicUrl;
-    if(!url)throw new Error('Upload concluido, mas nao foi possivel gerar URL publica.');
-    return{bucket:SUPABASE_ASSET_BUCKET,path:path,url:url,name:file.name,size:file.size,type:file.type||'',uploadedAt:Date.now()};
+    return{bucket:bucket,path:path,url:assetUrlPublica(client,bucket,path),name:file.name,size:file.size,type:file.type||'',uploadedAt:Date.now()};
   });
 }
 // Upload resumável (protocolo TUS) para arquivos grandes (videoaulas).
 // Envia em blocos de 6 MB, retoma de onde parou em caso de queda de rede e
 // reporta progresso. Suporta arquivos de até o limite do bucket (5 GB).
-function uploadAdminAssetResumable(file,folder,onProgress){
+function uploadAdminAssetResumable(file,folder,onProgress,bucket){
+  bucket=bucket||SUPABASE_ASSET_BUCKET;
   var client=getSupabaseClient();
   if(!client||!client.storage)return Promise.reject(new Error('Supabase Storage nao esta disponivel.'));
   if(!currentUser||currentUser.role!=='admin')return Promise.reject(new Error('Apenas administradores podem subir arquivos.'));
   // Sem a lib TUS disponível ou arquivo pequeno: usa upload padrão.
-  if(!window.tus||!window.tus.Upload||file.size<RESUMABLE_THRESHOLD_BYTES)return uploadAdminAsset(file,folder);
+  if(!window.tus||!window.tus.Upload||file.size<RESUMABLE_THRESHOLD_BYTES)return uploadAdminAsset(file,folder,bucket);
   var path=assetPath(folder,file);
   var sessionPromise=client.auth&&client.auth.getSession?client.auth.getSession():Promise.resolve({data:{session:null}});
   return sessionPromise.then(function(res){
@@ -11191,14 +11206,12 @@ function uploadAdminAssetResumable(file,folder,onProgress){
         uploadDataDuringCreation:true,
         removeFingerprintOnSuccess:true,
         chunkSize:6*1024*1024,
-        metadata:{bucketName:SUPABASE_ASSET_BUCKET,objectName:path,contentType:file.type||'application/octet-stream',cacheControl:'3600'},
+        metadata:{bucketName:bucket,objectName:path,contentType:file.type||'application/octet-stream',cacheControl:'3600'},
         onError:function(err){reject(err);},
         onProgress:function(sent,total){if(typeof onProgress==='function')try{onProgress(sent,total);}catch(e){}},
         onSuccess:function(){
-          var pub=client.storage.from(SUPABASE_ASSET_BUCKET).getPublicUrl(path);
-          var url=pub&&pub.data&&pub.data.publicUrl;
-          if(!url){reject(new Error('Upload concluido, mas nao foi possivel gerar URL publica.'));return;}
-          resolve({bucket:SUPABASE_ASSET_BUCKET,path:path,url:url,name:file.name,size:file.size,type:file.type||'',uploadedAt:Date.now()});
+          var url;try{url=assetUrlPublica(client,bucket,path);}catch(e){reject(e);return;}
+          resolve({bucket:bucket,path:path,url:url,name:file.name,size:file.size,type:file.type||'',uploadedAt:Date.now()});
         }
       });
       upload.findPreviousUploads().then(function(prev){
@@ -11951,7 +11964,9 @@ var globalReadRetries=0,globalReadRetryTimer=null;
 // Usadas no merge de concorrência (mergeConcurrent) e no baseline da sessão.
 var GLOBAL_MERGE_KEYS={
   adm_cursos:function(it){return (it.src||'')+'|'+(it.title||'');},
-  podcasts:function(it){return (it.src||it.link||it.audio||'')+'|'+(it.title||'');},
+  // O caminho do arquivo vem antes do endereço (22/12/2026): o episódio completo não tem mais endereço público, e o
+  // painel aberto durante a troca não pode tomar o mesmo episódio por outro.
+  podcasts:function(it){return (it.src||it.link||it.path||it.audio||'')+'|'+(it.title||'');},
   // ⚠️🐛 FIX (10/08/2026): a chave era `stem|answer|inst`, SEM o ano. Questão que
   // cai repetida em anos diferentes (TEEM 2024/2026 e três da USP-SP 2024/2025)
   // colapsava numa chave só — duas questões distintas, mesma identidade. A
@@ -20740,6 +20755,7 @@ var POD_ICO_PAUSA='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="tru
 // avançar ou voltar), o tempo e a velocidade. O áudio que já marcava "ouvido" ao passar de 80% (podAudioLigar)
 // continua o mesmo elemento.
 function podPlayerHTML(p){
+  if(podTrancado(p))return podCadeadoHTML();
   if(p&&p.tipo==='spotify')return '<div class="pod-spotify">'+podcastPlayerHTML(p)+'</div>';
   return '<div class="pod-player"><button type="button" class="pod-play" data-pod-play aria-label="Ouvir o episódio">'+POD_ICO_PLAY+'</button>'
     +'<input type="range" class="pod-barra" data-pod-barra min="0" max="1000" step="1" value="0" aria-label="Posição no episódio">'
@@ -20747,7 +20763,61 @@ function podPlayerHTML(p){
     +'<button type="button" class="pod-vel" data-pod-vel aria-label="Velocidade do áudio">'+podVelTxt(podVel)+'</button>'
     // 🧨 preload="metadata" só quando o cartão chega perto da tela (podDurObservar): com 213
     // episódios na lista, pedir os metadados de todos de uma vez é uma enxurrada de requisições.
-    +'<audio preload="none" data-pod-audio="'+esc(podKey(p))+'" src="'+esc((p&&p.audio)||'')+'"></audio></div>';
+    +'<audio preload="none" data-pod-audio="'+esc(podKey(p))+'"'+(podPrivado(p)?' data-pod-priv':' src="'+esc((p&&p.audio)||'')+'"')+'></audio></div>';
+}
+// ── EPISÓDIO COMPLETO SÓ PARA ASSINANTES (22/12/2026) ──────────────────────────────────────────
+// Professor: "Só assinantes". O áudio que ele sobe pelo painel fica no bucket privado (SUPABASE_SUBS_BUCKET). Quem não
+// assina recebe do servidor o episódio SEM o caminho do arquivo e com `soAssinante`: o cartão mostra título e
+// descrição, e no lugar do player fica o cadeado. Quem assina ouve por um endereço assinado, que vale 6 horas e é
+// pedido de novo se expirar no meio (podPrivErro). O endereço assinado nunca é gravado: fica só na memória da página.
+var POD_LINK_S=6*3600,podLinks={};
+function podTrancado(p){return !!(p&&p.soAssinante);}
+function podPrivado(p){return !!(p&&p.bucket&&p.path);}
+function podCadeadoHTML(){
+  return '<div class="pod-lk"><span class="pod-lk-ico" aria-hidden="true">'+admIco('cadeado')+'</span><span class="pod-lk-tx">'
+    +textoCompra('Episódio completo para assinantes','Episódio não liberado na sua conta')+'</span>'
+    +textoCompra('<button type="button" class="btn btn-primary btn-sm" data-pod-planos>Ver planos</button>','')+'</div>';
+}
+function podLink(p){
+  var k=p.bucket+'/'+p.path,g=podLinks[k];
+  if(g&&g.ate>Date.now())return g.pr;
+  var client=getSupabaseClient();
+  if(!client||!client.storage)return Promise.reject(new Error('Sem conexão com o servidor.'));
+  var pr=Promise.resolve(client.storage.from(p.bucket).createSignedUrl(p.path,POD_LINK_S)).then(function(r){
+    var u=r&&r.data&&r.data.signedUrl;if(!u)throw (r&&r.error)||new Error('Endereço do áudio não veio.');return u;
+  });
+  podLinks[k]={pr:pr,ate:Date.now()+(POD_LINK_S-900)*1000};
+  pr.catch(function(){if(podLinks[k]&&podLinks[k].pr===pr)delete podLinks[k];});
+  return pr;
+}
+// Põe o endereço no <audio>; `novo` descarta o guardado (expirou).
+function podPrivSrc(a,novo){
+  var p=podPorChave(a.getAttribute('data-pod-audio'));
+  if(!podPrivado(p))return Promise.reject(new Error('Episódio não encontrado.'));
+  if(novo)delete podLinks[p.bucket+'/'+p.path];
+  return podLink(p).then(function(u){if(a.getAttribute('src')!==u)a.setAttribute('src',u);});
+}
+// Já ao desenhar a página de cartões: no iPhone o play() precisa sair no próprio toque, então o endereço tem de estar
+// pronto antes dele. Com preload="none" nada do áudio é baixado aqui.
+function podPrivLigar(root){
+  if(!root)return;
+  root.querySelectorAll('audio[data-pod-priv]:not([src])').forEach(function(a){podPrivSrc(a).catch(function(){});});
+}
+function podPrivFalhou(){notify('Não consegui abrir o áudio deste episódio. Tente de novo em instantes.','err');}
+function podToca(a){
+  var vai=function(){try{a.playbackRate=podVel;}catch(e){}try{var pr=a.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}};
+  if(!a.hasAttribute('data-pod-priv')||a.getAttribute('src'))return vai();
+  podPrivSrc(a).then(vai,podPrivFalhou);
+}
+// Endereço expirado com a página aberta: pede outro e continua do ponto em que estava. Uma tentativa a cada 15 s.
+function podPrivErro(a){
+  var agora=Date.now(),t=a.currentTime||a._podT||0,tocava=!a.paused;
+  if(a._podRefez&&agora-a._podRefez<15000){if(tocava)podPrivFalhou();return;}
+  a._podRefez=agora;
+  podPrivSrc(a,true).then(function(){
+    if(t>0)a.addEventListener('loadedmetadata',function(){try{a.currentTime=t;}catch(e){}},{once:true});
+    if(tocava)podToca(a);
+  },function(){if(tocava)podPrivFalhou();});
 }
 // ── DURAÇÃO DO EPISÓDIO (08/12/2026) ───────────────────────────────────────────────────────────
 // O feed não traz a duração, e o <audio> só a conhece depois de carregar os metadados. Então: a
@@ -20795,6 +20865,7 @@ function podVelTxt(v){return String(v).replace('.',',')+'×';}
 function podTempoTxt(t){t=Math.max(0,Math.floor(t||0));var h=Math.floor(t/3600),m=Math.floor(t/60)%60,s=t%60;return (h?h+':'+(m<10?'0':''):'')+m+':'+(s<10?'0':'')+s;}
 function podPlayerPinta(a){
   var pl=a&&a.closest('.pod-player');if(!pl)return;
+  if(a.currentTime>0)a._podT=a.currentTime; // para retomar se o endereço assinado expirar
   var d=a.duration,ok=d>0&&isFinite(d),r=pl.querySelector('[data-pod-barra]'),t=pl.querySelector('[data-pod-tempo]');
   var pct=ok?Math.min(100,100*a.currentTime/d):0;
   if(r&&!r._arrasta){r.value=String(Math.round(pct*10));r.style.setProperty('--p',pct+'%');}
@@ -20803,7 +20874,8 @@ function podPlayerPinta(a){
 function podPlayerLigar(){
   if(podPlayerLigado)return;podPlayerLigado=true;
   document.addEventListener('click',function(ev){
-    var b=ev.target&&ev.target.closest&&ev.target.closest('[data-pod-play],[data-pod-vel]');if(!b)return;
+    var b=ev.target&&ev.target.closest&&ev.target.closest('[data-pod-play],[data-pod-vel],[data-pod-planos]');if(!b)return;
+    if(b.hasAttribute('data-pod-planos')){showAssineScreen((currentUser&&currentUser.email)||'',{upgrade:!isDegustacao()});return;}
     var pl=b.closest('.pod-player'),a=pl&&pl.querySelector('audio');if(!a)return;
     if(b.hasAttribute('data-pod-vel')){
       podVel=POD_VELS[(POD_VELS.indexOf(podVel)+1)%POD_VELS.length];try{lsSet('pod_vel',podVel);}catch(e){}
@@ -20813,8 +20885,7 @@ function podPlayerLigar(){
     }
     if(a.paused){
       document.querySelectorAll('.pod-area audio').forEach(function(x){if(x!==a&&!x.paused)try{x.pause();}catch(e){}});
-      try{a.playbackRate=podVel;}catch(e){}
-      try{var pr=a.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}
+      podToca(a);
     }else{try{a.pause();}catch(e){}}
   });
   // Eventos de mídia não sobem; na captura, um ouvinte só serve para todos os cards.
@@ -20853,8 +20924,9 @@ function podPlayerLigar(){
     var d=a.duration;
     if(d>0&&isFinite(d)){try{a.currentTime=d*(+r.value)/1000;}catch(e){}r._arrasta=false;}
     else{r._arrasta=true;var v=+r.value;a.addEventListener('loadedmetadata',function(){try{a.currentTime=a.duration*v/1000;}catch(e){}r._arrasta=false;},{once:true});
-      if(a.paused){try{a.playbackRate=podVel;var pr=a.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}}}
+      if(a.paused)podToca(a);}
   });
+  document.addEventListener('error',function(ev){var a=noCard(ev);if(a&&a.hasAttribute('data-pod-priv')&&a.getAttribute('src'))podPrivErro(a);},true);
 }
 // ⚠️ NUNCA passar podCardHTML direto ao .map(): o map passa o índice como 2º argumento, e índice 1, 2... vira `adm` verdadeiro —
 // foi assim que o 2º e o 3º card do ALUNO saíram com a subespecialidade e "Excluir" do professor (v546, print do
@@ -20873,7 +20945,7 @@ function podCardHTML(p,adm){
       +'<button type="button" class="pod-mais" data-pod-mais aria-expanded="false">Ler mais</button>':'')
     +podPlayerHTML(p)
     +'<div class="pod-pe">'+(pt.refs.length?'<details class="pod-refs"><summary>📚 Referências ('+pt.refs.length+')<span class="pr-caret" aria-hidden="true">▾</span></summary><ol>'+pt.refs.map(function(r){return '<li>'+esc(r)+'</li>';}).join('')+'</ol></details>':'<span></span>')
-    +(adm?'':podBotaoOuvidoHTML(ok))+'</div>'+(adm?podCardAdmHTML(p):'')+'</article>';
+    +(adm||podTrancado(p)?'':podBotaoOuvidoHTML(ok))+'</div>'+(adm?podCardAdmHTML(p):'')+'</article>';
 }
 // Linha do professor no card: subespecialidade (muda na hora, como na lista antiga) e Excluir.
 var POD_SUBS_ADM=['Diabetes','Obesidade','Tireoide','Adrenal','Neuroendocrinologia','Osteometabolismo','Dislipidemia','Endocrinologia Pediátrica','Endocrinologia Esportiva','Endocrinologia Masculina','Endocrinologia Feminina','Transgeneridade'];
@@ -20923,6 +20995,7 @@ function renderPodcasts(){
     +'<div class="pod-grade">'+_mostra.map(function(p){return podCardHTML(p);}).join('')+'</div>'+muralPagerHTML(podPagina,_pg.paginas,'pod-pag');
   podMaisAjusta(el);
   podAudioLigar(el);
+  podPrivLigar(el); // episódio completo: endereço assinado, só para quem assina
   podDurObservar(el); // duração real do episódio no cartão e no player (08/12/2026)
   qotdArchLigaPaginacao(el,'pod',function(n){podPor=n;lsSet('pod_por_pagina',n);podPagina=0;renderPodcasts();},function(d){podPagina+=d;renderPodcasts();});
 }
@@ -33680,7 +33753,7 @@ function admConteudoHTML(){
     // botão"). O arquivo sobe para o Storage (upload resumável, o mesmo das videoaulas) e o card toca no player do site.
     // O link do Spotify e o card de importar pelo RSS saíram: o feed do Spotify traz a versão incompleta.
     +'<div class="fld2"><label>Arquivo de áudio do episódio completo</label><input type="file" id="adm-pod-file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg">'
-    +'<div style="font-size:.68rem;color:var(--t3);margin-top:.25rem">MP3 ou M4A. O arquivo fica guardado na plataforma e toca no player do site; arquivos grandes sobem em partes e retomam se a internet cair.</div></div>'
+    +'<div style="font-size:.68rem;color:var(--t3);margin-top:.25rem">MP3 ou M4A. O arquivo fica guardado na plataforma e só toca para assinantes; quem não assina vê o título e a descrição, com cadeado. Arquivos grandes sobem em partes e retomam se a internet cair.</div></div>'
     +'<div class="upload-status" id="adm-pod-upload-status"></div>'
     +'<button class="btn btn-primary" id="btn-adm-addpod">+ Adicionar podcast</button></div>';
 
@@ -34946,7 +35019,7 @@ function bindAdmSec(sec){
     main.querySelectorAll('[data-podsub]').forEach(function(b){b.addEventListener('click',function(){admPodSubtab=b.dataset.podsub;renderAdmSec('conteudo');});});
     // A duração do episódio também no painel do professor (08/12/2026): sem o observador aqui, o
     // cartão dele nunca mostrava os minutos, porque só a lista do aluno pedia os metadados.
-    try{podMaisLigar();podPlayerLigar();podMaisAjusta(document.getElementById('adm-pod-lista'));podDurObservar(document.getElementById('adm-pod-lista'));}catch(e){}
+    try{podMaisLigar();podPlayerLigar();podMaisAjusta(document.getElementById('adm-pod-lista'));podPrivLigar(document.getElementById('adm-pod-lista'));podDurObservar(document.getElementById('adm-pod-lista'));}catch(e){}
     if(admPodSubtab==='adicionar'){
       var bp=document.getElementById('btn-adm-addpod');
       if(bp)bp.addEventListener('click',function(){
@@ -34959,8 +35032,8 @@ function bindAdmSec(sec){
         bp.disabled=true;setUploadStatus('adm-pod-upload-status','Enviando o áudio… 0%','info');
         uploadAdminAssetResumable(file,'podcasts',function(enviado,total){
           var pct=total?Math.floor(enviado/total*100):0;setUploadStatus('adm-pod-upload-status','Enviando o áudio… '+pct+'%','info');
-        }).then(function(r){
-          podcasts.unshift({title:title,area:area,desc:desc,audio:r.url,path:r.path,tipo:'arquivo',at:Date.now()}); // novo no topo (lista é mais-novo-primeiro)
+        },SUPABASE_SUBS_BUCKET).then(function(r){
+          podcasts.unshift({title:title,area:area,desc:desc,audio:'',bucket:r.bucket,path:r.path,tipo:'arquivo',at:Date.now()}); // novo no topo (lista é mais-novo-primeiro)
           persistPodcasts();setUploadStatus('adm-pod-upload-status','Áudio enviado.','ok');notify('Podcast adicionado!','ok');admPodSubtab='ouvir';renderAdmSec('conteudo');renderPodcasts();
         }).catch(function(e){
           bp.disabled=false;setUploadStatus('adm-pod-upload-status','Não consegui enviar o áudio: '+uploadErrorMessage(e),'err');
