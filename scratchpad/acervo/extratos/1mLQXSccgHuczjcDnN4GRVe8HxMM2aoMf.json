@@ -5,7 +5,7 @@
  "area": "Diabetes",
  "tipo": "revisao",
  "ano": 2020,
- "conflito": "REVISÃO DE 2020. NA CRIANÇA E NO ADOLESCENTE, VALE A ISPAD 2026 (Glaser et al., Horm Res Paediatr, doi 10.1159/hrp/adaag078), e não os números desta revisão, nos pontos a seguir. (1) GRAVIDADE: leve, pH venoso <7,30 ou bicarbonato <18 mmol/L; moderada, pH <7,2 ou bicarbonato <10; grave, pH <7,1 ou bicarbonato <5. (2) FLUIDO: SF 0,9% 10–20 mL/kg em 20–30 min (20 mL/kg se a perfusão for ruim), repetido se ela seguir ruim; déficit de 5% (leve), 7% (moderada) ou 10% (grave) do peso, reposto em 24–48 h com a manutenção, em NaCl 0,45–0,9%. No choque, raro, alíquotas de 10–20 mL/kg na primeira hora, conforme a perfusão, com antibiótico empírico. (3) INSULINA: regular IV 0,1 unidade/kg/h, sem bólus, não antes de 1 hora do início do fluido; 0,05 unidade/kg/h pode ser considerada na CAD leve a moderada e na criança com menos de 5 anos. (4) GLICOSE a 5% no soro com glicemia abaixo de 300 mg/dL (17 mmol/L), ou antes se a queda passar de 90 mg/dL por hora, sem reduzir nem parar a insulina até a resolução. (5) POTÁSSIO: 40 mmol/L no soro com K <5,5 mmol/L; com K ≥5,5, adiar até ficar abaixo de 5,5 com diurese documentada; insulina adiada com K <3,5 na chegada e suspensa com K <3,0 durante o tratamento. (6) INSULINA SUBCUTÂNEA: só na CAD leve sem complicações (pH ≥7,2, boa perfusão, pouco ou nenhum vômito), com lispro ou asparte 0,1–0,15 unidade/kg a cada 2 horas, ou 0,15–0,2 a cada 3–4 horas se a insulina basal já foi iniciada. (7) RESOLUÇÃO: qualquer um entre pH >7,30, bicarbonato >18 mmol/L, beta-hidroxibutirato <1 mmol/L ou ânion gap normal, seja qual for a glicemia. (8) LESÃO CEREBRAL: à suspeita, manitol 0,5–1 g/kg ou salina a 3% 2,5–5 mL/kg, em 10–15 min, sem esperar imagem, com os fluidos ajustados para manter a pressão arterial normal.",
+ "conflito": "REVISÃO DE 2020, DE ADULTO E CRIANÇA. NA CRIANÇA E NO ADOLESCENTE valem os números da ISPAD 2026 (Glaser et al., Horm Res Paediatr, doi 10.1159/hrp/adaag078), que tem bloco próprio nesta base: gravidade, volumes, insulina, glicose no soro, potássio, lesão cerebral e resolução. Os números pediátricos antigos saíram deste bloco. INSULINA SUBCUTÂNEA na criança (ISPAD 2026, Figura 5): só na CAD leve sem complicações (pH ≥7,2, boa perfusão, pouco ou nenhum vômito), com lispro ou asparte 0,1–0,15 unidade/kg a cada 2 horas, ou 0,15–0,2 a cada 3–4 horas se a insulina basal já foi iniciada.",
  "conflito_direcao": "misto",
  "nucleo_citado": [
   "⚠️ BICARBONATO NÃO é rotina, nem em adulto nem em criança"
@@ -135,18 +135,6 @@
     ]
    ],
    "cit_sha": "298e03639597e286"
-  },
-  {
-   "afirmacao": "CRITÉRIOS PEDIÁTRICOS DA ISPAD (International Society of Pediatric and Adolescent Diabetes) para cetoacidose diabética (CAD) — a gravidade é definida pelo pH e pelo bicarbonato, com glicose >200 mg/dl (11,1 mmol/l) e β-hidroxibutirato >3,0 mmol/l em todos os graus. LEVE: pH <7,30 e bicarbonato <15 mmol/l. MODERADA: pH <7,2 e bicarbonato <10 mmol/l. GRAVE: pH <7,1 e bicarbonato <5 mmol/l. ⚠️ Os pontos de corte pediátricos de bicarbonato na CAD grave (<5) são MAIS BAIXOS que os do adulto pela ADA (<10).",
-   "secao": "Table 1 | Diagnostic criteria for DKA — International Society of Pediatric and Adolescent Diabetes",
-   "cit": [
-    [
-     0,
-     17298,
-     149
-    ]
-   ],
-   "cit_sha": "386c31732f3de07c"
   },
   {
    "afirmacao": "⚠️ A GRAVIDADE da cetoacidose diabética (CAD) é definida pelo GRAU DE ACIDOSE e pelo NÍVEL DE CONSCIÊNCIA — e NÃO pelo grau de hiperglicemia nem pelo grau de cetonemia. Os critérios da ADA recomendam usar o pH arterial ou venoso para diagnosticar, para avaliar a necessidade de bicarbonato e para medir a resolução; o pH venoso pode ser usado para diagnosticar CAD.",
@@ -831,42 +819,6 @@
    "cit_sha": "d6394104e75ae933"
   },
   {
-   "afirmacao": "FLUIDO EM CRIANÇAS (<18 anos) com cetoacidose diabética (CAD): o déficit hídrico varia de 30 a 100 ml/kg conforme a duração dos sintomas; como a avaliação clínica do déficit (tempo de enchimento capilar, turgor) é frequentemente IMPRECISA em crianças com CAD, deve-se assumir déficit médio de ~70 ml/kg para a maioria delas.",
-   "secao": "Management — Volume correction",
-   "cit": [
-    [
-     0,
-     60624,
-     448
-    ]
-   ],
-   "cit_sha": "5b240f09b9361880"
-  },
-  {
-   "afirmacao": "FLUIDO — BOLUS INICIAL EM CRIANÇAS com cetoacidose diabética (CAD): bolus inicial de 10–20 ml/kg de salina 0,9% (ou outro fluido isotônico) prontamente em 30–60 minutos para restaurar a perfusão de órgãos. Em criança com CHOQUE HIPOVOLÊMICO, a administração inicial deve ser 20 ml/kg em 15–30 minutos. Os bolus podem ser repetidos conforme o estado hemodinâmico; o bolus é preferido na criança por garantir perfusão tecidual mais rápida que a infusão contínua lenta.",
-   "secao": "Management — Volume correction",
-   "cit": [
-    [
-     0,
-     61073,
-     503
-    ]
-   ],
-   "cit_sha": "91673c9b057ec55a"
-  },
-  {
-   "afirmacao": "FLUIDO — FASE DE MANUTENÇÃO EM CRIANÇAS com cetoacidose diabética (CAD): APÓS o bolus inicial, o restante do déficit hídrico deve ser reposto ao longo de 24–48 horas, usando cloreto de sódio a 0,45–0,9%.",
-   "secao": "Management — Volume correction",
-   "cit": [
-    [
-     0,
-     61659,
-     132
-    ]
-   ],
-   "cit_sha": "310599f3eb118463"
-  },
-  {
    "afirmacao": "⚠️ MUDANÇA DE CONDUTA PEDIÁTRICA — o ensaio randomizado PECARN FLUID: NÃO houve diferença nos desfechos neurológicos agudos nem pós-recuperação em crianças com cetoacidose diabética (CAD) tratadas com correção volêmica RÁPIDA versus LENTA, nem entre salina 0,9% e 0,45%. Numa subanálise de crianças com acidose grave e comprometimento cognitivo, a correção volêmica RÁPIDA resultou em MELHORA do estado mental durante o tratamento. Ou seja, variações no protocolo de fluidos NÃO são a causa do edema/lesão cerebral na CAD — o que revoga a recomendação dos anos 1980–1990 de infundir devagar para prevenir edema cerebral.",
    "secao": "Management — Volume correction",
    "cit": [
@@ -956,42 +908,6 @@
    "cit_sha": "15ab914ccca86460"
   },
   {
-   "afirmacao": "⚠️ INSULINA EM CRIANÇAS com cetoacidose diabética (CAD): a ISPAD RECOMENDA insulina regular intravenosa em infusão contínua a 0,1 unidade/kg/hora, que deve ser iniciada IMEDIATAMENTE APÓS o(s) bolus inicial(is) de fluido intravenoso — ou seja, o fluido vem ANTES da insulina. ⚠️ PRÉ-CONDIÇÃO OBRIGATÓRIA ANTES DE INICIAR/MANTER A INSULINA: checar o POTÁSSIO — havendo hipocalemia, a insulina deve ser ADIADA e o potássio reposto primeiro, sob monitorização cardíaca.",
-   "secao": "Management — Insulin administration — Intravenous infusion",
-   "cit": [
-    [
-     0,
-     65278,
-     305
-    ]
-   ],
-   "cit_sha": "3a76c3c69c491590"
-  },
-  {
-   "afirmacao": "⚠️ EM CRIANÇAS com cetoacidose diabética (CAD), NÃO se faz bolus inicial de insulina: ele NÃO é necessário, porque a infusão intravenosa contínua atinge rapidamente o estado de equilíbrio da insulina sérica. A expansão do volume intravascular ANTES da insulina é particularmente importante nas crianças que chegam com glicemia muito alta e hiperosmolalidade, porque o volume intravascular cairá substancialmente quando o estado hiperosmolar se resolver.",
-   "secao": "Management — Insulin administration — Intravenous infusion",
-   "cit": [
-    [
-     0,
-     65584,
-     404
-    ]
-   ],
-   "cit_sha": "df4f54d1c88dd0ff"
-  },
-  {
-   "afirmacao": "INSULINA EM DOSE MENOR NA CRIANÇA com cetoacidose diabética (CAD): pequenos estudos mostraram que a infusão a 0,05 unidade/kg/hora resolve a hiperglicemia em tempo semelhante à dose padrão de 0,1 unidade/kg/hora; PODE-SE CONSIDERAR essa dose menor em crianças muito pequenas (<6 anos) ou em outras com maior sensibilidade à insulina, para as quais a dose padrão pode ser desnecessária. ⚠️ PRÉ-CONDIÇÃO OBRIGATÓRIA ANTES DE INICIAR/MANTER A INSULINA: checar o POTÁSSIO — havendo hipocalemia, a insulina deve ser ADIADA e o potássio reposto primeiro, sob monitorização cardíaca.",
-   "secao": "Management — Insulin administration — Intravenous infusion",
-   "cit": [
-    [
-     0,
-     65989,
-     366
-    ]
-   ],
-   "cit_sha": "9dbc3302487d20e0"
-  },
-  {
    "afirmacao": "VIA DA INSULINA EM CRIANÇAS com cetoacidose diabética (CAD): em geral RECOMENDA-SE a via INTRAVENOSA, porque a absorção subcutânea é não confiável no estado de depleção de volume. A via subcutânea PODE ser usada em crianças com CAD LEVE ou quando a via intravenosa não é possível.",
    "secao": "Management — Insulin administration — Intravenous infusion",
    "cit": [
@@ -1002,18 +918,6 @@
     ]
    ],
    "cit_sha": "60f5c4982a237337"
-  },
-  {
-   "afirmacao": "⚠️ QUANDO ENTRAR COM GLICOSE NA CRIANÇA com cetoacidose diabética (CAD) — o limiar pediátrico é MAIS ALTO que o do adulto: quando a glicemia cai para ~250 mg/dl (13,9 mmol/l), deve-se usar fluido intravenoso COM DEXTROSE para manter a glicemia em ~100–150 mg/dl (5,5–8,3 mmol/l), MANTENDO a velocidade total de infusão de fluido.",
-   "secao": "Management — Insulin administration — Intravenous infusion",
-   "cit": [
-    [
-     0,
-     66671,
-     259
-    ]
-   ],
-   "cit_sha": "8716613467cce782"
   },
   {
    "afirmacao": "TRANSIÇÃO PARA INSULINA SUBCUTÂNEA após cetoacidose diabética (CAD): só depois de alcançada a resolução BIOQUÍMICA da CAD E com o paciente comendo e bebendo normalmente, em adultos e crianças. Adultos com diabetes recém-diagnosticado ou que nunca usaram insulina devem começar com dose TOTAL de 0,5–0,6 unidade/kg/dia; quem já usava insulina subcutânea antes da internação deve RETOMAR o esquema prévio.",
@@ -1141,18 +1045,6 @@
    "cit_sha": "b3031b1f9e4c2a0e"
   },
   {
-   "afirmacao": "⚠️ REPOSIÇÃO DE POTÁSSIO EM CRIANÇAS com cetoacidose diabética (CAD), pelo potássio DE ENTRADA (⚠️ note a regra que ADIA A INSULINA): K+ >5,0 mmol/l → ADIAR o potássio até K+ ≤5,0 mmol/l; K+ 3,5–5,0 mmol/l → acrescentar 40 mmol/l de potássio à infusão APÓS o bolus inicial de fluido; K+ <3,5 mmol/l → iniciar reposição de 40 mmol/l de potássio o quanto antes E ADIAR A ADMINISTRAÇÃO DE INSULINA até o potássio normalizar.",
-   "secao": "Box 2 | Current potassium replacement guidelines",
-   "cit": [
-    [
-     0,
-     70863,
-     342
-    ]
-   ],
-   "cit_sha": "fcfe567c81b684c8"
-  },
-  {
    "afirmacao": "⚠️ ADULTO com cetoacidose diabética (CAD) que desenvolve HIPOCALEMIA SINTOMÁTICA (fraqueza muscular e arritmia cardíaca): iniciar a reposição de potássio e ADIAR a administração de INSULINA até o potássio subir acima de 3,3 mmol/l.",
    "secao": "Management — Potassium replacement",
    "cit": [
@@ -1187,18 +1079,6 @@
     ]
    ],
    "cit_sha": "ebd16c79c901f781"
-  },
-  {
-   "afirmacao": "⚠️ HIPOCALEMIA PRÉ-TRATAMENTO NA CRIANÇA com cetoacidose diabética (CAD) é rara, mas quando presente exige reposição de potássio mais precoce e agressiva, e a INFUSÃO DE INSULINA DEVE SER ADIADA até que haja diurese documentada E o potássio sérico esteja restaurado a valor próximo do normal. O potássio sérico deve ser monitorado a cada 2–4 horas, ajustando-se a concentração de potássio nos fluidos intravenosos; deve-se considerar monitor cardíaco ou eletrocardiogramas frequentes durante a reposição intravenosa de potássio.",
-   "secao": "Management — Potassium replacement",
-   "cit": [
-    [
-     0,
-     72433,
-     602
-    ]
-   ],
-   "cit_sha": "3ea9ba044d2e0374"
   },
   {
    "afirmacao": "SAL DE POTÁSSIO na cetoacidose diabética (CAD): protocolos de ADULTO tipicamente recomendam cloreto de potássio isolado; protocolos PEDIÁTRICOS frequentemente recomendam mistura de cloreto de potássio com fosfato de potássio ou acetato de potássio, para reduzir a carga de cloreto e assim diminuir o risco de acidose hiperclorêmica.",

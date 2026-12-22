@@ -854,6 +854,14 @@ const PRIMEIRO = [
   // (o Primer de 2020 começa com "cetoacidose diabética (cad) e as demais crises
   // hiperglicêmicas", então não casa) — passou a exigir MAIS, não menos.
   ['paciente com CAD e pH 7,1: quando comeco a insulina?', 'crises hiperglicêmicas no adulto'],
+  // ⚠️ CAD: A POPULAÇÃO DECIDE O BLOCO (22/12/2026). Com a ISPAD 2026 na base há dois consensos
+  // de CAD, e volume, potássio e sobreposição da basal mudam entre eles. Criança citada → ISPAD
+  // primeiro; pergunta sem idade ou de adulto → consenso do adulto primeiro.
+  ['tratamento da CAD', 'crises hiperglicêmicas no adulto'],
+  ['adulto de 45 anos com CAD, potássio 5,2, qual conduta?', 'crises hiperglicêmicas no adulto'],
+  ['menino de 9 anos em cetoacidose, quanto de soro?', 'na criança e no adolescente'],
+  ['lactente com CAD', 'na criança e no adolescente'],
+  ['adolescente com CAD grave, cefaleia e bradicardia durante o tratamento', 'na criança e no adolescente'],
   ['maratonista com diabetes tipo 1: alvo de glicose antes do treino', 'exerc'],
   // ⚠️ EM OBESIDADE A CHEGADA NÃO DISCRIMINA MAIS, e por isso estas vieram para
   // cá. A área passou a 338k contra teto de 120k e o bloco nutricional sozinho
