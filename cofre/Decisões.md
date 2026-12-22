@@ -8,6 +8,17 @@ atualizado: 2026-12-22
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **📄 ENUNCIADO EM PARÁGRAFOS E SEM A SUBESPECIALIDADE PARA O ALUNO (2026-12-22, v662; professor: "Com a proposta fica bem melhor. Só omitir a subespecialidade [...]. Não precisa aparecer para o aluno.").** O Banco, o simulado e o resultado do simulado juntavam o enunciado num bloco só: os 80 casos do TEEM e cerca de 200 objetivas. `stemHTML` desfaz a quebra do fim da coluna do caderno (vira espaço) e mantém a linha em branco (parágrafo), a linha curta e o começo de item. `stemTexto` tira "(Neuroendocrinologia)" do título do caso; o Banco e o painel do professor seguem com ela, e o resultado da busca deixou de mostrar a subespecialidade da questão. O filtro por subespecialidade e o desempenho por área continuam. **Consequência para o conteúdo:** tabela em linhas no `stem` passa a funcionar. Teste: `scripts/test-enunciado-paragrafos.js`.
+- **📚 ABA DIRETRIZES: TRANSIÇÃO ISPAD/EASD/ADA, FD/MAS 2027, ISPAD CAD/EHH E IFSO MASLD (2026-12-22).** Professor, ao rever o
+  relatório da varredura antecipada: *"Pode lançar essas também"* e *"manda o DOI que baixo"*, com os três PDFs. Pelo
+  método da skill `diretriz-nova-pubmed`, um de cada vez, com redator e revisor independente: **inseridos** o consenso
+  ISPAD/EASD/ADA 2026 de transição para o cuidado adulto (posição 348, Diabetes), o ISPAD 2026 de CAD e EHH na criança e
+  no adolescente (349, Diabetes) e o IFSO 2026 de cirurgia metabólica e bariátrica na MASLD (350, Obesidade); **atualizado**
+  o item de McCune-Albright pelas recomendações FD/MAS 2027 (63, com `sub`/`tema`/`fonte` mantidos por serem a chave de
+  mescla). A ACC/AHA 2026 de prevenção primária ficou **à espera do PDF** (desafio do Cloudflare no site da AHA, mesmo com
+  o host liberado). Gravação pela `gravar-diretriz` v70–v77, com backup, guarda por md5 (e por tema e md5 do item antigo
+  na atualização) e conferência; função no 410. O núcleo `CLINICAL_GUIDELINES`, o Banco, os Resumos e o Mural não foram
+  tocados. Detalhes em [[Diretrizes novas (varredura mensal)]].
 - **✍️ REGRAS DE ESCRITA NO NÚCLEO DA IA (2026-12-22, v661).** Professor, diante de "Núcleo da IA: espera o seu
   'pode'" (a lista do item v658, logo abaixo): *"pode"*. No `CLINICAL_GUIDELINES` só mudou a palavra ou a
   construção; nenhuma conduta, número ou indicação mudou.

@@ -3269,6 +3269,13 @@ try {
   fail('regressão da Questão do Dia no painel do professor falhou:\n' + out);
 }
 try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-enunciado-paragrafos.js')], { stdio: 'pipe' });
+  ok('Banco, simulado e busca: enunciado em parágrafos e sem a subespecialidade para o aluno');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão do enunciado em parágrafos falhou:\n' + out);
+}
+try {
   execFileSync(process.execPath, [path.join('scripts', 'test-podcast-arquivo.js')], { stdio: 'pipe' });
   ok('Podcasts: episódio pelo arquivo de áudio completo, sem importar o feed do Spotify');
 } catch (e) {

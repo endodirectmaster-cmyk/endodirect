@@ -14,8 +14,10 @@ Registro da tarefa agendada "Diretrizes novas do PubMed: varredura mensal", pedi
 - **Última varredura:** 22/12/2026, antecipada a pedido do professor (janela de 27/11 a 22/12, por data de entrada no
   PubMed). A de 01/01/2027 continua agendada e olha de 17/12 em diante; antes de buscar, tenta de novo o texto completo
   dos três que ficaram "à espera do PDF" em 22/12.
-- **22/12/2026:** nenhuma inserção, porque os três aprovados estão sem texto completo alcançável. A cota de janeiro segue
-  inteira (0 de 3).
+- **22/12/2026 (varredura):** nenhuma inserção, porque os três aprovados estavam sem texto completo alcançável.
+- **22/12/2026 (noite, a pedido do professor):** 4 gravações e 1 à espera do PDF (seção "Inserções de 22/12/2026", abaixo).
+  O professor aprovou os cinco e mandou os PDFs de três; como a cota de dezembro já estava esgotada, as quatro gravações
+  ficam registradas como pedido dele, acima da cota. A cota de janeiro segue inteira (0 de 3).
 - **Inseridas em 02/12/2026:** 2 (ETA 2026 calcitonina, posição 344; consenso PAIO 2026, posição 345). Restam 1 de cota em dezembro.
 - **Inserida em 14/12/2026, a pedido do professor (fora da varredura):** Febrasgo Position Statement nº 22/2026 (Febrasgo + SBEM), hipotireoidismo na gestação, posição 347, a partir do PDF que ele enviou. Conta na cota de dezembro: a cota do mês está esgotada (3 de 3).
 - **Limite:** até 3 diretrizes escritas por mês; as outras ficam na fila.
@@ -85,6 +87,58 @@ texto; o PAIO não gradua força de recomendação (só qualidade de evidência,
 protocolo de cateterismo de veias adrenais nem taxa de insucesso, e **não traz o quadro de "key summary points" que o
 próprio resumo do artigo promete** (conferido nas 18 páginas em imagem).
 
+## Inserções de 22/12/2026 (aprovadas pelo professor)
+
+Professor, ao rever o relatório da varredura antecipada: *"Pode lançar essas também"* (transição ISPAD/EASD/ADA e
+ACC/AHA 2026) e, para os três "à espera do PDF", *"manda o DOI que baixo"*, com os três PDFs enviados na mesma noite.
+Um item de cada vez, pelo método da skill. Redator e revisor independente foram subagentes abertos pela conversa
+principal (o agente que gravou não tinha ferramenta de subagente); a gravação no banco foi só dele, sequencial.
+
+| Documento | Destino | Revisão | Posição |
+| --- | --- | --- | --- |
+| Consenso ISPAD/EASD/ADA 2026, transição do jovem com diabetes para o cuidado adulto (Diabetologia; PMID 42734653, PMC13714030) | **INSERIDO** · Diabetes · "Transição do jovem com diabetes para o cuidado adulto" | 3 graves, 24 menores | 348 |
+| ACC/AHA e mais 7 sociedades, 2026, prevenção primária cardiovascular (JACC, PMID 43170459; Circulation, PMID 43165698) | **à espera do PDF** | — | — |
+| FD/MAS 2027, recomendações internacionais (J Bone Miner Res; PMID 43221984) | **ATUALIZADO** · Endocrinopatias · "Síndrome de McCune-Albright" (no lugar do consórcio de 2019) | 3 graves, 19 menores | 63 |
+| ISPAD 2026, CAD e EHH na criança e no adolescente (Horm Res Paediatr; PMID 43131056) | **INSERIDO** · Diabetes · "Cetoacidose diabética e estado hiperosmolar na criança e no adolescente" | 2 graves, 6 menores | 349 |
+| IFSO 2026, cirurgia metabólica e bariátrica na obesidade com MASLD (Br J Surg; PMID 43182126) | **INSERIDO** · Obesidade · "Cirurgia metabólica e bariátrica na MASLD" | 1 grave, 14 menores | 350 |
+
+- **Gravação:** `gravar-diretriz` com dois modos (acrescentar e substituir), token e prazo de 40 min novos a cada item,
+  ensaio com md5 zerado, gravação, função de volta ao 410 e token apagado (v70/71, v72/73, v74/75, v76/77). Backups
+  `main-antes-diretriz-nova-2026-12-22-<rótulo>` (transicao-ispad-easd-ada, fdmas-2027-pos63, ispad-2026-cad-ehh,
+  ifso-2026-masld). Conferência por fora da função: md5 do resumo e dos pts lidos no banco iguais aos dos arquivos
+  locais, itens anteriores e resto do payload iguais, e os itens gravados antes continuaram intactos a cada gravação.
+- **Atualização da 63:** `sub`, `tema` e `fonte` ficaram como estavam, porque são a chave de mescla do painel
+  (`fonte|tema|sub`); mudaram `ano` (2027), `url`, o conteúdo e `atEdit`; `at` e `atAprox` ficaram. O backup guarda o
+  item de 2019 inteiro.
+- **Transição:** a questão da fila da Questão do Dia sobre o consenso (gabarito D, preparo a partir de 12 a 24 meses
+  antes) foi conferida contra o item, sem contradição. O resumo compara com o ADA Standards of Care 2027 (14.84 a
+  14.86, nível C: sem idade de corte; preparo o mais tardar 1 ano antes).
+- **ISPAD:** o resumo traz as diferenças em relação ao consenso de adultos da posição 45.
+- **IFSO:** recomendação condicional com evidência de baixa qualidade, marcada em todos os campos; sem fluxograma,
+  porque o documento não traz algoritmo.
+- **FD/MAS:** 5 fluxogramas montados a partir dos Quadros e do texto (o documento não tem algoritmo; os fluxogramas A
+  a J estão no suplementar 3, que não vem no PDF), e o campo `fonte` de cada um diz isso.
+
+**🧨 PMC COM DESAFIO ANTI-ROBÔ: O PDF VEM DO ACERVO ABERTO DO PMC NA AWS.** Em 22/12 a página do PMC e a da Springer
+responderam com desafio de JavaScript ao `curl`. O texto em XML veio do `efetch` (E-utilities), e o PDF, as figuras e o
+suplemento vieram do bucket público oficial `pmc-oa-opendata.s3.amazonaws.com/PMC<id>.<versão>/`, que só tem artigo de
+acesso aberto; o JSON do mesmo endereço traz o md5 de cada arquivo, conferido. Contornar o desafio com navegador
+automático foi barrado e não se tenta.
+
+**🧨 ACC/AHA: HOST LIBERADO, MAS COM DESAFIO DO CLOUDFLARE.** `www.ahajournals.org` foi liberado no ambiente em 22/12
+(cartão aprovado pelo professor). O site responde 403 com `cf-mitigated: challenge`, que é bloqueio anti-robô do
+próprio site e não da rede: não se troca User-Agent nem caminho de rede para passar. JACC e ScienceDirect estão fora da
+rede da sessão. A conversa principal pediu o PDF ao professor; quando vier, entra pelo mesmo método (sociedades fora da
+lista da skill, aceitas por ele; onde divergir da SBC 2025 em lípides ou da SBD e do ADA 2027 em diabetes, o item diz
+isso ao lado).
+
+**🧨 LIMITE DE 10 MB DO CONECTOR DO DRIVE.** O PDF do ISPAD (8,7 MB) não subiu à pasta comum: a chamada passa de 10 MB
+depois da codificação e é recusada inteira. Subiram os outros três (transição, FD/MAS e IFSO), registrados na etapa
+`drive_artigo` para a checagem diária não tratá-los como novos.
+
+**Lint de estilo:** o vetor de "diabético(a)" da ferramenta local barrava também "cetoacidose diabética". Corrigido: a
+regra vale para a pessoa; cetoacidose, pé, retinopatia, neuropatia e nefropatia diabética são termo técnico.
+
 ## 2ª varredura (22/12/2026, antecipada)
 
 Pedido do professor em 22/12/2026, ao rever a lista de trabalhos de fim de ano: *"Diretrizes novas antes da rotina
@@ -103,9 +157,9 @@ saíram do `esummary.fcgi` em JSON, mais leve que o `get_article_metadata` (que 
 
 | PMID | Documento | Na plataforma | Destino |
 | --- | --- | --- | --- |
-| 43221984 | International FD/MAS Alliance e especialistas de 11 países (Delphi em três rodadas), 2027 International Clinical Practice Recommendations for FD/MAS (J Bone Miner Res, em nome da ASBMR; 10.1093/jbmr/zjag185; online em 21/12) | **atualização** da posição 63, "Síndrome de McCune-Albright" (consórcio FD/MAS, 2019). O resumo declara que atualiza as recomendações de 2019: denosumabe, burosumabe, fenotipagem da dor, "máculas cutâneas hiperpigmentadas" e o mixoma intramuscular como manifestação extraesquelética | **à espera do PDF** (1º da fila) |
-| 43131056 | ISPAD Clinical Practice Consensus Guidelines 2026, cetoacidose diabética e estado hiperglicêmico hiperosmolar (Horm Res Paediatr; 10.1159/hrp/adaag078) | **nova**: a posição 45 é o consenso adulto ADA/EASD/JBDS/AACE/DTS 2024, e não há item de CAD na criança e no adolescente | **à espera do PDF** (2º) |
-| 43182126 | IFSO, posicionamento com GRADE, cirurgia metabólica e bariátrica na obesidade com MASLD (Br J Surg; 10.1093/bjs/znag124) | **nova**: a posição 26 (MASLD/MASH, AASLD e nomenclatura multissociedade) não trata da cirurgia | **à espera do PDF** (3º; recomendação condicional, evidência baixa) |
+| 43221984 | International FD/MAS Alliance e especialistas de 11 países (Delphi em três rodadas), 2027 International Clinical Practice Recommendations for FD/MAS (J Bone Miner Res, em nome da ASBMR; 10.1093/jbmr/zjag185; online em 21/12) | **atualização** da posição 63, "Síndrome de McCune-Albright" (consórcio FD/MAS, 2019). O resumo declara que atualiza as recomendações de 2019: denosumabe, burosumabe, fenotipagem da dor, "máculas cutâneas hiperpigmentadas" e o mixoma intramuscular como manifestação extraesquelética | **ATUALIZADO 22/12/2026** (PDF do professor), posição 63 |
+| 43131056 | ISPAD Clinical Practice Consensus Guidelines 2026, cetoacidose diabética e estado hiperglicêmico hiperosmolar (Horm Res Paediatr; 10.1159/hrp/adaag078) | **nova**: a posição 45 é o consenso adulto ADA/EASD/JBDS/AACE/DTS 2024, e não há item de CAD na criança e no adolescente | **INSERIDO 22/12/2026** (PDF do professor), posição 349 |
+| 43182126 | IFSO, posicionamento com GRADE, cirurgia metabólica e bariátrica na obesidade com MASLD (Br J Surg; 10.1093/bjs/znag124) | **nova**: a posição 26 (MASLD/MASH, AASLD e nomenclatura multissociedade) não trata da cirurgia | **INSERIDO 22/12/2026** (PDF do professor), posição 350 (recomendação condicional, evidência baixa) |
 
 **Texto completo, conferido nos quatro caminhos da skill:**
 - **PMC:** nenhum dos três tem PMCID (`idconv` e `esummary`). O FD/MAS tem dois autores do NIH, e a política de acesso
@@ -122,7 +176,7 @@ saíram do `esummary.fcgi` em JSON, mais leve que o `get_article_metadata` (que 
 
 **Possíveis (ficaram de fora, com o motivo):** 43170459 (ACC/AHA e mais 7 sociedades dos EUA, 2026, prevenção primária
 cardiovascular: sociedades fora da lista e documento de cardiologia; em lípides a plataforma segue a SBC 2025, e o ADA
-2027 já trouxe o PREVENT), 43165989 (NCCN Guidelines Insights, tumores neuroendócrinos e adrenais, v2.2026: NCCN fora da
+2027 já trouxe o PREVENT; **aprovado pelo professor em 22/12, à espera do PDF**), 43165989 (NCCN Guidelines Insights, tumores neuroendócrinos e adrenais, v2.2026: NCCN fora da
 lista, e o texto é resumo de atualização), 43148692 (diabetes gestacional, CNGOF e Sociedade Francesa de Diabetologia:
 sociedades nacionais fora da lista), 43204969 (menopausa e saúde hepática, consenso de especialistas na Maturitas, sem
 sociedade da lista), 43150151 (fratura por fragilidade na criança e no adolescente, ISPED, sociedade pediátrica
@@ -140,7 +194,7 @@ dos EUA, 43151420, 43116302, 43138081, 43138088, 43150586, 43105721).
 
 **Fora das duas janelas, para registro:** o consenso ISPAD/EASD/ADA sobre a transição do jovem com diabetes para o
 cuidado adulto (42734244 em Diabetes Care, 42734653 em Diabetologia, 42784528 em Horm Res Paediatr) entrou no PubMed em
-setembro, antes da 1ª varredura. Não foi julgado; fica para o professor dizer se quer.
+setembro, antes da 1ª varredura. O professor quis: **inserido em 22/12/2026**, posição 348.
 
 **Fila de 02/12:** 43072764 (consenso coreano-japonês de doença de Cushing) e 42962688 (IFSO, quem prescreve a
 farmacoterapia da obesidade) seguem na fila pelos mesmos motivos daquele dia.
@@ -149,6 +203,8 @@ farmacoterapia da obesidade) seguem na fila pelos mesmos motivos daquele dia.
 
 | PMID | Documento | Destino | Data |
 | --- | --- | --- | --- |
-| 43221984 | FD/MAS 2027, recomendações internacionais (J Bone Miner Res) | à espera do PDF; atualização da posição 63 | 22/12/2026 |
-| 43131056 | ISPAD 2026, CAD e EHH na criança e no adolescente (Horm Res Paediatr) | à espera do PDF; tema novo em Diabetes | 22/12/2026 |
-| 43182126 | IFSO 2026, cirurgia metabólica e bariátrica na MASLD (Br J Surg) | à espera do PDF; tema novo em Obesidade | 22/12/2026 |
+| 43221984 | FD/MAS 2027, recomendações internacionais (J Bone Miner Res) | **atualizado**, posição 63 | 22/12/2026 |
+| 43131056 | ISPAD 2026, CAD e EHH na criança e no adolescente (Horm Res Paediatr) | **inserido**, posição 349 | 22/12/2026 |
+| 43182126 | IFSO 2026, cirurgia metabólica e bariátrica na MASLD (Br J Surg) | **inserido**, posição 350 | 22/12/2026 |
+| 42734653 | Consenso ISPAD/EASD/ADA 2026, transição para o cuidado adulto (Diabetologia; co-publicações 42734244 e 42784528) | **inserido**, posição 348 | 22/12/2026 |
+| 43170459 | ACC/AHA 2026, prevenção primária cardiovascular (JACC; co-publicação 43165698 na Circulation) | aprovado pelo professor; **à espera do PDF** | 22/12/2026 |
