@@ -8,6 +8,12 @@ atualizado: 2026-12-22
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **✅ LISTA DE CORREÇÕES DO BANCO, DOS RESUMOS E DA IA: APROVADA INTEIRA (2026-12-22, v664).** Professor: *"pode aplicar tudo"*. Vale para as 528 questões e as 14 decisões da página de aprovação.
+  - **Duas letras aceitas:** a questão guarda `answer` e `aceitas` (TEEM 2021, q. 31, e TEEM 2023, q. 18: A e D). `qAcerta`/`qLetras`/`qGabarito` valem no Banco, no simulado, na busca e no caderno de erros. Se o gabarito for editado para fora de `aceitas`, vale só o novo. Teste: `scripts/test-duas-letras.js`.
+  - **Prova oficial guarda a palavra da banca:** a revisão de escrita não troca texto de enunciado nem de alternativa do TEEM, ENARE e USP. Continuam "com hipertensão", "com diabetes" e "com obesidade". Erro impresso no caderno (unidade, lado) é corrigido no enunciado e avisado no comentário.
+  - **IA:** potássio e insulina da criança em CAD pela ISPAD 2026 no núcleo (K ≥ 5,5 adia o potássio); ressalva da ISPAD 2026 na revisão de 2020 da base. O extrato próprio da ISPAD 2026 vem depois. Os 26 fatos com selo do núcleo tratam de outros temas (vitamina D, HPT, Graves, teplizumabe, mitotano) e foram reselados.
+  - **Lição da base da IA:** palavra nova na ressalva muda a escolha do bloco. "Já começou" casou com "quando começo a insulina?" e pôs a revisão de 2020 na frente do consenso de adultos; o teste de caminho clínico acusou.
+  - **Figuras:** 57 do TEEM refeitas ou novas em `figuras/`, e o fluxo da CAD na criança redesenhado.
 - **🔒 EPISÓDIO COMPLETO DE PODCAST SÓ PARA ASSINANTES (2026-12-22, v663).** Professor, sobre fechar o acesso ao áudio do nosso servidor: *"pode ser"*; e, à pergunta "Quem pode ouvir os episódios completos?": *"Só assinantes"*. O áudio que ele sobe pelo painel passou do bucket público `endodirect-assets` para o bucket **privado** `assinantes` (pasta `podcasts/`). O item guarda `bucket` e `path`, sem endereço público.
   - **Quem assina** (escopo `plano`: Gold, Standard, assinatura ativa ou admin) ouve por endereço assinado de 6 horas, pedido ao desenhar os cartões (no iPhone o play precisa sair no próprio toque) e refeito do mesmo ponto se expirar. Nunca é gravado.
   - **Quem não assina** vê título e descrição, com cadeado e "Ver planos" (no app das lojas, só "Episódio não liberado na sua conta"). O servidor não manda o caminho do arquivo: `endodirect_podcasts_visiveis`, usada em `endodirect_public_content` e `endodirect_member_content_sem_provas`.

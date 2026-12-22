@@ -3,7 +3,7 @@
   "sub": "Endocrinologia Pediátrica",
   "tema": "Diabetes na Criança e no Adolescente",
   "titulo": "Cetoacidose diabética na criança: definição, gravidade e manejo",
-  "subtitulo": "Critérios ISPAD 2022; até cerca de 1/3 das crianças com DM1 abre o quadro com CAD",
+  "subtitulo": "Critérios ISPAD 2026; até cerca de 1/3 das crianças com DM1 abre o quadro com CAD",
   "tipo": "fluxo",
   "fluxo": {
     "orientacao": "vertical",
@@ -54,13 +54,13 @@
         "id": "hid",
         "tipo": "passo",
         "camada": 3,
-        "texto": "Reidratação cuidadosa\nsem bolus excessivos de fluido"
+        "texto": "SF 0,9% 10–20 mL/kg\nem 20–30 min; repetir se a\nperfusão seguir ruim"
       },
       {
         "id": "ins",
         "tipo": "passo",
         "camada": 4,
-        "texto": "Insulina regular EV\n0,05–0,1 U/kg/h\napós início da volemia"
+        "texto": "Insulina regular EV\n0,05–0,1 U/kg/h, sem bólus\nsó depois de 1 h de fluido"
       },
       {
         "id": "k",
@@ -72,7 +72,7 @@
         "id": "ec",
         "tipo": "alerta",
         "camada": 5,
-        "texto": "Risco: edema cerebral\nprincipal causa de morte\nna CAD pediátrica"
+        "texto": "Risco: lesão cerebral\nprincipal causa de morte\nna CAD pediátrica"
       }
     ],
     "setas": [
@@ -124,7 +124,7 @@
     "notas": [
       {
         "no": "ec",
-        "texto": "Evitar quedas rápidas de glicemia/osmolaridade e bolus excessivos; vigiar cefaleia e alteração de consciência",
+        "texto": "Vigiar cefaleia e alteração de consciência; à suspeita, manitol ou salina a 3%, sem esperar imagem",
         "lado": "direita"
       }
     ],
@@ -134,9 +134,9 @@
     "hiperglicemia (> 200 mg/dL) + acidose (pH venoso < 7,3 ou bicarbonato < 18 mmol/L)",
     "cetonemia (beta-hidroxibutirato ≥ 3 mmol/L) ou cetonúria moderada/intensa",
     "leve pH < 7,3 ou bicarbonato < 18; moderada pH < 7,2 ou bicarbonato < 10; grave pH < 7,1 ou bicarbonato < 5 mmol/L",
-    "reidratação cuidadosa, insulina regular EV 0,05–0,1 U/kg/h (após início da volemia), reposição de potássio e monitorização",
-    "Risco de edema cerebral (principal causa de morte pediátrica na CAD)",
-    "evitar quedas rápidas de glicemia/osmolaridade e bolus excessivos de fluido; vigiar cefaleia, alteração de consciência",
+    "SF 0,9% 10–20 mL/kg em 20–30 min, repetido se a perfusão seguir ruim, com o déficit em 24–48 h; insulina regular EV 0,1 U/kg/h (0,05 em casos selecionados), sem bólus e só depois de 1 h de fluido; reposição de potássio e monitorização",
+    "Risco de lesão cerebral (principal causa de morte pediátrica na CAD)",
+    "vigiar cefaleia e alteração de consciência e tratar à suspeita com manitol ou salina a 3%, sem esperar imagem",
     "até ~1/3 abre com CAD"
   ],
   "justificativa": "O fluxograma existente classifica o tipo de diabetes e só diz 'tratar CAD'; esta figura detalha a emergência que o capítulo destaca: critérios, graus de gravidade e os passos e riscos do manejo."

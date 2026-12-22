@@ -5,6 +5,15 @@
  "area": "Diabetes",
  "tipo": "revisao",
  "ano": 2020,
+ "conflito": "REVISÃO DE 2020. NA CRIANÇA E NO ADOLESCENTE, VALE A ISPAD 2026 (Glaser et al., Horm Res Paediatr, doi 10.1159/hrp/adaag078), e não os números desta revisão, nos pontos a seguir. (1) GRAVIDADE: leve, pH venoso <7,30 ou bicarbonato <18 mmol/L; moderada, pH <7,2 ou bicarbonato <10; grave, pH <7,1 ou bicarbonato <5. (2) FLUIDO: SF 0,9% 10–20 mL/kg em 20–30 min (20 mL/kg se a perfusão for ruim), repetido se ela seguir ruim; déficit de 5% (leve), 7% (moderada) ou 10% (grave) do peso, reposto em 24–48 h com a manutenção, em NaCl 0,45–0,9%. No choque, raro, alíquotas de 10–20 mL/kg na primeira hora, conforme a perfusão, com antibiótico empírico. (3) INSULINA: regular IV 0,1 unidade/kg/h, sem bólus, não antes de 1 hora do início do fluido; 0,05 unidade/kg/h pode ser considerada na CAD leve a moderada e na criança com menos de 5 anos. (4) GLICOSE a 5% no soro com glicemia abaixo de 300 mg/dL (17 mmol/L), ou antes se a queda passar de 90 mg/dL por hora, sem reduzir nem parar a insulina até a resolução. (5) POTÁSSIO: 40 mmol/L no soro com K <5,5 mmol/L; com K ≥5,5, adiar até ficar abaixo de 5,5 com diurese documentada; insulina adiada com K <3,5 na chegada e suspensa com K <3,0 durante o tratamento. (6) INSULINA SUBCUTÂNEA: só na CAD leve sem complicações (pH ≥7,2, boa perfusão, pouco ou nenhum vômito), com lispro ou asparte 0,1–0,15 unidade/kg a cada 2 horas, ou 0,15–0,2 a cada 3–4 horas se a insulina basal já foi iniciada. (7) RESOLUÇÃO: qualquer um entre pH >7,30, bicarbonato >18 mmol/L, beta-hidroxibutirato <1 mmol/L ou ânion gap normal, seja qual for a glicemia. (8) LESÃO CEREBRAL: à suspeita, manitol 0,5–1 g/kg ou salina a 3% 2,5–5 mL/kg, em 10–15 min, sem esperar imagem, com os fluidos ajustados para manter a pressão arterial normal.",
+ "conflito_direcao": "misto",
+ "nucleo_citado": [
+  "⚠️ BICARBONATO NÃO é rotina, nem em adulto nem em criança"
+ ],
+ "nucleo_ausente": [
+  "manitol",
+  "lesão cerebral"
+ ],
  "tema": "Cetoacidose diabética (CAD) e as demais CRISES HIPERGLICÊMICAS — inclui o ESTADO HIPERGLICÊMICO HIPEROSMOLAR (EHH, coma hiperosmolar) em contraste com a CAD — em adultos e em crianças: epidemiologia, fatores precipitantes, fisiopatologia, critérios diagnósticos (ADA, JBDS, ISPAD) e critérios de RESOLUÇÃO, e o manejo por fase — fluidos, insulina intravenosa, reposição de potássio, bicarbonato e fosfato — além das complicações, com destaque para a lesão cerebral pediátrica",
  "fatos": [
   {

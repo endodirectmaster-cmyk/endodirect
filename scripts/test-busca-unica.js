@@ -37,7 +37,7 @@ vm.runInContext(`
 `, ctx);
 const ini = html.indexOf('var buscaCache=null');
 ok(ini > 0, 'o bloco da busca sumiu');
-vm.runInContext(html.slice(ini, html.indexOf('\nfunction buscaPlano(')) + ['stemTexto', 'estNorm', 'buscaPlano', 'buscaOpcoes', 'buscaIndice', 'buscaRodar', 'buscaRealce', 'buscaTrecho', 'buscaItemHTML', 'buscaResultadosHTML'].map(corpo).join('\n'), ctx);
+vm.runInContext(html.slice(ini, html.indexOf('\nfunction buscaPlano(')) + ['stemTexto', 'estNorm', 'qLetras', 'buscaPlano', 'buscaOpcoes', 'buscaIndice', 'buscaRodar', 'buscaRealce', 'buscaTrecho', 'buscaItemHTML', 'buscaResultadosHTML'].map(corpo).join('\n'), ctx);
 const run = (c) => vm.runInContext(c, ctx);
 const R = JSON.parse(run('JSON.stringify((function(){var r=buscaRodar("hipotireoidismo subclinico");var o={};Object.keys(r.res).forEach(function(k){o[k]=r.res[k].map(function(x){return x.x.ti;});});return o;})())'));
 ok(R.resumo.length === 1 && R.resumo[0] === 'Hipotireoidismo', 'capítulo dos Resumos, sem acento, todas as palavras: ' + JSON.stringify(R.resumo));

@@ -22,8 +22,10 @@ Cada aula da EMC (`payload.adm_cursos[k]`, `curso: 'emc'`) tem três abas para o
 | Questões | `aulaQ` | 8 questões `{area, tema, stem, options{A,B,C,D}, answer, explanation}` |
 
 Sem `aulaQ`, a aba Questões cai no Banco por área (`aulaQuestions`), que é o que o professor
-reclamou. O EndoTEEM fica fora por ora (professor, 14/11: *"Por enquanto, não precisa fazer
-questões para as aulas do Endoteem"*).
+reclamou. O EndoTEEM também tem a trilha desde 22/12/2026 (professor: *"Pode começar as três"*),
+com três diferenças: é preparatório para a prova de título; o resumo fecha com a seção PONTOS
+COBRADOS EM PROVA quando a aula traz questões; e, onde o slide erra ou ficou superado, o texto traz o
+valor vigente, com a divergência anotada para a errata.
 
 **Modelos (leia antes de escrever):** `adm_cursos[105]` (massa magra, 1ª aula, revista pelo
 professor) e `adm_cursos[106]`/`[107]` (GLP-1 no DM1 e Metformina). Regras de registro no
