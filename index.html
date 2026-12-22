@@ -1105,6 +1105,7 @@ textarea{resize:vertical;line-height:1.6}
    um pouco maior, .75 → .82rem, o mesmo da Questão do Dia (professor, 13/11/2026: "Deixar tudo em
    modo justificado e aumentar ligeiramente o tamanho da letra nos comentários"). */
 .q-stem{font-size:.84rem;line-height:1.7;color:var(--tx);margin-bottom:.85rem;font-weight:500;text-align:justify;text-align-last:left;overflow-wrap:break-word}
+.q-stem p,.q-par p{margin:0}.q-stem p+p,.q-par p+p{margin-top:.8rem}
 .qo{background:var(--surface);border:1.5px solid var(--bd2);border-radius:var(--rs);padding:.48rem .8rem;cursor:pointer;display:flex;gap:.5rem;align-items:flex-start;font-size:.77rem;color:var(--t2);line-height:1.5;margin-bottom:4px;text-align:justify;text-align-last:left}
 .qo:hover{border-color:var(--blue);color:var(--tx);background:var(--blue-l)}
 .qo.correct{border-color:var(--grn)!important;color:#34d399!important;background:var(--grn-l)!important}
@@ -6803,7 +6804,7 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
           <div class="sf-qcol" style="flex:1;min-width:0;overflow-y:auto;padding:1.1rem 1.5rem">
             <div class="desl-palco"><div id="sf-q-corpo">
             <div style="font-size:.68rem;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.5rem" id="sf-q-counter"></div>
-            <div style="font-size:.86rem;line-height:1.72;color:var(--tx);margin-bottom:.85rem;font-weight:500;white-space:pre-line;overflow-wrap:break-word" id="sf-q-stem"></div>
+            <div style="font-size:.86rem;line-height:1.72;color:var(--tx);margin-bottom:.85rem;font-weight:500;overflow-wrap:break-word" class="q-par" id="sf-q-stem"></div>
             <div id="sf-q-img"></div>
             <div id="sf-q-opts"></div>
             </div></div>
@@ -19063,12 +19064,31 @@ function updateGenCounter(){
   var pct=Math.round(acertos/respondidas*100);
   el.textContent='Respondidas: '+respondidas+'/'+genQs.length+' · Acertos: '+acertos+' ('+pct+'%)';
 }
+// Enunciado para o aluno (22/12/2026). O professor: "Só omitir a subespecialidade [...]. Não precisa aparecer para o aluno."
+// O título do caso guarda "(Neuroendocrinologia)" no Banco, e o painel do professor segue mostrando.
+function stemTexto(s){return String(s==null?'':s).replace(/^(\s*TEEM \d{4} — Caso cl[ií]nico \d+) *\([^()\n]*\)/,'$1');}
+// Em parágrafos: o caderno da prova quebra a linha no fim da coluna, e essa quebra vira espaço. Ficam a linha em branco
+// (parágrafo), a quebra depois de linha curta (fim de frase, exame) e o começo de item ("A)", "1)", "•").
+function stemHTML(s){
+  var linhas=stemTexto(s).replace(/\r/g,'').split('\n').map(function(l){return l.trim();}),max=0;
+  linhas.forEach(function(l){if(l.length>max)max=l.length;});
+  var coluna=max<=140,pars=[],par=null,ult=0; // linha longa = texto colado à mão: toda quebra é do autor
+  linhas.forEach(function(l){
+    if(!l){par=null;return;}
+    if(!par)pars.push(par=[l]);
+    else if(coluna&&ult>=max*0.72&&!/^(?:[A-Ha-h1-9](?:\)|\.\s)|[-•–]\s)/.test(l))par[par.length-1]+=' '+l;
+    else par.push(l);
+    ult=l.length;
+  });
+  if(pars.length===1&&pars[0].length===1)return esc(pars[0][0]);
+  return pars.map(function(p){return'<p>'+p.map(esc).join('<br>')+'</p>';}).join('');
+}
 // O aluno vê só a instituição da questão. Código (ENDODIRECT-…, USPR3…) e dificuldade (F/M/D) ficam só no painel do
 // professor (admProvaCardHTML). Professor, 28/11/2026: "Retirar o código da questão do painel dos alunos, deixar
 // mostrando somente no painel do professor" e "Retire essa letra, no caso D, também do painel do aluno. Do aluno
 // mostra só a instituição mesmo."
 function qRowHTML(q,i,src,isMC){
-  return'<div><div class="q-row" data-qi="'+i+'" data-src="'+src+'" data-mc="'+(q.type?(q.type!=='disc'):isMC)+'"><div class="q-row-top"><div class="q-stem-prev">'+esc(q.stem||'')+'</div><div style="display:flex;gap:3px;flex-shrink:0">'+(q.inst?'<span class="tag tag-pur" style="font-size:.57rem">'+esc(q.inst)+'</span>':'')+'</div></div></div><div id="qd-'+src+'-'+i+'" style="display:none"></div></div>';
+  return'<div><div class="q-row" data-qi="'+i+'" data-src="'+src+'" data-mc="'+(q.type?(q.type!=='disc'):isMC)+'"><div class="q-row-top"><div class="q-stem-prev">'+esc(stemTexto(q.stem))+'</div><div style="display:flex;gap:3px;flex-shrink:0">'+(q.inst?'<span class="tag tag-pur" style="font-size:.57rem">'+esc(q.inst)+'</span>':'')+'</div></div></div><div id="qd-'+src+'-'+i+'" style="display:none"></div></div>';
 }
 function qFullHTML(q,i,src,isMC){
   var mc=q.type?(q.type!=='disc'):isMC;
@@ -19082,7 +19102,7 @@ function qFullHTML(q,i,src,isMC){
   }else{
     body='<div class="fld2"><label>Sua resposta</label><textarea id="disc-'+src+'-'+i+'" rows="4" placeholder="Escreva…"></textarea></div><div style="display:flex;gap:5px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" data-eval-disc="'+i+'" data-eval-src="'+src+'">Avaliar</button>'+((q.expected||q.explanation)?'<button class="btn btn-outline btn-sm" data-reveal-disc="'+i+'" data-reveal-src="'+src+'">📋 Ver expectativa</button>':'')+(src==='gen'?'<button class="btn btn-outline btn-sm" data-save-q="'+i+'">💾 Salvar</button>':'')+'</div><div id="qexp-'+src+'-'+i+'" style="display:none;white-space:pre-wrap;background:var(--grn-l);border:1px solid #1e5436;border-radius:var(--rs);padding:.6rem .8rem;font-size:.75rem;color:var(--t2);line-height:1.6;margin-top:.55rem"></div><div id="qfb-'+src+'-'+i+'"></div>';
   }
-  return'<div class="q-card-full" style="background:var(--surface);border:1px solid var(--bd);border-radius:var(--r);padding:.85rem 1rem">'+tags+'<div class="q-stem">'+esc(q.stem)+'</div>'+img+body+'</div>';
+  return'<div class="q-card-full" style="background:var(--surface);border:1px solid var(--bd);border-radius:var(--r);padding:.85rem 1rem">'+tags+'<div class="q-stem">'+stemHTML(q.stem)+'</div>'+img+body+'</div>';
 }
 function toggleQDetail(i,src,isMC){
   var el=document.getElementById('qd-'+src+'-'+i);if(!el)return;
@@ -19093,9 +19113,9 @@ function toggleQDetail(i,src,isMC){
   el.style.display='block';
   if(isMC){
     var opts=Object.keys(q.options||{}).map(function(k){return'<div class="qo" id="qo-'+src+'-'+i+'-'+k+'" data-letter="'+k+'" data-answer="'+esc(q.answer||'')+'" data-exp="'+esc(q.explanation||'')+'" data-src="'+src+'" data-idx="'+i+'"><span class="qo-ltr">'+k+'</span>'+esc(q.options[k])+'</div>';}).join('');
-    el.innerHTML='<div class="q-detail">'+(src==='saved'?'<div class="q-stem">'+esc(q.stem)+'</div>':'')+(q.img?'<img src="'+esc(q.img)+'" alt="Figura" style="max-width:100%;display:block;border-radius:8px;margin:.55rem 0;border:1px solid var(--bd)">':'')+opts+'<div id="qfb-'+src+'-'+i+'"></div>'+(src==='gen'?'<div style="margin-top:.4rem"><button class="btn btn-outline btn-sm" data-save-q="'+i+'">💾 Salvar</button></div>':'')+'</div>';
+    el.innerHTML='<div class="q-detail">'+(src==='saved'?'<div class="q-stem">'+stemHTML(q.stem)+'</div>':'')+(q.img?'<img src="'+esc(q.img)+'" alt="Figura" style="max-width:100%;display:block;border-radius:8px;margin:.55rem 0;border:1px solid var(--bd)">':'')+opts+'<div id="qfb-'+src+'-'+i+'"></div>'+(src==='gen'?'<div style="margin-top:.4rem"><button class="btn btn-outline btn-sm" data-save-q="'+i+'">💾 Salvar</button></div>':'')+'</div>';
   }else{
-    el.innerHTML='<div class="q-detail">'+(src==='saved'?'<div class="q-stem">'+esc(q.stem)+'</div>':'')+(q.img?'<img src="'+esc(q.img)+'" alt="Figura" style="max-width:100%;display:block;border-radius:8px;margin:.55rem 0;border:1px solid var(--bd)">':'')+'<div class="fld2"><label>Sua resposta</label><textarea id="disc-'+src+'-'+i+'" rows="4" placeholder="Escreva…"></textarea></div><div style="display:flex;gap:5px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" data-eval-disc="'+i+'" data-eval-src="'+src+'">Avaliar</button>'+((q.expected||q.explanation)?'<button class="btn btn-outline btn-sm" data-reveal-disc="'+i+'" data-reveal-src="'+src+'">📋 Ver expectativa</button>':'')+(src==='gen'?'<button class="btn btn-outline btn-sm" data-save-q="'+i+'">💾 Salvar</button>':'')+'</div><div id="qexp-'+src+'-'+i+'" style="display:none;white-space:pre-wrap;background:var(--grn-l);border:1px solid #1e5436;border-radius:var(--rs);padding:.6rem .8rem;font-size:.75rem;color:var(--t2);line-height:1.6;margin-top:.55rem"></div><div id="qfb-'+src+'-'+i+'"></div></div>';
+    el.innerHTML='<div class="q-detail">'+(src==='saved'?'<div class="q-stem">'+stemHTML(q.stem)+'</div>':'')+(q.img?'<img src="'+esc(q.img)+'" alt="Figura" style="max-width:100%;display:block;border-radius:8px;margin:.55rem 0;border:1px solid var(--bd)">':'')+'<div class="fld2"><label>Sua resposta</label><textarea id="disc-'+src+'-'+i+'" rows="4" placeholder="Escreva…"></textarea></div><div style="display:flex;gap:5px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" data-eval-disc="'+i+'" data-eval-src="'+src+'">Avaliar</button>'+((q.expected||q.explanation)?'<button class="btn btn-outline btn-sm" data-reveal-disc="'+i+'" data-reveal-src="'+src+'">📋 Ver expectativa</button>':'')+(src==='gen'?'<button class="btn btn-outline btn-sm" data-save-q="'+i+'">💾 Salvar</button>':'')+'</div><div id="qexp-'+src+'-'+i+'" style="display:none;white-space:pre-wrap;background:var(--grn-l);border:1px solid #1e5436;border-radius:var(--rs);padding:.6rem .8rem;font-size:.75rem;color:var(--t2);line-height:1.6;margin-top:.55rem"></div><div id="qfb-'+src+'-'+i+'"></div></div>';
   }
 }
 // Marca as alternativas (certa/errada/anulada) e escreve o comentário. Sem registrar nada:
@@ -19210,7 +19230,7 @@ function renderSavedQ(){
   var el=document.getElementById('q-saved-list');if(!el)return;
   setText('q-saved-count','('+DB.q.length+')');
   if(!DB.q.length){el.innerHTML='<div class="empty">Nenhuma questão salva.</div>';return;}
-  el.innerHTML='<div class="q-list">'+DB.q.map(function(q,i){return'<div><div class="q-row" data-qi="'+i+'" data-src="saved" data-mc="'+(q.type!=='disc')+'"><div class="q-row-top"><div class="q-stem-prev">'+esc((q.stem||'').substring(0,140))+'…</div><div style="display:flex;gap:3px;align-items:center">'+feitaSeloHTML(q,'saved',i)+'<button class="btn btn-ghost btn-sm" data-del-q="'+i+'" style="padding:2px 4px">✕</button></div></div></div><div id="qd-saved-'+i+'" style="display:none"></div></div>';}).join('')+'</div>';
+  el.innerHTML='<div class="q-list">'+DB.q.map(function(q,i){return'<div><div class="q-row" data-qi="'+i+'" data-src="saved" data-mc="'+(q.type!=='disc')+'"><div class="q-row-top"><div class="q-stem-prev">'+esc(stemTexto(q.stem).substring(0,140))+'…</div><div style="display:flex;gap:3px;align-items:center">'+feitaSeloHTML(q,'saved',i)+'<button class="btn btn-ghost btn-sm" data-del-q="'+i+'" style="padding:2px 4px">✕</button></div></div></div><div id="qd-saved-'+i+'" style="display:none"></div></div>';}).join('')+'</div>';
 }
 var INST_PADRAO=[];
 // Em DEGUSTAÇÃO o aluno só enxerga uma amostra FIXA de 50 questões da
@@ -24708,7 +24728,7 @@ function buscaIndice(){
   });
   P.forEach(function(q,i){
     if(!q||!q.stem)return;
-    var st=buscaPlano(q.stem),op=buscaOpcoes(q).map(function(o){return o[1];}).join(' ');
+    var st=buscaPlano(stemTexto(q.stem)),op=buscaOpcoes(q).map(function(o){return o[1];}).join(' ');
     it.push({t:'questao',ti:st,sub:String(q.area||q.sub||''),txt:st,n:estNorm(st+' '+op+' '+buscaPlano(q.explanation||'')),nt:estNorm(st),q:i});
   });
   buscaCache={chave:chave,itens:it};
@@ -24764,7 +24784,7 @@ function buscaItemHTML(r,termos,g,j){
     }
     return '<div class="busca-item'+(ab?' aberto':'')+'"><button type="button" class="busca-abre" data-busca-tog="'+esc(id)+'">'
       +'<span class="busca-ti">'+buscaRealce(x.ti.length>220?x.ti.slice(0,217)+'…':x.ti,termos)+'</span>'
-      +'<span class="busca-sub">'+esc(x.sub||'')+' · '+(ab?'fechar':(x.t==='flash'?'ver o verso':'ver alternativas e gabarito'))+'</span></button>'+corpo+'</div>';
+      +'<span class="busca-sub">'+(x.t==='flash'&&x.sub?esc(x.sub)+' · ':'')+(ab?'fechar':(x.t==='flash'?'ver o verso':'ver alternativas e gabarito'))+'</span></button>'+corpo+'</div>';
   }
   return '<div class="busca-item"><button type="button" class="busca-abre" data-busca-ir="'+esc(id)+'">'
     +'<span class="busca-ti">'+buscaRealce(x.ti,termos)+'</span><span class="busca-sub">'+esc(x.sub)+'</span>'
@@ -27771,7 +27791,7 @@ function renderSFQuestion(){
   var q=sfState.qs[sfState.idx];if(!q)return;
   var disc=sfEhDisc(q),idx=sfState.idx;
   setText('sf-q-counter','Questão '+(idx+1)+' de '+sfState.total+(disc?' · Discursiva':''));
-  setText('sf-q-stem',q.stem);
+  document.getElementById('sf-q-stem').innerHTML=stemHTML(q.stem);
   var im=document.getElementById('sf-q-img');
   if(im)im.innerHTML=q.img?'<img src="'+esc(q.img)+'" alt="Figura da questão" style="max-width:100%;display:block;border-radius:8px;margin:-.2rem 0 .85rem;border:1px solid var(--bd)">'
     +(q.imgRef?'<div style="font-size:.66rem;color:var(--t3);line-height:1.4;margin:-.5rem 0 .8rem;font-style:italic">'+esc(igShortRef(q.imgRef))+'</div>':''):'';
@@ -27911,7 +27931,7 @@ function sfDiscCardHTML(q,i){
     :'<div class="sf-autoav" role="group" aria-label="Autoavaliação da questão '+(i+1)+'"><div class="sf-autoav-tit">Compare com a resposta esperada e avalie a sua:</div><div class="sf-autoav-bts">'+sfAutoavBtsHTML(i)+'</div></div>';
   return '<div class="card" style="margin-bottom:.5rem"><div style="display:flex;gap:.5rem;align-items:flex-start">'+sfDiscTagHTML(i)+'<div style="flex:1;min-width:0">'
     +'<div class="sf-rev-tipo">Discursiva · autoavaliação</div>'
-    +'<div style="font-size:.79rem;line-height:1.6;margin-bottom:.4rem;white-space:pre-line;overflow-wrap:break-word">'+esc(q.stem)+'</div>'+img
+    +'<div class="q-par" style="font-size:.79rem;line-height:1.6;margin-bottom:.4rem;overflow-wrap:break-word">'+stemHTML(q.stem)+'</div>'+img
     +'<div class="sf-bloco aluno"><b>Sua resposta</b>'+(branco?'<i>(em branco)</i>':esc(sfState.answers[i]))+'</div>'
     +'<div class="sf-bloco esperada"><b>Resposta esperada</b>'+esc(q.expected||q.explanation||'')+expImg+'</div>'
     +aval+'<div class="sf-revisa" data-sf-revisa-disc="'+i+'"></div></div></div></div>';
@@ -27967,7 +27987,7 @@ function submitSF(){
     var ua=sfState.answers[i];var anulada=!q.answer;var ok=anulada||(ua===q.answer);
     var gabHtml=anulada?'<strong style="color:#fbbf24">Anulada (sem gabarito)</strong>':'Gabarito: <strong>'+esc(q.answer)+'</strong>';
     var expImg=q.expImg?'<img src="'+esc(q.expImg)+'" alt="Figura do comentário" style="max-width:100%;display:block;border-radius:8px;margin-top:.4rem;border:1px solid var(--bd)">':'';
-    return'<div class="card" style="margin-bottom:.5rem"><div style="display:flex;gap:.5rem;align-items:flex-start"><span class="tag '+(anulada?'tag-gold':(ok?'tag-grn':'tag-red'))+'">'+(i+1)+(anulada?' ⚠':(ok?' ✓':' ✗'))+'</span><div style="flex:1;min-width:0"><div style="font-size:.79rem;line-height:1.6;margin-bottom:.4rem;white-space:pre-line;overflow-wrap:break-word">'+esc(q.stem)+'</div><div style="font-size:.74rem;color:var(--t2)">Sua resposta: <strong>'+(ua||'—')+'</strong> • '+gabHtml+'</div>'+(q.explanation?'<div style="font-size:.73rem;color:var(--t2);margin-top:.3rem;background:var(--s2);padding:.4rem .6rem;border-radius:var(--rs);white-space:pre-line">'+esc(q.explanation)+expImg+'</div>':expImg)+(!ok?'<div class="sf-revisa" data-sf-revisa="'+i+'"></div>':'')+'</div></div></div>';
+    return'<div class="card" style="margin-bottom:.5rem"><div style="display:flex;gap:.5rem;align-items:flex-start"><span class="tag '+(anulada?'tag-gold':(ok?'tag-grn':'tag-red'))+'">'+(i+1)+(anulada?' ⚠':(ok?' ✓':' ✗'))+'</span><div style="flex:1;min-width:0"><div class="q-par" style="font-size:.79rem;line-height:1.6;margin-bottom:.4rem;overflow-wrap:break-word">'+stemHTML(q.stem)+'</div><div style="font-size:.74rem;color:var(--t2)">Sua resposta: <strong>'+(ua||'—')+'</strong> • '+gabHtml+'</div>'+(q.explanation?'<div style="font-size:.73rem;color:var(--t2);margin-top:.3rem;background:var(--s2);padding:.4rem .6rem;border-radius:var(--rs);white-space:pre-line">'+esc(q.explanation)+expImg+'</div>':expImg)+(!ok?'<div class="sf-revisa" data-sf-revisa="'+i+'"></div>':'')+'</div></div></div>';
   }).join('');
   document.getElementById('sf-report-content').innerHTML=fbPontualHTML()+html;
   fbPontualLigar();
@@ -36790,7 +36810,7 @@ function favLabel(t,o){
   if(!o)return '';
   if(t==='mural')     return String(o.titulo||'');
   if(t==='resumo')    return String(o.titulo||o.tema||'');
-  if(t==='questao')   return String(o.stem||'').slice(0,180);
+  if(t==='questao')   return stemTexto(o.stem).slice(0,180);
   if(t==='mapa')      return String(o.topic||o.central||'');
   if(t==='flashcard') return String(o.front||'');
   return '';

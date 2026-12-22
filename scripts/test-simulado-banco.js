@@ -52,7 +52,7 @@ ok('🧨 sem o campo Tempo', !/id="sf-time"/.test(html) && !/sf-time'/.test(html
 ok('🧨 Subespecialidade, Questões, Instituição e Ano numa linha só, nessa ordem', /<div class="g4 sf-campos">\s*<div class="fld2" style="margin:0"><label for="sf-area">Subespecialidade<\/label><select id="sf-area">[\s\S]*?<label for="sf-qty">Questões<\/label><select id="sf-qty">[\s\S]*?<label for="sf-inst">Instituição<\/label><select id="sf-inst">[\s\S]*?<label for="sf-ano-prova">Ano<\/label><select id="sf-ano-prova">/.test(painel) && !/sf-prova-filters|sf-filtros/.test(html));
 ok('linha do tempo de prova, antes do botão de iniciar', /<div class="sf-tempo" id="sf-tempo" aria-live="polite"><\/div>\s*<button class="btn btn-primary" id="btn-sf-start">/.test(painel));
 ok('linha da contagem do que há com os filtros', /<div class="sf-disp" id="sf-disp" aria-live="polite"><\/div>/.test(painel));
-ok('a prova tem lugar para a figura da questão e o enunciado guarda as quebras de linha', /id="sf-q-stem"/.test(html) && /white-space:pre-line;overflow-wrap:break-word" id="sf-q-stem"/.test(html) && /<div id="sf-q-img"><\/div>/.test(html));
+ok('a prova tem lugar para a figura da questão e o enunciado guarda as quebras de linha', /id="sf-q-stem"/.test(html) && /class="q-par" id="sf-q-stem"/.test(html) && /innerHTML=stemHTML\(q\.stem\)/.test(corpo('renderSFQuestion')) && /<div id="sf-q-img"><\/div>/.test(html));
 
 // ── 2. Sem IA no Simulado ───────────────────────────────────────────────────────────────
 const ini = corpo('startSimFull');
@@ -99,7 +99,7 @@ function ambiente(provas, valores) {
     DB: { perf: {}, sf_results: [] }, comparou: null,
   };
   vm.createContext(ctx);
-  const fontes = ['canonSub', 'qChaveTeem', 'semCopiaTeem', 'provasPool', 'filterProvas',
+  const fontes = ['stemTexto', 'stemHTML', 'canonSub', 'qChaveTeem', 'semCopiaTeem', 'provasPool', 'filterProvas',
     'sfEhDisc', 'sfPtsTxt', 'sfRespondida', 'sfQtd', 'sfTipoEscolhido', 'sfFiltros', 'sfPools', 'sfEmbaralha', 'sfComposicao', 'sfSorteia',
     'sfTempoMin', 'sfTempoProva', 'sfDuracaoTxt', 'sfTempoHTML', 'sfQtdEscolhida', 'sfQtdOpcoes', 'startSFTimer',
     'sfMsgVazia', 'sfDispAtualiza', 'renderSFPrev', 'startSimFull', 'buildSFNav', 'sfContaRespondidas', 'renderSFQuestion',

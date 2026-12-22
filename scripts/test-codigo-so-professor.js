@@ -26,7 +26,7 @@ const ctx = vm.createContext({
   feitaSeloHTML: () => '<span></span>',
   igShortRef: (s) => s,
 });
-vm.runInContext([corpo('diffTag'), corpo('qRowHTML'), corpo('qFullHTML')].join('\n'), ctx);
+vm.runInContext([corpo('stemTexto'), corpo('stemHTML'), corpo('diffTag'), corpo('qRowHTML'), corpo('qFullHTML')].join('\n'), ctx);
 
 const q = { code: 'USPR3ENDOCRINOLOGIA-2025-9', inst: 'USP-R3 Endocrinologia', dificuldade: 'avancado',
   stem: 'Homem, 26 anos, com espessamento de tendões de Aquiles.', options: { A: 'um', B: 'dois', C: 'três', D: 'quatro' }, answer: 'C', explanation: 'x' };
