@@ -30053,9 +30053,9 @@ function admStoriesHTML(){
   if(prox){
     var pi=igStories.indexOf(prox);
     destaque='<div class="card ig-hero" id="ig-prox"><div class="ig-prox-cab"><div><div class="adm-sect" style="margin:0">Próxima publicação</div>'
-      +'<div class="ig-hero-tit">Story das 18h e Questão do Dia do app</div></div>'
+      +'<div class="ig-hero-tit">Questão do Dia e Story das 18h</div></div>'
       +'<button type="button" class="btn btn-outline btn-sm adm-btn-ic" data-ig-load="'+pi+'">'+admIco('edit')+'Editar</button></div>'
-      +'<div class="ig-hero-meta"><span class="adm-chip">'+esc(prox.sub||'')+'</span><span class="adm-mini">1ª da fila · '+q.length+' na fila'+(igArteOk(prox)?' · arte pronta':'')+'</span></div>'
+      +'<div class="ig-hero-meta"><span class="adm-chip">'+esc(prox.sub||'')+'</span></div>' // sem "1ª da fila · N na fila · arte pronta" (professor, 22/12/2026: "não precisa aparecer isso")
       +igProxQuestaoHTML(prox)
       +'<div class="adm-ph-acts ig-prox-acts"><button type="button" class="btn btn-outline btn-sm adm-btn-ic" data-ig-dlq="'+pi+'">'+admIco('down')+'Baixar imagem</button><button type="button" class="btn btn-outline btn-sm adm-btn-ic" data-ig-toggle="'+pi+'">'+admIco('check')+'Marcar como postada</button></div>'
       +'<div class="adm-mini" style="margin-top:.8rem" id="ig-auto-status">'+igAutoStatusHTML()+'</div></div>';
