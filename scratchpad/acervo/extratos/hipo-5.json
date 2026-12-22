@@ -6,7 +6,7 @@
  "area": "Endocrinopatias",
  "tipo": "revisao",
  "ano": 2026,
- "conflito": "DOIS REFINAMENTOS QUE VENCEM A FORMULAÇÃO DO NÚCLEO SOBRE A SIAD. (1) SÓDIO URINÁRIO. O núcleo afirma que a SIAD cursa com \"Na urinário alto\"; a fonte ressalva que ele PODE ESTAR BAIXO — \"Consequently, urinary [Na + ] is usually elevated, but it may be low in patients with SIAD who are ingesting a low-sodium diet.\" E corrige o nome: \"While the elevated [Na + ] has sometimes been described as “renal salt wasting”, it is more accurately a reflection of the absence of renal Na+ conservation.\" Ou seja: sódio urinário baixo NÃO exclui SIAD em quem come pouco sal. (2) HIPOTIREOIDISMO. O núcleo manda excluir hipotireoidismo antes de diagnosticar SIAD; a fonte restringe ao hipotireoidismo GRAVE — \"However, hypothyroidism must be severe to cause this degree of renal\" ... \"Because of this, several studies have shown no association between mild to moderately elevated TSH levels and hyponatremia [57,58].\" (A ressalva sobre copeptina caiu: o núcleo a usa no eixo AVP, contexto diferente do diferencial da hiponatremia.)",
+ "conflito": "DOIS REFINAMENTOS QUE VENCEM A FORMULAÇÃO DO NÚCLEO SOBRE A SIAD. (1) SÓDIO URINÁRIO. O núcleo afirma que a SIAD cursa com \"Na urinário alto\"; a fonte ressalva que ele PODE ESTAR BAIXO — \"Consequently, urinary [Na + ] is usually elevated, but it may be low in patients with SIAD who are ingesting a low-sodium diet.\" E corrige o nome: \"While the elevated [Na + ] has sometimes been described as “renal salt wasting”, it is more accurately a reflection of the absence of renal Na+ conservation.\" Ou seja, sódio urinário baixo NÃO exclui SIAD em quem come pouco sal. (2) HIPOTIREOIDISMO. O núcleo manda excluir hipotireoidismo antes de diagnosticar SIAD; a fonte restringe ao hipotireoidismo GRAVE — \"However, hypothyroidism must be severe to cause this degree of renal\" ... \"Because of this, several studies have shown no association between mild to moderately elevated TSH levels and hyponatremia [57,58].\" (A ressalva sobre copeptina caiu: o núcleo a usa no eixo AVP, contexto diferente do diferencial da hiponatremia.)",
  "fatos": [
   {
    "afirmacao": "A hiponatremia é o distúrbio eletrolítico mais frequentemente encontrado na prática clínica.",
@@ -249,7 +249,7 @@
    "cit_sha": "ae74e0981ab54680"
   },
   {
-   "afirmacao": "Os diuréticos causam hiponatremia por três mecanismos: depleção de volume (que prejudica a excreção de água por maior liberação de AVP e menor entrega de fluido tubular ao segmento diluidor); efeito direto sobre a função diluidora da alça ascendente espessa ou do túbulo contorcido distal; e depleção de potássio, que contribui para a perda de soluto trocável corporal total.",
+   "afirmacao": "Os diuréticos causam hiponatremia por três mecanismos: depleção de volume (que prejudica a excreção de água por maior liberação de AVP e menor oferta de fluido tubular ao segmento diluidor); efeito direto sobre a função diluidora da alça ascendente espessa ou do túbulo contorcido distal; e depleção de potássio, que contribui para a perda de soluto trocável corporal total.",
    "secao": "Perdas renais de soluto",
    "cit": [
     [
@@ -441,7 +441,7 @@
    "cit_sha": "43e623823e861c13"
   },
   {
-   "afirmacao": "Na insuficiência cardíaca congestiva foi proposto um mecanismo mediado por entrega diminuída de fluido tubular ao néfron distal e/ou por liberação aumentada de AVP; em modelo experimental de baixo débito cardíaco, tanto a AVP quanto a menor entrega ao segmento diluidor mostraram-se importantes na anormalidade de excreção de água.",
+   "afirmacao": "Na insuficiência cardíaca congestiva foi proposto um mecanismo mediado por oferta diminuída de fluido tubular ao néfron distal e/ou por liberação aumentada de AVP; em modelo experimental de baixo débito cardíaco, tanto a AVP quanto a menor oferta ao segmento diluidor mostraram-se importantes na anormalidade de excreção de água.",
    "secao": "Insuficiência cardíaca congestiva",
    "cit": [
     [
@@ -501,7 +501,7 @@
    "cit_sha": "60ac79becd4a8438"
   },
   {
-   "afirmacao": "Esses fatores neuro-humorais contribuem ainda mais para a hiponatremia ao reduzir a taxa de filtração glomerular e aumentar a reabsorção tubular de sódio, diminuindo assim a entrega de fluido aos segmentos diluidores distais do néfron; o grau de ativação neuro-humoral correlaciona-se com a gravidade clínica da disfunção ventricular esquerda.",
+   "afirmacao": "Esses fatores neuro-humorais contribuem ainda mais para a hiponatremia ao reduzir a taxa de filtração glomerular e aumentar a reabsorção tubular de sódio, diminuindo assim a oferta de fluido aos segmentos diluidores distais do néfron; o grau de ativação neuro-humoral correlaciona-se com a gravidade clínica da disfunção ventricular esquerda.",
    "secao": "Insuficiência cardíaca congestiva",
    "cit": [
     [
@@ -1269,7 +1269,7 @@
    "cit_sha": "255c1daf702ccf1a"
   },
   {
-   "afirmacao": "Foram propostos como mecanismos do defeito no hipotireoidismo a entrega diminuída de filtrado ao segmento diluidor e a secreção persistente de AVP, isoladas ou em combinação; nos estudos humanos, porém, a redução do fluxo sanguíneo renal e da taxa de filtração glomerular parecem ser os mecanismos predominantes.",
+   "afirmacao": "Foram propostos como mecanismos do defeito no hipotireoidismo a oferta diminuída de filtrado ao segmento diluidor e a secreção persistente de AVP, isoladas ou em combinação; nos estudos humanos, porém, a redução do fluxo sanguíneo renal e da taxa de filtração glomerular parecem ser os mecanismos predominantes.",
    "secao": "Hipotireoidismo",
    "cit": [
     [
@@ -1293,7 +1293,7 @@
    "cit_sha": "bdd698617eb94cc9"
   },
   {
-   "afirmacao": "Justamente porque o hipotireoidismo precisa ser grave, vários estudos NÃO mostraram associação entre níveis de TSH leve a moderadamente elevados e hiponatremia.",
+   "afirmacao": "Porque o hipotireoidismo precisa ser grave, vários estudos NÃO mostraram associação entre níveis de TSH leve a moderadamente elevados e hiponatremia.",
    "secao": "Hipotireoidismo",
    "cit": [
     [

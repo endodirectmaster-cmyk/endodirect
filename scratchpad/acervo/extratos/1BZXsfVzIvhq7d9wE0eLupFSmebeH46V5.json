@@ -1057,7 +1057,7 @@
       "cit_sha": "f58c5ce2b57dd169"
     },
     {
-      "afirmacao": "Peptídeos híbridos de insulina foram identificados por espectrometria de massa em ilhotas pancreáticas humanas SEM diabetes tipo 1 — logo, sua presença isolada NÃO basta para causar diabetes —, mas foram validados como alvos legítimos da resposta de células T em pessoas com diabetes tipo 1.",
+      "afirmacao": "Peptídeos híbridos de insulina foram identificados por espectrometria de massa em ilhotas pancreáticas humanas SEM diabetes tipo 1 — logo, sua presença isolada NÃO é suficiente para causar diabetes —, mas foram validados como alvos legítimos da resposta de células T em pessoas com diabetes tipo 1.",
       "secao": "Papel da célula beta",
       "cit": [
         [
@@ -1216,7 +1216,7 @@
       "cit_sha": "e1359e8a23f41fec"
     },
     {
-      "afirmacao": "A maioria dos pacientes com diabetes tipo 1 INICIA o tratamento com terapia de múltiplas injeções diárias, para imitar a liberação endógena.",
+      "afirmacao": "A maioria dos pacientes com diabetes tipo 1 INICIA o tratamento com terapia de múltiplas injeções diárias, para mimetizar a liberação endógena.",
       "secao": "Manejo clínico — insulinoterapia",
       "cit": [
         [
@@ -1255,7 +1255,7 @@
       "cit_sha": "2f3b9dbab78ae92b"
     },
     {
-      "afirmacao": "Quando disponível, usa-se no diabetes tipo 1 a infusão subcutânea contínua de insulina (CSII, bomba de insulina), que entrega dose flexível de insulina de ação rápida para acompanhar ritmos hormonais circadianos e a sensibilidade individual à insulina ligada a alimentação, estresse e exercício.",
+      "afirmacao": "Quando disponível, usa-se no diabetes tipo 1 a infusão subcutânea contínua de insulina (CSII, bomba de insulina), que infunde dose flexível de insulina de ação rápida para acompanhar ritmos hormonais circadianos e a sensibilidade individual à insulina ligada a alimentação, estresse e exercício.",
       "secao": "Manejo clínico — insulinoterapia",
       "cit": [
         [
@@ -1282,7 +1282,7 @@
       "cit_sha": "b605f68f6682ce24"
     },
     {
-      "afirmacao": "A bomba de insulina (CSII) entrega incrementos tão baixos quanto 0·025 U/h, o que permite ajuste de dose até em LACTENTES e crianças pequenas com diabetes tipo 1.",
+      "afirmacao": "A bomba de insulina (CSII) infunde incrementos tão baixos quanto 0·025 U/h, o que permite ajuste de dose até em LACTENTES e crianças pequenas com diabetes tipo 1.",
       "secao": "Manejo clínico — insulinoterapia",
       "cit": [
         [
@@ -1499,7 +1499,7 @@
       "cit_sha": "3d54396b85d2cc66"
     },
     {
-      "afirmacao": "A terapia de bomba aumentada por sensor combina bomba de insulina (CSII) e CGM para ajustar a basal conforme a glicose prevista pelo sensor, com alguns algoritmos entregando bolus de correção automáticos quando se prevê glicemia acima da meta.",
+      "afirmacao": "A terapia de bomba aumentada por sensor combina bomba de insulina (CSII) e CGM para ajustar a basal conforme a glicose prevista pelo sensor, com alguns algoritmos administrando bolus de correção automáticos quando se prevê glicemia acima da meta.",
       "secao": "CGM e meta de HbA1c",
       "cit": [
         [
@@ -1568,7 +1568,7 @@
       "cit_sha": "1634b52991fc1fe4"
     },
     {
-      "afirmacao": "No pâncreas biônico — algoritmos que integram bomba e CGM exigindo apenas o ANÚNCIO das refeições, sem contagem de carboidrato pelo usuário — houve melhora da HbA1c em comparação com o cuidado padrão (qualquer entrega de insulina somada ao CGM).",
+      "afirmacao": "No pâncreas biônico — algoritmos que integram bomba e CGM exigindo apenas o ANÚNCIO das refeições, sem contagem de carboidrato pelo usuário — houve melhora da HbA1c em comparação com o cuidado padrão (qualquer forma de administração de insulina somada ao CGM).",
       "secao": "CGM e meta de HbA1c",
       "cit": [
         [
@@ -1746,7 +1746,7 @@
       "cit_sha": "4587ee8677a8cb16"
     },
     {
-      "afirmacao": "A entrega SUBCUTÂNEA de insulina NÃO restaura as concentrações intraportais de IGF-1, o que contribui para aumento do hormônio de crescimento sérico e piora a resistência à insulina relacionada à obesidade no diabetes tipo 1.",
+      "afirmacao": "A administração SUBCUTÂNEA de insulina NÃO restaura as concentrações intraportais de IGF-1, o que contribui para aumento do hormônio de crescimento sérico e piora a resistência à insulina relacionada à obesidade no diabetes tipo 1.",
       "secao": "Obesidade e terapias adjuvantes",
       "cit": [
         [

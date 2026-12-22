@@ -8,7 +8,7 @@
  "ano": 2026,
  "fatos": [
   {
-   "afirmacao": "Na SBD 2026, o rastreamento de diabetes no PRÉ-OPERATÓRIO de cirurgia eletiva é RECOMENDADO em quem tem indicação de avaliação de risco cirúrgico, por glicemia de jejum e hemoglobina glicada (Classe I, Nível B). A consulta pré-operatória vira porta de entrada diagnóstica, não só liberação para o ato.",
+   "afirmacao": "Na SBD 2026, o rastreamento de diabetes no PRÉ-OPERATÓRIO de cirurgia eletiva é RECOMENDADO em quem tem indicação de avaliação de risco cirúrgico, por glicemia de jejum e hemoglobina glicada (Classe I, Nível B). A consulta pré-operatória passa a ser porta de entrada diagnóstica, não só liberação para o ato.",
    "secao": "Pré-operatório — rastreamento",
    "cit": [
     [
@@ -296,7 +296,7 @@
    "cit_sha": "547fbaa0b382d69f"
   },
   {
-   "afirmacao": "A clorpropamida é a exceção entre os secretagogos: por meia-vida prolongada, a suspensão se faz com 48 a 72 horas de antecedência, com avaliação prévia do endocrinologista. Tratar a classe como bloco uniforme erra justamente no agente de maior risco.",
+   "afirmacao": "A clorpropamida é a exceção entre os secretagogos: por meia-vida prolongada, a suspensão se faz com 48 a 72 horas de antecedência, com avaliação prévia do endocrinologista. Tratar a classe como bloco uniforme erra no agente de maior risco.",
    "secao": "Secretagogos — clorpropamida",
    "cit": [
     [
@@ -464,7 +464,7 @@
    "cit_sha": "4b9c3e654caa04a0"
   },
   {
-   "afirmacao": "Na prática o esquema basal-bolus é convertido em basal-plus enquanto durar o jejum: a insulina basal permanece e as correções seguem a glicemia capilar.",
+   "afirmacao": "O esquema basal-bolus é convertido em basal-plus enquanto durar o jejum: a insulina basal permanece e as correções seguem a glicemia capilar.",
    "secao": "Insulina prandial — conversão",
    "cit": [
     [

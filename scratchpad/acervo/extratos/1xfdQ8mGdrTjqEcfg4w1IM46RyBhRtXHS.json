@@ -5,7 +5,7 @@
  "area": "Endocrinologia do Esporte",
  "tipo": "consenso",
  "ano": 2020,
- "tema": "exercício no diabetes tipo 1 com CGM/isCGM — alvos de glicose do sensor e de carboidrato ANTES, DURANTE, DEPOIS e na NOITE pós-exercício, estratificados por GRUPO de rotina/risco de hipoglicemia (Ex 0/Ex 1/Ex 2), pela SETA DE TENDÊNCIA e, nas linhas de hiperglicemia, pelo TIPO de exercício (aeróbico leve-moderado, aeróbico intenso, anaeróbico, resistido, intervalado/HIT); ajuste de insulina por TIPO, INTENSIDADE e DURAÇÃO (30–45 min e >45 min) e pela HORA DO DIA — as porcentagens de redução de bolus prandial e de basal em MÚLTIPLAS DOSES (MDI) e em BOMBA (CSII) existem no artigo SÓ para CRIANÇAS E ADOLESCENTES (Tabela 4); para adultos há apenas orientação em prosa. Com a ressalva de que nada disso se aplica a sistemas HÍBRIDOS DE ALÇA FECHADA; escores de percepção de hipoglicemia e TBR, acurácia/MARD e lag time do sensor no exercício; em ADULTOS, IDOSOS (≥65 anos) e CRIANÇAS/ADOLESCENTES (6 a <18 anos). ⚠️ LIMITE DESTE EXTRATO: nas Tabelas 1, 2, 5 e 6 cada linha tem seis células de ação (três grupos × duas direções esperadas da glicose) e o PDF entrega três, quatro, cinco ou sete — por isso os fatos trazem os limiares e o CONJUNTO de ações de cada linha, nunca a ação atribuída a uma coluna isolada.",
+ "tema": "exercício no diabetes tipo 1 com CGM/isCGM — alvos de glicose do sensor e de carboidrato ANTES, DURANTE, DEPOIS e na NOITE pós-exercício, estratificados por GRUPO de rotina/risco de hipoglicemia (Ex 0/Ex 1/Ex 2), pela SETA DE TENDÊNCIA e, nas linhas de hiperglicemia, pelo TIPO de exercício (aeróbico leve-moderado, aeróbico intenso, anaeróbico, resistido, intervalado/HIT); ajuste de insulina por TIPO, INTENSIDADE e DURAÇÃO (30–45 min e >45 min) e pela HORA DO DIA — as porcentagens de redução de bolus prandial e de basal em MÚLTIPLAS DOSES (MDI) e em BOMBA (CSII) existem no artigo SÓ para CRIANÇAS E ADOLESCENTES (Tabela 4); para adultos há apenas orientação em prosa. Com a ressalva de que nada disso se aplica a sistemas HÍBRIDOS DE ALÇA FECHADA; escores de percepção de hipoglicemia e TBR, acurácia/MARD e lag time do sensor no exercício; em ADULTOS, IDOSOS (≥65 anos) e CRIANÇAS/ADOLESCENTES (6 a <18 anos). ⚠️ LIMITE DESTE EXTRATO: nas Tabelas 1, 2, 5 e 6 cada linha tem seis células de ação (três grupos × duas direções esperadas da glicose) e o PDF traz três, quatro, cinco ou sete — por isso os fatos trazem os limiares e o CONJUNTO de ações de cada linha, nunca a ação atribuída a uma coluna isolada.",
  "fatos": [
   {
    "afirmacao": "No diabetes tipo 1 (DM1), o exercício agudo AUMENTA o risco de disglicemia, e a DIREÇÃO da excursão glicêmica depende, em parte, da intensidade e da duração do tipo de exercício.",
@@ -349,7 +349,7 @@
    "cit_sha": "f827c9bd4e387c80"
   },
   {
-   "afirmacao": "ADULTOS com DM1 — faixa de glicose do sensor ANTES do exercício em que a tabela libera INICIAR o exercício, por grupo: 7,0–10,0 mmol/l (126–180 mg/dl) para exercício intenso/baixo risco de hipoglicemia; 8,0–11,0 mmol/l (145–198 mg/dl) para exercício moderado/risco moderado; 9,0–12,0 mmol/l (162–216 mg/dl) para exercício mínimo/alto risco. ⚠️ Mesmo DENTRO desta faixa a tabela já pede ~15 g de carboidrato em uma das combinações de grupo e seta de tendência — \"pode iniciar qualquer exercício\" não vale para a linha inteira.",
+   "afirmacao": "ADULTOS com DM1 — faixa de glicose do sensor ANTES do exercício em que a tabela libera INICIAR o exercício, por grupo: 7,0–10,0 mmol/l (126–180 mg/dl) para exercício intenso/baixo risco de hipoglicemia; 8,0–11,0 mmol/l (145–198 mg/dl) para exercício moderado/risco moderado; 9,0–12,0 mmol/l (162–216 mg/dl) para exercício mínimo/alto risco. ⚠️ Mesmo DENTRO desta faixa a tabela já indica ~15 g de carboidrato em uma das combinações de grupo e seta de tendência — \"pode iniciar qualquer exercício\" não vale para a linha inteira.",
    "secao": "Tabela 1 — alvos pré-exercício (adultos)",
    "cit": [
     [
@@ -1323,7 +1323,7 @@
    "cit_sha": "03808413771dc736"
   },
   {
-   "afirmacao": "⚠️ A acurácia do sensor de glicose PIORA justamente na hipoglicemia: para o isCGM, a MARD é MENOR na hiperglicemia e MAIOR na hipoglicemia.",
+   "afirmacao": "⚠️ A acurácia do sensor de glicose PIORA na hipoglicemia: para o isCGM, a MARD é MENOR na hiperglicemia e MAIOR na hipoglicemia.",
    "secao": "Introdução",
    "cit": [
     [
@@ -1528,7 +1528,7 @@
    "cit_sha": "e7a0885a55591fb3"
   },
   {
-   "afirmacao": "⚠️ ADULTOS com DM1 — HIPERGLICEMIA ANTES do exercício, faixa 10,1–15,0 mmol/l (181–270 mg/dl) para exercício intenso/baixo risco de hipoglicemia, 11,1–15,0 mmol/l (199–270 mg/dl) para exercício moderado/risco moderado e 12,1–15,0 mmol/l (217–270 mg/dl) para exercício mínimo/alto risco: nesta linha a conduta MUDA COM O TIPO DE EXERCÍCIO — a tabela traz \"pode iniciar exercício AERÓBICO leve a moderado (AE), CONSIDERAR correção de insulina para TREINO RESISTIDO (RT) e TREINO DE ALTA INTENSIDADE (HIT)\", \"pode iniciar QUALQUER exercício, considerar correção de insulina\" e \"pode iniciar QUALQUER exercício\". ⚠️ O PDF entrega só quatro das seis células desta linha (três grupos × duas direções esperadas da glicose), então NÃO se sabe qual célula vale para qual grupo/seta: a ressalva de RT/HIT é o cenário mais conservador da linha, e não a regra de todos os grupos.",
+   "afirmacao": "⚠️ ADULTOS com DM1 — HIPERGLICEMIA ANTES do exercício, faixa 10,1–15,0 mmol/l (181–270 mg/dl) para exercício intenso/baixo risco de hipoglicemia, 11,1–15,0 mmol/l (199–270 mg/dl) para exercício moderado/risco moderado e 12,1–15,0 mmol/l (217–270 mg/dl) para exercício mínimo/alto risco: nesta linha a conduta MUDA COM O TIPO DE EXERCÍCIO — a tabela traz \"pode iniciar exercício AERÓBICO leve a moderado (AE), CONSIDERAR correção de insulina para TREINO RESISTIDO (RT) e TREINO DE ALTA INTENSIDADE (HIT)\", \"pode iniciar QUALQUER exercício, considerar correção de insulina\" e \"pode iniciar QUALQUER exercício\". ⚠️ O PDF traz só quatro das seis células desta linha (três grupos × duas direções esperadas da glicose), então NÃO se sabe qual célula vale para qual grupo/seta: a ressalva de RT/HIT é o cenário mais conservador da linha, e não a regra de todos os grupos.",
    "secao": "Tabela 1 — alvos pré-exercício (adultos)",
    "cit": [
     [
@@ -1665,7 +1665,7 @@
    "cit_sha": "644af9eff7a9ea7b"
   },
   {
-   "afirmacao": "CRIANÇAS E ADOLESCENTES com DM1 — HIPERGLICEMIA ANTES do exercício, faixa 10,1–15,0 mmol/l (181–270 mg/dl) para exercício intenso/baixo risco de hipoglicemia, 11,1–15,0 mmol/l (199–270 mg/dl) para exercício moderado/risco moderado e 12,1–15,0 mmol/l (217–270 mg/dl) para exercício mínimo/alto risco: a tabela pediátrica traz \"pode iniciar exercício AERÓBICO leve a moderado (AE)\" em UMA célula e \"pode iniciar QUALQUER exercício\" nas outras DUAS que o PDF entrega — AE não é a única opção da faixa. Entrada da tabela pediátrica de alvos pré-exercício do consenso EASD/ISPAD.",
+   "afirmacao": "CRIANÇAS E ADOLESCENTES com DM1 — HIPERGLICEMIA ANTES do exercício, faixa 10,1–15,0 mmol/l (181–270 mg/dl) para exercício intenso/baixo risco de hipoglicemia, 11,1–15,0 mmol/l (199–270 mg/dl) para exercício moderado/risco moderado e 12,1–15,0 mmol/l (217–270 mg/dl) para exercício mínimo/alto risco: a tabela pediátrica traz \"pode iniciar exercício AERÓBICO leve a moderado (AE)\" em UMA célula e \"pode iniciar QUALQUER exercício\" nas outras DUAS que o PDF traz — AE não é a única opção da faixa. Entrada da tabela pediátrica de alvos pré-exercício do consenso EASD/ISPAD.",
    "secao": "Tabela 5 — alvos pré-exercício (crianças)",
    "cit": [
     [
@@ -1761,7 +1761,7 @@
    "cit_sha": "eecf494030465a65"
   },
   {
-   "afirmacao": "⚠️ ADULTOS com DM1 — ANTES do exercício, glicose do sensor >15,0 mmol/l (>270 mg/dl) COM cetonemia ≤1,5 mmol/l (hiperglicemia SEM cetose relevante): o exercício NÃO está proibido, e a conduta depende do TIPO — a linha da tabela traz \"considerar correção de insulina e pode iniciar exercício AERÓBICO leve a moderado (AE)\", \"considerar correção de insulina e pode iniciar QUALQUER exercício\" e \"pode iniciar QUALQUER exercício\". ⚠️ O PDF entrega cinco das seis células desta linha (três grupos × duas direções esperadas da glicose), então NÃO se sabe qual célula vale para qual grupo/seta.",
+   "afirmacao": "⚠️ ADULTOS com DM1 — ANTES do exercício, glicose do sensor >15,0 mmol/l (>270 mg/dl) COM cetonemia ≤1,5 mmol/l (hiperglicemia SEM cetose relevante): o exercício NÃO está proibido, e a conduta depende do TIPO — a linha da tabela traz \"considerar correção de insulina e pode iniciar exercício AERÓBICO leve a moderado (AE)\", \"considerar correção de insulina e pode iniciar QUALQUER exercício\" e \"pode iniciar QUALQUER exercício\". ⚠️ O PDF traz cinco das seis células desta linha (três grupos × duas direções esperadas da glicose), então NÃO se sabe qual célula vale para qual grupo/seta.",
    "secao": "Tabela 1 — alvos pré-exercício (adultos)",
    "cit": [
     [
@@ -1773,7 +1773,7 @@
    "cit_sha": "cdc7e3a5fdbd9535"
   },
   {
-   "afirmacao": "⚠️ ADULTOS com DM1 — DURANTE o exercício, glicose do sensor >15,0 mmol/l (>270 mg/dl) COM cetonemia ≤1,5 mmol/l: o exercício NÃO é interrompido, e a conduta depende do TIPO — a linha da tabela traz \"considerar correção de insulina e prosseguir todo exercício\", \"prosseguir todo exercício, CONSIDERAR o aeróbico leve a moderado (AE)\" e \"prosseguir todo exercício\". ⚠️ O PDF entrega cinco das seis células desta linha (três grupos × duas direções esperadas da glicose), então NÃO se sabe qual célula vale para qual grupo/seta.",
+   "afirmacao": "⚠️ ADULTOS com DM1 — DURANTE o exercício, glicose do sensor >15,0 mmol/l (>270 mg/dl) COM cetonemia ≤1,5 mmol/l: o exercício NÃO é interrompido, e a conduta depende do TIPO — a linha da tabela traz \"considerar correção de insulina e prosseguir todo exercício\", \"prosseguir todo exercício, CONSIDERAR o aeróbico leve a moderado (AE)\" e \"prosseguir todo exercício\". ⚠️ O PDF traz cinco das seis células desta linha (três grupos × duas direções esperadas da glicose), então NÃO se sabe qual célula vale para qual grupo/seta.",
    "secao": "Tabela 2 — alvos durante o exercício (adultos)",
    "cit": [
     [

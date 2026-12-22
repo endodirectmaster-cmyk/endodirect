@@ -6,7 +6,7 @@
  "area": "Endocrinopatias",
  "tipo": "revisao",
  "ano": 2026,
- "conflito": "O NÚCLEO PREVALECE NOS LIMITES DE CORREÇÃO — E A PRÓPRIA FONTE CONCORDA. Esta revisão de 2026 documenta a controvérsia aberta em 2023 (\"MacMillan et al. conducted a multicenter cohort study involving over 22,000 patients with hyponatremia across nine Canadian hospitals, reporting an overall ODS incidence of 0.05 % [24,4]\", \"Among the seven patients who developed ODS, five had not exceeded an 8 mmol/L\", \"a meta-analysis by Ayus et al. including 16 cohort studies showed that rapid sodium correction was associated with lower mortality and shorter hospitalizations, without a significant increase in ODS risk [5]\") e conclui contra afrouxar: \"In the absence of randomized controlled trials, abandoning the current correction limits outlined in existing guidelines cannot be justified at this time.\" ⚠️ NÃO use esses dados de coorte para autorizar correção mais rápida — eles são o argumento de um debate em curso, não uma recomendação. O detalhe que a fonte ACRESCENTA e o núcleo não tem: o vaptano é usado SEM restrição hídrica e exige sede intacta (\"vaptans (without fluid restriction)\"). Os limites de 48 h, a definição de alto risco e a retirada do tolvaptan na cirrose JÁ foram incorporados ao núcleo em 07/08/2026.",
+ "conflito": "O NÚCLEO PREVALECE NOS LIMITES DE CORREÇÃO — E A PRÓPRIA FONTE CONCORDA. Esta revisão de 2026 documenta a controvérsia aberta em 2023 (\"MacMillan et al. conducted a multicenter cohort study involving over 22,000 patients with hyponatremia across nine Canadian hospitals, reporting an overall ODS incidence of 0.05 % [24,4]\", \"Among the seven patients who developed ODS, five had not exceeded an 8 mmol/L\", \"a meta-analysis by Ayus et al. including 16 cohort studies showed that rapid sodium correction was associated with lower mortality and shorter hospitalizations, without a significant increase in ODS risk [5]\") e conclui contra afrouxar: \"In the absence of randomized controlled trials, abandoning the current correction limits outlined in existing guidelines cannot be justified at this time.\" ⚠️ NÃO use esses dados de coorte para autorizar correção mais rápida — eles são o argumento de um debate em curso, não uma recomendação. O detalhe que a fonte ACRESCENTA e o núcleo não tem: o vaptano é usado SEM restrição hídrica e exige sede intacta (\"vaptans (without fluid restriction)\"). Os limites de 48 h, a definição de alto risco e a retirada da tolvaptana na cirrose JÁ foram incorporados ao núcleo em 07/08/2026.",
  "fatos": [
   {
    "afirmacao": "Panorama do tratamento da hiponatremia crônica: a salina isotônica permanece a pedra angular da hiponatremia HIPOvolêmica; restrição hídrica e diuréticos de alça são preferidos nos estados HIPERvolêmicos; a reposição de corticosteroide é a terapia de primeira linha na hiponatremia por insuficiência adrenal; e na SIAD euvolêmica o tratamento de primeira linha é a restrição hídrica, com ureia oral ou antagonistas do receptor de vasopressina como opções de segunda linha.",
@@ -369,7 +369,7 @@
    "cit_sha": "51fb5def322128f4"
   },
   {
-   "afirmacao": "Um estudo prospectivo cruzado com 12 pacientes demonstrou que a ureia oral é segura, bem tolerada e COMPARÁVEL EM EFICÁCIA AO TOLVAPTAN, tendo os pacientes sido tratados sequencialmente com vaptano por um ano e com ureia por outro.",
+   "afirmacao": "Um estudo prospectivo cruzado com 12 pacientes demonstrou que a ureia oral é segura, bem tolerada e COMPARÁVEL EM EFICÁCIA À TOLVAPTANA, tendo os pacientes sido tratados sequencialmente com vaptano por um ano e com ureia por outro.",
    "secao": "Euvolemic hyponatremia in SIAD — Second line: oral urea",
    "cit": [
     [
@@ -441,7 +441,7 @@
    "cit_sha": "093e70bae55b4a9c"
   },
   {
-   "afirmacao": "O tolvaptan, formulação ORAL, está disponível na Europa e nos EUA, enquanto o conivaptan, preparação INTRAVENOSA, é aprovado exclusivamente nos EUA.",
+   "afirmacao": "A tolvaptana, formulação ORAL, está disponível na Europa e nos EUA, enquanto a conivaptana, preparação INTRAVENOSA, é aprovada exclusivamente nos EUA.",
    "secao": "Euvolemic hyponatremia in SIAD — Second line: vaptans",
    "cit": [
     [
@@ -453,7 +453,7 @@
    "cit_sha": "a7f6f274e858627b"
   },
   {
-   "afirmacao": "A eficácia do tolvaptan foi estabelecida nos ensaios SALT-1 e SALT-2, dois estudos randomizados, duplo-cegos e controlados por placebo que incluíram 448 pacientes com hiponatremia euvolêmica por SIAD ou hiponatremia hipervolêmica secundária a insuficiência cardíaca ou cirrose hepática; esses ensaios pivotais demonstraram aumentos significativos do sódio sérico, levando à aprovação do tolvaptan para SIAD na Europa e para hiponatremia euvolêmica e hipervolêmica nos EUA.",
+   "afirmacao": "A eficácia da tolvaptana foi estabelecida nos ensaios SALT-1 e SALT-2, dois estudos randomizados, duplo-cegos e controlados por placebo que incluíram 448 pacientes com hiponatremia euvolêmica por SIAD ou hiponatremia hipervolêmica secundária a insuficiência cardíaca ou cirrose hepática; esses ensaios pivotais demonstraram aumentos significativos do sódio sérico, levando à aprovação da tolvaptana para SIAD na Europa e para hiponatremia euvolêmica e hipervolêmica nos EUA.",
    "secao": "Euvolemic hyponatremia in SIAD — Second line: vaptans",
    "cit": [
     [
@@ -465,7 +465,7 @@
    "cit_sha": "0835955570bf7228"
   },
   {
-   "afirmacao": "POR QUE NÃO USAR TOLVAPTAN NA CIRROSE: em 2013 o FDA RETIROU a aprovação para uso na cirrose hepática, após relatos de hepatotoxicidade grave associada às doses mais altas de tolvaptan usadas em pacientes com doença renal policística autossômica dominante.",
+   "afirmacao": "POR QUE NÃO USAR TOLVAPTANA NA CIRROSE: em 2013 o FDA RETIROU a aprovação para uso na cirrose hepática, após relatos de hepatotoxicidade grave associada às doses mais altas de tolvaptana usadas em pacientes com doença renal policística autossômica dominante.",
    "secao": "Euvolemic hyponatremia in SIAD — Second line: vaptans",
    "cit": [
     [
@@ -477,7 +477,7 @@
    "cit_sha": "e221d431b14db7e1"
   },
   {
-   "afirmacao": "A principal limitação da terapia com tolvaptan é o risco de correção rápida demais do sódio, o que exige INÍCIO HOSPITALAR e titulação cuidadosa, particularmente nos pacientes com hiponatremia profunda; por isso, ingesta hídrica adequada (com CESSAÇÃO da restrição hídrica) e mecanismo da sede INTACTO são pré-requisitos essenciais para a terapia segura com tolvaptan.",
+   "afirmacao": "A principal limitação da terapia com tolvaptana é o risco de correção rápida demais do sódio, o que exige INÍCIO HOSPITALAR e titulação cuidadosa, particularmente nos pacientes com hiponatremia profunda; por isso, ingesta hídrica adequada (com CESSAÇÃO da restrição hídrica) e mecanismo da sede INTACTO são pré-requisitos essenciais para a terapia segura com tolvaptana.",
    "secao": "Euvolemic hyponatremia in SIAD — Second line: vaptans",
    "cit": [
     [
@@ -501,7 +501,7 @@
    "cit_sha": "53a88126aea99494"
   },
   {
-   "afirmacao": "O custo elevado do tratamento com tolvaptan — aproximadamente US$100 por dia (cerca de 100 euros) — frequentemente limita seu uso prático em escala mais ampla.",
+   "afirmacao": "O custo elevado do tratamento com tolvaptana — aproximadamente US$100 por dia (cerca de 100 euros) — frequentemente limita seu uso prático em escala mais ampla.",
    "secao": "Euvolemic hyponatremia in SIAD — Second line: vaptans",
    "cit": [
     [
@@ -513,7 +513,7 @@
    "cit_sha": "dc3f753f98562e14"
   },
   {
-   "afirmacao": "Apesar dos desafios, o tratamento de longo prazo pode ser viável em casos selecionados: um relato de caso descreveu manejo bem-sucedido de SIAD idiopática com tolvaptan por mais de seis anos, demonstrando que, com monitorização apropriada, a terapia pode ser segura e eficaz em indivíduos bem escolhidos.",
+   "afirmacao": "Apesar dos desafios, o tratamento de longo prazo pode ser viável em casos selecionados: um relato de caso descreveu manejo bem-sucedido de SIAD idiopática com tolvaptana por mais de seis anos, demonstrando que, com monitorização apropriada, a terapia pode ser segura e eficaz em indivíduos bem escolhidos.",
    "secao": "Euvolemic hyponatremia in SIAD — Second line: vaptans",
    "cit": [
     [
@@ -525,7 +525,7 @@
    "cit_sha": "aad6763d86ade21d"
   },
   {
-   "afirmacao": "Comprimidos de cloreto de sódio raramente bastam como terapia isolada na SIAD: cada comprimido de 1 g fornece apenas cerca de 34 mmol de íons sódio e cloreto, de modo que seria necessário um grande número de comprimidos para gerar carga osmótica suficiente para excretar 1 litro de urina com osmolalidade de 500 mOsm/kg.",
+   "afirmacao": "Comprimidos de cloreto de sódio raramente são suficientes como terapia isolada na SIAD: cada comprimido de 1 g fornece apenas cerca de 34 mmol de íons sódio e cloreto, de modo que seria necessário um grande número de comprimidos para gerar carga osmótica suficiente para excretar 1 litro de urina com osmolalidade de 500 mOsm/kg.",
    "secao": "Euvolemic hyponatremia in SIAD — Salt tablets",
    "cit": [
     [
@@ -1137,7 +1137,7 @@
    "cit_sha": "596881032c3ccf38"
   },
   {
-   "afirmacao": "Tabela 1 — vaptanos (ex.: tolvaptan): antagonismo do receptor V2 bloqueia o efeito da AVP e promove aquarese; CAUTELAS: risco de correção rápida, iniciar no HOSPITAL, hepatotoxicidade em doses mais altas e custo elevado.",
+   "afirmacao": "Tabela 1 — vaptanos (ex.: tolvaptana): antagonismo do receptor V2 bloqueia o efeito da AVP e promove aquarese; CAUTELAS: risco de correção rápida, iniciar no HOSPITAL, hepatotoxicidade em doses mais altas e custo elevado.",
    "secao": "Table 1 — Treatment options in chronic hyponatremia",
    "cit": [
     [

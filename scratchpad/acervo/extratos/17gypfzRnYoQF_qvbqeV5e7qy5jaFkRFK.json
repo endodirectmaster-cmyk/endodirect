@@ -1,7 +1,7 @@
 {
  "fileId": "17gypfzRnYoQF_qvbqeV5e7qy5jaFkRFK",
  "titulo": "Diretriz conjunta ESE/Endocrine Society: diagnóstico e tratamento da insuficiência adrenal induzida por glicocorticoide (2024)",
- "tema": "insuficiência adrenal induzida por glicocorticoide — quem está em risco (dose, duração, potência e via), como desmamar o glicocorticoide, quando e como testar o eixo (cortes de cortisol matinal), o que fazer enquanto o eixo não recupera, regras do dia de doença e manejo da crise adrenal",
+ "tema": "insuficiência adrenal induzida por glicocorticoide — quem está em risco (dose, duração, potência e via), como reduzir gradualmente o glicocorticoide, quando e como testar o eixo (cortes de cortisol matinal), o que fazer enquanto o eixo não recupera, regras do dia de doença e manejo da crise adrenal",
  "fonte": "Beuschlein F, Else T, Bancos I, Hahner S, Hamidi O, van Hulsteijn L, Husebye ES, Karavitaki N, Prete A, Vaidya A, Yedinak C, Dekkers OM. European Society of Endocrinology and Endocrine Society Joint Clinical Guideline: Diagnosis and Therapy of Glucocorticoid-induced Adrenal Insufficiency. J Clin Endocrinol Metab. 2024;00:1-27 (doi:10.1210/clinem/dgae250)",
  "area": "Adrenal",
  "tipo": "diretriz",
@@ -57,7 +57,7 @@
    "cit_sha": "d3d8aef956179a8d"
   },
   {
-   "afirmacao": "O desmame tem duas fases conceituais: o desmame TERAPÊUTICO, guiado inicialmente pelo manejo da doença de base, e depois o desmame ENDÓCRINO, guiado pelo manejo da síndrome de retirada e da insuficiência adrenal.",
+   "afirmacao": "A redução gradual tem duas fases conceituais: a redução TERAPÊUTICA, guiada inicialmente pelo manejo da doença de base, e depois a redução ENDÓCRINA, guiada pelo manejo da síndrome de retirada e da insuficiência adrenal.",
    "secao": "Definições e limiares de risco",
    "cit": [
     [
@@ -369,8 +369,8 @@
    "cit_sha": "f6ad52265a7c7ee4"
   },
   {
-   "afirmacao": "Sugere-se NÃO desmamar glicocorticoide em pacientes sob terapia de curto prazo, de menos de 3-4 semanas, independentemente da dose: nesses casos o glicocorticoide pode ser interrompido SEM testar, pela baixa preocupação com supressão do eixo.",
-   "secao": "⚠️ Desmame — quando não desmamar",
+   "afirmacao": "Sugere-se NÃO fazer redução gradual de glicocorticoide em pacientes sob terapia de curto prazo, de menos de 3-4 semanas, independentemente da dose: nesses casos o glicocorticoide pode ser interrompido SEM testar, pela baixa preocupação com supressão do eixo.",
+   "secao": "⚠️ Redução gradual — quando não fazer",
    "cit": [
     [
      0,
@@ -382,7 +382,7 @@
   },
   {
    "afirmacao": "Cursos curtos são muito comuns: em base de dados de seguros dos EUA com 1,5 milhão de adultos, 21% receberam ao menos um curso de glicocorticoide oral nos últimos três anos, com dose mediana de 20 mg de equivalente de prednisona e duração mediana de 6 dias; para exacerbação de asma, iniciar com 50 mg de prednisona reduzindo a zero em 5-7 ou 10-14 dias são esquemas típicos.",
-   "secao": "⚠️ Desmame — quando não desmamar",
+   "secao": "⚠️ Redução gradual — quando não fazer",
    "cit": [
     [
      0,
@@ -394,7 +394,7 @@
   },
   {
    "afirmacao": "Embora a insuficiência adrenal seja improvável após terapia glicocorticoide de curta duração, mesmo o tratamento curto pode levar a complicações como aumento da incidência de sepse, sangramento gastrointestinal, tromboembolismo e fraturas.",
-   "secao": "⚠️ Desmame — quando não desmamar",
+   "secao": "⚠️ Redução gradual — quando não fazer",
    "cit": [
     [
      0,
@@ -405,8 +405,8 @@
    "cit_sha": "02be27d7af986a7b"
   },
   {
-   "afirmacao": "O desmame na terapia de longo prazo só deve ser tentado se a doença de base para a qual o glicocorticoide foi prescrito estiver controlada e o glicocorticoide não for mais necessário; nesses casos, desmama-se até se aproximar da dose diária fisiológica equivalente (por exemplo 4-6 mg de prednisona).",
-   "secao": "⚠️ Desmame — condição e alvo",
+   "afirmacao": "A redução gradual na terapia de longo prazo só deve ser tentada se a doença de base para a qual o glicocorticoide foi prescrito estiver controlada e o glicocorticoide não for mais necessário; nesses casos, reduz-se gradualmente até se aproximar da dose diária fisiológica equivalente (por exemplo 4-6 mg de prednisona).",
+   "secao": "⚠️ Redução gradual — condição e alvo",
    "cit": [
     [
      0,
@@ -417,8 +417,8 @@
    "cit_sha": "a8460f3d3bfab38b"
   },
   {
-   "afirmacao": "Em geral o desmame pode ser mais rápido e com decrementos maiores enquanto a dose diária total é alta (por exemplo acima de 30 mg de prednisona); à medida que a dose se aproxima do equivalente fisiológico diário (acima do equivalente a 15-25 mg de hidrocortisona, 4-6 mg de prednisona), o desmame deve ser mais lento e com decrementos menores.",
-   "secao": "⚠️ Desmame — ritmo",
+   "afirmacao": "Em geral a redução pode ser mais rápida e com decrementos maiores enquanto a dose diária total é alta (por exemplo acima de 30 mg de prednisona); à medida que a dose se aproxima do equivalente fisiológico diário (acima do equivalente a 15-25 mg de hidrocortisona, 4-6 mg de prednisona), a redução deve ser mais lenta e com decrementos menores.",
+   "secao": "⚠️ Redução gradual — ritmo",
    "cit": [
     [
      0,
@@ -429,8 +429,8 @@
    "cit_sha": "9288de58004b6dbe"
   },
   {
-   "afirmacao": "Esquema de desmame sugerido pela dose diária atual em equivalente de prednisona (Tabela 4): acima de 40 mg, reduzir 5-10 mg a cada semana; de 20-40 mg, reduzir 5 mg a cada semana; de 10-20 mg, reduzir 2,5 mg a cada 1-4 semanas; de 5-10 mg, reduzir 1 mg a cada 1-4 semanas.",
-   "secao": "⚠️ Desmame — Tabela 4 (esquema de redução)",
+   "afirmacao": "Esquema de redução gradual sugerido pela dose diária atual em equivalente de prednisona (Tabela 4): acima de 40 mg, reduzir 5-10 mg a cada semana; de 20-40 mg, reduzir 5 mg a cada semana; de 10-20 mg, reduzir 2,5 mg a cada 1-4 semanas; de 5-10 mg, reduzir 1 mg a cada 1-4 semanas.",
+   "secao": "⚠️ Redução gradual — Tabela 4 (esquema de redução)",
    "cit": [
     [
      0,
@@ -442,7 +442,7 @@
   },
   {
    "afirmacao": "Ao chegar a 5 mg de prednisona (Tabela 4): na ausência de sintomas clínicos ou com teste negativo para insuficiência adrenal, continuar reduzindo 1 mg a cada 4 semanas; se não houver apresentações de prednisolona em baixa dosagem, a alternativa é trocar por 20 mg de hidrocortisona com redução de 5 mg.",
-   "secao": "⚠️ Desmame — Tabela 4 (esquema de redução)",
+   "secao": "⚠️ Redução gradual — Tabela 4 (esquema de redução)",
    "cit": [
     [
      0,
@@ -453,8 +453,8 @@
    "cit_sha": "7ecf6d1b1a38c8ba"
   },
   {
-   "afirmacao": "Em certos pacientes com complicações induzidas pelo glicocorticoide — hipertensão e hiperglicemia descontroladas, psicose induzida por glicocorticoide ou ceratite herpética — pode ser necessário um desmame MAIS RÁPIDO até a dose diária fisiológica equivalente.",
-   "secao": "⚠️ Desmame — ritmo",
+   "afirmacao": "Em certos pacientes com complicações induzidas pelo glicocorticoide — hipertensão e hiperglicemia descontroladas, psicose induzida por glicocorticoide ou ceratite herpética — pode ser necessária uma redução MAIS RÁPIDA até a dose diária fisiológica equivalente.",
+   "secao": "⚠️ Redução gradual — ritmo",
    "cit": [
     [
      0,
@@ -465,8 +465,8 @@
    "cit_sha": "de444e37b498313d"
   },
   {
-   "afirmacao": "A evidência dos estudos incluídos sugere que muitas vezes é seguro parar o glicocorticoide ABRUPTAMENTE após uso de curta duração de dose alta; após uso de longa duração, um desmame mais rápido enquanto na dose supra-fisiológica, seguido de desmame mais lento na dose fisiológica, parece ser estratégia segura — não foram identificados estudos comparando diferentes esquemas de desmame.",
-   "secao": "⚠️ Desmame — evidência",
+   "afirmacao": "A evidência dos estudos incluídos sugere que muitas vezes é seguro parar o glicocorticoide ABRUPTAMENTE após uso de curta duração de dose alta; após uso de longa duração, uma redução mais rápida enquanto na dose supra-fisiológica, seguida de redução mais lenta na dose fisiológica, parece ser estratégia segura — não foram identificados estudos comparando diferentes esquemas de redução gradual.",
+   "secao": "⚠️ Redução gradual — evidência",
    "cit": [
     [
      0,
@@ -477,8 +477,8 @@
    "cit_sha": "d76722a079f6d30d"
   },
   {
-   "afirmacao": "Alguns autores recomendam redução rápida da dose até pouco acima do equivalente fisiológico diário (por exemplo 7,5 mg de prednisona), seguida de redução em passos menores; outros preferem testar o eixo para guiar o desmame ou descontinuar imediatamente se a função adrenocortical normal for demonstrada. O ensaio randomizado TOASST está testando cessação abrupta versus desmame gradual uma vez atingida a dose de prednisona 7,5 mg.",
-   "secao": "⚠️ Desmame — evidência",
+   "afirmacao": "Alguns autores recomendam redução rápida da dose até pouco acima do equivalente fisiológico diário (por exemplo 7,5 mg de prednisona), seguida de redução em passos menores; outros preferem testar o eixo para guiar a redução gradual ou descontinuar imediatamente se a função adrenocortical normal for demonstrada. O ensaio randomizado TOASST está testando cessação abrupta versus redução gradual uma vez atingida a dose de prednisona 7,5 mg.",
+   "secao": "⚠️ Redução gradual — evidência",
    "cit": [
     [
      0,
@@ -490,7 +490,7 @@
   },
   {
    "afirmacao": "Um estudo com metilprednisolona oral e intravenosa encontrou que 20% dos indivíduos tinham clearance aumentado do fármaco; em geral, indivíduos mais velhos têm clearance reduzido — há variabilidade interindividual considerável e multifatorial no que seria uma dose glicocorticoide fisiológica.",
-   "secao": "⚠️ Desmame — farmacocinética individual",
+   "secao": "⚠️ Redução gradual — farmacocinética individual",
    "cit": [
     [
      0,
@@ -502,7 +502,7 @@
   },
   {
    "afirmacao": "Pacientes em uso de glicocorticoides de longa ação (por exemplo dexametasona ou betametasona) sugere-se que sejam trocados por glicocorticoides de ação mais curta (por exemplo hidrocortisona ou prednisona) quando os de longa ação não forem mais necessários.",
-   "secao": "⚠️ Desmame — troca de glicocorticoide",
+   "secao": "⚠️ Redução gradual — troca de glicocorticoide",
    "cit": [
     [
      0,
@@ -514,7 +514,7 @@
   },
   {
    "afirmacao": "Glicocorticoides de longa ação, mesmo em dose diária fisiológica equivalente, causam mais supressão do eixo, Cushing exógeno e síndrome de retirada; a recuperação do eixo é IMPOSSÍVEL sob administração contínua de glicocorticoide de longa ação. Os de ação intermediária ou curta permitem a recuperação, DESDE QUE não sejam administrados à noite, quando inibem mais pronunciadamente a produção de ACTH e a elevação matinal precoce do cortisol endógeno.",
-   "secao": "⚠️ Desmame — troca de glicocorticoide",
+   "secao": "⚠️ Redução gradual — troca de glicocorticoide",
    "cit": [
     [
      0,
@@ -526,7 +526,7 @@
   },
   {
    "afirmacao": "Para pacientes em glicocorticoide NÃO oral, por exemplo esteroides inalatórios, nos quais há preocupação com insuficiência adrenal induzida por glicocorticoide, a troca para glicocorticoide oral de curta ação é apropriada.",
-   "secao": "⚠️ Desmame — troca de glicocorticoide",
+   "secao": "⚠️ Redução gradual — troca de glicocorticoide",
    "cit": [
     [
      0,
@@ -537,8 +537,8 @@
    "cit_sha": "7c7601d731629fa5"
   },
   {
-   "afirmacao": "Prednisona e hidrocortisona têm variedade maior de dosagens disponíveis e permitem um desmame mais gradual, em decrementos menores, o que potencialmente habilita a recuperação do eixo.",
-   "secao": "⚠️ Desmame — troca de glicocorticoide",
+   "afirmacao": "Prednisona e hidrocortisona têm variedade maior de dosagens disponíveis e permitem uma redução mais gradual, em decrementos menores, o que potencialmente habilita a recuperação do eixo.",
+   "secao": "⚠️ Redução gradual — troca de glicocorticoide",
    "cit": [
     [
      0,
@@ -550,7 +550,7 @@
   },
   {
    "afirmacao": "Na reposição da insuficiência adrenal, a prednisona é geralmente dada em dose matinal única, enquanto a hidrocortisona e o acetato de cortisona, por sua meia-vida mais curta, são divididos em 2-3 doses, com as maiores pela manhã e as seguintes no almoço e no fim da tarde, se aplicável.",
-   "secao": "⚠️ Desmame — troca de glicocorticoide",
+   "secao": "⚠️ Redução gradual — troca de glicocorticoide",
    "cit": [
     [
      0,
@@ -561,8 +561,8 @@
    "cit_sha": "17f6566807ce2e27"
   },
   {
-   "afirmacao": "NÃO há evidência convincente para trocar glicocorticoides de ação intermediária, como a prednisona, por hidrocortisona ou acetato de cortisona com o objetivo de promover mais a recuperação do eixo; o tipo e a dose ótimos de glicocorticoide durante o desmame não estão estabelecidos.",
-   "secao": "⚠️ Desmame — troca de glicocorticoide",
+   "afirmacao": "NÃO há evidência convincente para trocar glicocorticoides de ação intermediária, como a prednisona, por hidrocortisona ou acetato de cortisona com o objetivo de promover mais a recuperação do eixo; o tipo e a dose ótimos de glicocorticoide durante a redução gradual não estão estabelecidos.",
+   "secao": "⚠️ Redução gradual — troca de glicocorticoide",
    "cit": [
     [
      0,
@@ -585,7 +585,7 @@
    "cit_sha": "ed148b84e330fcfb"
   },
   {
-   "afirmacao": "Quando a síndrome de retirada é grave, a dose de glicocorticoide pode ser temporariamente aumentada para a mais recente que foi tolerada, e a duração do desmame pode ser prolongada.",
+   "afirmacao": "Quando a síndrome de retirada é grave, a dose de glicocorticoide pode ser temporariamente aumentada para a mais recente que foi tolerada, e a duração da redução gradual pode ser prolongada.",
    "secao": "Síndrome de retirada do glicocorticoide",
    "cit": [
     [
@@ -597,7 +597,7 @@
    "cit_sha": "c0df479464df36f4"
   },
   {
-   "afirmacao": "A síndrome de retirada do glicocorticoide é relatada em 40-67% dos pacientes que desmamam glicocorticoide após adrenalectomia curativa na síndrome de Cushing adrenal.",
+   "afirmacao": "A síndrome de retirada do glicocorticoide é relatada em 40-67% dos pacientes que reduzem gradualmente o glicocorticoide após adrenalectomia curativa na síndrome de Cushing adrenal.",
    "secao": "Síndrome de retirada do glicocorticoide",
    "cit": [
     [
@@ -621,7 +621,7 @@
    "cit_sha": "f18814efb8cb70ec"
   },
   {
-   "afirmacao": "Para diferenciar síndrome de retirada de insuficiência adrenal, a boa orientação clínica é considerar a DOSE DIÁRIA TOTAL — doses altas tornam a insuficiência adrenal menos provável. Exemplo: um paciente tratado por vários meses com prednisona 20-40 mg pode ter sintomas de retirada, mas a preocupação com sinais e sintomas espontâneos de insuficiência adrenal só aparece quando o desmame chega a 5-7,5 mg.",
+   "afirmacao": "Para diferenciar síndrome de retirada de insuficiência adrenal, a boa orientação clínica é considerar a DOSE DIÁRIA TOTAL — doses altas tornam a insuficiência adrenal menos provável. Exemplo: um paciente tratado por vários meses com prednisona 20-40 mg pode ter sintomas de retirada, mas a preocupação com sinais e sintomas espontâneos de insuficiência adrenal só aparece quando a redução chega a 5-7,5 mg.",
    "secao": "⚠️ Retirada versus insuficiência adrenal",
    "cit": [
     [
@@ -645,7 +645,7 @@
    "cit_sha": "fc66ee8011acc70d"
   },
   {
-   "afirmacao": "Em paciente com síndrome de retirada grave apesar de desmame mais lento, aumentar temporariamente a dose de glicocorticoide para a dose mais recente anterior ao início da síndrome geralmente alivia os sintomas.",
+   "afirmacao": "Em paciente com síndrome de retirada grave apesar de redução mais lenta, aumentar temporariamente a dose de glicocorticoide para a dose mais recente anterior ao início da síndrome geralmente alivia os sintomas.",
    "secao": "⚠️ Retirada versus insuficiência adrenal",
    "cit": [
     [
@@ -669,7 +669,7 @@
    "cit_sha": "e0caaa3ae5100aa7"
   },
   {
-   "afirmacao": "Momento dos sinais e sintomas — a síndrome de retirada ocorre em qualquer ponto do desmame, geralmente quando a prednisona é reduzida abaixo de 15 mg/dia; a insuficiência adrenal só se manifesta quando o paciente NÃO está com terapia glicocorticoide ótima (dose subfisiológica ou necessidade aumentada por doença).",
+   "afirmacao": "Momento dos sinais e sintomas — a síndrome de retirada ocorre em qualquer ponto da redução gradual, geralmente quando a prednisona é reduzida abaixo de 15 mg/dia; a insuficiência adrenal só se manifesta quando o paciente NÃO está com terapia glicocorticoide ótima (dose subfisiológica ou necessidade aumentada por doença).",
    "secao": "⚠️ Retirada versus insuficiência adrenal",
    "cit": [
     [
@@ -681,7 +681,7 @@
    "cit_sha": "93a9e63b79052d96"
   },
   {
-   "afirmacao": "Sinais que separam os quadros — na síndrome de retirada predominam achados cushingoides, comuns sobretudo no início do desmame; na insuficiência adrenal, perda de peso, hipotensão e ortostase; na doença de base, os sinais específicos da doença reaparecem.",
+   "afirmacao": "Sinais que separam os quadros — na síndrome de retirada predominam achados cushingoides, comuns sobretudo no início da redução gradual; na insuficiência adrenal, perda de peso, hipotensão e ortostase; na doença de base, os sinais específicos da doença reaparecem.",
    "secao": "⚠️ Retirada versus insuficiência adrenal",
    "cit": [
     [
@@ -765,7 +765,7 @@
    "cit_sha": "300bd04451b6d24d"
   },
   {
-   "afirmacao": "Ao atingir a dose diária fisiológica equivalente e visando descontinuar o glicocorticoide, há duas opções: continuar o desmame gradual com monitoração clínica de sinais e sintomas de insuficiência adrenal, OU testar com cortisol sérico matinal.",
+   "afirmacao": "Ao atingir a dose diária fisiológica equivalente e visando descontinuar o glicocorticoide, há duas opções: continuar a redução gradual com monitoração clínica de sinais e sintomas de insuficiência adrenal, OU testar com cortisol sérico matinal.",
    "secao": "⚠️ Como testar o eixo",
    "cit": [
     [
@@ -825,7 +825,7 @@
    "cit_sha": "8d159a8999b58525"
   },
   {
-   "afirmacao": "O teste bioquímico para insuficiência adrenal é sensível, mas NÃO específico: mesmo entre os pacientes com insuficiência bioquímica, o risco de insuficiência adrenal clinicamente relevante e de crise adrenal permanece muito baixo — o teste serve de salvaguarda para identificar quem está menos em risco, mas não é pré-requisito para continuar o desmame.",
+   "afirmacao": "O teste bioquímico para insuficiência adrenal é sensível, mas NÃO específico: mesmo entre os pacientes com insuficiência bioquímica, o risco de insuficiência adrenal clinicamente relevante e de crise adrenal permanece muito baixo — o teste serve de salvaguarda para identificar quem está menos em risco, mas não é pré-requisito para continuar a redução gradual.",
    "secao": "⚠️ Como testar o eixo",
    "cit": [
     [
@@ -969,7 +969,7 @@
    "cit_sha": "e5f354b13705805d"
   },
   {
-   "afirmacao": "Sugere-se CONTRA a realização rotineira de teste dinâmico para diagnosticar insuficiência adrenal em pacientes desmamando ou parando o glicocorticoide.",
+   "afirmacao": "Sugere-se CONTRA a realização rotineira de teste dinâmico para diagnosticar insuficiência adrenal em pacientes reduzindo gradualmente ou parando o glicocorticoide.",
    "secao": "Teste dinâmico",
    "cit": [
     [
@@ -1125,7 +1125,7 @@
    "cit_sha": "cc6f71221bf9332f"
   },
   {
-   "afirmacao": "Durante o desmame inicial, ACTH e cortisol permanecem suprimidos; ao reduzir a dose, o hipotálamo e a hipófise começam a se recuperar, aumentando o ACTH, que por sua vez promove a recuperação da função adrenal e a elevação do cortisol — a recuperação completa da produção de cortisol pode permanecer prejudicada numa minoria de pacientes.",
+   "afirmacao": "Durante a redução inicial, ACTH e cortisol permanecem suprimidos; ao reduzir a dose, o hipotálamo e a hipófise começam a se recuperar, aumentando o ACTH, que por sua vez promove a recuperação da função adrenal e a elevação do cortisol — a recuperação completa da produção de cortisol pode permanecer prejudicada numa minoria de pacientes.",
    "secao": "Recuperação do eixo",
    "cit": [
     [
@@ -1149,7 +1149,7 @@
    "cit_sha": "2cbd7e3960ef02d0"
   },
   {
-   "afirmacao": "Se o paciente apresentar sinais e sintomas de insuficiência adrenal durante o desmame monitorado clinicamente, o esquema glicocorticoide deve ser REINICIADO e não descontinuado até que a recuperação do eixo esteja documentada; se não houver sintomas, o desmame prossegue até a descontinuação.",
+   "afirmacao": "Se o paciente apresentar sinais e sintomas de insuficiência adrenal durante a redução gradual monitorada clinicamente, o esquema glicocorticoide deve ser REINICIADO e não descontinuado até que a recuperação do eixo esteja documentada; se não houver sintomas, a redução gradual prossegue até a descontinuação.",
    "secao": "⚠️ Enquanto o eixo não recuperou",
    "cit": [
     [
@@ -1653,7 +1653,7 @@
    "cit_sha": "dfe80cb8c83b72a7"
   },
   {
-   "afirmacao": "Gatilhos ESPECÍFICOS da insuficiência adrenal induzida por glicocorticoide — retirada abrupta do glicocorticoide em pacientes sob tratamento de longo prazo; desmame abaixo das doses fisiológicas de reposição; TROCA entre diferentes tipos, formulações e doses de glicocorticoide inalatório, que pode levar a variabilidade considerável da absorção sistêmica; e início de indutores fortes do citocromo P450 3A4.",
+   "afirmacao": "Gatilhos ESPECÍFICOS da insuficiência adrenal induzida por glicocorticoide — retirada abrupta do glicocorticoide em pacientes sob tratamento de longo prazo; redução abaixo das doses fisiológicas de reposição; TROCA entre diferentes tipos, formulações e doses de glicocorticoide inalatório, que pode levar a variabilidade considerável da absorção sistêmica; e início de indutores fortes do citocromo P450 3A4.",
    "secao": "⚠️ Crise adrenal — Tabela 9",
    "cit": [
     [
@@ -1713,7 +1713,7 @@
    "cit_sha": "af2e5e8e6994f0cb"
   },
   {
-   "afirmacao": "Em geral, pacientes em uso ou desmame de glicocorticoide para condições NÃO endócrinas não precisam ser avaliados por endocrinologista.",
+   "afirmacao": "Em geral, pacientes em uso ou em redução gradual de glicocorticoide para condições NÃO endócrinas não precisam ser avaliados por endocrinologista.",
    "secao": "Encaminhamento e educação",
    "cit": [
     [
@@ -1725,7 +1725,7 @@
    "cit_sha": "36b23e8daebbd641"
   },
   {
-   "afirmacao": "O manejo da terapia glicocorticoide é considerado habilidade médica GERAL, que deve ser conduzida pelo médico prescritor, levando em conta a doença de base como determinante da velocidade do desmame; o número de pacientes afetados é grande demais e há endocrinologistas de menos para uma consulta a cada desmame — e deve-se reconhecer que o endocrinologista não dispõe de abordagens diagnósticas nem terapias especializadas que tornem esse cuidado único.",
+   "afirmacao": "O manejo da terapia glicocorticoide é considerado habilidade médica GERAL, que deve ser conduzida pelo médico prescritor, levando em conta a doença de base como determinante da velocidade da redução gradual; o número de pacientes afetados é grande demais e há endocrinologistas de menos para uma consulta a cada redução gradual — e deve-se reconhecer que o endocrinologista não dispõe de abordagens diagnósticas nem terapias especializadas que tornem esse cuidado único.",
    "secao": "Encaminhamento e educação",
    "cit": [
     [
@@ -1737,7 +1737,7 @@
    "cit_sha": "6a8168228e7174a5"
   },
   {
-   "afirmacao": "Quem prescreve glicocorticoide por razões não endócrinas é aconselhado a empregar a MENOR dose eficaz e a menor duração de terapia, e a considerar o desmame quando o tratamento não for mais necessário para a condição de base.",
+   "afirmacao": "Quem prescreve glicocorticoide por razões não endócrinas é aconselhado a empregar a MENOR dose eficaz e a menor duração de terapia, e a considerar a redução gradual quando o tratamento não for mais necessário para a condição de base.",
    "secao": "Encaminhamento e educação",
    "cit": [
     [
@@ -1749,7 +1749,7 @@
    "cit_sha": "2d0aca2fdfe9188a"
   },
   {
-   "afirmacao": "O risco de desenvolver insuficiência adrenal e o potencial de crise adrenal durante o tratamento e o desmame são baixos, mas aumentam com o NÚMERO CUMULATIVO de fatores de risco: potência do glicocorticoide, via de administração, dose e duração do tratamento.",
+   "afirmacao": "O risco de desenvolver insuficiência adrenal e o potencial de crise adrenal durante o tratamento e a redução gradual são baixos, mas aumentam com o NÚMERO CUMULATIVO de fatores de risco: potência do glicocorticoide, via de administração, dose e duração do tratamento.",
    "secao": "Encaminhamento e educação",
    "cit": [
     [
@@ -1761,7 +1761,7 @@
    "cit_sha": "d92f85166f3b6e1e"
   },
   {
-   "afirmacao": "Todos os pacientes que iniciam um desmame de glicocorticoide devem ser educados sobre a possibilidade da síndrome de retirada, cujos sintomas se sobrepõem substancialmente aos da insuficiência adrenal e, em alguns casos, a uma reativação da doença, podendo impedir o desmame; antecipar esses sintomas aumenta a consciência e minimiza a necessidade de atendimento de urgência.",
+   "afirmacao": "Todos os pacientes que iniciam a redução gradual de glicocorticoide devem ser educados sobre a possibilidade da síndrome de retirada, cujos sintomas se sobrepõem substancialmente aos da insuficiência adrenal e, em alguns casos, a uma reativação da doença, podendo impedir a redução gradual; antecipar esses sintomas aumenta a consciência e minimiza a necessidade de atendimento de urgência.",
    "secao": "Encaminhamento e educação",
    "cit": [
     [

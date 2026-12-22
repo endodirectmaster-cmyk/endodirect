@@ -6,7 +6,7 @@
  "tipo": "revisao",
  "ano": 2018,
  "conflito_direcao": "misto",
- "conflito": "NÃO é conflito de conduta: é COMPLEMENTO. Conferido com scripts/nucleo-sobre.js — a única entrada do núcleo sobre este assunto é a de hiperglicemia por fármacos oncológicos (ADA Standards of Care 2027). Até 21/12/2026 ela dava a metformina como 1ª linha também para o glicocorticoide; foi CORRIGIDA e hoje reserva a metformina de 1ª linha aos inibidores de mTOR e de PI3Kα e, para o glicocorticoide, manda \"ajustar ou iniciar a terapia conforme o esquema do corticoide\", dizendo que \"a insulina é a mais usada, e os demais hipoglicemiantes ficam para o corticoide crônico em dose estável, não para o manejo agudo\". (1) NÚCLEO E FONTE CONCORDAM no enquadramento: o núcleo é de 2027 e prevalece onde divergirem; o capítulo de 2018 põe a metformina na base do manejo do corticoide crônico, não do curso curto. (2) A fonte detalha o PORQUÊ, que o núcleo não traz: a metformina tem INÍCIO DE AÇÃO LENTO e pode não ser adequada para CURSOS CURTOS de glicocorticoide; no único ensaio randomizado (34 pacientes sem diabetes prévio, prednisona por ≥4 semanas) a metformina 850 mg 2x/dia NÃO alterou a tolerância à glicose em relação ao placebo; e na hiperglicemia pós-prandial ≥200 mg/dL a metformina entra JUNTO com NPH, não sozinha. Na dexametasona em pulso — a situação da quimioterapia — o pico de hiperglicemia é entre 5 e 6 da tarde e o esquema é insulina (basal-bolus ou NPH 2x/dia), com redução pré-emptiva depois. (3) LACUNA: o núcleo não tem nada sobre o HORÁRIO do pico (pós-almoço/pré-jantar), sobre a NPH sincronizada com o corticoide matinal (0,1 unidade/kg por 10 mg de equivalente de prednisona), sobre glinida/sulfonilureia de ação curta cronometrada com o pico, nem sobre REDUZIR a insulina pré-emptivamente quando o corticoide é desmamado. (4) ⚠️ NÃO MISTURAR EQUIVALÊNCIAS: a conversão que este capítulo usa para dimensionar a NPH (dexametasona 12 mg = prednisona 75 mg) é MENOS potente que a equivalência fisiológica que o núcleo carrega da diretriz ESE/Endocrine Society 2024 (\"dexametasona 0,25-0,5 mg/dia\" para prednisona 4-6 mg) — são perguntas diferentes (quanto de insulina prescrever versus quanto o eixo adrenal está suprimido) e trocar uma pela outra erra a dose. (5) COM o extrato da insuficiência adrenal induzida por glicocorticoide (17gypfzRnYoQF_qvbqeV5e7qy5jaFkRFK) são, no essencial, as duas faces do mesmo paciente — lá o desmame protege o eixo, aqui o mesmo desmame obriga a BAIXAR a insulina junto, sob pena de hipoglicemia. ⚠️ MAS HÁ UMA DIVERGÊNCIA REAL, achada na auditoria de 08/08/2026: o fato 18 deste capítulo (2018) cita, como pano de fundo, dose de estresse de hidrocortisona de \"100 mg IV a cada 8 horas\" — 300 mg/dia — enquanto a diretriz ESE/Endocrine Society 2024 do outro extrato prescreve hidrocortisona 200 mg como TOTAL DIÁRIO e avisa expressamente \"não por tomada\". PREVALECE A DIRETRIZ DE 2024; o fato 18 foi reescrito para se declarar pano de fundo e mandar conferir a dose na diretriz vigente. ⚠️ SEGUNDO PONTO DE CONFUSÃO ENTRE OS DOIS QUADROS, que nenhum dos dois extratos resolve sozinho: HIPOGLICEMIA durante o desmame do corticoide tem DUAS causas — insulina agora excessiva (este capítulo) E insuficiência adrenal emergindo (o outro extrato: eletrólitos normais + hiperglicemia = síndrome de retirada; hiponatremia + hipoglicemia = insuficiência adrenal). Ler só este capítulo faz cortar a insulina e não pensar no eixo.",
+ "conflito": "NÃO é conflito de conduta; é COMPLEMENTO. Conferido com scripts/nucleo-sobre.js — a única entrada do núcleo sobre este assunto é a de hiperglicemia por fármacos oncológicos (ADA Standards of Care 2027). Até 21/12/2026 ela dava a metformina como 1ª linha também para o glicocorticoide; foi CORRIGIDA e hoje reserva a metformina de 1ª linha aos inibidores de mTOR e de PI3Kα e, para o glicocorticoide, manda \"ajustar ou iniciar a terapia conforme o esquema do corticoide\", dizendo que \"a insulina é a mais usada, e os demais hipoglicemiantes ficam para o corticoide crônico em dose estável, não para o manejo agudo\". (1) NÚCLEO E FONTE CONCORDAM no enquadramento: o núcleo é de 2027 e prevalece onde divergirem; o capítulo de 2018 põe a metformina na base do manejo do corticoide crônico, não do curso curto. (2) A fonte detalha o PORQUÊ, que o núcleo não traz: a metformina tem INÍCIO DE AÇÃO LENTO e pode não ser adequada para CURSOS CURTOS de glicocorticoide; no único ensaio randomizado (34 pacientes sem diabetes prévio, prednisona por ≥4 semanas) a metformina 850 mg 2x/dia NÃO alterou a tolerância à glicose em relação ao placebo; e na hiperglicemia pós-prandial ≥200 mg/dL a metformina entra JUNTO com NPH, não sozinha. Na dexametasona em pulso — a situação da quimioterapia — o pico de hiperglicemia é entre 5 e 6 da tarde e o esquema é insulina (basal-bolus ou NPH 2x/dia), com redução pré-emptiva depois. (3) LACUNA: o núcleo não tem nada sobre o HORÁRIO do pico (pós-almoço/pré-jantar), sobre a NPH sincronizada com o corticoide matinal (0,1 unidade/kg por 10 mg de equivalente de prednisona), sobre glinida/sulfonilureia de ação curta cronometrada com o pico, nem sobre REDUZIR a insulina pré-emptivamente quando o corticoide é reduzido gradualmente. (4) ⚠️ NÃO MISTURAR EQUIVALÊNCIAS: a conversão que este capítulo usa para dimensionar a NPH (dexametasona 12 mg = prednisona 75 mg) é MENOS potente que a equivalência fisiológica que o núcleo carrega da diretriz ESE/Endocrine Society 2024 (\"dexametasona 0,25-0,5 mg/dia\" para prednisona 4-6 mg) — são perguntas diferentes (quanto de insulina prescrever versus quanto o eixo adrenal está suprimido) e trocar uma pela outra erra a dose. (5) COM o extrato da insuficiência adrenal induzida por glicocorticoide (17gypfzRnYoQF_qvbqeV5e7qy5jaFkRFK) são, no essencial, as duas faces do mesmo paciente — lá a redução gradual protege o eixo, aqui a mesma redução obriga a BAIXAR a insulina junto, sob pena de hipoglicemia. ⚠️ MAS HÁ UMA DIVERGÊNCIA REAL, achada na auditoria de 08/08/2026: o fato 18 deste capítulo (2018) cita, como pano de fundo, dose de estresse de hidrocortisona de \"100 mg IV a cada 8 horas\" — 300 mg/dia — enquanto a diretriz ESE/Endocrine Society 2024 do outro extrato prescreve hidrocortisona 200 mg como TOTAL DIÁRIO e avisa expressamente \"não por tomada\". PREVALECE A DIRETRIZ DE 2024; o fato 18 foi reescrito para se declarar pano de fundo e mandar conferir a dose na diretriz vigente. ⚠️ SEGUNDO PONTO DE CONFUSÃO ENTRE OS DOIS QUADROS, que nenhum dos dois extratos resolve sozinho: HIPOGLICEMIA durante a redução gradual do corticoide tem DUAS causas — insulina agora excessiva (este capítulo) E insuficiência adrenal emergindo (o outro extrato: eletrólitos normais + hiperglicemia = síndrome de retirada; hiponatremia + hipoglicemia = insuficiência adrenal). Ler só este capítulo faz cortar a insulina e não pensar no eixo.",
  "nucleo_citado": [
   "ajustar ou iniciar a terapia conforme o esquema do corticoide",
   "a insulina é a mais usada, e os demais hipoglicemiantes ficam para o corticoide crônico em dose estável, não para o manejo agudo",
@@ -20,7 +20,7 @@
   "diabetes induzido por glicocorticoide",
   "glinida"
  ],
- "tema": "hiperglicemia (GIH) e diabetes (GID) induzidos por glicocorticoide — prevalência e fatores de risco por dose; qual corticoide e em que esquema (hidrocortisona, prednisona/prednisolona, metilprednisolona, dexametasona; dose única matinal, 2x/dia, pulso); o padrão glicêmico e o horário do pico; quando dosar a glicemia (pós-almoço e pré-jantar); terapias não insulínicas; esquemas de insulina (NPH sincronizada com o glicocorticoide matinal, basal-bolus, bomba, insulinas concentradas); titulação e REDUÇÃO PRÉ-EMPTIVA da insulina no desmame do corticoide; e três casos clínicos",
+ "tema": "hiperglicemia (GIH) e diabetes (GID) induzidos por glicocorticoide — prevalência e fatores de risco por dose; qual corticoide e em que esquema (hidrocortisona, prednisona/prednisolona, metilprednisolona, dexametasona; dose única matinal, 2x/dia, pulso); o padrão glicêmico e o horário do pico; quando dosar a glicemia (pós-almoço e pré-jantar); terapias não insulínicas; esquemas de insulina (NPH sincronizada com o glicocorticoide matinal, basal-bolus, bomba, insulinas concentradas); titulação e REDUÇÃO PRÉ-EMPTIVA da insulina na redução gradual do corticoide; e três casos clínicos",
  "fatos": [
   {
    "afirmacao": "Os glicocorticoides são a classe de medicamentos mais comumente associada a hiperglicemia induzida por droga: além de tenderem a piorar o controle glicêmico em quem já tem diabetes, eles também precipitam hiperglicemia com frequência em pacientes previamente euglicêmicos.",
@@ -266,7 +266,7 @@
    "cit_sha": "8f5a802a73d0d199"
   },
   {
-   "afirmacao": "Na exacerbação de DPOC ou de asma usa-se prednisona em alta dose, 40–60 mg/dia, com ou sem desmame; conforme a gravidade dos sintomas respiratórios, o curso oral pode ser precedido de metilprednisolona 60–125 mg, 1–4 vezes ao dia por vários dias.",
+   "afirmacao": "Na exacerbação de DPOC ou de asma usa-se prednisona em alta dose, 40–60 mg/dia, com ou sem redução gradual; conforme a gravidade dos sintomas respiratórios, o curso oral pode ser precedido de metilprednisolona 60–125 mg, 1–4 vezes ao dia por vários dias.",
    "secao": "Regimes comuns de glicocorticoide",
    "cit": [
     [
@@ -720,7 +720,7 @@
    "cit_sha": "7a267e1df5540f1b"
   },
   {
-   "afirmacao": "⚠️ RISCO: algumas SULFONILUREIAS têm perfil de ação LONGO que pode não coincidir com a duração da hiperglicemia esperada com glicocorticoide de ação INTERMEDIÁRIA, deixando o paciente sob risco de HIPOGLICEMIA DE JEJUM, especialmente durante o DESMAME da dose do glicocorticoide.",
+   "afirmacao": "⚠️ RISCO: algumas SULFONILUREIAS têm perfil de ação LONGO que pode não coincidir com a duração da hiperglicemia esperada com glicocorticoide de ação INTERMEDIÁRIA, deixando o paciente sob risco de HIPOGLICEMIA DE JEJUM, especialmente durante a REDUÇÃO da dose do glicocorticoide.",
    "secao": "Terapias não insulínicas — secretagogos",
    "cit": [
     [
@@ -768,7 +768,7 @@
    "cit_sha": "91f8643772b2936d"
   },
   {
-   "afirmacao": "⚠️ Uma sulfonilureia de ação MAIS LONGA, como glibenclamida (glyburide) ou glimepirida, pode predispor à hipoglicemia de JEJUM nesses pacientes; já uma sulfonilureia de ação mais CURTA, como glipizida ou gliclazida (ou uma glinida), dada com o café da manhã ou com o almoço, tem menos potencial de causá-la.",
+   "afirmacao": "⚠️ Uma sulfonilureia de ação MAIS LONGA, como glibenclamida ou glimepirida, pode predispor à hipoglicemia de JEJUM nesses pacientes; já uma sulfonilureia de ação mais CURTA, como glipizida ou gliclazida (ou uma glinida), dada com o café da manhã ou com o almoço, tem menos potencial de causá-la.",
    "secao": "Terapias não insulínicas — secretagogos",
    "cit": [
     [
@@ -1090,7 +1090,7 @@
    "cit_sha": "3083320b486edd3e"
   },
   {
-   "afirmacao": "⚠️ Tipicamente recomendam-se ajustes de dose de insulina de 10–20%, mas no contexto do uso de glicocorticoide podem ser necessários AUMENTOS mais agressivos, de 20–50%. ⚠️ ATENÇÃO À DIREÇÃO: isso vale enquanto a dose do glicocorticoide está estável ou subindo — quando o glicocorticoide é DESMAMADO (redução de pelo menos 15% da dose diária), a insulina tem de ser REDUZIDA de forma PRÉ-EMPTIVA, para evitar hipoglicemia.",
+   "afirmacao": "⚠️ Tipicamente recomendam-se ajustes de dose de insulina de 10–20%, mas no contexto do uso de glicocorticoide podem ser necessários AUMENTOS mais agressivos, de 20–50%. ⚠️ ATENÇÃO À DIREÇÃO: isso vale enquanto a dose do glicocorticoide está estável ou subindo — quando o glicocorticoide é REDUZIDO (redução de pelo menos 15% da dose diária), a insulina tem de ser REDUZIDA de forma PRÉ-EMPTIVA, para evitar hipoglicemia.",
    "secao": "Insulina — titulação",
    "cit": [
     [
@@ -1124,8 +1124,8 @@
    "cit_sha": "fa1fa6c6ab046fcb"
   },
   {
-   "afirmacao": "⚠️⚠️ DESMAME DO CORTICOIDE: quando a dose do glicocorticoide é reduzida (redução de pelo menos 15% da dose diária), é NECESSÁRIO um ajuste PRÉ-EMPTIVO da dose de insulina para EVITAR HIPOGLICEMIA.",
-   "secao": "Ajuste da insulina no desmame do glicocorticoide",
+   "afirmacao": "⚠️⚠️ REDUÇÃO GRADUAL DO CORTICOIDE: quando a dose do glicocorticoide é reduzida (redução de pelo menos 15% da dose diária), é NECESSÁRIO um ajuste PRÉ-EMPTIVO da dose de insulina para EVITAR HIPOGLICEMIA.",
+   "secao": "Ajuste da insulina na redução gradual do glicocorticoide",
    "cit": [
     [
      0,
@@ -1141,8 +1141,8 @@
    "cit_sha": "e6ab71901efdb8e3"
   },
   {
-   "afirmacao": "O quanto reduzir a insulina no desmame do glicocorticoide é ditado pelo padrão glicêmico das últimas 24 horas e pela redução de dose do glicocorticoide que se antecipa.",
-   "secao": "Ajuste da insulina no desmame do glicocorticoide",
+   "afirmacao": "O quanto reduzir a insulina na redução gradual do glicocorticoide é ditado pelo padrão glicêmico das últimas 24 horas e pela redução de dose do glicocorticoide que se antecipa.",
+   "secao": "Ajuste da insulina na redução gradual do glicocorticoide",
    "cit": [
     [
      0,
@@ -1153,8 +1153,8 @@
    "cit_sha": "e7bf9fb6c1e2b59e"
   },
   {
-   "afirmacao": "⚠️ Se o paciente está em NPH e o glicocorticoide está sendo desmamado, pode-se ajustar a dose pela mesma regra de 0,1 unidade/kg por 10 mg de equivalente de prednisona, OU reduzir a dose em 10–20% se a maioria das glicemias estiver dentro da faixa-alvo.",
-   "secao": "Ajuste da insulina no desmame do glicocorticoide",
+   "afirmacao": "⚠️ Se o paciente está em NPH e o glicocorticoide está sendo reduzido gradualmente, pode-se ajustar a dose pela mesma regra de 0,1 unidade/kg por 10 mg de equivalente de prednisona, OU reduzir a dose em 10–20% se a maioria das glicemias estiver dentro da faixa-alvo.",
+   "secao": "Ajuste da insulina na redução gradual do glicocorticoide",
    "cit": [
     [
      0,
@@ -1165,8 +1165,8 @@
    "cit_sha": "6564c37b18b91ce6"
   },
   {
-   "afirmacao": "⚠️ No esquema BASAL-BOLUS durante o desmame do glicocorticoide, a insulina basal e a bolus podem precisar ser ajustadas SEPARADAMENTE, conforme o grau de controle das glicemias de JEJUM versus PRÉ-REFEIÇÃO; geralmente ajustes de 10–20%, mas mudanças mais agressivas podem ser necessárias conforme o grau de descontrole.",
-   "secao": "Ajuste da insulina no desmame do glicocorticoide",
+   "afirmacao": "⚠️ No esquema BASAL-BOLUS durante a redução gradual do glicocorticoide, a insulina basal e a bolus podem precisar ser ajustadas SEPARADAMENTE, conforme o grau de controle das glicemias de JEJUM versus PRÉ-REFEIÇÃO; geralmente ajustes de 10–20%, mas mudanças mais agressivas podem ser necessárias conforme o grau de descontrole.",
+   "secao": "Ajuste da insulina na redução gradual do glicocorticoide",
    "cit": [
     [
      0,
@@ -1427,7 +1427,7 @@
    "cit_sha": "c8cb6162d637166d"
   },
   {
-   "afirmacao": "⚠️ CASO 1 — se um teste curto de terapia não insulínica falhar, a insulina deve ser iniciada rapidamente: NPH em dose inicial de 12 unidades (0,15 unidade/kg/dia) SINCRONIZADA com a dose matinal de prednisona. ⚠️ ESTA DOSE ACOMPANHA A DOSE DE CORTICOIDE DO CASO: quando o glicocorticoide for desmamado, a insulina tem de ser reduzida de forma PRÉ-EMPTIVA, sob pena de hipoglicemia — a regra do desmame, com a citação que a prova, está neste mesmo extrato.",
+   "afirmacao": "⚠️ CASO 1 — se um teste curto de terapia não insulínica falhar, a insulina deve ser iniciada rapidamente: NPH em dose inicial de 12 unidades (0,15 unidade/kg/dia) SINCRONIZADA com a dose matinal de prednisona. ⚠️ ESTA DOSE ACOMPANHA A DOSE DE CORTICOIDE DO CASO: quando o glicocorticoide for reduzido gradualmente, a insulina tem de ser reduzida de forma PRÉ-EMPTIVA, sob pena de hipoglicemia — a regra da redução gradual, com a citação que a prova, está neste mesmo extrato.",
    "secao": "Caso 1 — DM2 em orais recebendo prednisona em dose baixa",
    "cit": [
     [
@@ -1538,7 +1538,7 @@
    "cit_sha": "392c0acc48629e49"
   },
   {
-   "afirmacao": "⚠️ CASO 3 — CONDUTA A: ajustar o basal-bolus existente para cobrir a hiperglicemia predominantemente PÓS-PRANDIAL. A dose diária total dela é 90 unidades; dado o controle basal inadequado, é razoável aumentar 10% a dose total (∼100 unidades) e REDISTRIBUIR em 30% basal (30 unidades) e 70% bolus (23 unidades nas refeições). ⚠️ ESTA DOSE ACOMPANHA A DOSE DE CORTICOIDE DO CASO: quando o glicocorticoide for desmamado, a insulina tem de ser reduzida de forma PRÉ-EMPTIVA, sob pena de hipoglicemia — a regra do desmame, com a citação que a prova, está neste mesmo extrato.",
+   "afirmacao": "⚠️ CASO 3 — CONDUTA A: ajustar o basal-bolus existente para cobrir a hiperglicemia predominantemente PÓS-PRANDIAL. A dose diária total dela é 90 unidades; dado o controle basal inadequado, é razoável aumentar 10% a dose total (∼100 unidades) e REDISTRIBUIR em 30% basal (30 unidades) e 70% bolus (23 unidades nas refeições). ⚠️ ESTA DOSE ACOMPANHA A DOSE DE CORTICOIDE DO CASO: quando o glicocorticoide for reduzido gradualmente, a insulina tem de ser reduzida de forma PRÉ-EMPTIVA, sob pena de hipoglicemia — a regra da redução gradual, com a citação que a prova, está neste mesmo extrato.",
    "secao": "Caso 3 — DM2 em basal-bolus iniciando prednisona 1x/dia",
    "cit": [
     [
@@ -1550,7 +1550,7 @@
    "cit_sha": "7bfd8cefc1847ca0"
   },
   {
-   "afirmacao": "⚠️ CASO 3 — CONDUTA B: alternativamente, acrescentar NPH ao esquema basal-bolus existente, em dose inicial de 36 unidades (0,4 unidade/kg/dia) UMA VEZ AO DIA, SINCRONIZADA com a prednisona da MANHÃ, ajustando depois conforme a resposta glicêmica. ⚠️ ESTA DOSE ACOMPANHA A DOSE DE CORTICOIDE DO CASO: quando o glicocorticoide for desmamado, a insulina tem de ser reduzida de forma PRÉ-EMPTIVA, sob pena de hipoglicemia — a regra do desmame, com a citação que a prova, está neste mesmo extrato.",
+   "afirmacao": "⚠️ CASO 3 — CONDUTA B: alternativamente, acrescentar NPH ao esquema basal-bolus existente, em dose inicial de 36 unidades (0,4 unidade/kg/dia) UMA VEZ AO DIA, SINCRONIZADA com a prednisona da MANHÃ, ajustando depois conforme a resposta glicêmica. ⚠️ ESTA DOSE ACOMPANHA A DOSE DE CORTICOIDE DO CASO: quando o glicocorticoide for reduzido gradualmente, a insulina tem de ser reduzida de forma PRÉ-EMPTIVA, sob pena de hipoglicemia — a regra da redução gradual, com a citação que a prova, está neste mesmo extrato.",
    "secao": "Caso 3 — DM2 em basal-bolus iniciando prednisona 1x/dia",
    "cit": [
     [

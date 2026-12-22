@@ -949,6 +949,11 @@ const PRIMEIRO = [
   ['fratura vertebral por insuficiência sem trauma', 'osteoporose no adulto'],
   ['fratura por fragilidade em quem usa prednisona há 6 meses', 'glicocorticoide'],
   ['osteoporose em uso de dexametasona, qual agente', 'glicocorticoide'],
+  // 22/12/2026: a base passou a escrever "redução gradual" no lugar de "desmame" (regra do
+  // professor); a pergunta com "desmame" tem de continuar chegando à diretriz ESE/ES 2024.
+  ['desmame de prednisona, como faco', 'insuficiência adrenal induzida por glicocorticoide'],
+  ['paciente em uso cronico de prednisona 20 mg, como desmamar', 'insuficiência adrenal induzida por glicocorticoide'],
+  ['esquema de desmame de dexametasona', 'insuficiência adrenal induzida por glicocorticoide'],
 ];
 
 for (const [pergunta, esperado] of PRIMEIRO) {
