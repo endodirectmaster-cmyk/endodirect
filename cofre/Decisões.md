@@ -8,6 +8,27 @@ atualizado: 2026-12-21
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **📄 FILA DA QUESTÃO DO DIA EM PÁGINAS DE 10 E FIGURAS DO CARTÃO MENORES (2026-12-21, v657).** Professor, com print
+  do painel: *"Essa imagem do comentário ficou muito grande, dá uma diminuída nela e nas próximas também [...] filtra
+  para aparecer só 10 questões por página"*. Pedido concreto, publicado direto.
+  - **Páginas:** a aba Fila mostra 10 por vez (`IG_FILA_POR_PAG`, `igFilaPag`), com "‹ Anterior", "Próxima ›" e
+    "Página X de Y · 11ª a 20ª de N"; a posição segue a da fila inteira. O arraste vale dentro da página: a ordem nova
+    da página substitui o mesmo trecho da fila inteira antes de `igAplicarOrdemFila`, que só aceita a fila toda (sem
+    isso, todo arraste daria "Não consegui salvar a ordem"). Levar uma questão para outra página continua pelo
+    arraste só dentro da página.
+  - **Figuras do cartão "Próxima publicação":** comentário com quadro de até 400 px e imagem de até 260 px de altura;
+    enunciado até 380 × 260 px. Tocar amplia. Só o cartão do painel; a tela do aluno não mudou.
+  - Teste novo `scripts/test-qotd-fila-paginas.js` (no ci-validate; 4 mutações pegas).
+- **📨 BAIXA NO SUPORTE E DEPOIMENTO À ESPERA DA AUTORIZAÇÃO DO ALUNO (2026-12-22).** Professor, com print do
+  Suporte: *"Acho que já pode dar baixa [...] nessas duas mensagens de suporte"* e, sobre o elogio destacado num
+  feedback, *"deixa publicado também no nosso site, junto com os dos outros [...] como depoimento"*.
+  - **Baixa:** as duas mensagens passaram a `answered` em `endodirect_support`, com `reply` igual ao e-mail que já
+    tinha saído pelo Gmail (o aluno vê a resposta no app) e `answered_at` na data do envio. Backup em
+    `bkp_support_baixa_20261222` (RLS ligada).
+  - **Depoimento:** o trecho veio como feedback, sem a autorização que a janela "Seu depoimento" colhe, e o perfil não
+    tem especialidade nem instituição para o crédito (o teste `test-depoimentos-home.js` exige os dois). Ficou um
+    rascunho no Gmail pedindo autorização e o crédito; o cartão entra quando o aluno responder. Nome do aluno só no
+    Gmail e no relato ao professor, nunca aqui.
 - **🩺 VARREDURA DO ADA 2027 APLICADA NO RESTO DA PLATAFORMA (2026-12-21, v656).** Professor, diante da lista da
   varredura (o que ainda citava o ADA 2026 ou contradizia o 2027 fora do que já tinha sido trocado no dia): *"Pode
   aplicar as duas"*. Cada troca foi relida no texto do ADA 2027 antes de gravar; os itens "a conferir" da lista ficaram

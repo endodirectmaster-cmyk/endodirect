@@ -2338,6 +2338,12 @@ html[data-theme="light"] .adm-seg{background:#e7ebf3;border-color:transparent}
 .ig-prox-caso{font-size:.88rem;line-height:1.6;color:var(--tx);overflow-wrap:break-word;text-align:justify;text-align-last:left}
 .ig-prox-perg{font-size:.9rem;line-height:1.55;font-weight:700;color:var(--tx);margin-top:.55rem;overflow-wrap:break-word;text-align:justify;text-align-last:left}
 .ig-prox-q .qp-fig{margin:.7rem 0 .2rem}
+/* Figuras do cartão em tamanho contido (professor, 21/12/2026: "Essa imagem do comentário ficou muito grande,
+   dá uma diminuída nela e nas próximas também"). Tocar amplia (.qp-zoom). */
+.ig-prox-q .qp-fig img{max-width:min(100%,380px);max-height:260px}
+.ig-prox-q .qp-expfig{max-width:400px;margin-left:auto;margin-right:auto}
+.ig-prox-q .qp-expfig img{max-height:260px}
+.ig-pag{display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap;margin:.8rem 0 .2rem}
 .ig-prox-ops{display:grid;gap:.4rem;margin-top:.85rem}
 .ig-prox-op{display:flex;gap:.6rem;align-items:flex-start;padding:.55rem .7rem;border-radius:10px;border:1px solid var(--bd);background:var(--s2);font-size:.85rem;line-height:1.45;color:var(--tx)}
 .ig-prox-l{flex:none;width:1.5rem;height:1.5rem;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:.74rem;background:rgba(85,133,232,.16);color:var(--blue2)}
@@ -29754,6 +29760,8 @@ function bindAdmPendencias(){
   host.querySelectorAll('[data-pend-ok]').forEach(function(b){b.addEventListener('click',function(){pendApprove(b.dataset.pendOk);});});
   host.querySelectorAll('[data-pend-del]').forEach(function(b){b.addEventListener('click',function(){pendDiscard(b.dataset.pendDel);});});
 }
+// Fila da Questão do Dia em páginas de 10 (professor, 21/12/2026: "filtra para aparecer só 10 questões por página").
+var IG_FILA_POR_PAG=10,igFilaPag=0;
 var admStoriesView='fila'; // aba ativa da seção Questão do Dia (lote/manual/fila/postados/aluno/promo); abre na Fila desde 29/11/2026
 function igLoteTemas(sub){
   var temas=(typeof FC_SUBTOPICS!=='undefined'&&FC_SUBTOPICS[sub])?FC_SUBTOPICS[sub]:[];
@@ -29881,7 +29889,14 @@ function admStoriesHTML(){
   // questão SAI da fila e passa a aparecer na aba "Postados".
   var q=(igStories||[]).filter(function(it){return it&&it.status!=='posted';});
   var filaHint=''; // a explicação (ordem = publicação; arrastar para reordenar) fica na linha das abas desde 29/11/2026
-  var fila=q.length?(filaHint+'<div id="ig-fila-lista">'+q.map(function(it,i){
+  var nPagFila=Math.max(1,Math.ceil(q.length/IG_FILA_POR_PAG));
+  if(!(igFilaPag>=0))igFilaPag=0;if(igFilaPag>nPagFila-1)igFilaPag=nPagFila-1;
+  var iniFila=igFilaPag*IG_FILA_POR_PAG,pagFila=q.slice(iniFila,iniFila+IG_FILA_POR_PAG);
+  var pagerFila=nPagFila>1?('<div class="ig-pag" role="navigation" aria-label="Páginas da fila">'
+    +'<button type="button" class="btn btn-outline btn-sm" data-ig-pag="-1"'+(igFilaPag?'':' disabled')+'>‹ Anterior</button>'
+    +'<span class="adm-mini">Página '+(igFilaPag+1)+' de '+nPagFila+' · '+(iniFila+1)+'ª a '+(iniFila+pagFila.length)+'ª de '+q.length+'</span>'
+    +'<button type="button" class="btn btn-outline btn-sm" data-ig-pag="1"'+(igFilaPag<nPagFila-1?'':' disabled')+'>Próxima ›</button></div>'):'';
+  var fila=q.length?(filaHint+'<div id="ig-fila-lista" data-ini="'+iniFila+'">'+pagFila.map(function(it,j){var i=iniFila+j;
     var idx=igStories.indexOf(it);
     // Linha da fila (29/11/2026, prévia aprovada): alça de arrastar, posição, subespecialidade, o começo do enunciado
     // e quatro botões de ícone (Editar, Baixar imagem, Marcar como postada, Excluir) no lugar dos quatro de texto.
@@ -29898,7 +29913,7 @@ function admStoriesHTML(){
         +'<button type="button" class="ig-ic-btn" data-ig-toggle="'+idx+'" title="Marcar como postada" aria-label="Marcar como postada">'+admIco('check')+'</button>'
         +'<button type="button" class="ig-ic-btn ig-ic-del" data-ig-del="'+idx+'" title="Excluir" aria-label="Excluir">'+admIco('trash')+'</button>'
       +'</div></div>';
-  }).join('')+'</div>'):'<div class="empty">Nenhuma questão na fila. As postadas ficam na aba "Postados" — gere/aprove novas para reabastecer.</div>';
+  }).join('')+'</div>'+pagerFila):'<div class="empty">Nenhuma questão na fila. As postadas ficam na aba "Postados" — gere/aprove novas para reabastecer.</div>';
   var view=admStoriesView||'lote';
   var nPosted=(igStories||[]).filter(function(q){return q&&q.status==='posted';}).length;
   function nb(id,label){return '<button class="btn '+(view===id?'btn-primary':'btn-outline')+' btn-sm" data-stview="'+id+'" style="padding:.52rem 1.05rem">'+label+'</button>';}
@@ -30466,8 +30481,13 @@ function bindIgFilaDrag(root){
     st.card.classList.remove('dtc-dragging');
     lista.classList.remove('dtc-reordenando');
     if(!st.moveu)return;                     // arrastou e voltou: nada a gravar
-    var ordem=[];
-    lista.querySelectorAll('.ig-fila-card').forEach(function(c){ordem.push(parseInt(c.dataset.igIdx,10));});
+    var pagina=[];
+    lista.querySelectorAll('.ig-fila-card').forEach(function(c){pagina.push(parseInt(c.dataset.igIdx,10));});
+    // Com a fila em páginas (21/12/2026), a lista mostra só um pedaço: a ordem nova da página substitui o mesmo
+    // trecho da fila inteira, e igAplicarOrdemFila continua recebendo a fila toda.
+    var todos=[];(igStories||[]).forEach(function(it,k){if(it&&it.status!=='posted')todos.push(k);});
+    var ini=parseInt(lista.getAttribute('data-ini')||'0',10)||0;
+    var ordem=todos.slice(0,ini).concat(pagina,todos.slice(ini+pagina.length));
     if(igAplicarOrdemFila(ordem)){persistIgStories();notify('Ordem da fila salva. ✓','ok');renderAdmSec('stories');}
     else{notify('Não consegui salvar a ordem — nada foi alterado.','err');renderAdmSec('stories');}
   }
@@ -30751,6 +30771,10 @@ function bindAdmStories(){
   // setas ↑/↓ saíram. `igMoveQueued` continua existindo: é a mesma troca de
   // posições, e serve de caminho testável sem simular ponteiro.
   bindIgFilaDrag(main);
+  main.querySelectorAll('[data-ig-pag]').forEach(function(b){b.addEventListener('click',function(){
+    igFilaPag=Math.max(0,igFilaPag+(parseInt(b.getAttribute('data-ig-pag'),10)||0));renderAdmSec('stories');
+    var el=document.getElementById('stview-fila');if(el&&el.scrollIntoView)el.scrollIntoView({block:'start'});
+  });});
   main.querySelectorAll('[data-ig-del]').forEach(function(b){b.addEventListener('click',function(){var i=parseInt(b.dataset.igDel,10);if(!confirm('Excluir esta questão da fila?'))return;igStories.splice(i,1);persistIgStories();renderAdmSec('stories');notify('Questão removida.','ok');});});
   var pdl=document.getElementById('ig-promo-dl');
   if(pdl)pdl.addEventListener('click',function(){var t=IG_TOOLS[parseInt((document.getElementById('ig-promo-sel')||{}).value,10)||0];if(t)igDownload('promo',t,'endodirect-promo-'+igFnameSub({sub:t.nome})+'.png').catch(function(e){notify((e&&e.message)||'Falha.','err');});});
