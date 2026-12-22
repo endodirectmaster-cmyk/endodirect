@@ -58,6 +58,7 @@ const espera = () => new Promise((r) => setTimeout(r, 0));
   const doc = W.document, lista = doc.getElementById('pod-list');
   const desenha = () => { lista.innerHTML = W.eval("podcasts.map(function(p){return podCardHTML(p);}).join('')"); };
   const clique = (el) => el.dispatchEvent(new W.MouseEvent('click', { bubbles: true }));
+  W.eval('function podTelaLigar(){}'); // a tela do episódio tem teste próprio: test-podcast-tela.js
   W.eval('podPlayerLigar()');
 
   // 1. Quem não assina: cadeado, sem player, sem caminho e sem "Marcar como ouvido"

@@ -4283,6 +4283,91 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 #adm-pod-lista .pod-adm-del{flex:0 0 auto;border:1px solid var(--red);color:var(--red);background:transparent;border-radius:8px;padding:.3rem .6rem;font:600 .72rem var(--font);cursor:pointer;display:inline-flex;align-items:center;gap:.3rem}
 #adm-pod-lista .pod-adm-del svg{width:13px;height:13px}
 .pod-sub-adm{margin:-.35rem 0 .9rem;font-size:.82rem;color:var(--t2)}
+/* TELA DO EPISÓDIO (22/12/2026; professor, com prints do Spotify: tocar no cartão abre o episódio numa tela única, com
+   setinha de voltar, no celular e no computador, no aluno e no professor). Os cartões seguem como estavam; só o título
+   passou a ser um botão com a mesma aparência, para abrir também pelo teclado. */
+.pod-area .pod-card{cursor:pointer}
+.pod-area .pod-card :is(.pod-player,.pod-lk,.pod-adm-linha,details){cursor:default}
+.pod-abre{all:unset;cursor:pointer;display:block;font:inherit;color:inherit;text-wrap:balance;border-radius:4px}
+.pod-abre:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media(hover:hover){.pod-abre:hover{color:var(--blue2)}}
+.pod-tela{position:fixed;inset:0;z-index:955;display:flex;flex-direction:column;color:var(--tx);background:linear-gradient(180deg,color-mix(in srgb,var(--blue) 34%,var(--bg)) 0,var(--bg) 26rem) var(--bg);animation:ptEntra .2s ease-out}
+.pod-tela:focus,.pod-comp:focus{outline:none}
+.pod-tela.saindo{animation:ptSai .19s ease-in forwards;pointer-events:none}
+@keyframes ptEntra{from{opacity:0;transform:translateY(14px)}}
+@keyframes ptSai{to{opacity:0;transform:translateY(14px)}}
+.pt-cab{flex:none;display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:calc(env(safe-area-inset-top,0px) + .7rem) max(1rem,env(safe-area-inset-right,0px)) .5rem max(1rem,env(safe-area-inset-left,0px))}
+.pt-cab-t{font-size:.82rem;font-weight:700;color:var(--tx)}
+.pt-red{width:44px;height:44px;flex:none;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;color:#fff;background:var(--blue);font:400 1.5rem/1 var(--font)}
+.pt-red svg{width:22px;height:22px}
+.pt-red[data-pt="volta"] svg{transform:translateX(-1.5px)}
+.pod-tela :is(button,input,summary):focus-visible,.pod-comp button:focus-visible{outline:2px solid var(--blue2);outline-offset:3px}
+.pt-rola{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.pt-in{max-width:1060px;margin:0 auto;padding:.6rem 1.25rem calc(env(safe-area-inset-bottom,0px) + 2.5rem);display:grid;gap:1.35rem}
+.pt-capa{position:relative;width:min(100%,17.5rem);aspect-ratio:1;margin:0 auto;border-radius:18px;background:#0f2350;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7%;box-shadow:0 22px 50px -18px rgba(4,10,28,.65)}
+.pt-capa img{width:30%;height:auto;display:block}
+.pt-capa b{font-size:1.72rem;font-weight:700;letter-spacing:.035em;line-height:1;color:#fff}.pt-capa i{font-style:normal;color:#e5cf6f}
+.pt-info{min-width:0}
+.pt-meta{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;font-size:.78rem;color:var(--t2)}
+.pt-meta .tag{margin:0!important}.pt-data{font-variant-numeric:tabular-nums}
+.pt-tit{margin:.55rem 0 0;font-size:clamp(1.3rem,1rem + 1.5vw,1.85rem);line-height:1.22;font-weight:800;letter-spacing:-.012em;color:var(--tx);text-wrap:balance}
+.pt-player{margin-top:1.1rem}
+.pod-tela input.pt-barra{-webkit-appearance:none;appearance:none;display:block;width:100%;height:6px;margin:.6rem 0 0;padding:0;border:0;border-radius:99px;background:linear-gradient(to right,var(--blue2) var(--p,0%),color-mix(in srgb,var(--t2) 38%,transparent) var(--p,0%));cursor:pointer;box-shadow:none}
+.pod-tela input.pt-barra::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:18px;height:18px;border-radius:50%;border:0;background:var(--blue2);box-shadow:0 1px 5px rgba(0,0,0,.35)}
+.pod-tela input.pt-barra::-moz-range-thumb{width:18px;height:18px;border-radius:50%;border:0;background:var(--blue2)}
+.pod-tela input.pt-barra::-moz-range-track{background:transparent}
+.pt-tempos{display:flex;justify-content:space-between;margin-top:.55rem;font-size:.74rem;color:var(--t2);font-variant-numeric:tabular-nums}
+.pt-ctrl{display:flex;align-items:center;justify-content:space-between;max-width:25rem;margin:.35rem auto 0}
+.pt-ctrl button{cursor:pointer;color:var(--tx);border:0;background:transparent;padding:0}
+.pt-play{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:var(--blue)!important;color:#fff!important}
+.pt-play svg{width:27px;height:27px}
+.pt-pulo{width:52px;height:52px;display:grid;place-items:center}.pt-pulo svg{width:34px;height:34px}
+.pt-vel{width:52px;min-height:44px;font:700 .84rem var(--font);font-variant-numeric:tabular-nums}
+.pod-tela .pod-lk{display:flex;align-items:center;gap:.7rem;padding:.6rem;border:1px dashed var(--bd2);border-radius:18px;background:var(--surface)}
+.pod-tela .pod-lk-ico{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;border:1px solid var(--bd2);color:var(--t2)}
+.pod-tela .pod-lk-ico svg{width:18px;height:18px}.pod-tela .pod-lk-tx{flex:1;min-width:0;font-size:.84rem;font-weight:600;color:var(--t2)}
+.pt-acoes{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.05rem}
+.pt-bt{flex:1 1 11rem;min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;padding:.55rem 1rem;border:1px solid var(--bd2);border-radius:999px;background:var(--surface);color:var(--tx);font:600 .84rem var(--font);white-space:nowrap;cursor:pointer}
+.pt-bt svg{width:18px;height:18px}
+.pt-bt.feito{color:var(--grn);border-color:color-mix(in srgb,var(--grn) 50%,transparent)}
+.pt-sec{margin-top:1.7rem}
+.pt-sec h3{margin:0 0 .55rem;font-size:1rem;font-weight:700;color:var(--tx)}
+.pt-desc p{margin:0 0 .7rem;font-size:.92rem;line-height:1.65;color:var(--t2);text-align:justify;text-align-last:left}
+.pt-desc p:last-child{margin:0}
+.pt-caps{list-style:none;margin:0;padding:0}
+.pt-caps li{border-top:1px solid var(--bd)}.pt-caps li:last-child{border-bottom:1px solid var(--bd)}
+.pt-caps li>*{width:100%;min-height:44px;display:grid;grid-template-columns:3.4rem minmax(0,1fr);align-items:center;gap:.4rem;padding:.5rem .3rem;border:0;background:transparent;color:var(--tx);font:500 .88rem/1.35 var(--font);text-align:left}
+.pt-caps button{cursor:pointer}
+.pt-caps span{color:var(--blue2);font-weight:700;font-variant-numeric:tabular-nums}.pt-caps b{font-weight:500}
+.pt-caps .atual{background:color-mix(in srgb,var(--blue) 14%,transparent)}.pt-caps .atual b{font-weight:700}
+@media(hover:hover){.pt-caps button:hover{background:color-mix(in srgb,var(--blue) 9%,transparent)}.pt-bt:hover{border-color:var(--blue2)}}
+.pt-refs{margin:0;padding-left:1.35rem;font-size:.8rem;line-height:1.55;color:var(--t2)}.pt-refs li{margin-bottom:.35rem;overflow-wrap:anywhere}
+@media(min-width:900px){
+  .pt-cab{padding:1.1rem 2rem .6rem}
+  .pt-in{grid-template-columns:20rem minmax(0,1fr);gap:3rem;padding:1.4rem 2rem 4rem;align-items:start}
+  .pt-lado{position:sticky;top:1.4rem}.pt-capa{width:100%}.pt-capa b{font-size:1.95rem}
+  .pt-ctrl{margin-top:.1rem}.pt-bt{flex:0 0 auto}
+  .pt-caps{columns:2;column-gap:2rem}.pt-caps li{break-inside:avoid}
+}
+@media(max-height:760px) and (max-width:700px){.pt-capa{width:min(100%,13.5rem)}.pt-capa b{font-size:1.32rem}}
+/* Compartilhar episódio: imagem no tamanho dos Stories (22/12/2026). */
+.pod-comp{position:fixed;inset:0;z-index:960;background:rgba(5,10,22,.72);display:flex;align-items:flex-end;justify-content:center;animation:pcVeu .18s ease-out}
+@keyframes pcVeu{from{opacity:0}}
+.pc-folha{width:100%;max-height:calc(100dvh - env(safe-area-inset-top,0px) - 1rem);display:flex;flex-direction:column;align-items:center;gap:.85rem;padding:.9rem 1.1rem calc(env(safe-area-inset-bottom,0px) + 1.1rem);border-radius:24px 24px 0 0;background:var(--surface);color:var(--tx)}
+.pc-cab{width:100%;display:flex;align-items:center;justify-content:space-between}.pc-cab h2{margin:0;font-size:1.02rem;font-weight:700}
+.pc-cab .pt-red{width:38px;height:38px;background:var(--s2);color:var(--t2)}
+.pc-img{flex:0 1 auto;min-height:0;height:min(58dvh,33rem);aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#0a1f4d}
+.pc-img img{width:100%;height:100%;object-fit:contain;display:block}.pc-img img:not([src]){visibility:hidden}
+.pc-cores{display:flex;gap:1rem}
+.pc-cor{width:38px;height:38px;border-radius:50%;border:2px solid var(--bd2);cursor:pointer;padding:0;background:#0a1f4d}
+.pc-grad{background:linear-gradient(180deg,#2456c9,#0a1d45 62%,#050b1c)}.pc-preto{background:#0b0c10}
+.pc-cor[aria-pressed=true]{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--blue2)}
+.pc-acoes{width:100%;max-width:26rem;display:flex;gap:.6rem;min-height:48px}
+.pc-acoes .btn{flex:1;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;border-radius:999px;font-size:.88rem;font-weight:600}
+.pc-acoes svg{width:18px;height:18px}
+.pc-dica{margin:0;font-size:.78rem;color:var(--t2);text-align:center}.pc-dica b{color:var(--tx)}
+@media(min-width:700px){.pod-comp{align-items:center}.pc-folha{width:27rem;border-radius:24px;padding:1.1rem 1.4rem 1.3rem}}
+@media(prefers-reduced-motion:reduce){.pod-tela,.pod-tela.saindo,.pod-comp{animation:none}}
 /* BANCO, SIMULADO E OSCE MAIS ENXUTOS (30/11/2026; professor, com prints: "Banco de questões ainda aparecendo o número
    de questões após a palavra estudar no botão azul. Botões de simulado cronometrado e OSCE, caso clínico, ainda muito
    grandes"). Banco: resumo e "▶ Estudar" (sem o número) na mesma linha. Simulado e OSCE: escolhas em botões compactos,
@@ -20888,7 +20973,7 @@ function podPlayerPinta(a){
   if(t)t.textContent=podTempoTxt(a.currentTime)+(ok?' / '+podTempoTxt(d):'');
 }
 function podPlayerLigar(){
-  if(podPlayerLigado)return;podPlayerLigado=true;
+  if(podPlayerLigado)return;podPlayerLigado=true;podTelaLigar();
   document.addEventListener('click',function(ev){
     var b=ev.target&&ev.target.closest&&ev.target.closest('[data-pod-play],[data-pod-vel],[data-pod-planos]');if(!b)return;
     if(b.hasAttribute('data-pod-planos')){showAssineScreen((currentUser&&currentUser.email)||'',{upgrade:!isDegustacao()});return;}
@@ -20956,7 +21041,7 @@ function podCardHTML(p,adm){
     // Duração real do episódio (08/12/2026): sai do cache quando já foi medida, senão o player a
     // aprende e pinta aqui. Antes o cartão não dizia quanto dura, e o player ficava em "0:00".
     +'<span class="pod-dur" data-pod-dur="'+esc(podKey(p))+'">'+esc(podDurTxt(p))+'</span></div>'
-    +'<h3 class="pod-nome">'+esc(tp.tit).replace(/([A-Za-z])-(\d)/g,'$1&#8209;$2')+'</h3>'
+    +'<h3 class="pod-nome"><button type="button" class="pod-abre">'+esc(tp.tit).replace(/([A-Za-z])-(\d)/g,'$1&#8209;$2')+'</button></h3>'
     +(pt.texto.length?'<div class="pod-desc">'+pt.texto.map(podDescLinhaHTML).join('')+'</div>'
       +'<button type="button" class="pod-mais" data-pod-mais aria-expanded="false">Ler mais</button>':'')
     +podPlayerHTML(p)
@@ -21095,6 +21180,256 @@ function podDescLinhaHTML(x){
 function podDescHTML(t){
   var ps=podDescParagrafos(t);if(!ps.length)return '';
   return '<div class="pod-desc">'+ps.map(function(x){return /^refer[eê]ncias\s*:?$/i.test(x)?'<p class="pod-desc-ref">'+esc(x)+'</p>':podDescLinhaHTML(x);}).join('')+'</div>';
+}
+
+// ── TELA DO EPISÓDIO E BOTÃO COMPARTILHAR (22/12/2026) ─────────────────────────────────────────
+// Professor, com prints do Spotify: "se clicasse no card do podcast, ele abriria numa tela maior, única, aquele episódio
+// [...] tanto no desktop, quanto também aqui no iPhone [...] gostei também desse botão de voltar"; e "deixar a opção de
+// printar a tela para poder jogar nos stories do Instagram", no painel do aluno e no do professor. Os cartões não mudam.
+// O botão chama-se só "Compartilhar" ("poder compartilhar no WhatsApp, nos stories, enfim [...] como se fosse do Spotify").
+// O <audio> CONTINUA SENDO O DO CARTÃO: a tela é só um controle maior dele. Tirar o <audio> do lugar para pô-lo aqui o
+// pausaria; assim, abrir e voltar não interrompem o episódio, e "ouvido", velocidade e endereço assinado seguem iguais.
+var podTela=null,podTelaLigado=false;
+var POD_ICO_VOLTA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+var POD_ICO_COMP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.8M8 7.4l4-3.9 4 3.9"/><path d="M8 10.5H6.5A1.5 1.5 0 0 0 5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7a1.5 1.5 0 0 0-1.5-1.5H16"/></svg>';
+var POD_ICO_COPIA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg>';
+function podIcoPulo(frente){
+  return '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g'+(frente?'':' transform="matrix(-1 0 0 1 32 0)"')+'><path d="M16 5a11 11 0 1 0 11 11"/><path d="M15.5 1.5L19.5 5l-4 3.5"/></g><text x="16" y="20" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor" stroke="none">15</text></svg>';
+}
+// Capítulos da descrição ("00:51 A diretriz de 2027"): segundo e título. No toque, o áudio vai ao ponto.
+function podCapitulos(p){
+  var out=[];podDescPartes(p&&p.desc).texto.forEach(function(x){
+    var m=String(x).match(/^(?:(\d{1,2}):)?(\d{1,2}):(\d{2})\s+(.+)$/);
+    if(m)out.push({t:(+(m[1]||0))*3600+(+m[2])*60+(+m[3]),titulo:m[4]});
+  });
+  return out;
+}
+// Palavra de uma letra ("o", "a", "e") não fica sozinha no fim da linha: vai presa à seguinte.
+function podTitJunto(t){return String(t||'').replace(/(^|[\s\u00a0])([aeoéàAEOÉÀ])\s+(?=\S)/g,'$1$2\u00a0');}
+function podTelaAudio(){
+  if(!podTela)return null;
+  var as=document.querySelectorAll('#'+podTela.area+' audio[data-pod-audio]');
+  for(var i=0;i<as.length;i++)if(as[i].getAttribute('data-pod-audio')===podTela.k)return as[i];
+  return null;
+}
+function podCapaHTML(){
+  return '<div class="pt-capa" aria-hidden="true"><img src="Icone%20-%20MD.png" alt=""><b>ENDO<i>DIRECT</i></b></div>';
+}
+function podTelaHTML(p,adm){
+  var a=podArea(p),tp=podTituloPartes(p.title),dt=podDataStr(p),dur=podDurTxt(p),pt=podDescPartes(p.desc),caps=podCapitulos(p),ok=!adm&&podOuvido(p);
+  var texto=pt.texto.filter(function(x){return !/^(?:\d{1,2}:)?\d{1,2}:\d{2}\s+\S/.test(x)&&!/^(?:cap[ií]tulos|minutagem)\s*:?$/i.test(x);});
+  var proprio=!podTrancado(p)&&p.tipo!=='spotify';
+  var player=proprio
+    ?'<div class="pt-player"><input type="range" class="pt-barra" data-pt-barra min="0" max="1000" step="1" value="0" aria-label="Posição no episódio"><div class="pt-tempos"><span data-pt-ini>0:00</span><span data-pt-fim></span></div>'
+      +'<div class="pt-ctrl"><button type="button" class="pt-vel" data-pt="vel" aria-label="Velocidade do áudio">'+podVelTxt(podVel)+'</button>'
+      +'<button type="button" class="pt-pulo" data-pt="menos" aria-label="Voltar 15 segundos">'+podIcoPulo(false)+'</button>'
+      +'<button type="button" class="pt-play" data-pt="play" aria-label="Ouvir o episódio">'+POD_ICO_PLAY+'</button>'
+      +'<button type="button" class="pt-pulo" data-pt="mais" aria-label="Avançar 15 segundos">'+podIcoPulo(true)+'</button>'
+      +'<span class="pt-vel pt-vazio" aria-hidden="true"></span></div></div>'
+    :'<div class="pt-player">'+(podTrancado(p)?podCadeadoHTML():podcastPlayerHTML(p))+'</div>';
+  return '<header class="pt-cab"><button type="button" class="pt-red" data-pt="volta" aria-label="Voltar à lista de podcasts" title="Voltar">'+POD_ICO_VOLTA+'</button>'
+    +'<span class="pt-cab-t">Podcasts</span>'
+    +'<button type="button" class="pt-red" data-pt="comp" aria-label="Compartilhar a imagem do episódio" title="Compartilhar">'+POD_ICO_COMP+'</button></header>'
+    +'<div class="pt-rola"><div class="pt-in"><div class="pt-lado">'+podCapaHTML()+'</div>'
+    +'<div class="pt-info"><div class="pt-meta">'+(tp.num?'<span class="pod-num">'+esc(tp.num)+'</span>':'')+'<span class="'+podSubClasse(a)+'">'+esc(rotuloSubesp(a))+'</span>'
+      +'<span class="pt-data">'+[dt,dur].filter(Boolean).map(esc).join(' · ')+'</span></div>'
+    +'<h2 class="pt-tit">'+esc(podTitJunto(tp.tit)).replace(/([A-Za-z])-(\d)/g,'$1&#8209;$2')+'</h2>'
+    +player
+    +'<div class="pt-acoes">'+(adm||podTrancado(p)?'':'<button type="button" class="pt-bt'+(ok?' feito':'')+'" data-pt="ouvido" aria-pressed="'+(ok?'true':'false')+'">'+podBotaoOuvidoInner(ok)+'</button>')
+      +'<button type="button" class="pt-bt" data-pt="comp">'+POD_ICO_COMP+' Compartilhar</button></div>'
+    +(texto.length?'<section class="pt-sec"><h3>Sobre o episódio</h3><div class="pt-desc">'+texto.map(function(x){return '<p>'+esc(x)+'</p>';}).join('')+'</div></section>':'')
+    +(caps.length?'<section class="pt-sec"><h3>Capítulos</h3><ol class="pt-caps">'+caps.map(function(c){
+        var inn='<span>'+podTempoTxt(c.t)+'</span><b>'+esc(c.titulo)+'</b>';
+        return '<li>'+(proprio?'<button type="button" data-pt-cap="'+c.t+'">'+inn+'</button>':'<div>'+inn+'</div>')+'</li>';}).join('')+'</ol></section>':'')
+    +(pt.refs.length?'<section class="pt-sec"><h3>Referências</h3><ol class="pt-refs">'+pt.refs.map(function(r){return '<li>'+esc(r)+'</li>';}).join('')+'</ol></section>':'')
+    +'</div></div></div>';
+}
+function podTelaPinta(){
+  if(!podTela)return;var o=podTela.el,a=podTelaAudio(),r=o.querySelector('[data-pt-barra]');if(!r)return;
+  var d=a&&a.duration,ok=d>0&&isFinite(d);if(!ok)d=podDurCache[podTela.k]||0;
+  if(a&&a.currentTime>0)podTela.t=a.currentTime;
+  var t=a?a.currentTime:0,pct=d>0?Math.min(100,100*t/d):0;
+  if(!podTela.arrasta){r.value=String(Math.round(pct*10));r.style.setProperty('--p',pct+'%');}
+  o.querySelector('[data-pt-ini]').textContent=podTempoTxt(t);
+  o.querySelector('[data-pt-fim]').textContent=d>0?podTempoTxt(d):'';
+  var b=o.querySelector('[data-pt="play"]'),toca=!!(a&&!a.paused&&!a.ended);
+  if(b&&b._toca!==toca){b._toca=toca;b.innerHTML=toca?POD_ICO_PAUSA:POD_ICO_PLAY;b.setAttribute('aria-label',toca?'Pausar':'Ouvir o episódio');}
+  o.querySelector('[data-pt="vel"]').textContent=podVelTxt(podVel);
+  var cs=o.querySelectorAll('[data-pt-cap]'),at=-1;
+  if(t>0)for(var i=0;i<cs.length;i++)if(+cs[i].getAttribute('data-pt-cap')<=t+.3)at=i;
+  if(at!==podTela.cap){podTela.cap=at;cs.forEach(function(c,i){c.classList.toggle('atual',i===at);if(i===at)c.setAttribute('aria-current','true');else c.removeAttribute('aria-current');});}
+}
+function podTelaToca(){
+  var a=podTelaAudio();if(!a)return;
+  document.querySelectorAll('.pod-area audio').forEach(function(x){if(x!==a&&!x.paused)try{x.pause();}catch(e){}});
+  // A lista foi redesenhada com a tela aberta: o <audio> é outro e começa do zero; retoma de onde estava.
+  if(!(a.currentTime>0)&&podTela.t>1){var t=podTela.t;a.addEventListener('loadedmetadata',function(){try{a.currentTime=t;}catch(e){}},{once:true});}
+  podToca(a);
+}
+// Leva o áudio a um segundo; se ainda não carregou, começa a tocar dali.
+function podTelaVai(seg){
+  var a=podTelaAudio();if(!a)return;seg=Math.max(0,seg);
+  if(a.duration>0&&isFinite(a.duration)){try{a.currentTime=Math.min(seg,a.duration-1);}catch(e){}podTelaPinta();return;}
+  podTela.t=0;a.addEventListener('loadedmetadata',function(){try{a.currentTime=seg;}catch(e){}},{once:true});
+}
+function podTelaAbre(p,adm,area){
+  if(!p)return;podTelaFecha(true);
+  var o=document.createElement('div');o.className='pod-tela';o.tabIndex=-1;o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',String(p.title||'Episódio'));
+  o.innerHTML=podTelaHTML(p,adm);
+  podTela={el:o,p:p,k:podKey(p),adm:adm,area:area,t:0,cap:-1,foco:document.activeElement,ovf:document.body.style.overflow};
+  document.body.appendChild(o);document.body.style.overflow='hidden';
+  var a=podTelaAudio();if(a&&!(a.duration>0)&&a.preload==='none'&&a.getAttribute('src')){try{a.preload='metadata';a.load();}catch(e){}}
+  podTelaPinta();try{o.focus({preventScroll:true});}catch(e){}
+}
+function podTelaFecha(ja){
+  if(!podTela)return;var t=podTela;podTela=null;document.body.style.overflow=t.ovf;
+  var tira=function(){try{t.el.remove();}catch(e){}};
+  var calmo=false;try{calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;}catch(e){}
+  if(ja||calmo)tira();else{t.el.classList.add('saindo');setTimeout(tira,190);}
+  try{if(t.foco&&t.foco.focus)t.foco.focus({preventScroll:true});}catch(e){}
+}
+function podTelaLigar(){
+  if(podTelaLigado)return;podTelaLigado=true;
+  document.addEventListener('click',function(ev){
+    var t=ev.target;if(!t||!t.closest)return;
+    var c=t.closest('.pod-area .pod-card');if(!c)return;
+    // Botões, player, seletor e referências do cartão continuam fazendo o que faziam; o resto do cartão abre a tela.
+    if(t.closest('button:not(.pod-abre),a,input,select,label,summary,details,iframe,.pod-player,.pod-lk,.pod-adm-linha'))return;
+    try{if(String(window.getSelection())&&!t.closest('.pod-abre'))return;}catch(e){}
+    var ar=c.closest('.pod-area');podTelaAbre(podPorChave(c.getAttribute('data-pod-key')),ar.id==='adm-pod-lista',ar.id);
+  });
+  document.addEventListener('click',function(ev){
+    if(!podTela||!podTela.el.contains(ev.target)||!ev.target.closest)return;
+    if(ev.target.closest('[data-pod-planos]')){podTelaFecha(true);return;}
+    var cp=ev.target.closest('[data-pt-cap]');if(cp){podTelaVai(+cp.getAttribute('data-pt-cap'));podTelaToca();return;}
+    var b=ev.target.closest('[data-pt]');if(!b)return;
+    var q=b.getAttribute('data-pt'),a=podTelaAudio();
+    if(q==='volta')podTelaFecha();
+    else if(q==='comp')podCompAbre(podTela.p);
+    else if(q==='play'){if(!a)return;if(a.paused)podTelaToca();else try{a.pause();}catch(e){}}
+    else if(q==='menos')podTelaVai((a?a.currentTime:0)-15);
+    else if(q==='mais')podTelaVai((a?a.currentTime:0)+15);
+    else if(q==='vel'){var v=a&&a.closest('.pod-player').querySelector('[data-pod-vel]');if(v)v.click();podTelaPinta();}
+    else if(q==='ouvido'){
+      var ok=!podOuvido(podTela.p);podMarcaOuvido(podTela.p,ok);podTelaOuvido(ok);
+      document.querySelectorAll('#pod-list .pod-card').forEach(function(c){if(c.getAttribute('data-pod-key')===podTela.k)podCardPinta(c,ok);});
+    }
+  });
+  ['play','pause','ended','timeupdate','loadedmetadata','durationchange'].forEach(function(n){document.addEventListener(n,function(ev){
+    if(!podTela||!ev.target||!ev.target.getAttribute||ev.target.getAttribute('data-pod-audio')!==podTela.k)return;
+    podTelaPinta();if(!podTela.adm)podTelaOuvido(podOuvido(podTela.p));
+  },true);});
+  document.addEventListener('input',function(ev){
+    if(!podTela||!ev.target.matches||!ev.target.matches('[data-pt-barra]'))return;
+    var a=podTelaAudio(),d=(a&&a.duration>0&&isFinite(a.duration))?a.duration:(podDurCache[podTela.k]||0);
+    ev.target.style.setProperty('--p',(+ev.target.value/10)+'%');podTela.arrasta=true;
+    podTela.el.querySelector('[data-pt-ini]').textContent=podTempoTxt(d*(+ev.target.value)/1000);
+  });
+  document.addEventListener('change',function(ev){
+    if(!podTela||!ev.target.matches||!ev.target.matches('[data-pt-barra]'))return;
+    var a=podTelaAudio(),d=(a&&a.duration>0&&isFinite(a.duration))?a.duration:(podDurCache[podTela.k]||0);
+    podTela.arrasta=false;if(d>0)podTelaVai(d*(+ev.target.value)/1000);
+  });
+  document.addEventListener('keydown',function(ev){
+    if(!podTela&&!podComp)return;
+    if(ev.key==='Escape'){ev.stopPropagation();if(podComp)podCompFecha();else podTelaFecha();return;}
+    if(ev.key!=='Tab')return;
+    var cx=(podComp||podTela).el,f=[].filter.call(cx.querySelectorAll('button,a[href],input,select,summary'),function(x){return !x.disabled&&x.getClientRects().length;});if(!f.length)return;
+    var i=f.indexOf(document.activeElement);
+    if(ev.shiftKey?i<=0:i===f.length-1||i<0){ev.preventDefault();f[ev.shiftKey?f.length-1:0].focus();}
+  },true);
+}
+function podTelaOuvido(ok){
+  var b=podTela&&podTela.el.querySelector('[data-pt="ouvido"]');if(!b||b.classList.contains('feito')===ok)return;
+  b.classList.toggle('feito',ok);b.innerHTML=podBotaoOuvidoInner(ok);b.setAttribute('aria-pressed',ok?'true':'false');
+}
+// ── Imagem do episódio para compartilhar, no tamanho dos Stories: 1080×1920, com o conteúdo entre 250 e 1580 px (fora do nome do perfil, no alto, e
+// da caixa de resposta, embaixo). Desenhada no aparelho; nada sobe ao servidor. Só dados públicos do episódio: capa,
+// número, título, subespecialidade e duração.
+var POD_FUNDOS=[{k:'azul',n:'Azul'},{k:'grad',n:'Degradê'},{k:'preto',n:'Preto'}],podFundo=(function(){var v=lsGet('pod_fundo');return v==='grad'||v==='preto'?v:'azul';})(),podComp=null;
+function podArteLinhas(ctx,t,larg,max){
+  var ws=podTitJunto(t).split(/ +/);
+  var quebra=function(lg){var ls=[],l='';ws.forEach(function(w){var x=l?l+' '+w:w;if(l&&ctx.measureText(x).width>lg){ls.push(l);l=w;}else l=x;});if(l)ls.push(l);return ls;};
+  // Linhas de tamanho parecido: estreita a coluna enquanto o número de linhas não aumenta (evita uma palavra só na última).
+  var ls=quebra(larg);if(ls.length>1&&ls.length<=max)for(var q=larg-20;q>larg*.6;q-=20){var n=quebra(q);if(n.length>ls.length||n.some(function(x){return ctx.measureText(x).width>q;}))break;ls=n;}
+  if(ls.length>max){ls=ls.slice(0,max);var u=ls[max-1];while(u&&ctx.measureText(u+'…').width>larg)u=u.replace(/\s*\S+$/,'');ls[max-1]=u+'…';}
+  return ls;
+}
+function podArteCanvas(p,fundo){
+  var F='Inter,"Segoe UI",Arial,sans-serif',OURO='#e5cf6f';
+  var img=new Promise(function(res){var i=new Image();i.onload=function(){res(i);};i.onerror=function(){res(null);};i.src='Icone%20-%20MD.png';});
+  var fts=document.fonts&&document.fonts.load?Promise.all(['800 60px Inter','600 34px Inter','700 34px Inter'].map(function(f){return document.fonts.load(f).catch(function(){});})):Promise.resolve();
+  return Promise.all([img,fts]).then(function(r){
+    var W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;
+    var x=c.getContext('2d'),tp=podTituloPartes(p.title),lg=r[0];
+    var rr=function(a,b,w,h,q){x.beginPath();x.moveTo(a+q,b);x.arcTo(a+w,b,a+w,b+h,q);x.arcTo(a+w,b+h,a,b+h,q);x.arcTo(a,b+h,a,b,q);x.arcTo(a,b,a+w,b,q);x.closePath();};
+    if(fundo==='grad'){var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2456c9');g.addColorStop(.62,'#0a1d45');g.addColorStop(1,'#050b1c');x.fillStyle=g;}else x.fillStyle=fundo==='preto'?'#0b0c10':'#0a1f4d';
+    x.fillRect(0,0,W,H);
+    var cw=868,cx=(W-cw)/2,pad=44,capa=cw-2*pad;
+    x.font='800 58px '+F;var tl=podArteLinhas(x,tp.tit,capa,4),lh=70;
+    var meta=[tp.num,rotuloSubesp(podArea(p)),podDurTxt(p)].filter(Boolean).join('  ·  ');
+    var ch=pad+capa+62+34+30+tl.length*lh+pad-6,tot=ch+96,y0=Math.round(250+Math.max(0,(1330-tot)/2));
+    x.save();x.shadowColor='rgba(0,0,0,.42)';x.shadowBlur=70;x.shadowOffsetY=26;x.fillStyle=fundo==='preto'?'#16181f':'#050c1f';rr(cx,y0,cw,ch,46);x.fill();x.restore();
+    // capa
+    var kx=cx+pad,ky=y0+pad;x.fillStyle='#0f2350';rr(kx,ky,capa,capa,26);x.fill();
+    var lh0=270,lw0=lg?lh0*lg.width/lg.height:0,mx=kx+capa/2;
+    if(lg)x.drawImage(lg,mx-lw0/2,ky+capa/2-lh0/2-62,lw0,lh0);
+    x.font='700 78px '+F;x.textBaseline='alphabetic';var sp=3,a='ENDO',b='DIRECT',lar=function(s){var n=0;for(var i=0;i<s.length;i++)n+=x.measureText(s[i]).width+sp;return n;};
+    var px=mx-(lar(a)+lar(b)-sp)/2,py=ky+capa/2+lh0/2+42;
+    var escreve=function(s,cor){x.fillStyle=cor;for(var i=0;i<s.length;i++){x.fillText(s[i],px,py);px+=x.measureText(s[i]).width+sp;}};x.textAlign='left';escreve(a,'#fff');escreve(b,OURO);
+    // textos
+    var ty=ky+capa+62+20;x.font='700 34px '+F;x.fillStyle=OURO;x.fillText(meta,kx,ty);
+    x.font='800 58px '+F;x.fillStyle='#fff';ty+=30+58;tl.forEach(function(l,i){x.fillText(l,kx,ty+i*lh);});
+    x.textAlign='center';x.font='600 36px '+F;x.fillStyle='rgba(255,255,255,.78)';var ry=y0+ch+78,t1='Ouça em ',t2='endodirect.com.br';
+    var w1=x.measureText(t1).width;x.font='800 36px '+F;var w2=x.measureText(t2).width;x.textAlign='left';
+    x.font='600 36px '+F;x.fillText(t1,(W-w1-w2)/2,ry);x.font='800 36px '+F;x.fillStyle='#fff';x.fillText(t2,(W-w1-w2)/2+w1,ry);
+    return c;
+  });
+}
+function podCompAbre(p){
+  if(podComp||!p)return;
+  var noApp=false;try{noApp=isAppLoja()||appNativoIOS();}catch(e){}
+  var toque=false;try{toque=matchMedia('(pointer:coarse)').matches;}catch(e){}
+  var o=document.createElement('div');o.className='pod-comp';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.tabIndex=-1;o.setAttribute('aria-label','Compartilhar episódio');
+  o.innerHTML='<div class="pc-folha"><div class="pc-cab"><h2>Compartilhar episódio</h2><button type="button" class="pt-red" data-pc="fecha" aria-label="Fechar">×</button></div>'
+    +'<div class="pc-img"><img alt="Imagem do episódio para compartilhar"></div>'
+    +'<div class="pc-cores" role="group" aria-label="Fundo da imagem">'+POD_FUNDOS.map(function(f){return '<button type="button" class="pc-cor pc-'+f.k+'" data-pc-fundo="'+f.k+'" aria-label="Fundo '+f.n.toLowerCase()+'" title="'+f.n+'"></button>';}).join('')+'</div>'
+    +'<div class="pc-acoes"></div><p class="pc-dica"></p></div>';
+  document.body.appendChild(o);podComp={el:o,p:p,arq:null,url:'',foco:document.activeElement};
+  var tp=podTituloPartes(p.title),nome='endodirect-'+(tp.num?tp.num.toLowerCase().replace(/\s+/g,'-'):'podcast')+'.png';
+  var desenha=function(){
+    var f=podFundo,me=podComp;o.querySelectorAll('[data-pc-fundo]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-pc-fundo')===f?'true':'false');});
+    podArteCanvas(p,f).then(function(c){return new Promise(function(res,rej){c.toBlob(function(b){b?res(b):rej(new Error('Falha ao gerar a imagem.'));},'image/png');});}).then(function(b){
+      if(podComp!==me||f!==podFundo)return;
+      if(me.url)URL.revokeObjectURL(me.url);me.url=URL.createObjectURL(b);o.querySelector('.pc-img img').src=me.url;
+      try{me.arq=new File([b],nome,{type:'image/png'});}catch(e){me.arq=null;}
+      me.png=b;
+      // A folha do sistema (WhatsApp, Instagram, Salvar imagem) só recebe arquivo no próprio toque: a imagem já fica pronta
+      // aqui. No computador sem essa folha, a imagem vai para a área de transferência e se cola no WhatsApp Web.
+      var pode=false,copia=false;try{pode=!!(me.arq&&navigator.share&&navigator.canShare&&navigator.canShare({files:[me.arq]}));}catch(e){}
+      try{copia=!pode&&!toque&&!!(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write);}catch(e){}
+      o.querySelector('.pc-acoes').innerHTML=(pode?'<button type="button" class="btn btn-primary" data-pc="envia">'+POD_ICO_COMP+' Compartilhar</button>':'')
+        +(copia?'<button type="button" class="btn btn-primary" data-pc="copia">'+POD_ICO_COPIA+' Copiar imagem</button>':'')
+        +(noApp?'':'<button type="button" class="btn '+(pode||copia?'btn-outline':'btn-primary')+'" data-pc="baixa">'+admIco('down')+' Salvar imagem</button>');
+      o.querySelector('.pc-dica').innerHTML=pode?(toque||noApp?'WhatsApp, Stories do Instagram e outros aplicativos.':'Escolha o aplicativo do computador ou salve a imagem.'):(noApp?'Toque e segure a imagem para compartilhar ou salvar.':(copia?'Cole a imagem na conversa do WhatsApp ou salve o arquivo.':'Salve a imagem e compartilhe onde quiser.'));
+    }).catch(function(e){try{notify(e.message||'Não deu para gerar a imagem.','err');}catch(_){}});
+  };
+  o.addEventListener('click',function(ev){
+    if(ev.target===o){podCompFecha();return;}
+    var f=ev.target.closest('[data-pc-fundo]');if(f){podFundo=f.getAttribute('data-pc-fundo');try{lsSet('pod_fundo',podFundo);}catch(e){}desenha();return;}
+    var b=ev.target.closest('[data-pc]');if(!b)return;var q=b.getAttribute('data-pc');
+    if(q==='fecha')podCompFecha();
+    else if(q==='baixa'){var a=document.createElement('a');a.href=podComp.url;a.download=nome;document.body.appendChild(a);a.click();a.remove();}
+    else if(q==='copia'){
+      try{navigator.clipboard.write([new ClipboardItem({'image/png':podComp.png})]).then(function(){notify('Imagem copiada. Cole na conversa.','ok');},function(){notify('Não deu para copiar. Use Salvar imagem.','info');});}catch(e){try{notify('Não deu para copiar. Use Salvar imagem.','info');}catch(_){}}
+    }
+    else if(q==='envia')navigator.share({files:[podComp.arq]}).catch(function(e){if(e&&e.name==='AbortError')return;try{notify('Não deu para abrir o compartilhamento. Toque e segure a imagem.','info');}catch(_){}});
+  });
+  desenha();try{o.focus({preventScroll:true});}catch(e){}
+}
+function podCompFecha(){
+  if(!podComp)return;var c=podComp;podComp=null;try{c.el.remove();}catch(e){}if(c.url)setTimeout(function(){URL.revokeObjectURL(c.url);},500);
+  try{if(c.foco&&c.foco.focus)c.foco.focus({preventScroll:true});}catch(e){}
 }
 
 // ── CURSOS (aluno) ──

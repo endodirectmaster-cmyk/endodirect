@@ -5,6 +5,15 @@ atualizado: 2026-12-22
 
 # Pendências
 
+## ❓ PERGUNTAS AO PROFESSOR DEPOIS DA SEGUNDA LEVA (22/12/2026)
+
+- [ ] EndoTEEM, aula 67, 59:35: a caneta risca a alternativa B (correta) da questão da ezetimiba? Depende de ouvir o trecho.
+- [ ] EndoTEEM, aula 90, 12:40 e 17:09: Paget monostótica ou poliostótica (as imagens mostram pelve e fêmur).
+- [ ] ENDODIRECT-446: o enunciado diz 4º e 5º metacarpos; a radiografia (TEEM 2022, q. 71) parece mostrar o 3º e o 4º. Sem figura até ele olhar.
+- [ ] Dulaglutida, dose inicial: passou de 1,5 para 0,75 mg por semana; a bula brasileira não abriu (vista só em busca, para monoterapia).
+- [ ] EndoTEEM, aula 79, 12:02: fonte do limite de ftalatos ("menos de 1% em peso desde 2009").
+- [ ] Endocrinologia Essencial, aulas 28 a 30 (lípides): escritas pela SBC 2017. Já corrigidos risco, Lp(a), apoB e rastreio na criança, com errata nas aulas 29 e 30; falta atualizar as referências das questões e o tratamento dos triglicerídeos.
+
 ## 📎 IMPORTAR ARQUIVO DO LAUDO, FOTO OU PDF (TRAJETÓRIA DO PESO): LIBERADO AOS MÉDICOS (15/12/2026, v643–v647)
 
 - [x] O professor testou com os dois laudos InBody dele (15/12): a IA leu todos os números certos; vieram os ajustes da v644
