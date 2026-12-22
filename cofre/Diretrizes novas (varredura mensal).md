@@ -97,7 +97,7 @@ principal (o agente que gravou não tinha ferramenta de subagente); a gravação
 | Documento | Destino | Revisão | Posição |
 | --- | --- | --- | --- |
 | Consenso ISPAD/EASD/ADA 2026, transição do jovem com diabetes para o cuidado adulto (Diabetologia; PMID 42734653, PMC13714030) | **INSERIDO** · Diabetes · "Transição do jovem com diabetes para o cuidado adulto" | 3 graves, 24 menores | 348 |
-| ACC/AHA e mais 7 sociedades, 2026, prevenção primária cardiovascular (JACC, PMID 43170459; Circulation, PMID 43165698) | **à espera do PDF** | — | — |
+| ACC/AHA e mais 7 sociedades, 2026, prevenção primária cardiovascular (JACC, PMID 43170459; Circulation, PMID 43165698; PDF do professor em 22/12) | **INSERIDO** · Lípides · "Prevenção primária da doença cardiovascular" | 5 graves (omissões), 31 menores | 352 |
 | FD/MAS 2027, recomendações internacionais (J Bone Miner Res; PMID 43221984) | **ATUALIZADO** · Endocrinopatias · "Síndrome de McCune-Albright" (no lugar do consórcio de 2019) | 3 graves, 19 menores | 63 |
 | ISPAD 2026, CAD e EHH na criança e no adolescente (Horm Res Paediatr; PMID 43131056) | **INSERIDO** · Diabetes · "Cetoacidose diabética e estado hiperosmolar na criança e no adolescente" | 2 graves, 6 menores | 349 |
 | IFSO 2026, cirurgia metabólica e bariátrica na obesidade com MASLD (Br J Surg; PMID 43182126) | **INSERIDO** · Obesidade · "Cirurgia metabólica e bariátrica na MASLD" | 1 grave, 14 menores | 350 |
@@ -208,4 +208,4 @@ farmacoterapia da obesidade) seguem na fila pelos mesmos motivos daquele dia.
 | 43131056 | ISPAD 2026, CAD e EHH na criança e no adolescente (Horm Res Paediatr) | **inserido**, posição 349 | 22/12/2026 |
 | 43182126 | IFSO 2026, cirurgia metabólica e bariátrica na MASLD (Br J Surg) | **inserido**, posição 350 | 22/12/2026 |
 | 42734653 | Consenso ISPAD/EASD/ADA 2026, transição para o cuidado adulto (Diabetologia; co-publicações 42734244 e 42784528) | **inserido**, posição 348 | 22/12/2026 |
-| 43170459 | ACC/AHA 2026, prevenção primária cardiovascular (JACC; co-publicação 43165698 na Circulation) | aprovado pelo professor; **à espera do PDF** | 22/12/2026 |
+| 43170459 | ACC/AHA 2026, prevenção primária cardiovascular (JACC; co-publicação 43165698 na Circulation) | **inserido**, posição 352 | 22/12/2026 |

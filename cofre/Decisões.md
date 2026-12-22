@@ -8,6 +8,9 @@ atualizado: 2026-12-22
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **❤️ DIRETRIZ ACC/AHA 2026 DE PREVENÇÃO PRIMÁRIA NA ABA DIRETRIZES (2026-12-22).** O professor mandou o PDF depois do DOI. Posição 352, Lípides, tema novo "Prevenção primária da doença cardiovascular": as 75 recomendações com COR e LOE, 4 fluxogramas, e as seções de mudanças em relação a 2019 e de diferenças em relação à SBC 2025. Redator e revisor independentes; backup `main-antes-2026-12-22-diretriz-acc-aha-2026`.
+  - **Mesma calculadora, cortes diferentes:** PREVENT-ASCVD alto é 10% ou mais na ACC/AHA e 20% ou mais na SBC 2025. Questão que cite categoria de risco precisa dizer qual diretriz usa.
+  - **Metas de LDL-c não estão neste documento;** ele remete à diretriz americana de dislipidemia de 2026.
 - **📌 ERRATA EMBAIXO DO VÍDEO NO ENDOTEEM (2026-12-22, v667).** Professor: *"Publicar a errata"*. 52 itens em 28 aulas: o minuto do slide e o dado certo, num quadro "Errata" entre o texto da aula e os tópicos. O minuto leva o vídeo até o slide; o vídeo não muda.
   - **Dado:** `errata: [{t, txt}]` na aula (`adm_cursos[k]`). O formulário do painel preserva o campo; trocar o vídeo por arquivo novo o retira, porque a errata é dos slides do vídeo antigo. Não há campo de edição no painel.
   - **Critério:** só entra erro conferido em fonte aberta, por redator e revisor. Slide que só divide opinião com outra fonte não é erro. Os achados das aulas revisadas depois disto são reunidos e levados ao professor de uma vez.
