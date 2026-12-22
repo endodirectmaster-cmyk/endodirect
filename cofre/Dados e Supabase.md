@@ -294,6 +294,12 @@ objeto: `jsonb_typeof` dava `string`, e `item->>'tema'` vinha nulo. O aluno veri
 
 ## ✍️ Gravar item grande do acervo: função `gravar-diretriz` (25/10/2026)
 
+- **Uso de 22/12/2026 (v70 a v77, quatro itens da aba Diretrizes):** fonte em `scratchpad/fn-gravar/index-dois-modos.ts`,
+  com os modos `acrescentar` e `substituir`. O `substituir` exige a posição, o tema de guarda e o md5 do item antigo, e
+  confere que os outros itens (`(payload->'diretrizes') - pos`) e o resto do payload ficaram iguais; o rótulo do backup vem
+  do cliente (`[a-z0-9-]`). Cliente `scratchpad/ferramentas-dir/post.js` (token em arquivo 0600, nunca impresso). Cada
+  item teve token e prazo próprios e voltou ao 410 logo depois. Ver [[Diretrizes novas (varredura mensal)]].
+
 - **Uso de 14/12/2026 (v68 → v69, FPS Febrasgo/SBEM nº 22):** fonte do modo acrescentar já com a correção da v62 em
   `scratchpad/fn-gravar/index-acrescentar.ts` (normaliza com `(((x::text)::jsonb) #>> '{}')::jsonb`, exige `object`,
   tema e tamanho do resumo antes de gravar e confere os N itens anteriores pelo md5 da lista de antes). 🧨 **O index.html
