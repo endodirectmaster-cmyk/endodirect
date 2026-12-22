@@ -3282,6 +3282,13 @@ try {
   const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
   fail('regressão do podcast pelo arquivo de áudio falhou:\n' + out);
 }
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-podcast-assinantes.js')], { stdio: 'pipe' });
+  ok('Podcasts: episódio completo só para assinantes (bucket privado, endereço assinado, cadeado)');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão do podcast só para assinantes falhou:\n' + out);
+}
 
 if (errors) { console.error(`\n${errors} verificação(ões) falharam.`); process.exit(1); }
 console.log('\nTodas as verificações passaram.');

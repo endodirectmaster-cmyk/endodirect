@@ -327,7 +327,7 @@ objeto: `jsonb_typeof` dava `string`, e `item->>'tema'` vinha nulo. O aluno veri
   campo, cada trecho uma vez, um UPDATE só e prova de reversão). Coleções sem `id` (diretrizes, radar, podcasts,
   avisos) são achadas pela posição com o título como guarda: se a lista andou, nada é gravado.
 - **Cuidado com painel aberto:** o save do professor reaplica a cópia da memória no Mural de artigos (radar) e
-  casa podcasts por áudio + título. Texto trocado no banco volta (ou o podcast duplica) se um painel carregado
+  casa podcasts pelo caminho do arquivo (ou áudio) + título. Texto trocado no banco volta (ou o podcast duplica) se um painel carregado
   ANTES da troca salvar depois. Peça F5 ao professor antes e depois de trocas em massa.
 
 - **Para quê:** uma Diretriz completa tem ~30 mil caracteres, e o SQL com o item inteiro dá
