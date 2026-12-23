@@ -43,10 +43,11 @@ ok('🧨 rolar até o fim rola também a página no celular', /window\.scrollTo\
 ok('🧨 grupo "Preferência de horário" em botões, no tamanho compacto', html.indexOf('<div class="seg seg-comp" role="radiogroup" aria-label="Preferência de horário">') > 0);
 // 01/12/2026: a "Fonte das questões" (IA/Provas/Misto) do Simulado saiu; no lugar, "Tipo de questão" (Objetivas/
 // Discursivas/Ambas), também compacto.
-['Modo de resposta', 'Tipo de questão'].forEach((r) => ok('🧨 grupo "' + r + '" em botões compactos', html.indexOf('<div class="seg seg-comp" role="radiogroup" aria-label="' + r + '">') > 0));
+// 23/12/2026: o "Modo de resposta" do OSCE saiu (casos mistos; ver test-osce-banco.js).
+['Tipo de questão'].forEach((r) => ok('🧨 grupo "' + r + '" em botões compactos', html.indexOf('<div class="seg seg-comp" role="radiogroup" aria-label="' + r + '">') > 0));
 ok('botões compactos: altura 32 px e largura do texto', /\.seg\.seg-comp>label\{flex:0 0 auto;min-height:32px/.test(html));
 ok('Simulado sem "Cronometrado" no título', /<h1>Simulado<\/h1>/.test(html) && !/<h1>Simulado Cronometrado<\/h1>/.test(html));
-['crono-sess', 'sim-mode', 'sf-tipo'].forEach((n) => ok('rádios de ' + n + ' seguem no HTML (o JS lê :checked)', (html.match(new RegExp('<input type="radio" name="' + n + '"', 'g')) || []).length >= 2));
+['crono-sess', 'sf-tipo'].forEach((n) => ok('rádios de ' + n + ' seguem no HTML (o JS lê :checked)', (html.match(new RegExp('<input type="radio" name="' + n + '"', 'g')) || []).length >= 2));
 ok('🧨 botão de 44 px, rádio escondido mas presente, marcado em azul, travado sem cursor', /\.seg>label\{[^}]*min-height:44px/.test(html) && /\.seg>label input\[type=radio\]\{position:absolute;opacity:0;/.test(html) && /\.seg>label:has\(input:checked\)\{background:var\(--blue\)/.test(html) && /\.seg>label:has\(input:disabled\)\{cursor:not-allowed\}/.test(html));
 ok('Simulado sem a Fonte (IA/Provas/Misto) e sem a trava dela na degustação (01/12/2026)', !/name="sf-fonte"/.test(html) && !/function applyDegLocks\(/.test(html));
 // 16. Feedback

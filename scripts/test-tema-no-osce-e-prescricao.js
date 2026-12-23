@@ -167,14 +167,14 @@ const cap = (sub, tema, extra) => Object.assign({ sub, tema, privado: true, tipo
   ok(/<select id="rx-tema"><option value="">Sortear<\/option><\/select>/.test(html), 'Prescrição: select de tema no formulário');
   ok(/<select id="sim-sub">[^]*?<option>Lípides<\/option><option>Endocrinopatias<\/option>/.test(html) && /<select id="rx-sub">[^]*?<option>Lípides<\/option><option>Endocrinopatias<\/option>/.test(html),
     'Lípides e Endocrinopatias entram nas duas ferramentas (têm temas nos Resumos)');
-  const i = html.lastIndexOf('startSim=function(){');
+  const i = html.lastIndexOf('startSimIA=function(){');
   const sim = html.slice(i, i + 3000);
   ok(/var tema=\(\(document\.getElementById\('sim-tema'\)\|\|\{\}\)\.value\|\|''\)\.trim\(\);/.test(sim), 'OSCE: lê o tema escolhido');
   ok(/\+\(tema\?' — tema obrigatório do caso: '\+tema:''\)\+', complexidade '/.test(sim), 'OSCE: o tema entra no pedido à IA como obrigatório');
   ok(/tema:tema\|\|'',level:level(,area:simArea)?\}/.test(sim), 'OSCE: o tema fica no estado da simulação');
   ok(/if\(!sub&&tema\)sub=subDaOptionSelecionada\('sim-tema'\);/.test(sim), 'OSCE: com "Todas", a subespecialidade vem da option SELECIONADA (não de uma busca pelo valor)');
   ok(sim.indexOf('querySelector(') < 0 || sim.indexOf("option[value=") < 0, 'OSCE: sem busca de option por valor (dois temas de mesmo nome quebrariam)');
-  ok(/esc\(simState\.sub\)\+\(simState\.tema\?' · '\+esc\(simState\.tema\):''\)\+' · '\+esc\(simState\.level\)/.test(html), 'OSCE: o relatório final mostra o tema');
+  ok(/esc\(simState\.sub\)\+\(simState\.tema\?' · '\+esc\(simState\.tema\):''\)\+'<\/p>/.test(html), 'OSCE: o relatório final mostra o tema (e não o nível: professor, 23/12/2026)');
   ok(/var usr='Caso \('\+simState\.sub\+\(simState\.tema\?', tema: '\+simState\.tema:''\)/.test(html), 'OSCE: o relatório da IA recebe o tema');
   // 🧨 A Prescrição tem DUAS definições: `function genRxCase(){` (morta) e o
   // override `genRxCase=function(){` (o que o botão usa). O tema vive no override.
@@ -190,7 +190,7 @@ const cap = (sub, tema, extra) => Object.assign({ sub, tema, privado: true, tipo
   ok(rxMorta.indexOf('rx-tema') < 0 && /FUNÇÃO MORTA/.test(html.slice(html.indexOf('function genRxCase(){') - 400, html.indexOf('function genRxCase(){'))), 'Prescrição: a função morta não carrega o tema (e está marcada como morta) — foi nela que o filtro entrou primeiro');
   ok(/if\(id==='sim'\|\|id==='rx'\)try\{popularTemasFerramentas\(\);\}catch\(e\)\{\}/.test(html), 'abrir OSCE/Prescrição preenche os temas');
   ok(/try\{popularTemasFerramentas\(\);\}catch\(e\)\{\} \/\/ temas do OSCE\/Prescrição: chegaram os Resumos/.test(corpo('refreshAfterRemoteState')), 'a chegada do conteúdo remoto preenche os temas');
-  ok(/_simSub\.addEventListener\('change',function\(\)\{popularTemas\('sim-tema',_simSub\.value\);\}\);/.test(html) && /_rxSub\.addEventListener\('change',function\(\)\{popularTemas\('rx-tema',_rxSub\.value\);\}\);/.test(html), 'trocar a subespecialidade repopula o tema nas duas ferramentas');
+  ok(/_simSub\.addEventListener\('change',function\(\)\{popularTemas\('sim-tema',_simSub\.value\);osceConta\(\);\}\);/.test(html) && /_rxSub\.addEventListener\('change',function\(\)\{popularTemas\('rx-tema',_rxSub\.value\);\}\);/.test(html), 'trocar a subespecialidade repopula o tema nas duas ferramentas');
 }
 
 // ── 4. O .sql do acervo entrega os temas ────────────────────────────────────

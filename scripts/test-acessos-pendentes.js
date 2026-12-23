@@ -92,6 +92,7 @@ function caixa(extra) {
     carregarAcessos() { c.chamadas.acessos = (c.chamadas.acessos || 0) + 1; return Promise.resolve(); },
     getSupabaseClient: () => ({}),
     document: documentoFalso(),
+    DB: { osce: {} }, // OSCE: caso já aberto mantém a tela na degustação (23/12/2026)
   }, extra || {});
   vm.createContext(c);
   vm.runInContext([

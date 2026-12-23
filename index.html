@@ -6955,22 +6955,21 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
     </div>
     <div class="panel" id="panel-sim">
       <div class="breadcrumb">Dashboard <b>/ OSCE</b></div>
-      <div class="ph"><h1>OSCE — Caso Clínico</h1></div>
+      <div class="ph" id="osce-ph"><h1>OSCE — Caso Clínico</h1></div>
       <div class="pc">
-        <div class="gen-box" id="sim-setup">
-          <div class="g3" style="margin-bottom:.65rem">
-            <div class="fld2" style="margin:0"><label>Subespecialidade</label><select id="sim-sub"><option value="">Todas</option><option>Diabetes</option><option>Obesidade</option><option>Tireoide</option><option>Adrenal</option><option>Neuroendocrinologia</option><option>Osteometabolismo</option><option>Lípides</option><option>Endocrinopatias</option><option>Endocrinologia Pediátrica</option><option value="Endocrinologia Esportiva">Endocrinologia do Esporte</option><option>Endocrinologia Masculina</option><option>Endocrinologia Feminina</option><option>Transgeneridade</option></select></div>
-            <div class="fld2" style="margin:0"><label>Tema</label><select id="sim-tema"><option value="">Sortear</option></select></div>
-            <div class="fld2" style="margin:0"><label>Complexidade</label><select id="sim-level"><option value="simples">Fácil</option><option value="moderado" selected>Médio</option><option value="complexo">Difícil</option></select></div>
-          </div>
-          <div class="fld2">
-            <label>Modo de resposta</label>
-            <div class="seg seg-comp" role="radiogroup" aria-label="Modo de resposta">
-              <label style="display:flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.77rem;font-weight:400;text-transform:none;letter-spacing:0;color:var(--tx)"><input type="radio" name="sim-mode" value="mc" checked style="width:auto;accent-color:var(--blue)"> Múltipla escolha</label>
-              <label style="display:flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.77rem;font-weight:400;text-transform:none;letter-spacing:0;color:var(--tx)"><input type="radio" name="sim-mode" value="open" style="width:auto;accent-color:var(--pur)"> Resposta aberta</label>
+        <!-- OSCE COM BANCO DE CASOS (12/2026). Professor: "conforme fosse escolhendo, ia puxando do nosso banco" e "pode tirar os
+             botões de escolher múltipla escolha ou resposta aberta e também o nível de complexidade". Tema ainda sem caso no
+             banco: gerado por IA em #sim-content, em múltipla escolha (o padrão de antes). -->
+        <div id="osce-inicio">
+          <div class="gen-box" id="sim-setup">
+            <div class="g2" style="margin-bottom:.65rem">
+              <div class="fld2" style="margin:0"><label for="sim-sub">Subespecialidade</label><select id="sim-sub"><option value="">Todas</option><option>Diabetes</option><option>Obesidade</option><option>Tireoide</option><option>Adrenal</option><option>Neuroendocrinologia</option><option>Osteometabolismo</option><option>Lípides</option><option>Endocrinopatias</option><option>Endocrinologia Pediátrica</option><option value="Endocrinologia Esportiva">Endocrinologia do Esporte</option><option>Endocrinologia Masculina</option><option>Endocrinologia Feminina</option><option>Transgeneridade</option></select></div>
+              <div class="fld2" style="margin:0"><label for="sim-tema">Tema</label><select id="sim-tema"><option value="">Sortear</option></select></div>
             </div>
+            <input type="hidden" id="sim-level" value="moderado">
+            <div class="osce-go"><button class="btn btn-primary" id="btn-sim-start">▶ Iniciar caso</button><span id="osce-conta"></span></div>
           </div>
-          <button class="btn btn-primary" id="btn-sim-start">▶ Iniciar simulação</button>
+          <div id="osce-meus"></div>
         </div>
         <div id="sim-content" style="display:none"><div id="sim-counter" style="font-size:.74rem;font-weight:600;color:var(--blue);margin-bottom:.5rem"></div><div id="sim-msgs"></div><div id="sim-input-wrap" style="margin-top:.65rem"></div></div>
         <div id="sim-result" style="display:none"></div>
@@ -11510,6 +11509,7 @@ var DB={
   lidos:lsGet('lidos')||{},
   // Podcasts ouvidos (27/11/2026): {"<chave do episódio>": quando}. Pessoal, sincroniza entre aparelhos.
   podOuvidos:lsGet('podOuvidos')||{},
+  osce:lsGet('osce')||{},
   // Videoaulas dos capítulos (13/12/2026): onde o aluno parou em cada uma, {src: {t, d, at, fim}}. Pessoal, sincroniza.
   vidPos:lsGet('vidPos')||{},
   qotd:(function(){try{return JSON.parse(localStorage.getItem('qotd_answered')||'{}')||{};}catch(e){return {};}})()
@@ -11518,7 +11518,7 @@ function persist(){
   ['q','fc','mm','notes','crono','sf_results','perf','perfTema','act','srs','srNew','goal','cursoProg','feitas','plan','acervoVisto'].forEach(function(k){lsSet(k,DB[k]);});
   lsSet('leitura',DB.leitura);lsSet('grifos',DB.grifos);lsSet('lidos',DB.lidos); // Resumos: último capítulo lido, grifos (17/11/2026) e % lido por capítulo (27/11/2026)
   lsSet('vidPos',DB.vidPos); // Videoaulas: onde parou em cada uma (13/12/2026)
-  lsSet('podOuvidos',DB.podOuvidos); // Podcasts: episódios ouvidos (27/11/2026)
+  lsSet('podOuvidos',DB.podOuvidos);lsSet('osce',DB.osce); // Podcasts: episódios ouvidos (27/11/2026)
   try{localStorage.setItem('qotd_answered',JSON.stringify(DB.qotd||{}));}catch(e){}
   queueRemoteStateSave();
 }
@@ -12350,7 +12350,7 @@ function persistPodcasts(){lsSet('podcasts',podcasts);queueRemoteStateSave();}
 
 function userStatePayload(){
   // adm_perfil é PESSOAL (vai no app_state do próprio admin, não no global).
-  var p={q:DB.q,fc:DB.fc,mm:DB.mm,notes:DB.notes,leitura:DB.leitura,grifos:DB.grifos,lidos:DB.lidos,podOuvidos:DB.podOuvidos,vidPos:DB.vidPos,crono:DB.crono,sf_results:DB.sf_results,perf:DB.perf,perfTema:DB.perfTema,act:DB.act,srs:DB.srs,goal:DB.goal,cursoProg:DB.cursoProg,plan:DB.plan,qotd:DB.qotd,feitas:DB.feitas,enquete_cme:DB.enqueteCme,user_profile:lsGet('user_profile'),deg_trials:degTrials,ck_billing:lsGet('ck_billing'),presc_emitidas:lsGet('presc_emitidas')||[]};
+  var p={q:DB.q,fc:DB.fc,mm:DB.mm,notes:DB.notes,leitura:DB.leitura,grifos:DB.grifos,lidos:DB.lidos,osce:DB.osce,podOuvidos:DB.podOuvidos,vidPos:DB.vidPos,crono:DB.crono,sf_results:DB.sf_results,perf:DB.perf,perfTema:DB.perfTema,act:DB.act,srs:DB.srs,goal:DB.goal,cursoProg:DB.cursoProg,plan:DB.plan,qotd:DB.qotd,feitas:DB.feitas,enquete_cme:DB.enqueteCme,user_profile:lsGet('user_profile'),deg_trials:degTrials,ck_billing:lsGet('ck_billing'),presc_emitidas:lsGet('presc_emitidas')||[]};
   if(currentUser&&currentUser.role==='admin'){
     // Nunca persiste o perfil de OUTRO admin: se o e-mail do perfil em memória
     // não bater com o da sessão (resíduo de localStorage antigo), reconstrói da
@@ -12420,7 +12420,7 @@ function currentStatePayload(){
 // Chaves PESSOAIS (vivem no app_state do próprio usuário). As demais são
 // CONTEÚDO GLOBAL (provas, mural/radar, podcasts, cursos, diretrizes…), que só
 // vêm do estado global/RPC de membro.
-var PERSONAL_STATE_KEYS=['q','fc','mm','notes','leitura','grifos','lidos','podOuvidos','vidPos','crono','sf_results','perf','perfTema','act','srs','goal','cursoProg','plan','adm_perfil','user_profile','deg_trials','ck_billing','presc_emitidas','feitas','favs','acervoVisto'];
+var PERSONAL_STATE_KEYS=['q','fc','mm','notes','leitura','grifos','lidos','podOuvidos','osce','vidPos','crono','sf_results','perf','perfTema','act','srs','goal','cursoProg','plan','adm_perfil','user_profile','deg_trials','ck_billing','presc_emitidas','feitas','favs','acervoVisto'];
 // personalOnly=true quando o payload é o app_state do PRÓPRIO usuário: aplica só
 // as chaves pessoais e NUNCA toca no conteúdo global. Sem isso, um app_state com
 // resíduo antigo de chaves globais (ex.: radar_avisos defasado) podia, ao
@@ -12436,6 +12436,7 @@ function applyStatePayload(payload,personalOnly){
   // % lido por capítulo: vale o MAIOR entre o servidor e o aparelho (ler no celular não apaga o lido no computador).
   if(payload.lidos&&typeof payload.lidos==='object')resuLidosMescla(payload.lidos);
   // Podcasts ouvidos: como as aulas concluídas (cursoProg), vale a lista do servidor (o "desfazer" também sincroniza).
+  if(payload.osce&&typeof payload.osce==='object'&&!Array.isArray(payload.osce))DB.osce=payload.osce;
   if(payload.podOuvidos&&typeof payload.podOuvidos==='object'&&!Array.isArray(payload.podOuvidos))DB.podOuvidos=payload.podOuvidos;
   // Último capítulo lido: vale o mais recente (o aparelho que leu agora não volta atrás).
   if(payload.leitura&&typeof payload.leitura==='object'&&(!DB.leitura||(payload.leitura.at||0)>=(DB.leitura.at||0)))DB.leitura=payload.leitura;
@@ -14856,7 +14857,7 @@ var pendingOnboardCheck=false; // decidir o onboarding após o hydrate (com base
 // hydrate em seguida traz o estado REMOTO do usuário correto.
 function clearLocalUserData(){
   ['user_profile','q','fc','mm','notes','crono','sf_results','perf','feitas','ck_billing','deg_trials','fc_seeded','mm_seeded','fc_shared_seeded','fc_member_seeded'].forEach(function(k){lsSet(k,null);});
-  try{DB.q=[];DB.fc=[];DB.mm=[];DB.notes=[];DB.crono=null;DB.sf_results=[];DB.perf={};DB.feitas={};DB.leitura=null;DB.grifos=[];DB.lidos={};DB.podOuvidos={};}catch(e){}
+  try{DB.q=[];DB.fc=[];DB.mm=[];DB.notes=[];DB.crono=null;DB.sf_results=[];DB.perf={};DB.feitas={};DB.osce={};DB.leitura=null;DB.grifos=[];DB.lidos={};DB.podOuvidos={};}catch(e){}
   try{lsSet('vidPos',null);DB.vidPos={};}catch(e){} // Videoaulas: o "continuar assistindo" é da conta, não do navegador
   try{degTrials={};}catch(e){}
 }
@@ -17002,6 +17003,7 @@ function canSeePanel(id){
     if(degExpired())return id==='perfil'||id==='support'||id==='aovivo';
     if(id==='mural')return muralTrialActive(); // degustação do mural: 7 dias
     if(DEGUSTACAO_PANELS[id])return true;
+    if(id==='sim'&&DB.osce&&Object.keys(DB.osce).length)return true; // termina e revê os casos já abertos; caso novo passa pela cota
     if(TRIAL_PANELS[id])return trialLeft(id)>0;
     return false;
   }
@@ -17403,6 +17405,7 @@ function goPanel(id){
   if(id==='qotd'){try{renderQotdArchive();}catch(e){}}
   if(id==='quest'){applyQuestDegustacao();renderSavedQ();populateInst('q-inst');updateProvaInfo();}
   if(id==='sim'||id==='rx')try{popularTemasFerramentas();}catch(e){}
+  if(id==='sim')try{osceInicio();}catch(e){}
   if(id==='flash'){fcFilter=null;fcPagina=0;renderFC();} // abre na grade de subespecialidades
   if(id==='favs')renderFavoritos();
   if(id==='mmap')renderMMList();
@@ -21591,155 +21594,6 @@ function podCompFecha(){
   try{if(c.foco&&c.foco.focus)c.foco.focus({preventScroll:true});}catch(e){}
 }
 
-// ── OSCE COM BANCO DE CASOS (12/2026), fase 1: só o painel do professor ──
-// Professor, 23/12/2026: "ao invés de gerar o OSCE por IA, deixar um banco gigantesco [...] conforme fosse escolhendo, ia puxando
-// do nosso banco". Os casos moram na tabela `osce_casos`, fora do payload (cada um tem ~30 KB); ver supabase/osce-casos.sql.
-// Nesta fase o professor lê, resolve como aluno e tira do ar; a tela de OSCE do aluno continua a de antes.
-// Progresso: DB.osce[id]={l:[respostas],n:etapa,at:ms,t:[textos],i:[itens],x:[erros],q:[quem conferiu]}.
-// `n`: 0 = apresentação; 1..N = etapa à vista; N+1 = desfecho.
-// CASO MISTO (professor, 23/12/2026): o aluno não escolhe complexidade nem modo, e o nível não aparece; cada caso traz múltipla escolha e etapas DISSERTATIVAS
-// (`tipo:'aberta'`). Nelas a letra dá lugar a c/p/e e a lista do que se espera (`esperado`) é FIXA, do banco. A IA só confere quais itens
-// a resposta contém; se ela falhar, o aluno marca. Ele também pode corrigir a conferência.
-// `osceTeste`: o professor resolve o caso como aluno, a partir do painel; o progresso dele não é gravado.
-var osceCasos={},osceId='',osceMarcada='',osceEspera=false,osceLendo=false,osceTeste=false;
-// TELA CHEIA (professor, 23/12/2026: "ficaria mais legal se ficasse aparecendo em tela cheia"): o caso abre em `#osce-tela`, por cima
-// do menu e da barra do topo, como a tela do podcast. No computador, "Até aqui" fica fixo ao lado da etapa.
-var osceTelaEl=null,osceApresFechada=false,osceLargo=window.matchMedia?matchMedia('(min-width:1080px)'):{matches:false};
-function osceMapa(){if(!DB.osce||typeof DB.osce!=='object'||Array.isArray(DB.osce))DB.osce={};return DB.osce;}
-function osceProg(id){return osceMapa()[id]||null;}
-function osceSalva(){if(osceTeste)return;lsSet('osce',DB.osce);queueRemoteStateSave();}
-function osceRpc(nome,args){return getSupabaseClient().rpc(nome,args||{}).then(function(r){if(r.error)throw r.error;return r.data;});}
-function osceAberta(e){return e.tipo==='aberta';}
-function osceCertas(d){return d.etapas.map(function(e){return osceAberta(e)?'':e.certa;});}
-function osceCls(r,certa){return !r?'':(certa?(certa===r?'c':'e'):r);}
-function osceLinha(n,p,certas){var h='';for(var i=0;i<n;i++){var r=p&&p.l[i];h+='<i class="'+(r?osceCls(r,(certas||[])[i]):(p&&p.n===i+1?'a':''))+'"></i>';}return '<div class="osce-lin" aria-hidden="true">'+h+'</div>';}
-function osceConte(certas,p,c){return (p.l||[]).filter(function(r,i){return osceCls(r,(certas||[])[i])===c;}).length;}
-function osceAcertosTxt(certas,p,n){var a=osceConte(certas,p,'c'),m=osceConte(certas,p,'p');return a+' de '+n+(a===1?' acerto':' acertos')+(m?', '+m+' em parte':'');}
-// Dissertativa: completa = todos os itens essenciais e nenhum erro perigoso; sem nenhum essencial = errou; o resto é "em parte".
-function osceNota(e,it,er){var ess=e.esperado.filter(function(x){return x.essencial;}).length,ok=e.esperado.filter(function(x,k){return x.essencial&&it[k];}).length,per=(er||[]).some(function(k){return e.erros&&e.erros[k]&&e.erros[k].perigoso;});
-  return !ok?'e':(ok===ess&&!per?'c':'p');}
-function osceAbrir(id,lendo,teste){
-  osceMarcada='';osceEspera=false;osceApresFechada=false;osceTeste=!!teste;if(teste)osceMapa()[id]={l:[],n:0,at:Date.now()};
-  (osceCasos[id]?Promise.resolve(osceCasos[id]):osceRpc('endodirect_osce_caso',{p_id:id})).then(function(d){
-    if(!d||!d.etapas)throw new Error('vazio');osceCasos[id]=d;osceId=id;osceLendo=!!lendo;
-    if(!osceTelaEl){var o=document.createElement('div');o.id='osce-tela';o.className='osce-tela';o.tabIndex=-1;o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.osce={foco:document.activeElement,ovf:document.body.style.overflow};document.body.appendChild(o);document.body.style.overflow='hidden';osceTelaEl=o;}
-    try{ensureLightbox();}catch(e){}osceTelaEl.setAttribute('aria-label',d.titulo);osceTela();var p=osceProg(id);osceVai(p&&p.n&&!lendo?'osce-atual':'');try{osceTelaEl.focus({preventScroll:true});}catch(e){}
-  }).catch(function(){notify('Não foi possível abrir o caso agora. Tente de novo.','err');});
-}
-function osceFechar(){
-  var o=osceTelaEl,adm=osceLendo||osceTeste;if(!o)return;if(osceTeste)delete osceMapa()[osceId];osceTelaEl=null;osceId='';osceLendo=false;osceTeste=false;osceMarcada='';osceEspera=false;document.body.style.overflow=o.osce.ovf;o.remove();
-  if(adm)admOsceLista();
-  try{if(o.osce.foco&&o.osce.foco.isConnected)o.osce.foco.focus({preventScroll:true});}catch(e){}
-}
-function osceP(a){return (a||[]).map(function(t){return '<p>'+esc(t)+'</p>';}).join('');}
-function osceEx(a){return a&&a.length?'<div class="osce-ex">'+a.map(function(x){return '<div'+(x.alterado?' class="al"':'')+'><span>'+esc(x.nome)+(x.ref?'<small>'+esc(x.ref)+'</small>':'')+'</span><b>'+esc(x.valor)+'</b></div>';}).join('')+'</div>':'';}
-function osceFim(e){return '<h3>Comentário</h3>'+osceP(e.comentario)+'<div class="osce-pt"><small>Para guardar</small>'+esc(e.ponto)+'</div><p class="osce-t2">Fonte: '+esc(e.fonte)+'</p>';}
-// Imagens de exame e de exame físico: legenda neutra, crédito e licença sempre à vista; o toque amplia (visualizador do app).
-function osceImg(a){return (a||[]).map(function(g){var u=safeHttpUrl(g.url)?g.url:'#';return '<figure class="osce-fig"><img src="'+esc(g.src||g.arquivo)+'" alt="'+esc(g.alt)+'" class="qp-zoom" loading="lazy"><figcaption><b>'+esc(g.legenda)+'</b><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(g.credito)+(g.adaptada?', adaptada':'')+'</a></figcaption></figure>';}).join('');}
-function osceGab(e,r){
-  return '<div class="osce-ops">'+['A','B','C','D'].map(function(k){var certa=k===e.certa,sua=k===r;
-    return '<div class="osce-op '+(certa?'sim':(sua?'nao':''))+'"><i>'+k+'</i><span>'+(certa?'<em>'+(sua?'Sua resposta, correta':'Resposta correta')+'</em>':(sua?'<em>Sua resposta</em>':''))+esc(e.opcoes[k])+(e.porQueNao&&e.porQueNao[k]?'<p>'+esc(e.porQueNao[k])+'</p>':'')+'</span></div>';}).join('')+'</div>'+osceFim(e);
-}
-// Dissertativa conferida: o que o aluno escreveu, os itens esperados (marcados), os erros frequentes e o comentário do banco.
-function osceGabAberta(e,i,p,mexe){
-  var r=p.l[i],it=(p.i||[])[i]||[],er=(p.x||[])[i]||[],q=(p.q||[])[i],txt=(p.t||[])[i]||'',ler=osceLendo;
-  var nao=e.erros||[],feitos=nao.filter(function(x,k){return er.indexOf(k)>=0;}),resto=nao.filter(function(x,k){return er.indexOf(k)<0;}),linha=function(x){return '<li><b>'+esc(x.erro)+'</b> '+esc(x.porque)+'</li>';};
-  return (ler?'':'<div class="osce-res '+r+'">'+{c:it.filter(Boolean).length===e.esperado.length?'Resposta completa':'Acertou o essencial',p:'Acertou em parte',e:q==='pulou'?'Resposta esperada':'Faltou o essencial'}[r]+'</div>'+(txt&&q!=='pulou'?'<h3>Sua resposta</h3><div class="osce-sua">'+esc(txt)+'</div>':''))
-    +(feitos.length?'<div class="osce-per"><b>Atenção</b>'+feitos.map(function(x){return '<p><b>'+esc(x.erro)+'</b> '+esc(x.porque)+'</p>';}).join('')+'</div>':'')
-    +'<h3>O que se esperava</h3>'+(q==='eu'&&mexe?'<p class="osce-t2">A correção automática não respondeu. Marque o que a sua resposta continha.</p>':'')
-    +'<div class="osce-itens">'+e.esperado.map(function(x,k){var ok=!ler&&it[k],dentro='<i>'+(ok?'✓':'')+'</i><span>'+(x.essencial?'<b>'+esc(x.item)+'</b>':esc(x.item))+'</span>';
-      return mexe?'<button type="button" class="'+(ok?'ok':'')+'" aria-pressed="'+(ok?'true':'false')+'" data-osce-item="'+k+'">'+dentro+'</button>':'<div class="'+(ok?'ok':'')+'">'+dentro+'</div>';}).join('')+'</div>'
-    +'<p class="osce-t2">Em negrito, o que não pode faltar.'+(mexe&&q==='ia'?' Se a correção se enganou, toque no item para mudar.':'')+'</p>'
-    +(resto.length?'<h3>Erros frequentes</h3><ul>'+resto.map(linha).join('')+'</ul>':'')+osceFim(e);
-}
-function osceEtapa(d,i,atual,p){
-  var e=d.etapas[i],r=p.l[i],aberta=osceAberta(e),N=d.etapas.length;
-  var dados=osceP(e.novo)+osceEx(e.exames)+osceImg(e.imagens)+'<p class="osce-perg">'+esc(e.pergunta)+'</p>',cab='<div class="osce-mom">'+esc(e.momento)+'</div><h2>'+esc(e.titulo)+'</h2>';
-  if(!r){
-    if(!aberta)return '<section class="osce-bl" id="osce-atual">'+cab+dados+'<div class="osce-ops" role="group" aria-label="Alternativas">'+['A','B','C','D'].map(function(k){return '<button type="button" class="osce-op" data-osce-op="'+k+'" aria-pressed="false"><i>'+k+'</i><span>'+esc(e.opcoes[k])+'</span></button>';}).join('')+'</div><button class="btn btn-primary btn-lg" data-osce="responder" disabled>Responder</button></section>';
-    if(osceEspera)return '<section class="osce-bl" id="osce-atual">'+cab+dados+'<h3>Sua resposta</h3><div class="osce-sua">'+esc((p.t||[])[i]||'')+'</div><div class="osce-conf" role="status"><i></i>Conferindo a sua resposta…</div></section>';
-    return '<section class="osce-bl" id="osce-atual">'+cab+dados+'<textarea id="osce-ta" maxlength="1500" aria-label="Sua resposta" placeholder="Escreva em tópicos ou em poucas linhas">'+esc((p.t||[])[i]||'')+'</textarea><button class="btn btn-primary btn-lg" data-osce="conferir">Conferir resposta</button><button class="btn btn-outline btn-lg" data-osce="pular">Não sei, mostrar a resposta</button></section>';
-  }
-  var gab=aberta?osceGabAberta(e,i,p,atual&&(p.q||[])[i]!=='pulou'):osceGab(e,osceLendo?'':r);
-  if(atual)return '<section class="osce-bl" id="osce-atual">'+cab+dados+'<div id="osce-gab" class="osce-det">'+gab+'</div><button class="btn btn-primary btn-lg" data-osce="seguir">'+(i+1<N?'Continuar o caso':'Ver o desfecho')+'</button></section>';
-  var rot=osceLendo?(aberta?'dissertativa':'resposta '+e.certa):{c:'acertou',p:'acertou em parte',e:(p.q||[])[i]==='pulou'?'não respondeu':'errou'}[osceCls(r,aberta?'':e.certa)];
-  return '<details><summary><span>'+(i+1)+'. '+esc(e.titulo)+'<small>'+esc(e.momento)+', '+rot+'</small></span></summary><div class="osce-det">'+dados+gab+'</div></details>';
-}
-// Grava a conferência de uma dissertativa: `quem` = ia | eu (a IA falhou, o aluno marca) | pulou.
-function osceGrava(id,i,it,er,quem){
-  var p=osceProg(id),d=osceCasos[id];if(!p||!d)return;['t','i','x','q'].forEach(function(k){if(!Array.isArray(p[k]))p[k]=[];});
-  var e=d.etapas[i];p.i[i]=e.esperado.map(function(x,k){return it[k]?1:0;});p.x[i]=er||[];p.q[i]=quem;p.l[i]=osceNota(e,p.i[i],p.x[i]);p.at=Date.now();osceSalva();
-}
-// A IA (Opus 5.6, no servidor) recebe só a etapa e a resposta e devolve os números dos itens contidos e dos erros cometidos.
-// O consentimento da IA vem antes: o prazo de 25 s só conta depois que o pedido sai.
-function osceCorrige(id,i,txt){return garantirConsentimentoIA().then(function(){
-  var prazo=new Promise(function(r,j){setTimeout(function(){j(new Error('prazo'));},25000);});
-  return Promise.race([aiRequestEnviar({kind:'osce_corrige',caso:id,etapa:i,resposta:txt}),prazo]);}).then(function(t){return parseJ(t);});}
-function osceConfere(txt){
-  var id=osceId,p=osceProg(id),i=p.n-1;p.t=p.t||[];p.t[i]=txt;osceSalva();osceEspera=true;osceTela();osceVai('osce-atual');
-  var fim=function(it,er,quem){osceGrava(id,i,it,er,quem);if(osceId===id&&osceTelaEl){osceEspera=false;osceTela();osceVai('osce-gab');}};
-  osceCorrige(id,i,txt).then(function(r){if(!r||!Array.isArray(r.itens))throw new Error('formato');fim(r.itens,(r.erros||[]).filter(function(k){return osceCasos[id].etapas[i].erros&&osceCasos[id].etapas[i].erros[k];}),'ia');}).catch(function(){fim([],[],'eu');});
-}
-function osceTela(){
-  var c=osceTelaEl,d=osceCasos[osceId];if(!c||!d)return;var N=d.etapas.length,certas=osceCertas(d),ab=d.etapas.filter(osceAberta).length;
-  var p=osceLendo?{l:certas.map(function(c){return c||'c';}),n:N+1}:(osceProg(osceId)||{l:[],n:0}),fim=p.n>N;
-  var apres=osceP(d.caso.texto)+(d.caso.exames&&d.caso.exames.length?'<h3>Exames</h3>'+osceEx(d.caso.exames):'')+osceImg(d.caso.imagens);
-  var antes=d.etapas.slice(0,fim?N:Math.max(0,p.n-1)).map(function(e,i){return osceEtapa(d,i,false,p);}).join('');
-  var ate=p.n===0?'':'<div class="osce-ate"><h3>'+(osceLendo?esc(d.titulo):'Até aqui')+'</h3><details data-osce-apres'+(osceLendo||(osceLargo.matches&&!osceApresFechada)?' open':'')+'><summary>Apresentação do caso</summary><div class="osce-det">'+apres+'</div></details>'+antes+'</div>';
-  var lista=function(a){return '<ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';};
-  var agora=p.n===0?'<section class="osce-bl" id="osce-atual"><p class="osce-t2">'+N+' etapas'+(ab?', '+ab+(ab>1?' dissertativas':' dissertativa'):'')+' · cerca de '+d.minutos+' minutos</p><h2>'+esc(d.titulo)+'</h2>'+apres+'<button class="btn btn-primary btn-lg" data-osce="seguir">Começar o caso</button></section>'
-    :(!fim?osceEtapa(d,p.n-1,true,p):'<section class="osce-bl" id="osce-atual"><h2>Desfecho</h2>'+osceP(d.desfecho)+'</section><section class="osce-bl">'
-      +(osceLendo?'':'<div><span class="osce-nota">'+osceConte(certas,p,'c')+' de '+N+'</span> <span class="osce-t2">'+(osceConte(certas,p,'c')===1?'acerto':'acertos')+(osceConte(certas,p,'p')?', '+osceConte(certas,p,'p')+' em parte':'')+'</span></div>')
-      +'<h3>Pontos principais</h3>'+lista(d.mensagens)+'</section><section class="osce-bl"><details'+(osceLendo?' open':'')+'><summary>Referências</summary><div class="osce-det"><ol class="osce-refs">'
-      +d.referencias.map(function(x){return '<li>'+esc(x.txt)+' <a href="'+esc(safeHttpUrl(x.url)?x.url:'#')+'" target="_blank" rel="noopener">'+esc(String(x.url).replace('https://doi.org/','doi: '))+'</a></li>';}).join('')+'</ol></div></details>'
-      +(osceLendo&&d.notasProfessor?'<details open><summary>Notas para o professor</summary><div class="osce-det">'+lista(d.notasProfessor)+'</div></details>':'')
-      +(osceLendo||osceTeste?osceAdmBotao(d.id):'')+(osceLendo?'':'<button class="btn btn-outline btn-lg" data-osce="refazer">Refazer este caso</button><button class="btn btn-primary btn-lg" data-osce="sair">'+(osceTeste?'Voltar ao banco de casos':'Escolher outro caso')+'</button>')+'</section>');
-  c.innerHTML='<div class="osce-barra"><div><button type="button" class="osce-volta" data-osce="sair">← '+(osceLendo||osceTeste?'Banco de casos':'Casos')+'</button><b>'+(p.n?esc(d.titulo):'')+'</b><span>'+(osceLendo?esc(rotuloSubesp(d.sub)):(fim?'Desfecho':(p.n?'Etapa '+p.n+' de '+N:'Apresentação')))+'</span></div>'+(osceLendo?'':osceLinha(N,p,certas))+'</div>'
-    +'<div class="osce-rola'+(ate?' duas':'')+'">'+(ate?'<aside class="osce-lado">'+ate+'</aside>':'')+'<main class="osce-agora"><div class="osce-corpo">'+agora+'</div></main></div>';
-}
-function osceVai(id){
-  if(!osceTelaEl)return;var el=id&&document.getElementById(id),L=osceTelaEl.querySelector('.osce-rola'),M=osceTelaEl.querySelector('.osce-agora'),r=/auto|scroll/.test(getComputedStyle(M).overflowY)?M:L;
-  r.scrollTop=el?Math.max(0,el.getBoundingClientRect().top-r.getBoundingClientRect().top+r.scrollTop-(id==='osce-atual'?0:14)):0;
-}
-document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&osceTelaEl&&!/^(TEXTAREA|INPUT)$/.test((ev.target||{}).tagName||''))osceFechar();});
-document.addEventListener('toggle',function(ev){var t=ev.target;if(t&&t.hasAttribute&&t.hasAttribute('data-osce-apres')&&osceTelaEl&&osceLargo.matches)osceApresFechada=!t.open;},true);
-document.addEventListener('click',function(ev){
-  var b=ev.target.closest&&ev.target.closest('[data-osce],[data-osce-op],[data-osce-item]');if(!b)return;
-  var k=b.getAttribute('data-osce'),p=osceProg(osceId),raiz=osceTelaEl;
-  if(k==='sair'){osceFechar();return;}
-  if(!p||osceLendo)return;
-  var op=b.getAttribute('data-osce-op'),it=b.getAttribute('data-osce-item');
-  if(op){osceMarcada=op;raiz.querySelectorAll('[data-osce-op]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});raiz.querySelector('[data-osce="responder"]').disabled=false;return;}
-  if(k==='conferir'){var t=((document.getElementById('osce-ta')||{}).value||'').trim();if(t.length<3){notify('Escreva a sua resposta.','err');return;}osceConfere(t.slice(0,1500));return;}
-  if(k==='pular'){osceGrava(osceId,p.n-1,[],[],'pulou');osceTela();osceVai('osce-gab');return;}
-  if(it!==null){var n=p.n-1,v=p.i[n].slice();v[it]=v[it]?0:1;osceGrava(osceId,n,v,p.x[n],p.q[n]);var R=raiz.querySelector('.osce-agora'),L=raiz.querySelector('.osce-rola'),a1=R.scrollTop,a2=L.scrollTop;osceTela();raiz.querySelector('.osce-agora').scrollTop=a1;raiz.querySelector('.osce-rola').scrollTop=a2;var f=raiz.querySelector('[data-osce-item="'+it+'"]');if(f)try{f.focus({preventScroll:true});}catch(e){}return;}
-  if(k==='responder'&&osceMarcada){p.l[p.n-1]=osceMarcada;osceMarcada='';p.at=Date.now();osceSalva();osceTela();osceVai('osce-gab');return;}
-  if(k==='seguir'){p.n++;p.at=Date.now();osceSalva();osceTela();osceVai('osce-atual');return;}
-  if(k==='refazer'){osceMapa()[osceId]={l:[],n:0,at:Date.now()};osceSalva();osceTela();osceVai('');}
-});
-// Painel do professor: ler, resolver como aluno e tirar do ar. Quem libera o caso é o pente fino (redator, revisor e uma
-// conferência às cegas), por pedido dele em 23/12/2026: "Eu não consigo olhar todos os casos para aprovar, então eu tenho que confiar em você".
-var osceAdm=null,osceAdmVer='',osceAdmSub='';
-function admOsceHTML(){return admCabHTML('Conteúdo','OSCE','')+'<div class="adm-pc" id="osce-adm"><div id="osce-adm-lista"><div class="empty">Carregando…</div></div></div>';}
-function admOsceCarrega(){osceRpc('endodirect_osce_admin').then(function(d){osceAdm=Array.isArray(d)?d:[];admOsceLista();}).catch(function(){var e=document.getElementById('osce-adm-lista');if(e)e.innerHTML='<div class="empty">Não foi possível carregar os casos agora.</div>';});}
-function admOsceLista(){
-  var el=document.getElementById('osce-adm-lista');if(!el||!osceAdm)return;
-  if(!osceAdmVer)osceAdmVer=osceAdm.some(function(x){return x.status==='aprovado';})?'aprovado':'rascunho';
-  var n=function(s){return osceAdm.filter(function(x){return x.status===s;}).length;},L=osceAdm.filter(function(x){return x.status===osceAdmVer&&(!osceAdmSub||x.sub===osceAdmSub);});
-  var subs=DIR_SUBS.filter(function(s){return osceAdm.some(function(x){return x.sub===s;});});
-  el.innerHTML='<div class="osce-go" style="margin-bottom:1rem"><div class="seg seg-comp" role="radiogroup" aria-label="Situação">'+[['aprovado','No ar'],['rascunho','Fora do ar']].map(function(o){return '<label style="text-transform:none;letter-spacing:0"><input type="radio" name="osce-adm-ver" value="'+o[0]+'"'+(osceAdmVer===o[0]?' checked':'')+'> '+o[1]+' ('+n(o[0])+')</label>';}).join('')+'</div>'
-    +'<select id="osce-adm-sub" aria-label="Subespecialidade" style="max-width:260px"><option value="">Todas as subespecialidades</option>'+subs.map(function(s){return '<option value="'+esc(s)+'"'+(s===osceAdmSub?' selected':'')+'>'+esc(rotuloSubesp(s))+'</option>';}).join('')+'</select></div>'
-    +(L.length?'<div class="osce-adm">'+L.map(function(x){var pub=x.status==='aprovado';return '<div><span><b>'+esc(x.tema)+'</b><small>'+esc(rotuloSubesp(x.sub))+' · '+esc(x.titulo)+'</small></span><span class="bts"><button class="btn btn-outline btn-sm" data-osce-ler="'+esc(x.id)+'">Ler caso</button><button class="btn btn-outline btn-sm" data-osce-testa="'+esc(x.id)+'">Resolver como aluno</button><button class="btn '+(pub?'btn-outline':'btn-primary')+' btn-sm" data-osce-pub="'+esc(x.id)+'">'+(pub?'Tirar do ar':'Pôr no ar')+'</button></span></div>';}).join('')+'</div>':'<div class="empty">'+(osceAdmVer==='rascunho'?'Nenhum caso fora do ar.':'Nenhum caso no ar.')+'</div>');
-}
-document.addEventListener('change',function(ev){var t=ev.target;if(!t)return;if(t.name==='osce-adm-ver'){osceAdmVer=t.value;admOsceLista();}else if(t.id==='osce-adm-sub'){osceAdmSub=t.value;admOsceLista();}});
-document.addEventListener('click',function(ev){
-  var b=ev.target.closest&&ev.target.closest('[data-osce-ler],[data-osce-testa],[data-osce-pub]');if(!b)return;
-  if(b.hasAttribute('data-osce-ler')){osceAbrir(b.getAttribute('data-osce-ler'),true);return;}
-  if(b.hasAttribute('data-osce-testa')){osceAbrir(b.getAttribute('data-osce-testa'),false,true);return;}
-  var id=b.getAttribute('data-osce-pub'),x=(osceAdm||[]).filter(function(y){return y.id===id;})[0];if(!x)return;var pub=x.status!=='aprovado';b.disabled=true;
-  osceRpc('endodirect_osce_aprovar',{p_id:id,p_aprovar:pub}).then(function(){x.status=pub?'aprovado':'rascunho';notify(pub?'Caso no ar.':'Caso fora do ar.','ok');if(osceTelaEl)osceTela();else admOsceLista();}).catch(function(){b.disabled=false;notify('Não foi possível salvar agora.','err');});
-});
-function osceAdmBotao(id){var x=(osceAdm||[]).filter(function(y){return y.id===id;})[0];return x?'<button class="btn '+(x.status==='aprovado'?'btn-outline':'btn-primary')+' btn-lg" data-osce-pub="'+esc(id)+'">'+(x.status==='aprovado'?'Tirar do ar':'Pôr no ar')+'</button>':'';}
 // ── ASSISTENTE VIRTUAL (12/2026) ──
 // Professor: "aqueles bonequinhos que ficam no canto inferior direito, para o aluno interagir com ele para coisas rápidas [...]
 // quero aula de hiperaldosteronismo primário [...] já linkava para a página da videoaula [...] ou dúvidas pontuais. Onde eu posso
@@ -28464,7 +28318,7 @@ function startSim(){
     document.getElementById('sim-msgs').innerHTML='<div class="sim-bubble doc"><strong>📋 Caso:</strong> '+esc(d.intro)+'</div>';
     renderSimStep();
   }).catch(function(e){notify('Erro: '+e.message,'err');})
-  .then(function(){btn.disabled=false;btn.innerHTML='▶ Iniciar simulação';});
+  .then(function(){btn.disabled=false;btn.innerHTML='▶ Iniciar caso';});
 }
 function renderSimStep(){
   var s=simState.data.steps[simState.step];
@@ -38211,7 +38065,8 @@ function updateSimCounter(){
   var pct=resp?Math.round(ac/resp*100):0;
   el.textContent='Passos: '+resp+'/'+total+' · Acertos: '+ac+(resp?' ('+pct+'%)':'');
 }
-startSim=function(){
+// Tema ainda sem caso no banco: gerado por IA, como antes (ver OSCE COM BANCO DE CASOS).
+var startSimIA=function(){
   if(!consumeTrial('sim'))return;
   var sub=document.getElementById('sim-sub').value;
   var tema=((document.getElementById('sim-tema')||{}).value||'').trim();
@@ -38236,7 +38091,7 @@ startSim=function(){
     document.getElementById('sim-msgs').innerHTML='<div class="sim-bubble doc"><strong>📋 Caso:</strong> '+esc(d.intro)+'</div>';
     renderSimStep();
   }).catch(function(e){notify('Erro: '+e.message,'err');})
-  .then(function(){btn.disabled=false;btn.innerHTML='▶ Iniciar simulação';});
+  .then(function(){btn.disabled=false;btn.innerHTML='▶ Iniciar caso';});
 };
 renderSimStep=function(){
   updateSimCounter();
@@ -38323,7 +38178,7 @@ function renderSimReport(d,pct,total){
   var nota=(d.nota!=null&&isFinite(parseFloat(d.nota)))?(String(d.nota).replace('.',',')+'/10'):null;
   var result=document.getElementById('sim-result');
   result.innerHTML='<div class="sim-report">'
-    +'<div class="sim-report-head"><div><div class="sim-report-kicker">Relatório final</div><h3>Simulação concluída</h3><p>'+esc(simState.sub)+(simState.tema?' · '+esc(simState.tema):'')+' · '+esc(simState.level)+'</p></div><div class="sim-report-score"><strong>'+pct+'%</strong><span>'+simState.score+'/'+total+' passos'+(nota?' · nota '+esc(nota):'')+'</span></div></div>'
+    +'<div class="sim-report-head"><div><div class="sim-report-kicker">Relatório final</div><h3>Simulação concluída</h3><p>'+esc(simState.sub)+(simState.tema?' · '+esc(simState.tema):'')+'</p></div><div class="sim-report-score"><strong>'+pct+'%</strong><span>'+simState.score+'/'+total+' passos'+(nota?' · nota '+esc(nota):'')+'</span></div></div>'
     +(d.veredito?'<div class="sim-report-verdict">'+esc(d.veredito)+'</div>':'')
     +simReportPontosHTML(d,lis)
     +(d.raciocinio?'<div class="sim-report-box" style="margin-top:.7rem"><h4>🧠 Raciocínio clínico</h4><p style="font-size:.85rem;line-height:1.6;color:var(--t2)">'+esc(d.raciocinio)+'</p></div>':'')
@@ -38361,6 +38216,193 @@ finishSim=function(){
   .then(function(d){renderSimReport(d,pct,total);})
   .catch(function(){renderSimReportFallback(pct,total);});
 };
+// ── OSCE COM BANCO DE CASOS (12/2026) ──
+// Professor: "ao invés de gerar o OSCE por IA, deixar um banco gigantesco [...] conforme fosse escolhendo, ia puxando do nosso
+// banco". Os casos moram na tabela `osce_casos`, fora do payload (cada um tem ~30 KB); ver supabase/osce-casos.sql. O aluno
+// recebe a LISTA (sem conteúdo) por `endodirect_osce_lista` e o caso inteiro só ao abrir. O tema que ainda não tem caso no
+// banco segue gerado por IA (`startSimIA`), até o banco cobrir todos: a tela avisa qual dos dois vem.
+// O progresso é pessoal: DB.osce[id]={l:[respostas],n:etapa,at:ms,t:[textos],i:[itens],x:[erros],q:[quem conferiu]}.
+// `n`: 0 = apresentação; 1..N = etapa à vista; N+1 = desfecho.
+// CASO MISTO (professor, 23/12/2026): o aluno não escolhe complexidade nem modo, e o nível não aparece; cada caso traz múltipla escolha e etapas DISSERTATIVAS
+// (`tipo:'aberta'`). Nelas a letra dá lugar a c/p/e e a lista do que se espera (`esperado`) é FIXA, do banco. A IA só confere quais itens
+// a resposta contém; se ela falhar, o aluno marca. Ele também pode corrigir a conferência.
+// `osceTeste`: o professor resolve o caso como aluno, a partir do painel; o progresso dele não é gravado.
+var osceLista=null,osceCasos={},osceId='',osceMarcada='',osceEspera=false,osceLendo=false,osceTeste=false,osceMeusTodos=false;
+// TELA CHEIA (professor, 23/12/2026: "ficaria mais legal se ficasse aparecendo em tela cheia"): o caso abre em `#osce-tela`, por cima
+// do menu e da barra do topo, como a tela do podcast. No computador, "Até aqui" fica fixo ao lado da etapa.
+var osceTelaEl=null,osceApresFechada=false,osceLargo=window.matchMedia?matchMedia('(min-width:1080px)'):{matches:false};
+function osceMapa(){if(!DB.osce||typeof DB.osce!=='object'||Array.isArray(DB.osce))DB.osce={};return DB.osce;}
+function osceProg(id){return osceMapa()[id]||null;}
+function osceSalva(){if(osceTeste)return;lsSet('osce',DB.osce);queueRemoteStateSave();}
+function osceRpc(nome,args){return getSupabaseClient().rpc(nome,args||{}).then(function(r){if(r.error)throw r.error;return r.data;});}
+function osceCarregar(){if(osceLista)return Promise.resolve(osceLista);return osceRpc('endodirect_osce_lista').then(function(d){osceLista=Array.isArray(d)?d:[];return osceLista;});}
+function osceAberta(e){return e.tipo==='aberta';}
+function osceCertas(d){return d.etapas.map(function(e){return osceAberta(e)?'':e.certa;});}
+function osceCls(r,certa){return !r?'':(certa?(certa===r?'c':'e'):r);}
+function osceLinha(n,p,certas){var h='';for(var i=0;i<n;i++){var r=p&&p.l[i];h+='<i class="'+(r?osceCls(r,(certas||[])[i]):(p&&p.n===i+1?'a':''))+'"></i>';}return '<div class="osce-lin" aria-hidden="true">'+h+'</div>';}
+function osceConte(certas,p,c){return (p.l||[]).filter(function(r,i){return osceCls(r,(certas||[])[i])===c;}).length;}
+function osceAcertosTxt(certas,p,n){var a=osceConte(certas,p,'c'),m=osceConte(certas,p,'p');return a+' de '+n+(a===1?' acerto':' acertos')+(m?', '+m+' em parte':'');}
+// Dissertativa: completa = todos os itens essenciais e nenhum erro perigoso; sem nenhum essencial = errou; o resto é "em parte".
+function osceNota(e,it,er){var ess=e.esperado.filter(function(x){return x.essencial;}).length,ok=e.esperado.filter(function(x,k){return x.essencial&&it[k];}).length,per=(er||[]).some(function(k){return e.erros&&e.erros[k]&&e.erros[k].perigoso;});
+  return !ok?'e':(ok===ess&&!per?'c':'p');}
+// Casos do banco para o que está escolhido na tela. "Endocrinologia Esportiva" é o valor antigo do campo.
+function osceFiltro(){var v=function(i){return (document.getElementById(i)||{}).value||'';};var t=v('sim-tema'),s=v('sim-sub')||(t?subDaOptionSelecionada('sim-tema'):'');
+  if(s==='Endocrinologia Esportiva')s='Endocrinologia do Esporte';
+  return (osceLista||[]).filter(function(x){return (!s||x.sub===s)&&(!t||x.tema===t);});}
+function osceConta(){var el=document.getElementById('osce-conta');if(!el)return;if(!osceLista){el.textContent='';return;}
+  var f=osceFiltro(),n=f.length,novos=f.filter(function(x){return !osceProg(x.id);}).length,meio=f.filter(function(x){var p=osceProg(x.id);return p&&p.n<=x.etapas;}).length;
+  el.textContent=!n?'Este tema ainda não tem caso no banco. O caso será gerado por IA.':n+(n>1?' casos':' caso')+(novos===n?'':', '+(novos?novos+(novos===1?' ainda não feito':' ainda não feitos'):(meio?(n>1?meio+' em andamento':'em andamento'):(n>1?'todos já feitos':'já feito'))));
+  var b=document.getElementById('btn-sim-start');if(b&&!b.disabled)b.innerHTML=n&&!novos?(meio?'▶ Continuar caso':'▶ Refazer caso'):'▶ Iniciar caso';}
+function osceInicio(){
+  osceCarregar().then(function(){osceConta();osceMeus();}).catch(function(){var m=document.getElementById('osce-meus');if(m)m.innerHTML='<p class="osce-t2">Não foi possível carregar os casos agora. Confira a conexão e abra de novo.</p>';});
+}
+function osceMeus(){
+  var el=document.getElementById('osce-meus');if(!el)return;var m=osceMapa();
+  var L=(osceLista||[]).filter(function(x){return m[x.id];}).sort(function(a,b){return (m[b.id].at||0)-(m[a.id].at||0);});if(!L.length){el.innerHTML='';return;}
+  var v=osceMeusTodos?L:L.slice(0,6);
+  el.innerHTML='<h2 class="osce-h">Seus casos</h2><div class="osce-meus">'+v.map(function(x){var p=m[x.id],fim=p.n>x.etapas;
+    return '<div class="osce-card"><small>'+esc(rotuloSubesp(x.sub))+'</small><h3>'+esc(x.titulo)+'</h3>'+osceLinha(x.etapas,p,x.certas)
+      +'<small>'+(fim?osceAcertosTxt(x.certas,p,x.etapas):(p.n?'Etapa '+p.n+' de '+x.etapas:'Apresentação'))+'</small><button class="btn '+(fim?'btn-outline':'btn-primary')+' btn-sm" data-osce-abre="'+esc(x.id)+'">'+(fim?'Rever':'Continuar')+'</button></div>';}).join('')+'</div>'
+    +(L.length>6&&!osceMeusTodos?'<button class="btn btn-outline btn-sm" style="margin-top:.8rem" data-osce="todos">Ver todos ('+L.length+')</button>':'');
+}
+// Sorteio: primeiro os ainda não feitos; depois o que ficou pela metade (continua de onde parou); só então repete.
+// Sem caso no banco para a escolha, segue a geração por IA. A cota da degustação só conta caso novo.
+startSim=function(){
+  var f=osceFiltro();
+  if(!osceLista){osceCarregar().then(function(){osceConta();startSim();},startSimIA);return;}
+  if(!f.length){startSimIA();return;}
+  var novos=f.filter(function(x){return !osceProg(x.id);}),meio=f.filter(function(x){var p=osceProg(x.id);return p&&p.n<=x.etapas;});
+  if(!novos.length&&meio.length){osceAbrir(meio[0].id);return;}
+  var de=novos.length?novos:f,x=de[Math.floor(Math.random()*de.length)];
+  if(novos.length&&!consumeTrial('sim'))return;
+  osceMapa()[x.id]={l:[],n:0,at:Date.now()};osceSalva();osceAbrir(x.id);
+};
+function osceAbrir(id,lendo,teste){
+  osceMarcada='';osceEspera=false;osceApresFechada=false;osceTeste=!!teste;if(teste)osceMapa()[id]={l:[],n:0,at:Date.now()};
+  (osceCasos[id]?Promise.resolve(osceCasos[id]):osceRpc('endodirect_osce_caso',{p_id:id})).then(function(d){
+    if(!d||!d.etapas)throw new Error('vazio');osceCasos[id]=d;osceId=id;osceLendo=!!lendo;
+    if(!osceTelaEl){var o=document.createElement('div');o.id='osce-tela';o.className='osce-tela';o.tabIndex=-1;o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.osce={foco:document.activeElement,ovf:document.body.style.overflow};document.body.appendChild(o);document.body.style.overflow='hidden';osceTelaEl=o;}
+    try{ensureLightbox();}catch(e){}osceTelaEl.setAttribute('aria-label',d.titulo);osceTela();var p=osceProg(id);osceVai(p&&p.n&&!lendo?'osce-atual':'');try{osceTelaEl.focus({preventScroll:true});}catch(e){}
+  }).catch(function(e){
+    if(/limite/.test(String(e&&e.message||''))){delete osceMapa()[id];osceSalva();notify('Você já usou os '+TRIAL_LIMIT+' casos da degustação.','err');showAssineScreen((currentUser&&currentUser.email)||'');return;}
+    notify('Não foi possível abrir o caso agora. Tente de novo.','err');});
+}
+function osceFechar(){
+  var o=osceTelaEl,adm=osceLendo||osceTeste;if(!o)return;if(osceTeste)delete osceMapa()[osceId];osceTelaEl=null;osceId='';osceLendo=false;osceTeste=false;osceMarcada='';osceEspera=false;document.body.style.overflow=o.osce.ovf;o.remove();
+  if(adm)admOsceLista();else{osceConta();osceMeus();}
+  try{if(o.osce.foco&&o.osce.foco.isConnected)o.osce.foco.focus({preventScroll:true});}catch(e){}
+}
+function osceP(a){return (a||[]).map(function(t){return '<p>'+esc(t)+'</p>';}).join('');}
+function osceEx(a){return a&&a.length?'<div class="osce-ex">'+a.map(function(x){return '<div'+(x.alterado?' class="al"':'')+'><span>'+esc(x.nome)+(x.ref?'<small>'+esc(x.ref)+'</small>':'')+'</span><b>'+esc(x.valor)+'</b></div>';}).join('')+'</div>':'';}
+function osceFim(e){return '<h3>Comentário</h3>'+osceP(e.comentario)+'<div class="osce-pt"><small>Para guardar</small>'+esc(e.ponto)+'</div><p class="osce-t2">Fonte: '+esc(e.fonte)+'</p>';}
+// Imagens de exame e de exame físico: legenda neutra, crédito e licença sempre à vista; o toque amplia (visualizador do app).
+function osceImg(a){return (a||[]).map(function(g){var u=safeHttpUrl(g.url)?g.url:'#';return '<figure class="osce-fig"><img src="'+esc(g.src||g.arquivo)+'" alt="'+esc(g.alt)+'" class="qp-zoom" loading="lazy"><figcaption><b>'+esc(g.legenda)+'</b><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(g.credito)+(g.adaptada?', adaptada':'')+'</a></figcaption></figure>';}).join('');}
+function osceGab(e,r){
+  return '<div class="osce-ops">'+['A','B','C','D'].map(function(k){var certa=k===e.certa,sua=k===r;
+    return '<div class="osce-op '+(certa?'sim':(sua?'nao':''))+'"><i>'+k+'</i><span>'+(certa?'<em>'+(sua?'Sua resposta, correta':'Resposta correta')+'</em>':(sua?'<em>Sua resposta</em>':''))+esc(e.opcoes[k])+(e.porQueNao&&e.porQueNao[k]?'<p>'+esc(e.porQueNao[k])+'</p>':'')+'</span></div>';}).join('')+'</div>'+osceFim(e);
+}
+// Dissertativa conferida: o que o aluno escreveu, os itens esperados (marcados), os erros frequentes e o comentário do banco.
+function osceGabAberta(e,i,p,mexe){
+  var r=p.l[i],it=(p.i||[])[i]||[],er=(p.x||[])[i]||[],q=(p.q||[])[i],txt=(p.t||[])[i]||'',ler=osceLendo;
+  var nao=e.erros||[],feitos=nao.filter(function(x,k){return er.indexOf(k)>=0;}),resto=nao.filter(function(x,k){return er.indexOf(k)<0;}),linha=function(x){return '<li><b>'+esc(x.erro)+'</b> '+esc(x.porque)+'</li>';};
+  return (ler?'':'<div class="osce-res '+r+'">'+{c:it.filter(Boolean).length===e.esperado.length?'Resposta completa':'Acertou o essencial',p:'Acertou em parte',e:q==='pulou'?'Resposta esperada':'Faltou o essencial'}[r]+'</div>'+(txt&&q!=='pulou'?'<h3>Sua resposta</h3><div class="osce-sua">'+esc(txt)+'</div>':''))
+    +(feitos.length?'<div class="osce-per"><b>Atenção</b>'+feitos.map(function(x){return '<p><b>'+esc(x.erro)+'</b> '+esc(x.porque)+'</p>';}).join('')+'</div>':'')
+    +'<h3>O que se esperava</h3>'+(q==='eu'&&mexe?'<p class="osce-t2">A correção automática não respondeu. Marque o que a sua resposta continha.</p>':'')
+    +'<div class="osce-itens">'+e.esperado.map(function(x,k){var ok=!ler&&it[k],dentro='<i>'+(ok?'✓':'')+'</i><span>'+(x.essencial?'<b>'+esc(x.item)+'</b>':esc(x.item))+'</span>';
+      return mexe?'<button type="button" class="'+(ok?'ok':'')+'" aria-pressed="'+(ok?'true':'false')+'" data-osce-item="'+k+'">'+dentro+'</button>':'<div class="'+(ok?'ok':'')+'">'+dentro+'</div>';}).join('')+'</div>'
+    +'<p class="osce-t2">Em negrito, o que não pode faltar.'+(mexe&&q==='ia'?' Se a correção se enganou, toque no item para mudar.':'')+'</p>'
+    +(resto.length?'<h3>Erros frequentes</h3><ul>'+resto.map(linha).join('')+'</ul>':'')+osceFim(e);
+}
+function osceEtapa(d,i,atual,p){
+  var e=d.etapas[i],r=p.l[i],aberta=osceAberta(e),N=d.etapas.length;
+  var dados=osceP(e.novo)+osceEx(e.exames)+osceImg(e.imagens)+'<p class="osce-perg">'+esc(e.pergunta)+'</p>',cab='<div class="osce-mom">'+esc(e.momento)+'</div><h2>'+esc(e.titulo)+'</h2>';
+  if(!r){
+    if(!aberta)return '<section class="osce-bl" id="osce-atual">'+cab+dados+'<div class="osce-ops" role="group" aria-label="Alternativas">'+['A','B','C','D'].map(function(k){return '<button type="button" class="osce-op" data-osce-op="'+k+'" aria-pressed="false"><i>'+k+'</i><span>'+esc(e.opcoes[k])+'</span></button>';}).join('')+'</div><button class="btn btn-primary btn-lg" data-osce="responder" disabled>Responder</button></section>';
+    if(osceEspera)return '<section class="osce-bl" id="osce-atual">'+cab+dados+'<h3>Sua resposta</h3><div class="osce-sua">'+esc((p.t||[])[i]||'')+'</div><div class="osce-conf" role="status"><i></i>Conferindo a sua resposta…</div></section>';
+    return '<section class="osce-bl" id="osce-atual">'+cab+dados+'<textarea id="osce-ta" maxlength="1500" aria-label="Sua resposta" placeholder="Escreva em tópicos ou em poucas linhas">'+esc((p.t||[])[i]||'')+'</textarea><button class="btn btn-primary btn-lg" data-osce="conferir">Conferir resposta</button><button class="btn btn-outline btn-lg" data-osce="pular">Não sei, mostrar a resposta</button></section>';
+  }
+  var gab=aberta?osceGabAberta(e,i,p,atual&&(p.q||[])[i]!=='pulou'):osceGab(e,osceLendo?'':r);
+  if(atual)return '<section class="osce-bl" id="osce-atual">'+cab+dados+'<div id="osce-gab" class="osce-det">'+gab+'</div><button class="btn btn-primary btn-lg" data-osce="seguir">'+(i+1<N?'Continuar o caso':'Ver o desfecho')+'</button></section>';
+  var rot=osceLendo?(aberta?'dissertativa':'resposta '+e.certa):{c:'acertou',p:'acertou em parte',e:(p.q||[])[i]==='pulou'?'não respondeu':'errou'}[osceCls(r,aberta?'':e.certa)];
+  return '<details><summary><span>'+(i+1)+'. '+esc(e.titulo)+'<small>'+esc(e.momento)+', '+rot+'</small></span></summary><div class="osce-det">'+dados+gab+'</div></details>';
+}
+// Grava a conferência de uma dissertativa: `quem` = ia | eu (a IA falhou, o aluno marca) | pulou.
+function osceGrava(id,i,it,er,quem){
+  var p=osceProg(id),d=osceCasos[id];if(!p||!d)return;['t','i','x','q'].forEach(function(k){if(!Array.isArray(p[k]))p[k]=[];});
+  var e=d.etapas[i];p.i[i]=e.esperado.map(function(x,k){return it[k]?1:0;});p.x[i]=er||[];p.q[i]=quem;p.l[i]=osceNota(e,p.i[i],p.x[i]);p.at=Date.now();osceSalva();
+}
+// A IA (Opus 5.6, no servidor) recebe só a etapa e a resposta e devolve os números dos itens contidos e dos erros cometidos.
+// O consentimento da IA vem antes: o prazo de 25 s só conta depois que o pedido sai.
+function osceCorrige(id,i,txt){return garantirConsentimentoIA().then(function(){
+  var prazo=new Promise(function(r,j){setTimeout(function(){j(new Error('prazo'));},25000);});
+  return Promise.race([aiRequestEnviar({kind:'osce_corrige',caso:id,etapa:i,resposta:txt}),prazo]);}).then(function(t){return parseJ(t);});}
+function osceConfere(txt){
+  var id=osceId,p=osceProg(id),i=p.n-1;p.t=p.t||[];p.t[i]=txt;osceSalva();osceEspera=true;osceTela();osceVai('osce-atual');
+  var fim=function(it,er,quem){osceGrava(id,i,it,er,quem);if(osceId===id&&osceTelaEl){osceEspera=false;osceTela();osceVai('osce-gab');}};
+  osceCorrige(id,i,txt).then(function(r){if(!r||!Array.isArray(r.itens))throw new Error('formato');fim(r.itens,(r.erros||[]).filter(function(k){return osceCasos[id].etapas[i].erros&&osceCasos[id].etapas[i].erros[k];}),'ia');}).catch(function(){fim([],[],'eu');});
+}
+function osceTela(){
+  var c=osceTelaEl,d=osceCasos[osceId];if(!c||!d)return;var N=d.etapas.length,certas=osceCertas(d),ab=d.etapas.filter(osceAberta).length;
+  var p=osceLendo?{l:certas.map(function(c){return c||'c';}),n:N+1}:(osceProg(osceId)||{l:[],n:0}),fim=p.n>N;
+  var apres=osceP(d.caso.texto)+(d.caso.exames&&d.caso.exames.length?'<h3>Exames</h3>'+osceEx(d.caso.exames):'')+osceImg(d.caso.imagens);
+  var antes=d.etapas.slice(0,fim?N:Math.max(0,p.n-1)).map(function(e,i){return osceEtapa(d,i,false,p);}).join('');
+  var ate=p.n===0?'':'<div class="osce-ate"><h3>'+(osceLendo?esc(d.titulo):'Até aqui')+'</h3><details data-osce-apres'+(osceLendo||(osceLargo.matches&&!osceApresFechada)?' open':'')+'><summary>Apresentação do caso</summary><div class="osce-det">'+apres+'</div></details>'+antes+'</div>';
+  var lista=function(a){return '<ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';};
+  var agora=p.n===0?'<section class="osce-bl" id="osce-atual"><p class="osce-t2">'+N+' etapas'+(ab?', '+ab+(ab>1?' dissertativas':' dissertativa'):'')+' · cerca de '+d.minutos+' minutos</p><h2>'+esc(d.titulo)+'</h2>'+apres+'<button class="btn btn-primary btn-lg" data-osce="seguir">Começar o caso</button></section>'
+    :(!fim?osceEtapa(d,p.n-1,true,p):'<section class="osce-bl" id="osce-atual"><h2>Desfecho</h2>'+osceP(d.desfecho)+'</section><section class="osce-bl">'
+      +(osceLendo?'':'<div><span class="osce-nota">'+osceConte(certas,p,'c')+' de '+N+'</span> <span class="osce-t2">'+(osceConte(certas,p,'c')===1?'acerto':'acertos')+(osceConte(certas,p,'p')?', '+osceConte(certas,p,'p')+' em parte':'')+'</span></div>')
+      +'<h3>Pontos principais</h3>'+lista(d.mensagens)+'</section><section class="osce-bl"><details'+(osceLendo?' open':'')+'><summary>Referências</summary><div class="osce-det"><ol class="osce-refs">'
+      +d.referencias.map(function(x){return '<li>'+esc(x.txt)+' <a href="'+esc(safeHttpUrl(x.url)?x.url:'#')+'" target="_blank" rel="noopener">'+esc(String(x.url).replace('https://doi.org/','doi: '))+'</a></li>';}).join('')+'</ol></div></details>'
+      +(osceLendo&&d.notasProfessor?'<details open><summary>Notas para o professor</summary><div class="osce-det">'+lista(d.notasProfessor)+'</div></details>':'')
+      +(osceLendo||osceTeste?osceAdmBotao(d.id):'')+(osceLendo?'':'<button class="btn btn-outline btn-lg" data-osce="refazer">Refazer este caso</button><button class="btn btn-primary btn-lg" data-osce="sair">'+(osceTeste?'Voltar ao banco de casos':'Escolher outro caso')+'</button>')+'</section>');
+  c.innerHTML='<div class="osce-barra"><div><button type="button" class="osce-volta" data-osce="sair">← '+(osceLendo||osceTeste?'Banco de casos':'Casos')+'</button><b>'+(p.n?esc(d.titulo):'')+'</b><span>'+(osceLendo?esc(rotuloSubesp(d.sub)):(fim?'Desfecho':(p.n?'Etapa '+p.n+' de '+N:'Apresentação')))+'</span></div>'+(osceLendo?'':osceLinha(N,p,certas))+'</div>'
+    +'<div class="osce-rola'+(ate?' duas':'')+'">'+(ate?'<aside class="osce-lado">'+ate+'</aside>':'')+'<main class="osce-agora"><div class="osce-corpo">'+agora+'</div></main></div>';
+}
+function osceVai(id){
+  if(!osceTelaEl)return;var el=id&&document.getElementById(id),L=osceTelaEl.querySelector('.osce-rola'),M=osceTelaEl.querySelector('.osce-agora'),r=/auto|scroll/.test(getComputedStyle(M).overflowY)?M:L;
+  r.scrollTop=el?Math.max(0,el.getBoundingClientRect().top-r.getBoundingClientRect().top+r.scrollTop-(id==='osce-atual'?0:14)):0;
+}
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&osceTelaEl&&!/^(TEXTAREA|INPUT)$/.test((ev.target||{}).tagName||''))osceFechar();});
+document.addEventListener('toggle',function(ev){var t=ev.target;if(t&&t.hasAttribute&&t.hasAttribute('data-osce-apres')&&osceTelaEl&&osceLargo.matches)osceApresFechada=!t.open;},true);
+document.addEventListener('click',function(ev){
+  var b=ev.target.closest&&ev.target.closest('[data-osce],[data-osce-op],[data-osce-item],[data-osce-abre]');if(!b)return;
+  if(b.hasAttribute('data-osce-abre')){osceAbrir(b.getAttribute('data-osce-abre'));return;}
+  var k=b.getAttribute('data-osce'),p=osceProg(osceId),raiz=osceTelaEl;
+  if(k==='todos'){osceMeusTodos=true;osceMeus();return;}
+  if(k==='sair'){osceFechar();return;}
+  if(!p||osceLendo)return;
+  var op=b.getAttribute('data-osce-op'),it=b.getAttribute('data-osce-item');
+  if(op){osceMarcada=op;raiz.querySelectorAll('[data-osce-op]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});raiz.querySelector('[data-osce="responder"]').disabled=false;return;}
+  if(k==='conferir'){var t=((document.getElementById('osce-ta')||{}).value||'').trim();if(t.length<3){notify('Escreva a sua resposta.','err');return;}osceConfere(t.slice(0,1500));return;}
+  if(k==='pular'){osceGrava(osceId,p.n-1,[],[],'pulou');osceTela();osceVai('osce-gab');return;}
+  if(it!==null){var n=p.n-1,v=p.i[n].slice();v[it]=v[it]?0:1;osceGrava(osceId,n,v,p.x[n],p.q[n]);var R=raiz.querySelector('.osce-agora'),L=raiz.querySelector('.osce-rola'),a1=R.scrollTop,a2=L.scrollTop;osceTela();raiz.querySelector('.osce-agora').scrollTop=a1;raiz.querySelector('.osce-rola').scrollTop=a2;var f=raiz.querySelector('[data-osce-item="'+it+'"]');if(f)try{f.focus({preventScroll:true});}catch(e){}return;}
+  if(k==='responder'&&osceMarcada){p.l[p.n-1]=osceMarcada;osceMarcada='';p.at=Date.now();osceSalva();osceTela();osceVai('osce-gab');return;}
+  if(k==='seguir'){p.n++;p.at=Date.now();osceSalva();osceTela();osceVai('osce-atual');return;}
+  if(k==='refazer'){osceMapa()[osceId]={l:[],n:0,at:Date.now()};osceSalva();osceTela();osceVai('');}
+});
+// Painel do professor: ler, resolver como aluno e tirar do ar. Quem libera o caso é o pente fino (redator, revisor e uma
+// conferência às cegas), por pedido dele em 23/12/2026: "Eu não consigo olhar todos os casos para aprovar, então eu tenho que confiar em você".
+var osceAdm=null,osceAdmVer='',osceAdmSub='';
+function admOsceHTML(){return admCabHTML('Conteúdo','OSCE','')+'<div class="adm-pc" id="osce-adm"><div id="osce-adm-lista"><div class="empty">Carregando…</div></div></div>';}
+function admOsceCarrega(){osceRpc('endodirect_osce_admin').then(function(d){osceAdm=Array.isArray(d)?d:[];admOsceLista();}).catch(function(){var e=document.getElementById('osce-adm-lista');if(e)e.innerHTML='<div class="empty">Não foi possível carregar os casos agora.</div>';});}
+function admOsceLista(){
+  var el=document.getElementById('osce-adm-lista');if(!el||!osceAdm)return;
+  if(!osceAdmVer)osceAdmVer=osceAdm.some(function(x){return x.status==='aprovado';})?'aprovado':'rascunho';
+  var n=function(s){return osceAdm.filter(function(x){return x.status===s;}).length;},L=osceAdm.filter(function(x){return x.status===osceAdmVer&&(!osceAdmSub||x.sub===osceAdmSub);});
+  var subs=DIR_SUBS.filter(function(s){return osceAdm.some(function(x){return x.sub===s;});});
+  el.innerHTML='<div class="osce-go" style="margin-bottom:1rem"><div class="seg seg-comp" role="radiogroup" aria-label="Situação">'+[['aprovado','No ar'],['rascunho','Fora do ar']].map(function(o){return '<label style="text-transform:none;letter-spacing:0"><input type="radio" name="osce-adm-ver" value="'+o[0]+'"'+(osceAdmVer===o[0]?' checked':'')+'> '+o[1]+' ('+n(o[0])+')</label>';}).join('')+'</div>'
+    +'<select id="osce-adm-sub" aria-label="Subespecialidade" style="max-width:260px"><option value="">Todas as subespecialidades</option>'+subs.map(function(s){return '<option value="'+esc(s)+'"'+(s===osceAdmSub?' selected':'')+'>'+esc(rotuloSubesp(s))+'</option>';}).join('')+'</select></div>'
+    +(L.length?'<div class="osce-adm">'+L.map(function(x){var pub=x.status==='aprovado';return '<div><span><b>'+esc(x.tema)+'</b><small>'+esc(rotuloSubesp(x.sub))+' · '+esc(x.titulo)+'</small></span><span class="bts"><button class="btn btn-outline btn-sm" data-osce-ler="'+esc(x.id)+'">Ler caso</button><button class="btn btn-outline btn-sm" data-osce-testa="'+esc(x.id)+'">Resolver como aluno</button><button class="btn '+(pub?'btn-outline':'btn-primary')+' btn-sm" data-osce-pub="'+esc(x.id)+'">'+(pub?'Tirar do ar':'Pôr no ar')+'</button></span></div>';}).join('')+'</div>':'<div class="empty">'+(osceAdmVer==='rascunho'?'Nenhum caso fora do ar.':'Nenhum caso no ar.')+'</div>');
+}
+document.addEventListener('change',function(ev){var t=ev.target;if(!t)return;if(t.name==='osce-adm-ver'){osceAdmVer=t.value;admOsceLista();}else if(t.id==='osce-adm-sub'){osceAdmSub=t.value;admOsceLista();}});
+document.addEventListener('click',function(ev){
+  var b=ev.target.closest&&ev.target.closest('[data-osce-ler],[data-osce-testa],[data-osce-pub]');if(!b)return;
+  if(b.hasAttribute('data-osce-ler')){osceAbrir(b.getAttribute('data-osce-ler'),true);return;}
+  if(b.hasAttribute('data-osce-testa')){osceAbrir(b.getAttribute('data-osce-testa'),false,true);return;}
+  var id=b.getAttribute('data-osce-pub'),x=(osceAdm||[]).filter(function(y){return y.id===id;})[0];if(!x)return;var pub=x.status!=='aprovado';b.disabled=true;
+  osceRpc('endodirect_osce_aprovar',{p_id:id,p_aprovar:pub}).then(function(){x.status=pub?'aprovado':'rascunho';osceLista=null;notify(pub?'Caso no ar.':'Caso fora do ar.','ok');if(osceTelaEl)osceTela();else admOsceLista();}).catch(function(){b.disabled=false;notify('Não foi possível salvar agora.','err');});
+});
+function osceAdmBotao(id){var x=(osceAdm||[]).filter(function(y){return y.id===id;})[0];return x?'<button class="btn '+(x.status==='aprovado'?'btn-outline':'btn-primary')+' btn-lg" data-osce-pub="'+esc(id)+'">'+(x.status==='aprovado'?'Tirar do ar':'Pôr no ar')+'</button>':'';}
 genRxCase=function(){
   if(!consumeTrial('rx'))return;
   var sub=document.getElementById('rx-sub').value;
@@ -40936,7 +40978,8 @@ document.addEventListener('DOMContentLoaded',function(){
   // PRESCRIÇÃO
   document.getElementById('btn-rx-gen').addEventListener('click',genRxCase);
   // Tema por subespecialidade nas duas ferramentas (ver temasDaSub).
-  var _simSub=document.getElementById('sim-sub');if(_simSub)_simSub.addEventListener('change',function(){popularTemas('sim-tema',_simSub.value);});
+  var _simSub=document.getElementById('sim-sub');if(_simSub)_simSub.addEventListener('change',function(){popularTemas('sim-tema',_simSub.value);osceConta();});
+  var _simTema=document.getElementById('sim-tema');if(_simTema)_simTema.addEventListener('change',osceConta);
   var _rxSub=document.getElementById('rx-sub');if(_rxSub)_rxSub.addEventListener('change',function(){popularTemas('rx-tema',_rxSub.value);});
   try{popularTemasFerramentas();}catch(e){}
   document.getElementById('btn-rx-eval').addEventListener('click',evalRx);
