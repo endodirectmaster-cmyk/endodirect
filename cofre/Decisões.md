@@ -8,6 +8,14 @@ atualizado: 2026-12-23
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **⚖️ CINCO DIVERGÊNCIAS ENTRE DIRETRIZES RESOLVIDAS NOS CAPÍTULOS (2026-12-23, só banco).** Professor: *"Aplicar as cinco"*. IOP
+  (transdérmica preferida com risco cardiovascular, obesidade ou enxaqueca com aura), checkpoint (ESE 2022 começa a levotiroxina
+  com 1,0 µg/kg/dia), RED-S (Coalizão 2025: Z abaixo de −1,0 na modalidade com impacto), hipertrigliceridemia (insulina na
+  pancreatite: ibero-latino-americana 2026 x posicionamento brasileiro 2023) e Klinefelter. Neste último, a sugestão que levei a ele
+  ("dado mais recente, cerca de 4 vezes") era imprecisa: o registro sueco é de 2016, e a revisão sistemática de 2024
+  (10.1016/j.breast.2024.103827) calcula 18 vezes. O capítulo traz os três números. **Lição:** "mais recente" se confere na data do
+  estudo, não na da revisão que o cita. A tabela do progestágeno na IOP fica como está. Antes e depois em
+  `bkp_cinco_escolhas_20261223`.
 - **🤰 ÁCIDO ACETILSALICÍLICO NA GESTAÇÃO: JANELA DA SBD 2026 (2026-12-23, só banco).** Professor: *"Adota a janela do SBD 2026"*.
   Início idealmente entre 12 e 16 semanas, até 20 ainda pode haver benefício; o uso até o parto continua. Quatro trechos: capítulo
   "Diabetes e Gestação" (resumo e pontos-chave), aula "Diabetes na Gestação" do EndoTEEM (resumo) e comentário da questão autoral
