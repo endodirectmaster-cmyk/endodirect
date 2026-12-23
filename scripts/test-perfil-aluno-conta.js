@@ -38,7 +38,11 @@ ok('🧨 sem o cartão "Seu plano" duplicado', !/id="perfil-plan-card"/.test(htm
 const rp = corpo('renderPerfil');
 const desenha = rp.indexOf('body.innerHTML='), face = rp.lastIndexOf('faceIdPerfilRender()');
 ok('🧨 o Face ID é desenhado depois do corpo (o lugar dele está no corpo)', desenha > 0 && face > desenha && rp.indexOf('faceIdPerfilRender()') > desenha);
-ok('ordem: Tema, Face ID, Meus aparelhos, Assinatura e conta, Lembrete diário (27/11/2026), Assistente (23/12/2026), Questão do Dia, Newsletter, Sua opinião', /themeCardHTML\(\)\+'<div id="perfil-faceid" style="display:none;margin-top:1rem"><\/div>'\+'<div id="perfil-aparelhos" style="display:none;margin-top:1rem"><\/div>'\+assinaturaCard\+lembreteCardHTML\(\)\+assistenteCardHTML\(\)\+qdCard\+nlCard\n[^\n]*\n\s*\+'<div class="card" style="margin-top:1rem"><div class="card-head"><span class="card-title">💬 Sua opinião/.test(rp));
+ok('perfil compacto (23/12/2026): identificação e assistente no topo; Conta, Estudo e Aplicativo em itens que abrem com um toque',
+  /class="card pf-eu"[\s\S]*assistenteCardHTML\(\)[\s\S]*<h2>Conta<\/h2>'\+pfItem\('dados',[^\n]*,inner\)\+pfItem\('aparelhos',[^\n]*id="perfil-aparelhos"[^\n]*\)\+pfItem\('conta',[^\n]*,assinaturaCard\)[\s\S]*<h2>Estudo<\/h2>'\+pfItem\('lembrete',[^\n]*,lembreteCardHTML\(\)\)\+pfItem\('qotd',[^\n]*,qdCard\)\+pfItem\('news',[^\n]*,nlCard\)[\s\S]*<h2>Aplicativo<\/h2>'\+pfItem\('aparencia',[^\n]*,themeCardHTML\(\)\)\+'<div id="perfil-faceid" style="display:none"><\/div>'\+pfItem\('opiniao',[^\n]*,opiniaoCard\)/.test(rp));
+ok('🧨 link direto para excluir a conta ou para a Questão do Dia abre o item recolhido antes de rolar', /pfAbre\('conta'\);var _ce=document\.getElementById\('perfil-excluir'\)/.test(html) && /pfAbre\('qotd'\);var _cq=document\.getElementById\('perfil-qotd'\)/.test(html));
+ok('🧨 o resumo de cada item é refeito depois de um toque (nunca mostra o valor antigo)', /closest\('#perfil-body'\)\)setTimeout\(function\(\)\{try\{pfResumos\(\);/.test(html));
+ok('🧨 todo item tem resumo', ['dados', 'aparelhos', 'conta', 'lembrete', 'qotd', 'news', 'aparencia', 'opiniao'].every((k) => new RegExp('[{,\\s]' + k + ':').test(corpo('pfResumos'))));
 ok('🧨 cartão único "Assinatura e conta" com a exclusão dentro (sem cartão de exclusão separado)', /💳 Assinatura e conta/.test(rp) && /\(podeExcluirConta\(\)\?excluirContaCardHTML\(\):''\)\+'<\/div>';/.test(rp) && !/excluirCard/.test(rp));
 ok('cancelar assinatura continua no cartão', /id="btn-pf-cancel-sub">Cancelar assinatura/.test(rp));
 

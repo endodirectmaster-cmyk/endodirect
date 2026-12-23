@@ -1161,7 +1161,25 @@ textarea{resize:vertical;line-height:1.6}
 .sf-comparar{margin:.65rem auto 0;max-width:30rem;font-size:.86rem;line-height:1.5;color:var(--tx);background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:.45rem 1rem}
 .sf-comparar b{color:var(--gold)}
 .pf-lb-liga{display:flex;align-items:center;gap:.45rem;font-size:.84rem;font-weight:600;margin-bottom:.6rem;cursor:pointer}
-.pf-as-p{font-size:.82rem;color:var(--t2);margin:.1rem 0 .8rem;line-height:1.6;text-align:justify}.pf-as-t{margin:0 0 .9rem;padding:.8rem .95rem;border:1px solid var(--bd2);border-radius:12px;background:var(--s2);color:var(--tx);font-size:.86rem;line-height:1.6;overflow-wrap:anywhere}.pf-as-n{font-size:.74rem;color:var(--t2);margin:.8rem 0 0;line-height:1.55}.pf-as-n a{color:var(--blue2)}.pf-as-bt{min-height:44px;padding:.6rem 1.3rem;text-decoration:none}.pf-as-d{margin-top:.8rem}.pf-as-d summary{cursor:pointer;font-size:.82rem;color:var(--blue2);min-height:36px;display:flex;align-items:center}.pf-as-d .pf-as-t{margin-top:.5rem}
+#perfil-body{max-width:1560px;padding:0 1.5rem 2rem}#perfil-body .pf-ph{padding-left:0;padding-right:0;padding-bottom:.7rem}@media(max-width:900px){#perfil-body{padding:0 .85rem 1.5rem}}
+.pf-topo{display:grid;gap:1rem;margin-bottom:1.3rem;grid-template-columns:minmax(0,1fr)}
+.pf-eu{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:1rem;align-items:center;margin:0}.pf-eu .tb-avatar{width:56px;height:56px;font-size:1.3rem;background:var(--navy);border-radius:14px;cursor:default}
+.pf-eu-t{display:grid;gap:.1rem;font-size:.84rem;color:var(--t2);line-height:1.4}.pf-eu-t b{font-size:1.2rem;font-weight:800;color:var(--tx);line-height:1.2}.pf-eu-m{overflow-wrap:anywhere}.pf-eu .btn{min-height:40px}
+.pf-as{background:#111d35;border:1px solid #2c3c6a;color:#fff;border-radius:var(--r);padding:1.05rem 1.15rem;min-width:0}.pf-as h2{font-size:1.05rem;font-weight:800;margin:0 0 .3rem;line-height:1.3}
+.pf-as p{margin:0 0 .8rem;color:#c3cee3;font-size:.86rem;line-height:1.55}.pf-as a:not(.btn){color:#8fb2ff}
+.pf-as .pf-as-bt{background:#f5b32c;color:#1a1408;font-weight:700;min-height:44px;padding:.6rem 1.35rem;text-decoration:none}.pf-as .pf-as-bt:hover{background:#ffc248}
+.pf-as-ok{margin-top:.7rem;padding:.7rem .9rem;border:1px solid #34d399;border-radius:12px;background:#1c2a48;color:#e9eef8;font-size:.88rem;line-height:1.5}.pf-as-ok.pf-as-erro{border-color:#f87171}.pf-as-d{margin-top:.55rem}.pf-as-d summary{cursor:pointer;font-size:.84rem;color:#8fb2ff;min-height:34px;display:inline-flex;align-items:center;list-style:none}.pf-as-d summary::-webkit-details-marker{display:none}.pf-as-d[open] summary{margin-bottom:.3rem}
+.pf-as-t{margin:0 0 .8rem;padding:.75rem .9rem;border:1px solid #34467a;border-radius:12px;background:#1c2a48;color:#e9eef8;font-size:.84rem;line-height:1.55;overflow-wrap:anywhere}.pf-as-l{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:.8rem}.pf-as-l .btn{min-height:40px;text-decoration:none;background:none;border:1px solid #5a6fa8;color:#fff}
+.pf-grupos{display:grid;gap:1.2rem;align-items:start;grid-template-columns:minmax(0,1fr)}.pf-grupos section{min-width:0}.pf-grupos h2{font-size:.86rem;font-weight:700;color:var(--t2);margin:0 0 .5rem .2rem}
+.pf-item{background:var(--surface);border:1px solid var(--bd);border-radius:12px}.pf-item+.pf-item,#perfil-faceid+.pf-item,.pf-item+#perfil-faceid{margin-top:.55rem}
+.pf-item>summary{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:.7rem;align-items:center;padding:.75rem .95rem;min-height:60px;cursor:pointer;list-style:none;border-radius:12px}.pf-item>summary::-webkit-details-marker{display:none}
+.pf-item>summary::after{content:'';width:8px;height:8px;border-right:2px solid var(--t2);border-bottom:2px solid var(--t2);transform:rotate(45deg);margin-right:.3rem;transition:transform .15s}.pf-item[open]>summary::after{transform:rotate(-135deg)}
+.pf-item>summary:hover{background:var(--s2)}.pf-item>summary:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.pf-item i{font-style:normal;font-size:1.15rem;text-align:center}.pf-item summary b{display:block;font-size:.9rem;font-weight:700;line-height:1.3}.pf-item summary small{display:block;font-size:.78rem;color:var(--t2);line-height:1.35;margin-top:.1rem}
+.pf-cont{padding:.2rem .95rem 1rem;border-top:1px solid var(--bd)}.pf-cont .card{background:none;border:0;box-shadow:none;padding:.7rem 0 0;margin:0!important;border-radius:0}.pf-cont .card>.card-head{display:none}
+.pf-cont .pf-qd-grade{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}#perfil-faceid .card{margin:.55rem 0 0;border-radius:12px}
+@media(min-width:1000px){.pf-topo:not(.so){grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);align-items:stretch}.pf-eu{grid-template-columns:auto minmax(0,1fr);align-content:center}.pf-eu .btn{grid-column:2;justify-self:start}.pf-grupos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.pf-eu{grid-template-columns:auto minmax(0,1fr)}.pf-eu .btn{grid-column:1/-1;width:100%;justify-content:center}.pf-as .pf-as-bt{width:100%;justify-content:center}}
 .pf-lb-linha{display:flex;gap:.6rem 1rem;flex-wrap:wrap;margin-bottom:.8rem;font-size:.8rem;color:var(--t2)}
 .pf-lb-linha select{margin-left:.35rem;font-size:16px}
 .pf-lb-push{font-size:.76rem;color:var(--gold);line-height:1.5;margin:0 0 .8rem;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
@@ -10135,8 +10153,9 @@ function tpImprimir(pac){
   w.document.write(doc);w.document.close();w.focus();setTimeout(function(){try{w.print();}catch(e){}},500);
 }
 function tpCopiar(txt,msg){
-  var ok=function(){try{notify(msg||'Resumo copiado.','ok');}catch(e){}};
-  var velho=function(){try{var ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var v=document.execCommand('copy');document.body.removeChild(ta);if(v)ok();}catch(e){}};
+  // `msg` em função recebe se copiou ou não (o card do assistente mostra o aviso fixo, e não o que some em 3 s)
+  var fn=typeof msg==='function',ok=function(){try{if(fn)msg(true);else notify(msg||'Resumo copiado.','ok');}catch(e){}};
+  var velho=function(){try{var ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var v=document.execCommand('copy');document.body.removeChild(ta);if(v)ok();else if(fn)msg(false);}catch(e){if(fn)msg(false);}};
   try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,velho);return;}}catch(e){}
   velho();
 }
@@ -36552,6 +36571,19 @@ function userEmailDisplay(u){
   if(u.email==='google')return(u.name||'')+'@gmail.com';
   return u.email||'';
 }
+var pfAberto='';
+function pfItem(id,ico,tit,corpo){return '<details class="pf-item" name="pf-item" data-pf="'+id+'"'+(pfAberto===id?' open':'')+'><summary><i aria-hidden="true">'+ico+'</i><span><b>'+tit+'</b><small data-pf-res="'+id+'"></small></span></summary><div class="pf-cont">'+corpo+'</div></details>';}
+function pfAbre(id){var d=document.querySelector('.pf-item[data-pf="'+id+'"]');if(d)d.open=true;return d;}
+// Resumo de cada item, refeito a cada toque no Perfil (salvar, trocar tema): nunca mostra o valor antigo.
+function pfResumos(){
+  var prof=(currentUser&&currentUser.profile)||lsGet('user_profile')||{},l=lembretePref(),n=qotdSubsLista().length,f=qotdSubsFora().length,nl=Array.isArray(prof.newsletterSubs)?prof.newsletterSubs.length:0,pk=currentPlanKey();
+  var r={dados:[prof.residencia||prof.graduacao||prof.especialidade,prof.crm?'CRM '+prof.crm+(prof.uf?'/'+prof.uf:''):''].filter(Boolean).join(' · ')||'Contato, instituição e CRM',aparelhos:'Até 2 aparelhos por conta',
+    conta:(pk==='gold'?'Gold':(pk?'Standard':'Degustação'))+' · cancelar ou excluir',lembrete:l.on?('Todo dia às '+l.h+'h · '+l.q+' questões'):'Desligado',qotd:f?(n-f)+' de '+n+' subespecialidades':'Todas as subespecialidades',
+    news:nl?nl+(nl>1?' temas':' tema'):'Destaques gerais do dia',aparencia:(currentTheme()==='light'?'Claro':'Escuro')+' · texto '+currentFonteTexto(),opiniao:'Fale direto com o professor'};
+  document.querySelectorAll('[data-pf-res]').forEach(function(e){e.textContent=r[e.getAttribute('data-pf-res')]||'';});
+}
+document.addEventListener('click',function(ev){if(ev.target&&ev.target.closest&&ev.target.closest('#perfil-body'))setTimeout(function(){try{pfResumos();}catch(e){}},60);});
+document.addEventListener('toggle',function(ev){var t=ev.target;if(t&&t.classList&&t.classList.contains('pf-item')){if(t.open)pfAberto=t.getAttribute('data-pf');else if(pfAberto===t.getAttribute('data-pf'))pfAberto='';}},true);
 function renderPerfil(){
   var body=document.getElementById('perfil-body');
   if(!body)return;
@@ -36642,11 +36674,17 @@ function renderPerfil(){
     +(_planK==='gold'?'':'<button class="btn btn-primary" id="btn-pf-upgrade">'+(_planK?'⬆️ Fazer upgrade':'✨ Assinar agora')+'</button>')
     +(_planK?'<button class="btn btn-outline" id="btn-pf-cancel-sub">Cancelar assinatura</button>':'')
     +'</div>'+(podeExcluirConta()?excluirContaCardHTML():'')+'</div>';
-  body.innerHTML='<div class="ph" style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:.6rem"><div><h1>Meu perfil</h1></div>'+(perfilEdit?'':'<button class="btn btn-primary" id="btn-perfil-edit">✏️ Editar perfil</button>')+'</div>'
-    +'<div class="card" style="margin-bottom:1rem"><div style="display:flex;align-items:center;gap:1rem"><div class="tb-avatar" style="width:58px;height:58px;font-size:1.3rem;background:var(--navy);border-radius:14px">'+esc(nome.charAt(0))+'</div><div style="flex:1"><div style="font-size:1.3rem;font-weight:800">'+esc(nome)+'</div><div style="font-size:.8rem;color:var(--t2)">'+esc(label)+'</div>'+(meuEmbaixador?'<div style="margin-top:.35rem"><span class="tag" style="background:rgba(234,179,8,.15);color:#eab308;font-weight:700">🏅 Embaixador Endodirect</span></div>':'')+'<div style="margin-top:.4rem"><span class="tag tag-blue">'+esc(email)+'</span></div></div></div></div>'
-    +inner+(perfilEdit?'':themeCardHTML()+'<div id="perfil-faceid" style="display:none;margin-top:1rem"></div>'+'<div id="perfil-aparelhos" style="display:none;margin-top:1rem"></div>'+assinaturaCard+lembreteCardHTML()+assistenteCardHTML()+qdCard+nlCard
-      // Feedback espontâneo também no Perfil (17/11/2026; saiu do topo). O convite automático (+30 dias) segue.
-      +'<div class="card" style="margin-top:1rem"><div class="card-head"><span class="card-title">💬 Sua opinião</span></div><p style="font-size:.78rem;color:var(--t2);margin:0 0 .7rem">Elogios, sugestões e críticas sobre a plataforma vão direto ao professor.</p><button type="button" class="btn btn-outline btn-sm" id="perfil-feedback">Enviar feedback</button></div>');
+  // PERFIL COMPACTO (12/2026; professor: "ficou muito extenso, com muitas informações [...] esse botão ele vai ficar escondido").
+  // Cada cartão antigo vira um item que mostra o resumo e abre com um toque; o assistente fica em destaque no topo.
+  var opiniaoCard='<div class="card"><p style="font-size:.82rem;color:var(--t2);margin:0 0 .7rem">Elogios, sugestões e críticas sobre a plataforma vão direto ao professor.</p><button type="button" class="btn btn-outline btn-sm" id="perfil-feedback">Enviar feedback</button></div>';
+  body.innerHTML='<div class="ph pf-ph"><h1>Meu perfil</h1></div>'
+    +'<div class="pf-topo'+(perfilEdit?' so':'')+'"><div class="card pf-eu"><div class="tb-avatar">'+esc(nome.charAt(0))+'</div><div class="pf-eu-t"><b>'+esc(nome)+'</b><span>'+esc(label)+'</span><span class="pf-eu-m">'+esc(email)+'</span>'+(meuEmbaixador?'<span class="tag" style="background:rgba(234,179,8,.15);color:#eab308;font-weight:700;justify-self:start">🏅 Embaixador Endodirect</span>':'')+'</div>'
+    +(perfilEdit?'':'<button class="btn btn-outline" id="btn-perfil-edit">Editar perfil</button>')+'</div>'+(perfilEdit?'':assistenteCardHTML())+'</div>'
+    +(perfilEdit?inner:'<div class="pf-grupos">'
+      +'<section><h2>Conta</h2>'+pfItem('dados','👤','Dados cadastrados',inner)+pfItem('aparelhos','📱','Meus aparelhos','<div id="perfil-aparelhos" style="display:none"></div>')+pfItem('conta','💳','Assinatura e conta',assinaturaCard)+'</section>'
+      +'<section><h2>Estudo</h2>'+pfItem('lembrete','⏰','Lembrete diário de estudo',lembreteCardHTML())+pfItem('qotd','🧠','Questão do Dia: subespecialidades',qdCard)+pfItem('news','📬','Newsletter: temas de interesse',nlCard)+'</section>'
+      +'<section><h2>Aplicativo</h2>'+pfItem('aparencia','🎨','Aparência',themeCardHTML())+'<div id="perfil-faceid" style="display:none"></div>'+pfItem('opiniao','💬','Sua opinião',opiniaoCard)+'</section></div>');
+  pfResumos();
   wirePerfil();
   try{lembreteLigar();}catch(e){}
   try{faceIdPerfilRender();}catch(e){}
@@ -36655,12 +36693,12 @@ function renderPerfil(){
   // Vindo do arquivo da Questão do Dia ("Escolher no perfil"): rola até o cartão do filtro.
   if(perfilRolarQotd&&!perfilEdit){
     perfilRolarQotd=false;
-    var _cq=document.getElementById('perfil-qotd');
+    pfAbre('qotd');var _cq=document.getElementById('perfil-qotd');
     if(_cq&&_cq.scrollIntoView)setTimeout(function(){try{_cq.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}},150);
   }
   if(perfilRolarExclusao&&!perfilEdit){
     perfilRolarExclusao=false;
-    var _ce=document.getElementById('perfil-excluir');
+    pfAbre('conta');var _ce=document.getElementById('perfil-excluir');
     if(_ce&&_ce.scrollIntoView)setTimeout(function(){try{_ce.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}},150);
   }
 }
@@ -36693,13 +36731,24 @@ function lembreteFuso(){try{return Intl.DateTimeFormat().resolvedOptions().timeZ
 var ASSISTENTE_PEDIDO='Todo dia às 8h (horário de Brasília), consulte https://www.endodirect.com.br/novidades.json e me mostre apenas os itens novos (compare pelo campo "id"): a Questão do Dia, com o texto do campo "mensagem" sem mudar nada, a imagem do campo "imagem_url" quando houver e sem responder à questão; e também Breaking News, comunicados, videoaulas e podcasts novos do Endodirect. Se eu tiver o WhatsApp conectado, mande por lá. Se não houver nada novo, não me mande nada.';
 function assistenteLink(){return 'https://muse.ai/?prompt='+encodeURIComponent(ASSISTENTE_PEDIDO);}
 function assistenteCardHTML(){
-  return '<div class="card" id="perfil-assistente" style="margin-top:1rem"><div class="card-head"><span class="card-title">🤖 Conecte seu assistente ao Endodirect</span></div>'
-    +'<p class="pf-as-p">Receba a Questão do Dia e as novidades toda manhã pelo Muse, o assistente da Meta. Toque no botão: o Muse abre com a mensagem escrita, e você só envia. Se ela não aparecer, cole, porque já foi copiada. É uma vez só.</p>'
-    +'<a class="btn btn-primary pf-as-bt" id="btn-pf-as" href="'+esc(assistenteLink())+'" target="_blank" rel="noopener">Conectar meu assistente</a>'
-    +'<details class="pf-as-d"><summary>Prefiro pela conversa do WhatsApp</summary><p class="pf-as-p">Copie a mensagem, abra a sua conversa com o Muse no WhatsApp, cole e envie.</p><blockquote class="pf-as-t">'+esc(ASSISTENTE_PEDIDO)+'</blockquote><button type="button" class="btn btn-outline" id="btn-pf-as-copia">Copiar mensagem</button></details>'
-    +'<p class="pf-as-n">O gabarito comentado continua na plataforma. O Muse está chegando aos poucos ao Brasil e não funciona no WhatsApp Business. <a href="https://ai.meta.com/muse/" target="_blank" rel="noopener">O que é o Muse</a>.</p></div>';
+  return '<div class="pf-as" id="perfil-assistente"><h2>Conecte seu assistente ao Endodirect</h2>'
+    +'<p>A Questão do Dia e as novidades chegam toda manhã pelo Muse, o assistente da Meta. Toque no botão para copiar a instrução, cole na sua conversa com o Muse no WhatsApp e envie. É uma vez só.</p>'
+    +'<button type="button" class="btn pf-as-bt" id="btn-pf-as">Conectar meu assistente</button><div class="pf-as-ok" id="pf-as-ok" role="status" hidden></div>'
+    +'<details class="pf-as-d"><summary>Ver a mensagem ou usar outro assistente</summary><blockquote class="pf-as-t">'+esc(ASSISTENTE_PEDIDO)+'</blockquote><div class="pf-as-l"><button type="button" class="btn" id="btn-pf-as-copia">Copiar mensagem</button><a class="btn" id="btn-pf-as-site" href="'+esc(assistenteLink())+'" target="_blank" rel="noopener">Abrir o Muse no navegador</a></div>'
+    +'<p>O gabarito comentado continua na plataforma. O Muse está chegando aos poucos ao Brasil e não funciona no WhatsApp Business. <a href="https://ai.meta.com/muse/" target="_blank" rel="noopener">O que é o Muse</a>.</p></details></div>';
 }
-document.addEventListener('click',function(ev){if(ev.target&&ev.target.closest&&ev.target.closest('#btn-pf-as-copia,#btn-pf-as'))tpCopiar(ASSISTENTE_PEDIDO,'Mensagem copiada. Agora é só enviar ao seu assistente.');});
+// O WhatsApp não mostra o Muse em "Enviar para" (professor, 22/12/2026): o botão copia e o aviso fica na tela.
+function assistenteCopiado(foi){
+  var a=document.getElementById('pf-as-ok');if(!a)return;
+  a.hidden=false;a.classList.toggle('pf-as-erro',!foi);
+  a.textContent=foi?'Instrução copiada. Abra sua conversa com o Muse no WhatsApp, cole e envie. É uma vez só.':'Este aparelho não deixou copiar. Selecione o texto abaixo e copie à mão.';
+  if(!foi){var d=document.querySelector('#perfil-assistente .pf-as-d');if(d)d.open=true;}
+}
+document.addEventListener('click',function(ev){
+  if(!ev.target||!ev.target.closest)return;
+  if(ev.target.closest('#btn-pf-as'))tpCopiar(ASSISTENTE_PEDIDO,assistenteCopiado);
+  else if(ev.target.closest('#btn-pf-as-copia,#btn-pf-as-site'))tpCopiar(ASSISTENTE_PEDIDO,'Mensagem copiada. Agora cole na conversa com o seu assistente.');
+});
 function lembreteCardHTML(){
   var l=lembretePref(),horas='',metas='';
   for(var h=5;h<=23;h++)horas+='<option value="'+h+'"'+(h===l.h?' selected':'')+'>'+(h<10?'0':'')+h+'h</option>';

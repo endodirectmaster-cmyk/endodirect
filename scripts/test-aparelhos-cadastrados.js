@@ -190,7 +190,7 @@ ok(/Este aparelho/.test(h) && (h.match(/data-aparelho-remover=/g) || []).length 
   ok(/if\(deviceSlot\.bloqueado&&deviceSlot\.uid===currentUser\.id\)return;/.test(corpo('deviceTick')), 'aparelho barrado: a batida de coração não fica pedindo vaga');
   ok(/signOut\(\{scope:'local'\}\)/.test(corpo('onSessionEvicted')), 'aparelho removido: sai só dele');
   ok(/try\{aparelhoBloqueadoFechar\(\);\}catch\(e\)\{\}/.test(corpo('doLogout')), 'Sair fecha a tela de bloqueio');
-  ok(/<div id="perfil-aparelhos" style="display:none;margin-top:1rem"><\/div>/.test(corpo('renderPerfil')) && /aparelhosPerfilRender\(\)/.test(corpo('renderPerfil')), 'Perfil: lugar do cartão e desenho');
+  ok(/pfItem\('aparelhos','📱','Meus aparelhos','<div id="perfil-aparelhos" style="display:none"><\/div>'\)/.test(corpo('renderPerfil')) && /aparelhosPerfilRender\(\)/.test(corpo('renderPerfil')), 'Perfil: lugar do cartão e desenho');
   ok(/'<div id="adm-aparelhos">'\+admAparelhosHTML\(\)\+'<\/div>/.test(html) && /carregaAdmAparelhos\(admAparelhosRedesenha,true\)/.test(html), 'Estudantes: painel de contas suspeitas carregado');
   ok(/client\.rpc\('endodirect_aparelhos_admin_liberar',\{p_user:uid,p_desconectar:desc\}\)/.test(html), 'painel: botões chamam a liberação');
   // FAQ (professor, 18/11: "frisar isso também no FAQ ... até no máximo 2 dispositivos e que não é permitido compartilhar usuário e senha")
