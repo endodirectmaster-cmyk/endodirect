@@ -30,9 +30,10 @@ const secs = [...sb.matchAll(/data-asec="([a-z]+)"/g)].map((m) => m[1]);
 // 08/12/2026: 'ref' e 'resumos' saíram do menu e viraram 'areas' (os nomes antigos seguem
 // aceitos em renderAdmSec, para o `adm_sec` guardado de quem já usava o painel).
 // 13/12/2026: entrou 'vids' (Videoaulas), logo abaixo de Áreas.
-['analytics', 'estudantes', 'parcerias', 'pendencias', 'cme', 'stories', 'qotdarq', 'mural', 'avisos', 'areas', 'vids', 'provas', 'cursos', 'conteudo', 'mapas', 'flashcards', 'favs', 'calc', 'consultorio', 'rx', 'chat', 'perfil', 'suporte']
+// 23/12/2026: entrou 'osce' (banco de casos), em Conteúdo, depois de Podcasts.
+['analytics', 'estudantes', 'parcerias', 'pendencias', 'cme', 'stories', 'qotdarq', 'mural', 'avisos', 'areas', 'vids', 'provas', 'cursos', 'conteudo', 'osce', 'mapas', 'flashcards', 'favs', 'calc', 'consultorio', 'rx', 'chat', 'perfil', 'suporte']
   .forEach((s) => ok(secs.indexOf(s) >= 0, '🧨 a seção ' + s + ' continua no menu do professor'));
-ok(secs.length === 23, 'nenhuma seção a mais nem a menos (' + secs.length + ')');
+ok(secs.length === 24, 'nenhuma seção a mais nem a menos (' + secs.length + ')');
 ok(secs.indexOf('areas') + 1 === secs.indexOf('vids'), 'Videoaulas logo abaixo de Áreas');
 ok(secs.indexOf('mural') + 1 === secs.indexOf('avisos'), 'Mural de artigos logo antes de Avisos aos alunos');
 const itens = [...sb.matchAll(/<button class="adm-nav[^"]*"[^>]*>([\s\S]*?)<\/button>/g)];

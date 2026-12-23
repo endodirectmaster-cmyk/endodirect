@@ -4420,6 +4420,72 @@ body.qz-aberto #aj,body.busca-aberta #aj,body.video-tocando #aj,body.teclado-abe
   body.aj-topo .aj-bt{display:none}body.aj-topo.aj-existe .tb-chat{display:inline-flex!important;width:42px;height:42px;border-color:rgba(245,179,44,.75);background:#111d35}
   body.aj-on:not(.aj-topo) .workspace{padding-bottom:calc(var(--tb-h) + var(--tb-b) + 78px)}
 }
+/* OSCE COM BANCO DE CASOS (12/2026): barra das etapas, "Até aqui", etapa atual e revisão do caso. */
+.osce-go .btn-primary{min-height:40px;padding:.5rem 1.2rem;font-size:.88rem}.osce-go{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}.osce-go span{font-size:.8rem;color:var(--t2)}
+.osce-h{font-size:1rem;font-weight:700;margin:1.4rem 0 .7rem}
+.osce-lin{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.osce-lin i{height:7px;border-radius:4px;background:var(--bd2)}.osce-lin i.c{background:var(--grn)}.osce-lin i.p{background:var(--gold)}.osce-lin i.e{background:var(--red)}.osce-lin i.a{background:var(--blue2)}
+.osce-meus{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:.85rem}
+.osce-card{background:var(--surface);border:1px solid var(--bd);border-radius:14px;padding:1rem 1.05rem;display:grid;gap:.6rem;align-content:start}
+.osce-card h3{font-size:1rem;line-height:1.3;margin:0;font-weight:700;text-wrap:balance}.osce-card small{font-size:.78rem;color:var(--t2)}
+.osce-card .btn{justify-self:start;margin-top:.15rem;min-height:38px;padding:.45rem 1.1rem;font-size:.86rem}
+.osce-tela{position:fixed;inset:0;z-index:955;display:flex;flex-direction:column;background:var(--bg);color:var(--tx);outline:0}
+.osce-barra{flex:0 0 auto;background:var(--surface);border-bottom:1px solid var(--bd);padding:calc(.45rem + env(safe-area-inset-top,0px)) max(1rem,env(safe-area-inset-right,0px)) .7rem max(1rem,env(safe-area-inset-left,0px))}
+.osce-barra>div:first-child{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1rem;margin-bottom:.3rem;font-size:.84rem;color:var(--t2)}
+.osce-barra b{color:var(--tx);font-weight:600;font-size:.92rem;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.osce-rola{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 max(1rem,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(1rem,env(safe-area-inset-left,0px));display:block}
+.osce-lado{max-width:760px;margin:0 auto;padding:1.2rem 0;border-bottom:1px solid var(--bd);font-size:.95rem;line-height:1.65}
+@media(max-width:700px){.osce-barra b{visibility:hidden}}
+@media(min-width:1080px){
+  .osce-barra{padding-left:1.6rem;padding-right:1.6rem}
+  .osce-rola.duas{display:grid;grid-template-columns:minmax(340px,27vw) minmax(0,1fr);overflow:hidden;padding:0}
+  .osce-rola.duas>*{min-height:0;overflow-y:auto;overscroll-behavior:contain}
+  .osce-lado{max-width:none;margin:0;width:100%;padding:1.4rem 1.4rem 2rem;border-bottom:0;border-right:1px solid var(--bd);background:var(--s2);font-size:.88rem;line-height:1.6}
+  .osce-rola.duas .osce-agora{padding:.4rem 2rem 2.5rem}
+}
+.osce-volta{background:none;border:0;color:var(--blue2);font:inherit;font-weight:600;font-size:.9rem;min-height:40px;padding:0 .6rem 0 0;cursor:pointer}
+.osce-corpo{max-width:760px;margin:0 auto;font-size:.95rem;line-height:1.65}
+.osce-corpo h2,.osce-lado h2{font-size:1.35rem;line-height:1.25;font-weight:800;margin:0;text-wrap:balance}.osce-corpo h3,.osce-lado h3{font-size:1rem;font-weight:700;margin:0}
+.osce-corpo p,.osce-lado p{margin:0;text-align:justify;hyphens:auto}
+.osce-bl{display:grid;gap:.85rem;padding:1.35rem 0;grid-template-columns:minmax(0,1fr)}.osce-bl+.osce-bl{border-top:1px solid var(--bd)}
+.osce-mom{color:var(--t2);font-weight:600;font-size:.86rem}
+.osce-ex{border:1px solid var(--bd);border-radius:12px;background:var(--surface);overflow:hidden}
+.osce-ex>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:.8rem;padding:.62rem .85rem;align-items:baseline;line-height:1.35;font-size:.9rem}
+.osce-ex>div+div{border-top:1px solid var(--bd)}.osce-ex small{display:block;color:var(--t2);font-size:.78rem}
+.osce-ex b{font-weight:600;font-variant-numeric:tabular-nums}.osce-ex .al b{color:var(--red)}.osce-ex .al b::after{content:' • alterado';font-weight:500;font-size:.78rem}
+.osce-fig{margin:0;border:1px solid var(--bd);border-radius:12px;overflow:hidden;background:var(--surface)}.osce-fig img{display:block;width:100%;max-height:62vh;object-fit:contain;background:#0b0f18;cursor:zoom-in}.osce-fig figcaption{padding:.6rem .85rem;font-size:.86rem;line-height:1.4}.osce-fig b{display:block;font-weight:600}.osce-fig a{color:var(--t2);font-size:.76rem;text-decoration:none}
+.osce-tela .osce-t2,.osce-tela .osce-per p{text-align:left;hyphens:none}.osce-tela p.osce-perg{font-size:1.08rem;line-height:1.4;font-weight:700;text-align:left;hyphens:none}
+.osce-ops{display:grid;gap:.6rem}
+.osce-op{display:grid;grid-template-columns:30px minmax(0,1fr);gap:.75rem;align-items:start;text-align:left;width:100%;background:var(--surface);color:var(--tx);border:1.5px solid var(--bd2);border-radius:12px;padding:.75rem .85rem;font:inherit;line-height:1.45}
+button.osce-op{cursor:pointer}button.osce-op:hover{border-color:var(--blue)}
+.osce-op>i{font-style:normal;font-weight:700;font-size:.88rem;width:28px;height:28px;border-radius:50%;background:var(--s2);border:1px solid var(--bd2);display:grid;place-items:center}
+.osce-op>span{padding-top:.15rem;min-width:0}.osce-op[aria-pressed=true]{border-color:var(--blue2);box-shadow:0 0 0 1px var(--blue2)}.osce-op[aria-pressed=true]>i{background:var(--blue);border-color:var(--blue);color:#fff}
+.osce-op.sim{border-color:var(--grn);background:var(--grn-l)}.osce-op.nao{border-color:var(--red);background:var(--red-l)}
+.osce-op.sim>i{background:var(--grn);border-color:var(--grn);color:#06210f}.osce-op.nao>i{background:var(--red);border-color:var(--red);color:#2a0707}
+.osce-op em{display:block;font-style:normal;font-weight:700;font-size:.82rem;margin-bottom:.1rem}
+.osce-tela .osce-op p{margin-top:.45rem;color:var(--t2);font-size:.88rem;line-height:1.55}
+.osce-pt{background:#111d35;color:#fff;border-radius:12px;padding:.95rem 1.05rem;font-weight:600;line-height:1.45}.osce-pt small{display:block;color:#f5b32c;font-weight:700;font-size:.82rem;margin-bottom:.2rem}
+.osce-corpo .btn-lg{width:100%;justify-content:center;min-height:48px;font-size:.95rem;border-radius:12px}
+.osce-tela details{border:1px solid var(--bd);border-radius:12px;background:var(--surface);padding:0 .95rem}
+.osce-tela summary{min-height:48px;padding:.55rem 0;display:flex;align-items:center;justify-content:space-between;gap:.7rem;font-weight:600;line-height:1.35;cursor:pointer;list-style:none}
+.osce-tela summary::-webkit-details-marker{display:none}.osce-tela summary::after{content:'+';font-size:1.3rem;color:var(--t2)}.osce-tela details[open]>summary::after{content:'–'}
+.osce-tela summary small{display:block;color:var(--t2);font-weight:500;font-size:.8rem}
+.osce-det{display:grid;gap:.8rem;padding:.2rem 0 1.05rem;grid-template-columns:minmax(0,1fr)}
+.osce-lado .osce-ex>div{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:.5rem;padding:.5rem .7rem;font-size:.84rem}.osce-ate{display:grid;gap:.55rem;grid-template-columns:minmax(0,1fr)}
+.osce-nota{font-size:2.2rem;font-weight:800;line-height:1}
+.osce-tela ul,.osce-tela ol{margin:0;padding-left:1.2rem;display:grid;gap:.55rem}.osce-tela li{text-align:justify;hyphens:auto}.osce-refs a{color:var(--blue2)}.osce-refs li{font-size:.84rem;text-align:left!important;overflow-wrap:anywhere}
+.osce-corpo textarea{width:100%;min-height:170px;field-sizing:content;max-height:55vh;font:inherit;font-size:16px;line-height:1.5;padding:.7rem .85rem;border-radius:12px;border:1.5px solid var(--bd2);background:var(--surface);color:var(--tx);resize:vertical}
+.osce-sua{background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:.8rem .95rem;white-space:pre-wrap}
+.osce-res{justify-self:start;border-radius:99px;padding:.25rem .85rem;font-weight:700;font-size:.86rem;border:1.5px solid var(--bd2)}.osce-res.c{border-color:var(--grn);background:var(--grn-l)}.osce-res.p{border-color:var(--gold);background:var(--gold-l,var(--s2))}.osce-res.e{border-color:var(--red);background:var(--red-l)}
+.osce-itens{display:grid;gap:.5rem}.osce-itens>*{display:grid;grid-template-columns:28px minmax(0,1fr);gap:.7rem;align-items:start;text-align:left;width:100%;background:var(--surface);color:var(--tx);border:1.5px solid var(--bd2);border-radius:12px;padding:.65rem .8rem;font:inherit;line-height:1.45;min-height:46px}
+.osce-itens>button{cursor:pointer}@media(hover:hover){.osce-itens>button:hover{border-color:var(--blue2)}}.osce-itens i{font-style:normal;font-weight:800;width:24px;height:24px;border-radius:7px;border:1.5px solid var(--bd2);display:grid;place-items:center;font-size:.86rem}
+.osce-itens .ok{border-color:var(--grn);background:var(--grn-l)}.osce-itens .ok i{background:var(--grn);border-color:var(--grn);color:#06210f}
+.osce-per{border:1.5px solid var(--red);background:var(--red-l);border-radius:12px;padding:.8rem .95rem;display:grid;gap:.35rem}
+.osce-conf{display:flex;align-items:center;gap:.7rem;color:var(--t2);font-weight:600}.osce-conf i{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--bd2);border-top-color:var(--blue2);animation:osce-gira .8s linear infinite}@keyframes osce-gira{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){.osce-conf i{animation-duration:3s}}
+.osce-t2{color:var(--t2);font-size:.84rem}
+.osce-adm{display:grid;gap:.6rem}.osce-adm>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.8rem;align-items:center;background:var(--surface);border:1px solid var(--bd);border-radius:12px;padding:.75rem .9rem}
+#osce-adm select{min-height:38px}.osce-adm b{display:block;font-size:.92rem;line-height:1.3}.osce-adm small{color:var(--t2);font-size:.8rem}.osce-adm .bts{display:flex;gap:.45rem;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:600px){.osce-adm>div{grid-template-columns:minmax(0,1fr)}.osce-adm .bts{justify-content:flex-start}.osce-go .btn{width:100%;justify-content:center;min-height:46px}}
 /* BANCO, SIMULADO E OSCE MAIS ENXUTOS (30/11/2026; professor, com prints: "Banco de questões ainda aparecendo o número
    de questões após a palavra estudar no botão azul. Botões de simulado cronometrado e OSCE, caso clínico, ainda muito
    grandes"). Banco: resumo e "▶ Estudar" (sem o número) na mesma linha. Simulado e OSCE: escolhas em botões compactos,
@@ -7231,6 +7297,7 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
               <button class="adm-nav" data-asec="provas"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M7.8 9l1.5 1.5 2.6-2.7M14 9.5h2.8M7.8 15l1.5 1.5 2.6-2.7M14 15.5h2.8"/></svg><span class="sb-tx">Provas &amp; Questões</span></button>
               <button class="adm-nav" data-asec="cursos"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.2 9.2v5.6l4.6-2.8z"/></svg><span class="sb-tx">Cursos</span></button>
               <button class="adm-nav" data-asec="conteudo"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15.5V13a8 8 0 0 1 16 0v2.5"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.6"/></svg><span class="sb-tx">Podcasts</span></button>
+              <button class="adm-nav" data-asec="osce"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v5.5a4 4 0 0 0 8 0V3.5"/><path d="M10 13v1.5a5 5 0 0 0 10 0V12"/><circle cx="20" cy="10" r="2"/></svg><span class="sb-tx">OSCE</span></button>
               <button class="adm-nav" data-asec="mapas"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="6" r="1.9"/><circle cx="19" cy="6" r="1.9"/><circle cx="5" cy="18" r="1.9"/><circle cx="19" cy="18" r="1.9"/><path d="M6.5 7.3l3.4 3M17.5 7.3l-3.4 3M6.5 16.7l3.4-3M17.5 16.7l-3.4-3"/></svg><span class="sb-tx">Mapas Mentais</span></button>
               <button class="adm-nav" data-asec="flashcards"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="13.5" height="11.5" rx="2"/><path d="M7.5 7.5V6A1.5 1.5 0 0 1 9 4.5h10.5A1.5 1.5 0 0 1 21 6v9a1.5 1.5 0 0 1-1.5 1.5h-3"/></svg><span class="sb-tx">Flashcards</span></button>
               <button class="adm-nav" data-asec="favs"><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z"/></svg><span class="sb-tx">Favoritos</span></button>
@@ -21524,6 +21591,155 @@ function podCompFecha(){
   try{if(c.foco&&c.foco.focus)c.foco.focus({preventScroll:true});}catch(e){}
 }
 
+// ── OSCE COM BANCO DE CASOS (12/2026), fase 1: só o painel do professor ──
+// Professor, 23/12/2026: "ao invés de gerar o OSCE por IA, deixar um banco gigantesco [...] conforme fosse escolhendo, ia puxando
+// do nosso banco". Os casos moram na tabela `osce_casos`, fora do payload (cada um tem ~30 KB); ver supabase/osce-casos.sql.
+// Nesta fase o professor lê, resolve como aluno e tira do ar; a tela de OSCE do aluno continua a de antes.
+// Progresso: DB.osce[id]={l:[respostas],n:etapa,at:ms,t:[textos],i:[itens],x:[erros],q:[quem conferiu]}.
+// `n`: 0 = apresentação; 1..N = etapa à vista; N+1 = desfecho.
+// CASO MISTO (professor, 23/12/2026): o aluno não escolhe complexidade nem modo, e o nível não aparece; cada caso traz múltipla escolha e etapas DISSERTATIVAS
+// (`tipo:'aberta'`). Nelas a letra dá lugar a c/p/e e a lista do que se espera (`esperado`) é FIXA, do banco. A IA só confere quais itens
+// a resposta contém; se ela falhar, o aluno marca. Ele também pode corrigir a conferência.
+// `osceTeste`: o professor resolve o caso como aluno, a partir do painel; o progresso dele não é gravado.
+var osceCasos={},osceId='',osceMarcada='',osceEspera=false,osceLendo=false,osceTeste=false;
+// TELA CHEIA (professor, 23/12/2026: "ficaria mais legal se ficasse aparecendo em tela cheia"): o caso abre em `#osce-tela`, por cima
+// do menu e da barra do topo, como a tela do podcast. No computador, "Até aqui" fica fixo ao lado da etapa.
+var osceTelaEl=null,osceApresFechada=false,osceLargo=window.matchMedia?matchMedia('(min-width:1080px)'):{matches:false};
+function osceMapa(){if(!DB.osce||typeof DB.osce!=='object'||Array.isArray(DB.osce))DB.osce={};return DB.osce;}
+function osceProg(id){return osceMapa()[id]||null;}
+function osceSalva(){if(osceTeste)return;lsSet('osce',DB.osce);queueRemoteStateSave();}
+function osceRpc(nome,args){return getSupabaseClient().rpc(nome,args||{}).then(function(r){if(r.error)throw r.error;return r.data;});}
+function osceAberta(e){return e.tipo==='aberta';}
+function osceCertas(d){return d.etapas.map(function(e){return osceAberta(e)?'':e.certa;});}
+function osceCls(r,certa){return !r?'':(certa?(certa===r?'c':'e'):r);}
+function osceLinha(n,p,certas){var h='';for(var i=0;i<n;i++){var r=p&&p.l[i];h+='<i class="'+(r?osceCls(r,(certas||[])[i]):(p&&p.n===i+1?'a':''))+'"></i>';}return '<div class="osce-lin" aria-hidden="true">'+h+'</div>';}
+function osceConte(certas,p,c){return (p.l||[]).filter(function(r,i){return osceCls(r,(certas||[])[i])===c;}).length;}
+function osceAcertosTxt(certas,p,n){var a=osceConte(certas,p,'c'),m=osceConte(certas,p,'p');return a+' de '+n+(a===1?' acerto':' acertos')+(m?', '+m+' em parte':'');}
+// Dissertativa: completa = todos os itens essenciais e nenhum erro perigoso; sem nenhum essencial = errou; o resto é "em parte".
+function osceNota(e,it,er){var ess=e.esperado.filter(function(x){return x.essencial;}).length,ok=e.esperado.filter(function(x,k){return x.essencial&&it[k];}).length,per=(er||[]).some(function(k){return e.erros&&e.erros[k]&&e.erros[k].perigoso;});
+  return !ok?'e':(ok===ess&&!per?'c':'p');}
+function osceAbrir(id,lendo,teste){
+  osceMarcada='';osceEspera=false;osceApresFechada=false;osceTeste=!!teste;if(teste)osceMapa()[id]={l:[],n:0,at:Date.now()};
+  (osceCasos[id]?Promise.resolve(osceCasos[id]):osceRpc('endodirect_osce_caso',{p_id:id})).then(function(d){
+    if(!d||!d.etapas)throw new Error('vazio');osceCasos[id]=d;osceId=id;osceLendo=!!lendo;
+    if(!osceTelaEl){var o=document.createElement('div');o.id='osce-tela';o.className='osce-tela';o.tabIndex=-1;o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.osce={foco:document.activeElement,ovf:document.body.style.overflow};document.body.appendChild(o);document.body.style.overflow='hidden';osceTelaEl=o;}
+    try{ensureLightbox();}catch(e){}osceTelaEl.setAttribute('aria-label',d.titulo);osceTela();var p=osceProg(id);osceVai(p&&p.n&&!lendo?'osce-atual':'');try{osceTelaEl.focus({preventScroll:true});}catch(e){}
+  }).catch(function(){notify('Não foi possível abrir o caso agora. Tente de novo.','err');});
+}
+function osceFechar(){
+  var o=osceTelaEl,adm=osceLendo||osceTeste;if(!o)return;if(osceTeste)delete osceMapa()[osceId];osceTelaEl=null;osceId='';osceLendo=false;osceTeste=false;osceMarcada='';osceEspera=false;document.body.style.overflow=o.osce.ovf;o.remove();
+  if(adm)admOsceLista();
+  try{if(o.osce.foco&&o.osce.foco.isConnected)o.osce.foco.focus({preventScroll:true});}catch(e){}
+}
+function osceP(a){return (a||[]).map(function(t){return '<p>'+esc(t)+'</p>';}).join('');}
+function osceEx(a){return a&&a.length?'<div class="osce-ex">'+a.map(function(x){return '<div'+(x.alterado?' class="al"':'')+'><span>'+esc(x.nome)+(x.ref?'<small>'+esc(x.ref)+'</small>':'')+'</span><b>'+esc(x.valor)+'</b></div>';}).join('')+'</div>':'';}
+function osceFim(e){return '<h3>Comentário</h3>'+osceP(e.comentario)+'<div class="osce-pt"><small>Para guardar</small>'+esc(e.ponto)+'</div><p class="osce-t2">Fonte: '+esc(e.fonte)+'</p>';}
+// Imagens de exame e de exame físico: legenda neutra, crédito e licença sempre à vista; o toque amplia (visualizador do app).
+function osceImg(a){return (a||[]).map(function(g){var u=safeHttpUrl(g.url)?g.url:'#';return '<figure class="osce-fig"><img src="'+esc(g.src||g.arquivo)+'" alt="'+esc(g.alt)+'" class="qp-zoom" loading="lazy"><figcaption><b>'+esc(g.legenda)+'</b><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(g.credito)+(g.adaptada?', adaptada':'')+'</a></figcaption></figure>';}).join('');}
+function osceGab(e,r){
+  return '<div class="osce-ops">'+['A','B','C','D'].map(function(k){var certa=k===e.certa,sua=k===r;
+    return '<div class="osce-op '+(certa?'sim':(sua?'nao':''))+'"><i>'+k+'</i><span>'+(certa?'<em>'+(sua?'Sua resposta, correta':'Resposta correta')+'</em>':(sua?'<em>Sua resposta</em>':''))+esc(e.opcoes[k])+(e.porQueNao&&e.porQueNao[k]?'<p>'+esc(e.porQueNao[k])+'</p>':'')+'</span></div>';}).join('')+'</div>'+osceFim(e);
+}
+// Dissertativa conferida: o que o aluno escreveu, os itens esperados (marcados), os erros frequentes e o comentário do banco.
+function osceGabAberta(e,i,p,mexe){
+  var r=p.l[i],it=(p.i||[])[i]||[],er=(p.x||[])[i]||[],q=(p.q||[])[i],txt=(p.t||[])[i]||'',ler=osceLendo;
+  var nao=e.erros||[],feitos=nao.filter(function(x,k){return er.indexOf(k)>=0;}),resto=nao.filter(function(x,k){return er.indexOf(k)<0;}),linha=function(x){return '<li><b>'+esc(x.erro)+'</b> '+esc(x.porque)+'</li>';};
+  return (ler?'':'<div class="osce-res '+r+'">'+{c:it.filter(Boolean).length===e.esperado.length?'Resposta completa':'Acertou o essencial',p:'Acertou em parte',e:q==='pulou'?'Resposta esperada':'Faltou o essencial'}[r]+'</div>'+(txt&&q!=='pulou'?'<h3>Sua resposta</h3><div class="osce-sua">'+esc(txt)+'</div>':''))
+    +(feitos.length?'<div class="osce-per"><b>Atenção</b>'+feitos.map(function(x){return '<p><b>'+esc(x.erro)+'</b> '+esc(x.porque)+'</p>';}).join('')+'</div>':'')
+    +'<h3>O que se esperava</h3>'+(q==='eu'&&mexe?'<p class="osce-t2">A correção automática não respondeu. Marque o que a sua resposta continha.</p>':'')
+    +'<div class="osce-itens">'+e.esperado.map(function(x,k){var ok=!ler&&it[k],dentro='<i>'+(ok?'✓':'')+'</i><span>'+(x.essencial?'<b>'+esc(x.item)+'</b>':esc(x.item))+'</span>';
+      return mexe?'<button type="button" class="'+(ok?'ok':'')+'" aria-pressed="'+(ok?'true':'false')+'" data-osce-item="'+k+'">'+dentro+'</button>':'<div class="'+(ok?'ok':'')+'">'+dentro+'</div>';}).join('')+'</div>'
+    +'<p class="osce-t2">Em negrito, o que não pode faltar.'+(mexe&&q==='ia'?' Se a correção se enganou, toque no item para mudar.':'')+'</p>'
+    +(resto.length?'<h3>Erros frequentes</h3><ul>'+resto.map(linha).join('')+'</ul>':'')+osceFim(e);
+}
+function osceEtapa(d,i,atual,p){
+  var e=d.etapas[i],r=p.l[i],aberta=osceAberta(e),N=d.etapas.length;
+  var dados=osceP(e.novo)+osceEx(e.exames)+osceImg(e.imagens)+'<p class="osce-perg">'+esc(e.pergunta)+'</p>',cab='<div class="osce-mom">'+esc(e.momento)+'</div><h2>'+esc(e.titulo)+'</h2>';
+  if(!r){
+    if(!aberta)return '<section class="osce-bl" id="osce-atual">'+cab+dados+'<div class="osce-ops" role="group" aria-label="Alternativas">'+['A','B','C','D'].map(function(k){return '<button type="button" class="osce-op" data-osce-op="'+k+'" aria-pressed="false"><i>'+k+'</i><span>'+esc(e.opcoes[k])+'</span></button>';}).join('')+'</div><button class="btn btn-primary btn-lg" data-osce="responder" disabled>Responder</button></section>';
+    if(osceEspera)return '<section class="osce-bl" id="osce-atual">'+cab+dados+'<h3>Sua resposta</h3><div class="osce-sua">'+esc((p.t||[])[i]||'')+'</div><div class="osce-conf" role="status"><i></i>Conferindo a sua resposta…</div></section>';
+    return '<section class="osce-bl" id="osce-atual">'+cab+dados+'<textarea id="osce-ta" maxlength="1500" aria-label="Sua resposta" placeholder="Escreva em tópicos ou em poucas linhas">'+esc((p.t||[])[i]||'')+'</textarea><button class="btn btn-primary btn-lg" data-osce="conferir">Conferir resposta</button><button class="btn btn-outline btn-lg" data-osce="pular">Não sei, mostrar a resposta</button></section>';
+  }
+  var gab=aberta?osceGabAberta(e,i,p,atual&&(p.q||[])[i]!=='pulou'):osceGab(e,osceLendo?'':r);
+  if(atual)return '<section class="osce-bl" id="osce-atual">'+cab+dados+'<div id="osce-gab" class="osce-det">'+gab+'</div><button class="btn btn-primary btn-lg" data-osce="seguir">'+(i+1<N?'Continuar o caso':'Ver o desfecho')+'</button></section>';
+  var rot=osceLendo?(aberta?'dissertativa':'resposta '+e.certa):{c:'acertou',p:'acertou em parte',e:(p.q||[])[i]==='pulou'?'não respondeu':'errou'}[osceCls(r,aberta?'':e.certa)];
+  return '<details><summary><span>'+(i+1)+'. '+esc(e.titulo)+'<small>'+esc(e.momento)+', '+rot+'</small></span></summary><div class="osce-det">'+dados+gab+'</div></details>';
+}
+// Grava a conferência de uma dissertativa: `quem` = ia | eu (a IA falhou, o aluno marca) | pulou.
+function osceGrava(id,i,it,er,quem){
+  var p=osceProg(id),d=osceCasos[id];if(!p||!d)return;['t','i','x','q'].forEach(function(k){if(!Array.isArray(p[k]))p[k]=[];});
+  var e=d.etapas[i];p.i[i]=e.esperado.map(function(x,k){return it[k]?1:0;});p.x[i]=er||[];p.q[i]=quem;p.l[i]=osceNota(e,p.i[i],p.x[i]);p.at=Date.now();osceSalva();
+}
+// A IA (Opus 5.6, no servidor) recebe só a etapa e a resposta e devolve os números dos itens contidos e dos erros cometidos.
+// O consentimento da IA vem antes: o prazo de 25 s só conta depois que o pedido sai.
+function osceCorrige(id,i,txt){return garantirConsentimentoIA().then(function(){
+  var prazo=new Promise(function(r,j){setTimeout(function(){j(new Error('prazo'));},25000);});
+  return Promise.race([aiRequestEnviar({kind:'osce_corrige',caso:id,etapa:i,resposta:txt}),prazo]);}).then(function(t){return parseJ(t);});}
+function osceConfere(txt){
+  var id=osceId,p=osceProg(id),i=p.n-1;p.t=p.t||[];p.t[i]=txt;osceSalva();osceEspera=true;osceTela();osceVai('osce-atual');
+  var fim=function(it,er,quem){osceGrava(id,i,it,er,quem);if(osceId===id&&osceTelaEl){osceEspera=false;osceTela();osceVai('osce-gab');}};
+  osceCorrige(id,i,txt).then(function(r){if(!r||!Array.isArray(r.itens))throw new Error('formato');fim(r.itens,(r.erros||[]).filter(function(k){return osceCasos[id].etapas[i].erros&&osceCasos[id].etapas[i].erros[k];}),'ia');}).catch(function(){fim([],[],'eu');});
+}
+function osceTela(){
+  var c=osceTelaEl,d=osceCasos[osceId];if(!c||!d)return;var N=d.etapas.length,certas=osceCertas(d),ab=d.etapas.filter(osceAberta).length;
+  var p=osceLendo?{l:certas.map(function(c){return c||'c';}),n:N+1}:(osceProg(osceId)||{l:[],n:0}),fim=p.n>N;
+  var apres=osceP(d.caso.texto)+(d.caso.exames&&d.caso.exames.length?'<h3>Exames</h3>'+osceEx(d.caso.exames):'')+osceImg(d.caso.imagens);
+  var antes=d.etapas.slice(0,fim?N:Math.max(0,p.n-1)).map(function(e,i){return osceEtapa(d,i,false,p);}).join('');
+  var ate=p.n===0?'':'<div class="osce-ate"><h3>'+(osceLendo?esc(d.titulo):'Até aqui')+'</h3><details data-osce-apres'+(osceLendo||(osceLargo.matches&&!osceApresFechada)?' open':'')+'><summary>Apresentação do caso</summary><div class="osce-det">'+apres+'</div></details>'+antes+'</div>';
+  var lista=function(a){return '<ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';};
+  var agora=p.n===0?'<section class="osce-bl" id="osce-atual"><p class="osce-t2">'+N+' etapas'+(ab?', '+ab+(ab>1?' dissertativas':' dissertativa'):'')+' · cerca de '+d.minutos+' minutos</p><h2>'+esc(d.titulo)+'</h2>'+apres+'<button class="btn btn-primary btn-lg" data-osce="seguir">Começar o caso</button></section>'
+    :(!fim?osceEtapa(d,p.n-1,true,p):'<section class="osce-bl" id="osce-atual"><h2>Desfecho</h2>'+osceP(d.desfecho)+'</section><section class="osce-bl">'
+      +(osceLendo?'':'<div><span class="osce-nota">'+osceConte(certas,p,'c')+' de '+N+'</span> <span class="osce-t2">'+(osceConte(certas,p,'c')===1?'acerto':'acertos')+(osceConte(certas,p,'p')?', '+osceConte(certas,p,'p')+' em parte':'')+'</span></div>')
+      +'<h3>Pontos principais</h3>'+lista(d.mensagens)+'</section><section class="osce-bl"><details'+(osceLendo?' open':'')+'><summary>Referências</summary><div class="osce-det"><ol class="osce-refs">'
+      +d.referencias.map(function(x){return '<li>'+esc(x.txt)+' <a href="'+esc(safeHttpUrl(x.url)?x.url:'#')+'" target="_blank" rel="noopener">'+esc(String(x.url).replace('https://doi.org/','doi: '))+'</a></li>';}).join('')+'</ol></div></details>'
+      +(osceLendo&&d.notasProfessor?'<details open><summary>Notas para o professor</summary><div class="osce-det">'+lista(d.notasProfessor)+'</div></details>':'')
+      +(osceLendo||osceTeste?osceAdmBotao(d.id):'')+(osceLendo?'':'<button class="btn btn-outline btn-lg" data-osce="refazer">Refazer este caso</button><button class="btn btn-primary btn-lg" data-osce="sair">'+(osceTeste?'Voltar ao banco de casos':'Escolher outro caso')+'</button>')+'</section>');
+  c.innerHTML='<div class="osce-barra"><div><button type="button" class="osce-volta" data-osce="sair">← '+(osceLendo||osceTeste?'Banco de casos':'Casos')+'</button><b>'+(p.n?esc(d.titulo):'')+'</b><span>'+(osceLendo?esc(rotuloSubesp(d.sub)):(fim?'Desfecho':(p.n?'Etapa '+p.n+' de '+N:'Apresentação')))+'</span></div>'+(osceLendo?'':osceLinha(N,p,certas))+'</div>'
+    +'<div class="osce-rola'+(ate?' duas':'')+'">'+(ate?'<aside class="osce-lado">'+ate+'</aside>':'')+'<main class="osce-agora"><div class="osce-corpo">'+agora+'</div></main></div>';
+}
+function osceVai(id){
+  if(!osceTelaEl)return;var el=id&&document.getElementById(id),L=osceTelaEl.querySelector('.osce-rola'),M=osceTelaEl.querySelector('.osce-agora'),r=/auto|scroll/.test(getComputedStyle(M).overflowY)?M:L;
+  r.scrollTop=el?Math.max(0,el.getBoundingClientRect().top-r.getBoundingClientRect().top+r.scrollTop-(id==='osce-atual'?0:14)):0;
+}
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&osceTelaEl&&!/^(TEXTAREA|INPUT)$/.test((ev.target||{}).tagName||''))osceFechar();});
+document.addEventListener('toggle',function(ev){var t=ev.target;if(t&&t.hasAttribute&&t.hasAttribute('data-osce-apres')&&osceTelaEl&&osceLargo.matches)osceApresFechada=!t.open;},true);
+document.addEventListener('click',function(ev){
+  var b=ev.target.closest&&ev.target.closest('[data-osce],[data-osce-op],[data-osce-item]');if(!b)return;
+  var k=b.getAttribute('data-osce'),p=osceProg(osceId),raiz=osceTelaEl;
+  if(k==='sair'){osceFechar();return;}
+  if(!p||osceLendo)return;
+  var op=b.getAttribute('data-osce-op'),it=b.getAttribute('data-osce-item');
+  if(op){osceMarcada=op;raiz.querySelectorAll('[data-osce-op]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});raiz.querySelector('[data-osce="responder"]').disabled=false;return;}
+  if(k==='conferir'){var t=((document.getElementById('osce-ta')||{}).value||'').trim();if(t.length<3){notify('Escreva a sua resposta.','err');return;}osceConfere(t.slice(0,1500));return;}
+  if(k==='pular'){osceGrava(osceId,p.n-1,[],[],'pulou');osceTela();osceVai('osce-gab');return;}
+  if(it!==null){var n=p.n-1,v=p.i[n].slice();v[it]=v[it]?0:1;osceGrava(osceId,n,v,p.x[n],p.q[n]);var R=raiz.querySelector('.osce-agora'),L=raiz.querySelector('.osce-rola'),a1=R.scrollTop,a2=L.scrollTop;osceTela();raiz.querySelector('.osce-agora').scrollTop=a1;raiz.querySelector('.osce-rola').scrollTop=a2;var f=raiz.querySelector('[data-osce-item="'+it+'"]');if(f)try{f.focus({preventScroll:true});}catch(e){}return;}
+  if(k==='responder'&&osceMarcada){p.l[p.n-1]=osceMarcada;osceMarcada='';p.at=Date.now();osceSalva();osceTela();osceVai('osce-gab');return;}
+  if(k==='seguir'){p.n++;p.at=Date.now();osceSalva();osceTela();osceVai('osce-atual');return;}
+  if(k==='refazer'){osceMapa()[osceId]={l:[],n:0,at:Date.now()};osceSalva();osceTela();osceVai('');}
+});
+// Painel do professor: ler, resolver como aluno e tirar do ar. Quem libera o caso é o pente fino (redator, revisor e uma
+// conferência às cegas), por pedido dele em 23/12/2026: "Eu não consigo olhar todos os casos para aprovar, então eu tenho que confiar em você".
+var osceAdm=null,osceAdmVer='',osceAdmSub='';
+function admOsceHTML(){return admCabHTML('Conteúdo','OSCE','')+'<div class="adm-pc" id="osce-adm"><div id="osce-adm-lista"><div class="empty">Carregando…</div></div></div>';}
+function admOsceCarrega(){osceRpc('endodirect_osce_admin').then(function(d){osceAdm=Array.isArray(d)?d:[];admOsceLista();}).catch(function(){var e=document.getElementById('osce-adm-lista');if(e)e.innerHTML='<div class="empty">Não foi possível carregar os casos agora.</div>';});}
+function admOsceLista(){
+  var el=document.getElementById('osce-adm-lista');if(!el||!osceAdm)return;
+  if(!osceAdmVer)osceAdmVer=osceAdm.some(function(x){return x.status==='aprovado';})?'aprovado':'rascunho';
+  var n=function(s){return osceAdm.filter(function(x){return x.status===s;}).length;},L=osceAdm.filter(function(x){return x.status===osceAdmVer&&(!osceAdmSub||x.sub===osceAdmSub);});
+  var subs=DIR_SUBS.filter(function(s){return osceAdm.some(function(x){return x.sub===s;});});
+  el.innerHTML='<div class="osce-go" style="margin-bottom:1rem"><div class="seg seg-comp" role="radiogroup" aria-label="Situação">'+[['aprovado','No ar'],['rascunho','Fora do ar']].map(function(o){return '<label style="text-transform:none;letter-spacing:0"><input type="radio" name="osce-adm-ver" value="'+o[0]+'"'+(osceAdmVer===o[0]?' checked':'')+'> '+o[1]+' ('+n(o[0])+')</label>';}).join('')+'</div>'
+    +'<select id="osce-adm-sub" aria-label="Subespecialidade" style="max-width:260px"><option value="">Todas as subespecialidades</option>'+subs.map(function(s){return '<option value="'+esc(s)+'"'+(s===osceAdmSub?' selected':'')+'>'+esc(rotuloSubesp(s))+'</option>';}).join('')+'</select></div>'
+    +(L.length?'<div class="osce-adm">'+L.map(function(x){var pub=x.status==='aprovado';return '<div><span><b>'+esc(x.tema)+'</b><small>'+esc(rotuloSubesp(x.sub))+' · '+esc(x.titulo)+'</small></span><span class="bts"><button class="btn btn-outline btn-sm" data-osce-ler="'+esc(x.id)+'">Ler caso</button><button class="btn btn-outline btn-sm" data-osce-testa="'+esc(x.id)+'">Resolver como aluno</button><button class="btn '+(pub?'btn-outline':'btn-primary')+' btn-sm" data-osce-pub="'+esc(x.id)+'">'+(pub?'Tirar do ar':'Pôr no ar')+'</button></span></div>';}).join('')+'</div>':'<div class="empty">'+(osceAdmVer==='rascunho'?'Nenhum caso fora do ar.':'Nenhum caso no ar.')+'</div>');
+}
+document.addEventListener('change',function(ev){var t=ev.target;if(!t)return;if(t.name==='osce-adm-ver'){osceAdmVer=t.value;admOsceLista();}else if(t.id==='osce-adm-sub'){osceAdmSub=t.value;admOsceLista();}});
+document.addEventListener('click',function(ev){
+  var b=ev.target.closest&&ev.target.closest('[data-osce-ler],[data-osce-testa],[data-osce-pub]');if(!b)return;
+  if(b.hasAttribute('data-osce-ler')){osceAbrir(b.getAttribute('data-osce-ler'),true);return;}
+  if(b.hasAttribute('data-osce-testa')){osceAbrir(b.getAttribute('data-osce-testa'),false,true);return;}
+  var id=b.getAttribute('data-osce-pub'),x=(osceAdm||[]).filter(function(y){return y.id===id;})[0];if(!x)return;var pub=x.status!=='aprovado';b.disabled=true;
+  osceRpc('endodirect_osce_aprovar',{p_id:id,p_aprovar:pub}).then(function(){x.status=pub?'aprovado':'rascunho';notify(pub?'Caso no ar.':'Caso fora do ar.','ok');if(osceTelaEl)osceTela();else admOsceLista();}).catch(function(){b.disabled=false;notify('Não foi possível salvar agora.','err');});
+});
+function osceAdmBotao(id){var x=(osceAdm||[]).filter(function(y){return y.id===id;})[0];return x?'<button class="btn '+(x.status==='aprovado'?'btn-outline':'btn-primary')+' btn-lg" data-osce-pub="'+esc(id)+'">'+(x.status==='aprovado'?'Tirar do ar':'Pôr no ar')+'</button>':'';}
 // ── ASSISTENTE VIRTUAL (12/2026) ──
 // Professor: "aqueles bonequinhos que ficam no canto inferior direito, para o aluno interagir com ele para coisas rápidas [...]
 // quero aula de hiperaldosteronismo primário [...] já linkava para a página da videoaula [...] ou dúvidas pontuais. Onde eu posso
@@ -31890,7 +32106,7 @@ function renderAdmSec(sec){
   document.querySelectorAll('.adm-nav[data-asec]').forEach(function(b){b.classList.toggle('on',b.dataset.asec===sec);});
   try{tabbarAdmSync(sec);}catch(e){} // barra de baixo do professor no celular: acende a seção aberta
   try{admMenuAbrirGrupoDaSecao(sec);}catch(e){} // menu do professor: abre o grupo da seção aberta
-  var titles={provas:'Provas & Questões',cursos:'Cursos',estudantes:'Estudantes',analytics:'Analytics',mural:'Mural de artigos',avisos:'Avisos aos alunos',areas:'Áreas',vids:'Videoaulas',conteudo:'Podcasts',mapas:'Mapas Mentais',flashcards:'Flashcards',stories:'Questão do Dia (Stories)',parcerias:'Parcerias',qotdarq:'Questão do Dia',pendencias:'Pendências',favs:'Favoritos',calc:'Calculadoras',consultorio:'Consultório',rx:'Prescrição Comentada',chat:'Chat',perfil:'Perfil',suporte:'Suporte',cme:'Enquete — Educação Médica Continuada'};
+  var titles={provas:'Provas & Questões',cursos:'Cursos',estudantes:'Estudantes',analytics:'Analytics',mural:'Mural de artigos',avisos:'Avisos aos alunos',areas:'Áreas',vids:'Videoaulas',osce:'OSCE',conteudo:'Podcasts',mapas:'Mapas Mentais',flashcards:'Flashcards',stories:'Questão do Dia (Stories)',parcerias:'Parcerias',qotdarq:'Questão do Dia',pendencias:'Pendências',favs:'Favoritos',calc:'Calculadoras',consultorio:'Consultório',rx:'Prescrição Comentada',chat:'Chat',perfil:'Perfil',suporte:'Suporte',cme:'Enquete — Educação Médica Continuada'};
   setText('adm-sec-title',titles[sec]||sec);
   var m=document.getElementById('adm-main');if(!m)return;
   // SEMPRE devolve os painéis movidos (#panel-presc / #mm-live) para o lugar de
@@ -31901,6 +32117,7 @@ function renderAdmSec(sec){
   try{restoreRxPanel();}catch(e){}
   try{restoreMMLive();}catch(e){}
   if(sec==='avisos'){admCongrAbriu();m.innerHTML=admAvisosAlunosHTML();bindAdmAvisosAlunos();bindAdmCongr();bindAdmSec(sec);if(!admCongr.carregando&&(Date.now()-admCongr.at)>60000)carregaCongressosAdmin();return;}
+  if(sec==='osce'){m.innerHTML=admOsceHTML();admOsceCarrega();bindAdmSec(sec);return;}
   if(sec==='vids'){m.innerHTML='<div class="adm-pc" id="adm-vids-body"></div>';renderVids();return;} // renderVids liga o editor (bindAdmSec)
   if(sec==='parcerias'){m.innerHTML=admParceriasHTML();bindAdmParcerias();if(!admParc.dados&&!admParc.carregando)carregaParcerias();bindAdmSec(sec);return;}
   if(sec==='cme'){
