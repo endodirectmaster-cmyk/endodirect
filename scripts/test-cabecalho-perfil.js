@@ -93,7 +93,7 @@ ok(/document\.getElementById\('tb-avatar'\)\.textContent=iniciaisDe\(u\.name\);/
 ok(/av\.textContent=iniciaisDe\(nome\|\|'A'\)/.test(corpo('refreshAdminIdentity')), 'professor: as iniciais também');
 ok(/try\{tbPopFechar\(false\);\}catch\(e\)\{\}/.test(corpo('doLogout')), 'sair fecha o menu aberto');
 ok(/try\{tbTopoIniciar\(\);\}catch\(e\)\{\}/.test(html) && !/getElementById\('tb-user-btn'\)\.addEventListener/.test(html), 'o topo é ligado por tbTopoIniciar (sem o clique antigo do menu)');
-ok(/getElementById\('btn-chat-cta'\)\.addEventListener\('click',function\(\)\{goPanel\('chat'\);\}\)/.test(html), 'Chat IA abre o mesmo painel de antes');
+ok(/getElementById\('btn-chat-cta'\)\.addEventListener\('click',function\(\)\{if\(document\.body\.classList\.contains\('aj-existe'\)\)ajAbre\(true\);else goPanel\('chat'\);\}\)/.test(html), 'o botão do topo abre o Tito; sem o mascote, o Chat IA de sempre');
 ok(/try\{sinoAgendar\(\);\}catch\(e\)\{\}/.test(corpo('refreshDash')) && /try\{sinoAgendar\(\);\}catch\(e\)\{\}/.test(corpo('renderDashAvisos')) && /try\{sinoAgendar\(\);\}catch\(e\)\{\}/.test(corpo('renderDashDestaques')) && /try\{sinoAgendar\(\);\}catch\(e\)\{\}/.test(corpo('updatePlanBadge')), '🧨 o sino se atualiza junto com o Dashboard (dados, avisos, artigos e acesso)');
 ok(/var label=k\?labels\[k\]:\(acessosPendentes\(\)\?'…':'Degustação'\);/.test(corpo('updatePlanBadge')), 'pendente continua "…", não "Degustação"');
 ok(/acervoRefVisita\(\)/.test(corpo('sinoLista')) && /avisosDoMural\(agora\)/.test(corpo('sinoLista')) && /muralVisivelAoAluno\(a\)/.test(corpo('sinoLista')) && /acervoEhNovo\(d,ref\)/.test(corpo('sinoLista')), '🧨 o sino lê as MESMAS fontes do Dashboard');

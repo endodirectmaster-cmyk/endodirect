@@ -3312,6 +3312,13 @@ try {
   fail('regressão da mensagem do dia falhou:\n' + out);
 }
 try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-assistente-tito.js')], { stdio: 'pipe' });
+  ok('Tito, o assistente do canto: aula, tema e tela sem IA; pergunta clínica ao Chat IA');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão do assistente Tito falhou:\n' + out);
+}
+try {
   execFileSync(process.execPath, [path.join('scripts', 'test-duas-letras.js')], { stdio: 'pipe' });
   ok('Banco, simulado, busca e caderno de erros: questão com duas letras aceitas pela banca');
 } catch (e) {
