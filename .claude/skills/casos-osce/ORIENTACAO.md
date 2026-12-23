@@ -1,0 +1,63 @@
+# Banco de casos do OSCE — orientação ao redator e ao revisor (dez/2026)
+
+**Leitor:** médico em formação em endocrinologia, em preparo para a prova de título (TEEM), numa plataforma brasileira. Resolve o caso no celular ou no computador. O professor responsável, endocrinologista, aprova cada caso antes de publicar.
+
+**O caso:** um paciente fictício acompanhado no tempo. A cada etapa surge dado novo (exame, evolução, intercorrência), o aluno decide, vê o comentário e segue. O valor está na sequência: cada decisão depende do que já se sabe, como numa consulta real. Não é lista de perguntas soltas sobre o tema. Dois exemplos aprovados: `final/adrenal-01.json` e `final/diabetes-01.json` (mesma profundidade, texto um pouco mais curto).
+
+## Medida
+- 5 ou 6 etapas, 4 alternativas (A a D). De 2.000 a 2.700 palavras visíveis ao todo (10 a 12 minutos).
+- `nivel`: "simples" (decisões centrais do tema), "moderado" ou "complexo" (associação de doenças, exceção, conflito entre exames). Em cada lote de 3, varie o nível.
+- No mesmo lote, varie idade, sexo, cenário (ambulatório, enfermaria, emergência) e o arco do caso. Letras certas variadas dentro do caso.
+
+## Conteúdo
+- Fontes, nesta ordem: o capítulo do tema na plataforma (texto já revisado; consulta abaixo), os itens da aba Diretrizes do mesmo tema e o artigo original no PubMed/PMC (ferramentas `mcp__PubMed__*`, via ToolSearch). Se a plataforma e o artigo divergirem, vale o documento original, e a divergência vai em `notasProfessor`.
+- Número, dose, corte, prazo ou força de recomendação sem fonte aberta por você: não use, ou declare em `notasProfessor`.
+- Alternativas erradas que um residente competente escolheria, cada uma errada por um motivo que se ensina. Teste cada uma: se dá para defendê-la com uma diretriz atual, mude a pergunta.
+- Divergência entre diretrizes: diga no comentário e não faça a resposta depender dela.
+- "Sugere" não vira "recomenda"; "pode ser considerado" não vira "deve".
+- Faça todas as contas (IMC, TFGe pela CKD-EPI 2021, relações, doses por quilo, idades, datas) e registre em `contas`.
+
+## Erros que a revisão do piloto encontrou (não repita)
+1. Prazo de segurança errado: potássio só em 2 a 3 meses após subir espironolactona em quem usa losartana. Pergunte sempre: que exame de segurança vem antes do exame de eficácia, e em quantos dias?
+2. O caso contradiz a regra que ele mesmo ensina: a etapa 4 diz que potássio até 4,8 permite aumentar a dose, e na etapa 6 o potássio é 4,8 e ninguém aumenta. Releia as etapas seguintes à luz de cada regra ensinada.
+3. Conclusão além do que o exame prova ("nódulo não funcionante" só porque o cateterismo não lateralizou).
+4. Dado de estudo tirado do contexto (denominador, população, critério de inclusão diferente do paciente).
+5. A certa era a única alternativa sem justificativa embutida, ou a mais completa. As quatro têm de ter tamanho parecido (diferença de até 35%) e o mesmo formato; a justificativa fica no comentário.
+6. O campo `ref` do exame entregava a resposta ("rastreio positivo se ≥ 10"). Use só o intervalo ou o corte.
+7. Enunciado ou comentário de uma etapa revelando a seguinte.
+8. Texto interno visível ao aluno ("texto da plataforma", "resumo consultado"). Nos campos visíveis, cite a diretriz ou o estudo.
+
+## Linguagem (regras do professor)
+- Português do Brasil, registro médico formal e direto. Títulos nominais e curtos. Vírgula decimal, unidades usadas no Brasil.
+- Fármacos pela denominação comum brasileira, sem nome comercial.
+- "Pessoa com diabetes / com obesidade / com hipertensão"; nunca "diabético(a)", "obeso(a)", "hipertenso(a)" para gente. "T4 livre", não FT4. "Mimetizar", não "imitar". "Doença renal do diabetes", "albuminúria".
+- Não use: freio, desmame/desmamar, justamente, basta/não basta, gargalo, entregar/entrega, fator limitante, capturar, pede/pedem, virou/viraram, "o que importa é", "na prática", "liga/ligado a" no sentido de associação, "a diretriz manda/determina". Sem frase de efeito, dois-pontos dramático, emoji, nem travessão no lugar de vírgula.
+- Texto próprio, sem tradução literal da diretriz.
+- Paciente sem nome, cidade ou hospital. O título não revela o diagnóstico nem a conduta.
+
+## Arquivo (JSON UTF-8, texto puro, sem markdown nem HTML nas strings)
+```
+{"id":"tireoide-graves-01","sub":"<igual ao da plataforma>","tema":"<igual ao da plataforma>","nivel":"simples|moderado|complexo","titulo":"visível ao aluno","minutos":12,
+ "caso":{"texto":["parágrafo"],"exames":[{"nome":"","valor":"com unidade","ref":"","alterado":true}]},
+ "etapas":[{"titulo":"","momento":"Primeira consulta","novo":["o que aconteceu desde a etapa anterior, com a conduta tomada"],"exames":[],
+   "pergunta":"","opcoes":{"A":"","B":"","C":"","D":""},"certa":"B","comentario":["parágrafo"],"porQueNao":{"A":"","C":"","D":""},
+   "ponto":"uma frase para guardar","fonte":"diretriz ou estudo, com seção","apoio":[{"afirmacao":"","trecho":"literal","onde":"PMID, PMCID ou capítulo"}]}],
+ "desfecho":["2 ou 3 parágrafos"],"mensagens":["4 a 6"],"referencias":[{"txt":"","url":"https://doi.org/..."}],
+ "notasProfessor":["o que ficou incerto ou depende de decisão dele"],"contas":[""]}
+```
+Referência só entra se você a abriu (ao menos o resumo) e com DOI conferido.
+
+## Capítulo da plataforma (somente leitura)
+Ferramenta `mcp__Supabase__execute_sql` (via ToolSearch), projeto `eutizblmrcypzyqzczgq`. Só SELECT; nada de escrita.
+```sql
+with d as materialized (select payload->'diretrizes' a from endodirect_global_state where id='main')
+select x->>'privado' privado, x->>'tema' tema, x->>'fonte' fonte, x->>'ano' ano, x->>'url' url, x->>'resumo' resumo
+from d, jsonb_array_elements(a) x where x->>'sub'='Tireoide' and x->>'tema' ilike '%Graves%' and coalesce(x->>'rascunho','')<>'true';
+```
+(`privado` true = capítulo dos Resumos; false = aba Diretrizes.)
+
+## Conferência automática
+`python3 -I <pasta>/confere.py <arquivo.json>` — tem de terminar em "OK".
+
+## Caso misto (23/12/2026)
+Leia também `MISTO.md`: duas etapas de cada caso são dissertativas. Na revisão, confira nelas a lista `esperado`, os critérios e os erros com o mesmo rigor das alternativas.

@@ -1,9 +1,39 @@
 ---
 tags: [cofre, pendencias]
-atualizado: 2026-12-22
+atualizado: 2026-12-23
 ---
 
 # Pendências
+
+## 📚 CAPÍTULOS A CORRIGIR, ACHADOS NA REVISÃO DOS CASOS DO OSCE (23/12/2026): FALTA CONFERIR NA FONTE E LEVAR AO PROFESSOR
+
+Nada foi alterado nos capítulos. Antes de levar: reler o trecho atual no banco, confirmar na fonte citada e montar a lista
+"trecho atual → correção → fonte". Só se aplica com o "pode" dele.
+
+- Adrenal, Hiperaldosteronismo: falta potássio/creatinina 1–2 semanas após titular espironolactona. Diretrizes: "hipertensão resistente ou com hipocalemia" (conferir ES 2025 completo).
+- Neuro, Acromegalia: corte de IGF-1 2× (consenso 2018: 2,5×?). Feocromocitoma: hipoglicemia pós-operatória 10–15% não confirmada.
+- Tireoide, Nódulo: seguimento do TR4 é 1, 2, 3 e 5 anos (ACR TI-RADS).
+- Diabetes e Gestação: dose inicial 0,5 UI/kg (SBD 2026 R4: 0,3–1,0 total; 0,1–0,2 se só jejum); DM2 "50% em 10 anos" (ADA 2027 s.15: ~20%); AAS 12ª–28ª (SBD 2026 R18: 12–16, até 20).
+- Osteoporose: raloxifeno "TEV e AVC" (RUTH: AVC fatal); PCDT sem a exclusão da teriparatida (Portaria SECTICS/MS 39/2024).
+- Hipoparatireoidismo: PTH > 10 prediz (forma permanente, 12–24 h); "metade inferior 8–8,5" abaixo da referência 8,6–10,2.
+- Hipercalcemia x Hiperparatireoidismo: reposição de vitamina D contraditória.
+- Menopausa: sangramento e endométrio > 4 mm (ACOG abril/2026, 10.1097/AOG.0000000000006275).
+- IOP: progesterona 200 mg sequencial (FIGO/IMS 2026: 300–400; texto 200–300, 10.1002/ijgo.71217); "transdérmica é a de escolha".
+- Hipercolesterolemias Primárias: risco extremo "um evento maior com mais uma condição de alto risco"; SBC 2025 exige duas ou mais (tabela 4.1, 10.36660/abc.20250640). Critérios de Dutch: falta a regra de contar só o item de maior valor por grupo.
+- Hipertrigliceridemias Primárias: "volanesorsena" (três seções e ficha) → "volanesorsen" (regra dele); insulina em infusão: duas frases que se contradizem (10.36660/abc.20230203 restringe ao diabetes descompensado; 10.1002/ueg2.70190 indica).
+- Tratamento Farmacológico da Obesidade: contraindicações da semaglutida "iguais às da liraglutida" (gestação, insuficiência renal ou hepática grave) — conferir na bula brasileira; faltam neuropatia óptica isquêmica e aspiração na anestesia.
+- Hipogonadismo Masculino: "O exame físico datar o início" → "data"; "câncer de mama com risco 20 a 50 vezes maior" (incidência 4,37 vezes, 10.1210/clinem/dgaf261; o número alto é mortalidade, 57,8, 10.1093/jnci/dji240).
+- Puberdade Precoce (Diretrizes e Resumos): faltam os dois pontos do PCDT 2022: LH após estímulo nos primeiros 3 a 6 meses (seção 8) e idade óssea próxima de 12,5 anos para suspender (seção 7.4).
+- Checkpoint Imunológico: "pulso de corticoide (prednisona 1-2 mg/kg) [...] ou à crise adrenal grave" — na crise é hidrocortisona 100 mg e depois 50 mg 6/6 h (10.1530/EJE-22-0689; 10.1530/EC-18-0068); levotiroxina 1,6 µg/kg: falta dizer que a diretriz europeia começa com 1,0.
+- RED-S: tabela do REDs CAT2 sem "1 primário e 3 ou mais secundários" no laranja (10.1136/bmjsem-2025-002644; conferir no original); Z-score: Coalizão 2025 usa < −1,0 em modalidade com impacto, sem outra condição (10.1007/s40279-025-02332-0).
+- Diabetes Insípido: falta início com dose única ao deitar, 0,05 a 0,1 mg (10.1210/clinem/dgaf651); segurança: beber conforme a sede, sódio nos primeiros dias, não suspender de forma brusca na hiponatremia, pessoa internada em jejum.
+- Hiperprolactinemia: acrescentar ecocardiograma antes da cabergolina (bula brasileira, 10.20945/2359-4292-2023-0504) e prolactina a cada 3 meses no 1º ano após a retirada.
+- Diabetes Tipo 1 e LADA, "Dias de doença": aumenta a basal e hidrata, sem citar a insulina rápida suplementar nem o carboidrato na cetonemia (10.2337/dc18-2316).
+
+## 🩺 BANCO DE CASOS DO OSCE: 29 DE 108 TEMAS NO AR (23/12/2026)
+
+Faltam 79 temas, que seguem por IA na tela do aluno, com aviso. A escrita continua em lotes de três pela skill `casos-osce`
+(redator, revisor e pente fino às cegas). O professor delegou a aprovação: publicar só com `VEREDITO: PUBLICAR`.
 
 ## ❓ PERGUNTAS AO PROFESSOR DEPOIS DA SEGUNDA LEVA (22/12/2026)
 
