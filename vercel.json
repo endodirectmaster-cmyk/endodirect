@@ -103,6 +103,10 @@
     {
       "source": "/novidades.json",
       "destination": "/api/publico?rota=novidades-json"
+    },
+    {
+      "source": "/novidades/imagem/:slug",
+      "destination": "/api/publico?rota=novidades-imagem&slug=:slug"
     }
   ]
 }

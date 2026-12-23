@@ -48,11 +48,22 @@ const J2 = N.jsonNovidades(Object.assign({}, cru, { videos: [Object.assign({}, d
 ok(J2.videoaulas_novas.every((x) => J.videoaulas_novas.some((y) => y.id === x.id)), '🧨 JSON: corrigir o título não muda o id (o aluno não recebe duas vezes)');
 ok(!/^Disallow: \/novidades/m.test(ler('robots.txt')) && /"source": "\/novidades\.json"/.test(ler('vercel.json')), '🧨 endereço do JSON fora do que o robots.txt proíbe');
 
+// 2c) imagem da questão, para o assistente anexar
+const comImg = (img) => N.jsonNovidades({ qotd: Object.assign({}, q, { imagem: true, img, imgRef: 'Zheng J et al. · BMC Nephrol · 2019 · Open-i · PMID 31771524 · CC BY' }) }, dia(23, 8, 5), B).questao_do_dia;
+ok(comImg('data:webp').imagem_url === B + '/novidades/imagem/ig-1.webp' && comImg('data:jpeg').imagem_url === B + '/novidades/imagem/ig-1.jpg', 'imagem guardada no item ganha endereço público');
+ok(comImg('/figuras/x.png').imagem_url === B + '/figuras/x.png' && comImg('https://a.b/c.png').imagem_url === 'https://a.b/c.png', 'imagem que já é endereço sai com ele');
+ok(comImg('data:svg').imagem_url === null && comImg('javascript:alert(1)').imagem_url === null && comImg('//x.y/z').imagem_url === null && /veja na plataforma/.test(comImg('data:svg').mensagem), '🧨 tipo ou endereço estranho não vira link, e a mensagem manda ver na plataforma');
+ok(comImg('data:webp').imagem_credito === 'Zheng J et al., BMC Nephrol, 2019, CC BY' && /\n\nImagem: Zheng J et al\., BMC Nephrol, 2019, CC BY\n\nResponder/.test(comImg('data:webp').mensagem), '🧨 a figura CC BY leva o crédito');
+ok(J.questao_do_dia.imagem_url === null && J.questao_do_dia.tem_imagem === false && !/Imagem/.test(J.questao_do_dia.mensagem), 'questão sem imagem não fala de imagem');
+ok(N.imagemBytes('data:image/webp;base64,UklGRg==').tipo === 'image/webp' && !N.imagemBytes('data:image/svg+xml;base64,PHN2Zz4=') && !N.imagemBytes(null), 'só foto (webp, jpg, png) sai pela rota');
+
 // 3) banco, rota e painel
 const sql = ler('supabase', 'publico-novidades.sql').replace(/^--.*$/gm, '');
 ok(!/'answer'|'explanation'|'teem'|email|auth\.users/i.test(sql), '🧨 a função do banco não lê gabarito, comentário nem dado de aluno');
 ok(/x->>'divulgarAt' ~/.test(sql) && /not \(x \? 'uids'/.test(sql), '🧨 aviso do Dashboard: só o marcado e nunca o que tem destinatário');
 ok(/not exists \(select 1 from apagados a where a\.k = x->>'sourceId'\)/.test(sql), '🧨 item apagado do Mural não sai na mensagem');
+ok(/x->>'id' = p_id and x->>'status' = 'posted'/.test(sql) && /revoke all on function public\.endodirect_publico_qotd_imagem\(text\) from public, anon, authenticated/.test(sql), '🧨 imagem só de questão já publicada (a da fila não vaza)');
+ok(/"source": "\/novidades\/imagem\/:slug"/.test(ler('vercel.json')), 'endereço da imagem');
 ok((sql.match(/g\.payload/g) || []).length === 1 && /jsonb_to_record\(g\.payload\)/.test(sql) && /statement_timeout to '8s'/.test(sql), '🧨 o payload é lido uma vez só (a 1ª versão passou de 60 s)');
 ok(/revoke all on function public\.endodirect_publico_novidades\(\) from public, anon, authenticated/.test(sql), 'só a service role executa');
 ok(/"source": "\/novidades"/.test(ler('vercel.json')), 'endereço /novidades');
@@ -69,6 +80,10 @@ ok(/inseridoEm: Date\.now\(\)/.test(ler('lib', 'news.js')), 'notícia leva a dat
   ok(a.statusCode === 200 && /id="mensagem"/.test(a.b) && a.h['Cache-Control'] === 'public, max-age=0, s-maxage=300' && n2 === 1, 'rota responde e lê o banco uma vez a cada 5 min');
   const c = r(); await hd({ url: '/api/publico?rota=novidades-json', method: 'GET', headers: {} }, c);
   ok(c.statusCode === 200 && /^application\/json/.test(c.h['Content-Type']) && JSON.parse(c.b).questao_do_dia.enunciado && !/SEGREDO/.test(c.b), 'rota do JSON responde');
+  global.fetch = async (u) => ({ ok: true, json: async () => (/qotd_imagem/.test(u) ? 'data:image/webp;base64,UklGRg==' : null) }); const f = r(); f.end = function (b) { this.b = b; };
+  await hd({ url: '/api/publico?rota=novidades-imagem&slug=ig-1.webp', method: 'GET', headers: {} }, f);
+  ok(f.statusCode === 200 && f.h['Content-Type'] === 'image/webp' && Buffer.isBuffer(f.b) && f.b.toString() === 'RIFF', 'rota da imagem devolve os bytes');
+  const g = r(); await hd({ url: '/api/publico?rota=novidades-imagem&slug=..%2Fx', method: 'GET', headers: {} }, g); ok(g.statusCode === 404, 'id inválido: 404');
   global.fetch = antes;
   if (falhas.length) { console.error('FALHAS:\n- ' + falhas.join('\n- ')); process.exit(1); }
   console.log('OK: mensagem do dia para o WhatsApp'); process.exit(0);

@@ -3305,6 +3305,7 @@ try {
 }
 try {
   execFileSync(process.execPath, [path.join('scripts', 'test-publico-novidades.js')], { stdio: 'pipe' });
+  execFileSync(process.execPath, [path.join('scripts', 'test-assistente-card.js')], { stdio: 'pipe' });
   ok('Mensagem do dia para o WhatsApp (/novidades): sem gabarito, janela fixa e só aviso marcado');
 } catch (e) {
   const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');

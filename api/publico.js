@@ -21,7 +21,7 @@ const {
   paginaCapitulo, paginaIndice, paginaNaoEncontrada, sitemapXml, publicBase,
 } = require('../lib/publico');
 const { paginaPodcast, paginaPodcastAusente, SLUG_OK } = require('../lib/publico-podcast');
-const { montarNovidades, jsonNovidades, paginaNovidades } = require('../lib/publico-novidades');
+const { montarNovidades, jsonNovidades, imagemBytes, paginaNovidades } = require('../lib/publico-novidades');
 const push = require('../lib/push');
 const { pushBreakingDoProfessor } = require('../lib/push-breaking');
 
@@ -198,6 +198,15 @@ module.exports = async function handler(req, res) {
       return envia(res, 200, 'text/html; charset=utf-8', paginaCapitulo(item, base), 3600);
     }
 
+    // Imagem da Questão do Dia já publicada, para o assistente do aluno anexar à conversa (23/12/2026).
+    const mi = caminho.match(/^\/novidades\/imagem\/([^/]+)$/);
+    if (rota === 'novidades-imagem' || mi) {
+      const id = String(slugQ || (mi && mi[1]) || '').replace(/\.(?:webp|jpg|png)$/, '');
+      const im = /^[A-Za-z0-9_-]{1,80}$/.test(id) ? imagemBytes(await rpc('endodirect_publico_qotd_imagem', { p_id: id })) : null;
+      if (!im) return envia(res, 404, 'text/plain; charset=utf-8', 'Imagem não encontrada.');
+      res.setHeader('X-Robots-Tag', 'noindex'); res.setHeader('X-Content-Type-Options', 'nosniff');
+      return envia(res, 200, im.tipo, im.corpo, 3600);
+    }
     // Mensagem do dia para o WhatsApp (23/12/2026): ver lib/publico-novidades.js. Memória de 5 min e borda de 5 min, SEM
     // stale-while-revalidate: a primeira leitura da manhã receberia a mensagem de ontem.
     const novJson = rota === 'novidades-json' || /^\/novidades\.json$/.test(caminho);
