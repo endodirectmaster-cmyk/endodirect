@@ -8,6 +8,13 @@ atualizado: 2026-12-23
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **📲 NOVIDADES DO DIA PARA O MUSE NO WHATSAPP (2026-12-23, v671).** Professor: *"ele mande automaticamente para o aluno que o conectou com a plataforma a todo dia a questão do dia, e se tiver algum comunicado, com breaking news, mural, um dashboard de novas videoaulas, educação médica continuada, etc., também informe para o aluno"*. O Muse (assistente da Meta) de cada aluno abre um endereço público por tarefa diária e escreve na conversa dele; a plataforma não envia nada e não sabe quem é o aluno.
+  - **Dois endereços, o mesmo conteúdo:** `/novidades.json` (formato que o próprio Muse especificou: listas, `id` único e `publicado_em`, últimos 7 dias) e `/novidades` (mensagem pronta para ler, das 8h de ontem às 8h de hoje).
+  - **🧨 Fora de `/api/`:** o Muse sugeriu `/api/novidades.json`, mas o `robots.txt` proíbe `/api/` aos assistentes.
+  - **O que entra:** Questão do Dia sem gabarito nem comentário, Breaking News e Comunicado do Mural (menos o que o professor apagou), videoaula nova dos Resumos, aula nova da EMC, podcast novo. **Aviso do Dashboard só entra se o professor marcar** "Divulgar também na mensagem do dia para o WhatsApp"; aviso com destinatário escolhido nunca entra.
+  - **🧨 O `id` não sai do título** (o professor corrige títulos depois, e o aluno receberia a mesma novidade duas vezes): vem do id do banco ou da data de publicação.
+  - **🧨 Ler o payload UMA vez:** a primeira RPC repetia `payload->'chave'` por linha e passou de 60 s; com `jsonb_to_record` em CTE materializada, 0,16 s. A RPC `endodirect_publico_novidades` só executa com a service role e tem limite de 8 s.
+  - Memória de 5 min na função e 5 min na borda, sem `stale-while-revalidate` (a primeira leitura da manhã receberia a mensagem de ontem). Sem função nova na Vercel. Teste: `scripts/test-publico-novidades.js`.
 - **🔗 LINK DO EPISÓDIO AO COMPARTILHAR (2026-12-23, v670).** Professor, com print do WhatsApp: *"veio em formato de foto. A foto seria interessante só se fosse mandar para o Instagram, mas mandando para o WhatsApp e os outros locais, o interessante seria mandar o link do episódio"*. Aprovado depois da prévia (*"Publicar o link"*).
   - **Folha:** WhatsApp, Copiar link e Mais enviam o link; Stories e Salvar foto usam a imagem. No Stories vai só o arquivo: com texto junto, o Instagram pode sumir das opções do iPhone.
   - **Endereço:** `/podcast/fd-114` ou `/podcast/ed-98` pelo número da série; sem número, `/podcast/e<data em ms>`. `podSlug` existe no `index.html` e em `lib/publico-podcast.js` (cópia; o teste compara), e a mesma regra está na RPC.

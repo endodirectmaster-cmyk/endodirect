@@ -3304,6 +3304,13 @@ try {
   fail('regressão do link do episódio falhou:\n' + out);
 }
 try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-publico-novidades.js')], { stdio: 'pipe' });
+  ok('Mensagem do dia para o WhatsApp (/novidades): sem gabarito, janela fixa e só aviso marcado');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão da mensagem do dia falhou:\n' + out);
+}
+try {
   execFileSync(process.execPath, [path.join('scripts', 'test-duas-letras.js')], { stdio: 'pipe' });
   ok('Banco, simulado, busca e caderno de erros: questão com duas letras aceitas pela banca');
 } catch (e) {
