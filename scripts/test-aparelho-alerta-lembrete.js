@@ -149,7 +149,7 @@ const fn = (nome) => { const i = sql.indexOf('function public.' + nome + '('); r
   const mc = LE.mensagem(q[1]), ma = LE.mensagem(q[0]);
   ok('a mensagem: "Hora das suas N questões", e quantas faltam se já começou', ma.title === '📚 Hora das suas 10 questões' && /10 questões hoje/.test(ma.body)
     && mc.title === '📚 Hora das suas 20 questões' && /Faltam 15 das suas 20 questões de hoje/.test(mc.body));
-  ok('🧨 o toque na notificação abre o Banco de questões', /\/#quest$/.test(ma.url) && /cursos\|quest\)\(\?:/.test(html) && /quest:1\}/.test(html));
+  ok('🧨 o toque na notificação abre o Banco de questões', /\/#quest$/.test(ma.url) && /\^#\([^)]*\|quest[|)]/.test(html) && /LINK_PAINEIS=\{[^}]*\bquest:1[,}]/.test(html));
 
   // ── 5. O cartão no Perfil ───────────────────────────────────────────────────────────────
   const el = {};

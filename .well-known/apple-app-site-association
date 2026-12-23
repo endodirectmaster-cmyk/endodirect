@@ -6,7 +6,8 @@
         "components": [
           { "/": "/", "#": "planos*", "exclude": true, "comment": "Preços: ficam no navegador (o app não vende)." },
           { "/": "/", "comment": "Página principal e os atalhos /#qotd, /#mural, /#aovivo… abrem no app." },
-          { "/": "/index.html", "comment": "Mesma página." }
+          { "/": "/index.html", "comment": "Mesma página." },
+          { "/": "/podcast/*", "comment": "Link do episódio de podcast: abre o episódio no app." }
         ]
       }
     ]

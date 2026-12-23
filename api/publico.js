@@ -1,4 +1,4 @@
-// Endodirect — Páginas públicas indexáveis: /resumos, /resumo/<slug>, /sitemap.xml
+// Endodirect — Páginas públicas indexáveis: /resumos, /resumo/<slug>, /podcast/<slug>, /sitemap.xml
 //
 // Renderizadas NO SERVIDOR de propósito. O app é um SPA que monta tudo por
 // JavaScript depois de falar com o Supabase; o robô do Google recebe um HTML
@@ -20,6 +20,7 @@
 const {
   paginaCapitulo, paginaIndice, paginaNaoEncontrada, sitemapXml, publicBase,
 } = require('../lib/publico');
+const { paginaPodcast, paginaPodcastAusente, SLUG_OK } = require('../lib/publico-podcast');
 const push = require('../lib/push');
 const { pushBreakingDoProfessor } = require('../lib/push-breaking');
 
@@ -192,6 +193,15 @@ module.exports = async function handler(req, res) {
         return envia(res, 404, 'text/html; charset=utf-8', paginaNaoEncontrada(base), 60);
       }
       return envia(res, 200, 'text/html; charset=utf-8', paginaCapitulo(item, base), 3600);
+    }
+
+    // Link do episódio de podcast (23/12/2026): ver lib/publico-podcast.js.
+    const mp = caminho.match(/^\/podcast\/([^/]+)\/?$/);
+    if (rota === 'podcast' || mp) {
+      const slug = String(slugQ || (mp && mp[1]) || '').toLowerCase();
+      const ep = SLUG_OK.test(slug) ? await rpc('endodirect_publico_podcast', { p_slug: slug }) : null;
+      if (!ep || !ep.title) return envia(res, 404, 'text/html; charset=utf-8', paginaPodcastAusente(base), 60);
+      return envia(res, 200, 'text/html; charset=utf-8', paginaPodcast(ep, base), 3600);
     }
 
     return envia(res, 404, 'text/html; charset=utf-8', paginaNaoEncontrada(base), 60);
