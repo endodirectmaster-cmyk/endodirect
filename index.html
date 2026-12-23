@@ -1161,7 +1161,7 @@ textarea{resize:vertical;line-height:1.6}
 .sf-comparar{margin:.65rem auto 0;max-width:30rem;font-size:.86rem;line-height:1.5;color:var(--tx);background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:.45rem 1rem}
 .sf-comparar b{color:var(--gold)}
 .pf-lb-liga{display:flex;align-items:center;gap:.45rem;font-size:.84rem;font-weight:600;margin-bottom:.6rem;cursor:pointer}
-.pf-as-p{font-size:.82rem;color:var(--t2);margin:.1rem 0 .8rem;line-height:1.6;text-align:justify}.pf-as-t{margin:0 0 .9rem;padding:.8rem .95rem;border:1px solid var(--bd2);border-radius:12px;background:var(--s2);color:var(--tx);font-size:.86rem;line-height:1.6;overflow-wrap:anywhere}.pf-as-n{font-size:.74rem;color:var(--t2);margin:.5rem 0 0;line-height:1.55}
+.pf-as-p{font-size:.82rem;color:var(--t2);margin:.1rem 0 .8rem;line-height:1.6;text-align:justify}.pf-as-t{margin:0 0 .9rem;padding:.8rem .95rem;border:1px solid var(--bd2);border-radius:12px;background:var(--s2);color:var(--tx);font-size:.86rem;line-height:1.6;overflow-wrap:anywhere}.pf-as-n{font-size:.74rem;color:var(--t2);margin:.8rem 0 0;line-height:1.55}.pf-as-n a{color:var(--blue2)}.pf-as-bt{min-height:44px;padding:.6rem 1.3rem;text-decoration:none}.pf-as-d{margin-top:.8rem}.pf-as-d summary{cursor:pointer;font-size:.82rem;color:var(--blue2);min-height:36px;display:flex;align-items:center}.pf-as-d .pf-as-t{margin-top:.5rem}
 .pf-lb-linha{display:flex;gap:.6rem 1rem;flex-wrap:wrap;margin-bottom:.8rem;font-size:.8rem;color:var(--t2)}
 .pf-lb-linha select{margin-left:.35rem;font-size:16px}
 .pf-lb-push{font-size:.76rem;color:var(--gold);line-height:1.5;margin:0 0 .8rem;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
@@ -36686,18 +36686,21 @@ function lembretePref(){
   return {on:!!(l&&l.on===true),h:h,q:q};
 }
 function lembreteFuso(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'America/Sao_Paulo';}catch(e){return 'America/Sao_Paulo';}}
-// ASSISTENTE DE IA DO ALUNO (12/2026; professor, com o texto do Muse: "Conecte seu assistente ao Endodirect"). O assistente do
-// aluno lê o endereço público /novidades.json todo dia; a plataforma não envia nada nem sabe quem conectou.
-var ASSISTENTE_PEDIDO='Todo dia às 8h (horário de Brasília), consulte https://www.endodirect.com.br/novidades.json e me mostre apenas os itens novos (compare pelo campo "id"): a Questão do Dia, com o texto do campo "mensagem" sem mudar nada e sem responder à questão, além de Breaking News, comunicados, videoaulas e podcasts novos do Endodirect. Se não houver nada novo, não me mande nada.';
+// ASSISTENTE DE IA DO ALUNO (12/2026; professor: "ele clica no botão que automaticamente abre [...] a conversa com o Muse, e ele só
+// faz dar Enter"). O assistente do aluno lê o endereço público /novidades.json todo dia; a plataforma não envia nada nem sabe quem
+// conectou. O link oficial do WhatsApp (wa.me) já leva a mensagem escrita. Sem o número do Muse, que a Meta não divulga, o aluno
+// escolhe a conversa na lista; com o número em ASSISTENTE_ZAP (só dígitos, com DDI), abre direto nela.
+var ASSISTENTE_ZAP='';
+var ASSISTENTE_PEDIDO='Todo dia às 8h (horário de Brasília), consulte https://www.endodirect.com.br/novidades.json e me mostre apenas os itens novos (compare pelo campo "id"): a Questão do Dia, com o texto do campo "mensagem" sem mudar nada, a imagem do campo "imagem_url" quando houver e sem responder à questão; e também Breaking News, comunicados, videoaulas e podcasts novos do Endodirect. Se não houver nada novo, não me mande nada.';
+function assistenteLink(){return 'https://wa.me/'+ASSISTENTE_ZAP+'?text='+encodeURIComponent(ASSISTENTE_PEDIDO);}
 function assistenteCardHTML(){
   return '<div class="card" id="perfil-assistente" style="margin-top:1rem"><div class="card-head"><span class="card-title">🤖 Conecte seu assistente ao Endodirect</span></div>'
-    +'<p class="pf-as-p">Se você usa o Muse no WhatsApp, ou outro assistente de IA com tarefas diárias, copie a instrução e cole na conversa com ele uma única vez.</p>'
-    +'<blockquote class="pf-as-t">'+esc(ASSISTENTE_PEDIDO)+'</blockquote>'
-    +'<button type="button" class="btn btn-primary" id="btn-pf-as">Copiar instrução</button>'
-    +'<p class="pf-as-p" style="margin:.8rem 0 0">Toda manhã, a Questão do Dia e as novidades chegam pelo seu assistente. O gabarito comentado continua na plataforma.</p>'
-    +'<p class="pf-as-n">O Muse está chegando aos poucos ao Brasil e não funciona no WhatsApp Business. O endereço é público e não tem nenhum dado seu.</p></div>';
+    +'<p class="pf-as-p">Receba a Questão do Dia e as novidades toda manhã pelo Muse, o assistente da Meta no WhatsApp. '+(ASSISTENTE_ZAP?'Toque no botão e envie a mensagem, que já vai escrita.':'Toque no botão, escolha a conversa com o Muse e envie. A mensagem já vai escrita.')+' É uma vez só.</p>'
+    +'<a class="btn btn-primary pf-as-bt" id="btn-pf-as" href="'+esc(assistenteLink())+'" target="_blank" rel="noopener">Conectar meu assistente</a>'
+    +'<details class="pf-as-d"><summary>Ver a mensagem ou usar outro assistente</summary><blockquote class="pf-as-t">'+esc(ASSISTENTE_PEDIDO)+'</blockquote><button type="button" class="btn btn-outline" id="btn-pf-as-copia">Copiar mensagem</button></details>'
+    +'<p class="pf-as-n">O gabarito comentado continua na plataforma. O Muse está chegando aos poucos ao Brasil e não funciona no WhatsApp Business. <a href="https://ai.meta.com/muse/" target="_blank" rel="noopener">Conhecer o Muse</a>.</p></div>';
 }
-document.addEventListener('click',function(ev){if(ev.target&&ev.target.closest&&ev.target.closest('#btn-pf-as'))tpCopiar(ASSISTENTE_PEDIDO,'Instrução copiada. Agora cole na conversa com o seu assistente.');});
+document.addEventListener('click',function(ev){if(ev.target&&ev.target.closest&&ev.target.closest('#btn-pf-as-copia'))tpCopiar(ASSISTENTE_PEDIDO,'Mensagem copiada. Agora cole na conversa com o seu assistente.');});
 function lembreteCardHTML(){
   var l=lembretePref(),horas='',metas='';
   for(var h=5;h<=23;h++)horas+='<option value="'+h+'"'+(h===l.h?' selected':'')+'>'+(h<10?'0':'')+h+'h</option>';
