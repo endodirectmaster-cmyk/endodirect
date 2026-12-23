@@ -68,7 +68,7 @@ function bloco(inicio) {
   ok('🧨 link direto para uma questão de fora abre "todas" (senão o link cairia no vazio)', /!qotdQuerSub\(todas\[_i\]\.sub\)\)\{qotdArchTodas=true;/.test(arq));
   ok('o arquivo do professor e "Como o aluno vê" não são filtrados', /function renderAdmQotdAluno\(\)\{[\s\S]{0,200}var hoje=qotdTodays\(\);/.test(html));
   const perfil = bloco('function renderPerfil(){'), liga = html.slice(html.indexOf("var qdSave=document.getElementById('btn-pf-qd-save');"), html.indexOf('// Salvar preferências de newsletter'));
-  ok('perfil: cartão com uma caixa por subespecialidade, todas marcadas de início', /id="perfil-qotd"/.test(perfil) && /qotdSubsLista\(\)\.map/.test(perfil) && /var on=qdFora\.indexOf\(s\)<0;/.test(perfil) && /\+qdCard\+nlCard/.test(perfil));
+  ok('perfil: cartão com uma caixa por subespecialidade, todas marcadas de início', /id="perfil-qotd"/.test(perfil) && /qotdSubsLista\(\)\.map/.test(perfil) && /var on=qdFora\.indexOf\(s\)<0;/.test(perfil) && /pfItem\('qotd',[^\n]*,qdCard\)\+pfItem\('news',[^\n]*,nlCard\)/.test(perfil));
   ok('🧨 salvar grava as DE FORA (e apaga a chave quando todas estão marcadas)', /if\(c\.checked\)dentro\+\+;else fora\.push\(c\.value\);/.test(liga)
     && /if\(fora\.length\)prof\.qotdSubsFora=fora;else delete prof\.qotdSubsFora;/.test(liga) && /queueRemoteStateSave\(\);/.test(liga));
   ok('salvar avisa quando nenhuma ficou marcada', /nenhuma marcada: a Questão do Dia não vai aparecer para você/.test(liga));
