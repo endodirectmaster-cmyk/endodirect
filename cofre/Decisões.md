@@ -8,6 +8,16 @@ atualizado: 2026-12-23
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **📚 19 CAPÍTULOS DOS RESUMOS CORRIGIDOS E AVISO DO OSCE NOVO (2026-12-23, só banco).** Professor: *"Pode tudo"*. A revisão
+  dos casos do OSCE apontou trechos dos capítulos; cada um foi conferido na fonte antes de mexer (14 erros, 15 omissões; em dois
+  pontos os revisores estavam enganados e o capítulo ficou como estava). Entraram 41 trocas: dias de doença no DM1 (insulina
+  rápida extra, sem suspender a basal), crise adrenal com hidrocortisona no checkpoint, início da desmopressina em dose única à
+  noite, 0,1 a 0,2 UI/kg/dia quando só o jejum está alterado na gestação, REDs CAT2, ACOG 2026 no sangramento pós-menopausa, TR3 e
+  TR4, meta de cálcio e PTH no hipoparatireoidismo, risco extremo da SBC 2025, entre outras. Trocas em
+  `bkp_trocas_capitulos_osce_20261223`, capítulos de antes em `bkp_capitulos_osce_20261223`, payload em
+  `main-antes-aviso-osce-e-capitulos-2026-12-23`. O ácido acetilsalicílico na gestação não foi alterado: o slide do professor
+  diverge da SBD 2026, e a escolha é dele (ver `Pendências.md`). Aviso "Novo OSCE com casos clínicos" no Mural de avisos, até
+  22/01/2027, sem notificação no celular.
 - **🩺 OSCE DO ALUNO PASSA A PUXAR DO BANCO DE CASOS (2026-12-23, v683).** Professor: *"Se tudo bem desses casos que você fez, pode publicar."* São 29 casos no ar, com pelo menos um em cada uma das 13 subespecialidades, todos com pente fino às cegas.
   - **Só dois campos:** Subespecialidade e Tema. Saíram a complexidade e o modo de resposta.
   - **Tema sem caso no banco continua gerado por IA** (`startSimIA`, em múltipla escolha), como decidido em 22/12, e a tela avisa: "Este tema ainda não tem caso no banco. O caso será gerado por IA." Quando o tema ganha caso, passa ao banco sem publicação nova.

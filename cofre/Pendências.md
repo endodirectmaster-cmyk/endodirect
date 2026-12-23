@@ -5,13 +5,9 @@ atualizado: 2026-12-23
 
 # Pendências
 
-## 📚 CAPÍTULOS A CORRIGIR, ACHADOS NA REVISÃO DOS CASOS DO OSCE (23/12/2026): CONFERIDOS NA FONTE, FALTA GRAVAR
+## 📚 CAPÍTULOS CORRIGIDOS PELA REVISÃO DO OSCE (23/12/2026): FALTAM AS ESCOLHAS DO PROFESSOR
 
-Autorizado pelo professor ("Pode tudo", 23/12). São 41 trocas em 19 capítulos dos Resumos (item com `privado` true), prontas:
-
-- cópia de antes em `bkp_capitulos_osce_20261223` e do payload inteiro em `main-antes-aviso-osce-e-capitulos-2026-12-23`;
-- trocas em `bkp_trocas_capitulos_osce_20261223` (40) e a grafia de volanesorsen no tópico da videoaula;
-- versão nova montada e lida em `bkp_capitulos_osce_20261223_novo`. A gravação troca os 19 itens de uma vez, com o md5 de cada um como guarda.
+As 41 trocas em 19 capítulos foram gravadas às 12:49 UTC (ver `Decisões.md`, 23/12). Restam os pontos abaixo.
 
 **Escolha do professor, nada alterado:**
 - ácido acetilsalicílico na gestação: o slide dele no EndoTEEM ensina início de 12 a 28 semanas e uso até o parto; a SBD 2026 recomenda 12 a 16 (até 20) e cita uso até a 36ª;
