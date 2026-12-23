@@ -8,6 +8,45 @@ atualizado: 2026-12-23
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🖼️ FIGURA DO OSCE: LEGENDA SÓ COM AUTOR, ANO E "ADAPTADO" (2026-12-23, v684).** Professor, com print do caso de Cushing: *"Na
+  legenda da figura não precisa dessa informação, pele do abdômen ao exame físico. Apenas a referência [...] Só colocar o autor e, no
+  caso, o ano [...] e pode-se colocar adaptado também."* Fica `Vadhan JD et al., 2024, adaptado`, com link para o artigo. Vale para as
+  28 figuras dos 20 casos. Como na Questão do Dia (v584), **o corte é no desenho**: revista e licença seguem gravadas em `credito`
+  (`osceCred` monta a legenda), e o artigo, a um toque, traz as duas.
+  - **🧨 O título fazia falta em 8 figuras:** só ele dizia quais mãos são as do paciente (acromegalia), qual ressonância é a de antes
+    (checkpoint) e o que são A, B e C (AVP, puberdade, menopausa, hipercolesterolemia familiar), além do traço à mão da radiografia
+    (osteoporose) e do quadro ampliado da retinografia (diabetes). Passou para o texto do caso. Antes e depois em
+    `bkp_osce_legenda_20261223`. O `confere.py` da skill `casos-osce` agora acusa letra ou lado que só exista em `legenda`.
+  - **Notas da revisão:** ele perguntou se o aluno via o bloco "Notas para o professor" no fim do caso. Não vê: o servidor retira
+    `notasProfessor` antes de enviar. O bloco passou a se chamar "Notas da revisão (o aluno não vê)".
+- **⚖️ CINCO DIVERGÊNCIAS ENTRE DIRETRIZES RESOLVIDAS NOS CAPÍTULOS (2026-12-23, só banco).** Professor: *"Aplicar as cinco"*. IOP
+  (transdérmica preferida com risco cardiovascular, obesidade ou enxaqueca com aura), checkpoint (ESE 2022 começa a levotiroxina
+  com 1,0 µg/kg/dia), RED-S (Coalizão 2025: Z abaixo de −1,0 na modalidade com impacto), hipertrigliceridemia (insulina na
+  pancreatite: ibero-latino-americana 2026 x posicionamento brasileiro 2023) e Klinefelter. Neste último, a sugestão que levei a ele
+  ("dado mais recente, cerca de 4 vezes") era imprecisa: o registro sueco é de 2016, e a revisão sistemática de 2024
+  (10.1016/j.breast.2024.103827) calcula 18 vezes. O capítulo traz os três números. **Lição:** "mais recente" se confere na data do
+  estudo, não na da revisão que o cita. A tabela do progestágeno na IOP fica como está. Antes e depois em
+  `bkp_cinco_escolhas_20261223`.
+- **🤰 ÁCIDO ACETILSALICÍLICO NA GESTAÇÃO: JANELA DA SBD 2026 (2026-12-23, só banco).** Professor: *"Adota a janela do SBD 2026"*.
+  Início idealmente entre 12 e 16 semanas, até 20 ainda pode haver benefício; o uso até o parto continua. Quatro trechos: capítulo
+  "Diabetes e Gestação" (resumo e pontos-chave), aula "Diabetes na Gestação" do EndoTEEM (resumo) e comentário da questão autoral
+  ENDODIRECT-3124. A expectativa oficial do TEEM 2025 (caso 09), que aceitou 12 a 28 semanas, fica como a banca publicou, com a
+  nota que já existia. Antes e depois em `bkp_aas_gestacao_20261223`. O slide do vídeo não muda.
+- **🎓 TRÊS AULAS DO ENDOTEEM ALINHADAS AOS CAPÍTULOS CORRIGIDOS (2026-12-23, só banco).** Professor: *"Alinhar as três aulas"*. Seis
+  trechos, só no resumo da aula e no comentário das questões: Nódulo Tireoidiano (TR3 em 1, 3 e 5 anos; TR4 em 1, 2, 3 e 5),
+  Osteoporose parte 3 (raloxifeno: AVC fatal) e Hiperprolactinemia/Acromegalia (cabergolina com IGF-1 abaixo de 2,5 vezes o
+  limite). Gabaritos, alternativas e vídeo iguais: o slide gravado ainda mostra o texto antigo. Antes e depois em
+  `bkp_aulas_teem_20261223`; trocas em `bkp_trocas_aulas_teem_20261223`.
+- **📚 19 CAPÍTULOS DOS RESUMOS CORRIGIDOS E AVISO DO OSCE NOVO (2026-12-23, só banco).** Professor: *"Pode tudo"*. A revisão
+  dos casos do OSCE apontou trechos dos capítulos; cada um foi conferido na fonte antes de mexer (14 erros, 15 omissões; em dois
+  pontos os revisores estavam enganados e o capítulo ficou como estava). Entraram 41 trocas: dias de doença no DM1 (insulina
+  rápida extra, sem suspender a basal), crise adrenal com hidrocortisona no checkpoint, início da desmopressina em dose única à
+  noite, 0,1 a 0,2 UI/kg/dia quando só o jejum está alterado na gestação, REDs CAT2, ACOG 2026 no sangramento pós-menopausa, TR3 e
+  TR4, meta de cálcio e PTH no hipoparatireoidismo, risco extremo da SBC 2025, entre outras. Trocas em
+  `bkp_trocas_capitulos_osce_20261223`, capítulos de antes em `bkp_capitulos_osce_20261223`, payload em
+  `main-antes-aviso-osce-e-capitulos-2026-12-23`. O ácido acetilsalicílico na gestação não foi alterado: o slide do professor
+  diverge da SBD 2026, e a escolha é dele (ver `Pendências.md`). Aviso "Novo OSCE com casos clínicos" no Mural de avisos, até
+  22/01/2027, sem notificação no celular.
 - **🩺 OSCE DO ALUNO PASSA A PUXAR DO BANCO DE CASOS (2026-12-23, v683).** Professor: *"Se tudo bem desses casos que você fez, pode publicar."* São 29 casos no ar, com pelo menos um em cada uma das 13 subespecialidades, todos com pente fino às cegas.
   - **Só dois campos:** Subespecialidade e Tema. Saíram a complexidade e o modo de resposta.
   - **Tema sem caso no banco continua gerado por IA** (`startSimIA`, em múltipla escolha), como decidido em 22/12, e a tela avisa: "Este tema ainda não tem caso no banco. O caso será gerado por IA." Quando o tema ganha caso, passa ao banco sem publicação nova.

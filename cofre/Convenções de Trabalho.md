@@ -5,6 +5,13 @@ atualizado: 2026-12-21
 
 # Convenções de Trabalho
 
+## 🖼️ LEGENDA DE FIGURA NA TELA: SÓ A REFERÊNCIA CURTA (23/12/2026)
+
+Terceiro pedido no mesmo sentido (Questão do Dia em 06/12, Mural em 14/12, OSCE em 23/12). Em tela nova com figura, já nasce assim: sem
+título, sem nome de repositório, sem PMID e sem "CC BY". No OSCE, autor, ano e "adaptado"; na Questão do Dia, autor, revista e ano. A
+referência completa, com revista e licença, fica gravada no banco, e o corte é feito no desenho. Se a figura precisa de explicação para
+ser lida (lado, antes e depois, A e B), ela vai no texto, não na legenda.
+
 ## 📥 ARTIGO QUE EU BAIXO TAMBÉM VAI PARA A PASTA DO DRIVE (21/12/2026)
 
 Professor, sobre o ADA 2027: *"você é quem faz isso, lembra? Olhe na sua skill"* e *"quando baixar um artigo novo,

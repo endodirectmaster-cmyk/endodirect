@@ -1,9 +1,20 @@
 ---
 tags: [cofre, pendencias]
-atualizado: 2026-12-22
+atualizado: 2026-12-23
 ---
 
 # Pendências
+
+## 📚 CAPÍTULOS CORRIGIDOS PELA REVISÃO DO OSCE (23/12/2026): SÓ FALTAM DUAS CONFIRMAÇÕES
+
+As trocas e as escolhas do professor foram gravadas em 23/12 (ver `Decisões.md`). Sem confirmação na fonte: aba Diretrizes,
+hiperaldosteronismo "HAS resistente ou com hipocalemia" (original fechado, 10.1210/clinem/dgaf284), e as contraindicações da
+semaglutida pela bula brasileira (site bloqueado na rede da sessão).
+
+## 🩺 BANCO DE CASOS DO OSCE: 29 DE 108 TEMAS NO AR (23/12/2026)
+
+Faltam 79 temas, que seguem por IA na tela do aluno, com aviso. A escrita continua em lotes de três pela skill `casos-osce`
+(redator, revisor e pente fino às cegas). O professor delegou a aprovação: publicar só com `VEREDITO: PUBLICAR`.
 
 ## ❓ PERGUNTAS AO PROFESSOR DEPOIS DA SEGUNDA LEVA (22/12/2026)
 

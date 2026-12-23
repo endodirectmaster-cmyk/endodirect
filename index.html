@@ -4453,7 +4453,7 @@ body.qz-aberto #aj,body.busca-aberta #aj,body.video-tocando #aj,body.teclado-abe
 .osce-ex>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:.8rem;padding:.62rem .85rem;align-items:baseline;line-height:1.35;font-size:.9rem}
 .osce-ex>div+div{border-top:1px solid var(--bd)}.osce-ex small{display:block;color:var(--t2);font-size:.78rem}
 .osce-ex b{font-weight:600;font-variant-numeric:tabular-nums}.osce-ex .al b{color:var(--red)}.osce-ex .al b::after{content:' • alterado';font-weight:500;font-size:.78rem}
-.osce-fig{margin:0;border:1px solid var(--bd);border-radius:12px;overflow:hidden;background:var(--surface)}.osce-fig img{display:block;width:100%;max-height:62vh;object-fit:contain;background:#0b0f18;cursor:zoom-in}.osce-fig figcaption{padding:.6rem .85rem;font-size:.86rem;line-height:1.4}.osce-fig b{display:block;font-weight:600}.osce-fig a{color:var(--t2);font-size:.76rem;text-decoration:none}
+.osce-fig{margin:0;border:1px solid var(--bd);border-radius:12px;overflow:hidden;background:var(--surface)}.osce-fig img{display:block;width:100%;max-height:62vh;object-fit:contain;background:#0b0f18;cursor:zoom-in}.osce-fig figcaption{padding:.6rem .85rem;font-size:.86rem;line-height:1.4}.osce-fig a{color:var(--t2);font-size:.76rem;text-decoration:none}
 .osce-tela .osce-t2,.osce-tela .osce-per p{text-align:left;hyphens:none}.osce-tela p.osce-perg{font-size:1.08rem;line-height:1.4;font-weight:700;text-align:left;hyphens:none}
 .osce-ops{display:grid;gap:.6rem}
 .osce-op{display:grid;grid-template-columns:30px minmax(0,1fr);gap:.75rem;align-items:start;text-align:left;width:100%;background:var(--surface);color:var(--tx);border:1.5px solid var(--bd2);border-radius:12px;padding:.75rem .85rem;font:inherit;line-height:1.45}
@@ -38295,8 +38295,12 @@ function osceFechar(){
 function osceP(a){return (a||[]).map(function(t){return '<p>'+esc(t)+'</p>';}).join('');}
 function osceEx(a){return a&&a.length?'<div class="osce-ex">'+a.map(function(x){return '<div'+(x.alterado?' class="al"':'')+'><span>'+esc(x.nome)+(x.ref?'<small>'+esc(x.ref)+'</small>':'')+'</span><b>'+esc(x.valor)+'</b></div>';}).join('')+'</div>':'';}
 function osceFim(e){return '<h3>Comentário</h3>'+osceP(e.comentario)+'<div class="osce-pt"><small>Para guardar</small>'+esc(e.ponto)+'</div><p class="osce-t2">Fonte: '+esc(e.fonte)+'</p>';}
-// Imagens de exame e de exame físico: legenda neutra, crédito e licença sempre à vista; o toque amplia (visualizador do app).
-function osceImg(a){return (a||[]).map(function(g){var u=safeHttpUrl(g.url)?g.url:'#';return '<figure class="osce-fig"><img src="'+esc(g.src||g.arquivo)+'" alt="'+esc(g.alt)+'" class="qp-zoom" loading="lazy"><figcaption><b>'+esc(g.legenda)+'</b><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(g.credito)+(g.adaptada?', adaptada':'')+'</a></figcaption></figure>';}).join('');}
+// Imagens de exame e de exame físico; o toque amplia (visualizador do app). Na legenda, só autor, ano e "adaptado" (professor,
+// 23/12/2026: "Só colocar o autor e [...] o ano [...] e pode-se colocar adaptado também"). O corte é no desenho: `credito` segue
+// gravado inteiro, e o nome é o link do artigo, onde estão a revista e a licença. `legenda` não vai à tela: o que a figura precisa
+// para ser lida (lado, antes e depois, A e B) está no texto do caso.
+function osceCred(g){var p=String(g.credito||'').split(', '),k=p.findIndex(function(x){return /^\d{4}$/.test(x);});return (k>1?p.slice(0,k-1).concat(p[k]).join(', '):String(g.credito||''))+(g.adaptada?', adaptado':'');}
+function osceImg(a){return (a||[]).map(function(g){var u=safeHttpUrl(g.url)?g.url:'#';return '<figure class="osce-fig"><img src="'+esc(g.src||g.arquivo)+'" alt="'+esc(g.alt)+'" class="qp-zoom" loading="lazy"><figcaption><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(osceCred(g))+'</a></figcaption></figure>';}).join('');}
 function osceGab(e,r){
   return '<div class="osce-ops">'+['A','B','C','D'].map(function(k){var certa=k===e.certa,sua=k===r;
     return '<div class="osce-op '+(certa?'sim':(sua?'nao':''))+'"><i>'+k+'</i><span>'+(certa?'<em>'+(sua?'Sua resposta, correta':'Resposta correta')+'</em>':(sua?'<em>Sua resposta</em>':''))+esc(e.opcoes[k])+(e.porQueNao&&e.porQueNao[k]?'<p>'+esc(e.porQueNao[k])+'</p>':'')+'</span></div>';}).join('')+'</div>'+osceFim(e);
@@ -38353,7 +38357,7 @@ function osceTela(){
       +(osceLendo?'':'<div><span class="osce-nota">'+osceConte(certas,p,'c')+' de '+N+'</span> <span class="osce-t2">'+(osceConte(certas,p,'c')===1?'acerto':'acertos')+(osceConte(certas,p,'p')?', '+osceConte(certas,p,'p')+' em parte':'')+'</span></div>')
       +'<h3>Pontos principais</h3>'+lista(d.mensagens)+'</section><section class="osce-bl"><details'+(osceLendo?' open':'')+'><summary>Referências</summary><div class="osce-det"><ol class="osce-refs">'
       +d.referencias.map(function(x){return '<li>'+esc(x.txt)+' <a href="'+esc(safeHttpUrl(x.url)?x.url:'#')+'" target="_blank" rel="noopener">'+esc(String(x.url).replace('https://doi.org/','doi: '))+'</a></li>';}).join('')+'</ol></div></details>'
-      +(osceLendo&&d.notasProfessor?'<details open><summary>Notas para o professor</summary><div class="osce-det">'+lista(d.notasProfessor)+'</div></details>':'')
+      +(osceLendo&&d.notasProfessor?'<details open><summary>Notas da revisão (o aluno não vê)</summary><div class="osce-det">'+lista(d.notasProfessor)+'</div></details>':'')
       +(osceLendo||osceTeste?osceAdmBotao(d.id):'')+(osceLendo?'':'<button class="btn btn-outline btn-lg" data-osce="refazer">Refazer este caso</button><button class="btn btn-primary btn-lg" data-osce="sair">'+(osceTeste?'Voltar ao banco de casos':'Escolher outro caso')+'</button>')+'</section>');
   c.innerHTML='<div class="osce-barra"><div><button type="button" class="osce-volta" data-osce="sair">← '+(osceLendo||osceTeste?'Banco de casos':'Casos')+'</button><b>'+(p.n?esc(d.titulo):'')+'</b><span>'+(osceLendo?esc(rotuloSubesp(d.sub)):(fim?'Desfecho':(p.n?'Etapa '+p.n+' de '+N:'Apresentação')))+'</span></div>'+(osceLendo?'':osceLinha(N,p,certas))+'</div>'
     +'<div class="osce-rola'+(ate?' duas':'')+'">'+(ate?'<aside class="osce-lado">'+ate+'</aside>':'')+'<main class="osce-agora"><div class="osce-corpo">'+agora+'</div></main></div>';
