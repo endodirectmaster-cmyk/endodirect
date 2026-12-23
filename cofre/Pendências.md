@@ -22,8 +22,9 @@ alunos quantos casos existem.
 - **Ordem seguinte:** tireoide na gestação, oftalmopatia, autonomia; HAC do adulto, carcinoma adrenocortical, incidentaloma hipofisário;
   hipertrigliceridemias e hipercolesterolemias secundárias, HDL; insulinoterapia, hiperglicemia hospitalar, idoso; transgeneridade
   (masculinizante, adolescente, monitorização); esporte (anabolizantes, diabetes e exercício, doping). Temas teóricos por último.
-- **Achados em capítulos:** a lista do segundo lote (9 correções e 3 acréscimos) foi enviada ao professor em 23/12 e espera o "pode"; a do
-  terceiro está em scratchpad `osce/capitulos/lote3.md`, ainda não enviada.
+- **Achados em capítulos (nada aplicado até o "pode"):** duas listas enviadas ao professor em 23/12, conferidas na fonte. Itens 1 a 12 (segundo
+  lote) e 13 a 24 (terceiro lote e amiodarona): scratchpad `osce/capitulos/correcoes-capitulos-lote2-2026-12-23.md` e `-lote3-`. O item 12
+  (protocolo do carcinoma diferenciado, aba Diretrizes) e o 24 (roteiro da amenorreia primária) são texto novo: três leituras.
 
 ## ❓ PERGUNTAS AO PROFESSOR DEPOIS DA SEGUNDA LEVA (22/12/2026)
 
