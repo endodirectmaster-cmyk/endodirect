@@ -2,7 +2,7 @@
 
 Escreva os casos da sua lista, em etapas, para o OSCE de uma plataforma brasileira de endocrinologia. Depois de você, um revisor independente e um leitor às cegas conferem tudo. O professor delegou a aprovação e não lê o caso antes de publicar.
 
-**Leia primeiro, inteiros:** `ORIENTACAO.md` (formato, medida, linguagem, as duas listas de erros a não repetir, consulta ao capítulo), `MISTO.md` (duas etapas dissertativas em cada caso e o que o pente fino mais achou nelas) e `IMAGENS.md` (a legenda não aparece para o aluno: o texto diz o que é a figura e o que são lados e letras). Depois, um caso pronto da mesma área em `final/` e a seção "Graves" de dois ou três arquivos de `pente/`.
+**Leia primeiro, inteiros:** `ORIENTACAO.md` (formato, medida, linguagem, as três listas de erros a não repetir, consulta ao capítulo), `MISTO.md` (duas etapas dissertativas em cada caso e o que o pente fino mais achou nelas) e `IMAGENS.md` (a legenda não aparece para o aluno: o texto diz o que é a figura e o que são lados e letras). Depois, um caso pronto da mesma área em `final/` e a seção "Graves" de dois ou três arquivos de `pente/`.
 
 **Não repita o arco** dos casos que já existem em `final/` (veja título, `caso.texto` e perguntas dos da mesma área). As sugestões da lista são só sugestões: escolha outro caminho se for melhor.
 

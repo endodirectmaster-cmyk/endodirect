@@ -53,6 +53,15 @@ Quase metade dos casos chegou ao pente fino com falha grave, mesmo depois da rev
 7. **Correção que quebra outra etapa.** Mudou o enredo numa etapa, releia o caso inteiro (muletas "até a consolidação" e, depois, escada sem apoio).
 8. **Fármaco que não se compra mais no Brasil** na resposta certa (calcitonina injetável). Confira registro e disponibilidade antes de escrever.
 
+## Erros do quarto lote (18 falhas graves em 3 casos: 12 na revisão, 6 no pente fino)
+1. **Critério preso a uma diretriz só.** Recusava a prednisona do consenso brasileiro, a amilorida da orientação de 2026 e a troca por hidrocortisona nos dias de febre. Antes de fechar a faixa, leia a diretriz internacional, a brasileira e a mais recente, e aceite o equivalente (outro corticoide, outra via).
+2. **Conduta certa que ignora um dado de etapa anterior.** O tiazídico contava com cálcio de 10,9 mg/dL na etapa 3. Para cada item aceito, procure no caso o exame ou o fármaco que o torna arriscado e ponha a ressalva no critério.
+3. **Resposta completa no resto e perigosa num ponto.** Prednisona certa com a varfarina de volta à dose que elevou o INR; tiazídico iniciado em paciente desidratada. Escreva uma resposta assim para cada dissertativa e veja se algum erro a pega.
+4. **Erro perigoso que condena conduta de livro.** "Orientar dieta sem sal" passou a "restringir o sal sem controlar a litemia"; "só a dose habitual no dia da cirurgia" é a recomendação de outra sociedade. Se uma diretriz faz, não é perigoso: no máximo, incompleto.
+5. **Erro que ninguém cometeria**, porque o enredo já fechou a decisão. Erro bom é o tentador.
+6. **Teste diagnóstico com o corte de outro contexto.** "Menos de 50% de aumento confirma resistência à vasopressina" também descreve a deficiência parcial. Confira o corte na fonte e diga o que fica no meio.
+7. **Diretriz citada ao contrário.** A frase da ATA valia para o doente instável, e o caso dizia estável. Copie o trecho literal no `apoio` antes de resumir.
+
 ## Linguagem (regras do professor)
 - Português do Brasil, registro médico formal e direto. Títulos nominais e curtos. Vírgula decimal, unidades usadas no Brasil.
 - Fármacos pela denominação comum brasileira, sem nome comercial.

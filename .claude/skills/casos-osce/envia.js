@@ -6,7 +6,7 @@ const sha=b=>cr.createHash('sha256').update(b).digest('hex');
 const post=async b=>{for(let t=0;t<3;t++){const r=await fetch('https://eutizblmrcypzyqzczgq.supabase.co/functions/v1/gravar-diretriz',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+pk,apikey:pk},body:JSON.stringify(Object.assign({token},b))});const x=await r.text();if(r.status===200)return JSON.parse(x);if(t===2||r.status<500)throw new Error(r.status+' '+x.slice(0,300));await new Promise(z=>setTimeout(z,1500));}};
 const linha=async(chave,dado)=>{const texto=JSON.stringify(dado),r=await post({modo:'linha',lote,chave:String(chave),texto,sha:sha(Buffer.from(texto,'utf8'))});if(!r.ok)throw new Error(JSON.stringify(r));return r;};
 (async()=>{let n=0,ni=0;
- if(tipo==='trocas'){for(const r of JSON.parse(fs.readFileSync(resto[0],'utf8'))){if(r.novo===r.antigo)continue;await linha(r.n,r);n++;}}
+ if(tipo==='trocas'){const fila=JSON.parse(fs.readFileSync(resto[0],'utf8')).filter(r=>r.novo!==r.antigo);await Promise.all(Array.from({length:4},async()=>{while(fila.length){const r=fila.shift();await linha(r.n,r);n++;}}));}
  else if(tipo==='diretriz'){const it=JSON.parse(fs.readFileSync(path.join(resto[0],'item-final.json'),'utf8')),r=await linha(resto[1],it);console.log(r.chave,r.md5,r.n);n++;}
  else if(tipo==='osce'){for(const id of resto){const c=JSON.parse(fs.readFileSync(O+'/final/'+id+'.json','utf8'));
    for(const alvo of [c.caso].concat(c.etapas))for(const g of alvo.imagens||[]){const b=fs.readFileSync(path.join(O,g.arquivo)),h=sha(b),nome=path.basename(g.arquivo,'.jpg')+'-'+h.slice(0,8)+'.jpg';
