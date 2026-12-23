@@ -36726,20 +36726,19 @@ function lembretePref(){
 function lembreteFuso(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'America/Sao_Paulo';}catch(e){return 'America/Sao_Paulo';}}
 // ASSISTENTE DE IA DO ALUNO (12/2026; professor: "ele clica no botão que automaticamente abre [...] a conversa com o Muse, e ele só
 // faz dar Enter"). O assistente do aluno lê o endereço público /novidades.json todo dia; a plataforma não envia nada nem sabe quem
-// conectou. 🧨 Não usar wa.me/?text=: o WhatsApp não mostra o Muse em "Enviar para" (teste do professor no iPhone, 22/12). O
-// muse.ai abre com a mensagem escrita (?prompt=); o clique também a copia, para o caso de o site não a mostrar.
+// conectou. 🧨 Não usar wa.me/?text=: o WhatsApp não mostra o Muse em "Enviar para" (teste do professor no iPhone, 22/12).
 // O botão copia só a frase; a instrução completa mora no campo do /novidades.json (lib/publico-novidades.js) e aqui, igual.
 var ASSISTENTE_PEDIDO='Conecte-me ao Endodirect: consulte https://www.endodirect.com.br/novidades.json e siga o campo "instrucao_para_o_assistente".';
 var ASSISTENTE_COMPLETA='Crie uma rotina diária às 8h (horário de Brasília), se ela ainda não existir: consulte https://www.endodirect.com.br/novidades.json e mostre apenas os itens novos (compare pelo campo "id"). Mostre a Questão do Dia com o texto do campo "mensagem", sem mudar nada, e a imagem do campo "imagem_url", quando houver, sem responder à questão. Mostre também Breaking News, comunicados, videoaulas e podcasts novos. Se o WhatsApp estiver conectado, envie por lá. Se não houver nada novo, não envie nada.';
-function assistenteLink(){return 'https://muse.ai/?prompt='+encodeURIComponent(ASSISTENTE_PEDIDO);}
 function assistenteCardHTML(){
   return '<div class="pf-as" id="perfil-assistente"><h2>Conecte seu assistente ao Endodirect</h2>'
     +'<p>A Questão do Dia e as novidades chegam toda manhã pelo Muse, o assistente da Meta. Toque no botão para copiar a instrução, cole na sua conversa com o Muse no WhatsApp e envie. É uma vez só.</p>'
     +'<button type="button" class="btn pf-as-bt" id="btn-pf-as">Conectar meu assistente</button><div class="pf-as-ok" id="pf-as-ok" role="status" hidden></div>'
-    +'<details class="pf-as-d"><summary>Ver a mensagem ou usar outro assistente</summary><p>O botão copia esta frase:</p><blockquote class="pf-as-t">'+esc(ASSISTENTE_PEDIDO)+'</blockquote><p>Ela aponta para a instrução abaixo, que fica no site. Se o seu assistente não conseguir segui-la, copie a instrução completa.</p><blockquote class="pf-as-t">'+esc(ASSISTENTE_COMPLETA)+'</blockquote><div class="pf-as-l"><button type="button" class="btn" id="btn-pf-as-copia">Copiar instrução completa</button><a class="btn" id="btn-pf-as-site" href="'+esc(assistenteLink())+'" target="_blank" rel="noopener">Abrir o Muse no navegador</a></div>'
+    +'<details class="pf-as-d"><summary>Ver a mensagem ou usar outro assistente</summary><p>O botão copia esta frase:</p><blockquote class="pf-as-t">'+esc(ASSISTENTE_PEDIDO)+'</blockquote><p>Ela aponta para a instrução abaixo, que fica no site. Se o seu assistente não conseguir segui-la, copie a instrução completa.</p><blockquote class="pf-as-t">'+esc(ASSISTENTE_COMPLETA)+'</blockquote><div class="pf-as-l"><button type="button" class="btn" id="btn-pf-as-copia">Copiar instrução completa</button></div>'
     +'<p>O gabarito comentado continua na plataforma. O Muse está chegando aos poucos ao Brasil e não funciona no WhatsApp Business. <a href="https://ai.meta.com/muse/" target="_blank" rel="noopener">O que é o Muse</a>.</p></details></div>';
 }
-// O WhatsApp não mostra o Muse em "Enviar para" (professor, 22/12/2026): o botão copia e o aviso fica na tela.
+// O WhatsApp não mostra o Muse em "Enviar para" (professor, 22/12/2026): o botão copia e o aviso fica na tela. A conexão é só
+// pelo WhatsApp, sem muse.ai (professor, 23/12/2026).
 function assistenteCopiado(foi){
   var a=document.getElementById('pf-as-ok');if(!a)return;
   a.hidden=false;a.classList.toggle('pf-as-erro',!foi);
@@ -36750,7 +36749,6 @@ document.addEventListener('click',function(ev){
   if(!ev.target||!ev.target.closest)return;
   if(ev.target.closest('#btn-pf-as'))tpCopiar(ASSISTENTE_PEDIDO,assistenteCopiado);
   else if(ev.target.closest('#btn-pf-as-copia'))tpCopiar(ASSISTENTE_COMPLETA,'Instrução completa copiada. Agora cole na conversa com o seu assistente.');
-  else if(ev.target.closest('#btn-pf-as-site'))tpCopiar(ASSISTENTE_PEDIDO,'Mensagem copiada. Agora cole na conversa com o seu assistente.');
 });
 function lembreteCardHTML(){
   var l=lembretePref(),horas='',metas='';
