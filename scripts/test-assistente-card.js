@@ -1,6 +1,6 @@
 'use strict';
 // CARD "CONECTE SEU ASSISTENTE AO ENDODIRECT" no Perfil do aluno (12/2026). O botão copia a instrução e deixa o
-// aviso na tela (o WhatsApp não mostra o Muse em "Enviar para"); o muse.ai com a mensagem escrita é a segunda opção.
+// aviso na tela (o WhatsApp não mostra o Muse em "Enviar para") e a conexão é só por lá, sem muse.ai.
 // 🧨 Os modos de quebrar isto em silêncio: a instrução apontar para um endereço ou campo que não existe em /novidades.json; deixar
 // de dizer que o assistente não responde à questão; o botão não copiar nada.
 const fs = require('fs'), path = require('path');
@@ -16,8 +16,8 @@ ok(completa === N.instrucaoAssistente('https://www.endodirect.com.br'), '🧨 a 
 ok(/sem responder à questão/.test(completa) && /não envie nada/.test(completa) && /8h \(horário de Brasília\)/.test(completa) && /se ela ainda não existir/.test(completa), 'a instrução traz horário, silêncio sem novidade, não responder à questão e não duplicar a rotina');
 ok(/assistenteCardHTML\(\)/.test(h.slice(h.indexOf('function renderPerfil(){'))), '🧨 card no Perfil');
 const bloco = h.slice(h.indexOf('var ASSISTENTE_PEDIDO='), h.indexOf('document.addEventListener', h.indexOf('var ASSISTENTE_PEDIDO=')));
-const card = new Function('esc', bloco + ';return {html:assistenteCardHTML(),link:assistenteLink()};')((s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;'));
-ok(card.link === 'https://muse.ai/?prompt=' + encodeURIComponent(pedido) && card.html.includes('id="btn-pf-as-site" href="' + card.link), 'a segunda opção abre o Muse no navegador com a mensagem inteira');
+const card = new Function('esc', bloco + ';return {html:assistenteCardHTML()};')((s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;'));
+ok(!/muse\.ai/.test(card.html) && !/function assistenteLink/.test(h), '🧨 conexão só pelo WhatsApp, sem muse.ai (professor, 23/12/2026)');
 ok(/<button type="button"[^>]*id="btn-pf-as">Conectar meu assistente<\/button>/.test(card.html) && /Ver a mensagem ou usar outro assistente/.test(card.html) && [pedido, completa].every((t) => card.html.includes(t.replace(/"/g, '&quot;'))), 'botão, link, frase e instrução completa no card');
 // O toque: copia a instrução e o aviso fica; se o aparelho recusar a cópia, a mensagem abre para copiar à mão.
 const ouv = h.slice(h.indexOf('function assistenteCopiado('), h.indexOf('\n});', h.indexOf('function assistenteCopiado(')) + 4);
