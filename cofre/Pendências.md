@@ -10,7 +10,6 @@ atualizado: 2026-12-23
 As 41 trocas em 19 capítulos foram gravadas às 12:49 UTC (ver `Decisões.md`, 23/12). Restam os pontos abaixo.
 
 **Escolha do professor, nada alterado:**
-- ácido acetilsalicílico na gestação: o slide dele no EndoTEEM ensina início de 12 a 28 semanas e uso até o parto; a SBD 2026 recomenda 12 a 16 (até 20) e cita uso até a 36ª;
 - IOP: "a via transdérmica é a de escolha" (ESHRE 2024: decisão compartilhada) e a tabela do progestágeno (a FIGO/IMS 2026 diverge no próprio texto);
 - checkpoint: levotiroxina 1,6 ou 1,0 µg/kg/dia; RED-S: Z-score abaixo de −1,0 sem outra condição na modalidade com impacto;
 - pancreatite por hipertrigliceridemia: insulina em infusão, diretrizes divergem; Klinefelter: câncer de mama "20 a 50 vezes" (dado novo: 4,37).

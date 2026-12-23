@@ -8,6 +8,11 @@ atualizado: 2026-12-23
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🤰 ÁCIDO ACETILSALICÍLICO NA GESTAÇÃO: JANELA DA SBD 2026 (2026-12-23, só banco).** Professor: *"Adota a janela do SBD 2026"*.
+  Início idealmente entre 12 e 16 semanas, até 20 ainda pode haver benefício; o uso até o parto continua. Quatro trechos: capítulo
+  "Diabetes e Gestação" (resumo e pontos-chave), aula "Diabetes na Gestação" do EndoTEEM (resumo) e comentário da questão autoral
+  ENDODIRECT-3124. A expectativa oficial do TEEM 2025 (caso 09), que aceitou 12 a 28 semanas, fica como a banca publicou, com a
+  nota que já existia. Antes e depois em `bkp_aas_gestacao_20261223`. O slide do vídeo não muda.
 - **🎓 TRÊS AULAS DO ENDOTEEM ALINHADAS AOS CAPÍTULOS CORRIGIDOS (2026-12-23, só banco).** Professor: *"Alinhar as três aulas"*. Seis
   trechos, só no resumo da aula e no comentário das questões: Nódulo Tireoidiano (TR3 em 1, 3 e 5 anos; TR4 em 1, 2, 3 e 5),
   Osteoporose parte 3 (raloxifeno: AVC fatal) e Hiperprolactinemia/Acromegalia (cabergolina com IGF-1 abaixo de 2,5 vezes o
