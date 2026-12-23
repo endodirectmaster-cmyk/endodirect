@@ -97,6 +97,17 @@ const pede = (status, ia, op, corpo) => { const v = []; return O.corrigirOsce(Ob
   ok('todos os essenciais e nenhum erro perigoso: completa', osceNota(etapa, [1, 0], []) === 'c' && osceNota(etapa, [1, 0], [1]) === 'c');
   ok('erro perigoso rebaixa para em parte', osceNota(etapa, [1, 1], [0]) === 'p');
   ok('sem nenhum essencial: errou', osceNota(etapa, [0, 1], []) === 'e');
+
+  // Legenda da figura (professor, 23/12/2026): só autor, ano e "adaptado". O crédito inteiro continua no banco.
+  const osceImg = new Function('esc', 'safeHttpUrl', f('osceCred') + f('osceImg') + ';return osceImg;')((s) => String(s == null ? '' : s), () => true);
+  const fig = (o) => osceImg([Object.assign({ src: 'x.jpg', alt: 'Faixas violáceas', legenda: 'Pele do abdome ao exame físico', url: 'https://doi.org/10.5811/cpcem.20780',
+    credito: 'Vadhan JD et al., Clinical Practice and Cases in Emergency Medicine, 2024, CC BY 4.0', licenca: 'CC BY 4.0', adaptada: true }, o || {})]);
+  ok('🧨 legenda só com autor, ano e "adaptado"', /<figcaption><a [^>]+>Vadhan JD et al\., 2024, adaptado<\/a><\/figcaption>/.test(fig()), fig());
+  ok('título, revista e licença fora da legenda', !/Pele do abdome|Clinical Practice|CC BY/.test(fig()));
+  ok('o nome leva ao artigo, onde estão a revista e a licença', /href="https:\/\/doi\.org\/10\.5811\/cpcem\.20780"/.test(fig()));
+  ok('figura sem corte não diz "adaptado", e os dois autores ficam', />Bares V, Netuka D, 2026<\/a>/.test(fig({ credito: 'Bares V, Netuka D, Cureus, 2026, CC BY 4.0', adaptada: false })));
+  ok('crédito fora do formato aparece inteiro, sem quebrar a tela', />Acervo do serviço<\/a>/.test(fig({ credito: 'Acervo do serviço', adaptada: false })));
+  ok('as notas da revisão só na leitura do professor, e o título diz isso', /\(osceLendo&&d\.notasProfessor\?'<details open><summary>Notas da revisão \(o aluno não vê\)<\/summary>/.test(h));
   console.log(bad ? `test-osce-banco: ${bad} de ${n} falharam` : `test-osce-banco: ${n} ok`);
   process.exit(bad ? 1 : 0);
 })();

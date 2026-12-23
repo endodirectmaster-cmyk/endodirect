@@ -45,9 +45,16 @@ for f in sys.argv[1:]:
             for k in('arquivo','legenda','alt','credito','url','licenca'):
                 if not g.get(k):e.append(f'{lugar}: imagem sem {k}')
             if not re.match(r'^(CC BY( \d\.\d)?|CC0.*|Domínio público)$',g.get('licenca','')):e.append(f'{lugar}: licença {g.get("licenca")}')
+            # Na tela a legenda é só autor, ano e "adaptado" (professor, 23/12/2026): o crédito tem de sair do formato certo, e o que a figura precisa para ser lida tem de estar no texto.
+            if not re.match(r'^.+, [^,]+, \d{4}, ',g.get('credito','')):e.append(f'{lugar}: crédito fora do formato "Autor et al., Revista, ano, licença": {g.get("credito")}')
+            tx=' '.join((x.get('texto') if lugar=='caso' else x.get('novo')) or []);leg=g.get('legenda','')
+            if not re.search(r'image[mn]|figura',tx):e.append(f'{lugar}: o texto não apresenta a figura')
+            for m in ['('+l+')' for l in re.findall(r'(?:^|[\s(;.])([A-Ca-c])(?=[,)])',leg)]+re.findall(r'à (?:direita|esquerda)',leg):
+                if m not in tx:e.append(f'{lugar}: "{m}" só está na legenda, que o aluno não vê')
     for r in d.get('referencias',[]):
         if not re.match(r'https://(doi\.org/10\.|pubmed\.|www\.|bvsms|diretriz)',r.get('url','')):e.append('referência sem DOI: '+r.get('txt','')[:60])
     vis={k:d.get(k) for k in('titulo','caso','desfecho','mensagens')};vis['et']=[{k:v for k,v in x.items() if k!='apoio'} for x in ets]
+    for x in [vis.get('caso') or {}]+vis['et']:x.pop('imagens',None)
     t=json.dumps(vis,ensure_ascii=False);n=len(re.sub(r'[{}\[\]":,]',' ',t).split())
     if not 1500<=n<=3600:e.append(f'{n} palavras')
     for m in list(ruim.finditer(t))+list(diab.finditer(t)):e.append('texto: …'+t[max(0,m.start()-35):m.end()+15]+'…')

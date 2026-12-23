@@ -8,6 +8,17 @@ atualizado: 2026-12-23
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🖼️ FIGURA DO OSCE: LEGENDA SÓ COM AUTOR, ANO E "ADAPTADO" (2026-12-23, v684).** Professor, com print do caso de Cushing: *"Na
+  legenda da figura não precisa dessa informação, pele do abdômen ao exame físico. Apenas a referência [...] Só colocar o autor e, no
+  caso, o ano [...] e pode-se colocar adaptado também."* Fica `Vadhan JD et al., 2024, adaptado`, com link para o artigo. Vale para as
+  28 figuras dos 20 casos. Como na Questão do Dia (v584), **o corte é no desenho**: revista e licença seguem gravadas em `credito`
+  (`osceCred` monta a legenda), e o artigo, a um toque, traz as duas.
+  - **🧨 O título fazia falta em 8 figuras:** só ele dizia quais mãos são as do paciente (acromegalia), qual ressonância é a de antes
+    (checkpoint) e o que são A, B e C (AVP, puberdade, menopausa, hipercolesterolemia familiar), além do traço à mão da radiografia
+    (osteoporose) e do quadro ampliado da retinografia (diabetes). Passou para o texto do caso. Antes e depois em
+    `bkp_osce_legenda_20261223`. O `confere.py` da skill `casos-osce` agora acusa letra ou lado que só exista em `legenda`.
+  - **Notas da revisão:** ele perguntou se o aluno via o bloco "Notas para o professor" no fim do caso. Não vê: o servidor retira
+    `notasProfessor` antes de enviar. O bloco passou a se chamar "Notas da revisão (o aluno não vê)".
 - **⚖️ CINCO DIVERGÊNCIAS ENTRE DIRETRIZES RESOLVIDAS NOS CAPÍTULOS (2026-12-23, só banco).** Professor: *"Aplicar as cinco"*. IOP
   (transdérmica preferida com risco cardiovascular, obesidade ou enxaqueca com aura), checkpoint (ESE 2022 começa a levotiroxina
   com 1,0 µg/kg/dia), RED-S (Coalizão 2025: Z abaixo de −1,0 na modalidade com impacto), hipertrigliceridemia (insulina na
