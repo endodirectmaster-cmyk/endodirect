@@ -49,12 +49,22 @@ estudo com ano no nome e sem Endocrinologia Básica).
 ## Publicar
 
 1. `python3 -I confere.py final/<id>.json` tem de dar OK, e `pente/<id>.md` tem de trazer `VEREDITO: PUBLICAR`.
-2. Carga pela função `gravar-diretriz` com a fonte `gravar-caso.ts`: token novo e prazo curto trocados na hora do deploy
-   (`TOKEN_SHA` e `PRAZO`; o token fica em arquivo 0600, nunca impresso). `carga.js --ensaio` primeiro; depois sem o ensaio, com
-   os ids. As imagens vão para `endodirect-assets/osce/`. O caso entra **sempre como rascunho**, inclusive quando troca o
-   conteúdo de um caso no ar (a versão anterior fica em `endodirect_tarefa_cc_bkp`, etapa `osce_caso`).
-3. A função volta ao 410 e o token é apagado.
-4. `update public.osce_casos set status='aprovado', aprovado_em=now() where id in (…)`, só com os ids liberados.
+2. **Carga em duas partes (desde 23/12/2026).** Copie `index-carga.ts`, `chave.js` e `envia.js` para `<scratchpad>/carga/`. `node chave.js 40` gera a chave
+   (arquivo 0600, nunca impressa) e mostra `TOKEN_SHA` e `PRAZO`; publique a função `gravar-diretriz` com o `index-carga.ts` e esses dois valores
+   (`verify_jwt` false). `node envia.js <lote> osce <id> …` sobe as imagens a `endodirect-assets/osce/` e deixa cada caso, sem `apoio` nem `contas`, na
+   tabela de espera `endodirect_carga_espera`. A função não toca em `osce_casos`. O mesmo cliente manda trocas de capítulo (`trocas`) e diretriz nova
+   (`diretriz`).
+3. SQL, só com os ids liberados pelo pente fino (caso novo; `sub` e `tema` têm de existir nos Resumos, senão a linha não entra):
+   ```sql
+   insert into public.osce_casos (id, sub, tema, titulo, caso, status, aprovado_em)
+   select e.chave, e.dado->>'sub', e.dado->>'tema', e.dado->>'titulo', e.dado, 'aprovado', now()
+   from public.endodirect_carga_espera e where e.lote = '<lote>' and jsonb_typeof(e.dado) = 'object'
+     and exists (select 1 from endodirect_global_state g, jsonb_array_elements(g.payload->'diretrizes') d
+                 where g.id = 'main' and d->>'privado' = 'true' and d->>'sub' = e.dado->>'sub' and d->>'tema' = e.dado->>'tema')
+   on conflict (id) do nothing returning id, status, jsonb_array_length(caso->'etapas');
+   ```
+   Troca de caso no ar: antes, cópia em `endodirect_tarefa_cc_bkp` (etapa `osce_caso`); depois, `update` com o md5 do caso antigo como guarda.
+4. A função volta ao 410 (`Deno.serve(() => new Response("gone", { status: 410 }));`), a chave é apagada e cada imagem é conferida pelo sha256 no endereço público.
 5. Correção das dissertativas com o modelo de verdade: `select public.endodirect_osce_testar('<id>', <etapa a partir de 0>,
    '<resposta>')` e, numa consulta separada, `net._http_response`. Teste uma resposta boa em estilo telegráfico e uma perigosa.
    Custa cerca de US$ 0,01 cada; é a API da plataforma, aprovada pelo professor para esta correção.

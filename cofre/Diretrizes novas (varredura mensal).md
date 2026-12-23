@@ -1,6 +1,6 @@
 ---
 tags: [cofre, diretrizes, automacao]
-atualizado: 2026-12-22
+atualizado: 2026-12-23
 ---
 
 # Diretrizes novas (varredura mensal)
@@ -20,6 +20,13 @@ Registro da tarefa agendada "Diretrizes novas do PubMed: varredura mensal", pedi
   ficam registradas como pedido dele, acima da cota. A cota de janeiro segue inteira (0 de 3).
 - **Inseridas em 02/12/2026:** 2 (ETA 2026 calcitonina, posição 344; consenso PAIO 2026, posição 345). Restam 1 de cota em dezembro.
 - **Inserida em 14/12/2026, a pedido do professor (fora da varredura):** Febrasgo Position Statement nº 22/2026 (Febrasgo + SBEM), hipotireoidismo na gestação, posição 347, a partir do PDF que ele enviou. Conta na cota de dezembro: a cota do mês está esgotada (3 de 3).
+- **Inserida em 23/12/2026, aprovada pelo professor (item 12 dos 24; fora da varredura e da cota):** protocolo do Ministério da Saúde para o
+  carcinoma diferenciado de tireoide (Portaria Conjunta SAES/SCTIE nº 92, de 20/10/2026), posição 353, Tireoide, "Carcinoma diferenciado de
+  tireoide no SUS (protocolo do Ministério da Saúde)". Primeira diretriz com as três leituras: revisão com 6 graves, pente fino com mais 3.
+  - **Os PCDT não aparecem no PubMed.** Foi achado por acaso, na revisão de um caso do OSCE. Endereço: `gov.br/saude/pt-br/assuntos/pcdt/<letra>/…`,
+    arquivo em `/@@download/file`. A página diz "Portaria Atualizada em …": confira se o arquivo é o mesmo pelo sha256.
+  - **Protocolo do Ministério se contradiz por dentro** (texto velho da ATA 2015 com quadro novo da ATA 2025). A divergência que muda conduta fica
+    junto da conduta, com as duas versões e a página; a de edição sai.
 - **Limite:** até 3 diretrizes escritas por mês; as outras ficam na fila.
 
 ## Teste da busca (30/11/2026)
