@@ -98,6 +98,16 @@ const pede = (status, ia, op, corpo) => { const v = []; return O.corrigirOsce(Ob
   ok('erro perigoso rebaixa para em parte', osceNota(etapa, [1, 1], [0]) === 'p');
   ok('sem nenhum essencial: errou', osceNota(etapa, [0, 1], []) === 'e');
 
+  // Ao lado do botão, nenhum número de casos (professor, 23/12/2026): só o que explica o botão ou a origem do caso.
+  const conta = (lista, prog) => { const el = { textContent: 'x' }, bt = { disabled: false, innerHTML: '' };
+    new Function('document', 'osceLista', 'osceFiltro', 'osceProg', f('osceConta') + ';osceConta();')({ getElementById: (i) => (i === 'osce-conta' ? el : bt) }, [1], () => lista, (id) => (prog || {})[id]);
+    return el.textContent + '|' + bt.innerHTML; };
+  const tres = [{ id: 'a', etapas: 5 }, { id: 'b', etapas: 5 }, { id: 'c', etapas: 5 }], feito = { n: 6 }, meioDele = { n: 2 };
+  ok('🧨 a tela não diz quantos casos existem nem quantos faltam', conta(tres) === '|▶ Iniciar caso' && conta(tres, { a: feito }) === '|▶ Iniciar caso', conta(tres) + ' / ' + conta(tres, { a: feito }));
+  ok('começado: avisa e continua', conta(tres, { a: feito, b: feito, c: meioDele }) === 'Em andamento|▶ Continuar caso', conta(tres, { a: feito, b: feito, c: meioDele }));
+  ok('tudo feito: avisa e oferece refazer', conta(tres, { a: feito, b: feito, c: feito }) === 'Todos já feitos|▶ Refazer caso' && conta([tres[0]], { a: feito }) === 'Já feito|▶ Refazer caso');
+  ok('tema sem caso continua avisado', /gerado por IA\.\|▶ Iniciar caso$/.test(conta([])));
+
   // Legenda da figura (professor, 23/12/2026): só autor, ano e "adaptado". O crédito inteiro continua no banco.
   const osceImg = new Function('esc', 'safeHttpUrl', f('osceCred') + f('osceImg') + ';return osceImg;')((s) => String(s == null ? '' : s), () => true);
   const fig = (o) => osceImg([Object.assign({ src: 'x.jpg', alt: 'Faixas violáceas', legenda: 'Pele do abdome ao exame físico', url: 'https://doi.org/10.5811/cpcem.20780',
