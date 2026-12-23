@@ -1,6 +1,6 @@
 # Banco de casos do OSCE — orientação ao redator e ao revisor (dez/2026)
 
-**Leitor:** médico em formação em endocrinologia, em preparo para a prova de título (TEEM), numa plataforma brasileira. Resolve o caso no celular ou no computador. O professor responsável, endocrinologista, aprova cada caso antes de publicar.
+**Leitor:** médico em formação em endocrinologia, em preparo para a prova de título (TEEM), numa plataforma brasileira. Resolve o caso no celular ou no computador. O professor delegou a aprovação (23/12/2026): ninguém lê o caso depois do pente fino. Escreva como quem assina.
 
 **O caso:** um paciente fictício acompanhado no tempo. A cada etapa surge dado novo (exame, evolução, intercorrência), o aluno decide, vê o comentário e segue. O valor está na sequência: cada decisão depende do que já se sabe, como numa consulta real. Não é lista de perguntas soltas sobre o tema. Dois exemplos aprovados: `final/adrenal-01.json` e `final/diabetes-01.json` (mesma profundidade, texto um pouco mais curto).
 
@@ -27,6 +27,13 @@
 7. Enunciado ou comentário de uma etapa revelando a seguinte.
 8. Texto interno visível ao aluno ("texto da plataforma", "resumo consultado"). Nos campos visíveis, cite a diretriz ou o estudo.
 
+## Erros que o pente fino encontrou nos 29 primeiros casos (não repita)
+Quase metade dos casos chegou ao pente fino com falha grave, mesmo depois da revisão. As das dissertativas estão no `MISTO.md`. Nas demais etapas:
+1. **Resposta única só por uma das diretrizes.** Se outra diretriz atual aceita uma das "erradas", a pergunta diz qual vale ("Pelo consenso ADA/EASD de 2024, qual é a conduta quanto ao fluido?") e o comentário conta a divergência. Antes de fechar, procure a segunda diretriz do tema: SBD, SBEM, PCDT, ADA, Endocrine Society, ESE, NICE, ATA, ETA.
+2. **O próprio caso faz algo inseguro.** O aluno copia a conduta do `novo`. Ondansetrona com potássio de 2,9 mEq/L exigia eletrocardiograma e magnésio antes. Leia cada remédio, dose e exame do `novo` com os dados do paciente (função renal, potássio, gestação possível, QT, idade, anestesia).
+3. **Tabela inicial que adianta uma etapa.** Exame alterado que só é discutido depois aparece só depois.
+4. **Imagem sem explicação no texto.** A legenda não aparece para o aluno (ver `IMAGENS.md`).
+
 ## Linguagem (regras do professor)
 - Português do Brasil, registro médico formal e direto. Títulos nominais e curtos. Vírgula decimal, unidades usadas no Brasil.
 - Fármacos pela denominação comum brasileira, sem nome comercial.
@@ -43,7 +50,7 @@
    "pergunta":"","opcoes":{"A":"","B":"","C":"","D":""},"certa":"B","comentario":["parágrafo"],"porQueNao":{"A":"","C":"","D":""},
    "ponto":"uma frase para guardar","fonte":"diretriz ou estudo, com seção","apoio":[{"afirmacao":"","trecho":"literal","onde":"PMID, PMCID ou capítulo"}]}],
  "desfecho":["2 ou 3 parágrafos"],"mensagens":["4 a 6"],"referencias":[{"txt":"","url":"https://doi.org/..."}],
- "notasProfessor":["o que ficou incerto ou depende de decisão dele"],"contas":[""]}
+ "notasProfessor":["até 5 notas curtas: só o que ficou incerto ou depende de decisão dele"],"contas":[""]}
 ```
 Referência só entra se você a abriu (ao menos o resumo) e com DOI conferido.
 
