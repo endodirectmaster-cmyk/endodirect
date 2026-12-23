@@ -1,6 +1,6 @@
 ---
 tags: [cofre, decisoes]
-atualizado: 2026-12-22
+atualizado: 2026-12-23
 ---
 
 # Decisões
@@ -8,6 +8,13 @@ atualizado: 2026-12-22
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🔗 LINK DO EPISÓDIO AO COMPARTILHAR (2026-12-23, v670).** Professor, com print do WhatsApp: *"veio em formato de foto. A foto seria interessante só se fosse mandar para o Instagram, mas mandando para o WhatsApp e os outros locais, o interessante seria mandar o link do episódio"*. Aprovado depois da prévia (*"Publicar o link"*).
+  - **Folha:** WhatsApp, Copiar link e Mais enviam o link; Stories e Salvar foto usam a imagem. No Stories vai só o arquivo: com texto junto, o Instagram pode sumir das opções do iPhone.
+  - **Endereço:** `/podcast/fd-114` ou `/podcast/ed-98` pelo número da série; sem número, `/podcast/e<data em ms>`. `podSlug` existe no `index.html` e em `lib/publico-podcast.js` (cópia; o teste compara), e a mesma regra está na RPC.
+  - **Página pública** (`lib/publico-podcast.js`, rota `podcast` de `api/publico.js`, sem função nova na Vercel): os episódios do feed tocam sem conta; o episódio só para assinantes aparece com cadeado. A RPC `endodirect_publico_podcast` passa por `endodirect_podcasts_visiveis(..., false)` e só a service role executa.
+  - **Quem já entrou** naquele navegador, ou abre no app, vai a `/#podcast/<slug>`, que abre a tela do episódio (aluno e professor). Com a degustação encerrada, volta à página pública com `?aqui=1`, para não ficar em círculo.
+  - **App do iPhone:** `/podcast/*` entrou no `apple-app-site-association`; o app já instalado pode levar alguns dias para reconhecer. `pushNativoAbrir` troca o endereço por `/#podcast/`.
+  - Sem preço nem plano na página, porque ela também abre dentro do app. Testes: `scripts/test-podcast-link.js` e `test-podcast-tela.js`.
 - **🎧 TELA DO EPISÓDIO E BOTÃO "COMPARTILHAR" NOS PODCASTS (2026-12-22, v669).** Professor, com prints do Spotify: *"se clicasse no card do podcast, ele abriria numa tela maior, única"*, com a setinha de voltar, no computador e no iPhone, no painel do aluno e no dele. Depois da prévia: *"Ficou muito bom. Eu só trocaria compartilhar nos stories, o botão, por compartilhar [...] como se fosse do Spotify"*.
   - **Os cards da lista não mudaram.** Tocar no card abre a tela; o play, o "Ler mais", as Referências e o "Marcar como ouvido" continuam no próprio card.
   - **O áudio continua sendo o do card** (`podTelaAudio`): a tela é só um controle maior. Um segundo `<audio>`, ou mudar o do card de lugar, pararia o episódio ao abrir ou voltar.
