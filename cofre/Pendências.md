@@ -11,9 +11,9 @@ As trocas e as escolhas do professor foram gravadas em 23/12 (ver `Decisões.md`
 hiperaldosteronismo "HAS resistente ou com hipocalemia" (original fechado, 10.1210/clinem/dgaf284), e as contraindicações da
 semaglutida pela bula brasileira (site bloqueado na rede da sessão).
 
-## 🩺 BANCO DE CASOS DO OSCE: 47 DE 108 TEMAS NO AR (23/12/2026)
+## 🩺 BANCO DE CASOS DO OSCE: 47 DE 114 TEMAS NO AR (23/12/2026)
 
-Faltam 61 temas, que seguem por IA na tela do aluno, com aviso. A escrita continua em lotes de três pela skill `casos-osce`
+Faltam 67 temas (a conta usa a regra da tela do aluno: capítulos dos Resumos, sem Endocrinologia Básica e sem estudos; a de 108 estava errada), que seguem por IA na tela do aluno, com aviso. A escrita continua em lotes de três pela skill `casos-osce`
 (redator, revisor e pente fino às cegas). O professor delegou a aprovação: publicar só com `VEREDITO: PUBLICAR`. Não dizer aos
 alunos quantos casos existem.
 
@@ -24,7 +24,8 @@ alunos quantos casos existem.
 - **Ordem seguinte (pedidos prontos em scratchpad `osce/pedidos/`):** tireoide na gestação, oftalmopatia, autonomia; HAC do adulto,
   carcinoma adrenocortical, incidentaloma hipofisário; hipertrigliceridemias e hipercolesterolemias secundárias, HDL; insulinoterapia,
   hiperglicemia hospitalar, idoso; transgeneridade; esporte; medular, hipofisite, craniofaringioma; atraso puberal, hipotireoidismo
-  congênito, raquitismo; psicofármacos, paraneoplásicas, iatrogênicas; monogênico, tecnologia, complicações. Teóricos por último.
+  congênito, raquitismo; psicofármacos, paraneoplásicas, iatrogênicas; monogênico, tecnologia, complicações; e os lotes 17 a 25, com os
+  teóricos por último. Os 67 temas já têm lote.
 - **Capítulos (professor, 23/12: "Aplicar os 24 itens"):** itens 1 a 11 e 13 a 24 em revisão independente e depois pente fino, com 62 trocas
   exatas; gravação com cópia, guarda e md5 fora das janelas do radar. Item 12 (protocolo do Ministério da Saúde para o carcinoma
   diferenciado de tireoide, aba Diretrizes) em redação. PDF já na pasta do Drive.
