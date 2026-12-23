@@ -122,6 +122,15 @@ const cap = (sub, tema, extra) => Object.assign({ sub, tema, privado: true, tipo
   ok(vm.runInContext('temasDaSub("Adrenal")', c).length === 2, 'acervoTotais nulo não quebra');
 }
 
+// OSCE sem Endocrinologia Básica (professor, 23/12/2026); a Prescrição comentada segue com ela.
+{
+  const c = caixa({ acervoTotais: { temas: { 'Endocrinologia Básica': ['Receptores'], 'Diabetes': ['A'] } } });
+  c._docs['sim-tema'] = selectFalso(); c._docs['rx-tema'] = selectFalso();
+  vm.runInContext('popularTemas("sim-tema","");popularTemas("rx-tema","")', c);
+  ok(!/Receptores|Endocrinologia Básica/.test(c._docs['sim-tema'].innerHTML) && /data-sub="Diabetes"/.test(c._docs['sim-tema'].innerHTML), '🧨 OSCE: "Todas" não lista Endocrinologia Básica');
+  ok(/Receptores/.test(c._docs['rx-tema'].innerHTML), 'Prescrição comentada: lista inteira');
+}
+
 // ── 2. popularTemas: por subespecialidade, "Todas" agrupa, preserva a escolha ──
 {
   // "HAC" existe em Adrenal E em Endocrinologia Pediátrica — o caso real que
