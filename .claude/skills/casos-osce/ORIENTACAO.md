@@ -43,6 +43,16 @@ Quase metade dos casos chegou ao pente fino com falha grave, mesmo depois da rev
 6. **Imagem interpretada pela legenda do artigo.** O eletrocardiograma chamado de fibrilação atrial mostrava flutter. Leia a figura como quem laudaria o exame.
 7. **Número do enredo sem fonte** (prazo para retomar o anticoagulante, intervalo entre dois hormônios): decisão em equipe, sem número.
 
+## Erros do terceiro lote (12 falhas graves que só o pente fino achou em 9 casos, quase todas no critério das dissertativas)
+1. **Número sem o intervalo.** Escreva "por aplicação", "por dia" ou "por semana" em cada dose do critério, e aceite as formas correntes. A somatropina certa dita por semana (0,16 a 0,24 mg/kg) era recusada porque o critério só trazia a dose por dia; a hidrocortisona do recém-nascido tinha teto por aplicação e nenhum no dia, e 100 mg em 24 horas sairia completa.
+2. **Dose máxima aceita onde o item ensina a dose inicial.** Losartana 100 mg/dia passava como início num adolescente. O critério traz a faixa do início e diz que começar pela máxima não conta.
+3. **Lista fechada de produtos.** Se a conduta certa é "trocar por outra formulação", aceite qualquer uma que sirva e diga só o que fica de fora.
+4. **Esquema usual de outra escola.** Bolus de 1 a 2 litros antes da manutenção na hipercalcemia; glicose a 10%, 5 a 10 mL/kg, na criança. Procure a faixa mais larga entre as diretrizes atuais antes de fechar o critério.
+5. **Critério que cobra de novo** o que o aluno já escreveu em outro item, ou o que a pergunta não solicita (tempo de infusão, vitamina D repetida).
+6. **Frase de regra que o próprio caso desmente.** "O fosfato ingerido é perdido na urina", e na etapa seguinte o certo é fosfato oral; "com DHEAS normal, o nódulo não explica a virilização", quando o exame é normal em parte dos tumores. Releia cada "ponto" e cada motivo contra as etapas seguintes.
+7. **Correção que quebra outra etapa.** Mudou o enredo numa etapa, releia o caso inteiro (muletas "até a consolidação" e, depois, escada sem apoio).
+8. **Fármaco que não se compra mais no Brasil** na resposta certa (calcitonina injetável). Confira registro e disponibilidade antes de escrever.
+
 ## Linguagem (regras do professor)
 - Português do Brasil, registro médico formal e direto. Títulos nominais e curtos. Vírgula decimal, unidades usadas no Brasil.
 - Fármacos pela denominação comum brasileira, sem nome comercial.

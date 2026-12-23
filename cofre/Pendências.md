@@ -11,19 +11,19 @@ As trocas e as escolhas do professor foram gravadas em 23/12 (ver `Decisões.md`
 hiperaldosteronismo "HAS resistente ou com hipocalemia" (original fechado, 10.1210/clinem/dgaf284), e as contraindicações da
 semaglutida pela bula brasileira (site bloqueado na rede da sessão).
 
-## 🩺 BANCO DE CASOS DO OSCE: 38 DE 108 TEMAS NO AR (23/12/2026)
+## 🩺 BANCO DE CASOS DO OSCE: 47 DE 108 TEMAS NO AR (23/12/2026)
 
-Faltam 70 temas, que seguem por IA na tela do aluno, com aviso. A escrita continua em lotes de três pela skill `casos-osce`
+Faltam 61 temas, que seguem por IA na tela do aluno, com aviso. A escrita continua em lotes de três pela skill `casos-osce`
 (redator, revisor e pente fino às cegas). O professor delegou a aprovação: publicar só com `VEREDITO: PUBLICAR`. Não dizer aos
 alunos quantos casos existem.
 
-- **Em escrita (23/12):** hipercalcemia, osteomalácia, Paget; amenorreia, hirsutismo, infertilidade feminina; baixa estatura, HAC e
-  diabetes na criança.
-- **Ordem seguinte:** amiodarona, glicocorticoides, lítio; cirurgia bariátrica, suplementação, DHEM; TRT, ginecomastia, infertilidade
-  masculina; tireoide na gestação, oftalmopatia, autonomia; HAC do adulto, carcinoma adrenocortical, incidentaloma hipofisário;
+- **Em andamento (23/12):** amiodarona, glicocorticoides, lítio; cirurgia bariátrica, suplementação, DHEM; TRT, ginecomastia, infertilidade
+  masculina.
+- **Ordem seguinte:** tireoide na gestação, oftalmopatia, autonomia; HAC do adulto, carcinoma adrenocortical, incidentaloma hipofisário;
   hipertrigliceridemias e hipercolesterolemias secundárias, HDL; insulinoterapia, hiperglicemia hospitalar, idoso; transgeneridade
   (masculinizante, adolescente, monitorização); esporte (anabolizantes, diabetes e exercício, doping). Temas teóricos por último.
-- **Achados em capítulos do segundo lote:** lista com a fonte a levar ao professor (scratchpad `osce/capitulos/lote2.md`).
+- **Achados em capítulos:** a lista do segundo lote (9 correções e 3 acréscimos) foi enviada ao professor em 23/12 e espera o "pode"; a do
+  terceiro está em scratchpad `osce/capitulos/lote3.md`, ainda não enviada.
 
 ## ❓ PERGUNTAS AO PROFESSOR DEPOIS DA SEGUNDA LEVA (22/12/2026)
 

@@ -8,6 +8,15 @@ atualizado: 2026-12-23
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🩺 OSCE: TERCEIRO LOTE NO AR, NOVE CASOS (2026-12-23, só banco).** Hipercalcemia, osteomalácia, doença de Paget; amenorreia, hirsutismo,
+  infertilidade feminina; baixa estatura, hiperplasia adrenal congênita e diabetes na criança. Banco: 47 de 108 temas (o número não
+  aparece para o aluno). A revisão corrigiu 31 falhas graves e o pente fino, mais 12.
+  - **O que apareceu de novo:** fármaco que não existe mais no Brasil na resposta certa (calcitonina injetável); dose diária que o
+    corretor leria como dose única (HAC); dose aceita por dia e recusada quando escrita por semana (somatropina); critério que recusa
+    esquema usual. Foi tudo para a skill.
+  - **Leitura às cegas é às cegas mesmo:** uma mensagem minha ao leitor do pente fino, sobre a troca de uma figura, contou o achado
+    antes da hora. Recado sobre figura ou gabarito só depois que o leitor gravar a parte às cegas.
+  - Carga pela função `gravar-diretriz` (v90), que voltou ao 410 (v91), com a chave apagada; seis figuras conferidas byte a byte.
 - **🩺 OSCE: SEGUNDO LOTE NO AR, NOVE CASOS (2026-12-23, só banco).** Professor: *"casos clínicos agora. fazer mais"*. Incidentaloma
   adrenal, hipopituitarismo, apoplexia hipofisária, carcinoma diferenciado de tireoide, tireoidites, emergências tireoidianas,
   tratamento do DM2, hipoglicemia e pé. Banco: 38 de 108 temas (o número não aparece para o aluno).

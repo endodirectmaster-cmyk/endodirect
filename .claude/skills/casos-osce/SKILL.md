@@ -26,6 +26,10 @@ No primeiro lote (29 casos), depois de redator e revisor, o pente fino ainda ach
 quase todas nas dissertativas: critério que reprova conduta aceita por outra diretriz, item essencial que a pergunta não
 solicita e conduta perigosa fora da lista de erros. O pente fino não é formalidade.
 
+**A leitura às cegas é às cegas mesmo.** Quem coordena não conta ao terceiro leitor nenhum achado (nem de figura, nem de gabarito) antes de
+ele gravar a resposta. Em 23/12, um recado meu sobre a troca de uma figura revelou o que ele tinha de descobrir. Se algo mudou no caso, refaça o
+`cego/` e avise só que o arquivo é outro.
+
 No máximo três agentes ao mesmo tempo. Cada um grava caso por caso, para nada se perder se o limite de uso acabar.
 
 O texto comum de cada pedido está pronto: `PEDIDO_REDATOR.md`, `PEDIDO_REVISOR.md` e `PEDIDO_PENTE.md`. O prompt do agente diz a
