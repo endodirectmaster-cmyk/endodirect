@@ -8,6 +8,15 @@ atualizado: 2026-12-23
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🩺 OSCE: SEGUNDO LOTE NO AR, NOVE CASOS (2026-12-23, só banco).** Professor: *"casos clínicos agora. fazer mais"*. Incidentaloma
+  adrenal, hipopituitarismo, apoplexia hipofisária, carcinoma diferenciado de tireoide, tireoidites, emergências tireoidianas,
+  tratamento do DM2, hipoglicemia e pé. Banco: 38 de 108 temas (o número não aparece para o aluno).
+  - **O que cada leitura pegou:** a revisão, 38 falhas graves; o pente fino, mais 7. As mais repetidas: etapa que entrega a resposta
+    de outra, paciente em cima do corte de uma diretriz, pergunta que não diz qual diretriz vale e resposta perigosa que sairia
+    completa. Foram para a `ORIENTACAO.md` e o `MISTO.md` da skill.
+  - **Figura lida pela legenda do artigo:** um eletrocardiograma de flutter estava no caso como fibrilação atrial; a figura foi trocada.
+    A regra nova é ler a figura como quem laudaria o exame.
+  - Carga pela função `gravar-diretriz` (v88), que voltou ao 410 (v89), com a chave apagada; sete figuras conferidas byte a byte.
 - **🔎 AS TRÊS LEITURAS VALEM PARA TODO TEXTO NOVO DA PLATAFORMA (2026-12-23).** Professor: *"tudo que for escrito novo na
   plataforma, seja algum capítulo, diretriz, flashcard, mapa mental, pode seguir esse modelo proposto, de escrever, passar por um
   revisor independente e depois ter um pente fino"*. Até aqui, diretriz, aula e questão tinham redator e revisor; o pente fino só
