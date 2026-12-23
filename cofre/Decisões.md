@@ -8,6 +8,7 @@ atualizado: 2026-12-23
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **📲 QUESTÃO DO DIA NO MUSE SEM A SUBESPECIALIDADE E COM ESPAÇO (2026-12-22, v672).** O Muse leu `/novidades.json`, ativou a consulta diária às 8h e mostrou a edição de teste. Professor: *"Deu certo. Eu só quero que omita a subespecialidade da questão do dia [...]. Seria legal também um espaçamento entre a pergunta da questão do dia e as alternativas."* O campo `tema` saiu da questão (nos dois endereços) e entrou `mensagem`, o texto pronto com as linhas em branco. Mesma regra da Questão do Dia no app: a subespecialidade é pista da resposta. Nas videoaulas e nos podcasts o tema continua.
 - **📲 NOVIDADES DO DIA PARA O MUSE NO WHATSAPP (2026-12-23, v671).** Professor: *"ele mande automaticamente para o aluno que o conectou com a plataforma a todo dia a questão do dia, e se tiver algum comunicado, com breaking news, mural, um dashboard de novas videoaulas, educação médica continuada, etc., também informe para o aluno"*. O Muse (assistente da Meta) de cada aluno abre um endereço público por tarefa diária e escreve na conversa dele; a plataforma não envia nada e não sabe quem é o aluno.
   - **Dois endereços, o mesmo conteúdo:** `/novidades.json` (formato que o próprio Muse especificou: listas, `id` único e `publicado_em`, últimos 7 dias) e `/novidades` (mensagem pronta para ler, das 8h de ontem às 8h de hoje).
   - **🧨 Fora de `/api/`:** o Muse sugeriu `/api/novidades.json`, mas o `robots.txt` proíbe `/api/` aos assistentes.

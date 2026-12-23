@@ -24,7 +24,7 @@ const dados = { qotd: q, mural: [
 videos: [{ titulo: 'Aula <b>nova</b>', sub: 'Tireoide', at: dia(22, 16) }], podcasts: [{ title: 'FD 114 - Nova diretriz', at: dia(22, 22) }], aulas: [], avisos: [{ titulo: 'Prova', texto: 'Edital publicado.', link: 'https://x.org/e', at: dia(22, 12) }] };
 const n = N.montarNovidades(dados, dia(23, 8, 5), B), m = n.mensagem;
 ok(/^\*Endodirect · 23\/12\/2026\*/.test(m) && n.itens === 5, 'data da edição e cinco itens: ' + n.itens);
-ok(/\*Questão do Dia\* \(Lípides\)\nMulher de 36 anos com LDL alto\.\n\nA\) Um\nB\) Dois\n\nResponda e veja o comentário: https:\/\/www\.endodirect\.com\.br\/#qotd\/ig-1/.test(m), 'questão com alternativas em ordem e link');
+ok(/\*Questão do Dia\*\n\nMulher de 36 anos com LDL alto\.\n\nA\) Um\nB\) Dois\n\nResponda e veja o comentário: https:\/\/www\.endodirect\.com\.br\/#qotd\/ig-1/.test(m), 'questão com alternativas em ordem e link');
 ok(!/SEGREDO|gabarito|answer/i.test(m) && !/SEGREDO/.test(N.paginaNovidades(n)), '🧨 sem gabarito nem comentário');
 ok(/\*Breaking News\*\nFDA aprova X\nA FDA aprovou o X\. Segunda frase\.\nFonte \(FDA\): http:\/\/www\.fda\.gov\/x/.test(m), 'Breaking News com resumo e fonte');
 ok(!/Velho|De amanhã/.test(m), '🧨 fora da janela não entra'); ok(/De amanhã/.test(N.montarNovidades(dados, dia(24, 8, 5), B).mensagem) && !/FDA aprova X/.test(N.montarNovidades(dados, dia(24, 8, 5), B).mensagem), '🧨 cada novidade sai em um dia só');
@@ -36,7 +36,9 @@ ok(vazio.itens === 0 && /Sem novidades hoje/.test(N.paginaNovidades(vazio)), 'qu
 // 2b) JSON no formato que o Muse especificou
 const cru = Object.assign({}, dados, { qotd: Object.assign({ resposta: 'B' }, q), avisos: [Object.assign({ id: 'a1' }, dados.avisos[0])], aulas: [{ id: 'c9', titulo: 'Aula EMC', sub: 'Tireoide', at: dia(22, 18) }] });
 const J = N.jsonNovidades(cru, dia(23, 8, 5), B), Jt = JSON.stringify(J);
-ok(J.questao_do_dia.data === '23/12/2026' && J.questao_do_dia.publicado_em === '2026-12-23T07:31:00-03:00' && J.questao_do_dia.tema === 'Lípides' && J.questao_do_dia.alternativas.B === 'Dois' && /#qotd\/ig-1$/.test(J.questao_do_dia.link), 'JSON: questão com data, tema, alternativas e link');
+ok(J.questao_do_dia.data === '23/12/2026' && J.questao_do_dia.publicado_em === '2026-12-23T07:31:00-03:00' && J.questao_do_dia.alternativas.B === 'Dois' && /#qotd\/ig-1$/.test(J.questao_do_dia.link), 'JSON: questão com data, alternativas e link');
+ok(!/L[íi]pid|Dislipidemia/i.test(JSON.stringify(J.questao_do_dia)) && !/L[íi]pid|Dislipidemia/i.test(m), '🧨 a questão não mostra a subespecialidade (é pista da resposta)');
+ok(/com LDL alto\.\n\nA\) Um\nB\) Dois\n\nResponder na plataforma: https:/.test(J.questao_do_dia.mensagem), 'JSON: mensagem pronta com linha em branco entre a pergunta e as alternativas');
 ok(!/SEGREDO|"answer"|"resposta"|"explanation"/.test(Jt), '🧨 JSON sem gabarito nem comentário');
 ok(J.breaking_news.length === 1 && J.breaking_news[0].fonte === 'FDA' && J.comunicados.some((x) => x.titulo === 'Prova') && J.comunicados.some((x) => x.titulo === 'Velho') && !/De amanhã/.test(Jt), 'JSON: notícia e comunicados dos últimos 7 dias, nada com data futura');
 ok(J.videoaulas_novas.length === 2 && J.videoaulas_novas[0].area === 'Educação Médica Continuada' && J.podcasts_novos[0].link === B + '/podcast/fd-114', 'JSON: aula da EMC, videoaula dos Resumos e podcast');
