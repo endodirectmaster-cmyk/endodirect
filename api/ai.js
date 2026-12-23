@@ -37,6 +37,8 @@ const { contaRevisao } = require('../lib/conta-revisao');
 const { testarChaveApple } = require('../lib/apple-revogar');
 // Bunny Stream: envio das aulas novas e limpeza dos MP4, com a chave de cada biblioteca na Vercel.
 const { bunnyAcao, tarefaValida } = require('../lib/bunny');
+// OSCE com banco de casos: confere a resposta dissertativa contra a lista fixa do caso.
+const { corrigirOsce } = require('../lib/osce-correcao');
 function pickModel(requested) {
   return normModelo(requested) || DEFAULT_MODEL;
 }
@@ -277,7 +279,11 @@ module.exports = async function handler(req, res) {
   // seria mudança de produto, não de segurança. A checagem de origem continua
   // como primeira camada (barra o navegador de outro site).
   const aiUser = await userFromReq(req);
-  if (!aiUser) {
+  // Teste da correção do OSCE com o modelo de verdade: sem conta, só com o código curto que nasce dentro do banco
+  // (endodirect_osce_testar), e só para este pedido.
+  const pedidoOsce = parseBody(req);
+  const testeOsce = !aiUser && pedidoOsce.kind === 'osce_corrige' && await tarefaValida(pedidoOsce.tarefa);
+  if (!aiUser && !testeOsce) {
     return json(res, 401, { error: 'Entre na sua conta para usar os recursos de IA.' });
   }
 
@@ -289,6 +295,14 @@ module.exports = async function handler(req, res) {
   }
 
   const body = parseBody(req);
+  // OSCE com banco de casos (23/12/2026): o app manda só o id do caso, a etapa e a resposta do aluno; a lista do que se
+  // espera sai do banco. Caso fora do ar: só o professor (e o teste). Ver lib/osce-correcao.js.
+  if (body.kind === 'osce_corrige') {
+    const admin = testeOsce ? null : await adminFromReq(req);
+    const r = await corrigirOsce(body, { apiKey, podeRascunho: testeOsce || !!admin });
+    res.setHeader('Cache-Control', 'no-store');
+    return json(res, r.ok ? 200 : (r.code || 400), r.ok ? { text: JSON.stringify({ itens: r.itens, erros: r.erros }), usage: r.usage } : { error: r.error });
+  }
   // Prompt caching (GA) das DIRETRIZES CLÍNICAS (~10,7k tokens) que vão em TODO
   // gerador de IA. Antes o system era cortado em 8000 chars — descartava quase
   // todas as diretrizes. Agora mandamos o bloco inteiro e o marcamos como prefixo

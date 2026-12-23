@@ -3312,6 +3312,13 @@ try {
   fail('regressão da mensagem do dia falhou:\n' + out);
 }
 try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-osce-banco.js')], { stdio: 'pipe' });
+  ok('OSCE com banco de casos: correção das dissertativas, rascunho só para o professor, tabela fechada');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão do banco de casos do OSCE falhou:\n' + out);
+}
+try {
   execFileSync(process.execPath, [path.join('scripts', 'test-assistente-tito.js')], { stdio: 'pipe' });
   ok('Tito, o assistente do canto: aula, tema e tela sem IA; pergunta clínica ao Chat IA');
 } catch (e) {

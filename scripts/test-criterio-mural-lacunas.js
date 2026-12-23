@@ -142,4 +142,9 @@ assert.strictEqual(P.categoriaOcultar('outra área'), 'outra área');
 assert.strictEqual(P.categoriaOcultar('Outra Area'), 'outra área', 'a categoria vale sem acento e em maiúscula');
 assert.strictEqual(P.categoriaOcultar('ciência básica'), 'ciência básica');
 
+// ------------------------------------------------- 8. hífen tipográfico (23/12/2026)
+// O RSS da Wiley manda U+2010 no lugar do hífen; o transversal "Repeated Cross‐Sectional Study" passou pela regra.
+assert.strictEqual(fora('Use of Antihyperglycaemics in Long Term Care Residents: A 15\u2010Year Repeated Cross\u2010Sectional Study', 'Artigo'), 'observacional');
+assert.strictEqual(fora('Glycaemic outcomes: a 12\u2010month prospective cohort study', 'Estudo de coorte'), '');
+
 console.log('ok: lacunas do critério do Mural (rótulo do radar, animal de produção, in vitro, QTL, fase I/III, ciência básica, outra área)');

@@ -310,8 +310,10 @@ const FORA_DO_CRITERIO = [
 // Devolve a categoria fora do critério, ou '' quando o item entra. `titulo` e `studyType` só; nunca o resumo.
 function foraDoCriterio(d) {
   const o = d || {};
-  const tit = String(o.titulo || '');
-  const alvo = [tit, String(o.studyType || '')].join(' ');
+  // Hífen tipográfico (23/12/2026): o RSS da Wiley manda "Cross‐Sectional" com U+2010, e nenhuma regra com "-" casava.
+  const hifen = (t) => String(t || '').replace(/[\u2010\u2011\u2012]/g, '-');
+  const tit = hifen(o.titulo);
+  const alvo = [tit, hifen(o.studyType)].join(' ');
   // A inclusão olha só o título (ver INCLUI_SEMPRE); a exclusão continua olhando título e "tipo de estudo".
   if (INCLUI_SEMPRE.test(tit) || INCLUI_SEMPRE.test(semAcento(tit))) return '';
   const semAc = semAcento(alvo);
