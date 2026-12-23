@@ -8,6 +8,14 @@ atualizado: 2026-12-23
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🩺 OSCE: QUARTO LOTE NO AR, TRÊS CASOS (2026-12-23, só banco).** Amiodarona, glicocorticoides e lítio. Banco: 50 de 114 temas (o
+  número não aparece para o aluno; a conta de 108 usada nos lotes anteriores estava errada). A revisão corrigiu 12 falhas graves e o
+  pente fino, mais 6.
+  - **O que apareceu de novo:** critério preso a uma diretriz só (recusava a prednisona do consenso brasileiro e a amilorida da
+    orientação de 2026); conduta certa que ignorava um exame de etapa anterior (tiazídico com cálcio alto); erro "perigoso" que era
+    recomendação de outra sociedade. Foi tudo para a `ORIENTACAO.md` da skill.
+  - Carga pela tabela de espera `endodirect_carga_espera`; a função voltou ao 410 (v93), com a chave apagada; duas figuras conferidas
+    byte a byte e seis testes da correção por IA com o resultado esperado.
 - **🩺 OSCE: TERCEIRO LOTE NO AR, NOVE CASOS (2026-12-23, só banco).** Hipercalcemia, osteomalácia, doença de Paget; amenorreia, hirsutismo,
   infertilidade feminina; baixa estatura, hiperplasia adrenal congênita e diabetes na criança. Banco: 47 de 108 temas (o número não
   aparece para o aluno). A revisão corrigiu 31 falhas graves e o pente fino, mais 12.
