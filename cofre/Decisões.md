@@ -8,6 +8,11 @@ atualizado: 2026-12-23
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🎓 TRÊS AULAS DO ENDOTEEM ALINHADAS AOS CAPÍTULOS CORRIGIDOS (2026-12-23, só banco).** Professor: *"Alinhar as três aulas"*. Seis
+  trechos, só no resumo da aula e no comentário das questões: Nódulo Tireoidiano (TR3 em 1, 3 e 5 anos; TR4 em 1, 2, 3 e 5),
+  Osteoporose parte 3 (raloxifeno: AVC fatal) e Hiperprolactinemia/Acromegalia (cabergolina com IGF-1 abaixo de 2,5 vezes o
+  limite). Gabaritos, alternativas e vídeo iguais: o slide gravado ainda mostra o texto antigo. Antes e depois em
+  `bkp_aulas_teem_20261223`; trocas em `bkp_trocas_aulas_teem_20261223`.
 - **📚 19 CAPÍTULOS DOS RESUMOS CORRIGIDOS E AVISO DO OSCE NOVO (2026-12-23, só banco).** Professor: *"Pode tudo"*. A revisão
   dos casos do OSCE apontou trechos dos capítulos; cada um foi conferido na fonte antes de mexer (14 erros, 15 omissões; em dois
   pontos os revisores estavam enganados e o capítulo ficou como estava). Entraram 41 trocas: dias de doença no DM1 (insulina
