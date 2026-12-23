@@ -21,6 +21,7 @@ const {
   paginaCapitulo, paginaIndice, paginaNaoEncontrada, sitemapXml, publicBase,
 } = require('../lib/publico');
 const { paginaPodcast, paginaPodcastAusente, SLUG_OK } = require('../lib/publico-podcast');
+const { montarNovidades, jsonNovidades, paginaNovidades } = require('../lib/publico-novidades');
 const push = require('../lib/push');
 const { pushBreakingDoProfessor } = require('../lib/push-breaking');
 
@@ -46,6 +47,8 @@ async function rpc(nome, body) {
 // pedido; o cache de borda (s-maxage) resolve o resto.
 let cacheIndice = null;
 let cacheEm = 0;
+let cacheNov = null;
+let cacheNovEm = 0;
 const TTL_MS = 10 * 60 * 1000;
 async function indice() {
   const agora = Date.now();
@@ -195,6 +198,23 @@ module.exports = async function handler(req, res) {
       return envia(res, 200, 'text/html; charset=utf-8', paginaCapitulo(item, base), 3600);
     }
 
+    // Mensagem do dia para o WhatsApp (23/12/2026): ver lib/publico-novidades.js. Memória de 5 min e borda de 5 min, SEM
+    // stale-while-revalidate: a primeira leitura da manhã receberia a mensagem de ontem.
+    const novJson = rota === 'novidades-json' || /^\/novidades\.json$/.test(caminho);
+    if (novJson || rota === 'novidades' || /^\/novidades\/?$/.test(caminho)) {
+      const agora = Date.now();
+      if (!cacheNov || agora - cacheNovEm > 5 * 60 * 1000) {
+        const d = await rpc('endodirect_publico_novidades');
+        if (!d || typeof d !== 'object') return envia(res, 503, 'text/plain; charset=utf-8', 'Indisponível no momento.');
+        cacheNov = d; cacheNovEm = agora;
+      }
+      res.statusCode = 200;
+      res.setHeader('Content-Type', novJson ? 'application/json; charset=utf-8' : 'text/html; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=300');
+      res.setHeader('X-Robots-Tag', 'noindex');
+      if (novJson) return res.end(JSON.stringify(jsonNovidades(cacheNov, agora, base), null, 2));
+      return res.end(paginaNovidades(montarNovidades(cacheNov, agora, base)));
+    }
     // Link do episódio de podcast (23/12/2026): ver lib/publico-podcast.js.
     const mp = caminho.match(/^\/podcast\/([^/]+)\/?$/);
     if (rota === 'podcast' || mp) {

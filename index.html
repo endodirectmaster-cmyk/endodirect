@@ -34079,6 +34079,8 @@ function admAvisosAlunosHTML(){
     +'<div class="fld2"><label>Título</label><input type="text" id="adm-aviso-titulo" maxlength="140" placeholder="Ex.: Edital da prova de título da SBEM publicado" value="'+esc(ed?ed.titulo:'')+'"></div>'
     +'<div class="fld2"><label>Texto (opcional)</label><textarea id="adm-aviso-texto" rows="3" maxlength="1200" placeholder="Detalhes, prazos, o que o aluno precisa fazer…">'+esc(ed?ed.texto:'')+'</textarea></div>'
     +'<div class="fld2"><label>Link (opcional)</label><input type="url" id="adm-aviso-link" placeholder="https://…" value="'+esc(ed?ed.link:'')+'"></div>'
+    // Mensagem do dia para o WhatsApp (/novidades, lida pelo assistente do professor, 23/12/2026): só sai o aviso marcado aqui.
+    +((ed&&Array.isArray(ed.uids)&&ed.uids.length)?'':'<label style="display:flex;align-items:center;gap:.45rem;font-size:.78rem;color:var(--t2);margin:.2rem 0 .5rem;cursor:pointer"><input type="checkbox" id="adm-aviso-divulgar" style="width:auto"'+(ed&&ed.divulgarAt?' checked':'')+'> Divulgar também na mensagem do dia para o WhatsApp</label>')
     +(ed?'':'<label style="display:flex;align-items:center;gap:.45rem;font-size:.78rem;color:var(--t2);margin:.2rem 0 .8rem;cursor:pointer"><input type="checkbox" id="adm-aviso-push" style="width:auto"> Enviar também como notificação no celular (para todos os alunos com notificações ligadas)</label>')
     +'<div class="upload-status" id="adm-aviso-status"></div>'
     +'<div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn btn-primary" id="btn-adm-aviso-salvar">'+(ed?'💾 Salvar aviso':'📌 Publicar aviso')+'</button>'
@@ -34114,11 +34116,12 @@ function bindAdmAvisosAlunos(){
     if(link&&!avisoLinkSeguro(link)){notify('O link precisa começar com http:// ou https://.','err');return;}
     var ateMs=0;if(ate){var pd=ate.split('-');ateMs=new Date(+pd[0],+pd[1]-1,+pd[2],23,59,59,999).getTime();}
     var dados={tipo:val('adm-aviso-tipo')||'aviso',titulo:titulo.slice(0,140),texto:val('adm-aviso-texto').slice(0,1200),link:link,ate:ateMs||0};
+    var dv=document.getElementById('adm-aviso-divulgar'),divulgar=!!(dv&&dv.checked);
     if(admAvisoEditId){
-      avisosAlunos=(avisosAlunos||[]).map(function(a){return a&&a.id===admAvisoEditId?Object.assign({},a,dados):a;});
+      avisosAlunos=(avisosAlunos||[]).map(function(a){return a&&a.id===admAvisoEditId?Object.assign({},a,dados,{divulgarAt:divulgar?(a.divulgarAt||Date.now()):0}):a;});
       admAvisoEditId=null;persistAvisosAlunos();notify('Aviso atualizado. ✓','ok');renderAdmSec('avisos');return;
     }
-    var novo=Object.assign({id:'av-'+Date.now(),at:Date.now()},dados);
+    var novo=Object.assign({id:'av-'+Date.now(),at:Date.now()},dados,divulgar?{divulgarAt:Date.now()}:{});
     avisosAlunos=[novo].concat(avisosAlunos||[]);
     var pushEl=document.getElementById('adm-aviso-push'),querPush=!!(pushEl&&pushEl.checked);
     var gravou=persistAvisosAlunos();

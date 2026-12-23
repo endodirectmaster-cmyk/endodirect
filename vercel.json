@@ -95,6 +95,14 @@
     {
       "source": "/podcast/:slug",
       "destination": "/api/publico?rota=podcast&slug=:slug"
+    },
+    {
+      "source": "/novidades",
+      "destination": "/api/publico?rota=novidades"
+    },
+    {
+      "source": "/novidades.json",
+      "destination": "/api/publico?rota=novidades-json"
     }
   ]
 }
