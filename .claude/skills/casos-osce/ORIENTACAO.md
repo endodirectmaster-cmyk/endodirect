@@ -34,6 +34,15 @@ Quase metade dos casos chegou ao pente fino com falha grave, mesmo depois da rev
 3. **Tabela inicial que adianta uma etapa.** Exame alterado que só é discutido depois aparece só depois.
 4. **Imagem sem explicação no texto.** A legenda não aparece para o aluno (ver `IMAGENS.md`).
 
+## Erros do segundo lote (38 falhas graves em 9 casos, achadas na revisão; confira cada item antes de gravar)
+1. **Uma etapa entrega outra.** Foi a falha mais repetida. A lista `esperado`, o comentário e o `novo` aparecem antes das etapas seguintes. Antes de gravar, escreva para cada etapa o que ela cobra e procure essa resposta em TUDO o que o aluno lê antes dela. Achou: mude a ordem ou troque o item.
+2. **Paciente em cima do corte.** Dor "4 em 10", glicada de 9,3%, índice tornozelo-braquial de 1,40: cada um caía do outro lado do corte de alguma diretriz. Escolha valores que fiquem do mesmo lado em todas.
+3. **Pergunta que não diz a diretriz** quando ESE, SBEM, PCDT, consenso britânico ou ATA respondem diferente. Diga na pergunta qual vale e conte a divergência no comentário. O PCDT entra sempre que o paciente usa o SUS.
+4. **O enredo descuida do paciente.** Suspeita de deficiência de ACTH mandada para casa por uma semana sem orientação; levotiroxina iniciada depois de seis semanas de prednisona sem avaliar o eixo; metformina e sulfonilureia mantidas na internação com infecção e contraste; volta a dirigir antes de recuperar a percepção da hipoglicemia. Pergunte em cada `novo`: eu faria isso com este paciente?
+5. **Fármaco sem o aviso que o acompanha.** Tionamida sem alerta de febre, dor de garganta e icterícia; corticoide sem regra dos dias de doença; anticoagulante sem o que fazer antes do procedimento.
+6. **Imagem interpretada pela legenda do artigo.** O eletrocardiograma chamado de fibrilação atrial mostrava flutter. Leia a figura como quem laudaria o exame.
+7. **Número do enredo sem fonte** (prazo para retomar o anticoagulante, intervalo entre dois hormônios): decisão em equipe, sem número.
+
 ## Linguagem (regras do professor)
 - Português do Brasil, registro médico formal e direto. Títulos nominais e curtos. Vírgula decimal, unidades usadas no Brasil.
 - Fármacos pela denominação comum brasileira, sem nome comercial.
