@@ -4356,15 +4356,20 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 .pc-folha{width:100%;max-height:calc(100dvh - env(safe-area-inset-top,0px) - 1rem);display:flex;flex-direction:column;align-items:center;gap:.85rem;padding:.9rem 1.1rem calc(env(safe-area-inset-bottom,0px) + 1.1rem);border-radius:24px 24px 0 0;background:var(--surface);color:var(--tx)}
 .pc-cab{width:100%;display:flex;align-items:center;justify-content:space-between}.pc-cab h2{margin:0;font-size:1.02rem;font-weight:700}
 .pc-cab .pt-red{width:38px;height:38px;background:var(--s2);color:var(--t2)}
-.pc-img{flex:0 1 auto;min-height:0;height:min(58dvh,33rem);aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#0a1f4d}
+.pc-img{flex:0 1 auto;min-height:0;height:min(55dvh,31rem);aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#0a1f4d}
 .pc-img img{width:100%;height:100%;object-fit:contain;display:block}.pc-img img:not([src]){visibility:hidden}
 .pc-cores{display:flex;gap:1rem}
 .pc-cor{width:38px;height:38px;border-radius:50%;border:2px solid var(--bd2);cursor:pointer;padding:0;background:#0a1f4d}
 .pc-grad{background:linear-gradient(180deg,#2456c9,#0a1d45 62%,#050b1c)}.pc-preto{background:#0b0c10}
 .pc-cor[aria-pressed=true]{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--blue2)}
-.pc-acoes{width:100%;max-width:26rem;display:flex;gap:.6rem;min-height:48px}
-.pc-acoes .btn{flex:1;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;border-radius:999px;font-size:.88rem;font-weight:600}
-.pc-acoes svg{width:18px;height:18px}
+.pc-ops{width:100%;max-width:26rem;display:flex;justify-content:space-around;gap:.25rem}
+.pc-op{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:.4rem;padding:.15rem 0;border:0;background:none;color:var(--tx);font:500 .74rem/1.25 var(--font);text-align:center;text-decoration:none;cursor:pointer}
+.pc-op[hidden]{display:none}
+.pc-op i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--s2);border:1px solid var(--bd2);color:var(--tx)}
+.pc-op svg{width:23px;height:23px;margin:0}
+.pc-op-wa i{background:#1fae57;border-color:transparent;color:#fff}.pc-op-wa svg{width:27px;height:27px}
+.pc-op-ig i{background:linear-gradient(45deg,#f2a33a,#dc2f6b 48%,#8a35c9);border-color:transparent;color:#fff}
+.pod-comp a.pc-op:focus-visible{outline:2px solid var(--blue2);outline-offset:3px}
 .pc-dica{margin:0;font-size:.78rem;color:var(--t2);text-align:center}.pc-dica b{color:var(--tx)}
 @media(min-width:700px){.pod-comp{align-items:center}.pc-folha{width:27rem;border-radius:24px;padding:1.1rem 1.4rem 1.3rem}}
 @media(prefers-reduced-motion:reduce){.pod-tela,.pod-tela.saindo,.pod-comp{animation:none}}
@@ -11064,6 +11069,7 @@ function pushNativoAbrir(u){
   try{
     var x=new URL(u,location.href);
     if(x.origin!==location.origin)return;
+    var ep=/^\/podcast\/([a-z0-9-]{1,40})\/?$/i.exec(x.pathname);if(ep){x.pathname='/';x.search='';x.hash='#podcast/'+ep[1].toLowerCase();}
     if(x.searchParams.get('app')!=='ios')x.searchParams.set('app','ios');
     if(x.href!==location.href)location.href=x.href;
   }catch(e){}
@@ -14976,10 +14982,11 @@ function isAuthCallbackUrl(){
 // perfil já no cartão de exclusão. Não é painel do menu.
 // `#cursos/<curso>-<at>` vem da notificação de aula nova da Educação Médica Continuada
 // (07/11/2026): abre o curso já na subespecialidade da aula (ver cursoLinkPendente).
-var LINK_PAINEIS={qotd:1,mural:1,aovivo:1,'excluir-conta':1,cursos:1,quest:1}; // quest: lembrete diário de estudo (27/11/2026)
+// `#podcast/<slug>` vem da página do episódio, /podcast/<slug> (23/12/2026): abre a tela dele (ver podAbrirLink).
+var LINK_PAINEIS={qotd:1,mural:1,aovivo:1,'excluir-conta':1,cursos:1,quest:1,podcast:1}; // quest: lembrete diário de estudo (27/11/2026)
 var LINK_PAINEL_KEY='endo_link_painel';
 function lerLinkDoEndereco(){
-  var m=/^#(qotd|mural|aovivo|excluir-conta|cursos|quest)(?:\/([A-Za-z0-9_-]{1,80}))?$/.exec(String(window.location.hash||''));
+  var m=/^#(qotd|mural|aovivo|excluir-conta|cursos|quest|podcast)(?:\/([A-Za-z0-9_-]{1,80}))?$/.exec(String(window.location.hash||''));
   return m?{p:m[1],arg:m[2]||''}:null;
 }
 function guardarLinkPainel(){
@@ -14998,10 +15005,13 @@ function consumirLinkPainel(){
 // já abre nela (e rola até ela quando a lista chegar). Devolve false se não abriu.
 function abrirPainelDoLink(l){
   if(l&&l.p==='excluir-conta'){perfilRolarExclusao=true;goPanel('perfil');return true;}
+  // Sem acesso aos Podcasts (degustação encerrada), o episódio aberto continua na página pública do link.
+  if(l&&l.p==='podcast'&&l.arg&&!canSeePanel('podcast')){location.href='/podcast/'+encodeURIComponent(l.arg)+'?aqui=1';return true;}
   if(!l||!LINK_PAINEIS[l.p]||!canSeePanel(l.p))return false;
   if(l.p==='qotd'&&l.arg){qotdArchOpen=l.arg;qotdArchAuto=false;qotdArchRolar=true;}
   if(l.p==='cursos'){var cm=/^([a-z0-9_]{1,40}?)(?:-(\d{10,15}))?$/.exec(l.arg||'');cursoLinkPendente=cm?{slug:cm[1],at:+cm[2]||0}:null;}
   goPanel(l.p);
+  if(l.p==='podcast'&&l.arg)podAbrirLink(l.arg,false);
   return true;
 }
 // PROFESSOR QUE TOCA O LINK (16/10/2026). Vídeo do Eduardo, professor, no Android:
@@ -15016,6 +15026,7 @@ function abrirLinkNoPainelDoProfessor(l){
   if(l.p==='excluir-conta'){notify('Conta de professor não é excluída pelo perfil. Fale com o suporte.','info');return false;}
   if(l.p==='qotd'){admQotdArchSub='';admQotdArchOpen=l.arg||null;admQotdArchRolar=!!l.arg;renderAdmSec('qotdarq');return true;}
   if(l.p==='mural'){renderAdmSec('mural');return true;}
+  if(l.p==='podcast'){admPodSubtab='ouvir';renderAdmSec('conteudo');if(l.arg)podAbrirLink(l.arg,true);return true;}
   if(l.p==='cursos'){admCursoSubtab='ver';renderAdmSec('cursos');return true;}
   return false;
 }
@@ -21098,6 +21109,8 @@ function renderPodcasts(){
   podAudioLigar(el);
   podPrivLigar(el); // episódio completo: endereço assinado, só para quem assina
   podDurObservar(el); // duração real do episódio no cartão e no player (08/12/2026)
+  // Tela aberta pelo link antes de a lista completa chegar: se o episódio foi liberado (ou trancado), a tela acompanha.
+  if(podTela&&podTela.area==='pod-list'){var _np=podPorChave(podTela.k);if(_np&&podTrancado(_np)!==podTrancado(podTela.p))podTelaAbre(_np,false,'pod-list');}
   qotdArchLigaPaginacao(el,'pod',function(n){podPor=n;lsSet('pod_por_pagina',n);podPagina=0;renderPodcasts();},function(d){podPagina+=d;renderPodcasts();});
 }
 // DESCRIÇÃO EM PARÁGRAFOS, JUSTIFICADA (14/11/2026). Print do professor na aba Podcasts:
@@ -21192,7 +21205,10 @@ function podDescHTML(t){
 var podTela=null,podTelaLigado=false;
 var POD_ICO_VOLTA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
 var POD_ICO_COMP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.8M8 7.4l4-3.9 4 3.9"/><path d="M8 10.5H6.5A1.5 1.5 0 0 0 5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7a1.5 1.5 0 0 0-1.5-1.5H16"/></svg>';
-var POD_ICO_COPIA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg>';
+var POD_ICO_WA='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>';
+var POD_ICO_IG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="16.9" cy="7.1" r=".9" fill="currentColor" stroke="none"/></svg>';
+var POD_ICO_LINK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a4.5 4.5 0 0 0 6.6.4l2.6-2.6a4.5 4.5 0 0 0-6.4-6.4l-1.3 1.3"/><path d="M14 10.5a4.5 4.5 0 0 0-6.6-.4l-2.6 2.6a4.5 4.5 0 0 0 6.4 6.4l1.3-1.3"/></svg>';
+var POD_ICO_MAIS='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18.5" cy="12" r="1.8"/></svg>';
 function podIcoPulo(frente){
   return '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g'+(frente?'':' transform="matrix(-1 0 0 1 32 0)"')+'><path d="M16 5a11 11 0 1 0 11 11"/><path d="M15.5 1.5L19.5 5l-4 3.5"/></g><text x="16" y="20" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor" stroke="none">15</text></svg>';
 }
@@ -21206,6 +21222,29 @@ function podCapitulos(p){
 }
 // Palavra de uma letra ("o", "a", "e") não fica sozinha no fim da linha: vai presa à seguinte.
 function podTitJunto(t){return String(t||'').replace(/(^|[\s\u00a0])([aeoéàAEOÉÀ])\s+(?=\S)/g,'$1$2\u00a0');}
+// ENDEREÇO DO EPISÓDIO (23/12/2026; professor: "mandando para o WhatsApp e os outros locais, o interessante seria mandar o
+// link do episódio"). /podcast/fd-114 é a página pública (lib/publico-podcast.js, com CÓPIA de podSlug); quem já entrou na
+// plataforma cai em /#podcast/fd-114, que abre a tela do episódio.
+function podSlug(p){
+  var m=String((p&&p.title)||'').match(/^\s*(FD|ED)\s*0*(\d{1,4})\b/i);
+  return m?m[1].toLowerCase()+'-'+m[2]:(p&&+p.at?'e'+(+p.at):'');
+}
+function podLinkEpisodio(p){return 'https://www.endodirect.com.br/podcast/'+podSlug(p);}
+// Link aberto com a lista ainda chegando do servidor: espera até 12 s, só enquanto a pessoa segue nos Podcasts.
+function podAbrirLink(slug,adm){
+  var n=0;slug=String(slug||'').toLowerCase();
+  var noPainel=function(){var e=document.getElementById(adm?'adm-pod-lista':'pod-list'),pn=e&&e.closest('.panel');return !!(e&&(!pn||pn.classList.contains('on')));};
+  (function tenta(){
+    if(n&&!noPainel())return;
+    var ep=podcasts.filter(function(p){return podSlug(p)===slug;})[0];
+    if(!ep){if(n++<40)setTimeout(tenta,300);return;}
+    if(adm){
+      admPodBusca='';admPodSemSub=false;admPodFiltro='';
+      admPodPag=Math.floor(podOrdenadaPor(podcasts,admPodOrdem).indexOf(ep)/admPodPor);renderAdmSec('conteudo');
+    }else podcastAbrirEpisodio(ep);
+    setTimeout(function(){if(noPainel())podTelaAbre(ep,adm,adm?'adm-pod-lista':'pod-list');},150);
+  })();
+}
 function podTelaAudio(){
   if(!podTela)return null;
   var as=document.querySelectorAll('#'+podTela.area+' audio[data-pod-audio]');
@@ -21390,11 +21429,18 @@ function podCompAbre(p){
   if(podComp||!p)return;
   var noApp=false;try{noApp=isAppLoja()||appNativoIOS();}catch(e){}
   var toque=false;try{toque=matchMedia('(pointer:coarse)').matches;}catch(e){}
+  var link=podLinkEpisodio(p);
   var o=document.createElement('div');o.className='pod-comp';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.tabIndex=-1;o.setAttribute('aria-label','Compartilhar episódio');
   o.innerHTML='<div class="pc-folha"><div class="pc-cab"><h2>Compartilhar episódio</h2><button type="button" class="pt-red" data-pc="fecha" aria-label="Fechar">×</button></div>'
     +'<div class="pc-img"><img alt="Imagem do episódio para compartilhar"></div>'
     +'<div class="pc-cores" role="group" aria-label="Fundo da imagem">'+POD_FUNDOS.map(function(f){return '<button type="button" class="pc-cor pc-'+f.k+'" data-pc-fundo="'+f.k+'" aria-label="Fundo '+f.n.toLowerCase()+'" title="'+f.n+'"></button>';}).join('')+'</div>'
-    +'<div class="pc-acoes"></div><p class="pc-dica"></p></div>';
+    +'<div class="pc-ops">'
+      +'<a class="pc-op pc-op-wa" data-pc="whats" href="https://wa.me/?text='+encodeURIComponent(link)+'" target="_blank" rel="noopener"><i>'+POD_ICO_WA+'</i>WhatsApp</a>'
+      +'<button type="button" class="pc-op pc-op-ig" data-pc="stories" hidden><i>'+POD_ICO_IG+'</i>Stories</button>'
+      +'<button type="button" class="pc-op" data-pc="link"><i>'+POD_ICO_LINK+'</i>Copiar link</button>'
+      +(noApp?'':'<button type="button" class="pc-op" data-pc="baixa"><i>'+admIco('down')+'</i>Salvar foto</button>')
+      +(navigator.share?'<button type="button" class="pc-op" data-pc="mais"><i>'+POD_ICO_MAIS+'</i>Mais</button>':'')
+    +'</div><p class="pc-dica">'+(toque||noApp?'WhatsApp e Mais enviam o link do episódio. Stories usa a imagem.':'O link abre a página do episódio. A imagem é para os Stories.')+'</p></div>';
   document.body.appendChild(o);podComp={el:o,p:p,arq:null,url:'',foco:document.activeElement};
   var tp=podTituloPartes(p.title),nome='endodirect-'+(tp.num?tp.num.toLowerCase().replace(/\s+/g,'-'):'podcast')+'.png';
   var desenha=function(){
@@ -21403,15 +21449,9 @@ function podCompAbre(p){
       if(podComp!==me||f!==podFundo)return;
       if(me.url)URL.revokeObjectURL(me.url);me.url=URL.createObjectURL(b);o.querySelector('.pc-img img').src=me.url;
       try{me.arq=new File([b],nome,{type:'image/png'});}catch(e){me.arq=null;}
-      me.png=b;
-      // A folha do sistema (WhatsApp, Instagram, Salvar imagem) só recebe arquivo no próprio toque: a imagem já fica pronta
-      // aqui. No computador sem essa folha, a imagem vai para a área de transferência e se cola no WhatsApp Web.
-      var pode=false,copia=false;try{pode=!!(me.arq&&navigator.share&&navigator.canShare&&navigator.canShare({files:[me.arq]}));}catch(e){}
-      try{copia=!pode&&!toque&&!!(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write);}catch(e){}
-      o.querySelector('.pc-acoes').innerHTML=(pode?'<button type="button" class="btn btn-primary" data-pc="envia">'+POD_ICO_COMP+' Compartilhar</button>':'')
-        +(copia?'<button type="button" class="btn btn-primary" data-pc="copia">'+POD_ICO_COPIA+' Copiar imagem</button>':'')
-        +(noApp?'':'<button type="button" class="btn '+(pode||copia?'btn-outline':'btn-primary')+'" data-pc="baixa">'+admIco('down')+' Salvar imagem</button>');
-      o.querySelector('.pc-dica').innerHTML=pode?(toque||noApp?'WhatsApp, Stories do Instagram e outros aplicativos.':'Escolha o aplicativo do computador ou salve a imagem.'):(noApp?'Toque e segure a imagem para compartilhar ou salvar.':(copia?'Cole a imagem na conversa do WhatsApp ou salve o arquivo.':'Salve a imagem e compartilhe onde quiser.'));
+      // A folha do sistema só recebe arquivo no próprio toque: a imagem dos Stories já fica pronta aqui.
+      var pode=false;try{pode=(toque||noApp)&&!!(me.arq&&navigator.share&&navigator.canShare&&navigator.canShare({files:[me.arq]}));}catch(e){}
+      var st=o.querySelector('[data-pc="stories"]');if(st)st.hidden=!pode;
     }).catch(function(e){try{notify(e.message||'Não deu para gerar a imagem.','err');}catch(_){}});
   };
   o.addEventListener('click',function(ev){
@@ -21420,10 +21460,13 @@ function podCompAbre(p){
     var b=ev.target.closest('[data-pc]');if(!b)return;var q=b.getAttribute('data-pc');
     if(q==='fecha')podCompFecha();
     else if(q==='baixa'){var a=document.createElement('a');a.href=podComp.url;a.download=nome;document.body.appendChild(a);a.click();a.remove();}
-    else if(q==='copia'){
-      try{navigator.clipboard.write([new ClipboardItem({'image/png':podComp.png})]).then(function(){notify('Imagem copiada. Cole na conversa.','ok');},function(){notify('Não deu para copiar. Use Salvar imagem.','info');});}catch(e){try{notify('Não deu para copiar. Use Salvar imagem.','info');}catch(_){}}
+    else if(q==='link'){
+      var falhou=function(){try{window.prompt('Copie o link do episódio:',link);}catch(_){}};
+      try{navigator.clipboard.writeText(link).then(function(){notify('Link copiado.','ok');},falhou);}catch(e){falhou();}
     }
-    else if(q==='envia')navigator.share({files:[podComp.arq]}).catch(function(e){if(e&&e.name==='AbortError')return;try{notify('Não deu para abrir o compartilhamento. Toque e segure a imagem.','info');}catch(_){}});
+    else if(q==='mais')navigator.share({title:tp.tit,url:link}).catch(function(){});
+    // Só o arquivo, sem texto: com texto junto, o iPhone deixa o Instagram fora das opções.
+    else if(q==='stories')navigator.share({files:[podComp.arq]}).catch(function(e){if(e&&e.name==='AbortError')return;try{notify('Não deu para abrir o compartilhamento. Toque e segure a imagem.','info');}catch(_){}});
   });
   desenha();try{o.focus({preventScroll:true});}catch(e){}
 }

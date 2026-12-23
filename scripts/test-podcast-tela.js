@@ -6,7 +6,7 @@
 //  - a tela criar um segundo <audio> (dois sons) ou parar o que estava tocando ao abrir ou voltar;
 //  - o play, o "Ler mais", as Referências ou o "Marcar como ouvido" do card passarem a abrir a tela;
 //  - o episódio só para assinantes ganhar player, capítulos tocáveis ou "ouvido" para quem não assina;
-//  - "Compartilhar" chamar a folha do sistema sem o arquivo pronto (o iPhone recusa fora do toque).
+//  - o WhatsApp voltar a receber a foto no lugar do link, ou o Stories receber texto junto (o Instagram some das opções).
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
@@ -54,9 +54,9 @@ vm.runInContext(`
   function isAppLoja(){return false;} function appNativoIOS(){return false;} function podMaisLigar(){}
 `, ctx);
 vm.runInContext((html.match(/\nvar POD_REF_CAB=[^\n]+\n/) || [''])[0] + (html.match(/\nvar POD_ABERTURA=[^\n]+\n/) || [''])[0]
-  + [/\nvar POD_ICO_OUVIR=[^\n]+\n/, /\nvar POD_ICO_PLAY=[^\n]+\n/, /\nvar POD_ICO_PAUSA=[^\n]+\n/, /\nvar POD_VELS=[^\n]+\n/, /\nvar podTela=null[^\n]+\n/, /\nvar POD_ICO_VOLTA=[^\n]+\n/, /\nvar POD_ICO_COMP=[^\n]+\n/, /\nvar POD_ICO_COPIA=[^\n]+\n/, /\nvar POD_FUNDOS=[^\n]+\n/].map(linha).join(''), ctx);
+  + [/\nvar POD_ICO_OUVIR=[^\n]+\n/, /\nvar POD_ICO_PLAY=[^\n]+\n/, /\nvar POD_ICO_PAUSA=[^\n]+\n/, /\nvar POD_VELS=[^\n]+\n/, /\nvar podTela=null[^\n]+\n/, /\nvar POD_ICO_VOLTA=[^\n]+\n/, /\nvar POD_ICO_COMP=[^\n]+\n/, /\nvar POD_ICO_WA=[^\n]+\n/, /\nvar POD_ICO_IG=[^\n]+\n/, /\nvar POD_ICO_LINK=[^\n]+\n/, /\nvar POD_ICO_MAIS=[^\n]+\n/, /\nvar POD_FUNDOS=[^\n]+\n/].map(linha).join(''), ctx);
 ['podSemAbertura', 'podDescParagrafos', 'podDescPartes', 'podDescLinhaHTML', 'podOuvidosMapa', 'podKey', 'podOuvido', 'podMarcaOuvido', 'podPorChave', 'podBotaoOuvidoInner', 'podBotaoOuvidoHTML', 'podTituloPartes', 'podPlayerHTML',
-  'podTrancado', 'podPrivado', 'podCadeadoHTML', 'podToca', 'podVelTxt', 'podTempoTxt', 'podCardHTML', 'podIcoPulo', 'podCapitulos', 'podTitJunto', 'podTelaAudio', 'podCapaHTML', 'podTelaHTML', 'podTelaPinta', 'podTelaToca', 'podTelaVai',
+  'podTrancado', 'podPrivado', 'podCadeadoHTML', 'podToca', 'podVelTxt', 'podTempoTxt', 'podCardHTML', 'podIcoPulo', 'podCapitulos', 'podSlug', 'podLinkEpisodio', 'podTitJunto', 'podTelaAudio', 'podCapaHTML', 'podTelaHTML', 'podTelaPinta', 'podTelaToca', 'podTelaVai',
   'podTelaAbre', 'podTelaFecha', 'podTelaLigar', 'podTelaOuvido', 'podArteLinhas', 'podCompAbre', 'podCompFecha'].forEach((n) => vm.runInContext(corpo(n), ctx));
 const run = (c) => vm.runInContext(c, ctx);
 const q = (s) => doc.querySelector(s);
@@ -108,16 +108,20 @@ const tecla = (k) => doc.dispatchEvent(new W.KeyboardEvent('keydown', { key: k, 
   ok(html.indexOf('Compartilhar nos Stories') < 0, 'o botão chama-se só "Compartilhar"');
   run("var F=function(){return Promise.resolve({toBlob:function(cb){cb(new Blob(['x'],{type:'image/png'}));}});};podArteCanvas=F;");
   const espera = () => new Promise((s) => setTimeout(s, 20));
-  Object.defineProperty(W.navigator, 'clipboard', { value: { write: () => { salvo.copia++; return Promise.resolve(); } }, configurable: true }); W.ClipboardItem = function () {};
+  Object.defineProperty(W.navigator, 'clipboard', { value: { writeText: (t) => { salvo.copia = t; return Promise.resolve(); } }, configurable: true });
+  const ops = () => [...doc.querySelectorAll('.pc-op')].filter((x) => !x.hidden).map((x) => x.getAttribute('data-pc')).join();
+  const LINK = 'https://www.endodirect.com.br/podcast/fd-114';
   clica(c[0].querySelector('.pod-abre')); ok(/^\s*Compartilhar\s*$/.test(q('.pt-acoes [data-pt="comp"]').textContent), 'rótulo do botão'); clica(q('.pt-acoes [data-pt="comp"]')); await espera();
-  ok(!q('[data-pc="envia"]') && q('[data-pc="copia"]') && q('[data-pc="baixa"]'), 'computador sem a folha do sistema: copiar e salvar a imagem');
-  clica(q('[data-pc="copia"]')); await espera(); ok(salvo.copia === 1 && /copiada/.test(salvo.avisos.join()), 'a imagem vai para a área de transferência');
+  ok(ops() === 'whats,link,baixa', 'computador: WhatsApp, copiar link e salvar a imagem: ' + ops());
+  ok(q('[data-pc="whats"]').getAttribute('href') === 'https://wa.me/?text=' + encodeURIComponent(LINK) && q('[data-pc="whats"]').target === '_blank', '🧨 o WhatsApp leva o LINK do episódio, não a foto (professor, 22/12)');
+  clica(q('[data-pc="link"]')); await espera(); ok(salvo.copia === LINK && /Link copiado/.test(salvo.avisos.join()), 'copiar link');
   clica(q('[data-pc-fundo="preto"]')); await espera(); ok(salvo.ls.pod_fundo === 'preto' && q('[data-pc-fundo="preto"]').getAttribute('aria-pressed') === 'true', 'a cor escolhida fica guardada');
   tecla('Escape'); ok(!q('.pod-comp') && q('.pod-tela'), 'Esc fecha só a folha de compartilhar');
   pontoFino = false; W.navigator.canShare = (d) => !!(d.files && d.files.length); W.navigator.share = (d) => { salvo.share.push(d); return Promise.resolve(); };
   clica(q('.pt-cab [data-pt="comp"]')); await espera();
-  ok(q('[data-pc="envia"]') && !q('[data-pc="copia"]') && /WhatsApp/.test(q('.pc-dica').textContent) && /Stories/.test(q('.pc-dica').textContent), 'celular: "Compartilhar" abre as opções do aparelho');
-  clica(q('[data-pc="envia"]')); ok(salvo.share.length === 1 && salvo.share[0].files[0].name === 'endodirect-fd-114.png', '🧨 a folha do sistema recebe a imagem no próprio toque');
+  ok(ops() === 'whats,stories,link,baixa,mais', 'celular: WhatsApp, Stories, copiar link, salvar foto e Mais: ' + ops());
+  clica(q('[data-pc="stories"]')); ok(salvo.share.length === 1 && salvo.share[0].files[0].name === 'endodirect-fd-114.png' && !salvo.share[0].url && !salvo.share[0].text, '🧨 Stories: só a imagem, no próprio toque');
+  clica(q('[data-pc="mais"]')); ok(salvo.share.length === 2 && salvo.share[1].url === LINK && !salvo.share[1].files, '🧨 Mais: só o link');
 
   // 5) imagem: linhas parejas, sem palavra solta, com reticências no excesso
   const med = '{measureText:function(s){return {width:s.length*10};}}';

@@ -3297,6 +3297,13 @@ try {
   fail('regressão da tela do episódio falhou:\n' + out);
 }
 try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-podcast-link.js')], { stdio: 'pipe' });
+  ok('Podcasts: link do episódio (/podcast/<slug>), página pública e abertura na plataforma');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão do link do episódio falhou:\n' + out);
+}
+try {
   execFileSync(process.execPath, [path.join('scripts', 'test-duas-letras.js')], { stdio: 'pipe' });
   ok('Banco, simulado, busca e caderno de erros: questão com duas letras aceitas pela banca');
 } catch (e) {

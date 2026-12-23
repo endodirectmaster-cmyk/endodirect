@@ -91,6 +91,10 @@
     {
       "source": "/resumo/:slug",
       "destination": "/api/publico?rota=resumo&slug=:slug"
+    },
+    {
+      "source": "/podcast/:slug",
+      "destination": "/api/publico?rota=podcast&slug=:slug"
     }
   ]
 }

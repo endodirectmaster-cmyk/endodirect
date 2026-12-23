@@ -48,7 +48,7 @@ ok('🧨 AASA aponta para o app (equipe + identificador)', (det.appIDs || []).le
 const comp = det.components || [];
 ok('🧨 /#planos (preços) fica no navegador e vem antes da regra geral', comp[0] && comp[0]['/'] === '/' && comp[0]['#'] === 'planos*' && comp[0].exclude === true);
 ok('a página principal abre no app', comp.some((c) => c['/'] === '/' && !c.exclude && !c['#']));
-ok('🧨 nada de "/*": /api, /resumo, /privacidade e afins continuam no navegador', comp.every((c) => !/\*/.test(c['/'] || '')));
+ok('🧨 nada de "/*": /api, /resumo, /privacidade e afins continuam no navegador (só /podcast/* abre no app, 23/12/2026)', comp.every((c) => c['/'] === '/podcast/*' || !/\*/.test(c['/'] || '')));
 ok('senhas salvas do site no app (webcredentials)', JSON.stringify(((aasa.webcredentials || {}).apps) || []) === JSON.stringify([appId]));
 const vj = JSON.parse(ler('vercel.json'));
 const hdr = (vj.headers || []).find((h) => h.source === '/.well-known/apple-app-site-association');
