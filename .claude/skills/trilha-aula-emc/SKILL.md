@@ -76,9 +76,10 @@ slides**, na ordem da aula, e a literatura só confere números.
 
 ## 4. Oito questões próprias
 
-Escritas a partir do resumo (e dos slides), uma ou duas por bloco da aula. Um agente escreve e
-**outro, independente, revisa** antes de gravar (como na fase 2 das diretrizes e nas aulas
-106/107):
+Escritas a partir do resumo (e dos slides), uma ou duas por bloco da aula. Resumo e questões passam
+por três leitores diferentes antes de gravar (professor, 23/12/2026; skill `tres-leituras`): um
+agente escreve, **outro, independente, revisa**, e um terceiro faz o **pente fino**, que resolve as
+oito questões sem o gabarito e confronta o resumo com os slides e com a fonte vigente:
 
 - A–D, nível prova de título/residência, vinheta curta quando couber, **uma única correta**;
   a correta não é a mais longa nem a única diferente.
@@ -89,7 +90,8 @@ Escritas a partir do resumo (e dos slides), uma ou duas por bloco da aula. Um ag
   `aulaQ` gravado ficam na ordem original.
 - Mesmo registro do resumo; `checa-jargao.js` limpo; sem DOI/PMID no texto.
 - `area` = `modulo` da aula; `tema` = o `tema` da aula (se vazio, um rótulo curto do assunto).
-- O revisor **resolve cada questão antes de ler o gabarito** e só aprova se bater.
+- O revisor e o leitor do pente fino **resolvem cada questão antes de ler o gabarito** e só aprovam se
+  bater. Sem `VEREDITO: PUBLICAR` do pente fino, a aula espera.
 
 ## 5. Gravar
 

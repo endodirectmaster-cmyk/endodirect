@@ -14,7 +14,8 @@ Endocrinologia Básica). Tema sem caso continua gerado por IA na tela do aluno, 
 *"Eu não consigo olhar todos os casos para aprovar, então eu tenho que confiar em você. Nesse sentido, sempre passar um
 pente fino antes de publicar um caso, para saber que ele está correto mesmo e não tem nenhuma falha grave."*
 
-**Nenhum caso vai ao ar sem as três leituras, cada uma por um agente diferente:**
+**Nenhum caso vai ao ar sem as três leituras, cada uma por um agente diferente** (desde 23/12/2026 a regra vale para todo texto
+novo da plataforma: skill `tres-leituras`):
 
 1. **Redator** (o modelo mais forte disponível, três casos por agente): `ORIENTACAO.md`, `MISTO.md` e `IMAGENS.md`.
 2. **Revisor** (outro agente, os mesmos três): `REVISAO.md`. Corrige em `final/` e registra em `rev/`.

@@ -1,9 +1,24 @@
 ---
 tags: [cofre, processo]
-atualizado: 2026-12-21
+atualizado: 2026-12-23
 ---
 
 # Convenções de Trabalho
+
+## 🔎 TODO TEXTO NOVO PASSA POR TRÊS LEITURAS (23/12/2026)
+
+Professor: *"eu acho que tudo que for escrito novo na plataforma, seja algum capítulo, diretriz, flashcard, mapa mental, pode
+seguir esse modelo proposto, de escrever, passar por um revisor independente e depois ter um pente fino."*
+
+- **Redator, revisor independente e pente fino: três leitores diferentes**, antes de gravar no banco. O terceiro lê como o aluno,
+  às cegas onde houver resposta a dar, e decide: `VEREDITO: PUBLICAR` ou `NÃO PUBLICAR`. Sem o primeiro, nada vai ao ar.
+- **Onde mora:** skill `tres-leituras` (o que cada leitor faz em cada tipo de conteúdo, o que fica fora, pedido pronto). As skills
+  de diretriz, aula, Drive, OSCE e Mural apontam para ela.
+- **Fora da regra:** correção pontual num texto que já existe (fonte aberta e releitura do parágrafo), título de tópico de vídeo,
+  rótulo de tela, o que o professor publica pelo painel e o que a IA da plataforma gera na hora para o aluno (ninguém lê antes).
+- **É regra de qualidade, não de autorização.** Capítulo, Banco, núcleo da IA, avisos, e-mails e tela continuam dependendo do
+  "pode" dele; aba Diretrizes, OSCE, trilha das aulas e Mural continuam sem depender.
+- **Custo:** a rotina diária do Mural ganha duas leituras. Com o limite de uso curto, publica-se menos, nunca com menos leituras.
 
 ## 🖼️ LEGENDA DE FIGURA NA TELA: SÓ A REFERÊNCIA CURTA (23/12/2026)
 

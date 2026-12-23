@@ -8,6 +8,17 @@ atualizado: 2026-12-23
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🔎 AS TRÊS LEITURAS VALEM PARA TODO TEXTO NOVO DA PLATAFORMA (2026-12-23).** Professor: *"tudo que for escrito novo na
+  plataforma, seja algum capítulo, diretriz, flashcard, mapa mental, pode seguir esse modelo proposto, de escrever, passar por um
+  revisor independente e depois ter um pente fino"*. Até aqui, diretriz, aula e questão tinham redator e revisor; o pente fino só
+  existia no OSCE. Skill nova `tres-leituras`, com o trabalho do terceiro leitor por tipo (flashcard respondido antes de ver a
+  resposta, mapa lido como frase, fluxograma percorrido com três pacientes, questão resolvida sem gabarito). Atualizadas:
+  `diretriz-nova-pubmed`, `trilha-aula-emc`, `artigos-do-drive`, `casos-osce` e `mural-claude-code` (quem escreve não roda mais o
+  `gravar.sql`; quem roda é o leitor do pente fino), e o texto da tarefa mensal de diretrizes. Detalhe em [[Convenções de Trabalho]].
+- **📨 PROVAS DO TEEM SÓ PARA QUEM FAZ O CURSO (2026-12-23).** Uma aluna do Gold perguntou no suporte se as provas do TEEM com gabarito
+  estão na plataforma. Professor: *"as provas só estão disponíveis para os alunos que vão fazer o curso da prova de título"*. É a
+  resposta padrão daqui em diante. A mensagem saiu sem data nem preço, porque o EndoTEEM segue fechado, e foi marcada como
+  respondida no painel (backup `bkp_support_baixa_20261223`, RLS ligada).
 - **🔢 OSCE SEM A CONTAGEM DE CASOS (2026-12-23, v685).** Professor, com print da tela inicial: *"Não precisa informar quantos casos
   existem no [OSCE]. Então, retirar esses 29 casos."* `osceConta` não mostra mais número nenhum, nem o total nem os que faltam. Ao lado
   do botão ficam só "Em andamento", "Já feito" ou "Todos já feitos" e o aviso de tema gerado por IA; vazio, o espaço some no celular. O
