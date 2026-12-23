@@ -17,14 +17,17 @@ Faltam 61 temas, que seguem por IA na tela do aluno, com aviso. A escrita contin
 (redator, revisor e pente fino às cegas). O professor delegou a aprovação: publicar só com `VEREDITO: PUBLICAR`. Não dizer aos
 alunos quantos casos existem.
 
+- **Ritmo (professor, 23/12, com o limite de uso renovado):** *"E em seguida já vai começando o outro e assim sucessivamente. Que agora está
+  bem folgado."* Um lote começa quando o anterior libera vaga, sem perguntar. No máximo três agentes ao mesmo tempo.
 - **Em andamento (23/12):** amiodarona, glicocorticoides, lítio; cirurgia bariátrica, suplementação, DHEM; TRT, ginecomastia, infertilidade
   masculina.
-- **Ordem seguinte:** tireoide na gestação, oftalmopatia, autonomia; HAC do adulto, carcinoma adrenocortical, incidentaloma hipofisário;
-  hipertrigliceridemias e hipercolesterolemias secundárias, HDL; insulinoterapia, hiperglicemia hospitalar, idoso; transgeneridade
-  (masculinizante, adolescente, monitorização); esporte (anabolizantes, diabetes e exercício, doping). Temas teóricos por último.
-- **Achados em capítulos (nada aplicado até o "pode"):** duas listas enviadas ao professor em 23/12, conferidas na fonte. Itens 1 a 12 (segundo
-  lote) e 13 a 24 (terceiro lote e amiodarona): scratchpad `osce/capitulos/correcoes-capitulos-lote2-2026-12-23.md` e `-lote3-`. O item 12
-  (protocolo do carcinoma diferenciado, aba Diretrizes) e o 24 (roteiro da amenorreia primária) são texto novo: três leituras.
+- **Ordem seguinte (pedidos prontos em scratchpad `osce/pedidos/`):** tireoide na gestação, oftalmopatia, autonomia; HAC do adulto,
+  carcinoma adrenocortical, incidentaloma hipofisário; hipertrigliceridemias e hipercolesterolemias secundárias, HDL; insulinoterapia,
+  hiperglicemia hospitalar, idoso; transgeneridade; esporte; medular, hipofisite, craniofaringioma; atraso puberal, hipotireoidismo
+  congênito, raquitismo; psicofármacos, paraneoplásicas, iatrogênicas; monogênico, tecnologia, complicações. Teóricos por último.
+- **Capítulos (professor, 23/12: "Aplicar os 24 itens"):** itens 1 a 11 e 13 a 24 em revisão independente e depois pente fino, com 62 trocas
+  exatas; gravação com cópia, guarda e md5 fora das janelas do radar. Item 12 (protocolo do Ministério da Saúde para o carcinoma
+  diferenciado de tireoide, aba Diretrizes) em redação. PDF já na pasta do Drive.
 
 ## ❓ PERGUNTAS AO PROFESSOR DEPOIS DA SEGUNDA LEVA (22/12/2026)
 
