@@ -8,6 +8,11 @@ atualizado: 2026-12-23
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🔢 OSCE SEM A CONTAGEM DE CASOS (2026-12-23, v685).** Professor, com print da tela inicial: *"Não precisa informar quantos casos
+  existem no [OSCE]. Então, retirar esses 29 casos."* `osceConta` não mostra mais número nenhum, nem o total nem os que faltam. Ao lado
+  do botão ficam só "Em andamento", "Já feito" ou "Todos já feitos" e o aviso de tema gerado por IA; vazio, o espaço some no celular. O
+  aviso do Mural publicado de manhã também perdeu o "29" (cópia em `bkp_avisos_alunos_20261223`). No painel do professor, "No ar (29)"
+  continua: é contagem de trabalho dele. Em texto novo para o aluno, não citar quantos casos há.
 - **🖼️ FIGURA DO OSCE: LEGENDA SÓ COM AUTOR, ANO E "ADAPTADO" (2026-12-23, v684).** Professor, com print do caso de Cushing: *"Na
   legenda da figura não precisa dessa informação, pele do abdômen ao exame físico. Apenas a referência [...] Só colocar o autor e, no
   caso, o ano [...] e pode-se colocar adaptado também."* Fica `Vadhan JD et al., 2024, adaptado`, com link para o artigo. Vale para as

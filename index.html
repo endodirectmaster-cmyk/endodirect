@@ -4421,7 +4421,7 @@ body.qz-aberto #aj,body.busca-aberta #aj,body.video-tocando #aj,body.teclado-abe
   body.aj-on:not(.aj-topo) .workspace{padding-bottom:calc(var(--tb-h) + var(--tb-b) + 78px)}
 }
 /* OSCE COM BANCO DE CASOS (12/2026): barra das etapas, "Até aqui", etapa atual e revisão do caso. */
-.osce-go .btn-primary{min-height:40px;padding:.5rem 1.2rem;font-size:.88rem}.osce-go{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}.osce-go span{font-size:.8rem;color:var(--t2)}
+.osce-go .btn-primary{min-height:40px;padding:.5rem 1.2rem;font-size:.88rem}.osce-go{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}#osce-conta:empty{display:none}.osce-go span{font-size:.8rem;color:var(--t2)}
 .osce-h{font-size:1rem;font-weight:700;margin:1.4rem 0 .7rem}
 .osce-lin{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
 .osce-lin i{height:7px;border-radius:4px;background:var(--bd2)}.osce-lin i.c{background:var(--grn)}.osce-lin i.p{background:var(--gold)}.osce-lin i.e{background:var(--red)}.osce-lin i.a{background:var(--blue2)}
@@ -38249,9 +38249,10 @@ function osceNota(e,it,er){var ess=e.esperado.filter(function(x){return x.essenc
 function osceFiltro(){var v=function(i){return (document.getElementById(i)||{}).value||'';};var t=v('sim-tema'),s=v('sim-sub')||(t?subDaOptionSelecionada('sim-tema'):'');
   if(s==='Endocrinologia Esportiva')s='Endocrinologia do Esporte';
   return (osceLista||[]).filter(function(x){return (!s||x.sub===s)&&(!t||x.tema===t);});}
+// Sem número de casos (professor, 23/12/2026: "Não precisa informar quantos casos existem"): só o que explica o botão ou a origem do caso.
 function osceConta(){var el=document.getElementById('osce-conta');if(!el)return;if(!osceLista){el.textContent='';return;}
   var f=osceFiltro(),n=f.length,novos=f.filter(function(x){return !osceProg(x.id);}).length,meio=f.filter(function(x){var p=osceProg(x.id);return p&&p.n<=x.etapas;}).length;
-  el.textContent=!n?'Este tema ainda não tem caso no banco. O caso será gerado por IA.':n+(n>1?' casos':' caso')+(novos===n?'':', '+(novos?novos+(novos===1?' ainda não feito':' ainda não feitos'):(meio?(n>1?meio+' em andamento':'em andamento'):(n>1?'todos já feitos':'já feito'))));
+  el.textContent=!n?'Este tema ainda não tem caso no banco. O caso será gerado por IA.':(novos?'':(meio?'Em andamento':(n>1?'Todos já feitos':'Já feito')));
   var b=document.getElementById('btn-sim-start');if(b&&!b.disabled)b.innerHTML=n&&!novos?(meio?'▶ Continuar caso':'▶ Refazer caso'):'▶ Iniciar caso';}
 function osceInicio(){
   osceCarregar().then(function(){osceConta();osceMeus();}).catch(function(){var m=document.getElementById('osce-meus');if(m)m.innerHTML='<p class="osce-t2">Não foi possível carregar os casos agora. Confira a conexão e abra de novo.</p>';});
