@@ -27,12 +27,16 @@ solicita e conduta perigosa fora da lista de erros. O pente fino não é formali
 
 No máximo três agentes ao mesmo tempo. Cada um grava caso por caso, para nada se perder se o limite de uso acabar.
 
+O texto comum de cada pedido está pronto: `PEDIDO_REDATOR.md`, `PEDIDO_REVISOR.md` e `PEDIDO_PENTE.md`. O prompt do agente diz a
+pasta, manda ler o pedido e traz só o que muda: a lista de casos (`sub` e `tema` exatos, nome do arquivo), as sugestões de arco,
+os pontos incertos que o redator declarou.
+
 ## Pasta de trabalho
 
 Fora do repositório (o repositório é público e o caso é conteúdo pago): `<scratchpad>/osce/` com `bruto/`, `final/`, `rev/`,
-`cego/`, `pente/`, `imagens/` e uma cópia dos `.md` e do `confere.py` desta skill. `cego/<id>.json` é o caso sem `certa`,
-`comentario`, `porQueNao`, `ponto`, `fonte`, `apoio`, `esperado`, `erros`, `desfecho`, `mensagens`, `referencias` e notas.
-Gere de novo se a pergunta mudar.
+`cego/`, `pente/`, `imagens/`, `fontes/` e uma cópia dos arquivos desta skill. `python3 -I faz_cego.py <id>…` gera
+`cego/<id>.json` (o que o aluno vê, sem gabarito, sem o tema e sem a legenda da figura); gere de novo se a pergunta mudar.
+`python3 -I indice.py` refaz `fontes/INDICE.md`, a lista dos artigos já baixados, para o agente seguinte não baixar de novo.
 
 O que falta: `select id, sub, tema, status from public.osce_casos` contra os temas dos Resumos (`privado` true, sem os de
 estudo com ano no nome e sem Endocrinologia Básica).
