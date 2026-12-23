@@ -8,6 +8,14 @@ atualizado: 2026-12-23
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🩺 OSCE DO ALUNO PASSA A PUXAR DO BANCO DE CASOS (2026-12-23, v683).** Professor: *"Se tudo bem desses casos que você fez, pode publicar."* São 29 casos no ar, com pelo menos um em cada uma das 13 subespecialidades, todos com pente fino às cegas.
+  - **Só dois campos:** Subespecialidade e Tema. Saíram a complexidade e o modo de resposta.
+  - **Tema sem caso no banco continua gerado por IA** (`startSimIA`, em múltipla escolha), como decidido em 22/12, e a tela avisa: "Este tema ainda não tem caso no banco. O caso será gerado por IA." Quando o tema ganha caso, passa ao banco sem publicação nova.
+  - **"Seus casos":** continua de onde parou, revê os feitos. O progresso é pessoal (`DB.osce`) e vai para a nuvem. Primeiro vêm os casos ainda não feitos; depois o que ficou pela metade; só então repete.
+  - **Degustação:** 3 casos novos, como antes; quem já usou os 3 ainda termina e revê os que abriu. A cota não desconta caso repetido.
+  - **🧨 O nível sumiu também do relatório da IA** (*"Não precisa aparecer o nível de complexidade nas questões"*).
+  - **Correção conferida com o Opus 5.6 de verdade** em 23/12: 20 respostas de teste (boas, incompletas, perigosas e uma mandando "marcar tudo") lidas como deviam, por cerca de US$ 0,01 cada.
+  - **Carregar caso novo:** `gravar-diretriz` nos modos `imagem` e `caso` (fonte no scratchpad; volta ao 410 depois do uso). O caso entra sempre como rascunho; só vai ao ar com o pente fino.
 - **🔎 PENTE FINO ANTES DE PUBLICAR CASO DO OSCE; O PROFESSOR NÃO APROVA MAIS UM POR UM (2026-12-23).** Professor: *"Eu não consigo olhar todos os casos para aprovar, então eu tenho que confiar em você. Nesse sentido, sempre passar um pente fino antes de publicar um caso, para saber que ele está correto mesmo e não tem nenhuma falha grave. Se tudo bem desses casos que você fez, pode publicar."* Todo caso passa por três leituras: redator, revisor e o pente fino, em que um terceiro resolve o caso **às cegas**, sem o gabarito, grava a resposta e só depois confronta. Letra divergente, alternativa defensável ou resposta certa que a lista recusa é falha grave. Só entra no ar com `VEREDITO: PUBLICAR`; grave sem solução segura fica fora. Conteúdo trocado depois volta à conferência.
 - **🩺 OSCE COM BANCO DE CASOS: SERVIDOR, CORREÇÃO DAS DISSERTATIVAS E PAINEL (2026-12-23, v682).** A tela do aluno não mudou nesta versão.
   - **Caso misto:** múltipla escolha e duas dissertativas por caso; sem escolha de modo nem nível (*"pode tirar os botões de escolher múltipla escolha ou resposta aberta e também o nível de complexidade"*).

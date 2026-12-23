@@ -1,4 +1,4 @@
-// OSCE COM BANCO DE CASOS (23/12/2026), fase 1: só o painel do professor, com correção das dissertativas pela IA.
+// OSCE COM BANCO DE CASOS (23/12/2026): tela do aluno, painel do professor e correção das dissertativas pela IA.
 //
 // 🧨 OS MODOS DE QUEBRAR ISTO:
 //  - o aluno receber caso que o professor não aprovou (a correção só aceita rascunho de quem é professor);
@@ -6,7 +6,9 @@
 //  - `disabled` ou esforço ausente no Opus 5.6 (400, ou raciocínio longo demais para o prazo de 25 s);
 //  - resposta da IA fora do formato virar nota: sem conferência, quem marca é o aluno;
 //  - a tabela aberta a leitura direta (RLS sem política é o que a fecha);
-//  - a tela de OSCE do aluno mudar antes da hora.
+//  - tema sem caso no banco ficar sem OSCE (segue gerado por IA até o banco cobrir todos);
+//  - voltar a aparecer nível de complexidade ou escolha entre múltipla escolha e resposta aberta;
+//  - o progresso do aluno sumir ao trocar de aparelho, ou passar para outra conta no mesmo aparelho.
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -78,7 +80,14 @@ const pede = (status, ia, op, corpo) => { const v = []; return O.corrigirOsce(Ob
 
   const h = fs.readFileSync(path.join(R, 'index.html'), 'utf8');
   ok('item OSCE no painel do professor', /class="adm-nav" data-asec="osce"/.test(h) && /if\(sec==='osce'\)\{m\.innerHTML=admOsceHTML\(\);admOsceCarrega\(\)/.test(h));
-  ok('a tela do aluno segue a de antes (geração por IA)', /<select id="sim-tema"/.test(h) && /function genCase|function finishSim/.test(h) && !/osceInicio/.test(h));
+  const pan = h.slice(h.indexOf('<div class="panel" id="panel-sim">'), h.indexOf('<div class="panel" id="panel-simfull"'));
+  ok('aluno: só Subespecialidade e Tema; nem nível nem modo de resposta', (pan.match(/<select /g) || []).length === 2 && !/name="sim-mode"/.test(pan) && !/Complexidade|Fácil|Difícil/.test(pan));
+  ok('🧨 tema sem caso no banco segue gerado por IA, e a tela avisa', /if\(!f\.length\)\{startSimIA\(\);return;\}/.test(h) && /ainda não tem caso no banco\. O caso será gerado por IA\./.test(h) && /var startSimIA=function\(\)\{\n  if\(!consumeTrial\('sim'\)\)return;/.test(h));
+  ok('lista que não carrega não deixa o aluno sem OSCE', /osceCarregar\(\)\.then\(function\(\)\{osceConta\(\);startSim\(\);\},startSimIA\)/.test(h));
+  ok('o que ficou pela metade continua, e não recomeça', /if\(!novos\.length&&meio\.length\)\{osceAbrir\(meio\[0\]\.id\);return;\}/.test(h));
+  ok('a cota da degustação só conta caso novo', /if\(novos\.length&&!consumeTrial\('sim'\)\)return;/.test(h));
+  ok('🧨 o progresso vai para a nuvem e volta', /'podOuvidos','osce','vidPos'/.test(h) && /lidos:DB\.lidos,osce:DB\.osce,podOuvidos/.test(h) && /DB\.osce=payload\.osce;/.test(h));
+  ok('🧨 conta nova no mesmo aparelho começa sem o progresso da anterior', /DB\.osce=\{\};DB\.leitura=null;DB\.grifos=\[\];/.test(h) && /lsSet\('podOuvidos',DB\.podOuvidos\);lsSet\('osce',DB\.osce\);/.test(h));
   ok('o app manda só o id, a etapa e a resposta', /aiRequestEnviar\(\{kind:'osce_corrige',caso:id,etapa:i,resposta:txt\}\)/.test(h));
   ok('o consentimento da IA vem antes do prazo', /function osceCorrige\(id,i,txt\)\{return garantirConsentimentoIA\(\)\.then/.test(h));
 

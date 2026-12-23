@@ -32,7 +32,7 @@ function bloco(inicio) {
 }
 
 // ---- 1. o pedido do OSCE ------------------------------------------------------------------------
-const iS = html.lastIndexOf('startSim=function(){');
+const iS = html.lastIndexOf('startSimIA=function(){');
 const start = html.slice(iS, html.indexOf('renderSimStep=function(){', iS));
 ok('🧨 OSCE em uma chamada só, com os 4 passos (decisão do professor, 11/11/2026)',
   /var sys=groundSys\('Você é preceptor de endocrinologia conduzindo/.test(start) && /Use EXATAMENTE 4 passos PROGRESSIVOS/.test(start) && (start.match(/callAIJson\(/g) || []).length === 1);
