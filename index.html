@@ -25757,7 +25757,8 @@ function popularTemas(selId,sub){
   if(sub){
     html+=temasDaSub(sub).map(function(t){return '<option value="'+esc(t)+'">'+esc(t)+'</option>';}).join('');
   }else{
-    subsComTema().forEach(function(s){
+    // OSCE sem Endocrinologia Básica (professor, 23/12/2026): os temas dela não rendem caso clínico.
+    subsComTema().filter(function(s){return selId!=='sim-tema'||s!=='Endocrinologia Básica';}).forEach(function(s){
       html+='<optgroup label="'+esc(s)+'">'+temasDaSub(s).map(function(t){return '<option value="'+esc(t)+'" data-sub="'+esc(s)+'">'+esc(t)+'</option>';}).join('')+'</optgroup>';
     });
   }
