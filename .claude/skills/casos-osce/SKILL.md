@@ -6,7 +6,7 @@ description: Escreve, revisa e publica casos clínicos do banco do OSCE do Endod
 # Casos do OSCE (banco de casos)
 
 Professor, 22/12/2026: *"ao invés de gerar o OSCE por IA, eu acho que a gente já poderia deixar um banco gigantesco [...]
-conforme fosse escolhendo, ia puxando do nosso banco"*. Meta: um caso para cada tema clínico dos Resumos (108, sem
+conforme fosse escolhendo, ia puxando do nosso banco"*. Meta: um caso para cada tema clínico dos Resumos (114, sem
 Endocrinologia Básica). Tema sem caso continua gerado por IA na tela do aluno, até ganhar o seu.
 
 ## 🔎 A regra que manda nas outras (23/12/2026)
@@ -28,7 +28,8 @@ solicita e conduta perigosa fora da lista de erros. O pente fino não é formali
 
 **A leitura às cegas é às cegas mesmo.** Quem coordena não conta ao terceiro leitor nenhum achado (nem de figura, nem de gabarito) antes de
 ele gravar a resposta. Em 23/12, um recado meu sobre a troca de uma figura revelou o que ele tinha de descobrir. Se algo mudou no caso, refaça o
-`cego/` e avise só que o arquivo é outro.
+`cego/` e avise só que o arquivo é outro. Os pontos que o revisor deixou para ele vão em `pedidos/depois/<id>.md`, um arquivo por caso, com a ordem de
+abrir só depois da leitura às cegas daquele caso (num arquivo único, em 23/12, o leitor viu os três de uma vez).
 
 No máximo três agentes ao mesmo tempo. Cada um grava caso por caso, para nada se perder se o limite de uso acabar.
 

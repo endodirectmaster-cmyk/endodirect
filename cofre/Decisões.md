@@ -8,6 +8,10 @@ atualizado: 2026-12-23
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🩺 OSCE: REPOSIÇÃO DE TESTOSTERONA, GINECOMASTIA E INFERTILIDADE MASCULINA NO AR (2026-12-23, só banco).** Banco: 53 de 114 temas. A
+  revisão corrigiu 7 falhas graves e o pente fino, mais 9: diretriz citada ao contrário (momento de dosar o undecanoato), critério que
+  aceitava orquiectomia por qualquer via, resposta certa com finasterida a mais saindo completa. Seis testes da correção por IA, todos
+  com o resultado esperado; função no 410 (v95), chave apagada.
 - **📚 CAPÍTULOS: 23 ITENS CORRIGIDOS A PARTIR DA REVISÃO DO OSCE (2026-12-23, só banco).** Professor: *"Aplicar os 24 itens"* (o 24º, o
   protocolo do Ministério da Saúde para o carcinoma diferenciado, entrou à parte na aba Diretrizes). São 83 trocas exatas em 19
   capítulos ou diretrizes e em seis aulas do EndoTEEM. Novidades de conteúdo: roteiro da amenorreia primária com tabela, doses da crise
