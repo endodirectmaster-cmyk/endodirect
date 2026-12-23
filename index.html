@@ -1161,6 +1161,7 @@ textarea{resize:vertical;line-height:1.6}
 .sf-comparar{margin:.65rem auto 0;max-width:30rem;font-size:.86rem;line-height:1.5;color:var(--tx);background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:.45rem 1rem}
 .sf-comparar b{color:var(--gold)}
 .pf-lb-liga{display:flex;align-items:center;gap:.45rem;font-size:.84rem;font-weight:600;margin-bottom:.6rem;cursor:pointer}
+.pf-as-p{font-size:.82rem;color:var(--t2);margin:.1rem 0 .8rem;line-height:1.6;text-align:justify}.pf-as-t{margin:0 0 .9rem;padding:.8rem .95rem;border:1px solid var(--bd2);border-radius:12px;background:var(--s2);color:var(--tx);font-size:.86rem;line-height:1.6;overflow-wrap:anywhere}.pf-as-n{font-size:.74rem;color:var(--t2);margin:.5rem 0 0;line-height:1.55}
 .pf-lb-linha{display:flex;gap:.6rem 1rem;flex-wrap:wrap;margin-bottom:.8rem;font-size:.8rem;color:var(--t2)}
 .pf-lb-linha select{margin-left:.35rem;font-size:16px}
 .pf-lb-push{font-size:.76rem;color:var(--gold);line-height:1.5;margin:0 0 .8rem;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
@@ -10133,8 +10134,8 @@ function tpImprimir(pac){
   if(!w){try{notify('Permita pop-ups para imprimir.','err');}catch(e){}return;}
   w.document.write(doc);w.document.close();w.focus();setTimeout(function(){try{w.print();}catch(e){}},500);
 }
-function tpCopiar(txt){
-  var ok=function(){try{notify('Resumo copiado.','ok');}catch(e){}};
+function tpCopiar(txt,msg){
+  var ok=function(){try{notify(msg||'Resumo copiado.','ok');}catch(e){}};
   var velho=function(){try{var ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var v=document.execCommand('copy');document.body.removeChild(ta);if(v)ok();}catch(e){}};
   try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,velho);return;}}catch(e){}
   velho();
@@ -36643,7 +36644,7 @@ function renderPerfil(){
     +'</div>'+(podeExcluirConta()?excluirContaCardHTML():'')+'</div>';
   body.innerHTML='<div class="ph" style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:.6rem"><div><h1>Meu perfil</h1></div>'+(perfilEdit?'':'<button class="btn btn-primary" id="btn-perfil-edit">✏️ Editar perfil</button>')+'</div>'
     +'<div class="card" style="margin-bottom:1rem"><div style="display:flex;align-items:center;gap:1rem"><div class="tb-avatar" style="width:58px;height:58px;font-size:1.3rem;background:var(--navy);border-radius:14px">'+esc(nome.charAt(0))+'</div><div style="flex:1"><div style="font-size:1.3rem;font-weight:800">'+esc(nome)+'</div><div style="font-size:.8rem;color:var(--t2)">'+esc(label)+'</div>'+(meuEmbaixador?'<div style="margin-top:.35rem"><span class="tag" style="background:rgba(234,179,8,.15);color:#eab308;font-weight:700">🏅 Embaixador Endodirect</span></div>':'')+'<div style="margin-top:.4rem"><span class="tag tag-blue">'+esc(email)+'</span></div></div></div></div>'
-    +inner+(perfilEdit?'':themeCardHTML()+'<div id="perfil-faceid" style="display:none;margin-top:1rem"></div>'+'<div id="perfil-aparelhos" style="display:none;margin-top:1rem"></div>'+assinaturaCard+lembreteCardHTML()+qdCard+nlCard
+    +inner+(perfilEdit?'':themeCardHTML()+'<div id="perfil-faceid" style="display:none;margin-top:1rem"></div>'+'<div id="perfil-aparelhos" style="display:none;margin-top:1rem"></div>'+assinaturaCard+lembreteCardHTML()+assistenteCardHTML()+qdCard+nlCard
       // Feedback espontâneo também no Perfil (17/11/2026; saiu do topo). O convite automático (+30 dias) segue.
       +'<div class="card" style="margin-top:1rem"><div class="card-head"><span class="card-title">💬 Sua opinião</span></div><p style="font-size:.78rem;color:var(--t2);margin:0 0 .7rem">Elogios, sugestões e críticas sobre a plataforma vão direto ao professor.</p><button type="button" class="btn btn-outline btn-sm" id="perfil-feedback">Enviar feedback</button></div>');
   wirePerfil();
@@ -36685,6 +36686,18 @@ function lembretePref(){
   return {on:!!(l&&l.on===true),h:h,q:q};
 }
 function lembreteFuso(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'America/Sao_Paulo';}catch(e){return 'America/Sao_Paulo';}}
+// ASSISTENTE DE IA DO ALUNO (12/2026; professor, com o texto do Muse: "Conecte seu assistente ao Endodirect"). O assistente do
+// aluno lê o endereço público /novidades.json todo dia; a plataforma não envia nada nem sabe quem conectou.
+var ASSISTENTE_PEDIDO='Todo dia às 8h (horário de Brasília), consulte https://www.endodirect.com.br/novidades.json e me mostre apenas os itens novos (compare pelo campo "id"): a Questão do Dia, com o texto do campo "mensagem" sem mudar nada e sem responder à questão, além de Breaking News, comunicados, videoaulas e podcasts novos do Endodirect. Se não houver nada novo, não me mande nada.';
+function assistenteCardHTML(){
+  return '<div class="card" id="perfil-assistente" style="margin-top:1rem"><div class="card-head"><span class="card-title">🤖 Conecte seu assistente ao Endodirect</span></div>'
+    +'<p class="pf-as-p">Se você usa o Muse no WhatsApp, ou outro assistente de IA com tarefas diárias, copie a instrução e cole na conversa com ele uma única vez.</p>'
+    +'<blockquote class="pf-as-t">'+esc(ASSISTENTE_PEDIDO)+'</blockquote>'
+    +'<button type="button" class="btn btn-primary" id="btn-pf-as">Copiar instrução</button>'
+    +'<p class="pf-as-p" style="margin:.8rem 0 0">Toda manhã, a Questão do Dia e as novidades chegam pelo seu assistente. O gabarito comentado continua na plataforma.</p>'
+    +'<p class="pf-as-n">O Muse está chegando aos poucos ao Brasil e não funciona no WhatsApp Business. O endereço é público e não tem nenhum dado seu.</p></div>';
+}
+document.addEventListener('click',function(ev){if(ev.target&&ev.target.closest&&ev.target.closest('#btn-pf-as'))tpCopiar(ASSISTENTE_PEDIDO,'Instrução copiada. Agora cole na conversa com o seu assistente.');});
 function lembreteCardHTML(){
   var l=lembretePref(),horas='',metas='';
   for(var h=5;h<=23;h++)horas+='<option value="'+h+'"'+(h===l.h?' selected':'')+'>'+(h<10?'0':'')+h+'h</option>';

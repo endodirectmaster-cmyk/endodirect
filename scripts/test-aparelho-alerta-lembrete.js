@@ -176,7 +176,7 @@ const fn = (nome) => { const i = sql.indexOf('function public.' + nome + '('); r
   ok('valores fora da lista voltam ao padrão', ctx.prof.lembrete.q === 10 && ctx.prof.lembrete.h === 19);
   card = ctx.lembreteCardHTML();
   ok('o cartão relê o que foi salvo', /<input type="checkbox" id="pf-lb-on" checked>/.test(card));
-  ok('🧨 o cartão está no Perfil e os botões são ligados', /\+assinaturaCard\+lembreteCardHTML\(\)\+qdCard\+nlCard/.test(html) && /try\{lembreteLigar\(\);\}catch\(e\)\{\}/.test(html));
+  ok('🧨 o cartão está no Perfil e os botões são ligados', /\+assinaturaCard\+lembreteCardHTML\(\)\+assistenteCardHTML\(\)\+qdCard\+nlCard/.test(html) && /try\{lembreteLigar\(\);\}catch\(e\)\{\}/.test(html));
   ok('a Política de Privacidade cita o e-mail de aparelho novo e o lembrete', /aparelho novo entra na sua conta/.test(ler('privacidade.html')) && /lembrete diário de estudo/.test(ler('privacidade.html')));
 
   if (bad) { console.log(`\n${bad} verificação(ões) do alerta de aparelho / lembrete falharam.`); process.exit(1); }
