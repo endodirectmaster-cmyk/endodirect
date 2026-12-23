@@ -91,7 +91,7 @@ ok(!/\b(virou|entregar|entrega|justamente|basta|na prática|capturar|gargalo)\b/
 
 // Os dois Perfis desenham o card e ligam os botões.
 ok(/\+themeCardHTML\(\)\n  \+'<div id="adm-perfil-faceid"/.test(corpo('admPerfilHTML')), 'Perfil do professor desenha o card');
-ok(/pfItem\('aparencia','🎨','Aparência',themeCardHTML\(\)\)\+'<div id="perfil-faceid"/.test(corpo('renderPerfil')), 'Perfil do aluno desenha o card');
+ok(/pfItem\('aparencia','🎨','Aparência',themeCardHTML\(\)\+ajPerfilHTML\(\)\)\+'<div id="perfil-faceid"/.test(corpo('renderPerfil')), 'Perfil do aluno desenha o card');
 ok(/try\{wireThemeToggle\(\);\}catch\(e\)\{\}/.test(corpo('wirePerfil')), 'Perfil do aluno liga o card (wirePerfil → wireThemeToggle)');
 ok(/if\(sec==='perfil'\)\{\n    try\{wireThemeToggle\(\);\}catch\(e\)\{\}/.test(html), 'Perfil do professor liga o card');
 ok(/\n  wireFonteTexto\(\);\n\}/.test(corpo('wireThemeToggle')), '🧨 wireThemeToggle liga também o tamanho do texto');
