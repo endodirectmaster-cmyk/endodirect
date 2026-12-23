@@ -8,6 +8,19 @@ atualizado: 2026-12-23
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **📚 CAPÍTULOS: 23 ITENS CORRIGIDOS A PARTIR DA REVISÃO DO OSCE (2026-12-23, só banco).** Professor: *"Aplicar os 24 itens"* (o 24º, o
+  protocolo do Ministério da Saúde para o carcinoma diferenciado, entrou à parte na aba Diretrizes). São 83 trocas exatas em 19
+  capítulos ou diretrizes e em seis aulas do EndoTEEM. Novidades de conteúdo: roteiro da amenorreia primária com tabela, doses da crise
+  adrenal na HAC por protocolo, conduta do DM2 na criança pela ADA 2027 e doses do raquitismo hipofosfatêmico.
+  - **A proposta aprovada também passa pelas três leituras.** O revisor achou falha grave em sete das 23 propostas que eu mesmo tinha
+    escrito, e o pente fino, mais três. Item aprovado pelo professor não quer dizer texto pronto.
+  - **Corrigir um trecho pode criar contradição com os vizinhos:** a ressalva "sem sintomas de excesso de catecolaminas" entrou num
+    parágrafo do incidentaloma, e nove outros trechos, em três textos, continuavam sem ela. Antes de gravar, buscar a mesma regra em
+    todo o capítulo, no capítulo gêmeo e na aula.
+  - **O que o professor não viu não entra de carona:** a dose menor de levotiroxina no idoso, achada pelo pente fino no mesmo parágrafo,
+    foi para a lista nova (item 25), à espera do "pode".
+  - Gravação às 20:21 UTC, fora da janela do radar: cópia `main-antes-capitulos-24itens-2026-12-23`, tabelas `bkp_cap24_20261223` e
+    `bkp_cap24_20261223_novo` (RLS ligada), md5 item a item; nenhuma outra chave do payload mudou.
 - **🩺 OSCE: QUARTO LOTE NO AR, TRÊS CASOS (2026-12-23, só banco).** Amiodarona, glicocorticoides e lítio. Banco: 50 de 114 temas (o
   número não aparece para o aluno; a conta de 108 usada nos lotes anteriores estava errada). A revisão corrigiu 12 falhas graves e o
   pente fino, mais 6.

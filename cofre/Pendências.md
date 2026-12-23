@@ -26,9 +26,7 @@ alunos quantos casos existem.
   hiperglicemia hospitalar, idoso; transgeneridade; esporte; medular, hipofisite, craniofaringioma; atraso puberal, hipotireoidismo
   congênito, raquitismo; psicofármacos, paraneoplásicas, iatrogênicas; monogênico, tecnologia, complicações; e os lotes 17 a 25, com os
   teóricos por último. Todos os temas que faltam já têm lote.
-- **Capítulos (professor, 23/12: "Aplicar os 24 itens"):** o pente fino liberou os itens 1 a 11 e 13 a 24 (83 trocas exatas). Versão nova
-  montada em `bkp_cap24_20261223_novo`; falta gravar no payload depois da janela do radar (20:20 UTC). O item 12 (protocolo do
-  Ministério da Saúde para o carcinoma diferenciado de tireoide) já está na aba Diretrizes.
+- ✅ **Capítulos (professor, 23/12: "Aplicar os 24 itens"):** tudo no ar em 23/12, 20:22 UTC (ver `Decisões.md`).
 - **Lista nova para o professor, itens 25 a 31 (sem "pode" ainda):** levotiroxina no idoso e no cardiopata (Hipopituitarismo); cirurgia do
   incidentaloma só pelo tamanho; interleucina-6 e sestamibi na amiodarona; amilorida no lítio; gonadectomia por causa (DDS);
   macimorelina (aula 56); 3 semanas de antibiótico com margem óssea positiva.
