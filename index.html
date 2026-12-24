@@ -5083,7 +5083,9 @@ html[data-theme="dark"] .mv-ficha-nao{color:#fbbf24}
   .mv-grade>.mv-card.mv-car{height:var(--mv-car-h,540px)}
   .mv-grade:has(>.mv-card.mv-car)>.mv-card:not(.mv-car){min-height:var(--mv-car-h,540px)}
 }
-.mv-card.mv-car h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-height:none}
+/* Título inteiro (24/12/2026): com o corte em 2 linhas, a pergunta do card saía com reticências em 181 de 197 cards numa tela
+   de 1.280 px e em 123 no celular. O `flex` impede o card de altura fixa de espremer o título; a paginação mede o que sobra. */
+.mv-card.mv-car h3{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;max-height:none;flex:0 0 auto}
 .mv-card.mv-car .mv-corpo.mv-car-vp{position:relative;flex:1 1 auto;min-height:0;height:auto;overflow:hidden;touch-action:pan-y;display:block}
 .mv-car-fila{display:flex;flex-direction:column;gap:10px}
 .mv-car:not([data-mv-pag]) .mv-car-bl:not([data-s1]){display:none}

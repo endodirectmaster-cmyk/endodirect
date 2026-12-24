@@ -407,8 +407,8 @@ const flush = () => new Promise((r) => setTimeout(r, 0));
   ok('artigo antigo e comunicado continuam sem slides', !pc.querySelector('[data-mural-abrir="pubmed:201"] .mv-car-nav') && !pc.querySelector('[data-mural-abrir="pubmed:201"]').classList.contains('mv-car'));
   carregar(BASE, BANCO); responderTudo(); g = grade(true);
   ok('painel do professor: o mesmo card em slides, com o menu ⋯', !!g.querySelector('[data-mural-abrir="pubmed:101"].mv-car .mv-car-nav') && !!g.querySelector('[data-mural-abrir="pubmed:101"] [data-adm-editav]'));
-  ok('🧨 altura fixa e igual na grade do computador; automática no celular; título em 2 linhas', /@media\(min-width:701px\)\{\n  \.mv-grade>\.mv-card\.mv-car\{height:var\(--mv-car-h,540px\)\}/.test(html)
-    && /\n\.mv-card\.mv-car h3\{display:-webkit-box;-webkit-line-clamp:2;/.test(html) && /MURAL_CAR_H=320,MURAL_CAR_CEL=520/.test(html));
+  ok('🧨 altura fixa e igual na grade do computador; automática no celular; título inteiro, em até 4 linhas', /@media\(min-width:701px\)\{\n  \.mv-grade>\.mv-card\.mv-car\{height:var\(--mv-car-h,540px\)\}/.test(html)
+    && /\n\.mv-card\.mv-car h3\{display:-webkit-box;-webkit-line-clamp:4;/.test(html) && /MURAL_CAR_H=320,MURAL_CAR_CEL=520/.test(html));
   ok('slide fora da tela some ao fim do deslize (sem filete do vizinho)', /\n\.mv-car-pg\[aria-hidden="true"\]\{visibility:hidden;transition:visibility 0s \.32s\}/.test(html));
   ok('pagina sozinha: grade nova, largura que muda, fontes e imagem do card', /new MutationObserver\(function\(ms\)/.test(html) && /new ResizeObserver\(/.test(html) && /document\.fonts\.ready\.then\(todas\)/.test(html)
     && /document\.addEventListener\('load',img,true\);document\.addEventListener\('error',img,true\);/.test(html));
