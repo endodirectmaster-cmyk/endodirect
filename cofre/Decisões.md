@@ -8,6 +8,17 @@ atualizado: 2026-12-24
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🩺 OSCE: DIABETES MONOGÊNICO, TECNOLOGIA E COMPLICAÇÕES CRÔNICAS NO AR (2026-12-24, 17:48 UTC, só banco).** Banco: 86 de 114 temas. A revisão
+  corrigiu 23 falhas graves e o pente fino, mais 12. O que voltou, para os próximos lotes:
+  - **Dose sem teto no critério:** 20 UI de insulina rápida de uma vez em homem de 72 kg com hipoglicemias graves; glimepirida dobrada até 8 mg em poucos
+    dias. O critério agora diz até onde conta.
+  - **Parte da pergunta fora dos itens essenciais** (três dos doze): a resposta que a esquecia saía completa. Cada parte da pergunta tem o seu item, ou sai
+    da pergunta.
+  - **O enredo contra a própria regra:** a metformina suspensa pelos vômitos voltava na alta, com a paciente ainda vomitando.
+  - **Dose escrita por inteiro quando o horário muda:** "concentrar a losartana à noite" lia-se como 100 mg ao deitar.
+  - **Situação no Brasil, conferida em 24/12:** bomba (2018) e sensor de escaneamento (2025) não incorporados ao SUS; sensor em tempo real no tipo 1 com
+    recomendação final contrária da Conitec (158ª reunião, 03/12/2026), portaria ainda não publicada; painel genético do MODY fora do rol da ANS.
+  - Seis testes da correção por IA com o resultado esperado; três figuras CC BY conferidas byte a byte; função no 410 (v121), chave apagada.
 - **🩺 OSCE: PSICOFÁRMACOS, PARANEOPLÁSICAS E IATROGÊNICAS NO AR (2026-12-24, 16:28 UTC, só banco).** Banco: 83 de 114 temas. A revisão
   corrigiu 10 falhas graves e o pente fino, mais 9. O que voltou, para os próximos lotes:
   - **Complicação que o próprio enredo cria tem de ser tratada nele:** hipercalemia de 6,1 mEq/L com onda T apiculada ficava sem gluconato de cálcio e com o
