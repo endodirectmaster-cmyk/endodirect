@@ -8,6 +8,16 @@ atualizado: 2026-12-24
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🩺 OSCE: DIAGNÓSTICO, METAS E RISCO CARDIOVASCULAR NO DIABETES NO AR (2026-12-24, 18:13 UTC, só banco).** Banco: 89 de 114 temas. A revisão corrigiu
+  20 falhas graves e o pente fino, mais 5. O que voltou, para os próximos lotes:
+  - **Segurança que contraria a rotina:** "não pare a estatina por conta própria" valia até com urina escura; agora, com urina escura, a pessoa para e vai à
+    emergência.
+  - **Hipoglicemia achada na consulta se resolve no mesmo dia:** a paciente ficava três dias com a gliclazida que a causava.
+  - **Protocolos brasileiros de épocas diferentes:** a pancreatina vai de 10.000 UI (Ministério, 2016) a 80.000 UI (Conitec, 2025) por refeição, e o critério
+    aceita a faixa inteira.
+  - **Prazo de exame com fonte:** tomografia em até 2 semanas (NICE) na perda de peso com diabetes novo a partir dos 60 anos.
+  - **Ensaio novo:** o Lp(a)HORIZON (New England Journal of Medicine, novembro de 2026) não reduziu eventos com a pelacarsena.
+  - Seis testes da correção por IA com o resultado esperado; três figuras de licença aberta conferidas byte a byte; função no 410 (v123), chave apagada.
 - **🩺 OSCE: DIABETES MONOGÊNICO, TECNOLOGIA E COMPLICAÇÕES CRÔNICAS NO AR (2026-12-24, 17:48 UTC, só banco).** Banco: 86 de 114 temas. A revisão
   corrigiu 23 falhas graves e o pente fino, mais 12. O que voltou, para os próximos lotes:
   - **Dose sem teto no critério:** 20 UI de insulina rápida de uma vez em homem de 72 kg com hipoglicemias graves; glimepirida dobrada até 8 mg em poucos

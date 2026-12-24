@@ -31,23 +31,25 @@ semaglutida pela bula brasileira (site bloqueado na rede da sessão).
   (scratchpad `wt689`, commits à espera), para sair na v689 com o "pode". **Regra nova:** a versão que vale é a da coleção; corrigir um cartão é
   mudar os dois lugares, e o app só serve de reserva para quem ainda não carregou a coleção.
 
-## 🩺 BANCO DE CASOS DO OSCE: 86 DE 114 TEMAS NO AR (24/12/2026)
+## 🩺 BANCO DE CASOS DO OSCE: 89 DE 114 TEMAS NO AR (24/12/2026)
 
-Faltam 28 temas (a conta usa a regra da tela do aluno: capítulos dos Resumos, sem Endocrinologia Básica e sem estudos; a de 108 estava errada), que seguem por IA na tela do aluno, com aviso. A escrita continua em lotes de três pela skill `casos-osce`
+Faltam 25 temas (a conta usa a regra da tela do aluno: capítulos dos Resumos, sem Endocrinologia Básica e sem estudos; a de 108 estava errada), que seguem por IA na tela do aluno, com aviso. A escrita continua em lotes de três pela skill `casos-osce`
 (redator, revisor e pente fino às cegas). O professor delegou a aprovação: publicar só com `VEREDITO: PUBLICAR`. Não dizer aos
 alunos quantos casos existem.
 
 - **Ritmo (professor, 23/12, com o limite de uso renovado):** *"E em seguida já vai começando o outro e assim sucessivamente. Que agora está
   bem folgado."* Um lote começa quando o anterior libera vaga, sem perguntar. No máximo três agentes ao mesmo tempo.
-- **Em andamento (24/12):** diagnóstico, metas e risco cardiovascular no diabetes, no pente fino; diferenças do sexo e obesidade na infância, em revisão;
-  disfunção erétil, vitamina D e diabetes tipo 2 no SUS, com o redator. A `ORIENTACAO.md` ganhou os erros dos lotes 8 a 11, e o
+- **Em andamento (24/12):** diferenças do sexo e obesidade na infância, no pente fino; disfunção erétil, vitamina D e diabetes tipo 2 no SUS, e osso,
+  overtraining e respostas ao exercício, com os redatores. A `ORIENTACAO.md` ganhou os erros dos lotes 8 a 11, e o
   `MISTO.md`, a "Prova das seis respostas", obrigatória para cada dissertativa. Fontes dos lotes 13, 14 e 15 já baixadas. Transgeneridade, os três de diabetes e os
   três de esporte foram ao ar em 24/12 (ver `Decisões.md`).
 - [ ] **Começo de 2027:** reler a etapa 2 de `diabetes-tecnologia-01`, que cita a recomendação final da Conitec contrária ao sensor em tempo real no
   tipo 1 (158ª reunião, 03/12/2026); a portaria ainda não tinha saído em 24/12.
+- [ ] **Quando saírem:** a portaria do protocolo da insuficiência pancreática exócrina (consulta pública nº 76/2025), para reler a etapa 5 de
+  `diabetes-diagnostico-01`; e a decisão da ANS sobre a inclisirana, para reler a etapa 5 de `diabetes-cardiovascular-01`.
 - [ ] **Janeiro:** reler as etapas 4 e 5 de `esporte-doping-01` com o Código Mundial e o Padrão de AUT que valem a partir de 01/01/2027; e a etapa 5 de
   `tireoide-medular-01`, porque o registro do selpercatinibe vence em 01/2027.
-- **Ordem seguinte (pedidos prontos em scratchpad `osce/pedidos/`):** os lotes 20 a 25, com os
+- **Ordem seguinte (pedidos prontos em scratchpad `osce/pedidos/`):** os lotes 21 a 25, com os
   teóricos por último. Todos os temas que faltam já têm lote.
 - ✅ **Capítulos (professor, 23/12: "Aplicar os 24 itens"):** tudo no ar em 23/12, 20:22 UTC (ver `Decisões.md`).
 - ✅ **Itens 25 a 31 (professor, 24/12: "Sim"):** no ar em 24/12, 01:58 UTC (ver `Decisões.md`).
