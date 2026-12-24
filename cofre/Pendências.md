@@ -13,23 +13,10 @@ semaglutida pela bula brasileira (site bloqueado na rede da sessão).
 
 ## 📌 À ESPERA DO "PODE" (24/12/2026)
 
-- [ ] **Título do card do Mural inteiro (até 4 linhas).** Hoje o card corta a pergunta em 2 linhas: 181 de 197 cards numa tela de 1.280 px e 123
-  no celular. As 2 linhas fazem parte do desenho aprovado em 13/12, por isso não mudei sozinho. Mudança pronta e testada (altura média do
-  card no computador: 586 → 606 px) em scratchpad `rotulo/titulo-v689.patch`; o teste `test-mural-faixa-e-card-pronto.js` guarda as 2 linhas e
-  precisa mudar junto. Imagem de antes e depois em scratchpad `titulo-card-antes-depois.png`.
-- [ ] **Capítulos, itens 32 a 66 e 20 ajustes:** as três leituras terminaram com `VEREDITO: PUBLICAR`; página "Correções para aprovar" criada em
-  24/12, com o título do card do Mural junto. **Com o "pode":** rodar `cap8/aplica-cap8a.sql` passo a passo (fora das janelas do radar; 321 trocas
-  em 95 textos, já na tabela de espera, lote `cap8a`), levar os commits de `wt689` para a branch e publicar a v689; pedir F5 antes de ele editar
-  os mesmos capítulos. Se ele tirar algum item, gerar o lote de novo (`junta.py`, `fim-ajustes.json`). Os cartões embutidos no app e os da coleção
-  mudam juntos.
-- **Núcleo da IA:** com as cinco frases do item 65, sobram 505 caracteres até o corte (o mínimo é 500). **Nada mais entra sem cortar antes.** A
-  ressalva do extrato de feocromocitoma cita o núcleo e mudou junto; os 26 fatos com selo foram relidos.
 - [ ] **E-mail de agradecimento ao Édino:** texto pronto, só sai com o "sim".
-- [ ] **Cartões corrigidos que não chegavam ao aluno (item 66 da lista).** O verso corrigido no painel só valia para o baralho que ainda não tinha
-  o cartão: 46 dos 533 cartões de agosto estavam assim, e 11 dos 240 embutidos no app (`FC_SEED`/`FC_MEMBER`) diferiam da coleção
-  (`fc_shared`), com o app devolvendo o texto dele. Conserto e teste (`test-cartoes-corrigidos.js`) prontos numa cópia à parte
-  (scratchpad `wt689`, commits à espera), para sair na v689 com o "pode". **Regra nova:** a versão que vale é a da coleção; corrigir um cartão é
-  mudar os dois lugares, e o app só serve de reserva para quem ainda não carregou a coleção.
+- ✅ **Capítulos, itens 32 a 66, 20 ajustes e título inteiro no card do Mural (professor, 24/12: "Pode aplicar tudo"):** banco em 24/12, 21:37 UTC, e
+  código na v689 (ver `Decisões.md`).
+- **Núcleo da IA:** sobram 505 caracteres até o corte (o mínimo é 500). **Nada mais entra sem cortar antes.**
 
 ## 🩺 BANCO DE CASOS DO OSCE: 92 DE 114 TEMAS NO AR (24/12/2026)
 

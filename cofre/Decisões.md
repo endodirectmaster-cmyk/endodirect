@@ -8,6 +8,17 @@ atualizado: 2026-12-24
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **📚 CAPÍTULOS, AULAS, CARTÕES E MAPAS: ITENS 32 A 66 E 20 AJUSTES NO AR (2026-12-24, 21:37 UTC, banco; v689, código).** Professor: *"Pode aplicar tudo"*,
+  depois de ver a lista na página "Correções para aprovar". São 321 trocas em 95 textos: 39 capítulos, 22 aulas, 23 cartões e 11 mapas.
+  - **O que muda conduta:** lítio e tiazídico; tiamina na hipoglicemia; seguimento de quem usa mitotano; metanefrinas no incidentaloma; cortes da elastografia;
+    corte de cirurgia da massa adrenal ("4 cm ou mais que também é heterogênea ou tem mais de 20 UH"); cirurgia da obesidade pela Resolução CFM nº
+    2.429/2025; propiltiouracila até 16 semanas; alvo de glicada no idoso frágil.
+  - **Cartões:** a correção feita no painel passa a chegar a quem já tem o cartão (antes, 46 cartões corrigidos desde agosto seguiam com o texto antigo no
+    baralho do aluno). Embutidos e coleção: 240 comparados, 0 diferenças.
+  - **Núcleo da IA:** cinco frases alinhadas aos capítulos; 26 fatos relidos.
+  - **Mural:** título do card inteiro, em até 4 linhas; espaço entre a figura principal e as caixas na página do artigo.
+  - **Conferência:** cópia `main-antes-cap8a-2026-12-24`; tabelas `bkp_cap8a_20261224` e `_novo` (RLS ligada); md5 dos 171 campos antes e depois; só as
+    chaves `diretrizes`, `adm_cursos`, `fc_shared` e `mm_shared` mudaram, e nenhum item fora da lista. Validação completa: 285 verificações.
 - **🩺 OSCE: DIFERENÇAS DO DESENVOLVIMENTO DO SEXO E OBESIDADE NA INFÂNCIA (DOIS CASOS) NO AR (2026-12-24, 18:38 UTC, só banco).** Banco: 92 de 114
   temas. A revisão corrigiu 12 falhas graves e o pente fino, mais 5. O que voltou, para os próximos lotes:
   - **Norma contestada na Justiça:** a Resolução CFM nº 2.455/2026 está em vigor, e o Ministério Público Federal a contestou em novembro; o comentário diz isso
