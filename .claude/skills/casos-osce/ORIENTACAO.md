@@ -106,6 +106,26 @@ Nove casos, 43 falhas graves na revisão e 27 no pente fino. As que mais voltara
 10. **Figura que entrega ou engana.** Artigo com o diagnóstico no título ou no resumo, imagem com textura refeita, figura pequena ampliada, laudo do texto que não bate com o tamanho do
     que se vê.
 
+## Erros do décimo quinto e do décimo sexto lote (24/12/2026)
+
+Seis casos, 33 falhas graves na revisão e 21 no pente fino. As que mais voltaram:
+
+1. **Uma etapa entrega outra (oito vezes).** O motivo de um erro da etapa 1 diz a causa que a etapa 2 pergunta; o comentário diz qual meta vale antes de a pergunta a cobrar; o título da etapa
+   ou uma frase do `novo` aponta a letra. Com o caso pronto, escreva a palavra que decide cada etapa e procure-a, por script, em tudo o que o aluno lê antes dela: títulos, `novo`, alternativas,
+   motivos, lista de erros e comentários.
+2. **Alternativa que uma etapa anterior já eliminou.** Restam duas letras, e a questão deixa de testar. Troque a eliminada pelo engano que um colega cometeria naquele momento.
+3. **Dose sem teto.** "Aumentar a insulina das refeições", "titular a sulfonilureia" e "corrigir com insulina rápida" aceitavam o dobro da dose segura. O critério diz até onde conta e por
+   quanto tempo; distrator com dose acima do máximo tem o máximo escrito no motivo.
+4. **Paciente em cima do corte.** Peptídeo C que a SBD lê de um jeito e a ADA de outro; frequência de 98 bpm chamada de taquicardia de repouso; depuração entre os cortes de duas bulas. Ponha o
+   número longe dos cortes de todas as diretrizes, ou diga na pergunta qual delas vale.
+5. **Fármaco que não se compra.** Repaglinida só de 2 mg, nateglinida sem registro ativo. A conduta certa usa apresentação à venda no Brasil, e o critério aceita o comprimido partido.
+6. **Critério que aprova o que não devia.** Eplerenona com cetoconazol; bromoprida numa pergunta feita pela ADA, que não a cita; olanzapina em quem ganhou 11 kg. Para cada fármaco aceito,
+   confira interação, contraindicação neste paciente e se a diretriz da pergunta o cita.
+7. **O enredo contra a própria regra.** A metformina suspensa "enquanto houver vômitos" volta na alta, e a paciente segue vomitando; a hipercalemia com onda T apiculada fica sem tratamento.
+8. **Horário que muda, dose escrita por inteiro.** "Concentrar a losartana à noite" lê-se como o dobro da dose ao deitar. Escreva o fármaco, a dose, o horário e o que sai.
+9. **Situação no Brasil lida em resultado de busca.** "Em análise na ANS" já tinha parecer desfavorável havia dois anos. Abra o documento oficial e ponha a data, ou retire a frase.
+10. **Crédito da figura.** O primeiro autor é o do arquivo do artigo (XML ou JSON do acervo aberto), e não o do resultado de busca.
+
 ## Linguagem (regras do professor)
 - Português do Brasil, registro médico formal e direto. Títulos nominais e curtos. Vírgula decimal, unidades usadas no Brasil.
 - Fármacos pela denominação comum brasileira, sem nome comercial.
