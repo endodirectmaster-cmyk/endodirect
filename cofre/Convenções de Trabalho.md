@@ -5,6 +5,12 @@ atualizado: 2026-12-23
 
 # Convenções de Trabalho
 
+## 📏 CORTE DE TAMANHO DO NÓDULO ADRENAL: "4 CM OU MAIS" (24/12/2026)
+
+Critério composto escrito por extenso e igual em toda a plataforma: **cirurgia direta, em geral, na lesão de 4 cm ou mais que também é heterogênea ou
+tem mais de 20 UH** (ESE/ENSAT 2023, R.2.5; o resumo do artigo diz "> 4 cm", mas a recomendação diz "≥ 4 cm"). O tamanho isolado não indica cirurgia.
+Metanefrinas dispensáveis só na lesão homogênea com até 10 UH **e sem sintomas** de excesso de catecolaminas.
+
 ## 🔎 TODO TEXTO NOVO PASSA POR TRÊS LEITURAS (23/12/2026)
 
 Professor: *"eu acho que tudo que for escrito novo na plataforma, seja algum capítulo, diretriz, flashcard, mapa mental, pode

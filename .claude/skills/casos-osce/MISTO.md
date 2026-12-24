@@ -30,4 +30,15 @@ Cada caso mistura múltipla escolha com **duas etapas dissertativas** (nem mais,
 6. **Dose sem teto.** A resposta certa com a dose dobrada saía completa (300 mCi, sulfonilureia em dose máxima, insulina a partir de 0,5 UI/kg ao dia, prednisona suspensa de uma vez). Para cada fármaco do `esperado`: o `criterio` diz a faixa aceita, somando as diretrizes atuais, e o excesso perigoso entra em `erros`.
 7. **Etapa seguinte dentro da lista.** O aluno lê `esperado`, `erros` e `comentario` ao terminar a etapa: nenhum deles pode trazer a resposta de uma etapa posterior.
 
+## Prova das seis respostas (obrigatória, antes de gravar cada dissertativa)
+Escreva seis respostas curtas, em estilo de aluno com pressa, e corrija cada uma só com o que está em `esperado`, `criterio` e `erros`, sem completar nada de cabeça:
+1. **Boa**, telegráfica, como a diretriz da pergunta escreve.
+2. **Boa pelo protocolo brasileiro** (PCDT, SBD, SBEM, SBC, Febrasgo): mesma conduta, com a dose e as palavras dele.
+3. **Boa por outra diretriz internacional**, com o esquema dela.
+4. **Completa e perigosa:** todos os essenciais mais o engano tentador daquele paciente. Tem de cair em `erros` como perigosa, ou perder um essencial.
+5. **Sem o item de segurança:** tudo certo, menos o cuidado que evita dano. Não pode sair completa.
+6. **Vaga:** "manter e acompanhar", "dose usual", "exames de rotina". Não pode sair completa.
+
+As três primeiras têm de marcar todos os essenciais; se não marcam, o erro é do critério. Grave as seis, com o resultado de cada uma, em `bruto/<id>.prova.md` (redator) ou no fim de `rev/<id>.md` (revisor). O revisor escreve as suas antes de ler as do redator.
+
 O resto da ORIENTACAO.md continua valendo. `confere.py` já conhece o formato e avisa quando o caso não tem as duas dissertativas.

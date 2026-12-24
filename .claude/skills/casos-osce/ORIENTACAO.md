@@ -72,6 +72,60 @@ Quase metade dos casos chegou ao pente fino com falha grave, mesmo depois da rev
 7. **Frase de estudo sem o contraste da mesma fonte.** "Nenhum homem chegou à espermatogênese em 12 meses", sem dizer que as outras séries, mais longas, chegam a 70% ou mais.
 8. **O enredo faz o contrário do que o comentário ensina.** A biópsia dispensada em quem tem pai com câncer de próstata. Leia o `novo` de cada etapa contra o comentário da anterior.
 
+## Erros do oitavo ao décimo primeiro lote (50 falhas graves na revisão e 14 no pente fino, em 12 casos)
+Dois terços estavam no critério das dissertativas. A "Prova das seis respostas" do `MISTO.md` teria achado quase todas: ela agora é obrigatória.
+1. **Critério que recusa a resposta certa escrita como outra fonte escreve.** Meta de mitotano "14 a 20 mg/L" e não "acima de 14"; prednisolona fora da faixa do protocolo brasileiro; hidrocortisona 100 mg na indução sem as 24 horas seguintes; ciproterona do PCDT recusada; NPH reduzida em 4 UI, como dizem o PCDT e a SBD, e não pela metade; ômega-3 em dose alta fora da lista; "conforto e qualidade de vida" sem contar como objetivo. Antes de fechar cada item, escreva-o nas palavras do PCDT, da SBD ou SBEM e da diretriz internacional: as três contam.
+2. **Critério com "com ou sem".** "Manter o estradiol, com ou sem citar a anticoagulação" aprovava quem parava o anticoagulante. Se a conduta só é segura com uma condição, o critério diz o que exclui.
+3. **O engano tentador fora de `erros`.** Trocar a estatina por fibrato com CK alta; IECA com BRA na proteinúria; genfibrozila com sinvastatina; subir a semaglutida a cada semana; aumentar a sulfonilureia junto com a insulina; tratar como alergia o prurido da colestase; dizer que a testosterona evita a gravidez. Pergunte qual é o erro que um colega cometeria naquele paciente: é esse que vai para a lista.
+4. **Item de segurança fora dos essenciais, ou não solicitado.** Creatinina e urina na CK alta; rever a insulina basal ao iniciar o agonista de GLP-1; ensinar a hipoglicemia na alta; avaliar o risco de suicídio antes de a pessoa sair. Se a falta dele põe o paciente em risco, ele é essencial, e a pergunta o nomeia ("o que você faz hoje, antes de ela ir embora", "com as novas doses").
+5. **"Perigoso" para conduta que diretriz admite.** Insulina prandial, retirada de todos os antidiabéticos no idoso frágil, suspensão do estradiol depois da trombose, progestagênio no adolescente. Procure a diretriz que faz aquilo antes de marcar.
+6. **O enredo faz ou deixa de fazer o que o caso ensina.** Pós-prandial alto por 3 meses sem tratamento; metformina por 6 meses com filtração de 29; estrogênio 3 semanas depois da trombose; quem bebe todo dia para de uma vez, sem uma palavra sobre abstinência; Cushing grave sem profilaxia; agonista de GLP-1 sem fundo de olho recente. Releia só os `novo`, em sequência, como o prontuário de um colega.
+7. **Uma etapa entrega outra pelo motivo do erro.** O "porquê" de um erro na etapa 1 dizia os dois sinais que a etapa 2 pergunta; só uma alternativa citava o diagnóstico já fechado; o `novo` listava os exames que a pergunta cobra.
+8. **Número de diretriz lembrado, e não lido.** Corte de 17-hidroxiprogesterona de 10.000 em vez de 1.000 ng/dL: o número estava numa figura. Resposta certa fora da faixa da própria tabela citada. Abra a figura e a tabela.
+9. **Fármaco sem registro no Brasil** sem dizer como o paciente o obteve; **resposta que depende da vigência de uma norma** em disputa judicial (pergunte pelo texto da norma, e a situação vai para o comentário, com data).
+10. **Figura:** dois painéis lado a lado ficam com 195 px no celular (use um, com 700 px ou mais); sexo e idade do paciente iguais aos da figura; o achado que decide a letra também no laudo escrito.
+
+## Erros do décimo segundo ao décimo quarto lote (24/12/2026)
+
+Nove casos, 43 falhas graves na revisão e 27 no pente fino. As que mais voltaram:
+
+1. **Parte da pergunta sem item essencial.** O retorno, o controle em horas, o plano se não melhorar e o que fazer se o quadro voltar estavam na pergunta e fora dos essenciais: a
+   resposta sem eles saía completa. O contrário também: item essencial, ou intervalo exigido só no critério, que a pergunta não solicita.
+2. **Engano tentador fora de `erros`.** Somar dois fármacos da mesma ação; triplicar a hidrocortisona para tratar inflamação; dobrar a dose depois de corrigir a causa; liberar por 30
+   dias quem tem bilirrubina de 14 mg/dL; voltar ao leite de vaca com a alergia em aberto. Escreva a resposta de quem errou de boa-fé e veja se a lista a pega.
+3. **Critério mais apertado que a fonte do próprio caso.** Carboidrato por hora, 100 mg de testosterona, 80 mg/kg/dia de fosfato, correção acima de 250 mg/dL. Abra a tabela citada e
+   aceite a faixa inteira dela.
+4. **Unidade trocada e dose de adulto.** O critério tem de recusar por escrito "50 mg" de levotiroxina e "0,25 µg/kg" de calcitriol.
+5. **Bula brasileira e idade.** Cipionato de testosterona é contraindicado antes dos 18 anos; agonista de GLP-1 a partir dos 12 anos exige obesidade e mais de 60 kg. Confira se a pessoa do
+   caso cabe na bula do que recebe.
+6. **Acesso ao fármaco com fonte oficial e data.** O enredo dava liminar para um fármaco que a ANS já tinha recusado. Confira Anvisa, lista da ANS e Conitec, e escreva a data.
+7. **Norma que muda em data conhecida.** Diga "em vigor em dezembro de 2026" e anote no cofre quando reler.
+8. **Exame de segurança que o enredo não repetiu:** creatinina na colestase, reexame do lactente com 188 bpm, fósforo antes do burosumabe, sódio em horas depois de suspender a
+   desmopressina.
+9. **Contas que mudam com o tempo do caso.** Peso, altura, superfície e dose por quilo são refeitos em cada etapa, com o peso daquele dia.
+10. **Figura que entrega ou engana.** Artigo com o diagnóstico no título ou no resumo, imagem com textura refeita, figura pequena ampliada, laudo do texto que não bate com o tamanho do
+    que se vê.
+
+## Erros do décimo quinto e do décimo sexto lote (24/12/2026)
+
+Seis casos, 33 falhas graves na revisão e 21 no pente fino. As que mais voltaram:
+
+1. **Uma etapa entrega outra (oito vezes).** O motivo de um erro da etapa 1 diz a causa que a etapa 2 pergunta; o comentário diz qual meta vale antes de a pergunta a cobrar; o título da etapa
+   ou uma frase do `novo` aponta a letra. Com o caso pronto, escreva a palavra que decide cada etapa e procure-a, por script, em tudo o que o aluno lê antes dela: títulos, `novo`, alternativas,
+   motivos, lista de erros e comentários.
+2. **Alternativa que uma etapa anterior já eliminou.** Restam duas letras, e a questão deixa de testar. Troque a eliminada pelo engano que um colega cometeria naquele momento.
+3. **Dose sem teto.** "Aumentar a insulina das refeições", "titular a sulfonilureia" e "corrigir com insulina rápida" aceitavam o dobro da dose segura. O critério diz até onde conta e por
+   quanto tempo; distrator com dose acima do máximo tem o máximo escrito no motivo.
+4. **Paciente em cima do corte.** Peptídeo C que a SBD lê de um jeito e a ADA de outro; frequência de 98 bpm chamada de taquicardia de repouso; depuração entre os cortes de duas bulas. Ponha o
+   número longe dos cortes de todas as diretrizes, ou diga na pergunta qual delas vale.
+5. **Fármaco que não se compra.** Repaglinida só de 2 mg, nateglinida sem registro ativo. A conduta certa usa apresentação à venda no Brasil, e o critério aceita o comprimido partido.
+6. **Critério que aprova o que não devia.** Eplerenona com cetoconazol; bromoprida numa pergunta feita pela ADA, que não a cita; olanzapina em quem ganhou 11 kg. Para cada fármaco aceito,
+   confira interação, contraindicação neste paciente e se a diretriz da pergunta o cita.
+7. **O enredo contra a própria regra.** A metformina suspensa "enquanto houver vômitos" volta na alta, e a paciente segue vomitando; a hipercalemia com onda T apiculada fica sem tratamento.
+8. **Horário que muda, dose escrita por inteiro.** "Concentrar a losartana à noite" lê-se como o dobro da dose ao deitar. Escreva o fármaco, a dose, o horário e o que sai.
+9. **Situação no Brasil lida em resultado de busca.** "Em análise na ANS" já tinha parecer desfavorável havia dois anos. Abra o documento oficial e ponha a data, ou retire a frase.
+10. **Crédito da figura.** O primeiro autor é o do arquivo do artigo (XML ou JSON do acervo aberto), e não o do resultado de busca.
+
 ## Linguagem (regras do professor)
 - Português do Brasil, registro médico formal e direto. Títulos nominais e curtos. Vírgula decimal, unidades usadas no Brasil.
 - Fármacos pela denominação comum brasileira, sem nome comercial.

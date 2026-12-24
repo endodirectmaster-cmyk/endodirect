@@ -8,6 +8,94 @@ atualizado: 2026-12-24
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🩺 OSCE: DIFERENÇAS DO DESENVOLVIMENTO DO SEXO E OBESIDADE NA INFÂNCIA (DOIS CASOS) NO AR (2026-12-24, 18:38 UTC, só banco).** Banco: 92 de 114
+  temas. A revisão corrigiu 12 falhas graves e o pente fino, mais 5. O que voltou, para os próximos lotes:
+  - **Norma contestada na Justiça:** a Resolução CFM nº 2.455/2026 está em vigor, e o Ministério Público Federal a contestou em novembro; o comentário diz isso
+    com data, e a letra certa não depende do processo. Busca repetida no dia da publicação: nenhuma decisão.
+  - **Risco dito aos pais:** 25% é a chance de herdar as duas variantes; a diferença genital só aparece em quem é 46,XY, 1 em 8.
+  - **17-hidroxiprogesterona normal não encerra a vigilância** do recém-nascido com genitália atípica (StAR, 3-beta-HSD).
+  - **Caneta sem registro para gastar menos** entrou como erro perigoso no tratamento da obesidade da adolescente.
+  - **Transtorno alimentar por trás de um "ótimo resultado":** suspender o fármaco, avaliar no mesmo dia e chamar a equipe.
+  - Seis testes da correção por IA com o resultado esperado; três figuras CC BY conferidas byte a byte (nenhuma de criança, só uma radiografia de joelho);
+    função no 410 (v125), chave apagada.
+- **🩺 OSCE: DIAGNÓSTICO, METAS E RISCO CARDIOVASCULAR NO DIABETES NO AR (2026-12-24, 18:13 UTC, só banco).** Banco: 89 de 114 temas. A revisão corrigiu
+  20 falhas graves e o pente fino, mais 5. O que voltou, para os próximos lotes:
+  - **Segurança que contraria a rotina:** "não pare a estatina por conta própria" valia até com urina escura; agora, com urina escura, a pessoa para e vai à
+    emergência.
+  - **Hipoglicemia achada na consulta se resolve no mesmo dia:** a paciente ficava três dias com a gliclazida que a causava.
+  - **Protocolos brasileiros de épocas diferentes:** a pancreatina vai de 10.000 UI (Ministério, 2016) a 80.000 UI (Conitec, 2025) por refeição, e o critério
+    aceita a faixa inteira.
+  - **Prazo de exame com fonte:** tomografia em até 2 semanas (NICE) na perda de peso com diabetes novo a partir dos 60 anos.
+  - **Ensaio novo:** o Lp(a)HORIZON (New England Journal of Medicine, novembro de 2026) não reduziu eventos com a pelacarsena.
+  - Seis testes da correção por IA com o resultado esperado; três figuras de licença aberta conferidas byte a byte; função no 410 (v123), chave apagada.
+- **🩺 OSCE: DIABETES MONOGÊNICO, TECNOLOGIA E COMPLICAÇÕES CRÔNICAS NO AR (2026-12-24, 17:48 UTC, só banco).** Banco: 86 de 114 temas. A revisão
+  corrigiu 23 falhas graves e o pente fino, mais 12. O que voltou, para os próximos lotes:
+  - **Dose sem teto no critério:** 20 UI de insulina rápida de uma vez em homem de 72 kg com hipoglicemias graves; glimepirida dobrada até 8 mg em poucos
+    dias. O critério agora diz até onde conta.
+  - **Parte da pergunta fora dos itens essenciais** (três dos doze): a resposta que a esquecia saía completa. Cada parte da pergunta tem o seu item, ou sai
+    da pergunta.
+  - **O enredo contra a própria regra:** a metformina suspensa pelos vômitos voltava na alta, com a paciente ainda vomitando.
+  - **Dose escrita por inteiro quando o horário muda:** "concentrar a losartana à noite" lia-se como 100 mg ao deitar.
+  - **Situação no Brasil, conferida em 24/12:** bomba (2018) e sensor de escaneamento (2025) não incorporados ao SUS; sensor em tempo real no tipo 1 com
+    recomendação final contrária da Conitec (158ª reunião, 03/12/2026), portaria ainda não publicada; painel genético do MODY fora do rol da ANS.
+  - Seis testes da correção por IA com o resultado esperado; três figuras CC BY conferidas byte a byte; função no 410 (v121), chave apagada.
+- **🩺 OSCE: PSICOFÁRMACOS, PARANEOPLÁSICAS E IATROGÊNICAS NO AR (2026-12-24, 16:28 UTC, só banco).** Banco: 83 de 114 temas. A revisão
+  corrigiu 10 falhas graves e o pente fino, mais 9. O que voltou, para os próximos lotes:
+  - **Complicação que o próprio enredo cria tem de ser tratada nele:** hipercalemia de 6,1 mEq/L com onda T apiculada ficava sem gluconato de cálcio e com o
+    enalapril mantido.
+  - **Risco de suicídio:** avisar a família "se ela concordar" não basta como plano; a pessoa não fica só, e a psiquiatria é no mesmo dia (ABP 2021).
+  - **Interação de fármacos no critério:** eplerenona não conta em quem usa cetoconazol.
+  - **Registro no Brasil** conferido na base aberta da Anvisa (24/12): osilodrostate ativo desde dezembro de 2024; metirapona e mitotano sem registro ativo.
+  - Seis testes da correção por IA; uma figura CC BY conferida byte a byte; função no 410 (v119), chave apagada.
+- **🩺 OSCE: ATRASO PUBERAL, HIPOTIREOIDISMO CONGÊNITO E RAQUITISMO NO AR (2026-12-24, 15:31 UTC, só banco).** Banco: 80 de 114 temas. A
+  revisão corrigiu 10 falhas graves e o pente fino, mais 8. O que voltou, para os próximos lotes:
+  - **Bula brasileira e idade:** o cipionato de testosterona é contraindicado antes dos 18 anos; a combinação de quatro ésteres é a única com bula para
+    adolescentes (Conitec, relatório 1.101, maio de 2026) e entrou no SUS em junho de 2026 só para o hipogonadismo hipogonadotrófico orgânico.
+  - **Unidade trocada escrita no critério:** "50 mg" de levotiroxina e "0,25 µg/kg" de calcitriol não contam.
+  - **Figura que entregava a resposta** pelo título ou pelo resumo do artigo: duas trocadas.
+  - A lista "Erros do décimo segundo ao décimo quarto lote" entrou na `ORIENTACAO.md` da skill, e o caminho das figuras pelo acervo aberto do PMC, no
+    `IMAGENS.md`.
+  - Seis testes da correção por IA; duas figuras CC BY conferidas byte a byte; função no 410 (v117), chave apagada.
+- **🩺 OSCE: CARCINOMA MEDULAR, HIPOFISITE E CRANIOFARINGIOMA NO AR (2026-12-24, 14:38 UTC, só banco).** Banco: 77 de 114 temas. A revisão
+  corrigiu 19 falhas graves e o pente fino, mais 10. O que voltou, para os próximos lotes:
+  - **Parte da pergunta sem item essencial:** o sódio em horas, o plano se a diurese voltar, a reavaliação precoce da visão. Sem ela, a resposta saía
+    completa.
+  - **Acesso ao fármaco conferido na fonte oficial:** a ANS recusou o selpercatinibe em 04/07/2025, e a tese do STF na ADI 7265 (18/09/2025) exige que não
+    haja recusa da agência. O enredo dava uma liminar contra o plano; agora o acesso é por programa do fabricante. **Rever em janeiro de 2027**, quando
+    vence o registro do selpercatinibe.
+  - **Bula na adolescência:** liraglutida e semaglutida a partir de 12 anos com obesidade **e** mais de 60 kg; o peso da paciente foi ajustado.
+  - Seis testes da correção por IA; três figuras CC BY conferidas byte a byte; função no 410 (v115), chave apagada.
+- **🩺 OSCE: ANABOLIZANTES, DIABETES E EXERCÍCIO E DOPING NO AR (2026-12-24, 13:12 UTC, só banco).** Banco: 74 de 114 temas. A revisão corrigiu
+  14 falhas graves e o pente fino, mais 9. O que voltou, para os próximos lotes:
+  - **O retorno também é essencial.** "Avaliei o risco e volta em 3 meses", em homem triste que fala em recair, saía completa; agora a reavaliação em até
+    cerca de 4 semanas conta como item essencial.
+  - **Alta perigosa fora da lista de erros:** icterícia com bilirrubina de 14 mg/dL liberada por 30 dias sem repetir exame.
+  - **Critério mais apertado que a própria fonte:** carboidrato por hora na corrida e correção acima de 250 mg/dL (tabela 4 da SBD).
+  - **Norma com data:** o Código Mundial Antidopagem e o Padrão de AUT mudam em 01/01/2027; as etapas 4 e 5 do caso de doping dizem "em vigor em
+    dezembro de 2026". **Reler em janeiro.**
+  - Nenhum caso ensina ciclo, dose de abuso, esquema pós-ciclo ou modo de escapar do exame.
+  - Seis testes da correção por IA com o resultado esperado; três figuras CC BY conferidas byte a byte; função no 410 (v113), chave apagada.
+- **📖 ABA DIRETRIZES: AS CORREÇÕES DOS ITENS 32 EM DIANTE JÁ NO AR (2026-12-24, 08:59 UTC, só banco).** A aba não depende do "pode"; nos
+  capítulos, nas aulas, nos cartões e nos mapas a mesma lista espera a aprovação. São 49 trocas em 10 diretrizes, com redator, revisor e
+  pente fino:
+  - **Incidentaloma adrenal (15 trocas):** o washout sozinho não indica nem afasta cirurgia; massa indeterminada em criança, adolescente,
+    gestante ou adulto com menos de 40 anos; corte de tamanho unificado em **"≥ 4 cm que também é heterogênea ou tem mais de 20 UH"**, como na
+    R.2.5 da ESE/ENSAT 2023 (o resumo do artigo diz "> 4 cm"; vale a recomendação).
+  - **Hipófise:** ressonância a cada 2 a 3 anos no microincidentaloma; efeito de haste em geral abaixo de 100 ng/mL; no hipopituitarismo, a
+    hidrocortisona vem antes dos exames na suspeita de crise adrenal, e o teste de tolerância à insulina ganhou as contraindicações.
+  - **Lítio** (diabetes insípido e endocrinopatias por fármacos): não suspender sem a psiquiatria, amilorida isolada e litemia no idoso.
+  - Neuropatia por fibras finas e grossas; vigilância no carcinoma adrenocortical de baixo risco; cirurgia da obesidade pela Resolução CFM nº
+    2.429/2025; Resolução CFM nº 2.427/2025 "em vigor por decisão provisória do STF".
+  - **Acentos em quatro fluxogramas** ("NAO", ">="), vistos ao desenhar os 17 alterados com a função do aplicativo (09:01 UTC).
+  - Cópia `main-antes-cap8b-2026-12-24`; tabelas `bkp_cap8b_20261224`, `_novo` e `bkp_fluxo_acento_20261224` (RLS ligada); md5 dos 29 campos antes
+    e depois; só a chave `diretrizes` mudou.
+  - **Lição:** conferir campo a campo com `payload->chave->índice` por linha estoura o tempo do banco; o md5 se calcula por coleção.
+- **🩺 OSCE: INSULINOTERAPIA, HIPERGLICEMIA HOSPITALAR E DIABETES NO IDOSO NO AR (2026-12-24, 07:13 UTC, só banco).** Banco: 71 de 114
+  temas. A revisão corrigiu 17 falhas graves e o pente fino, mais 5. O que voltou, para os próximos lotes:
+  - **Dose sem o intervalo entre os passos:** "0,25 mg, depois 0,5 mg e 1 mg" deixava subir a semaglutida toda semana.
+  - **Passo de redução do PCDT recusado:** no paciente do SUS, a NPH reduzida em duas doses também conta; a glargina é a preferida, não a única.
+  - **Critério que cobra dose sem a pergunta solicitar a dose.** A pergunta agora diz "com as novas doses".
+  - Seis testes da correção por IA; uma figura conferida byte a byte; função no 410 (v109), chave apagada.
 - **📱 PÁGINA DO ARTIGO DO MURAL NO CELULAR (2026-12-24, v688).** Três defeitos da mesma origem, achados por um redator que conferiu a própria
   página numa prévia:
   - **A página inteira deslizava para o lado.** O `align-items:start` da grade larga continuava valendo na coluna única; a barra de seções,

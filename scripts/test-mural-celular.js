@@ -53,5 +53,9 @@ ok('🧨 as etiquetas e a revista quebram a linha', /\.mv-pag-main \.mv-tags\{or
 ok('🧨 rótulo da barra inteiro, na linha de cima', /\.mv-pag \.mv3-fig \.mv-barra\{[^}]*grid-template-areas:"r r" "i b"/.test(html)
   && /\.mv-pag \.mv3-fig \.mv-barra span\{grid-area:r;overflow:visible;text-overflow:clip;white-space:normal/.test(html));
 
+ok('🧨 título do card inteiro (até 4 linhas, sem ser espremido pelo card de altura fixa)',
+  /\n\.mv-card\.mv-car h3\{display:-webkit-box;-webkit-line-clamp:4;[^}]*flex:0 0 auto\}/.test(html));
+ok('espaço entre a figura principal e as caixas de baixo', /\.mv-pag \.mv3-fig-g\+\.mv-gr,[^{]*\{margin-top:\.45rem\}/.test(html));
+
 if (bad) { console.log('✗ Mural no celular: ' + bad + ' falha(s)'); process.exit(1); }
 console.log('✓ Mural no celular: título à esquerda, filtros atrás de "Filtros", texto longo com "Ler mais"; página do artigo sem rolagem lateral e com o rótulo das barras inteiro');
