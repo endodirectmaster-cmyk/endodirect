@@ -8,6 +8,16 @@ atualizado: 2026-12-24
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🩺 OSCE: DIFERENÇAS DO DESENVOLVIMENTO DO SEXO E OBESIDADE NA INFÂNCIA (DOIS CASOS) NO AR (2026-12-24, 18:38 UTC, só banco).** Banco: 92 de 114
+  temas. A revisão corrigiu 12 falhas graves e o pente fino, mais 5. O que voltou, para os próximos lotes:
+  - **Norma contestada na Justiça:** a Resolução CFM nº 2.455/2026 está em vigor, e o Ministério Público Federal a contestou em novembro; o comentário diz isso
+    com data, e a letra certa não depende do processo. Busca repetida no dia da publicação: nenhuma decisão.
+  - **Risco dito aos pais:** 25% é a chance de herdar as duas variantes; a diferença genital só aparece em quem é 46,XY, 1 em 8.
+  - **17-hidroxiprogesterona normal não encerra a vigilância** do recém-nascido com genitália atípica (StAR, 3-beta-HSD).
+  - **Caneta sem registro para gastar menos** entrou como erro perigoso no tratamento da obesidade da adolescente.
+  - **Transtorno alimentar por trás de um "ótimo resultado":** suspender o fármaco, avaliar no mesmo dia e chamar a equipe.
+  - Seis testes da correção por IA com o resultado esperado; três figuras CC BY conferidas byte a byte (nenhuma de criança, só uma radiografia de joelho);
+    função no 410 (v125), chave apagada.
 - **🩺 OSCE: DIAGNÓSTICO, METAS E RISCO CARDIOVASCULAR NO DIABETES NO AR (2026-12-24, 18:13 UTC, só banco).** Banco: 89 de 114 temas. A revisão corrigiu
   20 falhas graves e o pente fino, mais 5. O que voltou, para os próximos lotes:
   - **Segurança que contraria a rotina:** "não pare a estatina por conta própria" valia até com urina escura; agora, com urina escura, a pessoa para e vai à
