@@ -1,8 +1,10 @@
 import json,re,sys
 ruim=re.compile(r'\b(freio|desmam\w+|justamente|basta|gargalo|entreg\w+|fator limitante|captur\w+|ped(?:e|em)|virou|viraram|na pr[áa]tica|o que importa|lig(?:a|am|ado|ada|ados|adas) (?:a|à|ao)|obes[oa]s?|hipertens[oa]s?|FT4|imita\w*|diretriz (?:manda|determina)|plataforma|microalbumin\w+|nefropatia diab[ée]tica|Clarity)\b|—|\*\*|<[a-z]+>',re.I)
 diab=re.compile(r'\b(?:o|a|os|as|um|uma|paciente|pacientes|homem|mulher|pessoa|indiv[íi]duo)s? diab[ée]tic[oa]s?\b',re.I)
+# As letras certas só saem com --letras: o leitor do pente fino roda este arquivo antes de resolver o caso às cegas.
+MOSTRA='--letras' in sys.argv
 ruins=0
-for f in sys.argv[1:]:
+for f in [a for a in sys.argv[1:] if a!='--letras']:
     e=[];d=json.load(open(f,encoding='utf-8'))
     for k in('id','sub','tema','titulo','minutos','caso','etapas','desfecho','mensagens','referencias','notasProfessor'):
         if not d.get(k):e.append('falta '+k)
@@ -59,7 +61,7 @@ for f in sys.argv[1:]:
     if not 1500<=n<=3600:e.append(f'{n} palavras')
     for m in list(ruim.finditer(t))+list(diab.finditer(t)):e.append('texto: …'+t[max(0,m.start()-35):m.end()+15]+'…')
     if not ab:print('  AVISO: sem etapas dissertativas (ver MISTO.md)')
-    print(f.split('/')[-1],'OK' if not e else 'CORRIGIR',n,'palavras',letras,d.get('nivel'))
+    print(f.split('/')[-1],'OK' if not e else 'CORRIGIR',n,'palavras',letras if MOSTRA else f'{len(mc)} de múltipla escolha, {ab} dissertativas',d.get('nivel'))
     for x in e:print('  -',x)
     ruins+=bool(e)
 sys.exit(1 if ruins else 0)

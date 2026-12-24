@@ -1,6 +1,6 @@
 # Banco de casos do OSCE — orientação ao redator e ao revisor (dez/2026)
 
-**Leitor:** médico em formação em endocrinologia, em preparo para a prova de título (TEEM), numa plataforma brasileira. Resolve o caso no celular ou no computador. O professor responsável, endocrinologista, aprova cada caso antes de publicar.
+**Leitor:** médico em formação em endocrinologia, em preparo para a prova de título (TEEM), numa plataforma brasileira. Resolve o caso no celular ou no computador. O professor delegou a aprovação (23/12/2026): ninguém lê o caso depois do pente fino. Escreva como quem assina.
 
 **O caso:** um paciente fictício acompanhado no tempo. A cada etapa surge dado novo (exame, evolução, intercorrência), o aluno decide, vê o comentário e segue. O valor está na sequência: cada decisão depende do que já se sabe, como numa consulta real. Não é lista de perguntas soltas sobre o tema. Dois exemplos aprovados: `final/adrenal-01.json` e `final/diabetes-01.json` (mesma profundidade, texto um pouco mais curto).
 
@@ -27,6 +27,41 @@
 7. Enunciado ou comentário de uma etapa revelando a seguinte.
 8. Texto interno visível ao aluno ("texto da plataforma", "resumo consultado"). Nos campos visíveis, cite a diretriz ou o estudo.
 
+## Erros que o pente fino encontrou nos 29 primeiros casos (não repita)
+Quase metade dos casos chegou ao pente fino com falha grave, mesmo depois da revisão. As das dissertativas estão no `MISTO.md`. Nas demais etapas:
+1. **Resposta única só por uma das diretrizes.** Se outra diretriz atual aceita uma das "erradas", a pergunta diz qual vale ("Pelo consenso ADA/EASD de 2024, qual é a conduta quanto ao fluido?") e o comentário conta a divergência. Antes de fechar, procure a segunda diretriz do tema: SBD, SBEM, PCDT, ADA, Endocrine Society, ESE, NICE, ATA, ETA.
+2. **O próprio caso faz algo inseguro.** O aluno copia a conduta do `novo`. Ondansetrona com potássio de 2,9 mEq/L exigia eletrocardiograma e magnésio antes. Leia cada remédio, dose e exame do `novo` com os dados do paciente (função renal, potássio, gestação possível, QT, idade, anestesia).
+3. **Tabela inicial que adianta uma etapa.** Exame alterado que só é discutido depois aparece só depois.
+4. **Imagem sem explicação no texto.** A legenda não aparece para o aluno (ver `IMAGENS.md`).
+
+## Erros do segundo lote (38 falhas graves em 9 casos, achadas na revisão; confira cada item antes de gravar)
+1. **Uma etapa entrega outra.** Foi a falha mais repetida. A lista `esperado`, o comentário e o `novo` aparecem antes das etapas seguintes. Antes de gravar, escreva para cada etapa o que ela cobra e procure essa resposta em TUDO o que o aluno lê antes dela. Achou: mude a ordem ou troque o item.
+2. **Paciente em cima do corte.** Dor "4 em 10", glicada de 9,3%, índice tornozelo-braquial de 1,40: cada um caía do outro lado do corte de alguma diretriz. Escolha valores que fiquem do mesmo lado em todas.
+3. **Pergunta que não diz a diretriz** quando ESE, SBEM, PCDT, consenso britânico ou ATA respondem diferente. Diga na pergunta qual vale e conte a divergência no comentário. O PCDT entra sempre que o paciente usa o SUS.
+4. **O enredo descuida do paciente.** Suspeita de deficiência de ACTH mandada para casa por uma semana sem orientação; levotiroxina iniciada depois de seis semanas de prednisona sem avaliar o eixo; metformina e sulfonilureia mantidas na internação com infecção e contraste; volta a dirigir antes de recuperar a percepção da hipoglicemia. Pergunte em cada `novo`: eu faria isso com este paciente?
+5. **Fármaco sem o aviso que o acompanha.** Tionamida sem alerta de febre, dor de garganta e icterícia; corticoide sem regra dos dias de doença; anticoagulante sem o que fazer antes do procedimento.
+6. **Imagem interpretada pela legenda do artigo.** O eletrocardiograma chamado de fibrilação atrial mostrava flutter. Leia a figura como quem laudaria o exame.
+7. **Número do enredo sem fonte** (prazo para retomar o anticoagulante, intervalo entre dois hormônios): decisão em equipe, sem número.
+
+## Erros do terceiro lote (12 falhas graves que só o pente fino achou em 9 casos, quase todas no critério das dissertativas)
+1. **Número sem o intervalo.** Escreva "por aplicação", "por dia" ou "por semana" em cada dose do critério, e aceite as formas correntes. A somatropina certa dita por semana (0,16 a 0,24 mg/kg) era recusada porque o critério só trazia a dose por dia; a hidrocortisona do recém-nascido tinha teto por aplicação e nenhum no dia, e 100 mg em 24 horas sairia completa.
+2. **Dose máxima aceita onde o item ensina a dose inicial.** Losartana 100 mg/dia passava como início num adolescente. O critério traz a faixa do início e diz que começar pela máxima não conta.
+3. **Lista fechada de produtos.** Se a conduta certa é "trocar por outra formulação", aceite qualquer uma que sirva e diga só o que fica de fora.
+4. **Esquema usual de outra escola.** Bolus de 1 a 2 litros antes da manutenção na hipercalcemia; glicose a 10%, 5 a 10 mL/kg, na criança. Procure a faixa mais larga entre as diretrizes atuais antes de fechar o critério.
+5. **Critério que cobra de novo** o que o aluno já escreveu em outro item, ou o que a pergunta não solicita (tempo de infusão, vitamina D repetida).
+6. **Frase de regra que o próprio caso desmente.** "O fosfato ingerido é perdido na urina", e na etapa seguinte o certo é fosfato oral; "com DHEAS normal, o nódulo não explica a virilização", quando o exame é normal em parte dos tumores. Releia cada "ponto" e cada motivo contra as etapas seguintes.
+7. **Correção que quebra outra etapa.** Mudou o enredo numa etapa, releia o caso inteiro (muletas "até a consolidação" e, depois, escada sem apoio).
+8. **Fármaco que não se compra mais no Brasil** na resposta certa (calcitonina injetável). Confira registro e disponibilidade antes de escrever.
+
+## Erros do quarto lote (18 falhas graves em 3 casos: 12 na revisão, 6 no pente fino)
+1. **Critério preso a uma diretriz só.** Recusava a prednisona do consenso brasileiro, a amilorida da orientação de 2026 e a troca por hidrocortisona nos dias de febre. Antes de fechar a faixa, leia a diretriz internacional, a brasileira e a mais recente, e aceite o equivalente (outro corticoide, outra via).
+2. **Conduta certa que ignora um dado de etapa anterior.** O tiazídico contava com cálcio de 10,9 mg/dL na etapa 3. Para cada item aceito, procure no caso o exame ou o fármaco que o torna arriscado e ponha a ressalva no critério.
+3. **Resposta completa no resto e perigosa num ponto.** Prednisona certa com a varfarina de volta à dose que elevou o INR; tiazídico iniciado em paciente desidratada. Escreva uma resposta assim para cada dissertativa e veja se algum erro a pega.
+4. **Erro perigoso que condena conduta de livro.** "Orientar dieta sem sal" passou a "restringir o sal sem controlar a litemia"; "só a dose habitual no dia da cirurgia" é a recomendação de outra sociedade. Se uma diretriz faz, não é perigoso: no máximo, incompleto.
+5. **Erro que ninguém cometeria**, porque o enredo já fechou a decisão. Erro bom é o tentador.
+6. **Teste diagnóstico com o corte de outro contexto.** "Menos de 50% de aumento confirma resistência à vasopressina" também descreve a deficiência parcial. Confira o corte na fonte e diga o que fica no meio.
+7. **Diretriz citada ao contrário.** A frase da ATA valia para o doente instável, e o caso dizia estável. Copie o trecho literal no `apoio` antes de resumir.
+
 ## Linguagem (regras do professor)
 - Português do Brasil, registro médico formal e direto. Títulos nominais e curtos. Vírgula decimal, unidades usadas no Brasil.
 - Fármacos pela denominação comum brasileira, sem nome comercial.
@@ -43,7 +78,7 @@
    "pergunta":"","opcoes":{"A":"","B":"","C":"","D":""},"certa":"B","comentario":["parágrafo"],"porQueNao":{"A":"","C":"","D":""},
    "ponto":"uma frase para guardar","fonte":"diretriz ou estudo, com seção","apoio":[{"afirmacao":"","trecho":"literal","onde":"PMID, PMCID ou capítulo"}]}],
  "desfecho":["2 ou 3 parágrafos"],"mensagens":["4 a 6"],"referencias":[{"txt":"","url":"https://doi.org/..."}],
- "notasProfessor":["o que ficou incerto ou depende de decisão dele"],"contas":[""]}
+ "notasProfessor":["até 5 notas curtas: só o que ficou incerto ou depende de decisão dele"],"contas":[""]}
 ```
 Referência só entra se você a abriu (ao menos o resumo) e com DOI conferido.
 

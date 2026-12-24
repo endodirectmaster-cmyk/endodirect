@@ -1,6 +1,6 @@
 ---
 tags: [cofre, dados, supabase]
-atualizado: 2026-12-14
+atualizado: 2026-12-23
 ---
 
 # Dados e Supabase
@@ -293,6 +293,12 @@ objeto: `jsonb_typeof` dava `string`, e `item->>'tema'` vinha nulo. O aluno veri
   lista de antes da operação. Em 02/12 os 344 itens pré-existentes saíram byte a byte idênticos.
 
 ## ✍️ Gravar item grande do acervo: função `gravar-diretriz` (25/10/2026)
+
+- **🚪 MODO DE CARGA, O CAMINHO ATUAL (23/12/2026, v92):** a função só guarda o JSON na tabela de espera `endodirect_carga_espera` (`lote`, `chave`,
+  `dado`, `sha`; RLS ligado, sem policy, sem acesso de anon) e sobe JPEG ao Storage. **Ela não toca mais no payload nem em `osce_casos`:** a
+  gravação é um SQL curto a partir da espera, com cópia, md5 e conferência no mesmo comando. Serve a trocas de capítulo, diretriz nova e caso do
+  OSCE. Fonte e clientes no scratchpad `carga/` (`index-carga.ts`, `chave.js <minutos>`, `envia.js <lote> trocas|diretriz|osce …`). Depois do uso,
+  410 e chave apagada, como antes.
 
 - **Uso de 22/12/2026 (v70 a v77, quatro itens da aba Diretrizes):** fonte em `scratchpad/fn-gravar/index-dois-modos.ts`,
   com os modos `acrescentar` e `substituir`. O `substituir` exige a posição, o tema de guarda e o md5 do item antigo, e

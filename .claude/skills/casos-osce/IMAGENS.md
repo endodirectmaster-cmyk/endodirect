@@ -15,4 +15,6 @@
 ```
 Salve o arquivo em `osce/imagens/` (JPEG qualidade 88 ou o original). Se a figura mostra o achado, a etapa ganha uma frase no comentário ligando o que se vê à decisão.
 
+**Como baixar a figura do PMC.** Os servidores antigos de figuras respondem pouco; o caminho que funciona, da raiz do repositório: `cd /home/user/endodirect && node .claude/skills/mural-claude-code/figura.js listar PMC12345678` devolve a licença, a legenda de cada figura e o endereço direto em cdn.ncbi.nlm.nih.gov, que se baixa com `curl -s -o`. Confira `pode: true` e o tipo exato da licença: aqui só CC BY e CC0.
+
 **Onde procurar.** PubMed/PMC (ferramentas `mcp__PubMed__*`), Open-i (`lib/openi-imagem.js` do repositório mostra a rota e o filtro de licença) e os arquivos de figura do PMC. Se um host estiver bloqueado, não insista: use outro artigo.

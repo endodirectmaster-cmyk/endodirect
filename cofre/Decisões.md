@@ -1,6 +1,6 @@
 ---
 tags: [cofre, decisoes]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Decisões
@@ -8,6 +8,68 @@ atualizado: 2026-12-23
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🌟 QUARTO DEPOIMENTO NA PÁGINA INICIAL (2026-12-24, v686).** O aluno respondeu ao e-mail e autorizou o comentário com o nome dele; o
+  professor mandou o print. Entrou como quarto cartão, com as palavras dele.
+  - **Crédito:** ele ofereceu a patente e a instituição, ou "médico generalista pós-graduado em endocrinologia e metabologia, NÃO
+    ESPECIALISTA". Ficou "Médico generalista" com a instituição: a regra do CFM exige "NÃO ESPECIALISTA" ao lado da pós-graduação, e a
+    patente não precisava aparecer. O teste agora aceita quem não é endocrinologista e recusa pós-graduação no crédito.
+  - **Grade em duas colunas na tela larga:** com três, o quarto cartão ficava sozinho embaixo. No celular segue uma coluna.
+  - **Autorização por e-mail vale como a da janela**, desde que cite o texto exato e o nome. A frase nova da resposta (sobre a qualidade
+    das evidências) não foi publicada: o que ele autorizou foi o comentário anterior.
+- **🩺 OSCE: REPOSIÇÃO DE TESTOSTERONA, GINECOMASTIA E INFERTILIDADE MASCULINA NO AR (2026-12-23, só banco).** Banco: 53 de 114 temas. A
+  revisão corrigiu 7 falhas graves e o pente fino, mais 9: diretriz citada ao contrário (momento de dosar o undecanoato), critério que
+  aceitava orquiectomia por qualquer via, resposta certa com finasterida a mais saindo completa. Seis testes da correção por IA, todos
+  com o resultado esperado; função no 410 (v95), chave apagada.
+- **📚 CAPÍTULOS: 23 ITENS CORRIGIDOS A PARTIR DA REVISÃO DO OSCE (2026-12-23, só banco).** Professor: *"Aplicar os 24 itens"* (o 24º, o
+  protocolo do Ministério da Saúde para o carcinoma diferenciado, entrou à parte na aba Diretrizes). São 83 trocas exatas em 19
+  capítulos ou diretrizes e em seis aulas do EndoTEEM. Novidades de conteúdo: roteiro da amenorreia primária com tabela, doses da crise
+  adrenal na HAC por protocolo, conduta do DM2 na criança pela ADA 2027 e doses do raquitismo hipofosfatêmico.
+  - **A proposta aprovada também passa pelas três leituras.** O revisor achou falha grave em sete das 23 propostas que eu mesmo tinha
+    escrito, e o pente fino, mais três. Item aprovado pelo professor não quer dizer texto pronto.
+  - **Corrigir um trecho pode criar contradição com os vizinhos:** a ressalva "sem sintomas de excesso de catecolaminas" entrou num
+    parágrafo do incidentaloma, e nove outros trechos, em três textos, continuavam sem ela. Antes de gravar, buscar a mesma regra em
+    todo o capítulo, no capítulo gêmeo e na aula.
+  - **O que o professor não viu não entra de carona:** a dose menor de levotiroxina no idoso, achada pelo pente fino no mesmo parágrafo,
+    foi para a lista nova (item 25), à espera do "pode".
+  - Gravação às 20:21 UTC, fora da janela do radar: cópia `main-antes-capitulos-24itens-2026-12-23`, tabelas `bkp_cap24_20261223` e
+    `bkp_cap24_20261223_novo` (RLS ligada), md5 item a item; nenhuma outra chave do payload mudou.
+- **🩺 OSCE: QUARTO LOTE NO AR, TRÊS CASOS (2026-12-23, só banco).** Amiodarona, glicocorticoides e lítio. Banco: 50 de 114 temas (o
+  número não aparece para o aluno; a conta de 108 usada nos lotes anteriores estava errada). A revisão corrigiu 12 falhas graves e o
+  pente fino, mais 6.
+  - **O que apareceu de novo:** critério preso a uma diretriz só (recusava a prednisona do consenso brasileiro e a amilorida da
+    orientação de 2026); conduta certa que ignorava um exame de etapa anterior (tiazídico com cálcio alto); erro "perigoso" que era
+    recomendação de outra sociedade. Foi tudo para a `ORIENTACAO.md` da skill.
+  - Carga pela tabela de espera `endodirect_carga_espera`; a função voltou ao 410 (v93), com a chave apagada; duas figuras conferidas
+    byte a byte e seis testes da correção por IA com o resultado esperado.
+- **🩺 OSCE: TERCEIRO LOTE NO AR, NOVE CASOS (2026-12-23, só banco).** Hipercalcemia, osteomalácia, doença de Paget; amenorreia, hirsutismo,
+  infertilidade feminina; baixa estatura, hiperplasia adrenal congênita e diabetes na criança. Banco: 47 de 108 temas (o número não
+  aparece para o aluno). A revisão corrigiu 31 falhas graves e o pente fino, mais 12.
+  - **O que apareceu de novo:** fármaco que não existe mais no Brasil na resposta certa (calcitonina injetável); dose diária que o
+    corretor leria como dose única (HAC); dose aceita por dia e recusada quando escrita por semana (somatropina); critério que recusa
+    esquema usual. Foi tudo para a skill.
+  - **Leitura às cegas é às cegas mesmo:** uma mensagem minha ao leitor do pente fino, sobre a troca de uma figura, contou o achado
+    antes da hora. Recado sobre figura ou gabarito só depois que o leitor gravar a parte às cegas.
+  - Carga pela função `gravar-diretriz` (v90), que voltou ao 410 (v91), com a chave apagada; seis figuras conferidas byte a byte.
+- **🩺 OSCE: SEGUNDO LOTE NO AR, NOVE CASOS (2026-12-23, só banco).** Professor: *"casos clínicos agora. fazer mais"*. Incidentaloma
+  adrenal, hipopituitarismo, apoplexia hipofisária, carcinoma diferenciado de tireoide, tireoidites, emergências tireoidianas,
+  tratamento do DM2, hipoglicemia e pé. Banco: 38 de 108 temas (o número não aparece para o aluno).
+  - **O que cada leitura pegou:** a revisão, 38 falhas graves; o pente fino, mais 7. As mais repetidas: etapa que entrega a resposta
+    de outra, paciente em cima do corte de uma diretriz, pergunta que não diz qual diretriz vale e resposta perigosa que sairia
+    completa. Foram para a `ORIENTACAO.md` e o `MISTO.md` da skill.
+  - **Figura lida pela legenda do artigo:** um eletrocardiograma de flutter estava no caso como fibrilação atrial; a figura foi trocada.
+    A regra nova é ler a figura como quem laudaria o exame.
+  - Carga pela função `gravar-diretriz` (v88), que voltou ao 410 (v89), com a chave apagada; sete figuras conferidas byte a byte.
+- **🔎 AS TRÊS LEITURAS VALEM PARA TODO TEXTO NOVO DA PLATAFORMA (2026-12-23).** Professor: *"tudo que for escrito novo na
+  plataforma, seja algum capítulo, diretriz, flashcard, mapa mental, pode seguir esse modelo proposto, de escrever, passar por um
+  revisor independente e depois ter um pente fino"*. Até aqui, diretriz, aula e questão tinham redator e revisor; o pente fino só
+  existia no OSCE. Skill nova `tres-leituras`, com o trabalho do terceiro leitor por tipo (flashcard respondido antes de ver a
+  resposta, mapa lido como frase, fluxograma percorrido com três pacientes, questão resolvida sem gabarito). Atualizadas:
+  `diretriz-nova-pubmed`, `trilha-aula-emc`, `artigos-do-drive`, `casos-osce` e `mural-claude-code` (quem escreve não roda mais o
+  `gravar.sql`; quem roda é o leitor do pente fino), e o texto da tarefa mensal de diretrizes. Detalhe em [[Convenções de Trabalho]].
+- **📨 PROVAS DO TEEM SÓ PARA QUEM FAZ O CURSO (2026-12-23).** Uma aluna do Gold perguntou no suporte se as provas do TEEM com gabarito
+  estão na plataforma. Professor: *"as provas só estão disponíveis para os alunos que vão fazer o curso da prova de título"*. É a
+  resposta padrão daqui em diante. A mensagem saiu sem data nem preço, porque o EndoTEEM segue fechado, e foi marcada como
+  respondida no painel (backup `bkp_support_baixa_20261223`, RLS ligada).
 - **🔢 OSCE SEM A CONTAGEM DE CASOS (2026-12-23, v685).** Professor, com print da tela inicial: *"Não precisa informar quantos casos
   existem no [OSCE]. Então, retirar esses 29 casos."* `osceConta` não mostra mais número nenhum, nem o total nem os que faltam. Ao lado
   do botão ficam só "Em andamento", "Já feito" ou "Todos já feitos" e o aviso de tema gerado por IA; vazio, o espaço some no celular. O

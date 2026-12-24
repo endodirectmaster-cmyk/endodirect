@@ -20,4 +20,14 @@ Cada caso mistura múltipla escolha com **duas etapas dissertativas** (nem mais,
 - `comentario`, `ponto`, `fonte` e `apoio` seguem as regras de sempre. O que estava em `porQueNao` e ensina algo não se perde: vai para `erros` ou para o comentário.
 - Toda resposta certa por diretriz atual precisa caber em `esperado` + `criterio`. Teste: escreva 3 respostas de residentes (boa, incompleta, errada) e confira se a lista as separa.
 
+## O que o pente fino mais achou nas dissertativas (29 casos; não repita)
+1. **Critério que recusa conduta aceita por outra diretriz.** Prednisona no lugar da hidrocortisona, potássio em até 4 semanas (NICE), quatro pontos de glicemia em vez de seis, terapia cognitivo-comportamental nas ondas de calor, LH de controle no lugar das mamas. Para cada item essencial, procure a segunda diretriz e escreva no critério o que ela aceita.
+2. **Item essencial que a pergunta não solicita.** Prazo, diluição, quantidade, motivo, consentimento. A pergunta nomeia cada coisa cobrada; se não nomeia, o item não é essencial. Motivo embutido no item não se cobra: escreva "conta sem o motivo". Não cobre o que o enunciado já respondeu ("manter abstinência" em quem não bebe).
+3. **Resposta perigosa que sairia completa.** Escreva a resposta com todos os essenciais e mais uma conduta perigosa plausível naquele paciente (sangria e manter a dose de testosterona, levotiroxina supressiva, cinacalcete com cálcio normal, estrogênio no puerpério). Ela tem de cair em `erros` como perigosa ou ser excluída pelo critério.
+4. **Erro perigoso que pega resposta certa.** Descreva a conduta arriscada de fato ("suspender o denosumabe sem bisfosfonato em seguida"), nunca a simples omissão ("sem plano de saída").
+5. **Citar o número não é ter a conduta.** Se o item é "limite de 54% para rever o tratamento", diga no critério o que fazer com ele e o que não conta.
+
+6. **Dose sem teto.** A resposta certa com a dose dobrada saía completa (300 mCi, sulfonilureia em dose máxima, insulina a partir de 0,5 UI/kg ao dia, prednisona suspensa de uma vez). Para cada fármaco do `esperado`: o `criterio` diz a faixa aceita, somando as diretrizes atuais, e o excesso perigoso entra em `erros`.
+7. **Etapa seguinte dentro da lista.** O aluno lê `esperado`, `erros` e `comentario` ao terminar a etapa: nenhum deles pode trazer a resposta de uma etapa posterior.
+
 O resto da ORIENTACAO.md continua valendo. `confere.py` já conhece o formato e avisa quando o caso não tem as duas dissertativas.

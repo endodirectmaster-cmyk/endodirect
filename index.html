@@ -5945,10 +5945,13 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
 .lp-prof ul{list-style:none;padding:0;margin:0;text-align:left;display:flex;flex-direction:column;gap:.4rem}
 .lp-prof li{font-size:.78rem;color:#9aa3b2;line-height:1.4;display:flex;gap:.45rem}
 .lp-prof li::before{content:"•";color:#6f9bff;flex-shrink:0}
-/* DEPOIMENTOS DOS ALUNOS (08/12/2026). Só entra aqui o depoimento com a autorização marcada
-   pelo próprio aluno na janela "Seu depoimento" (campo "Autorizo o Endodirect a publicar este
-   depoimento, com o nome acima, na página inicial do site"), e com o nome como ele o escreveu. */
-.lp-depo{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1rem;max-width:960px;margin:0 auto}
+/* DEPOIMENTOS DOS ALUNOS (08/12/2026). Só entra aqui o depoimento com a autorização do próprio
+   aluno, marcada na janela "Seu depoimento" (campo "Autorizo o Endodirect a publicar este
+   depoimento, com o nome acima, na página inicial do site") ou dada por escrito em resposta ao
+   nosso e-mail (24/12/2026), e com o nome como ele o escreveu.
+   Com quatro cartões, a grade é de duas colunas: com 290px de mínimo eram três, e o quarto ficava
+   sozinho embaixo. */
+.lp-depo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:1rem;max-width:960px;margin:0 auto}
 .lp-depo figure{margin:0;background:#14203a;border:1px solid #223052;border-radius:16px;padding:1.3rem 1.35rem;display:flex;flex-direction:column;gap:.9rem}
 .lp-depo blockquote{margin:0;padding:0;border:0;color:#e6e9ef;font-size:.92rem;line-height:1.65;text-align:justify;text-align-last:left;-webkit-hyphens:none;hyphens:none}
 .lp-depo blockquote::before{content:"\201C";display:block;font-size:2.2rem;line-height:.6;color:#6f9bff;margin-bottom:.35rem}
@@ -6300,8 +6303,10 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
     </section>
     <!-- DEPOIMENTOS (08/12/2026). O aluno escreve na janela "Seu depoimento" (Dashboard) e marca
          a autorização; o depoimento chega no Suporte do painel e o professor decide se entra aqui.
-         ⚠️ Nada entra sem essa autorização, e o nome e a instituição são os que o próprio aluno
-         escreveu. Para acrescentar outro, basta copiar um <figure> e trocar o texto. -->
+         ⚠️ Nada entra sem essa autorização (na janela ou por e-mail), e o nome e a instituição são
+         os que o próprio aluno escreveu. Quem não tem o título não leva "Endocrinologista", e a
+         pós-graduação não aparece: pela regra do CFM, ela teria de vir com "NÃO ESPECIALISTA".
+         Para acrescentar outro, basta copiar um <figure> e trocar o texto. -->
     <section class="lp-section" id="depoimentos">
       <h2 class="lp-sec-title">O que dizem os alunos</h2>
       <div class="lp-depo">
@@ -6316,6 +6321,10 @@ html[data-theme="light"] .tb-perfil .tb-avatar{color:var(--blue)}
         <figure>
           <blockquote>Acho maravilhosa, atualizada, impecável, parabéns. Sou fã.</blockquote>
           <figcaption><b>Renata Xavier Frechiani de Castro Beragamin</b>Endocrinologista · UNIFESP · ES</figcaption>
+        </figure>
+        <figure>
+          <blockquote>Conteúdo, professores e questões nota mil!!!</blockquote>
+          <figcaption><b>Édino André Reghin</b>Médico generalista · Polícia Militar de Minas Gerais</figcaption>
         </figure>
       </div>
     </section>

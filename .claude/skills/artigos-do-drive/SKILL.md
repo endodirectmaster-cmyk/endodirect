@@ -63,8 +63,8 @@ pediu isso em 02/12/2026: *"não precisa ficar mandando diariamente aqui se houv
 Leia o arquivo (`download_file_content`; PDF grande, `pdftotext` depois de baixar) e decida pelo conteúdo:
 
 - **Diretriz, consenso, posicionamento ou "standards of care" de sociedade reconhecida** → siga a skill
-  `diretriz-nova-pubmed` a partir do passo 2 (triagem, "a plataforma já tem?", redator e revisor, gravação com
-  backup e guarda). O texto completo já está na mão, que é o que costuma travar aquela rotina.
+  `diretriz-nova-pubmed` a partir do passo 2 (triagem, "a plataforma já tem?", redator, revisor e pente fino, gravação
+  com backup e guarda). O texto completo já está na mão, que é o que costuma travar aquela rotina.
 - **Artigo que casa com item do Mural esperando texto** (falha `sem_texto` ou `sem_resumo` em
   `endodirect_mural_artigos`; case pelo DOI, pelo PMID ou pelo título) → use como texto-fonte e siga a skill
   `mural-claude-code`, etapa 4.

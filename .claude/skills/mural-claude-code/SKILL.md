@@ -20,7 +20,12 @@ caracteres. A ferramenta gera o `.sql` com backup, guarda e conferência por md5
 
 **Quem orquestra.** A rodada é ORQUESTRADA pela sessão principal (a que tem a ferramenta `Agent`): ela roda os SQL de
 leitura, as ferramentas `ler`/`candidatas`/`texto`, decide os lotes e lança **um subagente por lote, no máximo 3 ao mesmo
-tempo**; cada subagente escreve, valida e grava o **seu** `gravar.sql` (seção 7). Subagente não lança subagente.
+tempo** (seção 7). Subagente não lança subagente.
+
+**Três leituras antes de gravar (professor, 23/12/2026):** *"tudo que for escrito novo na plataforma [...] pode seguir esse
+modelo proposto, de escrever, passar por um revisor independente e depois ter um pente fino"*. Vale para o resumo do radar, a
+notícia, a página com o card e a discussão. Quem escreve valida, mas **não roda** o `gravar.sql`; quem roda é o leitor do pente
+fino, com `VEREDITO: PUBLICAR`. Papéis e método na skill `tres-leituras`; como isso entra aqui, na seção 7.
 
 **Regras do professor de 30/11/2026 que mandam item para o `radar_hidden` (nunca para o Mural):**
 - **Carta, resposta a carta** ("Reply to", "Response to …:", "Letter", "Comment on", "Correspondence"), **editorial,
@@ -201,8 +206,8 @@ comercial entram como um comunicado"*):**
    notícia velha que a trava de data do `classifyNews` descarta) é registrada em `endodirect_tarefa_cc_bkp`, etapa
    `news_fora`, chave = o id `news:…`, `antes` = a candidata vista (título, link, fonte, data): o SQL das chaves a exclui
    por 90 dias. Só decisões `fora` → o `gravar.sql` só registra (não toca o payload; vale também na janela do radar).
-5. Rode `gravar.sql` (fora das janelas, quando há notícia a inserir). Confira `gravada` e `confere` true (`situacao`
-   'fora' nas decisões registradas).
+5. Depois das duas leituras (seção 7; na checagem só de notícias, seção 8, passo 5), rode `gravar.sql` (fora das janelas,
+   quando há notícia a inserir). Confira `gravada` e `confere` true (`situacao` 'fora' nas decisões registradas).
 
 ## 4. Mural: página + card-infográfico dos artigos novos
 
@@ -288,8 +293,8 @@ corte é da ferramenta.
    de publicação do PubMed ou do Europe PMC, DOI do NEJM, página "L" da Oxford, título, tipo de estudo): não viram lote;
    vão para `$T/mural/ocultar.json` e `$T/mural/ocultar.sql` (radar_hidden com backup, `radar_oculto`). Rode o
    `ocultar.sql` fora das janelas do radar (ele mexe no payload) e confira `confere` true.
-3. Escrever: um subagente por lote, no máximo 3 ao mesmo tempo, pelo protocolo da seção 7 (com 1 ou 2 lotes, faça
-   você). Para cada artigo, `<pasta do lote>/<slug>.resposta.json` = exatamente `{"card":{…},"pagina":{…}}`.
+3. Escrever: um subagente por lote, no máximo 3 ao mesmo tempo, pelo protocolo da seção 7 (com 1 ou 2 lotes, escreva
+   você; as duas leituras seguintes são sempre de outros agentes). Para cada artigo, `<pasta do lote>/<slug>.resposta.json` = exatamente `{"card":{…},"pagina":{…}}`.
    - O card-infográfico é obrigatório: `titulo_card`, `objetivo`, `desfecho`, `resultado` com `grafico` ou `numeros`,
      e 2 a 4 `pratica`. Sem ele a ferramenta recusa (o site espera `card.resultado`).
    - Todo número tem de estar no texto, escrito com vírgula decimal ("8·7%" da Lancet = "8,7%"). Nada de calcular.
@@ -457,19 +462,32 @@ oculto, a discussão ficou órfã e precisa ser retirada.
 - Ordem: radar → notícias → Mural → discussões (o essencial primeiro; o modo essencial para depois da etapa 3). O modo
   só notícias (seção 8) é outra coisa: duas checagens curtas por dia, só da etapa 3.
 - Tetos por rodada: radar 60, notícias 6 (o do servidor), Mural 25 (fila + esgotados + journalrss, juntos), discussões 5.
-- **Orquestração (a sessão principal, que tem a ferramenta `Agent`):** prepara tudo (SQL de leitura e `ler`/`texto`),
-  lança **um subagente por lote, no máximo 3 ao mesmo tempo** (o 4º só quando um dos 3 terminar), e cada subagente
-  grava o **seu** `gravar.sql`. A principal não escreve resposta de lote que deu a um subagente e não junta os SQL dos
-  lotes (o `validar` da pasta de cima é só para conferir ou registrar as falhas no fim). Lotes: o pedido comum vai uma
-  vez por lote. **Protocolo do subagente:** recebe só o caminho da pasta do seu lote (nunca o texto colado no prompt) e
-  esta instrução: "Leia o lote.md (ou <slug>.pedido.md) desta pasta, escreva as respostas nos arquivos que ele indica,
-  rode `node .claude/skills/mural-claude-code/<ferramenta> validar <pasta>`, corrija as recusas e valide de novo, rode
-  o `gravar.sql` da pasta inteiro numa chamada do `mcp__Supabase__execute_sql` (projeto eutizblmrcypzyqzczgq; no Mural,
-  se o conector recusar o tamanho, um `<slug>.gravar.sql` por chamada; e o `ocultar.sql`, se houver, fora das janelas
-  do radar) e devolva uma linha: quantos gravados, quantos ocultados, quantos recusados e a conferência." Assim o SQL
-  grande (o texto vai inteiro nele) não passa pela conversa principal. Sem o conector no subagente, ele devolve o
-  caminho do `gravar.sql` e a principal roda.
-- Pouco trabalho (até ~10 itens do radar, 1–2 lotes do Mural, 1 discussão): faça você mesmo; subagente custa a partida.
+- **Orquestração (a sessão principal, que tem a ferramenta `Agent`):** prepara tudo (SQL de leitura e `ler`/`texto`) e
+  lança os agentes, **no máximo 3 ao mesmo tempo** (o 4º só quando um dos 3 terminar). A principal não escreve resposta de
+  lote que deu a um subagente e não junta os SQL dos lotes (o `validar` da pasta de cima é só para conferir ou registrar as
+  falhas no fim). Lotes: o pedido comum vai uma vez por lote. Cada agente recebe só o caminho da pasta, nunca o texto
+  colado no prompt.
+- **As três leituras, por pasta de lote** (o revisor e o leitor do pente fino podem pegar vários lotes de uma vez; o dia
+  inteiro cabe em um de cada quando o volume é o comum):
+  1. **Redator:** "Leia o lote.md (ou <slug>.pedido.md) desta pasta, escreva as respostas nos arquivos que ele indica, rode
+     `node .claude/skills/mural-claude-code/<ferramenta> validar <pasta>`, corrija as recusas e valide de novo. **Não rode
+     nenhum `gravar.sql` nem `ocultar.sql`.** Devolva uma linha: quantos escritos, quantos a ocultar, quantos recusados."
+  2. **Revisor (outro agente):** "Você não escreveu estes textos. Para cada item, abra a fonte (o texto do artigo no lote.md,
+     no <slug>.pedido.md ou no <slug>.fonte.json) e confira desenho, população, número de participantes, desfecho, direção e
+     tamanho do efeito, intervalo, unidade, nome de fármaco e de estudo, título e card. Corrija nos próprios arquivos de
+     resposta, registre o que mudou em `rev.md` e rode o `validar` de novo. Não grave nada no banco."
+  3. **Pente fino (terceiro agente):** "Leia primeiro só as respostas, como o aluno, e anote em `pente.md` o que parece
+     errado, exagerado ou contraditório (título × texto × card). Depois abra a fonte e, por último, o `rev.md`. Corrija.
+     Item com falha grave sem solução segura: tire a resposta do lote (renomeie <slug>.resposta.json para <slug>.segurada.json
+     ou retire o item do respostas.json) e escreva o motivo; ele volta sozinho no dia seguinte. Rode o `validar` pela última
+     vez e então o `gravar.sql` da pasta inteiro numa chamada do `mcp__Supabase__execute_sql` (projeto eutizblmrcypzyqzczgq;
+     no Mural, se o conector recusar o tamanho, um `<slug>.gravar.sql` por chamada; e o `ocultar.sql`, se houver, fora das
+     janelas do radar). Devolva uma linha: gravados, ocultados, recusados, segurados com o motivo, e a conferência."
+  Assim o SQL grande (o texto vai inteiro nele) não passa pela conversa principal. Sem o conector no subagente, ele devolve
+  o caminho do `gravar.sql` e a principal roda.
+- Pouco trabalho (até ~10 itens do radar, 1–2 lotes do Mural, 1 discussão): a principal escreve; o revisor e o leitor do
+  pente fino continuam sendo dois agentes diferentes, com todas as etapas do dia num pedido só.
+- Limite de uso curto: publica-se menos, nunca com menos leituras. O que não couber fica para o dia seguinte.
 - Nunca leia o payload inteiro (~9,7 MB): use só os SQL acima. Não releia o que a ferramenta já conferiu.
 
 ## 8. Modo só notícias (checagem das 09h43 e das 16h43 de Brasília)
@@ -477,8 +495,8 @@ oculto, a discussão ficou órfã e precisa ser retirada.
 Pedido do professor (30/11/2026): além da rodada diária completa (madrugada), duas checagens por dia SÓ de notícias
 regulatórias: aprovação de medicamento de endocrinologia pela Anvisa ou pela FDA (Breaking News) e, do site oficial da
 empresa, lançamento comercial (Comunicado). Mesmas fontes e categorias da etapa 3. Nesse modo **não** se faz radar,
-páginas do Mural nem discussões, e não se gasta mais que o necessário (sem `get_session`, sem subagente, sem ler a
-SKILL inteira de novo: só esta seção e a etapa 3). 09h43 de Brasília = 12h43 UTC; 16h43 = 19h43 UTC, a 7 minutos da
+páginas do Mural nem discussões, e não se gasta mais que o necessário (sem `get_session`, sem ler a SKILL inteira de novo: só
+esta seção e a etapa 3; subagente só quando há notícia a publicar, para as duas leituras do passo 5). 09h43 de Brasília = 12h43 UTC; 16h43 = 19h43 UTC, a 7 minutos da
 janela do radar (19:50–20:20 UTC): se o SQL recusar por "janela do radar", espere até 20h21 UTC (17h21 de Brasília) e
 rode o mesmo `gravar.sql` de novo.
 
@@ -495,7 +513,9 @@ rode o mesmo `gravar.sql` de novo.
 4. `node $F/noticias.js validar $T/news` → `gravar.sql` (aprovação sai como Breaking News com `pushPendente: true`
    quando a fonte é oficial; um por dia. Lançamento sai como Comunicado, sem push). Só `fora` → rode o `gravar.sql` assim mesmo (ele só
    registra as decisões `news_fora`, para não voltarem) e termine em silêncio.
-5. Rode `gravar.sql` e confira `gravada`/`confere`. **Com Breaking News, dispare o push na mesma hora:**
+5. Havendo aprovação, lançamento ou restrição a publicar: um revisor e, depois, um leitor do pente fino (dois agentes, pedido
+   de poucas linhas, com o link da fonte oficial) conferem órgão, data, fármaco, indicação, população e o português do título.
+   Só decisão `fora`: sem leitura extra. Com o veredito, rode `gravar.sql` e confira `gravada`/`confere`. **Com Breaking News, dispare o push na mesma hora:**
    `curl -s -X POST "https://www.endodirect.com.br/api/publico?rota=push-breaking"` (rota pública e idempotente: manda só o que o banco aponta, uma
    vez por notícia; chamar de novo não repete). Se a resposta não trouxer o item em `enviados`, diga por quê (teto
    diário, evento velho) e deixe: a rodada do radar manda o que sobrou. Relatório: uma linha por item ("Breaking News:

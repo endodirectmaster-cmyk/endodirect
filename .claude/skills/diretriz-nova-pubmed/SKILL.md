@@ -83,7 +83,9 @@ Baixou o PDF por 1, 2 ou 4? **Suba à pasta comum** (skill `artigos-do-drive`, "
 **Até 3 diretrizes por mês**, as de maior impacto primeiro (sociedade internacional grande, tema de prova,
 atualização de item antigo). As outras ficam "na fila" no registro e vão primeiro no mês seguinte.
 
-## 5. Escrever (redator) e conferir (revisor independente)
+## 5. Escrever (redator), conferir (revisor independente) e pente fino
+
+Três leitores diferentes, sempre (professor, 23/12/2026; skill `tres-leituras`).
 
 Siga o formato e a profundidade do piloto aprovado em 24/10/2026 (ver `cofre/Pendências.md`, "Piloto"), e as
 diretrizes completas atuais (ex.: "Tireoide e gestação", ATA 2026). Máximo de 3 agentes ao mesmo tempo.
@@ -142,6 +144,11 @@ Portanto, no passo 5:
 **Revisor** (outro subagente, sem ver o raciocínio do redator): confere cada recomendação e cada número
 (dose, corte, prazo, força, evidência) contra o texto completo, e as figuras em imagem. Classifica cada achado
 em grave ou menor. Aplique todos. Com algum grave sem solução clara, a diretriz não entra: vai ao professor.
+
+**Pente fino** (terceiro subagente, depois de aplicadas as correções): lê o item final como o aluno, sem abrir o registro da
+revisão; responde os flashcards antes de ver a resposta; percorre cada fluxograma com três pacientes inventados; lê cada nó do
+mapa como frase completa; procura contradição entre `resumo`, `pts`, `flashcards`, `mapa` e `fluxogramas`; só então confere na
+fonte e corrige. Termina em `VEREDITO: PUBLICAR` ou `VEREDITO: NÃO PUBLICAR`. Sem o primeiro, nada se grava.
 
 **Prévia**: renderize o `resumo` com o `mdToHtml` do app (prévia local do Playwright), no celular e no
 computador, e confira que não sobra marcação crua nem tabela quebrada.
