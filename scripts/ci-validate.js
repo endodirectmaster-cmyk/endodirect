@@ -2402,6 +2402,16 @@ try {
   fail('regressão do campo malformado falhou (verifique os Array.isArray em dirCardHTML):\n' + out);
 }
 
+// FLUXOGRAMA COM PERGUNTA DENTRO DE RESPOSTA (24/12/2026). A tela desenhava um só nível de ramos: em seis
+// capítulos o aluno lia a pergunta de dentro e não via as respostas dela.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-fluxograma-ramos.js')], { stdio: 'pipe' });
+  ok('fluxograma mostra as respostas da pergunta que está dentro de outra resposta');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão dos ramos do fluxograma falhou (verifique dfxRamosHTML no index.html):\n' + out);
+}
+
 // ⚠️ O gráfico de BARRAS tem uma armadilha própria: em português a vírgula separa
 //     itens e TAMBÉM é o separador decimal. "Semaglutida 2,4 mg" partido na
 //     vírgula vira dois itens, com o rótulo destruído e o número errado — por isso

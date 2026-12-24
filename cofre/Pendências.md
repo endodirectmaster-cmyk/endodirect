@@ -11,23 +11,24 @@ As trocas e as escolhas do professor foram gravadas em 23/12 (ver `Decisões.md`
 hiperaldosteronismo "HAS resistente ou com hipocalemia" (original fechado, 10.1210/clinem/dgaf284), e as contraindicações da
 semaglutida pela bula brasileira (site bloqueado na rede da sessão).
 
-## 🩺 BANCO DE CASOS DO OSCE: 59 DE 114 TEMAS NO AR (24/12/2026)
+## 🩺 BANCO DE CASOS DO OSCE: 62 DE 114 TEMAS NO AR (24/12/2026)
 
-Faltam 55 temas (a conta usa a regra da tela do aluno: capítulos dos Resumos, sem Endocrinologia Básica e sem estudos; a de 108 estava errada), que seguem por IA na tela do aluno, com aviso. A escrita continua em lotes de três pela skill `casos-osce`
+Faltam 52 temas (a conta usa a regra da tela do aluno: capítulos dos Resumos, sem Endocrinologia Básica e sem estudos; a de 108 estava errada), que seguem por IA na tela do aluno, com aviso. A escrita continua em lotes de três pela skill `casos-osce`
 (redator, revisor e pente fino às cegas). O professor delegou a aprovação: publicar só com `VEREDITO: PUBLICAR`. Não dizer aos
 alunos quantos casos existem.
 
 - **Ritmo (professor, 23/12, com o limite de uso renovado):** *"E em seguida já vai começando o outro e assim sucessivamente. Que agora está
   bem folgado."* Um lote começa quando o anterior libera vaga, sem perguntar. No máximo três agentes ao mesmo tempo.
-- **Em andamento (24/12):** HAC do adulto, carcinoma adrenocortical, incidentaloma hipofisário (revisão); hipertrigliceridemias e
-  hipercolesterolemias secundárias, HDL (redação).
-- **Ordem seguinte (pedidos prontos em scratchpad `osce/pedidos/`):** insulinoterapia, hiperglicemia hospitalar, idoso; transgeneridade; esporte; medular, hipofisite, craniofaringioma; atraso puberal, hipotireoidismo
+- **Em andamento (24/12):** hipertrigliceridemias e hipercolesterolemias secundárias, HDL (revisão); insulinoterapia, hiperglicemia
+  hospitalar, idoso (redação); três casos de transgeneridade (redação).
+- **Ordem seguinte (pedidos prontos em scratchpad `osce/pedidos/`):** esporte; medular, hipofisite, craniofaringioma; atraso puberal, hipotireoidismo
   congênito, raquitismo; psicofármacos, paraneoplásicas, iatrogênicas; monogênico, tecnologia, complicações; e os lotes 17 a 25, com os
   teóricos por último. Todos os temas que faltam já têm lote.
 - ✅ **Capítulos (professor, 23/12: "Aplicar os 24 itens"):** tudo no ar em 23/12, 20:22 UTC (ver `Decisões.md`).
-- **Itens 25 a 31 (aprovados pelo professor em 24/12, "Sim"), em revisão e pente fino antes de gravar:** levotiroxina no idoso e no cardiopata (Hipopituitarismo); cirurgia do
-  incidentaloma só pelo tamanho; interleucina-6 e sestamibi na amiodarona; amilorida no lítio; gonadectomia por causa (DDS);
-  macimorelina (aula 56); 3 semanas de antibiótico com margem óssea positiva.
+- ✅ **Itens 25 a 31 (professor, 24/12: "Sim"):** no ar em 24/12, 01:58 UTC (ver `Decisões.md`).
+- [ ] **Lista seguinte (itens 32 em diante), à espera de ser montada e do "pode":** achados dos casos do lote 5 ao 9 e das leituras dos itens
+  25 a 31, reunidos em scratchpad `osce/capitulos/lote5.md`. Os mais sérios: metanefrinas "em todo incidentaloma" nas aulas 19 e 20,
+  contra os capítulos; capítulo 102 com "remover o lítio" e tiazídico sem aviso de litemia; cortes de elastografia trocados na DHEM.
 
 ## ❓ PERGUNTAS AO PROFESSOR DEPOIS DA SEGUNDA LEVA (22/12/2026)
 

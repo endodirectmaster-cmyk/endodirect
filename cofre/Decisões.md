@@ -8,6 +8,29 @@ atualizado: 2026-12-24
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **📚 CAPÍTULOS: ITENS 25 A 31 NO AR (2026-12-24, 01:58 UTC, só banco).** Professor: *"Sim"*. São 60 trocas em nove capítulos ou
+  diretrizes e três aulas: levotiroxina no hipotireoidismo central, cirurgia do incidentaloma, amiodarona tipo 1 e tipo 2, amilorida no
+  lítio, gonadectomia por causa, macimorelina e margem óssea positiva.
+  - **As propostas aprovadas eram 20 trocas; foram ao ar 60.** O revisor achou 4 falhas graves e o pente fino, mais 5, em cima do texto que
+    eu tinha escrito e o professor aprovado. Quase todas eram a mesma regra sem a ressalva em outro cartão, mapa, fluxograma ou aula.
+  - **"> 4 cm, se heterogênea ou > 20 UH" ainda tinha duas leituras** (operar o nódulo de 3 cm com 30 UH). Critério composto se escreve
+    por extenso: "mais de 4 cm **que também é** heterogênea **ou tem** mais de 20 UH".
+  - **O fluxograma se confere na tela, não no JSON:** ver a entrada da v687, abaixo.
+  - Aba Diretrizes (itens 8 e 52) não depende do "pode"; nos capítulos entrou só o ponto aprovado e a mesma regra repetida. Os achados de
+    outro assunto foram para a lista seguinte (itens 32 em diante).
+  - Cópia `main-antes-capitulos-25a31-2026-12-24`; tabelas `bkp_cap7_20261224` e `bkp_cap7_20261224_novo` (RLS ligada). Os 30 campos
+    bateram com o md5 da leitura final; nenhuma outra chave do payload mudou. Função no 410 (v103), chave apagada.
+- **🔀 FLUXOGRAMA COM PERGUNTA DENTRO DE RESPOSTA (2026-12-24, v687).** O `dirFluxoHTML` desenhava um só nível de ramos. Em seis capítulos
+  (osteoporose, diagnóstico do diabetes, incidentaloma, fisiologia dos eixos, avaliação laboratorial e ganho de peso por fármacos) o aluno
+  lia "FRAX de alto risco?" e não via as respostas, embora estivessem gravadas. Quem achou foi o leitor do pente fino, que rodou a
+  função do próprio aplicativo em vez de ler o JSON.
+  - Agora a pergunta de dentro ocupa a linha inteira, com as respostas dela logo abaixo, na mesma moldura tracejada. O texto não mudou.
+  - A barra entre duas palavras longas pode quebrar a linha ("teriparatida/abaloparatida" estourava a caixa no celular).
+  - Teste `scripts/test-fluxograma-ramos.js`, ligado no `ci-validate`.
+- **🩺 OSCE: HAC DO ADULTO, CARCINOMA ADRENOCORTICAL E INCIDENTALOMA HIPOFISÁRIO NO AR (2026-12-24, só banco).** Banco: 62 de 114 temas. A
+  revisão corrigiu 14 falhas graves e o pente fino, mais 3, todas do mesmo tipo: item essencial que recusava conduta aceita por outra
+  norma em vigor (ciproterona do protocolo brasileiro de SOP, meta do mitotano escrita "acima de 14 mg/L", hidrocortisona só na indução).
+  Seis testes da correção por IA com o resultado esperado; duas figuras conferidas byte a byte.
 - **🩺 OSCE: BARIÁTRICA, SUPLEMENTAÇÃO, DHEM, GESTAÇÃO, OFTALMOPATIA E AUTONOMIA DA TIREOIDE NO AR (2026-12-23 e 24, só banco).** Banco: 59 de 114 temas.
   - **Segunda leitura às cegas:** em dois casos de obesidade o leitor tinha visto as letras certas antes (o `confere.py` as mostrava, e os
     pontos do revisor estavam num arquivo só). Outro leitor resolveu os dois sem gabarito: as letras bateram, mas ele provou que a figura
