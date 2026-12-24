@@ -8,6 +8,14 @@ atualizado: 2026-12-24
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🩺 OSCE: PSICOFÁRMACOS, PARANEOPLÁSICAS E IATROGÊNICAS NO AR (2026-12-24, 16:28 UTC, só banco).** Banco: 83 de 114 temas. A revisão
+  corrigiu 10 falhas graves e o pente fino, mais 9. O que voltou, para os próximos lotes:
+  - **Complicação que o próprio enredo cria tem de ser tratada nele:** hipercalemia de 6,1 mEq/L com onda T apiculada ficava sem gluconato de cálcio e com o
+    enalapril mantido.
+  - **Risco de suicídio:** avisar a família "se ela concordar" não basta como plano; a pessoa não fica só, e a psiquiatria é no mesmo dia (ABP 2021).
+  - **Interação de fármacos no critério:** eplerenona não conta em quem usa cetoconazol.
+  - **Registro no Brasil** conferido na base aberta da Anvisa (24/12): osilodrostate ativo desde dezembro de 2024; metirapona e mitotano sem registro ativo.
+  - Seis testes da correção por IA; uma figura CC BY conferida byte a byte; função no 410 (v119), chave apagada.
 - **🩺 OSCE: ATRASO PUBERAL, HIPOTIREOIDISMO CONGÊNITO E RAQUITISMO NO AR (2026-12-24, 15:31 UTC, só banco).** Banco: 80 de 114 temas. A
   revisão corrigiu 10 falhas graves e o pente fino, mais 8. O que voltou, para os próximos lotes:
   - **Bula brasileira e idade:** o cipionato de testosterona é contraindicado antes dos 18 anos; a combinação de quatro ésteres é a única com bula para
