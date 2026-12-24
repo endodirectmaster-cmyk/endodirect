@@ -17,7 +17,13 @@ semaglutida pela bula brasileira (site bloqueado na rede da sessão).
   no celular. As 2 linhas fazem parte do desenho aprovado em 13/12, por isso não mudei sozinho. Mudança pronta e testada (altura média do
   card no computador: 586 → 606 px) em scratchpad `rotulo/titulo-v689.patch`; o teste `test-mural-faixa-e-card-pronto.js` guarda as 2 linhas e
   precisa mudar junto. Imagem de antes e depois em scratchpad `titulo-card-antes-depois.png`.
-- [ ] **Capítulos, itens 32 a 65:** lista escrita, em revisão; depois pente fino e envio.
+- [ ] **Capítulos, itens 32 a 66 e 20 ajustes:** as três leituras terminaram com `VEREDITO: PUBLICAR`; página "Correções para aprovar" criada em
+  24/12, com o título do card do Mural junto. **Com o "pode":** rodar `cap8/aplica-cap8a.sql` passo a passo (fora das janelas do radar; 321 trocas
+  em 95 textos, já na tabela de espera, lote `cap8a`), levar os commits de `wt689` para a branch e publicar a v689; pedir F5 antes de ele editar
+  os mesmos capítulos. Se ele tirar algum item, gerar o lote de novo (`junta.py`, `fim-ajustes.json`). Os cartões embutidos no app e os da coleção
+  mudam juntos.
+- **Núcleo da IA:** com as cinco frases do item 65, sobram 505 caracteres até o corte (o mínimo é 500). **Nada mais entra sem cortar antes.** A
+  ressalva do extrato de feocromocitoma cita o núcleo e mudou junto; os 26 fatos com selo foram relidos.
 - [ ] **E-mail de agradecimento ao Édino:** texto pronto, só sai com o "sim".
 - [ ] **Cartões corrigidos que não chegavam ao aluno (item 66 da lista).** O verso corrigido no painel só valia para o baralho que ainda não tinha
   o cartão: 46 dos 533 cartões de agosto estavam assim, e 11 dos 240 embutidos no app (`FC_SEED`/`FC_MEMBER`) diferiam da coleção
@@ -41,9 +47,9 @@ alunos quantos casos existem.
   teóricos por último. Todos os temas que faltam já têm lote.
 - ✅ **Capítulos (professor, 23/12: "Aplicar os 24 itens"):** tudo no ar em 23/12, 20:22 UTC (ver `Decisões.md`).
 - ✅ **Itens 25 a 31 (professor, 24/12: "Sim"):** no ar em 24/12, 01:58 UTC (ver `Decisões.md`).
-- [ ] **Lista seguinte (itens 32 em diante), à espera de ser montada e do "pode":** achados dos casos do lote 5 ao 9 e das leituras dos itens
-  25 a 31, reunidos em scratchpad `osce/capitulos/lote5.md`. Os mais sérios: metanefrinas "em todo incidentaloma" nas aulas 19 e 20,
-  contra os capítulos; capítulo 102 com "remover o lítio" e tiazídico sem aviso de litemia; cortes de elastografia trocados na DHEM.
+- [ ] **Lista seguinte (itens 67 em diante), a montar:** o que os leitores acharam fora do ponto aprovado, reunido em scratchpad `cap8/seguinte.md` e
+  nas seções "Fora do lote" das leituras. Os mais sérios: testosterona com hematócrito acima de 54% (suspender, não reduzir), radioiodo com TSH normal
+  ou alto e captação depois de contraste ou amiodarona, 4 semanas sem espironolactona antes do rastreio (dois capítulos dizem 4 a 6).
 
 ## ❓ PERGUNTAS AO PROFESSOR DEPOIS DA SEGUNDA LEVA (22/12/2026)
 

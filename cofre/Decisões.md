@@ -8,6 +8,21 @@ atualizado: 2026-12-24
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **📖 ABA DIRETRIZES: AS CORREÇÕES DOS ITENS 32 EM DIANTE JÁ NO AR (2026-12-24, 08:59 UTC, só banco).** A aba não depende do "pode"; nos
+  capítulos, nas aulas, nos cartões e nos mapas a mesma lista espera a aprovação. São 49 trocas em 10 diretrizes, com redator, revisor e
+  pente fino:
+  - **Incidentaloma adrenal (15 trocas):** o washout sozinho não indica nem afasta cirurgia; massa indeterminada em criança, adolescente,
+    gestante ou adulto com menos de 40 anos; corte de tamanho unificado em **"≥ 4 cm que também é heterogênea ou tem mais de 20 UH"**, como na
+    R.2.5 da ESE/ENSAT 2023 (o resumo do artigo diz "> 4 cm"; vale a recomendação).
+  - **Hipófise:** ressonância a cada 2 a 3 anos no microincidentaloma; efeito de haste em geral abaixo de 100 ng/mL; no hipopituitarismo, a
+    hidrocortisona vem antes dos exames na suspeita de crise adrenal, e o teste de tolerância à insulina ganhou as contraindicações.
+  - **Lítio** (diabetes insípido e endocrinopatias por fármacos): não suspender sem a psiquiatria, amilorida isolada e litemia no idoso.
+  - Neuropatia por fibras finas e grossas; vigilância no carcinoma adrenocortical de baixo risco; cirurgia da obesidade pela Resolução CFM nº
+    2.429/2025; Resolução CFM nº 2.427/2025 "em vigor por decisão provisória do STF".
+  - **Acentos em quatro fluxogramas** ("NAO", ">="), vistos ao desenhar os 17 alterados com a função do aplicativo (09:01 UTC).
+  - Cópia `main-antes-cap8b-2026-12-24`; tabelas `bkp_cap8b_20261224`, `_novo` e `bkp_fluxo_acento_20261224` (RLS ligada); md5 dos 29 campos antes
+    e depois; só a chave `diretrizes` mudou.
+  - **Lição:** conferir campo a campo com `payload->chave->índice` por linha estoura o tempo do banco; o md5 se calcula por coleção.
 - **🩺 OSCE: INSULINOTERAPIA, HIPERGLICEMIA HOSPITALAR E DIABETES NO IDOSO NO AR (2026-12-24, 07:13 UTC, só banco).** Banco: 71 de 114
   temas. A revisão corrigiu 17 falhas graves e o pente fino, mais 5. O que voltou, para os próximos lotes:
   - **Dose sem o intervalo entre os passos:** "0,25 mg, depois 0,5 mg e 1 mg" deixava subir a semaglutida toda semana.
