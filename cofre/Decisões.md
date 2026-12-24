@@ -8,6 +8,12 @@ atualizado: 2026-12-24
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🖼️⚖️ FIGURA DO MURAL: SÓ CC BY OU CC0 (2026-12-24, ferramenta da rotina, sem release).** O `figura.js` da skill do Mural marcava
+  `pode: true` para qualquer licença que começasse com "CC", inclusive CC BY-NC-ND. É o mesmo engano de prefixo corrigido em 03/08 no
+  `parseLicense` (`lib/fulltext.js`), e contraria a regra de 16/07 (a plataforma é paga: "não comercial" não entra).
+  - **Nada a retirar:** as 19 figuras que já foram para os cards são CC BY 4.0, e as 54 do OSCE são CC BY. Apareceu hoje, com o primeiro
+    artigo aberto em CC BY-NC-ND da fila (esteatose na acromegalia): o card dele fica com dois slides.
+  - Agora a comparação é exata (`podeReproduzir`), e a skill diz isso no passo da figura.
 - **📚 CAPÍTULOS: ITENS 25 A 31 NO AR (2026-12-24, 01:58 UTC, só banco).** Professor: *"Sim"*. São 60 trocas em nove capítulos ou
   diretrizes e três aulas: levotiroxina no hipotireoidismo central, cirurgia do incidentaloma, amiodarona tipo 1 e tipo 2, amilorida no
   lítio, gonadectomia por causa, macimorelina e margem óssea positiva.
