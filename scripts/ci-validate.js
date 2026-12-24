@@ -1988,6 +1988,17 @@ try {
   fail('regressão do SOMP nos baralhos falhou:\n' + out);
 }
 
+// 17c-undecies-k2. A CORREÇÃO DO PROFESSOR CHEGA A QUEM JÁ TEM O CARTÃO (24/12/2026).
+//      O verso corrigido no painel só valia para baralho novo; e o cartão embutido no
+//      app, quando diferia da coleção, devolvia o texto antigo a cada carga.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-cartoes-corrigidos.js')], { stdio: 'pipe' });
+  ok('cartões corrigidos: o verso novo chega a quem já tem o cartão, sem mexer na revisão nem no card do aluno');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão dos cartões corrigidos falhou:\n' + out);
+}
+
 // ⚠️ AS PÁGINAS NO SERVIDOR. O importador manda PDF digitalizado como N imagens
 // de página, e até 26/08 a montagem desse pedido em `api/ai.js` era guardada só
 // por conferência de TEXTO do fonte. Texto não vê bloco fora de ordem, `type`
