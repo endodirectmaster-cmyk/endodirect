@@ -8,6 +8,15 @@ atualizado: 2026-12-24
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **📱 PÁGINA DO ARTIGO DO MURAL NO CELULAR (2026-12-24, v688).** Três defeitos da mesma origem, achados por um redator que conferiu a própria
+  página numa prévia:
+  - **A página inteira deslizava para o lado.** O `align-items:start` da grade larga continuava valendo na coluna única; a barra de seções,
+    que não quebra, ficava com 520 px. Em 223 páginas medidas a 360 e 390 px, todas tinham rolagem lateral (até 189 px); agora, nenhuma.
+  - **As barras da "Figura principal" viravam um ponto**, porque o bloco encolhia até o próprio texto. Com `align-items:stretch`, ocupam a largura.
+  - **O rótulo da barra saía cortado, também no computador** (367 das 537 páginas com gráfico): "Fratura maior, FRAX tradicional" e "Fratura
+    maior, com FRAXplus" apareciam iguais. Agora o rótulo fica na linha de cima, inteiro, como no card.
+  - Teste em `scripts/test-mural-celular.js`. **Lição:** trocar `display:grid` por `flex` numa media query não desfaz o `align-items` da regra
+    larga; medir `scrollWidth` do painel dentro do aplicativo, e não só o bloco solto.
 - **🩺 OSCE: TRÊS CASOS DE TRANSGENERIDADE NO AR (2026-12-24, 06:28 UTC, só banco).** Banco: 68 de 114 temas. Hormonização masculinizante,
   monitorização de longo prazo e adolescente. A revisão corrigiu 9 falhas graves e o pente fino, mais 4.
   - **Resolução CFM nº 2.427/2025, conferida antes de publicar (24/12):** o arquivo oficial do CFM diz que ela foi restabelecida por liminar
