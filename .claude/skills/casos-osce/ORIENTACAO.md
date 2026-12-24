@@ -87,7 +87,7 @@ Dois terços estavam no critério das dissertativas. A "Prova das seis respostas
 
 ## Erros do décimo segundo ao décimo quarto lote (24/12/2026)
 
-Nove casos, 62 falhas graves entre a revisão e o pente fino. As que mais voltaram:
+Nove casos, 43 falhas graves na revisão e 27 no pente fino. As que mais voltaram:
 
 1. **Parte da pergunta sem item essencial.** O retorno, o controle em horas, o plano se não melhorar e o que fazer se o quadro voltar estavam na pergunta e fora dos essenciais: a
    resposta sem eles saía completa. O contrário também: item essencial, ou intervalo exigido só no critério, que a pergunta não solicita.
