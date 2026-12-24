@@ -27,6 +27,13 @@ Log de decisões de produto e técnicas (mais recentes no topo).
   - Agora a pergunta de dentro ocupa a linha inteira, com as respostas dela logo abaixo, na mesma moldura tracejada. O texto não mudou.
   - A barra entre duas palavras longas pode quebrar a linha ("teriparatida/abaloparatida" estourava a caixa no celular).
   - Teste `scripts/test-fluxograma-ramos.js`, ligado no `ci-validate`.
+- **🩺 OSCE: LÍPIDES SECUNDÁRIOS E HDL NO AR, E DOIS CRITÉRIOS ALARGADOS (2026-12-24, 02:52 UTC, só banco).** Banco: 65 de 114 temas.
+  Hipertrigliceridemia secundária, hipercolesterolemia secundária e HDL muito baixo. A revisão corrigiu 10 falhas graves e o pente fino,
+  mais uma: "suspender a sinvastatina e iniciar ciprofibrato", com CK de 13 vezes o limite, saía completa.
+  - **Casos já no ar também se corrigem:** SOMP passou a aceitar a ciproterona do protocolo brasileiro de 2019 e hipopituitarismo, a faixa
+    de 10 a 25 mg de hidrocortisona e de 2,5 a 7,5 mg de prednisona. Quem apontou foi o leitor de outro lote; a mudança passou pelo
+    pente fino antes de voltar. Cópia em `endodirect_tarefa_cc_bkp`, etapa `osce_caso`.
+  - Oito testes da correção por IA com o resultado esperado; cinco figuras conferidas byte a byte; função no 410 (v105), chave apagada.
 - **🩺 OSCE: HAC DO ADULTO, CARCINOMA ADRENOCORTICAL E INCIDENTALOMA HIPOFISÁRIO NO AR (2026-12-24, só banco).** Banco: 62 de 114 temas. A
   revisão corrigiu 14 falhas graves e o pente fino, mais 3, todas do mesmo tipo: item essencial que recusava conduta aceita por outra
   norma em vigor (ciproterona do protocolo brasileiro de SOP, meta do mitotano escrita "acima de 14 mg/L", hidrocortisona só na indução).
