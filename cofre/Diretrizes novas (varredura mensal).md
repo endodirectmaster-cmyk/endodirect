@@ -1,6 +1,6 @@
 ---
 tags: [cofre, diretrizes, automacao]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Diretrizes novas (varredura mensal)
@@ -205,6 +205,11 @@ setembro, antes da 1ª varredura. O professor quis: **inserido em 22/12/2026**, 
 
 **Fila de 02/12:** 43072764 (consenso coreano-japonês de doença de Cushing) e 42962688 (IFSO, quem prescreve a
 farmacoterapia da obesidade) seguem na fila pelos mesmos motivos daquele dia.
+
+**Entrou na fila em 24/12:** 42684865, consenso WSOPRAS/ITEDS 2026 de doença ocular tireoidiana (Ophthalmic Plast Reconstr Surg,
+10.1097/IOP.0000000000003277), achado na revisão dos capítulos. Texto completo aberto no PMC (PMC13730303, CC BY-NC-ND: figura não se
+reproduz). Conferir em janeiro contra a ATA/ETA 2022, que a plataforma já tem: pulso com até 7,5 g por ciclo, prednisona com radioiodo conforme o
+risco e evidência insuficiente para o micofenolato, que o capítulo de Oftalmopatia e a aula 94 citam pela EUGOGO 2021.
 
 ## PMIDs vistos
 
