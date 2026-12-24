@@ -8,6 +8,14 @@ atualizado: 2026-12-24
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🩺 OSCE: OSSO, OVERTRAINING E RESPOSTAS AO EXERCÍCIO NO AR (2026-12-24, 22:42 UTC, só banco).** Banco: 98 de 114 temas; Endocrinologia do Esporte completa.
+  A revisão corrigiu 14 falhas graves e o pente fino, mais 3. O que voltou, para os próximos lotes:
+  - **Erro perigoso largo demais reprova conduta certa:** "prescrever antidepressivo e marcar retorno em semanas" pegava quem fazia o plano de segurança e
+    marcava retorno em 1 semana, como o próprio caso.
+  - **Manobra de exame que agrava a lesão:** o teste do salto não se faz em quem já sente dor ao caminhar.
+  - **Tema endócrino precisa de decisão endócrina:** o caso de respostas ao exercício ganhou a etapa dos hormônios colhidos na pista.
+  - **Hiponatremia do exercício (aguda):** não se baixa de novo o sódio; na forma crônica, sim. Cada caso diz de qual forma fala e que diretriz vale.
+  - Seis testes da correção por IA com o resultado esperado; duas figuras de licença aberta conferidas byte a byte; função no 410 (v129), chave apagada.
 - **🩺 OSCE: DISFUNÇÃO ERÉTIL, VITAMINA D E DIABETES TIPO 2 NO SUS NO AR (2026-12-24, 22:21 UTC, só banco).** Banco: 95 de 114 temas. A revisão corrigiu 16
   falhas graves e o pente fino, mais 7. O que voltou, para os próximos lotes:
   - **Resposta certa com um erro perigoso a mais saía completa:** nitrato na dor depois da sildenafila; vitamina D com data marcada para voltar, sem depender do

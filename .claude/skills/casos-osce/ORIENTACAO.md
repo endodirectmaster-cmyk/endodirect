@@ -126,6 +126,23 @@ Seis casos, 33 falhas graves na revisão e 21 no pente fino. As que mais voltara
 9. **Situação no Brasil lida em resultado de busca.** "Em análise na ANS" já tinha parecer desfavorável havia dois anos. Abra o documento oficial e ponha a data, ou retire a frase.
 10. **Crédito da figura.** O primeiro autor é o do arquivo do artigo (XML ou JSON do acervo aberto), e não o do resultado de busca.
 
+## Erros do décimo sétimo ao vigésimo lote (24/12/2026)
+
+Doze casos, 62 falhas graves na revisão e 20 no pente fino. As que mais voltaram:
+
+1. **Resposta certa com um erro perigoso a mais sai completa.** Nitrato na dor depois da sildenafila; vitamina D com data marcada para voltar, sem depender do exame; NPH da manhã somada à da
+   noite; caneta sem registro. Para cada dissertativa, some à resposta boa o erro que um colega cometeria e veja se a lista o pega.
+2. **Erro perigoso largo demais.** "Prescrever antidepressivo e marcar retorno em semanas" reprovava quem fez o plano de segurança e marcou retorno em 1 semana. Escreva o erro com o que o torna
+   perigoso ("com retorno só em 30 dias").
+3. **Critério que recusa a diretriz da própria pergunta.** Exames dos últimos 12 meses (EAU), divisão da dose de NPH (PCDT), 72 horas para repetir a creatinoquinase, 80.000 UI de lipase.
+4. **Segurança que contraria a regra geral.** "Não pare a estatina" não vale com urina escura; imagem normal não libera a dor abdominal depois de bypass; 17-hidroxiprogesterona normal não encerra
+   a vigilância do recém-nascido.
+5. **Achado de hoje se resolve hoje.** Hipoglicemia vista na consulta com o fármaco mantido por dias; exame pedido "com prioridade" e feito em 3 semanas. Dê o prazo e o que fica suspenso até lá.
+6. **Decisão que outro caso já ensina.** Compare as etapas com as dos casos vizinhos antes de escrever; troque a decisão, e não só o paciente.
+7. **Conta dita à família.** 25% é a chance de herdar as duas variantes; o efeito pode aparecer só em metade delas.
+8. **Norma ou rol em disputa.** Diga a data, o que vale hoje e que a resposta não depende do processo; repita a busca no dia de publicar.
+9. **Tema endócrino, decisão endócrina.** O caso não pode ficar só no sódio, na enzima ou no comprimido de outra área.
+
 ## Linguagem (regras do professor)
 - Português do Brasil, registro médico formal e direto. Títulos nominais e curtos. Vírgula decimal, unidades usadas no Brasil.
 - Fármacos pela denominação comum brasileira, sem nome comercial.
