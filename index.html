@@ -3749,7 +3749,7 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 .dfx-title{font-size:.92rem;font-weight:800;color:var(--tx);margin:1rem 0 .1rem;display:flex;align-items:center;gap:.4rem}
 .dfx-src{font-size:.72rem;color:var(--t3);font-weight:600;margin-bottom:.55rem}
 .dfx-flow{display:flex;flex-direction:column;align-items:center;gap:0}
-.dfx-node{border-radius:11px;padding:.55rem .9rem;font-size:.82rem;line-height:1.42;max-width:540px;width:100%;text-align:center;box-sizing:border-box}
+.dfx-node{border-radius:11px;padding:.55rem .9rem;font-size:.82rem;line-height:1.42;max-width:540px;width:100%;text-align:center;box-sizing:border-box;overflow-wrap:anywhere}
 /* Paleta com variedade (cores fixas p/ funcionar no tema claro e escuro):
    início = navy escuro; ação = caixa CLARA c/ texto escuro; decisão = azul;
    fim (conduta) = verde claro c/ texto verde-escuro. Alterna claro/escuro. */
@@ -3760,8 +3760,10 @@ input.dmm-inp-subsub{flex:1;min-width:0;background:transparent;color:var(--t2);f
 .dfx-arrow{color:var(--t3);font-size:1.05rem;line-height:1;margin:.26rem 0}
 .dfx-branches{display:flex;gap:.7rem;width:100%;max-width:680px;justify-content:center;flex-wrap:wrap;margin-top:.1rem}
 .dfx-branch{flex:1 1 210px;display:flex;flex-direction:column;align-items:center;gap:.3rem;min-width:190px}
-.dfx-branch-label{font-size:.7rem;font-weight:800;letter-spacing:.03em;padding:.12rem .62rem;border-radius:999px;background:var(--s2);color:var(--tx);border:1px solid var(--bd2)}
+.dfx-branch-label{font-size:.7rem;font-weight:800;letter-spacing:.03em;text-align:center;padding:.12rem .62rem;border-radius:999px;background:var(--s2);color:var(--tx);border:1px solid var(--bd2)}
 .dfx-branch .dfx-node{font-size:.78rem;padding:.5rem .7rem}
+/* Pergunta dentro de uma resposta: a linha inteira, com as respostas dela logo abaixo, dentro da mesma moldura */
+.dfx-branch.dfx-tem-sub,.dir-card .dfx-branch.dfx-tem-sub{flex-basis:100%;box-sizing:border-box;border:1.5px dashed var(--bd2);border-radius:13px;padding:.55rem}
 @media(max-width:760px){
   /* Resumo das diretrizes justificado no mobile (só os parágrafos de texto) */
   .dir-card .dir-texto p{text-align:justify;text-align-last:left}
@@ -27363,7 +27365,21 @@ var __dmapRaf=0;
 function scheduleDmap(){if(__dmapRaf)return;__dmapRaf=requestAnimationFrame(function(){__dmapRaf=0;drawAllDmaps();});}
 try{window.addEventListener('resize',function(){scheduleDmap();});}catch(e){}
 // Fluxograma(s) recriado(s) em português: lista de {titulo, fonte?, nos:[{tipo,texto,ramos?}]}.
-// tipo: 'inicio' | 'acao' | 'decisao' | 'fim'. Decisão mostra ramos [{rotulo,texto,tipo?}] lado a lado.
+// tipo: 'inicio' | 'acao' | 'decisao' | 'fim'. Decisão mostra ramos [{rotulo,texto,tipo?,ramos?}] lado a lado.
+// 24/12/2026: o ramo que é outra pergunta desenha também as respostas dela. Antes a tela mostrava a pergunta sem
+// as respostas (osteoporose, diagnóstico do diabetes e outros quatro capítulos). Ocupa a linha inteira: ver .dfx-tem-sub.
+// A barra entre duas palavras longas pode quebrar a linha ("teriparatida/abaloparatida" estourava no celular); "µg/dL", não.
+// O sinal não se separa do número: "massa >" numa linha e "4 cm" na outra.
+function dfxTexto(t){return esc(t||'').replace(/([A-Za-zÀ-ÿ]{5,})\/(?=[A-Za-zÀ-ÿ]{5,})/g,'$1/<wbr>').replace(/(&gt;|&lt;|≤|≥) (?=[−-]?\d)/g,'$1&nbsp;');}
+function dfxRamosHTML(ramos,nivel){
+  return '<div class="dfx-branches">'+ramos.map(function(r){
+    if(!r)return '';
+    var tipo=['inicio','acao','decisao','fim'].indexOf(r.tipo)>=0?r.tipo:'fim';
+    var sub=(tipo==='decisao'&&Array.isArray(r.ramos)&&r.ramos.length&&nivel<4)?dfxRamosHTML(r.ramos,nivel+1):'';
+    return '<div class="dfx-branch'+(sub?' dfx-tem-sub':'')+'">'+(r.rotulo?'<span class="dfx-branch-label">'+esc(r.rotulo)+'</span>':'')
+      +'<div class="dfx-node dfx-'+tipo+'">'+dfxTexto(r.texto)+'</div>'+sub+'</div>';
+  }).join('')+'</div>';
+}
 function dirFluxoHTML(flx){
   if(!flx||!flx.length)return '';
   var arrow='<div class="dfx-arrow">▼</div>';
@@ -27376,14 +27392,8 @@ function dirFluxoHTML(flx){
     html+='<div class="dfx-flow">';
     nos.forEach(function(n,i){
       var cls='dfx-'+(['inicio','acao','decisao','fim'].indexOf(n.tipo)>=0?n.tipo:'acao');
-      html+='<div class="dfx-node '+cls+'">'+esc(n.texto||'')+'</div>';
-      if(n.tipo==='decisao'&&n.ramos&&n.ramos.length){
-        html+='<div class="dfx-branches">'+n.ramos.map(function(r){
-          var rcls='dfx-'+(['inicio','acao','decisao','fim'].indexOf(r.tipo)>=0?r.tipo:'fim');
-          return '<div class="dfx-branch">'+(r.rotulo?'<span class="dfx-branch-label">'+esc(r.rotulo)+'</span>':'')
-            +'<div class="dfx-node '+rcls+'">'+esc(r.texto||'')+'</div></div>';
-        }).join('')+'</div>';
-      }
+      html+='<div class="dfx-node '+cls+'">'+dfxTexto(n.texto)+'</div>';
+      if(n.tipo==='decisao'&&Array.isArray(n.ramos)&&n.ramos.length)html+=dfxRamosHTML(n.ramos,1);
       if(i<nos.length-1)html+=arrow;
     });
     html+='</div>';

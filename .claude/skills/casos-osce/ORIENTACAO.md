@@ -62,6 +62,16 @@ Quase metade dos casos chegou ao pente fino com falha grave, mesmo depois da rev
 6. **Teste diagnóstico com o corte de outro contexto.** "Menos de 50% de aumento confirma resistência à vasopressina" também descreve a deficiência parcial. Confira o corte na fonte e diga o que fica no meio.
 7. **Diretriz citada ao contrário.** A frase da ATA valia para o doente instável, e o caso dizia estável. Copie o trecho literal no `apoio` antes de resumir.
 
+## Erros do quinto ao sétimo lote (29 falhas graves na revisão e 21 no pente fino, em 9 casos)
+1. **Figura que não mostra o achado de que a letra depende.** A lavagem do nódulo só existia na legenda do artigo; a seta "do músculo" apontava o nervo óptico. Abra a figura a 390 px e descreva só o que se vê. Se o achado decide a resposta, o texto do caso também o descreve.
+2. **Dado do paciente que nenhum critério usa.** Taxista com gliclazida e cerveja no sábado; ibuprofeno antes do bypass. Para cada fármaco, hábito e profissão do enredo, veja se a resposta que os ignora sairia completa.
+3. **Remédio a mais que mascara o exame** (finasterida antes da avaliação urológica) e **técnica errada aceita por critério largo** ("orquiectomia por qualquer via"). Todo "aceitar qualquer" exige a lista do que não conta.
+4. **Regra absoluta sem a exceção de segurança.** "Nenhuma glicose antes da tiamina", sem a hipoglicemia. "Infusão de 1 g é erro", sem a neuropatia óptica.
+5. **Dose sem dizer do quê:** sal ou elementar (selenito, zinco, cálcio, ferro), total com a dieta ou só o suplemento.
+6. **Consenso já substituído.** Baveno VII depois do Baveno VIII. Antes de citar, procure a edição mais nova no PubMed.
+7. **Frase de estudo sem o contraste da mesma fonte.** "Nenhum homem chegou à espermatogênese em 12 meses", sem dizer que as outras séries, mais longas, chegam a 70% ou mais.
+8. **O enredo faz o contrário do que o comentário ensina.** A biópsia dispensada em quem tem pai com câncer de próstata. Leia o `novo` de cada etapa contra o comentário da anterior.
+
 ## Linguagem (regras do professor)
 - Português do Brasil, registro médico formal e direto. Títulos nominais e curtos. Vírgula decimal, unidades usadas no Brasil.
 - Fármacos pela denominação comum brasileira, sem nome comercial.
