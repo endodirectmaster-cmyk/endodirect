@@ -8,6 +8,15 @@ atualizado: 2026-12-24
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🩺 OSCE: TRÊS CASOS DE TRANSGENERIDADE NO AR (2026-12-24, 06:28 UTC, só banco).** Banco: 68 de 114 temas. Hormonização masculinizante,
+  monitorização de longo prazo e adolescente. A revisão corrigiu 9 falhas graves e o pente fino, mais 4.
+  - **Resolução CFM nº 2.427/2025, conferida antes de publicar (24/12):** o arquivo oficial do CFM diz que ela foi restabelecida por liminar
+    na Reclamação 84.653, até decisão final do STF; sem mérito na ADI 7806 e na ADPF 1221, e sem notícia de nova suspensão. Nenhuma
+    resposta certa depende da vigência, e as frases sobre a norma trazem a data. **Se ela cair,** retirar o caso `trans-adolescente-01` até
+    revisar; nos outros dois troca-se só a frase "em vigor em dezembro de 2026".
+  - **O critério dispensava reavaliar o risco de autolesão no dia de uma notícia ruim.** O leitor às cegas escreveu essa avaliação como
+    primeira conduta, e a lista a dava como desnecessária. Agora é item essencial.
+  - Seis testes da correção por IA com o resultado esperado; sem figura nestes casos; função no 410 (v107), chave apagada.
 - **🖼️⚖️ FIGURA DO MURAL: SÓ CC BY OU CC0 (2026-12-24, ferramenta da rotina, sem release).** O `figura.js` da skill do Mural marcava
   `pode: true` para qualquer licença que começasse com "CC", inclusive CC BY-NC-ND. É o mesmo engano de prefixo corrigido em 03/08 no
   `parseLicense` (`lib/fulltext.js`), e contraria a regra de 16/07 (a plataforma é paga: "não comercial" não entra).
