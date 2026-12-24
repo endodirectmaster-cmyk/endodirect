@@ -8,6 +8,15 @@ atualizado: 2026-12-24
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🩺 OSCE: ATRASO PUBERAL, HIPOTIREOIDISMO CONGÊNITO E RAQUITISMO NO AR (2026-12-24, 15:31 UTC, só banco).** Banco: 80 de 114 temas. A
+  revisão corrigiu 10 falhas graves e o pente fino, mais 8. O que voltou, para os próximos lotes:
+  - **Bula brasileira e idade:** o cipionato de testosterona é contraindicado antes dos 18 anos; a combinação de quatro ésteres é a única com bula para
+    adolescentes (Conitec, relatório 1.101, maio de 2026) e entrou no SUS em junho de 2026 só para o hipogonadismo hipogonadotrófico orgânico.
+  - **Unidade trocada escrita no critério:** "50 mg" de levotiroxina e "0,25 µg/kg" de calcitriol não contam.
+  - **Figura que entregava a resposta** pelo título ou pelo resumo do artigo: duas trocadas.
+  - A lista "Erros do décimo segundo ao décimo quarto lote" entrou na `ORIENTACAO.md` da skill, e o caminho das figuras pelo acervo aberto do PMC, no
+    `IMAGENS.md`.
+  - Seis testes da correção por IA; duas figuras CC BY conferidas byte a byte; função no 410 (v117), chave apagada.
 - **🩺 OSCE: CARCINOMA MEDULAR, HIPOFISITE E CRANIOFARINGIOMA NO AR (2026-12-24, 14:38 UTC, só banco).** Banco: 77 de 114 temas. A revisão
   corrigiu 19 falhas graves e o pente fino, mais 10. O que voltou, para os próximos lotes:
   - **Parte da pergunta sem item essencial:** o sódio em horas, o plano se a diurese voltar, a reavaliação precoce da visão. Sem ela, a resposta saía

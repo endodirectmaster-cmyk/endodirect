@@ -85,6 +85,27 @@ Dois terços estavam no critério das dissertativas. A "Prova das seis respostas
 9. **Fármaco sem registro no Brasil** sem dizer como o paciente o obteve; **resposta que depende da vigência de uma norma** em disputa judicial (pergunte pelo texto da norma, e a situação vai para o comentário, com data).
 10. **Figura:** dois painéis lado a lado ficam com 195 px no celular (use um, com 700 px ou mais); sexo e idade do paciente iguais aos da figura; o achado que decide a letra também no laudo escrito.
 
+## Erros do décimo segundo ao décimo quarto lote (24/12/2026)
+
+Nove casos, 62 falhas graves entre a revisão e o pente fino. As que mais voltaram:
+
+1. **Parte da pergunta sem item essencial.** O retorno, o controle em horas, o plano se não melhorar e o que fazer se o quadro voltar estavam na pergunta e fora dos essenciais: a
+   resposta sem eles saía completa. O contrário também: item essencial, ou intervalo exigido só no critério, que a pergunta não solicita.
+2. **Engano tentador fora de `erros`.** Somar dois fármacos da mesma ação; triplicar a hidrocortisona para tratar inflamação; dobrar a dose depois de corrigir a causa; liberar por 30
+   dias quem tem bilirrubina de 14 mg/dL; voltar ao leite de vaca com a alergia em aberto. Escreva a resposta de quem errou de boa-fé e veja se a lista a pega.
+3. **Critério mais apertado que a fonte do próprio caso.** Carboidrato por hora, 100 mg de testosterona, 80 mg/kg/dia de fosfato, correção acima de 250 mg/dL. Abra a tabela citada e
+   aceite a faixa inteira dela.
+4. **Unidade trocada e dose de adulto.** O critério tem de recusar por escrito "50 mg" de levotiroxina e "0,25 µg/kg" de calcitriol.
+5. **Bula brasileira e idade.** Cipionato de testosterona é contraindicado antes dos 18 anos; agonista de GLP-1 a partir dos 12 anos exige obesidade e mais de 60 kg. Confira se a pessoa do
+   caso cabe na bula do que recebe.
+6. **Acesso ao fármaco com fonte oficial e data.** O enredo dava liminar para um fármaco que a ANS já tinha recusado. Confira Anvisa, lista da ANS e Conitec, e escreva a data.
+7. **Norma que muda em data conhecida.** Diga "em vigor em dezembro de 2026" e anote no cofre quando reler.
+8. **Exame de segurança que o enredo não repetiu:** creatinina na colestase, reexame do lactente com 188 bpm, fósforo antes do burosumabe, sódio em horas depois de suspender a
+   desmopressina.
+9. **Contas que mudam com o tempo do caso.** Peso, altura, superfície e dose por quilo são refeitos em cada etapa, com o peso daquele dia.
+10. **Figura que entrega ou engana.** Artigo com o diagnóstico no título ou no resumo, imagem com textura refeita, figura pequena ampliada, laudo do texto que não bate com o tamanho do
+    que se vê.
+
 ## Linguagem (regras do professor)
 - Português do Brasil, registro médico formal e direto. Títulos nominais e curtos. Vírgula decimal, unidades usadas no Brasil.
 - Fármacos pela denominação comum brasileira, sem nome comercial.
