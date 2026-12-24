@@ -8,12 +8,12 @@ atualizado: 2026-12-24
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
-- **🩺 OSCE: CIRURGIA BARIÁTRICA, GESTAÇÃO, OFTALMOPATIA E AUTONOMIA DA TIREOIDE NO AR (2026-12-23 e 24, só banco).** Banco: 57 de 114 temas.
+- **🩺 OSCE: BARIÁTRICA, SUPLEMENTAÇÃO, DHEM, GESTAÇÃO, OFTALMOPATIA E AUTONOMIA DA TIREOIDE NO AR (2026-12-23 e 24, só banco).** Banco: 59 de 114 temas.
   - **Segunda leitura às cegas:** em dois casos de obesidade o leitor tinha visto as letras certas antes (o `confere.py` as mostrava, e os
     pontos do revisor estavam num arquivo só). Outro leitor resolveu os dois sem gabarito: as letras bateram, mas ele provou que a figura
-    da etapa 6 da DHEM não mostrava a lavagem que definia a resposta. Os dois ficaram fora do ar até a correção. O `confere.py` agora só
+    da etapa 6 da DHEM não mostrava a lavagem que definia a resposta. Os dois ficaram fora do ar até a correção (a DHEM ganhou outra figura, com a lavagem visível, e o nódulo passou a 3,6 cm). O `confere.py` agora só
     mostra as letras com `--letras`.
-  - Oito testes da correção por IA, todos com o resultado esperado; função no 410 (v99), chave apagada; três figuras conferidas byte a byte.
+  - Doze testes da correção por IA, todos com o resultado esperado; função no 410 (v101), chave apagada; cinco figuras conferidas byte a byte.
 - **🌟 QUARTO DEPOIMENTO NA PÁGINA INICIAL (2026-12-24, v686).** O aluno respondeu ao e-mail e autorizou o comentário com o nome dele; o
   professor mandou o print. Entrou como quarto cartão, com as palavras dele.
   - **Crédito:** ele ofereceu a patente e a instituição, ou "médico generalista pós-graduado em endocrinologia e metabologia, NÃO

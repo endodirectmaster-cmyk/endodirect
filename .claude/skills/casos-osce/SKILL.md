@@ -72,6 +72,10 @@ estudo com ano no nome e sem Endocrinologia Básica).
 
 Corrigir um caso no ar: mudança de conteúdo clínico passa pelo pente fino de novo antes de voltar.
 
+**Leitura às cegas comprometida** (o leitor viu a letra certa ou um achado antes de responder): outro agente resolve o caso só com o
+`cego/` e as figuras, sem corrigir nada. Em 24/12 isso achou uma questão discutível num caso já com `PUBLICAR`. Quem fez a leitura pode
+corrigir, e as mudanças são conferidas por um leitor que não as escreveu.
+
 ## Depois
 
 Achado em capítulo da plataforma não se corrige daqui: entra na lista para o professor, com o trecho atual, a correção e a fonte.
