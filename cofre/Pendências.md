@@ -1,6 +1,6 @@
 ---
 tags: [cofre, pendencias]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Pendências
@@ -26,7 +26,7 @@ alunos quantos casos existem.
   congênito, raquitismo; psicofármacos, paraneoplásicas, iatrogênicas; monogênico, tecnologia, complicações; e os lotes 17 a 25, com os
   teóricos por último. Todos os temas que faltam já têm lote.
 - ✅ **Capítulos (professor, 23/12: "Aplicar os 24 itens"):** tudo no ar em 23/12, 20:22 UTC (ver `Decisões.md`).
-- **Lista nova para o professor, itens 25 a 31 (sem "pode" ainda):** levotiroxina no idoso e no cardiopata (Hipopituitarismo); cirurgia do
+- **Itens 25 a 31 (aprovados pelo professor em 24/12, "Sim"), em revisão e pente fino antes de gravar:** levotiroxina no idoso e no cardiopata (Hipopituitarismo); cirurgia do
   incidentaloma só pelo tamanho; interleucina-6 e sestamibi na amiodarona; amilorida no lítio; gonadectomia por causa (DDS);
   macimorelina (aula 56); 3 semanas de antibiótico com margem óssea positiva.
 

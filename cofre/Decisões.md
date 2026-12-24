@@ -1,6 +1,6 @@
 ---
 tags: [cofre, decisoes]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # Decisões
@@ -8,6 +8,14 @@ atualizado: 2026-12-23
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🌟 QUARTO DEPOIMENTO NA PÁGINA INICIAL (2026-12-24, v686).** O aluno respondeu ao e-mail e autorizou o comentário com o nome dele; o
+  professor mandou o print. Entrou como quarto cartão, com as palavras dele.
+  - **Crédito:** ele ofereceu a patente e a instituição, ou "médico generalista pós-graduado em endocrinologia e metabologia, NÃO
+    ESPECIALISTA". Ficou "Médico generalista" com a instituição: a regra do CFM exige "NÃO ESPECIALISTA" ao lado da pós-graduação, e a
+    patente não precisava aparecer. O teste agora aceita quem não é endocrinologista e recusa pós-graduação no crédito.
+  - **Grade em duas colunas na tela larga:** com três, o quarto cartão ficava sozinho embaixo. No celular segue uma coluna.
+  - **Autorização por e-mail vale como a da janela**, desde que cite o texto exato e o nome. A frase nova da resposta (sobre a qualidade
+    das evidências) não foi publicada: o que ele autorizou foi o comentário anterior.
 - **🩺 OSCE: REPOSIÇÃO DE TESTOSTERONA, GINECOMASTIA E INFERTILIDADE MASCULINA NO AR (2026-12-23, só banco).** Banco: 53 de 114 temas. A
   revisão corrigiu 7 falhas graves e o pente fino, mais 9: diretriz citada ao contrário (momento de dosar o undecanoato), critério que
   aceitava orquiectomia por qualquer via, resposta certa com finasterida a mais saindo completa. Seis testes da correção por IA, todos
