@@ -8,6 +8,16 @@ atualizado: 2026-12-24
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🩺 OSCE: ANABOLIZANTES, DIABETES E EXERCÍCIO E DOPING NO AR (2026-12-24, 13:12 UTC, só banco).** Banco: 74 de 114 temas. A revisão corrigiu
+  14 falhas graves e o pente fino, mais 9. O que voltou, para os próximos lotes:
+  - **O retorno também é essencial.** "Avaliei o risco e volta em 3 meses", em homem triste que fala em recair, saía completa; agora a reavaliação em até
+    cerca de 4 semanas conta como item essencial.
+  - **Alta perigosa fora da lista de erros:** icterícia com bilirrubina de 14 mg/dL liberada por 30 dias sem repetir exame.
+  - **Critério mais apertado que a própria fonte:** carboidrato por hora na corrida e correção acima de 250 mg/dL (tabela 4 da SBD).
+  - **Norma com data:** o Código Mundial Antidopagem e o Padrão de AUT mudam em 01/01/2027; as etapas 4 e 5 do caso de doping dizem "em vigor em
+    dezembro de 2026". **Reler em janeiro.**
+  - Nenhum caso ensina ciclo, dose de abuso, esquema pós-ciclo ou modo de escapar do exame.
+  - Seis testes da correção por IA com o resultado esperado; três figuras CC BY conferidas byte a byte; função no 410 (v113), chave apagada.
 - **📖 ABA DIRETRIZES: AS CORREÇÕES DOS ITENS 32 EM DIANTE JÁ NO AR (2026-12-24, 08:59 UTC, só banco).** A aba não depende do "pode"; nos
   capítulos, nas aulas, nos cartões e nos mapas a mesma lista espera a aprovação. São 49 trocas em 10 diretrizes, com redator, revisor e
   pente fino:
