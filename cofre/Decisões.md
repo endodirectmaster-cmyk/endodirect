@@ -8,6 +8,15 @@ atualizado: 2026-12-24
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🩺 OSCE: CARCINOMA MEDULAR, HIPOFISITE E CRANIOFARINGIOMA NO AR (2026-12-24, 14:38 UTC, só banco).** Banco: 77 de 114 temas. A revisão
+  corrigiu 19 falhas graves e o pente fino, mais 10. O que voltou, para os próximos lotes:
+  - **Parte da pergunta sem item essencial:** o sódio em horas, o plano se a diurese voltar, a reavaliação precoce da visão. Sem ela, a resposta saía
+    completa.
+  - **Acesso ao fármaco conferido na fonte oficial:** a ANS recusou o selpercatinibe em 04/07/2025, e a tese do STF na ADI 7265 (18/09/2025) exige que não
+    haja recusa da agência. O enredo dava uma liminar contra o plano; agora o acesso é por programa do fabricante. **Rever em janeiro de 2027**, quando
+    vence o registro do selpercatinibe.
+  - **Bula na adolescência:** liraglutida e semaglutida a partir de 12 anos com obesidade **e** mais de 60 kg; o peso da paciente foi ajustado.
+  - Seis testes da correção por IA; três figuras CC BY conferidas byte a byte; função no 410 (v115), chave apagada.
 - **🩺 OSCE: ANABOLIZANTES, DIABETES E EXERCÍCIO E DOPING NO AR (2026-12-24, 13:12 UTC, só banco).** Banco: 74 de 114 temas. A revisão corrigiu
   14 falhas graves e o pente fino, mais 9. O que voltou, para os próximos lotes:
   - **O retorno também é essencial.** "Avaliei o risco e volta em 3 meses", em homem triste que fala em recair, saía completa; agora a reavaliação em até
