@@ -11,6 +11,15 @@ As trocas e as escolhas do professor foram gravadas em 23/12 (ver `Decisões.md`
 hiperaldosteronismo "HAS resistente ou com hipocalemia" (original fechado, 10.1210/clinem/dgaf284), e as contraindicações da
 semaglutida pela bula brasileira (site bloqueado na rede da sessão).
 
+## 📌 À ESPERA DO "PODE" (24/12/2026)
+
+- [ ] **Título do card do Mural inteiro (até 4 linhas).** Hoje o card corta a pergunta em 2 linhas: 181 de 197 cards numa tela de 1.280 px e 123
+  no celular. As 2 linhas fazem parte do desenho aprovado em 13/12, por isso não mudei sozinho. Mudança pronta e testada (altura média do
+  card no computador: 586 → 606 px) em scratchpad `rotulo/titulo-v689.patch`; o teste `test-mural-faixa-e-card-pronto.js` guarda as 2 linhas e
+  precisa mudar junto. Imagem de antes e depois em scratchpad `titulo-card-antes-depois.png`.
+- [ ] **Capítulos, itens 32 a 65:** lista escrita, em revisão; depois pente fino e envio.
+- [ ] **E-mail de agradecimento ao Édino:** texto pronto, só sai com o "sim".
+
 ## 🩺 BANCO DE CASOS DO OSCE: 71 DE 114 TEMAS NO AR (24/12/2026)
 
 Faltam 43 temas (a conta usa a regra da tela do aluno: capítulos dos Resumos, sem Endocrinologia Básica e sem estudos; a de 108 estava errada), que seguem por IA na tela do aluno, com aviso. A escrita continua em lotes de três pela skill `casos-osce`

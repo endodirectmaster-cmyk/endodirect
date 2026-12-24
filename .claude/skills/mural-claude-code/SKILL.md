@@ -332,6 +332,8 @@ corte é da ferramenta.
    - Escolha UMA figura: a que mostra o resultado principal (curva, barras, forest plot, gráfico de desfecho). Em
      revisão e diretriz, o esquema central. Evite fluxograma de seleção (CONSORT, PRISMA), tabela de características,
      foto de microscopia sem contexto e figura suplementar. Na dúvida entre duas, a de menor número.
+     Figura com muitos painéis (6 ou mais) não se lê no celular: o card fica com 2 slides. Confira também se o número da
+     figura bate com o texto (em 24/12/2026, uma área sob a curva saía 0,795 na figura e 0,848 no resumo).
    - Crédito: `Figura N do artigo · <autor do card>, et al. <revista abreviada>. <ano> · CC BY 4.0` (a licença
      exatamente como veio: CC BY 4.0, CC BY 3.0, CC0).
    - `$T/mural/figuras-escolhas.json` = `[{"sid":"pubmed:…","img":"<url>","credito":"…"}]` → `node $F/figura.js sql
