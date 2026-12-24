@@ -19,6 +19,11 @@ semaglutida pela bula brasileira (site bloqueado na rede da sessão).
   precisa mudar junto. Imagem de antes e depois em scratchpad `titulo-card-antes-depois.png`.
 - [ ] **Capítulos, itens 32 a 65:** lista escrita, em revisão; depois pente fino e envio.
 - [ ] **E-mail de agradecimento ao Édino:** texto pronto, só sai com o "sim".
+- [ ] **Cartões corrigidos que não chegavam ao aluno (item 66 da lista).** O verso corrigido no painel só valia para o baralho que ainda não tinha
+  o cartão: 46 dos 533 cartões de agosto estavam assim, e 11 dos 240 embutidos no app (`FC_SEED`/`FC_MEMBER`) diferiam da coleção
+  (`fc_shared`), com o app devolvendo o texto dele. Conserto e teste (`test-cartoes-corrigidos.js`) prontos numa cópia à parte
+  (scratchpad `wt689`, commits à espera), para sair na v689 com o "pode". **Regra nova:** a versão que vale é a da coleção; corrigir um cartão é
+  mudar os dois lugares, e o app só serve de reserva para quem ainda não carregou a coleção.
 
 ## 🩺 BANCO DE CASOS DO OSCE: 71 DE 114 TEMAS NO AR (24/12/2026)
 
@@ -28,7 +33,8 @@ alunos quantos casos existem.
 
 - **Ritmo (professor, 23/12, com o limite de uso renovado):** *"E em seguida já vai começando o outro e assim sucessivamente. Que agora está
   bem folgado."* Um lote começa quando o anterior libera vaga, sem perguntar. No máximo três agentes ao mesmo tempo.
-- **Em andamento (24/12):** esporte (anabolizantes, diabetes e exercício, doping), em redação. Transgeneridade e os três de diabetes foram
+- **Em andamento (24/12):** esporte (anabolizantes, diabetes e exercício, doping), em revisão. A `ORIENTACAO.md` ganhou os erros dos lotes 8 a 11, e o
+  `MISTO.md`, a "Prova das seis respostas", obrigatória para cada dissertativa. Fontes dos lotes 13, 14 e 15 já baixadas. Transgeneridade e os três de diabetes foram
   ao ar em 24/12 (ver `Decisões.md`).
 - **Ordem seguinte (pedidos prontos em scratchpad `osce/pedidos/`):** medular, hipofisite, craniofaringioma; atraso puberal, hipotireoidismo
   congênito, raquitismo; psicofármacos, paraneoplásicas, iatrogênicas; monogênico, tecnologia, complicações; e os lotes 17 a 25, com os
