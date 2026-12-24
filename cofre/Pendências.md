@@ -18,28 +18,27 @@ semaglutida pela bula brasileira (site bloqueado na rede da sessão).
   código na v689 (ver `Decisões.md`).
 - **Núcleo da IA:** sobram 505 caracteres até o corte (o mínimo é 500). **Nada mais entra sem cortar antes.**
 
-## 🩺 BANCO DE CASOS DO OSCE: 98 DE 114 TEMAS NO AR (24/12/2026)
+## 🩺 BANCO DE CASOS DO OSCE: 101 DE 114 TEMAS NO AR (24/12/2026)
 
-Faltam 16 temas (a conta usa a regra da tela do aluno: capítulos dos Resumos, sem Endocrinologia Básica e sem estudos; a de 108 estava errada), que seguem por IA na tela do aluno, com aviso. A escrita continua em lotes de três pela skill `casos-osce`
+Faltam 13 temas (a conta usa a regra da tela do aluno: capítulos dos Resumos, sem Endocrinologia Básica e sem estudos; a de 108 estava errada), que seguem por IA na tela do aluno, com aviso. A escrita continua em lotes de três pela skill `casos-osce`
 (redator, revisor e pente fino às cegas). O professor delegou a aprovação: publicar só com `VEREDITO: PUBLICAR`. Não dizer aos
 alunos quantos casos existem.
 
 - **Ritmo (professor, 23/12, com o limite de uso renovado):** *"E em seguida já vai começando o outro e assim sucessivamente. Que agora está
   bem folgado."* Um lote começa quando o anterior libera vaga, sem perguntar. No máximo três agentes ao mesmo tempo.
-- **Em andamento (24/12):** avaliação, gestação e formas monogênicas da obesidade, no pente fino; ganho de peso por fármacos, abordagem por complicações e
-  lipodistrofias, e tireotoxicose, avaliação da função tireoidiana e princípios do cuidado de gênero, com os redatores. A `ORIENTACAO.md` ganhou os erros dos lotes 8 a 11, e o
-  `MISTO.md`, a "Prova das seis respostas", obrigatória para cada dissertativa. Fontes dos lotes 13, 14 e 15 já baixadas. Transgeneridade, os três de diabetes e os
-  três de esporte foram ao ar em 24/12 (ver `Decisões.md`).
+- **Em andamento (24/12):** ganho de peso por fármacos, abordagem por complicações e lipodistrofias, com o revisor; tireotoxicose, avaliação da função
+  tireoidiana e princípios do cuidado de gênero, e metabolismo lipídico, fisiopatologia da obesidade e regulação do apetite, com os redatores. A
+  `ORIENTACAO.md` tem os erros dos lotes 8 a 20, e o `MISTO.md`, a "Prova das seis respostas", obrigatória para cada dissertativa.
 - [ ] **Começo de 2027:** reler a etapa 2 de `diabetes-tecnologia-01`, que cita a recomendação final da Conitec contrária ao sensor em tempo real no
   tipo 1 (158ª reunião, 03/12/2026); a portaria ainda não tinha saído em 24/12.
 - [ ] **Quando saírem:** a portaria do protocolo da insuficiência pancreática exócrina (consulta pública nº 76/2025), para reler a etapa 5 de
   `diabetes-diagnostico-01`; a decisão da ANS sobre a inclisirana, para reler a etapa 5 de `diabetes-cardiovascular-01`; uma decisão judicial
   sobre a Resolução CFM nº 2.455/2026 (ação do Ministério Público Federal, novembro de 2026), para reler a etapa 6 de `pediatrica-dds-01`; e a indicação de
-  tirzepatida para a obesidade do adolescente na Anvisa, para reler a etapa 3 de `pediatrica-obesidadetrat-01`.
+  tirzepatida para a obesidade do adolescente na Anvisa, para reler a etapa 3 de `pediatrica-obesidadetrat-01`; e o registro da setmelanotida na Anvisa,
+  para reler as etapas 4 e 5 de `obesidade-monogenica-01`.
 - [ ] **Janeiro:** reler a etapa 3 de `esporte-overtraining-01` (cita a Lista Proibida de 2027) e as etapas 4 e 5 de `esporte-doping-01` com o Código Mundial e o Padrão de AUT que valem a partir de 01/01/2027; e a etapa 5 de
   `tireoide-medular-01`, porque o registro do selpercatinibe vence em 01/2027.
-- **Ordem seguinte (pedidos prontos em scratchpad `osce/pedidos/`):** os lotes 24 e 25, com os
-  teóricos por último. Todos os temas que faltam já têm lote.
+- **Ordem seguinte (pedido pronto em scratchpad `osce/pedidos/`):** o lote 25, o último (definição, dieta, benefícios da perda de peso e microbiota).
 - ✅ **Capítulos (professor, 23/12: "Aplicar os 24 itens"):** tudo no ar em 23/12, 20:22 UTC (ver `Decisões.md`).
 - ✅ **Itens 25 a 31 (professor, 24/12: "Sim"):** no ar em 24/12, 01:58 UTC (ver `Decisões.md`).
 - [ ] **Lista seguinte (itens 67 em diante), a montar:** o que os leitores acharam fora do ponto aprovado, reunido em scratchpad `cap8/seguinte.md` e

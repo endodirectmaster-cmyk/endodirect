@@ -8,6 +8,15 @@ atualizado: 2026-12-24
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🩺 OSCE: AVALIAÇÃO, GESTAÇÃO E FORMAS MONOGÊNICAS DA OBESIDADE NO AR (2026-12-24, 23:07 UTC, só banco).** Banco: 101 de 114 temas. A revisão corrigiu 19
+  falhas graves e o pente fino, mais 8. O que voltou, para os próximos lotes:
+  - **O engano mais comum do colega saía como resposta completa:** tramadol somado à pregabalina com apneia por investigar; metformina "para segurar o ganho"
+    e ferro intravenoso no primeiro trimestre da gestante com bypass; "esperar o painel genético para ver rim e retina".
+  - **Aviso de urgência da bula que a pergunta manda destacar:** na setmelanotida são três (humor, ereção acima de 4 horas e reação alérgica grave).
+  - **O enredo não repete o descuido que denuncia:** a dor dos joelhos, queixa principal, ficava seis semanas sem tratamento no próprio caso.
+  - **Corte com a faixa da idade:** FIB-4 abaixo de 2,0 a partir dos 65 anos, e não 1,3.
+  - **Situação regulatória com data:** setmelanotida sem registro na Anvisa em 24/12/2026 (base aberta); importação por terceiro passa pela Anvisa.
+  - Seis testes da correção por IA com o resultado esperado; três figuras CC BY conferidas byte a byte; função no 410 (v131), chave apagada.
 - **🩺 OSCE: OSSO, OVERTRAINING E RESPOSTAS AO EXERCÍCIO NO AR (2026-12-24, 22:42 UTC, só banco).** Banco: 98 de 114 temas; Endocrinologia do Esporte completa.
   A revisão corrigiu 14 falhas graves e o pente fino, mais 3. O que voltou, para os próximos lotes:
   - **Erro perigoso largo demais reprova conduta certa:** "prescrever antidepressivo e marcar retorno em semanas" pegava quem fazia o plano de segurança e
