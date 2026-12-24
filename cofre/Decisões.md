@@ -8,6 +8,12 @@ atualizado: 2026-12-24
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🩺 OSCE: INSULINOTERAPIA, HIPERGLICEMIA HOSPITALAR E DIABETES NO IDOSO NO AR (2026-12-24, 07:13 UTC, só banco).** Banco: 71 de 114
+  temas. A revisão corrigiu 17 falhas graves e o pente fino, mais 5. O que voltou, para os próximos lotes:
+  - **Dose sem o intervalo entre os passos:** "0,25 mg, depois 0,5 mg e 1 mg" deixava subir a semaglutida toda semana.
+  - **Passo de redução do PCDT recusado:** no paciente do SUS, a NPH reduzida em duas doses também conta; a glargina é a preferida, não a única.
+  - **Critério que cobra dose sem a pergunta solicitar a dose.** A pergunta agora diz "com as novas doses".
+  - Seis testes da correção por IA; uma figura conferida byte a byte; função no 410 (v109), chave apagada.
 - **📱 PÁGINA DO ARTIGO DO MURAL NO CELULAR (2026-12-24, v688).** Três defeitos da mesma origem, achados por um redator que conferiu a própria
   página numa prévia:
   - **A página inteira deslizava para o lado.** O `align-items:start` da grade larga continuava valendo na coluna única; a barra de seções,
