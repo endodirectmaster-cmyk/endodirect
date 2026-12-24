@@ -6,9 +6,10 @@
 //       node figura.js sql escolhas.json > gravar.sql
 //         escolhas.json = [{"sid":"pubmed:…","img":"https://cdn.ncbi.nlm.nih.gov/pmc/blobs/…","credito":"Figura 1 do artigo · Autor X, et al. Revista. 2026 · CC BY 4.0"}]
 //
-// Para cada PMCID: a licença (só CC BY, CC BY-NC, CC BY-SA, CC BY-NC-SA, CC BY-ND, CC BY-NC-ND ou CC0 deixam
-// reproduzir a figura com crédito; sem licença, NÃO entra), as figuras (rótulo, legenda em inglês) e o endereço
-// de cada imagem no servidor do PubMed Central (cdn.ncbi.nlm.nih.gov), que é de onde o aluno a carrega.
+// Para cada PMCID: a licença (só CC BY e CC0 entram, a mesma regra de parseLicense em lib/fulltext.js: NC proíbe uso
+// comercial e a plataforma é paga; ND e SA também ficam de fora; sem licença, NÃO entra), as figuras (rótulo, legenda
+// em inglês) e o endereço de cada imagem no servidor do PubMed Central (cdn.ncbi.nlm.nih.gov), que é de onde o aluno
+// a carrega.
 // Quem escolhe a figura principal é a rotina (ver SKILL.md, etapa da figura): esta ferramenta só lista.
 //
 // Fontes: o XML do artigo pelo E-utilities (eutils.ncbi.nlm.nih.gov) e a página do artigo no PMC
@@ -39,6 +40,8 @@ function licencaDe(xml) {
   return { tipo: '', url: '', texto: limpa(lic).slice(0, 200) };
 }
 
+const podeReproduzir = (tipo) => tipo === 'CC BY' || tipo === 'CC0';
+
 function listar(pmcid) {
   const num = String(pmcid).replace(/^PMC/i, '');
   const out = { pmcid: 'PMC' + num, licenca: null, pode: false, figuras: [], erro: '' };
@@ -46,7 +49,8 @@ function listar(pmcid) {
     const xml = baixaCom('https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=' + num, (r) => /<article\b/.test(r));
     if (!/<article\b/.test(xml)) { out.erro = 'XML sem artigo'; return out; }
     out.licenca = licencaDe(xml);
-    out.pode = /^CC/.test(out.licenca.tipo);
+    // Comparação exata, nunca por prefixo: "CC BY-NC" e "CC BY-ND" também começam com "CC BY" (corrigido em 24/12/2026).
+    out.pode = podeReproduzir(out.licenca.tipo);
     const autor = limpa((xml.match(/<contrib contrib-type="author"[\s\S]*?<surname>([\s\S]*?)<\/surname>/) || [])[1] || '');
     const revista = limpa((xml.match(/<journal-id journal-id-type="iso-abbrev">([\s\S]*?)<\/journal-id>/) || xml.match(/<journal-title>([\s\S]*?)<\/journal-title>/) || [])[1] || '');
     const ano = limpa((xml.match(/<pub-date[^>]*>[\s\S]*?<year>(\d{4})<\/year>/) || [])[1] || '');
@@ -111,7 +115,7 @@ left join lateral (select x from public.endodirect_global_state g, jsonb_array_e
 `;
 }
 
-module.exports = { listar, sqlGravar, licencaDe };
+module.exports = { listar, sqlGravar, licencaDe, podeReproduzir };
 
 if (require.main === module) {
   const [cmd, ...args] = process.argv.slice(2);

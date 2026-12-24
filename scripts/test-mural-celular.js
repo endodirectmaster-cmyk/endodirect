@@ -42,5 +42,16 @@ ok('botão mostra quantos filtros estão ativos', /var _mfAtivos=\[muralFilter,m
 ok('tocar em "Filtros" abre e fecha sem refazer a lista', /mfb\.addEventListener\('click',function\(\)\{muralFiltrosAbertos=!muralFiltrosAbertos;[^}]*classList\.toggle\('aberto',muralFiltrosAbertos\)/.test(init));
 ok('🧨 "Ler mais" ligado uma vez só', /if\(!muralMaisLigado\)\{muralMaisLigado=true;document\.addEventListener\('click'/.test(init) && /\nvar muralFiltrosAbertos=false,muralMaisLigado=false;/.test(html));
 ok('"Ler mais" vira "Mostrar menos" e volta', /card\.classList\.toggle\('mural-aberto',abre\)/.test(init) && /'Mostrar menos':'Ler mais'/.test(init));
+// PÁGINA DO ARTIGO no celular (24/12/2026). 🧨 O `align-items:start` da grade larga continuava valendo na coluna única: a
+// barra de seções, sem quebra, media 520 px e a página inteira deslizava para o lado; os blocos encolhiam até o próprio
+// texto, e as barras da "Figura principal" viravam um ponto. O rótulo da barra saía cortado também no computador.
+const pag = (html.match(/@media\(max-width:980px\)\{\n(?:(?!\n\}).)*?\.mv-pag\{[\s\S]*?\n\}/s) || [''])[0];
+ok('achei o bloco CSS da página do artigo no celular', !!pag);
+ok('🧨 blocos da página ocupam a largura toda (stretch)', /\n  \.mv-pag\{display:flex;flex-direction:column;align-items:stretch;/.test(pag));
+ok('🧨 a barra de seções rola dentro dela', /\.mv-navchips\{overflow-x:auto;flex-wrap:nowrap/.test(pag));
+ok('🧨 as etiquetas e a revista quebram a linha', /\.mv-pag-main \.mv-tags\{order:1;flex-wrap:wrap\}/.test(pag));
+ok('🧨 rótulo da barra inteiro, na linha de cima', /\.mv-pag \.mv3-fig \.mv-barra\{[^}]*grid-template-areas:"r r" "i b"/.test(html)
+  && /\.mv-pag \.mv3-fig \.mv-barra span\{grid-area:r;overflow:visible;text-overflow:clip;white-space:normal/.test(html));
+
 if (bad) { console.log('✗ Mural no celular: ' + bad + ' falha(s)'); process.exit(1); }
-console.log('✓ Mural no celular: título à esquerda, filtros atrás de "Filtros", texto longo com "Ler mais"; computador como antes');
+console.log('✓ Mural no celular: título à esquerda, filtros atrás de "Filtros", texto longo com "Ler mais"; página do artigo sem rolagem lateral e com o rótulo das barras inteiro');

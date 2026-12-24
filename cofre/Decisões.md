@@ -8,6 +8,30 @@ atualizado: 2026-12-24
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **📱 PÁGINA DO ARTIGO DO MURAL NO CELULAR (2026-12-24, v688).** Três defeitos da mesma origem, achados por um redator que conferiu a própria
+  página numa prévia:
+  - **A página inteira deslizava para o lado.** O `align-items:start` da grade larga continuava valendo na coluna única; a barra de seções,
+    que não quebra, ficava com 520 px. Em 223 páginas medidas a 360 e 390 px, todas tinham rolagem lateral (até 189 px); agora, nenhuma.
+  - **As barras da "Figura principal" viravam um ponto**, porque o bloco encolhia até o próprio texto. Com `align-items:stretch`, ocupam a largura.
+  - **O rótulo da barra saía cortado, também no computador** (367 das 537 páginas com gráfico): "Fratura maior, FRAX tradicional" e "Fratura
+    maior, com FRAXplus" apareciam iguais. Agora o rótulo fica na linha de cima, inteiro, como no card.
+  - Teste em `scripts/test-mural-celular.js`. **Lição:** trocar `display:grid` por `flex` numa media query não desfaz o `align-items` da regra
+    larga; medir `scrollWidth` do painel dentro do aplicativo, e não só o bloco solto.
+- **🩺 OSCE: TRÊS CASOS DE TRANSGENERIDADE NO AR (2026-12-24, 06:28 UTC, só banco).** Banco: 68 de 114 temas. Hormonização masculinizante,
+  monitorização de longo prazo e adolescente. A revisão corrigiu 9 falhas graves e o pente fino, mais 4.
+  - **Resolução CFM nº 2.427/2025, conferida antes de publicar (24/12):** o arquivo oficial do CFM diz que ela foi restabelecida por liminar
+    na Reclamação 84.653, até decisão final do STF; sem mérito na ADI 7806 e na ADPF 1221, e sem notícia de nova suspensão. Nenhuma
+    resposta certa depende da vigência, e as frases sobre a norma trazem a data. **Se ela cair,** retirar o caso `trans-adolescente-01` até
+    revisar; nos outros dois troca-se só a frase "em vigor em dezembro de 2026".
+  - **O critério dispensava reavaliar o risco de autolesão no dia de uma notícia ruim.** O leitor às cegas escreveu essa avaliação como
+    primeira conduta, e a lista a dava como desnecessária. Agora é item essencial.
+  - Seis testes da correção por IA com o resultado esperado; sem figura nestes casos; função no 410 (v107), chave apagada.
+- **🖼️⚖️ FIGURA DO MURAL: SÓ CC BY OU CC0 (2026-12-24, ferramenta da rotina, sem release).** O `figura.js` da skill do Mural marcava
+  `pode: true` para qualquer licença que começasse com "CC", inclusive CC BY-NC-ND. É o mesmo engano de prefixo corrigido em 03/08 no
+  `parseLicense` (`lib/fulltext.js`), e contraria a regra de 16/07 (a plataforma é paga: "não comercial" não entra).
+  - **Nada a retirar:** as 19 figuras que já foram para os cards são CC BY 4.0, e as 54 do OSCE são CC BY. Apareceu hoje, com o primeiro
+    artigo aberto em CC BY-NC-ND da fila (esteatose na acromegalia): o card dele fica com dois slides.
+  - Agora a comparação é exata (`podeReproduzir`), e a skill diz isso no passo da figura.
 - **📚 CAPÍTULOS: ITENS 25 A 31 NO AR (2026-12-24, 01:58 UTC, só banco).** Professor: *"Sim"*. São 60 trocas em nove capítulos ou
   diretrizes e três aulas: levotiroxina no hipotireoidismo central, cirurgia do incidentaloma, amiodarona tipo 1 e tipo 2, amilorida no
   lítio, gonadectomia por causa, macimorelina e margem óssea positiva.
@@ -27,6 +51,13 @@ Log de decisões de produto e técnicas (mais recentes no topo).
   - Agora a pergunta de dentro ocupa a linha inteira, com as respostas dela logo abaixo, na mesma moldura tracejada. O texto não mudou.
   - A barra entre duas palavras longas pode quebrar a linha ("teriparatida/abaloparatida" estourava a caixa no celular).
   - Teste `scripts/test-fluxograma-ramos.js`, ligado no `ci-validate`.
+- **🩺 OSCE: LÍPIDES SECUNDÁRIOS E HDL NO AR, E DOIS CRITÉRIOS ALARGADOS (2026-12-24, 02:52 UTC, só banco).** Banco: 65 de 114 temas.
+  Hipertrigliceridemia secundária, hipercolesterolemia secundária e HDL muito baixo. A revisão corrigiu 10 falhas graves e o pente fino,
+  mais uma: "suspender a sinvastatina e iniciar ciprofibrato", com CK de 13 vezes o limite, saía completa.
+  - **Casos já no ar também se corrigem:** SOMP passou a aceitar a ciproterona do protocolo brasileiro de 2019 e hipopituitarismo, a faixa
+    de 10 a 25 mg de hidrocortisona e de 2,5 a 7,5 mg de prednisona. Quem apontou foi o leitor de outro lote; a mudança passou pelo
+    pente fino antes de voltar. Cópia em `endodirect_tarefa_cc_bkp`, etapa `osce_caso`.
+  - Oito testes da correção por IA com o resultado esperado; cinco figuras conferidas byte a byte; função no 410 (v105), chave apagada.
 - **🩺 OSCE: HAC DO ADULTO, CARCINOMA ADRENOCORTICAL E INCIDENTALOMA HIPOFISÁRIO NO AR (2026-12-24, só banco).** Banco: 62 de 114 temas. A
   revisão corrigiu 14 falhas graves e o pente fino, mais 3, todas do mesmo tipo: item essencial que recusava conduta aceita por outra
   norma em vigor (ciproterona do protocolo brasileiro de SOP, meta do mitotano escrita "acima de 14 mg/L", hidrocortisona só na indução).

@@ -5017,6 +5017,14 @@ html[data-theme="dark"] .mv-vd-sem b{color:#fbbf24}
 .mv3-conc-p{font-size:.88rem;line-height:1.6;padding:.7rem .9rem}
 .mv-semnum{font-size:.78rem!important;color:var(--t3)!important;font-style:italic;margin-top:.5rem!important}
 .mv-pag .mv3-fig-g{margin-top:.5rem}
+/* Página do artigo: o rótulo da barra ocupa a linha de cima, inteiro, e pode quebrar; a barra e o valor ficam embaixo.
+   Com o rótulo na coluna de 7,2rem da regra geral, 367 das 537 páginas com gráfico de barras o cortavam com reticências
+   (24/12/2026): "Fratura maior, FRAX tradicional" e "Fratura maior, com FRAXplus" viravam a mesma linha. */
+.mv-pag .mv3-fig>.mv-barras{gap:.7rem}
+.mv-pag .mv3-fig .mv-barra{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"r r" "i b";row-gap:.25rem;column-gap:.6rem;font-size:.76rem}
+.mv-pag .mv3-fig .mv-barra span{grid-area:r;overflow:visible;text-overflow:clip;white-space:normal;line-height:1.35}
+.mv-pag .mv3-fig .mv-barra i{grid-area:i;height:.75rem}
+.mv-pag .mv3-fig .mv-barra b{grid-area:b}
 .mv-pag .mv-mec+.mv-mini{margin-top:.5rem}
 /* coluna da direita, fixa ao rolar */
 .mv-lado{display:flex;flex-direction:column;gap:.8rem;position:sticky;top:1rem;min-width:0}
@@ -5045,9 +5053,11 @@ html[data-theme="dark"] .mv-ficha-nao{color:#fbbf24}
   /* No celular, a Ficha rápida e o "Na prática" descem para logo abaixo do título, e o restante vem depois
      (professor, 06/12/2026). 🧨 Mover a coluna inteira com `order:-1` jogava a ficha ACIMA do título: as duas
      colunas viram `display:contents`, e aí cada bloco entra na ordem pedida, um por um. */
-  .mv-pag{display:flex;flex-direction:column;gap:.9rem}
+  /* align-items:stretch (24/12/2026): o `start` da grade larga continuava valendo aqui. Cada bloco encolhia até o próprio
+     texto, e a barra de seções, sem quebra, ficava com 520 px: a página inteira deslizava 300 px para o lado no celular. */
+  .mv-pag{display:flex;flex-direction:column;align-items:stretch;gap:.9rem}
   .mv-pag-main,.mv-lado{display:contents}
-  .mv-pag-main .mv-tags{order:1}
+  .mv-pag-main .mv-tags{order:1;flex-wrap:wrap}
   .mv-pag-main h1{order:2}
   .mv-pag-main .mv-orig{order:3}
   .mv-navchips{order:4}

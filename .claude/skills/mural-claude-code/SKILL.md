@@ -325,13 +325,15 @@ corte é da ferramenta.
    - `node $F/figura.js listar PMC… PMC… > $T/mural/figuras.json`: licença, figuras (rótulo e legenda em inglês, só
      para escolher) e o endereço de cada imagem em cdn.ncbi.nlm.nih.gov. A ferramenta já pausa entre os pedidos (o NCBI
      corta pedidos seguidos); `url` vazia = página do PMC não respondeu: tente de novo uma vez, depois deixe.
-   - Só entra com `pode: true` (licença Creative Commons). Sem licença CC, sem figura ou sem `url`, o card fica com 2
-     slides. Artigo aberto só no site da revista (fora do PMC) também não entra.
+   - Só entra com `pode: true` (licença **CC BY ou CC0**, comparação exata). CC BY-NC, -ND e -SA ficam de fora: a
+     plataforma é paga (regra de 16/07, 03/08 e 25/10/2026; a ferramenta aceitava qualquer CC até 24/12/2026, sem
+     nenhuma figura dessas no ar). Sem licença, sem figura ou sem `url`, o card fica com 2 slides. Artigo aberto só no
+     site da revista (fora do PMC) também não entra.
    - Escolha UMA figura: a que mostra o resultado principal (curva, barras, forest plot, gráfico de desfecho). Em
      revisão e diretriz, o esquema central. Evite fluxograma de seleção (CONSORT, PRISMA), tabela de características,
      foto de microscopia sem contexto e figura suplementar. Na dúvida entre duas, a de menor número.
    - Crédito: `Figura N do artigo · <autor do card>, et al. <revista abreviada>. <ano> · CC BY 4.0` (a licença
-     exatamente como veio: CC BY, CC BY-NC…).
+     exatamente como veio: CC BY 4.0, CC BY 3.0, CC0).
    - `$T/mural/figuras-escolhas.json` = `[{"sid":"pubmed:…","img":"<url>","credito":"…"}]` → `node $F/figura.js sql
      $T/mural/figuras-escolhas.json > $T/mural/figuras.sql` → rode fora das janelas do radar e confira `confere` true
      (backup do item em `endodirect_tarefa_cc_bkp`, etapa `mural_figura`; só grava item aberto e ainda sem figura).
