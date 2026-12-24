@@ -8,6 +8,15 @@ atualizado: 2026-12-24
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🩺 OSCE: DISFUNÇÃO ERÉTIL, VITAMINA D E DIABETES TIPO 2 NO SUS NO AR (2026-12-24, 22:21 UTC, só banco).** Banco: 95 de 114 temas. A revisão corrigiu 16
+  falhas graves e o pente fino, mais 7. O que voltou, para os próximos lotes:
+  - **Resposta certa com um erro perigoso a mais saía completa:** nitrato na dor depois da sildenafila; vitamina D com data marcada para voltar, sem depender do
+    exame; NPH de manhã somada à da noite por causa da glicada, em quem tinha hipoglicemia de madrugada.
+  - **Critério que recusava a própria diretriz da pergunta:** glicemia e lipídios dos últimos 12 meses (EAU 2025); divisão da NPH em 80% da dose (PCDT 2026).
+  - **Titulação da NPH com teto:** 0,5 UI/kg ao dia, limite do PCDT.
+  - **Regras conferidas:** glargina na atenção primária a partir dos 70 anos (Nota Técnica Conjunta nº 169/2026); evento adverso de manipulado vai ao VigiMed e
+    desvio de qualidade, ao Notivisa; vardenafila e calcifediol sem registro ativo na Anvisa.
+  - Seis testes da correção por IA com o resultado esperado; três figuras CC BY conferidas byte a byte; função no 410 (v127), chave apagada.
 - **📚 CAPÍTULOS, AULAS, CARTÕES E MAPAS: ITENS 32 A 66 E 20 AJUSTES NO AR (2026-12-24, 21:37 UTC, banco; v689, código).** Professor: *"Pode aplicar tudo"*,
   depois de ver a lista na página "Correções para aprovar". São 321 trocas em 95 textos: 39 capítulos, 22 aulas, 23 cartões e 11 mapas.
   - **O que muda conduta:** lítio e tiazídico; tiamina na hipoglicemia; seguimento de quem usa mitotano; metanefrinas no incidentaloma; cortes da elastografia;
