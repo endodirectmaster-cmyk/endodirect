@@ -13,6 +13,8 @@ Log de decisões de produto e técnicas (mais recentes no topo).
   `gemeo` (mesmo título, só letras e números), e a ferramenta o oculta sem escrita. Título diferente para o mesmo estudo: quem escreve responde "duplicado".
   - **Exceção:** gêmeo ocultado pela classificação automática do desenho só vira aviso. Em 23/12, uma coorte do UK Biobank saiu como "caso-controle" pelo
     PubMed, e a versão da revista, com o desenho certo, entrou no Mural como devia.
+  - **Na tela (pronto na branch, entra na v690):** 81 artigos de 28/09 a 11/11 aparecem duas vezes, porque o site compara o título com hífen e ponto final.
+    `dedupeMuralList` passa à regra do servidor, e entre as cópias fica a do PubMed: em 8 dos 81, a discussão só existe nela (`test-mural-repetido.js`).
   - Teste: `scripts/test-radar-gemeo.js`. Consulta com o acervo lido uma vez só: uma conferência minha, com `payload->'radar_hidden'` repetido por linha,
     passou de 60 s e teve de ser interrompida.
 - **🏁 OSCE: BANCO COMPLETO, 114 DE 114 TEMAS (2026-12-25, 22:07 UTC, só banco).** Entraram os dois últimos, definição da obesidade e microbiota. Conferido
