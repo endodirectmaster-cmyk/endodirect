@@ -8,6 +8,15 @@ atualizado: 2026-12-25
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🩺 OSCE: TIREOTOXICOSE, AVALIAÇÃO DA FUNÇÃO TIREOIDIANA E PRINCÍPIOS DO CUIDADO DE GÊNERO NO AR (2026-12-25, 20:44 UTC, só banco).** Banco: 107 de 114
+  temas; Tireoide e Transgeneridade completas. A revisão corrigiu 17 falhas graves e o pente fino, mais 7. O que voltou, para os próximos lotes:
+  - **Diretrizes que discordam:** a pergunta diz qual vale ("Pela diretriz da ATA de 2016"), e o comentário conta a divergência (a ETA de 2024 recomenda o THRB).
+  - **Erro perigoso que tem ensaio a favor:** o DIU no mesmo dia, com teste negativo e relação há 10 dias, só é perigoso quando a gravidez é dada por afastada,
+    sem novo teste.
+  - **A pergunta contava a resposta** ("engano", "ao laboratório"): o enunciado não adianta a hipótese.
+  - **Prazo aceito inclui o das outras diretrizes:** repetir o TSH depois da internação em 6 semanas a 3 meses, ou em 3 a 6 meses.
+  - **Regulatório com data:** Resolução CFM nº 2.427/2025 em vigor por decisão provisória do STF, conferida em 25/12/2026; nenhuma resposta depende dela.
+  - Seis testes da correção por IA com o resultado esperado; uma figura CC BY conferida byte a byte; função no 410 (v135), chave apagada.
 - **🔎 QUEDAS DO BANCO NO HORÁRIO DO ROBÔ: CAUSA ACHADA, NADA ALTERADO (2026-12-25, 10:48 UTC, só leitura).** O Sentry segue sem acesso; a checagem foi pelos
   registros da Vercel e do Supabase. Três quedas de 30 a 45 s (22, 23 e 24/12, perto das 07h32), e-mail de 3 dias parado desde 12/12 e um e-mail de campanha
   repetido para 4 pessoas. O conserto mexe no banco e espera o "pode". Detalhes em `Dados e Supabase.md`.

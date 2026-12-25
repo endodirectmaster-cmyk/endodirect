@@ -13,7 +13,8 @@ semaglutida pela bula brasileira (site bloqueado na rede da sessão).
 
 ## 📌 À ESPERA DO "PODE" (24/12/2026)
 
-- [ ] **Robô da manhã derrubando o banco (22, 23 e 24/12):** conserto no banco e no código, sem custo mensal, proposto em 25/12. Na primeira rodada depois
+- [ ] **Robô da manhã derrubando o banco (22, 23 e 24/12):** conserto no banco e no código, sem custo mensal, proposto em 25/12 e pronto numa cópia
+  separada (scratchpad `robo-manha/`: patch, SQL, ensaio e plano), com a checagem completa passando. Inclui fechar um acesso do banco. Na primeira rodada depois
   dele, cerca de 19 assinantes parados há 3 dias ou mais recebem o e-mail de uma vez. Alternativa paga: servidor de 4 GB, cerca de US$ 45 a mais por mês.
   Ver `Dados e Supabase.md`, "Quedas do banco no robô da manhã".
 - [ ] **E-mail de agradecimento ao Édino:** texto pronto, só sai com o "sim".
@@ -21,16 +22,15 @@ semaglutida pela bula brasileira (site bloqueado na rede da sessão).
   código na v689 (ver `Decisões.md`).
 - **Núcleo da IA:** sobram 505 caracteres até o corte (o mínimo é 500). **Nada mais entra sem cortar antes.**
 
-## 🩺 BANCO DE CASOS DO OSCE: 104 DE 114 TEMAS NO AR (25/12/2026)
+## 🩺 BANCO DE CASOS DO OSCE: 107 DE 114 TEMAS NO AR (25/12/2026)
 
-Faltam 10 temas, todos já escritos (a conta usa a regra da tela do aluno: capítulos dos Resumos, sem Endocrinologia Básica e sem estudos; a de 108 estava errada), que seguem por IA na tela do aluno, com aviso. A escrita continua em lotes de três pela skill `casos-osce`
+Faltam 7 temas, todos já escritos (a conta usa a regra da tela do aluno: capítulos dos Resumos, sem Endocrinologia Básica e sem estudos; a de 108 estava errada), que seguem por IA na tela do aluno, com aviso. A escrita continua em lotes de três pela skill `casos-osce`
 (redator, revisor e pente fino às cegas). O professor delegou a aprovação: publicar só com `VEREDITO: PUBLICAR`. Não dizer aos
 alunos quantos casos existem.
 
 - **Ritmo (professor, 23/12, com o limite de uso renovado):** *"E em seguida já vai começando o outro e assim sucessivamente. Que agora está
   bem folgado."* Um lote começa quando o anterior libera vaga, sem perguntar. No máximo três agentes ao mesmo tempo.
-- **Em andamento (25/12), parado até a renovação do limite, às 20:00 UTC:** tireotoxicose, avaliação da função tireoidiana e princípios do cuidado de gênero,
-  à espera do pente fino; metabolismo lipídico, fisiopatologia da obesidade e regulação do apetite, com o revisor; definição, dieta, benefícios da perda
+- **Em andamento (25/12):** metabolismo lipídico, fisiopatologia da obesidade e regulação do apetite, com o revisor; definição, dieta, benefícios da perda
   de peso e microbiota (o último lote), com os revisores. Depois do último lote: leitura cruzada dos 114 casos (doses e cortes iguais entre os casos e com os capítulos).
 - [ ] **Começo de 2027:** reler a etapa 2 de `diabetes-tecnologia-01`, que cita a recomendação final da Conitec contrária ao sensor em tempo real no
   tipo 1 (158ª reunião, 03/12/2026); a portaria ainda não tinha saído em 24/12.
