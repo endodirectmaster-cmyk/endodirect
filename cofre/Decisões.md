@@ -1,6 +1,6 @@
 ---
 tags: [cofre, decisoes]
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # Decisões
@@ -8,6 +8,20 @@ atualizado: 2026-12-24
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🩺 OSCE: GANHO DE PESO POR FÁRMACOS, ABORDAGEM POR COMPLICAÇÕES E LIPODISTROFIAS NO AR (2026-12-25, 04:29 UTC, só banco).** Banco: 104 de 114 temas. A
+  revisão corrigiu 17 falhas graves e o pente fino, mais 6. O que voltou, para os próximos lotes:
+  - **Hipotensão e creatinina alta com perda de peso rápida:** quem mantinha os anti-hipertensivos com 78/48 mmHg em pé saía completo. O critério aceita losartana
+    ou anlodipino em pausa, em qualquer ordem, porque nenhuma diretriz fixa a ordem.
+  - **Subir o fármaco antes do prazo da bula** (tirzepatida antes de 4 semanas) entrou como erro perigoso.
+  - **Contraceptivo na enxaqueca com aura:** o critério recusa também a injeção mensal combinada, o anel e o adesivo.
+  - **Topiramato:** teste de gravidez, método altamente eficaz e programa de prevenção (carta em acordo com a Anvisa, abril de 2026); visão embaçada é emergência.
+  - **Regulatório com data:** tirzepatida com indicação própria na apneia moderada a grave desde outubro de 2025; metreleptina com registro desde 2023 e fora das
+    listas da Conitec até 15/12/2026.
+  - Seis testes da correção por IA com o resultado esperado; três figuras CC BY conferidas byte a byte; função no 410 (v133), chave apagada.
+- **⏸️ LIMITE SEMANAL PERTO DO FIM (2026-12-25, 04:19 UTC).** A semana renova em 25/12, 20:00 UTC (17h de Brasília). Rotina do Mural no modo essencial (radar e
+  notícias) e revisões do OSCE paradas até lá, para não deixar o professor sem uso no dia.
+- **💊 SEMAGLUTIDA ORAL DE 25 MG NO DIABETES TIPO 2 (FDA, 02/12/2026): FORA DO MURAL.** É dose nova de fármaco já aprovado, com mais de três semanas, e a fonte
+  oficial não abriu: o site da empresa é recusado pela rede, e o da FDA respondeu com página antiabuso (a cópia que o leitor de páginas trouxe em paralelo não foi usada).
 - **🩺 OSCE: AVALIAÇÃO, GESTAÇÃO E FORMAS MONOGÊNICAS DA OBESIDADE NO AR (2026-12-24, 23:07 UTC, só banco).** Banco: 101 de 114 temas. A revisão corrigiu 19
   falhas graves e o pente fino, mais 8. O que voltou, para os próximos lotes:
   - **O engano mais comum do colega saía como resposta completa:** tramadol somado à pregabalina com apneia por investigar; metformina "para segurar o ganho"
