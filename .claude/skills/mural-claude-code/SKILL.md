@@ -78,19 +78,34 @@ Os de PubMed/RSS ficam OCULTOS para o aluno até ganharem o resumo (`muralResumo
 1. SQL dos pendentes (`node $F/radar.js sql-pendentes 60` imprime o mesmo):
 
    ```sql
-   select coalesce(jsonb_agg(jsonb_build_object('sourceId', x->>'sourceId', 'titulo', x->>'titulo', 'fonte', x->>'fonte',
+   with g as materialized (select payload->'radar_avisos' as av, coalesce(payload->'radar_hidden', '[]'::jsonb) as hid
+       from public.endodirect_global_state where id = 'main'),
+     a as materialized (select x, x->>'sourceId' as sid, g.hid ? (x->>'sourceId') as oculto,
+         regexp_replace(lower(coalesce(x->>'titulo', '')), '[^a-z0-9]+', '', 'g') as t,
+         case when (x->>'at') ~ '^[0-9]+$' then (x->>'at')::numeric else 0 end as q from g, jsonb_array_elements(g.av) x),
+     b as materialized (select distinct on (chave) chave as sid, motivo,
+         regexp_replace(lower(coalesce(antes->>'titulo', '')), '[^a-z0-9]+', '', 'g') as t
+       from public.endodirect_tarefa_cc_bkp where etapa = 'radar_oculto' order by chave, em desc),
+     s as (select * from a where x->>'aiSummary' = 'false' and split_part(sid, ':', 1) in ('pubmed', 'journalrss', 'society')
+         and not oculto order by q desc limit 60)
+   select coalesce(jsonb_agg(jsonb_build_object('sourceId', sid, 'titulo', x->>'titulo', 'fonte', x->>'fonte',
      'link', x->>'link', 'pmid', x->>'pmid', 'studyType', x->>'studyType', 'subespecialidade', x->>'subespecialidade',
      'publicationDate', x->>'publicationDate',
-     'texto', case when x->>'sourceId' like 'society:%' then x->>'texto' end,
-     'resumo', case when x->>'sourceId' like 'journalrss:%' then x->>'resumo' end) order by q desc), '[]'::jsonb) as pendentes
-   from (select x, case when (x->>'at') ~ '^[0-9]+$' then (x->>'at')::numeric else 0 end as q
-         from public.endodirect_global_state g, jsonb_array_elements(g.payload->'radar_avisos') x
-         where g.id = 'main' and x->>'aiSummary' = 'false'
-           and split_part(x->>'sourceId', ':', 1) in ('pubmed', 'journalrss', 'society')
-           and not (coalesce(g.payload->'radar_hidden', '[]'::jsonb) ? (x->>'sourceId'))
-         order by q desc limit 60) s;
+     'texto', case when sid like 'society:%' then x->>'texto' end,
+     'resumo', case when sid like 'journalrss:%' then x->>'resumo' end,
+     'gemeo', (select jsonb_build_object('sid', z.sid, 'motivo', z.motivo) from (
+         select o.sid, case when o.x->>'aiSummary' = 'true' then 'já está no Mural' else 'entrou também pelo PubMed' end as motivo, 1 as ord
+           from a o where o.t = s.t and o.sid <> s.sid and not o.oculto
+             and (o.x->>'aiSummary' = 'true' or (o.sid like 'pubmed:%' and s.sid like 'journalrss:%'))
+         union all select b.sid, b.motivo, 2 from b where b.t = s.t and b.sid <> s.sid and b.motivo not like '%semAbstract%'
+         order by ord limit 1) z where length(s.t) >= 25 and s.sid not like 'society:%')) order by q desc), '[]'::jsonb) as pendentes
+   from s;
    ```
    `[]` → pule a etapa. Senão, salve em `$T/radar/pendentes.json`.
+   `gemeo` diz que o mesmo artigo já está no Mural ou já foi ocultado (a versão da revista chega dias depois da do PubMed, ou o
+   contrário): a ferramenta o manda ao `radar_hidden` sem escrita. Se o primeiro foi ocultado só pela classificação automática do desenho
+   ("critério de inclusão"), o segundo entra no lote com um aviso (⚠️), e você decide lendo o resumo. Título diferente para o mesmo estudo:
+   `{"id":"…","ocultar":"duplicado"}`.
 2. `node $F/radar.js ler $T/radar/pendentes.json $T/radar` → busca o resumo de cada artigo (PubMed; RSS de revista
    pelo DOI no Europe PMC, senão o resumo do RSS gravado; sociedade: o texto gravado) e escreve `itens.json` e
    `lote.md` (o sistema e as instruções do `summarizeWithAI` de lib/radar.js uma vez e os dados de cada item,

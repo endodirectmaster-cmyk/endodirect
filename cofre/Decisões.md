@@ -8,6 +8,13 @@ atualizado: 2026-12-25
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🔁 RADAR: O ARTIGO JÁ OCULTADO NÃO VOLTA PELA OUTRA PORTA (2026-12-25, ferramenta da tarefa diária).** O servidor compara o título novo com os que estão em
+  `radar_avisos`, mas o artigo ocultado sai de lá, e a versão da revista chegava dias depois da do PubMed como nova. A lista de pendentes traz agora o
+  `gemeo` (mesmo título, só letras e números), e a ferramenta o oculta sem escrita. Título diferente para o mesmo estudo: quem escreve responde "duplicado".
+  - **Exceção:** gêmeo ocultado pela classificação automática do desenho só vira aviso. Em 23/12, uma coorte do UK Biobank saiu como "caso-controle" pelo
+    PubMed, e a versão da revista, com o desenho certo, entrou no Mural como devia.
+  - Teste: `scripts/test-radar-gemeo.js`. Consulta com o acervo lido uma vez só: uma conferência minha, com `payload->'radar_hidden'` repetido por linha,
+    passou de 60 s e teve de ser interrompida.
 - **🏁 OSCE: BANCO COMPLETO, 114 DE 114 TEMAS (2026-12-25, 22:07 UTC, só banco).** Entraram os dois últimos, definição da obesidade e microbiota. Conferido
   na própria lista que a tela do aluno usa (`endodirect_acervo_totais`): 114 temas clínicos, 114 com caso, nenhum caso fora da tela. Os 112 anteriores estão
   no ar iguais aos aprovados (md5 de cada um). A revisão corrigiu 15 falhas graves e o pente fino, mais 7. O que voltou:

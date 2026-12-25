@@ -18,6 +18,8 @@ semaglutida pela bula brasileira (site bloqueado na rede da sessão).
   dele, cerca de 19 assinantes parados há 3 dias ou mais recebem o e-mail de uma vez. Alternativa paga: servidor de 4 GB, cerca de US$ 45 a mais por mês.
   Ver `Dados e Supabase.md`, "Quedas do banco no robô da manhã".
 - [ ] **E-mail de agradecimento ao Édino:** texto pronto, só sai com o "sim".
+- [ ] **Artigos repetidos no Mural (28/09 a 11/11/2026):** 81 artigos aparecem duas vezes, uma pelo PubMed e outra pela revista, porque a comparação por
+  título só entrou em 16/11. Proposta: ocultar a cópia sem página, com volta possível. Não aplicado.
 - ✅ **Capítulos, itens 32 a 66, 20 ajustes e título inteiro no card do Mural (professor, 24/12: "Pode aplicar tudo"):** banco em 24/12, 21:37 UTC, e
   código na v689 (ver `Decisões.md`).
 - **Núcleo da IA:** sobram 505 caracteres até o corte (o mínimo é 500). **Nada mais entra sem cortar antes.**
@@ -42,8 +44,8 @@ delegou a aprovação: publicar só com `VEREDITO: PUBLICAR`. Não dizer aos alu
   `tireoide-medular-01`, porque o registro do selpercatinibe vence em 01/2027.
 - ✅ **Capítulos (professor, 23/12: "Aplicar os 24 itens"):** tudo no ar em 23/12, 20:22 UTC (ver `Decisões.md`).
 - ✅ **Itens 25 a 31 (professor, 24/12: "Sim"):** no ar em 24/12, 01:58 UTC (ver `Decisões.md`).
-- [ ] **Radar, artigo repetido (25/12):** a revista (RSS) e o PubMed trazem o mesmo artigo com dias de diferença, e o segundo só é pego pelo revisor (2 de 25 em 25/12).
-  A ferramenta `radar.js` já acha o PMID do item de RSS; falta comparar com os `pubmed:<PMID>` do `radar_avisos` e do `radar_hidden` e aceitar a categoria "duplicado".
+- ✅ **Radar, artigo repetido (25/12):** a ferramenta da tarefa diária reconhece o mesmo artigo já no Mural ou já ocultado e o tira sem escrita
+  (ver `Decisões.md`). Falta conferir o efeito na rodada de 26/12.
 - [ ] **Lista seguinte (itens 67 em diante), em escrita desde 25/12, em duas partes (glândulas e metabolismo):** o que os leitores acharam fora do ponto aprovado, reunido em scratchpad `cap8/seguinte.md` e
   nas seções "Fora do lote" das leituras. Os mais sérios: testosterona com hematócrito acima de 54% (suspender, não reduzir), radioiodo com TSH normal
   ou alto e captação depois de contraste ou amiodarona, 4 semanas sem espironolactona antes do rastreio (dois capítulos dizem 4 a 6).
