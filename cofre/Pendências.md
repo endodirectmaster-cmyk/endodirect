@@ -1,6 +1,6 @@
 ---
 tags: [cofre, pendencias]
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # Pendências
@@ -13,6 +13,9 @@ semaglutida pela bula brasileira (site bloqueado na rede da sessão).
 
 ## 📌 À ESPERA DO "PODE" (24/12/2026)
 
+- [ ] **Robô da manhã derrubando o banco (22, 23 e 24/12):** conserto no banco e no código, sem custo mensal, proposto em 25/12. Na primeira rodada depois
+  dele, cerca de 19 assinantes parados há 3 dias ou mais recebem o e-mail de uma vez. Alternativa paga: servidor de 4 GB, cerca de US$ 45 a mais por mês.
+  Ver `Dados e Supabase.md`, "Quedas do banco no robô da manhã".
 - [ ] **E-mail de agradecimento ao Édino:** texto pronto, só sai com o "sim".
 - ✅ **Capítulos, itens 32 a 66, 20 ajustes e título inteiro no card do Mural (professor, 24/12: "Pode aplicar tudo"):** banco em 24/12, 21:37 UTC, e
   código na v689 (ver `Decisões.md`).

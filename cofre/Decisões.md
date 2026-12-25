@@ -8,6 +8,9 @@ atualizado: 2026-12-25
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🔎 QUEDAS DO BANCO NO HORÁRIO DO ROBÔ: CAUSA ACHADA, NADA ALTERADO (2026-12-25, 10:48 UTC, só leitura).** O Sentry segue sem acesso; a checagem foi pelos
+  registros da Vercel e do Supabase. Três quedas de 30 a 45 s (22, 23 e 24/12, perto das 07h32), e-mail de 3 dias parado desde 12/12 e um e-mail de campanha
+  repetido para 4 pessoas. O conserto mexe no banco e espera o "pode". Detalhes em `Dados e Supabase.md`.
 - **🩺 OSCE: GANHO DE PESO POR FÁRMACOS, ABORDAGEM POR COMPLICAÇÕES E LIPODISTROFIAS NO AR (2026-12-25, 04:29 UTC, só banco).** Banco: 104 de 114 temas. A
   revisão corrigiu 17 falhas graves e o pente fino, mais 6. O que voltou, para os próximos lotes:
   - **Hipotensão e creatinina alta com perda de peso rápida:** quem mantinha os anti-hipertensivos com 78/48 mmHg em pé saía completo. O critério aceita losartana
