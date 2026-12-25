@@ -8,6 +8,16 @@ atualizado: 2026-12-25
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🏁 OSCE: BANCO COMPLETO, 114 DE 114 TEMAS (2026-12-25, 22:07 UTC, só banco).** Entraram os dois últimos, definição da obesidade e microbiota. Conferido
+  na própria lista que a tela do aluno usa (`endodirect_acervo_totais`): 114 temas clínicos, 114 com caso, nenhum caso fora da tela. Os 112 anteriores estão
+  no ar iguais aos aprovados (md5 de cada um). A revisão corrigiu 15 falhas graves e o pente fino, mais 7. O que voltou:
+  - **Critério mais estreito que a norma citada:** a triagem de músculo recusava o IVCF-20, índice da própria Caderneta do Ministério da Saúde.
+  - **Dado vencido:** a Akkermansia tinha só o piloto de 2019; há dois ensaios de 2026, que divergem.
+  - **Lista de sinais fechada demais:** febre, sangue nas fezes e dor que vai para as costas também são motivo de emergência.
+  - **Idade da família:** a mãe de 78 anos teria tido o filho mais novo aos 45. Somar as idades antes de publicar.
+  - Quatro testes da correção por IA com o resultado esperado; duas figuras CC BY conferidas byte a byte; função no 410 (v141), chave apagada.
+  - **Em seguida:** leitura cruzada dos 114 casos em três partes, para achar condutas diferentes na mesma situação. Capítulo novo nos Resumos passa a precisar
+    de caso novo (até lá, o tema segue por IA na tela, com aviso).
 - **🩺 OSCE: METABOLISMO LIPÍDICO, REGULAÇÃO DO APETITE E FISIOPATOLOGIA DA OBESIDADE NO AR (2026-12-25, 21:41 UTC, só banco).** Banco: 112 de 114 temas;
   Lípides completa. A revisão corrigiu 18 falhas graves e o pente fino, mais 8. O que voltou, para os próximos textos:
   - **Critério que aceitava o fármaco errado:** "tratar a obesidade" contava com sibutramina em quem tem placa na carótida; "preservar o músculo" contava com
