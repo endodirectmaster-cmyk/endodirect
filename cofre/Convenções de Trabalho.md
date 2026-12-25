@@ -11,6 +11,12 @@ Critério composto escrito por extenso e igual em toda a plataforma: **cirurgia 
 tem mais de 20 UH** (ESE/ENSAT 2023, R.2.5; o resumo do artigo diz "> 4 cm", mas a recomendação diz "≥ 4 cm"). O tamanho isolado não indica cirurgia.
 Metanefrinas dispensáveis só na lesão homogênea com até 10 UH **e sem sintomas** de excesso de catecolaminas.
 
+## 🃏 CARTÃO: A VERSÃO QUE VALE É A DA COLEÇÃO (24/12/2026, v689)
+
+O texto do cartão que o aluno vê vem da coleção publicada (`fc_shared`); o embutido no aplicativo (`FC_SEED`, `FC_MEMBER`) só serve de reserva para quem
+ainda não carregou a coleção. **Corrigir um cartão é mudar os dois lugares**, e a comparação tem de dar 0 diferenças. Desde a v689 a correção chega
+também a quem já tem o cartão, sem mexer nas revisões, nos cartões do aluno nem nos apagados (`scripts/test-cartoes-corrigidos.js`).
+
 ## 🔎 TODO TEXTO NOVO PASSA POR TRÊS LEITURAS (23/12/2026)
 
 Professor: *"eu acho que tudo que for escrito novo na plataforma, seja algum capítulo, diretriz, flashcard, mapa mental, pode

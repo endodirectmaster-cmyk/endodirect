@@ -1,6 +1,6 @@
 ---
 tags: [cofre, dados, supabase]
-atualizado: 2026-12-23
+atualizado: 2026-12-25
 ---
 
 # Dados e Supabase
@@ -196,6 +196,22 @@ Armadilhas de redação da chamada, já pagas:
 - **Regra:** "não consegui ler" nunca é "servidor vazio". Toda rotina que relê e regrava o payload inteiro lança
   na falha de leitura. O painel já seguia isso desde 19/10 (`queueRemoteStateSave`).
 
+
+## 🚨 QUEDAS DO BANCO NO ROBÔ DA MANHÃ (22, 23 E 24/12/2026)
+
+- **O que houve:** nos três dias, por volta das 10:32 UTC (07h32), o Postgres caiu e religou sozinho em 30 a 45 s ("was interrupted", com recuperação
+  automática). Em 25/12 não caiu. Os episódios de 19/11 e de 06/12 têm a mesma marca, e neles só o efeito tinha sido tratado.
+- **Causa provável: memória.** O robô (`/api/cron/endocrine-radar`, 10:30 UTC) lê o `payload` inteiro (21 MB em texto) 13 vezes e regrava 6 vezes em 80 s, num
+  servidor de 2 GB (Small). Não há registro que diga "falta de memória"; a leitura é pelo padrão: tudo espera 20 a 40 s, o Postgres some e volta.
+- **As duas quedas de 21/12 (11:02 e 11:08 UTC) foram gravações minhas**, de 41 s e 34 s, com dezenas de `jsonb_set` encadeados. **O limite de 4 por instrução
+  vale para toda gravação no `payload`**, e não só para capítulos.
+- **Gravação que falha passa calada:** `savePayload` não olha a resposta. As marcas de 23 e 24/12 da campanha de novidades se perderam (4 pessoas receberam
+  o mesmo e-mail em 23, 24 e 25/12), e o histórico do boletim ficou sem o dia 24.
+- **E-mail de 3 dias sem sair desde 12/12:** `endodirect_reengajamento_alvos` relê `payload->'trial_emails'` a cada linha (CTE `ledger` sem `materialized`) e
+  passa dos 8 s. Com `materialized`, 0,12 s (medido só com leitura).
+- **Conserto proposto, à espera do "pode":** o robô lê o acervo uma vez e grava só as próprias chaves, por função do banco; nada a gravar, nenhuma gravação.
+- **Como conferir uma queda:** `query_logs` em `postgres_logs` com `event_message ilike '%database system was interrupted%'`, uma janela de 24 h por vez, e
+  `pg_postmaster_start_time()`.
 
 ## 📦 Armazenamento dos livros e dos recortes (18/10/2026)
 

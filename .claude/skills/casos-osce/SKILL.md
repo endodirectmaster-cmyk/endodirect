@@ -9,6 +9,9 @@ Professor, 22/12/2026: *"ao invés de gerar o OSCE por IA, eu acho que a gente j
 conforme fosse escolhendo, ia puxando do nosso banco"*. Meta: um caso para cada tema clínico dos Resumos (114, sem
 Endocrinologia Básica). Tema sem caso continua gerado por IA na tela do aluno, até ganhar o seu.
 
+**Completo desde 25/12/2026 (114 de 114).** Daqui em diante: capítulo clínico novo nos Resumos precisa de caso novo, e mudança de
+conduta em capítulo exige reler o caso do mesmo tema.
+
 ## 🔎 A regra que manda nas outras (23/12/2026)
 
 *"Eu não consigo olhar todos os casos para aprovar, então eu tenho que confiar em você. Nesse sentido, sempre passar um
@@ -44,8 +47,11 @@ Fora do repositório (o repositório é público e o caso é conteúdo pago): `<
 `cego/<id>.json` (o que o aluno vê, sem gabarito, sem o tema e sem a legenda da figura); gere de novo se a pergunta mudar.
 `python3 -I indice.py` refaz `fontes/INDICE.md`, a lista dos artigos já baixados, para o agente seguinte não baixar de novo.
 
-O que falta: `select id, sub, tema, status from public.osce_casos` contra os temas dos Resumos (`privado` true, sem os de
-estudo com ano no nome e sem Endocrinologia Básica).
+O que falta, pela lista que a tela do aluno usa:
+`with a as materialized (select public.endodirect_acervo_totais() as t), l as (select k.key as sub, x.tema from a, jsonb_each(a.t->'temas') k, jsonb_array_elements_text(k.value) x(tema)) select sub, tema from l where sub<>'Endocrinologia Básica' and not exists (select 1 from public.osce_casos o where o.sub=l.sub and o.tema=l.tema and o.status='aprovado');`
+
+**Comparar os casos entre si** (`coerencia/` dentro da pasta de trabalho): `tabela.py` lista, regra a regra, todas as frases dos casos que trazem uma dose, um
+corte ou uma conduta (`--grupos` grava as tabelas; ou uma regex solta), e `confere_banco.py` compara cada `final/<id>.json` com o que está no ar, por md5.
 
 ## Publicar
 

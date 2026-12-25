@@ -51,20 +51,36 @@ const CRITERIO_COMUNICADO = 'Critério do professor (30/11/2026: "Dos comunicado
   + 'assembleia da sociedade. Fora do critério: responda só {"id":"<id>","ocultar":"comunicado"} (vai para o radar_hidden).';
 const CAMPOS_ARTIGO = ['titulo_pt', 'tipo', 'studyType', 'subespecialidade', 'texto', 'resumo', 'porque', 'aiSummary'];
 
+// `gemeo` (25/12/2026): o MESMO artigo (título igual, só letras e números) que já está no Mural ou que já foi ocultado.
+// O servidor compara o título com o que está em radar_avisos, mas o artigo ocultado sai de lá: a versão da revista (RSS)
+// chegava dias depois da do PubMed como se fosse nova, e só o revisor a pegava. Gêmeo ocultado por falta de resumo
+// (semAbstract) não conta: a outra versão pode ter o resumo. Gêmeo ocultado pela classificação AUTOMÁTICA do desenho não
+// derruba o segundo, só avisa quem escreve (`gemeoDecide`): em 23/12 uma coorte saiu como "caso-controle" pelo PubMed.
 function sqlPendentes(limite) {
   const n = Math.max(1, Math.min(200, Number(limite) || LIMITE_PADRAO));
   return `-- Radar: itens com o resumo pendente (aiSummary:false), mais novos primeiro. Salve o JSON da coluna "pendentes".
-select coalesce(jsonb_agg(jsonb_build_object('sourceId', x->>'sourceId', 'titulo', x->>'titulo', 'fonte', x->>'fonte',
+with g as materialized (select payload->'radar_avisos' as av, coalesce(payload->'radar_hidden', '[]'::jsonb) as hid
+    from public.endodirect_global_state where id = 'main'),
+  a as materialized (select x, x->>'sourceId' as sid, g.hid ? (x->>'sourceId') as oculto,
+      regexp_replace(lower(coalesce(x->>'titulo', '')), '[^a-z0-9]+', '', 'g') as t,
+      case when (x->>'at') ~ '^[0-9]+$' then (x->>'at')::numeric else 0 end as q from g, jsonb_array_elements(g.av) x),
+  b as materialized (select distinct on (chave) chave as sid, motivo,
+      regexp_replace(lower(coalesce(antes->>'titulo', '')), '[^a-z0-9]+', '', 'g') as t
+    from public.endodirect_tarefa_cc_bkp where etapa = 'radar_oculto' order by chave, em desc),
+  s as (select * from a where x->>'aiSummary' = 'false' and split_part(sid, ':', 1) in ('pubmed', 'journalrss', 'society')
+      and not oculto order by q desc limit ${n})
+select coalesce(jsonb_agg(jsonb_build_object('sourceId', sid, 'titulo', x->>'titulo', 'fonte', x->>'fonte',
   'link', x->>'link', 'pmid', x->>'pmid', 'studyType', x->>'studyType', 'subespecialidade', x->>'subespecialidade',
   'publicationDate', x->>'publicationDate',
-  'texto', case when x->>'sourceId' like 'society:%' then x->>'texto' end,
-  'resumo', case when x->>'sourceId' like 'journalrss:%' then x->>'resumo' end) order by q desc), '[]'::jsonb) as pendentes
-from (select x, case when (x->>'at') ~ '^[0-9]+$' then (x->>'at')::numeric else 0 end as q
-      from public.endodirect_global_state g, jsonb_array_elements(g.payload->'radar_avisos') x
-      where g.id = 'main' and x->>'aiSummary' = 'false'
-        and split_part(x->>'sourceId', ':', 1) in ('pubmed', 'journalrss', 'society')
-        and not (coalesce(g.payload->'radar_hidden', '[]'::jsonb) ? (x->>'sourceId'))
-      order by q desc limit ${n}) s;
+  'texto', case when sid like 'society:%' then x->>'texto' end,
+  'resumo', case when sid like 'journalrss:%' then x->>'resumo' end,
+  'gemeo', (select jsonb_build_object('sid', z.sid, 'motivo', z.motivo) from (
+      select o.sid, case when o.x->>'aiSummary' = 'true' then 'já está no Mural' else 'entrou também pelo PubMed' end as motivo, 1 as ord
+        from a o where o.t = s.t and o.sid <> s.sid and not o.oculto
+          and (o.x->>'aiSummary' = 'true' or (o.sid like 'pubmed:%' and s.sid like 'journalrss:%'))
+      union all select b.sid, b.motivo, 2 from b where b.t = s.t and b.sid <> s.sid and b.motivo not like '%semAbstract%'
+      order by ord limit 1) z where length(s.t) >= 25 and s.sid not like 'society:%')) order by q desc), '[]'::jsonb) as pendentes
+from s;
 `;
 }
 
@@ -134,6 +150,11 @@ async function resumoDoRss(it) {
   return Object.assign(r, { abstract: rss, origem: rss ? 'rss gravado' : 'nada' });
 }
 
+const textoGemeo = (g) => String(g.sid) + (g.motivo ? ', ' + String(g.motivo).slice(0, 140) : '');
+// Repetido de verdade: já está no Mural, veio também pelo PubMed ou foi recusado por quem leu, pelo tipo de publicação, pelo
+// DOI ou pelo título. Recusado pelo "tipo de estudo" que o servidor escreveu sem ler: não decide.
+function gemeoDecide(g) { return !!(g && g.sid) && !/critério de inclusão|tipo de estudo:/i.test(String(g.motivo || '')); }
+
 async function ler(pendentes, pasta) {
   const { fetchArticles } = P.lib('pubmed.js');
   const lista = (Array.isArray(pendentes) ? pendentes : []).filter((x) => x && x.sourceId);
@@ -146,14 +167,16 @@ async function ler(pendentes, pasta) {
   let itens = [];
   for (const it of lista) {
     const tipo = it.sourceId.split(':')[0];
+    const gemeo = gemeoDecide(it.gemeo) ? { categoria: 'duplicado', por: 'mesmo artigo que ' + textoGemeo(it.gemeo) } : null;
     const base = { id: it.sourceId, tipo, titulo: it.titulo || '', fonte: it.fonte || '', link: it.link || '', publicationDate: it.publicationDate || '' };
+    if (it.gemeo && it.gemeo.sid && !gemeo) base.aviso = 'O mesmo artigo já foi ocultado: ' + textoGemeo(it.gemeo) + '. A classificação foi automática: confira o desenho no resumo e decida.';
     if (tipo === 'pubmed') {
       const pmid = it.sourceId.split(':')[1];
       itens.push(Object.assign(base, { pmid, studyType: it.studyType || '', subespecialidade: it.subespecialidade || '', abstract: abstracts[pmid] || '', origem: abstracts[pmid] ? 'pubmed' : 'nada',
-        regra: P.tipoOculto({ titulo: it.titulo, link: it.link, studyType: it.studyType, pubTypes: pubTypes[pmid] }) }));
+        regra: gemeo || P.tipoOculto({ titulo: it.titulo, link: it.link, studyType: it.studyType, pubTypes: pubTypes[pmid] }) }));
     } else if (tipo === 'journalrss') {
       // Carta/editorial/errata pelo título ou pelo link: oculta sem ir à rede.
-      const pre = P.tipoOculto({ titulo: it.titulo, link: it.link, studyType: it.studyType });
+      const pre = gemeo || P.tipoOculto({ titulo: it.titulo, link: it.link, studyType: it.studyType });
       const r = pre ? { abstract: '', origem: 'não buscado (regra)', pubTypes: [] } : await resumoDoRss(it);
       itens.push(Object.assign(base, { sigla: it.sourceId.split(':')[1] || '', abstract: r.abstract, origem: r.origem,
         regra: pre || P.tipoOculto({ titulo: it.titulo, link: it.link, pubTypes: r.pubTypes }) }));
@@ -200,7 +223,7 @@ async function escreverLote(dir, itens, k, total, regra) {
     const corte = ped.mensagem.indexOf('\n\nResponda SOMENTE com JSON');
     const g = it.tipo === 'society' ? 'comunicado de sociedade' : 'artigo';
     grupos[g] = grupos[g] || { sistema: ped.sistema, instrucoes: corte > 0 ? ped.mensagem.slice(corte + 2) : '', itens: [] };
-    grupos[g].itens.push({ id: it.id, dados: corte > 0 ? ped.mensagem.slice(0, corte) : ped.mensagem });
+    grupos[g].itens.push({ id: it.id, aviso: it.aviso || '', dados: corte > 0 ? ped.mensagem.slice(0, corte) : ped.mensagem });
   }
   P.gravar(path.join(dir, 'itens.json'), itens.concat(regra || []));
   const partes = ['# Radar: lote ' + k + ' de ' + total + ' (' + itens.length + ' item(ns)) para o Mural', '',
@@ -223,12 +246,14 @@ async function escreverLote(dir, itens, k, total, regra) {
     'a CIÊNCIA BÁSICA sem aplicação clínica (mecanismo molecular, via de sinalização, ômica, biomarcador ainda sem uso',
     'clínico) e o artigo de OUTRA ÁREA, fora da endocrinologia (oncologia não endócrina, imunologia tumoral, cardiologia sem',
     'foco metabólico): responda só {"id":"<id>","ocultar":"pré-clínico|ciência básica|outra área"}. O filtro já tira',
-    'pelo título boa parte disso; o que escapar, quem escreve decide.', ''];
+    'pelo título boa parte disso; o que escapar, quem escreve decide.',
+    'O mesmo artigo duas vezes (pela revista e pelo PubMed, ou já no Mural com outro título): responda só',
+    '{"id":"<id>","ocultar":"duplicado"} no que chegou depois. O de título igual a ferramenta já tira sozinha.', ''];
   if (grupos['comunicado de sociedade']) partes.push('**Comunicados de sociedade.** ' + CRITERIO_COMUNICADO, '');
   Object.keys(grupos).forEach((g) => {
     const G = grupos[g];
     partes.push('## Grupo: ' + g, '', '### Sistema', G.sistema, '', '### Instruções', G.instrucoes, '', '### Itens', '');
-    G.itens.forEach((x) => partes.push('#### id: ' + x.id, x.dados, ''));
+    G.itens.forEach((x) => partes.push('#### id: ' + x.id, ...(x.aviso ? ['⚠️ ' + x.aviso] : []), x.dados, ''));
   });
   if ((regra || []).length) {
     partes.push('## Ocultados pela regra (NÃO escreva nada para estes: o validar os manda ao radar_hidden)', '');
@@ -260,11 +285,12 @@ async function montar(it, resp) {
   const radar = P.lib('radar.js');
   // Regra do professor (30/11/2026): carta/editorial/errata/comentário/Perspective e comunicado fora do critério nunca
   // vão ao Mural, com ou sem resposta.
-  if (it.regra) return { ocultar: true, regra: true, motivo: 'regra do professor (30/11): ' + it.regra.categoria + ' (' + it.regra.por + ')' };
+  if (it.regra) return { ocultar: true, regra: true, motivo: it.regra.categoria === 'duplicado' ? 'artigo repetido: ' + it.regra.por : 'regra do professor (30/11): ' + it.regra.categoria + ' (' + it.regra.por + ')' };
   if (resp && typeof resp === 'object' && resp.ocultar) {
-    const cat = P.categoriaOcultar(resp.ocultar, it.tipo === 'society' ? ['comunicado'] : []);
-    if (!cat) return { recusa: '"ocultar" só aceita ' + P.CATEGORIAS_OCULTAS.join(', ') + (it.tipo === 'society' ? ' ou comunicado' : '') };
+    const cat = P.categoriaOcultar(resp.ocultar, it.tipo === 'society' ? ['comunicado'] : ['duplicado']);
+    if (!cat) return { recusa: '"ocultar" só aceita ' + P.CATEGORIAS_OCULTAS.join(', ') + (it.tipo === 'society' ? ' ou comunicado' : ' ou duplicado') };
     if (cat === 'comunicado' && it.tipo !== 'society') return { recusa: '"ocultar":"comunicado" é só para comunicado de sociedade' };
+    if (cat === 'duplicado') return { ocultar: true, regra: true, motivo: 'artigo repetido (decisão do Claude Code)' };
     return { ocultar: true, regra: true, motivo: 'regra do professor (30/11): ' + cat + ' (decisão do Claude Code)' };
   }
   const sem = resp && resp.semAbstract === true;
@@ -364,7 +390,7 @@ ${P.sqlOcultarConf(ocultar)};
 `;
 }
 
-module.exports = { sqlPendentes, ler, validar, montar, sqlGravar, doiDe, semTags, buscarResumo, europePmc, criterioComunicado, CRITERIO_COMUNICADO, RESUMO_PROVISORIO };
+module.exports = { sqlPendentes, gemeoDecide, ler, validar, montar, sqlGravar, doiDe, semTags, buscarResumo, europePmc, criterioComunicado, CRITERIO_COMUNICADO, RESUMO_PROVISORIO };
 
 if (require.main === module) {
   const [cmd, a, b] = process.argv.slice(2);

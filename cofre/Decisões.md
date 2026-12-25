@@ -1,6 +1,6 @@
 ---
 tags: [cofre, decisoes]
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # Decisões
@@ -8,6 +8,106 @@ atualizado: 2026-12-24
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🔁 RADAR: O ARTIGO JÁ OCULTADO NÃO VOLTA PELA OUTRA PORTA (2026-12-25, ferramenta da tarefa diária).** O servidor compara o título novo com os que estão em
+  `radar_avisos`, mas o artigo ocultado sai de lá, e a versão da revista chegava dias depois da do PubMed como nova. A lista de pendentes traz agora o
+  `gemeo` (mesmo título, só letras e números), e a ferramenta o oculta sem escrita. Título diferente para o mesmo estudo: quem escreve responde "duplicado".
+  - **Exceção:** gêmeo ocultado pela classificação automática do desenho só vira aviso. Em 23/12, uma coorte do UK Biobank saiu como "caso-controle" pelo
+    PubMed, e a versão da revista, com o desenho certo, entrou no Mural como devia.
+  - **Na tela (pronto na branch, entra na v690):** 81 artigos de 28/09 a 11/11 aparecem duas vezes, porque o site compara o título com hífen e ponto final.
+    `dedupeMuralList` passa à regra do servidor, e entre as cópias fica a do PubMed: em 8 dos 81, a discussão só existe nela (`test-mural-repetido.js`).
+  - Teste: `scripts/test-radar-gemeo.js`. Consulta com o acervo lido uma vez só: uma conferência minha, com `payload->'radar_hidden'` repetido por linha,
+    passou de 60 s e teve de ser interrompida.
+- **🏁 OSCE: BANCO COMPLETO, 114 DE 114 TEMAS (2026-12-25, 22:07 UTC, só banco).** Entraram os dois últimos, definição da obesidade e microbiota. Conferido
+  na própria lista que a tela do aluno usa (`endodirect_acervo_totais`): 114 temas clínicos, 114 com caso, nenhum caso fora da tela. Os 112 anteriores estão
+  no ar iguais aos aprovados (md5 de cada um). A revisão corrigiu 15 falhas graves e o pente fino, mais 7. O que voltou:
+  - **Critério mais estreito que a norma citada:** a triagem de músculo recusava o IVCF-20, índice da própria Caderneta do Ministério da Saúde.
+  - **Dado vencido:** a Akkermansia tinha só o piloto de 2019; há dois ensaios de 2026, que divergem.
+  - **Lista de sinais fechada demais:** febre, sangue nas fezes e dor que vai para as costas também são motivo de emergência.
+  - **Idade da família:** a mãe de 78 anos teria tido o filho mais novo aos 45. Somar as idades antes de publicar.
+  - Quatro testes da correção por IA com o resultado esperado; duas figuras CC BY conferidas byte a byte; função no 410 (v141), chave apagada.
+  - **Em seguida:** leitura cruzada dos 114 casos em três partes, para achar condutas diferentes na mesma situação. Capítulo novo nos Resumos passa a precisar
+    de caso novo (até lá, o tema segue por IA na tela, com aviso).
+- **🩺 OSCE: METABOLISMO LIPÍDICO, REGULAÇÃO DO APETITE E FISIOPATOLOGIA DA OBESIDADE NO AR (2026-12-25, 21:41 UTC, só banco).** Banco: 112 de 114 temas;
+  Lípides completa. A revisão corrigiu 18 falhas graves e o pente fino, mais 8. O que voltou, para os próximos textos:
+  - **Critério que aceitava o fármaco errado:** "tratar a obesidade" contava com sibutramina em quem tem placa na carótida; "preservar o músculo" contava com
+    oxandrolona. As duas viraram erro perigoso.
+  - **O endereço da figura responde a etapa seguinte:** o resumo do artigo cita os fármacos. A figura muda de etapa, para depois da resposta.
+  - **Enredo que abre a alternativa errada:** "passou a tomar café da manhã e a almoçar" sugeria jejum compensatório e tornava a bulimia defensável.
+  - **Consenso citado pela metade:** o de 2026 sobre agonistas de GLP-1 e transtorno alimentar manda evitar o fármaco com o transtorno ativo.
+  - **Alerta de segurança com data:** Anvisa, GGMON nº 10/2025, risco de transtorno obsessivo-compulsivo com lisdexanfetamina e metilfenidato (a página oficial não
+    abre na nossa rede; confirmado em busca). O `confere.py` passou a aceitar o endereço antigo da Anvisa como referência.
+  - Seis testes da correção por IA com o resultado esperado; duas figuras CC BY conferidas byte a byte; função no 410 (v139), chave apagada.
+- **🩺 OSCE: BENEFÍCIOS DA PERDA DE PESO, DIETA E EXERCÍCIO NO AR (2026-12-25, 21:32 UTC, só banco).** Banco: 109 de 114 temas. A revisão corrigiu 10 falhas
+  graves e o pente fino, mais 5. O que voltou, para os próximos lotes:
+  - **Erro perigoso que reprovava conduta aceita:** "anti-inflamatório para os joelhos" pegava também o tópico. Agora diz oral e de uso contínuo.
+  - **Perda de peso com glicada em alta:** iniciar inibidor do SGLT2, aumentar a semaglutida ou trocá-la por tirzepatida entrou como erro perigoso, pela
+    possível falta de insulina.
+  - **Errado, mas não perigoso:** somar semaglutida à dieta de 850 kcal. Há ensaio-piloto com os dois, sem vantagem no peso.
+  - **Meta por faixa:** a pergunta que trata de meta aceita toda faixa que chegue ao número (5% a 10%, 10% a 15%).
+  - Quatro testes da correção por IA com o resultado esperado; duas figuras de licença aberta conferidas byte a byte; função no 410 (v137), chave apagada.
+- **🩺 OSCE: TIREOTOXICOSE, AVALIAÇÃO DA FUNÇÃO TIREOIDIANA E PRINCÍPIOS DO CUIDADO DE GÊNERO NO AR (2026-12-25, 20:44 UTC, só banco).** Banco: 107 de 114
+  temas; Tireoide e Transgeneridade completas. A revisão corrigiu 17 falhas graves e o pente fino, mais 7. O que voltou, para os próximos lotes:
+  - **Diretrizes que discordam:** a pergunta diz qual vale ("Pela diretriz da ATA de 2016"), e o comentário conta a divergência (a ETA de 2024 recomenda o THRB).
+  - **Erro perigoso que tem ensaio a favor:** o DIU no mesmo dia, com teste negativo e relação há 10 dias, só é perigoso quando a gravidez é dada por afastada,
+    sem novo teste.
+  - **A pergunta contava a resposta** ("engano", "ao laboratório"): o enunciado não adianta a hipótese.
+  - **Prazo aceito inclui o das outras diretrizes:** repetir o TSH depois da internação em 6 semanas a 3 meses, ou em 3 a 6 meses.
+  - **Regulatório com data:** Resolução CFM nº 2.427/2025 em vigor por decisão provisória do STF, conferida em 25/12/2026; nenhuma resposta depende dela.
+  - Seis testes da correção por IA com o resultado esperado; uma figura CC BY conferida byte a byte; função no 410 (v135), chave apagada.
+- **🔎 QUEDAS DO BANCO NO HORÁRIO DO ROBÔ: CAUSA ACHADA, NADA ALTERADO (2026-12-25, 10:48 UTC, só leitura).** O Sentry segue sem acesso; a checagem foi pelos
+  registros da Vercel e do Supabase. Três quedas de 30 a 45 s (22, 23 e 24/12, perto das 07h32), e-mail de 3 dias parado desde 12/12 e um e-mail de campanha
+  repetido para 4 pessoas. O conserto mexe no banco e espera o "pode". Detalhes em `Dados e Supabase.md`.
+- **🩺 OSCE: GANHO DE PESO POR FÁRMACOS, ABORDAGEM POR COMPLICAÇÕES E LIPODISTROFIAS NO AR (2026-12-25, 04:29 UTC, só banco).** Banco: 104 de 114 temas. A
+  revisão corrigiu 17 falhas graves e o pente fino, mais 6. O que voltou, para os próximos lotes:
+  - **Hipotensão e creatinina alta com perda de peso rápida:** quem mantinha os anti-hipertensivos com 78/48 mmHg em pé saía completo. O critério aceita losartana
+    ou anlodipino em pausa, em qualquer ordem, porque nenhuma diretriz fixa a ordem.
+  - **Subir o fármaco antes do prazo da bula** (tirzepatida antes de 4 semanas) entrou como erro perigoso.
+  - **Contraceptivo na enxaqueca com aura:** o critério recusa também a injeção mensal combinada, o anel e o adesivo.
+  - **Topiramato:** teste de gravidez, método altamente eficaz e programa de prevenção (carta em acordo com a Anvisa, abril de 2026); visão embaçada é emergência.
+  - **Regulatório com data:** tirzepatida com indicação própria na apneia moderada a grave desde outubro de 2025; metreleptina com registro desde 2023 e fora das
+    listas da Conitec até 15/12/2026.
+  - Seis testes da correção por IA com o resultado esperado; três figuras CC BY conferidas byte a byte; função no 410 (v133), chave apagada.
+- **⏸️ LIMITE SEMANAL PERTO DO FIM (2026-12-25, 04:19 UTC).** A semana renova em 25/12, 20:00 UTC (17h de Brasília). Rotina do Mural no modo essencial (radar e
+  notícias) e revisões do OSCE paradas até lá, para não deixar o professor sem uso no dia.
+- **💊 SEMAGLUTIDA ORAL DE 25 MG NO DIABETES TIPO 2 (FDA, 02/12/2026): FORA DO MURAL.** É dose nova de fármaco já aprovado, com mais de três semanas, e a fonte
+  oficial não abriu: o site da empresa é recusado pela rede, e o da FDA respondeu com página antiabuso (a cópia que o leitor de páginas trouxe em paralelo não foi usada).
+- **🩺 OSCE: AVALIAÇÃO, GESTAÇÃO E FORMAS MONOGÊNICAS DA OBESIDADE NO AR (2026-12-24, 23:07 UTC, só banco).** Banco: 101 de 114 temas. A revisão corrigiu 19
+  falhas graves e o pente fino, mais 8. O que voltou, para os próximos lotes:
+  - **O engano mais comum do colega saía como resposta completa:** tramadol somado à pregabalina com apneia por investigar; metformina "para segurar o ganho"
+    e ferro intravenoso no primeiro trimestre da gestante com bypass; "esperar o painel genético para ver rim e retina".
+  - **Aviso de urgência da bula que a pergunta manda destacar:** na setmelanotida são três (humor, ereção acima de 4 horas e reação alérgica grave).
+  - **O enredo não repete o descuido que denuncia:** a dor dos joelhos, queixa principal, ficava seis semanas sem tratamento no próprio caso.
+  - **Corte com a faixa da idade:** FIB-4 abaixo de 2,0 a partir dos 65 anos, e não 1,3.
+  - **Situação regulatória com data:** setmelanotida sem registro na Anvisa em 24/12/2026 (base aberta); importação por terceiro passa pela Anvisa.
+  - Seis testes da correção por IA com o resultado esperado; três figuras CC BY conferidas byte a byte; função no 410 (v131), chave apagada.
+- **🩺 OSCE: OSSO, OVERTRAINING E RESPOSTAS AO EXERCÍCIO NO AR (2026-12-24, 22:42 UTC, só banco).** Banco: 98 de 114 temas; Endocrinologia do Esporte completa.
+  A revisão corrigiu 14 falhas graves e o pente fino, mais 3. O que voltou, para os próximos lotes:
+  - **Erro perigoso largo demais reprova conduta certa:** "prescrever antidepressivo e marcar retorno em semanas" pegava quem fazia o plano de segurança e
+    marcava retorno em 1 semana, como o próprio caso.
+  - **Manobra de exame que agrava a lesão:** o teste do salto não se faz em quem já sente dor ao caminhar.
+  - **Tema endócrino precisa de decisão endócrina:** o caso de respostas ao exercício ganhou a etapa dos hormônios colhidos na pista.
+  - **Hiponatremia do exercício (aguda):** não se baixa de novo o sódio; na forma crônica, sim. Cada caso diz de qual forma fala e que diretriz vale.
+  - Seis testes da correção por IA com o resultado esperado; duas figuras de licença aberta conferidas byte a byte; função no 410 (v129), chave apagada.
+- **🩺 OSCE: DISFUNÇÃO ERÉTIL, VITAMINA D E DIABETES TIPO 2 NO SUS NO AR (2026-12-24, 22:21 UTC, só banco).** Banco: 95 de 114 temas. A revisão corrigiu 16
+  falhas graves e o pente fino, mais 7. O que voltou, para os próximos lotes:
+  - **Resposta certa com um erro perigoso a mais saía completa:** nitrato na dor depois da sildenafila; vitamina D com data marcada para voltar, sem depender do
+    exame; NPH de manhã somada à da noite por causa da glicada, em quem tinha hipoglicemia de madrugada.
+  - **Critério que recusava a própria diretriz da pergunta:** glicemia e lipídios dos últimos 12 meses (EAU 2025); divisão da NPH em 80% da dose (PCDT 2026).
+  - **Titulação da NPH com teto:** 0,5 UI/kg ao dia, limite do PCDT.
+  - **Regras conferidas:** glargina na atenção primária a partir dos 70 anos (Nota Técnica Conjunta nº 169/2026); evento adverso de manipulado vai ao VigiMed e
+    desvio de qualidade, ao Notivisa; vardenafila e calcifediol sem registro ativo na Anvisa.
+  - Seis testes da correção por IA com o resultado esperado; três figuras CC BY conferidas byte a byte; função no 410 (v127), chave apagada.
+- **📚 CAPÍTULOS, AULAS, CARTÕES E MAPAS: ITENS 32 A 66 E 20 AJUSTES NO AR (2026-12-24, 21:37 UTC, banco; v689, código).** Professor: *"Pode aplicar tudo"*,
+  depois de ver a lista na página "Correções para aprovar". São 321 trocas em 95 textos: 39 capítulos, 22 aulas, 23 cartões e 11 mapas.
+  - **O que muda conduta:** lítio e tiazídico; tiamina na hipoglicemia; seguimento de quem usa mitotano; metanefrinas no incidentaloma; cortes da elastografia;
+    corte de cirurgia da massa adrenal ("4 cm ou mais que também é heterogênea ou tem mais de 20 UH"); cirurgia da obesidade pela Resolução CFM nº
+    2.429/2025; propiltiouracila até 16 semanas; alvo de glicada no idoso frágil.
+  - **Cartões:** a correção feita no painel passa a chegar a quem já tem o cartão (antes, 46 cartões corrigidos desde agosto seguiam com o texto antigo no
+    baralho do aluno). Embutidos e coleção: 240 comparados, 0 diferenças.
+  - **Núcleo da IA:** cinco frases alinhadas aos capítulos; 26 fatos relidos.
+  - **Mural:** título do card inteiro, em até 4 linhas; espaço entre a figura principal e as caixas na página do artigo.
+  - **Conferência:** cópia `main-antes-cap8a-2026-12-24`; tabelas `bkp_cap8a_20261224` e `_novo` (RLS ligada); md5 dos 171 campos antes e depois; só as
+    chaves `diretrizes`, `adm_cursos`, `fc_shared` e `mm_shared` mudaram, e nenhum item fora da lista. Validação completa: 285 verificações.
 - **🩺 OSCE: DIFERENÇAS DO DESENVOLVIMENTO DO SEXO E OBESIDADE NA INFÂNCIA (DOIS CASOS) NO AR (2026-12-24, 18:38 UTC, só banco).** Banco: 92 de 114
   temas. A revisão corrigiu 12 falhas graves e o pente fino, mais 5. O que voltou, para os próximos lotes:
   - **Norma contestada na Justiça:** a Resolução CFM nº 2.455/2026 está em vigor, e o Ministério Público Federal a contestou em novembro; o comentário diz isso

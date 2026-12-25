@@ -1647,6 +1647,26 @@ try {
   fail('regressão da dedup por título do radar falhou:\n' + out);
 }
 
+// 17c-undecies-aw2. RADAR: O ARTIGO JÁ OCULTADO QUE VOLTA PELA OUTRA PORTA (25/12/2026). O ocultado sai de radar_avisos, e a
+//      dedup do servidor não o vê: a versão da revista chegava dias depois como nova.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-radar-gemeo.js')], { stdio: 'pipe' });
+  ok('radar: o artigo já no Mural ou já ocultado não volta pela revista nem pelo PubMed (gêmeo por título)');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão do artigo repetido no radar falhou:\n' + out);
+}
+
+// 17c-undecies-aw3. MURAL: O MESMO ARTIGO DUAS VEZES NA TELA (25/12/2026). 81 artigos de 28/09 a 11/11 tinham a cópia do PubMed e a
+//      da revista; o site comparava o título com a pontuação.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-mural-repetido.js')], { stdio: 'pipe' });
+  ok('Mural: o mesmo artigo pelo PubMed e pela revista aparece uma vez só');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão do artigo repetido no Mural falhou:\n' + out);
+}
+
 // 17c-undecies-av. MAPAS MENTAIS DO PAINEL DO PROFESSOR NO MODO DO ALUNO (16/11/2026). Professor:
 //      "Deixar de modo semelhante ao painel do aluno, com o botão de editar e em cima do card, abrir
 //      apenas quando clicar em cima" e as Diretrizes "com a mesma configuração" da ferramenta.

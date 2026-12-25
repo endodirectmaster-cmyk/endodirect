@@ -12071,13 +12071,22 @@ function mergeRadarAvisos(list){
 // = título+fonte normalizados (mesma revista/sociedade + mesmo título = mesma
 // notícia). Mantém a cópia mais recente (maior 'at') e preserva a referência do
 // objeto (para admAvisos.indexOf(a) seguir achando o card na edição/exclusão).
+// 25/12/2026: o PubMed e a revista escrevem o MESMO título com hífen, travessão ou ponto final
+// diferentes, e 81 artigos (28/09 a 11/11) apareciam duas vezes. Título de 30 letras ou mais vale
+// só pelas letras e números, como no servidor (chaveTitulo, lib/radar.js); entre as duas cópias
+// fica a do PubMed, que tem o PMID e a discussão.
+function muralChaveTitulo(t){var k=muralPlain(t).replace(/[^a-z0-9]+/g,' ').trim();return k.length>=30?k:'';}
+function muralCopiaMelhor(a,b){
+  var pa=/^pubmed:/.test(String((a&&a.sourceId)||'')),pb=/^pubmed:/.test(String((b&&b.sourceId)||''));
+  return pa!==pb?pa:(Number(a&&a.at)||0)>(Number(b&&b.at)||0);
+}
 function dedupeMuralList(list){
   var idx={},out=[];
   (list||[]).forEach(function(a){
-    var key=muralPlain((a&&a.titulo)||'').trim()+'|'+muralPlain((a&&a.fonte)||'').trim();
+    var key=muralChaveTitulo((a&&a.titulo)||'')||(muralPlain((a&&a.titulo)||'').trim()+'|'+muralPlain((a&&a.fonte)||'').trim());
     if(key==='|'){out.push(a);return;} // sem identidade → não arrisca fundir
     if(idx[key]===undefined){idx[key]=out.length;out.push(a);}
-    else if((Number(a&&a.at)||0)>(Number(out[idx[key]]&&out[idx[key]].at)||0)){out[idx[key]]=a;}
+    else if(muralCopiaMelhor(a,out[idx[key]])){out[idx[key]]=a;}
   });
   return out;
 }

@@ -1,6 +1,6 @@
 ---
 tags: [cofre, pendencias]
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # Pendências
@@ -13,49 +13,41 @@ semaglutida pela bula brasileira (site bloqueado na rede da sessão).
 
 ## 📌 À ESPERA DO "PODE" (24/12/2026)
 
-- [ ] **Título do card do Mural inteiro (até 4 linhas).** Hoje o card corta a pergunta em 2 linhas: 181 de 197 cards numa tela de 1.280 px e 123
-  no celular. As 2 linhas fazem parte do desenho aprovado em 13/12, por isso não mudei sozinho. Mudança pronta e testada (altura média do
-  card no computador: 586 → 606 px) em scratchpad `rotulo/titulo-v689.patch`; o teste `test-mural-faixa-e-card-pronto.js` guarda as 2 linhas e
-  precisa mudar junto. Imagem de antes e depois em scratchpad `titulo-card-antes-depois.png`.
-- [ ] **Capítulos, itens 32 a 66 e 20 ajustes:** as três leituras terminaram com `VEREDITO: PUBLICAR`; página "Correções para aprovar" criada em
-  24/12, com o título do card do Mural junto. **Com o "pode":** rodar `cap8/aplica-cap8a.sql` passo a passo (fora das janelas do radar; 321 trocas
-  em 95 textos, já na tabela de espera, lote `cap8a`), levar os commits de `wt689` para a branch e publicar a v689; pedir F5 antes de ele editar
-  os mesmos capítulos. Se ele tirar algum item, gerar o lote de novo (`junta.py`, `fim-ajustes.json`). Os cartões embutidos no app e os da coleção
-  mudam juntos.
-- **Núcleo da IA:** com as cinco frases do item 65, sobram 505 caracteres até o corte (o mínimo é 500). **Nada mais entra sem cortar antes.** A
-  ressalva do extrato de feocromocitoma cita o núcleo e mudou junto; os 26 fatos com selo foram relidos.
+- [ ] **Robô da manhã derrubando o banco (22, 23 e 24/12):** conserto no banco e no código, sem custo mensal, proposto em 25/12 e pronto numa cópia
+  separada (scratchpad `robo-manha/`: patch, SQL, ensaio e plano), com a checagem completa passando. Inclui fechar um acesso do banco. Na primeira rodada depois
+  dele, cerca de 19 assinantes parados há 3 dias ou mais recebem o e-mail de uma vez. Alternativa paga: servidor de 4 GB, cerca de US$ 45 a mais por mês.
+  Ver `Dados e Supabase.md`, "Quedas do banco no robô da manhã".
 - [ ] **E-mail de agradecimento ao Édino:** texto pronto, só sai com o "sim".
-- [ ] **Cartões corrigidos que não chegavam ao aluno (item 66 da lista).** O verso corrigido no painel só valia para o baralho que ainda não tinha
-  o cartão: 46 dos 533 cartões de agosto estavam assim, e 11 dos 240 embutidos no app (`FC_SEED`/`FC_MEMBER`) diferiam da coleção
-  (`fc_shared`), com o app devolvendo o texto dele. Conserto e teste (`test-cartoes-corrigidos.js`) prontos numa cópia à parte
-  (scratchpad `wt689`, commits à espera), para sair na v689 com o "pode". **Regra nova:** a versão que vale é a da coleção; corrigir um cartão é
-  mudar os dois lugares, e o app só serve de reserva para quem ainda não carregou a coleção.
+- ✅ **Capítulos, itens 32 a 66, 20 ajustes e título inteiro no card do Mural (professor, 24/12: "Pode aplicar tudo"):** banco em 24/12, 21:37 UTC, e
+  código na v689 (ver `Decisões.md`).
+- **Núcleo da IA:** sobram 505 caracteres até o corte (o mínimo é 500). **Nada mais entra sem cortar antes.**
 
-## 🩺 BANCO DE CASOS DO OSCE: 92 DE 114 TEMAS NO AR (24/12/2026)
+## 🩺 BANCO DE CASOS DO OSCE: COMPLETO, 114 DE 114 TEMAS (25/12/2026)
 
-Faltam 22 temas (a conta usa a regra da tela do aluno: capítulos dos Resumos, sem Endocrinologia Básica e sem estudos; a de 108 estava errada), que seguem por IA na tela do aluno, com aviso. A escrita continua em lotes de três pela skill `casos-osce`
-(redator, revisor e pente fino às cegas). O professor delegou a aprovação: publicar só com `VEREDITO: PUBLICAR`. Não dizer aos
-alunos quantos casos existem.
+Todo capítulo clínico dos Resumos tem caso (a conta usa a lista da tela do aluno, `endodirect_acervo_totais`, sem Endocrinologia Básica e sem estudos). Capítulo
+novo precisa de caso novo, pela skill `casos-osce` (redator, revisor e pente fino às cegas); até lá, o tema segue por IA na tela, com aviso. O professor
+delegou a aprovação: publicar só com `VEREDITO: PUBLICAR`. Não dizer aos alunos quantos casos existem.
 
 - **Ritmo (professor, 23/12, com o limite de uso renovado):** *"E em seguida já vai começando o outro e assim sucessivamente. Que agora está
   bem folgado."* Um lote começa quando o anterior libera vaga, sem perguntar. No máximo três agentes ao mesmo tempo.
-- **Em andamento (24/12):** disfunção erétil, vitamina D e diabetes tipo 2 no SUS, em revisão; osso, overtraining e respostas ao exercício, e avaliação,
-  gestação e formas monogênicas da obesidade, com os redatores. A `ORIENTACAO.md` ganhou os erros dos lotes 8 a 11, e o
-  `MISTO.md`, a "Prova das seis respostas", obrigatória para cada dissertativa. Fontes dos lotes 13, 14 e 15 já baixadas. Transgeneridade, os três de diabetes e os
-  três de esporte foram ao ar em 24/12 (ver `Decisões.md`).
+- [ ] **Em andamento (25/12):** leitura cruzada dos 114 casos, em três partes (doses e cortes iguais entre os casos e com os capítulos).
 - [ ] **Começo de 2027:** reler a etapa 2 de `diabetes-tecnologia-01`, que cita a recomendação final da Conitec contrária ao sensor em tempo real no
   tipo 1 (158ª reunião, 03/12/2026); a portaria ainda não tinha saído em 24/12.
 - [ ] **Quando saírem:** a portaria do protocolo da insuficiência pancreática exócrina (consulta pública nº 76/2025), para reler a etapa 5 de
   `diabetes-diagnostico-01`; a decisão da ANS sobre a inclisirana, para reler a etapa 5 de `diabetes-cardiovascular-01`; uma decisão judicial
   sobre a Resolução CFM nº 2.455/2026 (ação do Ministério Público Federal, novembro de 2026), para reler a etapa 6 de `pediatrica-dds-01`; e a indicação de
-  tirzepatida para a obesidade do adolescente na Anvisa, para reler a etapa 3 de `pediatrica-obesidadetrat-01`.
-- [ ] **Janeiro:** reler as etapas 4 e 5 de `esporte-doping-01` com o Código Mundial e o Padrão de AUT que valem a partir de 01/01/2027; e a etapa 5 de
+  tirzepatida para a obesidade do adolescente na Anvisa, para reler a etapa 3 de `pediatrica-obesidadetrat-01`; e o registro da setmelanotida na Anvisa,
+  para reler as etapas 4 e 5 de `obesidade-monogenica-01`.
+- [ ] **Janeiro:** reler a etapa 3 de `esporte-overtraining-01` (cita a Lista Proibida de 2027) e as etapas 4 e 5 de `esporte-doping-01` com o Código Mundial e o Padrão de AUT que valem a partir de 01/01/2027; e a etapa 5 de
   `tireoide-medular-01`, porque o registro do selpercatinibe vence em 01/2027.
-- **Ordem seguinte (pedidos prontos em scratchpad `osce/pedidos/`):** os lotes 22 a 25, com os
-  teóricos por último. Todos os temas que faltam já têm lote.
 - ✅ **Capítulos (professor, 23/12: "Aplicar os 24 itens"):** tudo no ar em 23/12, 20:22 UTC (ver `Decisões.md`).
 - ✅ **Itens 25 a 31 (professor, 24/12: "Sim"):** no ar em 24/12, 01:58 UTC (ver `Decisões.md`).
-- [ ] **Lista seguinte (itens 67 em diante), a montar:** o que os leitores acharam fora do ponto aprovado, reunido em scratchpad `cap8/seguinte.md` e
+- [ ] **Artigos repetidos no Mural (28/09 a 11/11/2026), conserto pronto na branch:** 81 artigos aparecem duas vezes na tela, pelo PubMed e pela revista. O site
+  passa a comparar o título como o servidor (só letras e números) e fica com a cópia do PubMed, que tem a discussão. Nada é ocultado no banco. Entra na
+  próxima versão (v690).
+- ✅ **Radar, artigo repetido (25/12):** a ferramenta da tarefa diária reconhece o mesmo artigo já no Mural ou já ocultado e o tira sem escrita
+  (ver `Decisões.md`). Falta conferir o efeito na rodada de 26/12.
+- [ ] **Lista seguinte (itens 67 em diante), em escrita desde 25/12, em duas partes (glândulas e metabolismo):** o que os leitores acharam fora do ponto aprovado, reunido em scratchpad `cap8/seguinte.md` e
   nas seções "Fora do lote" das leituras. Os mais sérios: testosterona com hematócrito acima de 54% (suspender, não reduzir), radioiodo com TSH normal
   ou alto e captação depois de contraste ou amiodarona, 4 semanas sem espironolactona antes do rastreio (dois capítulos dizem 4 a 6).
 
