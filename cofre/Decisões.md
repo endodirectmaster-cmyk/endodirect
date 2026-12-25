@@ -8,6 +8,16 @@ atualizado: 2026-12-25
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🩺 OSCE: METABOLISMO LIPÍDICO, REGULAÇÃO DO APETITE E FISIOPATOLOGIA DA OBESIDADE NO AR (2026-12-25, 21:41 UTC, só banco).** Banco: 112 de 114 temas;
+  Lípides completa. A revisão corrigiu 18 falhas graves e o pente fino, mais 8. O que voltou, para os próximos textos:
+  - **Critério que aceitava o fármaco errado:** "tratar a obesidade" contava com sibutramina em quem tem placa na carótida; "preservar o músculo" contava com
+    oxandrolona. As duas viraram erro perigoso.
+  - **O endereço da figura responde a etapa seguinte:** o resumo do artigo cita os fármacos. A figura muda de etapa, para depois da resposta.
+  - **Enredo que abre a alternativa errada:** "passou a tomar café da manhã e a almoçar" sugeria jejum compensatório e tornava a bulimia defensável.
+  - **Consenso citado pela metade:** o de 2026 sobre agonistas de GLP-1 e transtorno alimentar manda evitar o fármaco com o transtorno ativo.
+  - **Alerta de segurança com data:** Anvisa, GGMON nº 10/2025, risco de transtorno obsessivo-compulsivo com lisdexanfetamina e metilfenidato (a página oficial não
+    abre na nossa rede; confirmado em busca). O `confere.py` passou a aceitar o endereço antigo da Anvisa como referência.
+  - Seis testes da correção por IA com o resultado esperado; duas figuras CC BY conferidas byte a byte; função no 410 (v139), chave apagada.
 - **🩺 OSCE: BENEFÍCIOS DA PERDA DE PESO, DIETA E EXERCÍCIO NO AR (2026-12-25, 21:32 UTC, só banco).** Banco: 109 de 114 temas. A revisão corrigiu 10 falhas
   graves e o pente fino, mais 5. O que voltou, para os próximos lotes:
   - **Erro perigoso que reprovava conduta aceita:** "anti-inflamatório para os joelhos" pegava também o tópico. Agora diz oral e de uso contínuo.

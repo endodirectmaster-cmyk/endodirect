@@ -54,7 +54,7 @@ for f in [a for a in sys.argv[1:] if a!='--letras']:
             for m in ['('+l+')' for l in re.findall(r'(?:^|[\s(;.])([A-Ca-c])(?=[,)])',leg)]+re.findall(r'à (?:direita|esquerda)',leg):
                 if m not in tx:e.append(f'{lugar}: "{m}" só está na legenda, que o aluno não vê')
     for r in d.get('referencias',[]):
-        if not re.match(r'https://(doi\.org/10\.|pubmed\.|www\.|bvsms|diretriz)',r.get('url','')):e.append('referência sem DOI: '+r.get('txt','')[:60])
+        if not re.match(r'https://(doi\.org/10\.|pubmed\.|www\.|bvsms|diretriz)|http://antigo\.anvisa\.gov\.br/',r.get('url','')):e.append('referência sem DOI: '+r.get('txt','')[:60])
     vis={k:d.get(k) for k in('titulo','caso','desfecho','mensagens')};vis['et']=[{k:v for k,v in x.items() if k!='apoio'} for x in ets]
     for x in [vis.get('caso') or {}]+vis['et']:x.pop('imagens',None)
     t=json.dumps(vis,ensure_ascii=False);n=len(re.sub(r'[{}\[\]":,]',' ',t).split())
