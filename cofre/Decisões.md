@@ -8,6 +8,14 @@ atualizado: 2026-12-25
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🩺 OSCE: BENEFÍCIOS DA PERDA DE PESO, DIETA E EXERCÍCIO NO AR (2026-12-25, 21:32 UTC, só banco).** Banco: 109 de 114 temas. A revisão corrigiu 10 falhas
+  graves e o pente fino, mais 5. O que voltou, para os próximos lotes:
+  - **Erro perigoso que reprovava conduta aceita:** "anti-inflamatório para os joelhos" pegava também o tópico. Agora diz oral e de uso contínuo.
+  - **Perda de peso com glicada em alta:** iniciar inibidor do SGLT2, aumentar a semaglutida ou trocá-la por tirzepatida entrou como erro perigoso, pela
+    possível falta de insulina.
+  - **Errado, mas não perigoso:** somar semaglutida à dieta de 850 kcal. Há ensaio-piloto com os dois, sem vantagem no peso.
+  - **Meta por faixa:** a pergunta que trata de meta aceita toda faixa que chegue ao número (5% a 10%, 10% a 15%).
+  - Quatro testes da correção por IA com o resultado esperado; duas figuras de licença aberta conferidas byte a byte; função no 410 (v137), chave apagada.
 - **🩺 OSCE: TIREOTOXICOSE, AVALIAÇÃO DA FUNÇÃO TIREOIDIANA E PRINCÍPIOS DO CUIDADO DE GÊNERO NO AR (2026-12-25, 20:44 UTC, só banco).** Banco: 107 de 114
   temas; Tireoide e Transgeneridade completas. A revisão corrigiu 17 falhas graves e o pente fino, mais 7. O que voltou, para os próximos lotes:
   - **Diretrizes que discordam:** a pergunta diz qual vale ("Pela diretriz da ATA de 2016"), e o comentário conta a divergência (a ETA de 2024 recomenda o THRB).

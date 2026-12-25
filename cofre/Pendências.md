@@ -22,16 +22,16 @@ semaglutida pela bula brasileira (site bloqueado na rede da sessão).
   código na v689 (ver `Decisões.md`).
 - **Núcleo da IA:** sobram 505 caracteres até o corte (o mínimo é 500). **Nada mais entra sem cortar antes.**
 
-## 🩺 BANCO DE CASOS DO OSCE: 107 DE 114 TEMAS NO AR (25/12/2026)
+## 🩺 BANCO DE CASOS DO OSCE: 109 DE 114 TEMAS NO AR (25/12/2026)
 
-Faltam 7 temas, todos já escritos (a conta usa a regra da tela do aluno: capítulos dos Resumos, sem Endocrinologia Básica e sem estudos; a de 108 estava errada), que seguem por IA na tela do aluno, com aviso. A escrita continua em lotes de três pela skill `casos-osce`
+Faltam 5 temas, todos já escritos e revisados (a conta usa a regra da tela do aluno: capítulos dos Resumos, sem Endocrinologia Básica e sem estudos; a de 108 estava errada), que seguem por IA na tela do aluno, com aviso. A escrita continua em lotes de três pela skill `casos-osce`
 (redator, revisor e pente fino às cegas). O professor delegou a aprovação: publicar só com `VEREDITO: PUBLICAR`. Não dizer aos
 alunos quantos casos existem.
 
 - **Ritmo (professor, 23/12, com o limite de uso renovado):** *"E em seguida já vai começando o outro e assim sucessivamente. Que agora está
   bem folgado."* Um lote começa quando o anterior libera vaga, sem perguntar. No máximo três agentes ao mesmo tempo.
-- **Em andamento (25/12):** metabolismo lipídico, fisiopatologia da obesidade e regulação do apetite, com o revisor; definição, dieta, benefícios da perda
-  de peso e microbiota (o último lote), com os revisores. Depois do último lote: leitura cruzada dos 114 casos (doses e cortes iguais entre os casos e com os capítulos).
+- **Em andamento (25/12):** metabolismo lipídico, fisiopatologia da obesidade, regulação do apetite, definição da obesidade e microbiota, com os pentes finos.
+  Depois deles: leitura cruzada dos 114 casos (doses e cortes iguais entre os casos e com os capítulos).
 - [ ] **Começo de 2027:** reler a etapa 2 de `diabetes-tecnologia-01`, que cita a recomendação final da Conitec contrária ao sensor em tempo real no
   tipo 1 (158ª reunião, 03/12/2026); a portaria ainda não tinha saído em 24/12.
 - [ ] **Quando saírem:** a portaria do protocolo da insuficiência pancreática exócrina (consulta pública nº 76/2025), para reler a etapa 5 de
