@@ -30,7 +30,8 @@ delegou a aprovação: publicar só com `VEREDITO: PUBLICAR`. Não dizer aos alu
 
 - **Ritmo (professor, 23/12, com o limite de uso renovado):** *"E em seguida já vai começando o outro e assim sucessivamente. Que agora está
   bem folgado."* Um lote começa quando o anterior libera vaga, sem perguntar. No máximo três agentes ao mesmo tempo.
-- [ ] **Em andamento (25/12):** leitura cruzada dos 114 casos, em três partes (doses e cortes iguais entre os casos e com os capítulos).
+- [ ] **Em andamento (25/12):** leitura cruzada dos 114 casos, em três partes. A primeira (adrenal, tireoide, água e hipófise) terminou com 45 diferenças
+  explicadas e 28 trocas pequenas, 11 delas em critério de correção mais estreito que o de outro caso. As trocas passam por outro leitor antes de entrar.
 - [ ] **Começo de 2027:** reler a etapa 2 de `diabetes-tecnologia-01`, que cita a recomendação final da Conitec contrária ao sensor em tempo real no
   tipo 1 (158ª reunião, 03/12/2026); a portaria ainda não tinha saído em 24/12.
 - [ ] **Quando saírem:** a portaria do protocolo da insuficiência pancreática exócrina (consulta pública nº 76/2025), para reler a etapa 5 de
@@ -42,14 +43,14 @@ delegou a aprovação: publicar só com `VEREDITO: PUBLICAR`. Não dizer aos alu
   `tireoide-medular-01`, porque o registro do selpercatinibe vence em 01/2027.
 - ✅ **Capítulos (professor, 23/12: "Aplicar os 24 itens"):** tudo no ar em 23/12, 20:22 UTC (ver `Decisões.md`).
 - ✅ **Itens 25 a 31 (professor, 24/12: "Sim"):** no ar em 24/12, 01:58 UTC (ver `Decisões.md`).
-- [ ] **Artigos repetidos no Mural (28/09 a 11/11/2026), conserto pronto na branch:** 81 artigos aparecem duas vezes na tela, pelo PubMed e pela revista. O site
-  passa a comparar o título como o servidor (só letras e números) e fica com a cópia do PubMed, que tem a discussão. Nada é ocultado no banco. Entra na
-  próxima versão (v690).
+- ✅ **Artigos repetidos no Mural (28/09 a 11/11/2026):** 81 artigos apareciam duas vezes na tela; v690 no ar em 25/12 (ver `Decisões.md`). Nada saiu do
+  banco. Se o professor excluir um deles no painel, a cópia da revista aparece no lugar: é só excluir também.
 - ✅ **Radar, artigo repetido (25/12):** a ferramenta da tarefa diária reconhece o mesmo artigo já no Mural ou já ocultado e o tira sem escrita
   (ver `Decisões.md`). Falta conferir o efeito na rodada de 26/12.
-- [ ] **Lista seguinte (itens 67 em diante), em escrita desde 25/12, em duas partes (glândulas e metabolismo):** o que os leitores acharam fora do ponto aprovado, reunido em scratchpad `cap8/seguinte.md` e
-  nas seções "Fora do lote" das leituras. Os mais sérios: testosterona com hematócrito acima de 54% (suspender, não reduzir), radioiodo com TSH normal
-  ou alto e captação depois de contraste ou amiodarona, 4 semanas sem espironolactona antes do rastreio (dois capítulos dizem 4 a 6).
+- [ ] **Lista seguinte (itens 67 em diante), em duas partes (glândulas e metabolismo):** a de metabolismo foi escrita em 25/12 (20 itens e 23 ajustes) e
+  está com o revisor; a de glândulas está no fim da escrita. Depois do revisor e do pente fino, vai ao professor numa página, e nada muda antes do "pode".
+  Os mais sérios: topiramato sem o aviso de malformação, testosterona com hematócrito acima de 54% (suspender, não reduzir), radioiodo com TSH normal ou
+  alto e captação depois de contraste ou amiodarona, ácido fólico na gestante com obesidade.
 
 ## ❓ PERGUNTAS AO PROFESSOR DEPOIS DA SEGUNDA LEVA (22/12/2026)
 
