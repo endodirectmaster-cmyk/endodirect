@@ -82,6 +82,11 @@ Corrigir um caso no ar: mudança de conteúdo clínico passa pelo pente fino de 
 `cego/` e as figuras, sem corrigir nada. Em 24/12 isso achou uma questão discutível num caso já com `PUBLICAR`. Quem fez a leitura pode
 corrigir, e as mudanças são conferidas por um leitor que não as escreveu.
 
+## Coerência entre os casos (26/12/2026)
+
+Dois casos com a mesma pergunta têm de aceitar a mesma resposta. Antes do pente fino de um caso novo, compare critérios, erros perigosos e doses com os casos
+vizinhos (`tabela.py`), como em `COERENCIA.md`, que traz também a varredura do banco inteiro.
+
 ## Depois
 
 Achado em capítulo da plataforma não se corrige daqui: entra na lista para o professor, com o trecho atual, a correção e a fonte.

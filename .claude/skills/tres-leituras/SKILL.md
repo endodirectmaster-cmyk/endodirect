@@ -71,6 +71,17 @@ Em todos: linguagem do professor (`cofre/Convenções de Trabalho.md`), fármaco
 9. A mesma regra, sem a ressalva nova, no cartão, no mapa, no fluxograma, no capítulo gêmeo e na aula. Em 24/12/2026, 20 trocas
    aprovadas viraram 60 por isso. Buscar a palavra no banco inteiro antes de gravar.
 10. Fluxograma certo no JSON e errado na tela. Desenhe com a função do aplicativo (`dirFluxoHTML`) e percorra o que aparece.
+11. Paciente fora do padrão no fluxograma (26/12/2026, seis das onze falhas graves achadas pelo pente fino na lista 67 a 106). Percorra com a gestante, a criança, o
+    idoso e quem tem filtração baixa: o ramo "Não" deixava a gestante com MODY3 em sulfonilureia, e o da hipercalcemia oferecia
+    bisfosfonato sem olhar a função renal.
+12. Regra de parada sem dizer de quando conta o prazo: "menos de 5% em 3 meses" suspendia a semaglutida ainda na titulação. Escreva
+    "após 3 meses na dose plena".
+13. Fármaco ou exame sem registro no Brasil, citado como se estivesse disponível (metirosina, fenoxibenzamina, cosintropina, calcitonina
+    injetável, alirocumabe). Consulte a base aberta da Anvisa e a lista da CMED, e ponha a data no texto.
+14. Frase com dois sentidos: "o betabloqueador só depois" (da cirurgia ou do alfabloqueio?); "duas aplicações semanais" (dois fármacos
+    ou o mesmo duas vezes?). "Desfecho primário" só quando a fonte o chama assim.
+15. Substituto sem a ressalva dele. O texto tira o idoso do teste da insulina e o manda ao do glucagon, que causou hipotensão grave em
+    4 de 42 idosos. Quem troca exame ou fármaco por contraindicação confere também a do substituto (26/12/2026).
 
 ## Fora da regra
 

@@ -1,6 +1,6 @@
 ---
 tags: [cofre, decisoes]
-atualizado: 2026-12-25
+atualizado: 2026-12-26
 ---
 
 # Decisões
@@ -8,13 +8,64 @@ atualizado: 2026-12-25
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🩺 TESTE DO GLUCAGON: A MONITORIZAÇÃO ENTRA ONDE ELE É INDICADO (2026-12-26, 12:00 UTC, aba Diretrizes, só banco).** Os textos novos mandavam ao glucagon quem não
+  pode fazer o teste da insulina (idoso, doença cardíaca ou cerebrovascular), sem dizer que ele também tem risco: hipotensão grave em 4 de 42 idosos
+  (10.1016/j.ghir.2014.11.002). O motivo aparece uma vez por texto; nos pontos-chave e nos fluxogramas, só "monitorar pressão e glicemia". Leitor independente:
+  publicar. No ar nos itens 52 e 62 (2 textos, só a chave `diretrizes` mudou; cópia `main-antes-cap10c-2026-12-26`). Nos capítulos e na base da IA, entra com os
+  itens 107 a 125. **Regra:** texto que troca um exame ou fármaco por contraindicação confere também a contraindicação do substituto.
+- **💊 OSCE: FÁRMACO SEM REGISTRO NO BRASIL, EM 13 CASOS (2026-12-26, 11:52 UTC, só banco).** O caso manda o aluno prescrever ou fazer o que não se compra aqui: glucagon
+  nasal, cosintropina, hidrocortisona oral. A frase diz agora que falta o registro e o que se faz no lugar. Também: gliconato de cálcio e nitroprusseto (DCB), e o
+  calcitriol na doença renal só no hiperparatireoidismo secundário grave. Um leitor independente refez nove das frases. O que ele ensinou:
+  - **Se a história traz o exame feito, a frase diz como** ("depende de importação"); senão o aluno não entende de onde veio o resultado.
+  - **A alternativa também tem risco.** O teste do glucagon, indicado ao idoso que não pode fazer o da insulina, causou hipotensão grave em 4 de 42 idosos
+    (10.1016/j.ghir.2014.11.002): pede monitorização.
+  - 114 de 114 casos iguais aos arquivos (md5); letra certa e número de itens não mudaram; dois testes da correção por IA como o esperado ("glucagon nasal" e
+    "gluconato" continuam contando). Cópias em `endodirect_tarefa_cc_bkp`, etapa `osce_caso`.
+- **📋 LISTA DE CAPÍTULOS, ITENS 107 A 125: TRÊS LEITURAS FEITAS, NA MESMA PÁGINA DA ANTERIOR (2026-12-26).** 19 itens e 9 ajustes, com o que os leitores
+  tinham deixado fora dos itens 67 a 106. São 225 trocas em 71 textos à espera do "pode"; as 46 da aba Diretrizes, em 11 textos, entraram às 11:38 UTC (cópia
+  `main-antes-cap10b-2026-12-26`; só a chave `diretrizes` mudou). Os dois revisores corrigiram 19 falhas graves, e o pente fino, mais 13. O que voltou:
+  - **Sem registro no Brasil é meia informação.** A nota diz também o que fazer no lugar e para quem a alternativa não serve. A cosintropina não tem registro na
+    Anvisa: hipoglicemia insulínica (fora na convulsão prévia, na doença cardíaca ou cerebrovascular, no idoso e na criança com menos de 20 kg), teste do glucagon
+    só na forma central, sequenciamento do CYP21A2 na hiperplasia adrenal congênita.
+  - **Dose do adulto sem dizer que é do adulto.** "5 a 10 g com sistema automatizado de insulina" passa da dose cheia de uma criança de 8 kg.
+  - **Fluxograma: quem fica entre dois cortes, e quem planeja engravidar.** Com 150 mg/dL no hospital, as setas davam insulina a todos; quem planeja engravidar
+    com doença de Graves ia para 12 a 18 meses de metimazol.
+  - **Risco iminente vem primeiro no texto.** No suicídio do adolescente, a urgência estava depois da orientação ambulatorial, e o aviso à família não previa a
+    violência em casa (o aviso vai ao conselho tutelar).
+  - **Item público não passa pelo professor:** é lido com o mesmo rigor. Um cartão no ar dava o cortisol normal como confirmação de insuficiência adrenal.
+  - **Página de aprovação:** ao atualizar um artefato de outra parte da conversa, passar sempre o endereço; sem ele, nasce uma página nova.
+- **🔀 OSCE: OS 114 CASOS LIDOS LADO A LADO, 37 CORRIGIDOS (2026-12-26, 06:55 UTC, só banco).** Cada caso tinha passado por três leituras, mas ninguém tinha
+  comparado um com o outro. Três leitores, por tema, acharam 133 diferenças que a situação explica (idade, gestação, filtração, diretriz nomeada) e propuseram
+  80 trocas; dois conferentes independentes corrigiram 16, reprovaram uma e somaram as gêmeas. Foram ao ar 89, 15 delas em critério de item essencial:
+  - **O mais comum:** o critério de um caso mais estreito, ou mais frouxo, que o de outro para a mesma pergunta. Exemplos: 30 g de carboidrato passam a contar abaixo
+    de 54 mg/dL; creatinina sozinha não conta sem o potássio; só preservativo não conta com fármaco que faz mal ao feto; prednisona de até 7,5 mg/dia conta na
+    insuficiência adrenal (protocolo do Ministério da Saúde).
+  - **Gravidade do erro:** uma régua só. Perigoso é o que pode causar dano grave se alguém fizer; dano lento, que a consulta seguinte corrige, não é.
+  - **Exames:** LDL com referência antiga (130 mg/dL) passa a "conforme o risco", com valor dentro das metas da SBC de 2025.
+  - Letra certa e número de itens não mudaram. Os 114 casos conferem com os arquivos por md5. A correção por IA respondeu como o esperado em 21 de 21 testes. Cópias
+    em `endodirect_tarefa_cc_bkp`, etapa `osce_caso`; função no 410 (v145), chave apagada.
+- **📋 LISTA DE CAPÍTULOS, ITENS 67 A 106: TRÊS LEITURAS FEITAS, COM O PROFESSOR (2026-12-26).** 40 itens e 46 ajustes, em duas partes (glândulas e
+  metabolismo), cada uma com redator, revisor e pente fino. O pente fino ainda achou 11 falhas graves, 6 delas em fluxograma:
+  - **Paciente fora do padrão:** a gestante com MODY1 ou MODY3 ficava em sulfonilureia; a gestante entrava no fluxograma do TSH do adulto; a filtração
+    abaixo de 30 mL/min recebia bisfosfonato; o antipsicótico saía sem o psiquiatra. Entrou na skill `tres-leituras`.
+  - **Prazo sem o ponto de partida:** "menos de 5% em 3 meses" suspendia a semaglutida ainda na titulação. Ficou "após 3 meses na dose plena".
+  - **O que o último leitor escreve só teve uma leitura:** quem coordena lê as frases novas dele antes de mandar (25 trocas somadas nas duas partes).
+  - **Perguntas ao professor, só as que são dele:** das oito que vieram dos leitores, quatro foram retiradas (caso do OSCE, que ele delegou; tela que
+    ninguém vê; e dois pontos em que o texto no ar ou a fonte já decidem).
+  - **Aba Diretrizes, sem depender do "pode":** 33 trocas em 12 textos, gravadas às 05:54 UTC (cópia `main-antes-cap9b-2026-12-26`): calcitonina injetável
+    sem registro no Brasil, alirocumabe sem registro ativo, topiramato teratogênico, carcinoma adrenal com 4 cm ou mais, GMI fora da gestação, meta de LDL do
+    risco extremo no fluxograma, gliconato.
+- **📰 MURAL DE 26/12: 11 PÁGINAS E 4 DISCUSSÕES (05:42 a 05:58 UTC).** Quatro falhas graves corrigidas pelo pente fino. A que se repete: fármaco sem registro
+  no Brasil citado como se estivesse disponível (metirosina, fenoxibenzamina, efsitora alfa, octreotida em cápsula). A skill manda consultar a base
+  aberta da Anvisa e a lista da CMED. Duas figuras CC BY ficaram fora: uma só mostrava subgrupos exploratórios, e a outra era o modelo dos autores.
 - **🔁 RADAR: O ARTIGO JÁ OCULTADO NÃO VOLTA PELA OUTRA PORTA (2026-12-25, ferramenta da tarefa diária).** O servidor compara o título novo com os que estão em
   `radar_avisos`, mas o artigo ocultado sai de lá, e a versão da revista chegava dias depois da do PubMed como nova. A lista de pendentes traz agora o
   `gemeo` (mesmo título, só letras e números), e a ferramenta o oculta sem escrita. Título diferente para o mesmo estudo: quem escreve responde "duplicado".
   - **Exceção:** gêmeo ocultado pela classificação automática do desenho só vira aviso. Em 23/12, uma coorte do UK Biobank saiu como "caso-controle" pelo
     PubMed, e a versão da revista, com o desenho certo, entrou no Mural como devia.
-  - **Na tela (pronto na branch, entra na v690):** 81 artigos de 28/09 a 11/11 aparecem duas vezes, porque o site compara o título com hífen e ponto final.
-    `dedupeMuralList` passa à regra do servidor, e entre as cópias fica a do PubMed: em 8 dos 81, a discussão só existe nela (`test-mural-repetido.js`).
+  - **Na tela (v690, 25/12):** 81 artigos de 28/09 a 11/11 apareciam duas vezes, porque o site comparava o título com hífen e ponto final.
+    `dedupeMuralList` usa agora a regra do servidor, e entre as cópias fica a do PubMed: em 8 dos 81, a discussão só existe nela (`test-mural-repetido.js`).
+    Só muda o que aparece: `radar_avisos` é gravado inteiro pelo painel, com as duas cópias.
   - Teste: `scripts/test-radar-gemeo.js`. Consulta com o acervo lido uma vez só: uma conferência minha, com `payload->'radar_hidden'` repetido por linha,
     passou de 60 s e teve de ser interrompida.
 - **🏁 OSCE: BANCO COMPLETO, 114 DE 114 TEMAS (2026-12-25, 22:07 UTC, só banco).** Entraram os dois últimos, definição da obesidade e microbiota. Conferido

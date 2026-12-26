@@ -1,6 +1,6 @@
 ---
 tags: [cofre, pendencias]
-atualizado: 2026-12-25
+atualizado: 2026-12-26
 ---
 
 # Pendências
@@ -17,10 +17,15 @@ semaglutida pela bula brasileira (site bloqueado na rede da sessão).
   separada (scratchpad `robo-manha/`: patch, SQL, ensaio e plano), com a checagem completa passando. Inclui fechar um acesso do banco. Na primeira rodada depois
   dele, cerca de 19 assinantes parados há 3 dias ou mais recebem o e-mail de uma vez. Alternativa paga: servidor de 4 GB, cerca de US$ 45 a mais por mês.
   Ver `Dados e Supabase.md`, "Quedas do banco no robô da manhã".
+- [ ] **Capítulos, itens 67 a 106 e 46 ajustes (26/12):** na página "Correções para aprovar", depois das três leituras, com quatro perguntas
+  (81, prolactina com fármaco em uso; 84, gestação com obesidade; 85, idade para a bariátrica; 95, carboidrato abaixo de 54 mg/dL). São 596 trocas em 157
+  textos, já na tabela de espera (`cap9a`), mais o núcleo da IA, seis cartões embutidos e as calculadoras lipídicas (v691). A aba Diretrizes já entrou.
+- [ ] **Capítulos, itens 107 a 125 e mais 9 ajustes (26/12):** na mesma página, sem perguntas. São 225 trocas em 71 textos, na tabela de espera (`cap10a`), e
+  entram depois dos itens 67 a 106. O remendo do código (`cap10/app107.patch`) já traz as duas listas, com a checagem completa passando. A aba Diretrizes já entrou.
 - [ ] **E-mail de agradecimento ao Édino:** texto pronto, só sai com o "sim".
 - ✅ **Capítulos, itens 32 a 66, 20 ajustes e título inteiro no card do Mural (professor, 24/12: "Pode aplicar tudo"):** banco em 24/12, 21:37 UTC, e
   código na v689 (ver `Decisões.md`).
-- **Núcleo da IA:** sobram 505 caracteres até o corte (o mínimo é 500). **Nada mais entra sem cortar antes.**
+- **Núcleo da IA:** sobram 505 caracteres até o corte (o mínimo é 500); com as duas listas aplicadas, exatamente 500. **Nada mais entra sem cortar antes.**
 
 ## 🩺 BANCO DE CASOS DO OSCE: COMPLETO, 114 DE 114 TEMAS (25/12/2026)
 
@@ -30,7 +35,8 @@ delegou a aprovação: publicar só com `VEREDITO: PUBLICAR`. Não dizer aos alu
 
 - **Ritmo (professor, 23/12, com o limite de uso renovado):** *"E em seguida já vai começando o outro e assim sucessivamente. Que agora está
   bem folgado."* Um lote começa quando o anterior libera vaga, sem perguntar. No máximo três agentes ao mesmo tempo.
-- [ ] **Em andamento (25/12):** leitura cruzada dos 114 casos, em três partes (doses e cortes iguais entre os casos e com os capítulos).
+- ✅ **Leitura cruzada dos 114 casos (25 e 26/12):** 89 trocas em 37 casos no ar em 26/12, 06:55 UTC (ver `Decisões.md`). Método na skill `casos-osce`,
+  `COERENCIA.md`: caso novo compara o critério com o dos casos vizinhos antes do pente fino.
 - [ ] **Começo de 2027:** reler a etapa 2 de `diabetes-tecnologia-01`, que cita a recomendação final da Conitec contrária ao sensor em tempo real no
   tipo 1 (158ª reunião, 03/12/2026); a portaria ainda não tinha saído em 24/12.
 - [ ] **Quando saírem:** a portaria do protocolo da insuficiência pancreática exócrina (consulta pública nº 76/2025), para reler a etapa 5 de
@@ -42,14 +48,16 @@ delegou a aprovação: publicar só com `VEREDITO: PUBLICAR`. Não dizer aos alu
   `tireoide-medular-01`, porque o registro do selpercatinibe vence em 01/2027.
 - ✅ **Capítulos (professor, 23/12: "Aplicar os 24 itens"):** tudo no ar em 23/12, 20:22 UTC (ver `Decisões.md`).
 - ✅ **Itens 25 a 31 (professor, 24/12: "Sim"):** no ar em 24/12, 01:58 UTC (ver `Decisões.md`).
-- [ ] **Artigos repetidos no Mural (28/09 a 11/11/2026), conserto pronto na branch:** 81 artigos aparecem duas vezes na tela, pelo PubMed e pela revista. O site
-  passa a comparar o título como o servidor (só letras e números) e fica com a cópia do PubMed, que tem a discussão. Nada é ocultado no banco. Entra na
-  próxima versão (v690).
+- ✅ **Artigos repetidos no Mural (28/09 a 11/11/2026):** 81 artigos apareciam duas vezes na tela; v690 no ar em 25/12 (ver `Decisões.md`). Nada saiu do
+  banco. Se o professor excluir um deles no painel, a cópia da revista aparece no lugar: é só excluir também.
 - ✅ **Radar, artigo repetido (25/12):** a ferramenta da tarefa diária reconhece o mesmo artigo já no Mural ou já ocultado e o tira sem escrita
-  (ver `Decisões.md`). Falta conferir o efeito na rodada de 26/12.
-- [ ] **Lista seguinte (itens 67 em diante), em escrita desde 25/12, em duas partes (glândulas e metabolismo):** o que os leitores acharam fora do ponto aprovado, reunido em scratchpad `cap8/seguinte.md` e
-  nas seções "Fora do lote" das leituras. Os mais sérios: testosterona com hematócrito acima de 54% (suspender, não reduzir), radioiodo com TSH normal
-  ou alto e captação depois de contraste ou amiodarona, 4 semanas sem espironolactona antes do rastreio (dois capítulos dizem 4 a 6).
+  (ver `Decisões.md`). Conferido na rodada de 26/12: dois repetidos saíram sem escrita.
+- [ ] **Banco e Questão do Dia contra as correções 67 a 125 (26/12):** em curso (redator; depois revisor e pente fino). Três já achadas: ENDODIRECT-3124 (ácido
+  acetilsalicílico "até o parto"), 1572 (8 a 10 g com sistema automatizado) e 1912 (ginecomastia puberal sem exame). Prova oficial: só o comentário muda.
+- [ ] **Sobras da lista 107 a 125, para a seguinte:** peso mínimo de 60 kg da semaglutida e da liraglutida no adolescente; hiperglicemia hospitalar fora da UTI (ADA e
+  SBD); dias de doença e hepatite C na aula 37; crise do feocromocitoma no capítulo; risco de suicídio na pessoa trans adulta; carboidrato antes do exercício.
+- [ ] **Quando os itens 67 a 106 entrarem:** no caso `obesidade-avaliacao-01`, só a nota ao professor sobre o manguito (o texto do aluno não muda). O resto dos
+  casos já foi acertado em 26/12 (ver `Decisões.md`).
 
 ## ❓ PERGUNTAS AO PROFESSOR DEPOIS DA SEGUNDA LEVA (22/12/2026)
 

@@ -87,7 +87,7 @@ for (const [q, esperado] of NAO_ROUBA) {
   vm.createContext(sb);
   vm.runInContext('var R;' + html.slice(i, f + 2).replace('var CLINICAL_GUIDELINES=', 'R=') + ';', sb);
   const N = String(sb.R || '');
-  ok(/regra 15-15/.test(N) && /AID, 8–10 g são suficientes/.test(N),
+  ok(/regra 15-15/.test(N) && /AID, 5–10 g \(criança, metade da dose\)/.test(N),
     '⚠️ o núcleo perdeu a ressalva do 15-15 para usuário de AID — sem ela ele manda dar 15 g a quem já teve a insulina suspensa pelo algoritmo, e isso é hiperglicemia de rebote');
 }
 
