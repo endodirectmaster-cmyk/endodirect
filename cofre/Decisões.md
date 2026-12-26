@@ -8,6 +8,16 @@ atualizado: 2026-12-26
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **✅ ITENS 67 A 125 E 55 AJUSTES NO AR (2026-12-26; professor: "Todas as correções").** Resposta à pergunta que juntava as duas listas e o conserto do robô da
+  manhã. "Correções" era o nome das listas na pergunta e na página: apliquei só elas, com as sugestões nas quatro perguntas (81: 100 ng/mL; 84: critérios
+  brasileiros; 85: aplicar; 95: 30 g). O robô manda e-mail a alunos e mexe em acesso do banco: pergunta de novo, sozinha.
+  - **Banco:** itens 67 a 106 às 12:14 UTC (596 trocas em 157 textos: 82 capítulos, 37 aulas, 20 cartões, 18 mapas) e 107 a 125 às 12:15 UTC (225 em 71). Só as
+    quatro coleções mudaram; 228 de 228 textos iguais ao da última leitura, nenhum outro tocado. Cópias `main-antes-cap9a-2026-12-26` e
+    `main-antes-cap10a-2026-12-26`; tabelas `bkp_cap9a_20261226`, `bkp_cap10a_20261226` e as `_novo`.
+  - **Código (v691):** núcleo da IA, três extratos com a nota da cosintropina, oito cartões embutidos, calculadoras lipídicas (alirocumabe) e a lista da receita.
+    Sobram exatamente 500 letras no núcleo.
+  - **OSCE:** nota do manguito em `obesidade-avaliacao-01`; 114 de 114 casos iguais aos arquivos.
+  - **Falta alinhar o Banco e a Questão do Dia,** que ainda ensinam a regra antiga em cerca de cem questões (redator quase no fim; depois revisor e pente fino).
 - **🩺 TESTE DO GLUCAGON: A MONITORIZAÇÃO ENTRA ONDE ELE É INDICADO (2026-12-26, 12:00 UTC, aba Diretrizes, só banco).** Os textos novos mandavam ao glucagon quem não
   pode fazer o teste da insulina (idoso, doença cardíaca ou cerebrovascular), sem dizer que ele também tem risco: hipotensão grave em 4 de 42 idosos
   (10.1016/j.ghir.2014.11.002). O motivo aparece uma vez por texto; nos pontos-chave e nos fluxogramas, só "monitorar pressão e glicemia". Leitor independente:

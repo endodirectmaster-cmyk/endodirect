@@ -17,15 +17,11 @@ semaglutida pela bula brasileira (site bloqueado na rede da sessão).
   separada (scratchpad `robo-manha/`: patch, SQL, ensaio e plano), com a checagem completa passando. Inclui fechar um acesso do banco. Na primeira rodada depois
   dele, cerca de 19 assinantes parados há 3 dias ou mais recebem o e-mail de uma vez. Alternativa paga: servidor de 4 GB, cerca de US$ 45 a mais por mês.
   Ver `Dados e Supabase.md`, "Quedas do banco no robô da manhã".
-- [ ] **Capítulos, itens 67 a 106 e 46 ajustes (26/12):** na página "Correções para aprovar", depois das três leituras, com quatro perguntas
-  (81, prolactina com fármaco em uso; 84, gestação com obesidade; 85, idade para a bariátrica; 95, carboidrato abaixo de 54 mg/dL). São 596 trocas em 157
-  textos, já na tabela de espera (`cap9a`), mais o núcleo da IA, seis cartões embutidos e as calculadoras lipídicas (v691). A aba Diretrizes já entrou.
-- [ ] **Capítulos, itens 107 a 125 e mais 9 ajustes (26/12):** na mesma página, sem perguntas. São 225 trocas em 71 textos, na tabela de espera (`cap10a`), e
-  entram depois dos itens 67 a 106. O remendo do código (`cap10/app107.patch`) já traz as duas listas, com a checagem completa passando. A aba Diretrizes já entrou.
+- ✅ **Capítulos, itens 67 a 125 e 55 ajustes (professor, 26/12: "Todas as correções"):** banco às 12:14 e 12:15 UTC e código na v691 (ver `Decisões.md`).
 - [ ] **E-mail de agradecimento ao Édino:** texto pronto, só sai com o "sim".
 - ✅ **Capítulos, itens 32 a 66, 20 ajustes e título inteiro no card do Mural (professor, 24/12: "Pode aplicar tudo"):** banco em 24/12, 21:37 UTC, e
   código na v689 (ver `Decisões.md`).
-- **Núcleo da IA:** sobram 505 caracteres até o corte (o mínimo é 500); com as duas listas aplicadas, exatamente 500. **Nada mais entra sem cortar antes.**
+- **Núcleo da IA:** sobram exatamente 500 caracteres até o corte, que é o mínimo aceito. **Nada mais entra sem cortar antes.**
 
 ## 🩺 BANCO DE CASOS DO OSCE: COMPLETO, 114 DE 114 TEMAS (25/12/2026)
 
@@ -56,8 +52,6 @@ delegou a aprovação: publicar só com `VEREDITO: PUBLICAR`. Não dizer aos alu
   acetilsalicílico "até o parto"), 1572 (8 a 10 g com sistema automatizado) e 1912 (ginecomastia puberal sem exame). Prova oficial: só o comentário muda.
 - [ ] **Sobras da lista 107 a 125, para a seguinte:** peso mínimo de 60 kg da semaglutida e da liraglutida no adolescente; hiperglicemia hospitalar fora da UTI (ADA e
   SBD); dias de doença e hepatite C na aula 37; crise do feocromocitoma no capítulo; risco de suicídio na pessoa trans adulta; carboidrato antes do exercício.
-- [ ] **Quando os itens 67 a 106 entrarem:** no caso `obesidade-avaliacao-01`, só a nota ao professor sobre o manguito (o texto do aluno não muda). O resto dos
-  casos já foi acertado em 26/12 (ver `Decisões.md`).
 
 ## ❓ PERGUNTAS AO PROFESSOR DEPOIS DA SEGUNDA LEVA (22/12/2026)
 
