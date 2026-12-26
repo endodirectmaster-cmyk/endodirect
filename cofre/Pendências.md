@@ -1,6 +1,6 @@
 ---
 tags: [cofre, pendencias]
-atualizado: 2026-12-25
+atualizado: 2026-12-26
 ---
 
 # Pendências
@@ -17,6 +17,9 @@ semaglutida pela bula brasileira (site bloqueado na rede da sessão).
   separada (scratchpad `robo-manha/`: patch, SQL, ensaio e plano), com a checagem completa passando. Inclui fechar um acesso do banco. Na primeira rodada depois
   dele, cerca de 19 assinantes parados há 3 dias ou mais recebem o e-mail de uma vez. Alternativa paga: servidor de 4 GB, cerca de US$ 45 a mais por mês.
   Ver `Dados e Supabase.md`, "Quedas do banco no robô da manhã".
+- [ ] **Capítulos, itens 67 a 106 e 46 ajustes (26/12):** na página "Correções para aprovar", depois das três leituras, com quatro perguntas
+  (81, prolactina com fármaco em uso; 84, gestação com obesidade; 85, idade para a bariátrica; 95, carboidrato abaixo de 54 mg/dL). São 596 trocas em 157
+  textos, já na tabela de espera (`cap9a`), mais o núcleo da IA, seis cartões embutidos e as calculadoras lipídicas (v691). A aba Diretrizes já entrou.
 - [ ] **E-mail de agradecimento ao Édino:** texto pronto, só sai com o "sim".
 - ✅ **Capítulos, itens 32 a 66, 20 ajustes e título inteiro no card do Mural (professor, 24/12: "Pode aplicar tudo"):** banco em 24/12, 21:37 UTC, e
   código na v689 (ver `Decisões.md`).
@@ -30,8 +33,9 @@ delegou a aprovação: publicar só com `VEREDITO: PUBLICAR`. Não dizer aos alu
 
 - **Ritmo (professor, 23/12, com o limite de uso renovado):** *"E em seguida já vai começando o outro e assim sucessivamente. Que agora está
   bem folgado."* Um lote começa quando o anterior libera vaga, sem perguntar. No máximo três agentes ao mesmo tempo.
-- [ ] **Em andamento (25/12):** leitura cruzada dos 114 casos, em três partes. A primeira (adrenal, tireoide, água e hipófise) terminou com 45 diferenças
-  explicadas e 28 trocas pequenas, 11 delas em critério de correção mais estreito que o de outro caso. As trocas passam por outro leitor antes de entrar.
+- [ ] **Em andamento (25 e 26/12):** leitura cruzada dos 114 casos, em três partes. As duas primeiras (adrenal, tireoide e água; diabetes e obesidade)
+  terminaram com 92 diferenças explicadas e 61 trocas em 27 casos, quase todas em critério de correção mais estreito, ou mais frouxo, que o de outro caso para
+  a mesma pergunta. A terceira (osso, lípides, gonadal e conduta) está em curso. As trocas passam por outro leitor antes de entrar.
 - [ ] **Começo de 2027:** reler a etapa 2 de `diabetes-tecnologia-01`, que cita a recomendação final da Conitec contrária ao sensor em tempo real no
   tipo 1 (158ª reunião, 03/12/2026); a portaria ainda não tinha saído em 24/12.
 - [ ] **Quando saírem:** a portaria do protocolo da insuficiência pancreática exócrina (consulta pública nº 76/2025), para reler a etapa 5 de
@@ -46,11 +50,12 @@ delegou a aprovação: publicar só com `VEREDITO: PUBLICAR`. Não dizer aos alu
 - ✅ **Artigos repetidos no Mural (28/09 a 11/11/2026):** 81 artigos apareciam duas vezes na tela; v690 no ar em 25/12 (ver `Decisões.md`). Nada saiu do
   banco. Se o professor excluir um deles no painel, a cópia da revista aparece no lugar: é só excluir também.
 - ✅ **Radar, artigo repetido (25/12):** a ferramenta da tarefa diária reconhece o mesmo artigo já no Mural ou já ocultado e o tira sem escrita
-  (ver `Decisões.md`). Falta conferir o efeito na rodada de 26/12.
-- [ ] **Lista seguinte (itens 67 em diante), em duas partes (glândulas e metabolismo):** a de metabolismo foi escrita em 25/12 (20 itens e 23 ajustes) e
-  está com o revisor; a de glândulas está no fim da escrita. Depois do revisor e do pente fino, vai ao professor numa página, e nada muda antes do "pode".
-  Os mais sérios: topiramato sem o aviso de malformação, testosterona com hematócrito acima de 54% (suspender, não reduzir), radioiodo com TSH normal ou
-  alto e captação depois de contraste ou amiodarona, ácido fólico na gestante com obesidade.
+  (ver `Decisões.md`). Conferido na rodada de 26/12: dois repetidos saíram sem escrita.
+- [ ] **Lista seguinte (itens 107 em diante, 26/12):** o que os leitores deixaram fora dos itens 67 a 106. Os mais sérios: cosintropina, metirosina e
+  fenoxibenzamina citadas sem o aviso de que não têm registro no Brasil; hiperaldosteronismo na gestação; sibutramina no adolescente; dose de carboidrato na
+  hipoglicemia da criança. Em escrita; depois, revisor, pente fino e página.
+- [ ] **Quando os itens 67 a 106 entrarem, mudar também nos casos do OSCE:** "gluconato" → "gliconato" (22 vezes, quatro casos), a frase da idade da cirurgia em
+  `pediatrica-obesidadetrat-01` (etapa 4) e o manguito em `obesidade-avaliacao-01`.
 
 ## ❓ PERGUNTAS AO PROFESSOR DEPOIS DA SEGUNDA LEVA (22/12/2026)
 

@@ -1,6 +1,6 @@
 ---
 tags: [cofre, decisoes]
-atualizado: 2026-12-25
+atualizado: 2026-12-26
 ---
 
 # Decisões
@@ -8,6 +8,20 @@ atualizado: 2026-12-25
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **📋 LISTA DE CAPÍTULOS, ITENS 67 A 106: TRÊS LEITURAS FEITAS, COM O PROFESSOR (2026-12-26).** 40 itens e 46 ajustes, em duas partes (glândulas e
+  metabolismo), cada uma com redator, revisor e pente fino. O pente fino ainda achou 11 falhas graves, 6 delas em fluxograma:
+  - **Paciente fora do padrão:** a gestante com MODY1 ou MODY3 ficava em sulfonilureia; a gestante entrava no fluxograma do TSH do adulto; a filtração
+    abaixo de 30 mL/min recebia bisfosfonato; o antipsicótico saía sem o psiquiatra. Entrou na skill `tres-leituras`.
+  - **Prazo sem o ponto de partida:** "menos de 5% em 3 meses" suspendia a semaglutida ainda na titulação. Ficou "após 3 meses na dose plena".
+  - **O que o último leitor escreve só teve uma leitura:** quem coordena lê as frases novas dele antes de mandar (25 trocas somadas nas duas partes).
+  - **Perguntas ao professor, só as que são dele:** das oito que vieram dos leitores, quatro foram retiradas (caso do OSCE, que ele delegou; tela que
+    ninguém vê; e dois pontos em que o texto no ar ou a fonte já decidem).
+  - **Aba Diretrizes, sem depender do "pode":** 33 trocas em 12 textos, gravadas às 05:54 UTC (cópia `main-antes-cap9b-2026-12-26`): calcitonina injetável
+    sem registro no Brasil, alirocumabe sem registro ativo, topiramato teratogênico, carcinoma adrenal com 4 cm ou mais, GMI fora da gestação, meta de LDL do
+    risco extremo no fluxograma, gliconato.
+- **📰 MURAL DE 26/12: 11 PÁGINAS E 4 DISCUSSÕES (05:42 a 05:58 UTC).** Quatro falhas graves corrigidas pelo pente fino. A que se repete: fármaco sem registro
+  no Brasil citado como se estivesse disponível (metirosina, fenoxibenzamina, efsitora alfa, octreotida em cápsula). A skill manda consultar a base
+  aberta da Anvisa e a lista da CMED. Duas figuras CC BY ficaram fora: uma só mostrava subgrupos exploratórios, e a outra era o modelo dos autores.
 - **🔁 RADAR: O ARTIGO JÁ OCULTADO NÃO VOLTA PELA OUTRA PORTA (2026-12-25, ferramenta da tarefa diária).** O servidor compara o título novo com os que estão em
   `radar_avisos`, mas o artigo ocultado sai de lá, e a versão da revista chegava dias depois da do PubMed como nova. A lista de pendentes traz agora o
   `gemeo` (mesmo título, só letras e números), e a ferramenta o oculta sem escrita. Título diferente para o mesmo estudo: quem escreve responde "duplicado".

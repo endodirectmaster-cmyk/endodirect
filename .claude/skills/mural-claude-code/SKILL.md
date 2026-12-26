@@ -314,6 +314,9 @@ corte é da ferramenta.
      e 2 a 4 `pratica`. Sem ele a ferramenta recusa (o site espera `card.resultado`).
    - Todo número tem de estar no texto, escrito com vírgula decimal ("8·7%" da Lancet = "8,7%"). Nada de calcular.
    - Dentro dos textos, nunca aspas duplas (use simples).
+   - **Fármaco citado no artigo: tem registro no Brasil?** (26/12/2026) O revisor e o leitor do pente fino consultam a base aberta da
+     Anvisa e a lista da CMED. Sem registro, o card e a página dizem, com a data; o selo não pode ser "Reforça a conduta atual".
+     Naquele dia, metirosina, fenoxibenzamina, efsitora alfa e a octreotida em cápsula passaram por redator e revisor sem o aviso.
    - O texto mostra que é carta, resposta a carta, editorial, comentário, Perspective ou errata: grave no
      `<slug>.resposta.json` só `{"ocultar":"carta"}` (ou a categoria certa); o `validar` o põe no `ocultar.sql` da pasta.
    - **Artigo da revista que falhou por `sem_resumo`:** procure o título no PubMed antes de deixá-lo voltar. O RSS às vezes cola o subtítulo no título, e o
