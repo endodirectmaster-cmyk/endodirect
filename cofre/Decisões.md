@@ -8,6 +8,19 @@ atualizado: 2026-12-26
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **📋 LISTA DE CAPÍTULOS, ITENS 107 A 125: TRÊS LEITURAS FEITAS, NA MESMA PÁGINA DA ANTERIOR (2026-12-26).** 19 itens e 9 ajustes, com o que os leitores
+  tinham deixado fora dos itens 67 a 106. São 225 trocas em 71 textos à espera do "pode"; as 46 da aba Diretrizes, em 11 textos, entraram às 11:38 UTC (cópia
+  `main-antes-cap10b-2026-12-26`; só a chave `diretrizes` mudou). Os dois revisores corrigiram 19 falhas graves, e o pente fino, mais 13. O que voltou:
+  - **Sem registro no Brasil é meia informação.** A nota diz também o que fazer no lugar e para quem a alternativa não serve. A cosintropina não tem registro na
+    Anvisa: hipoglicemia insulínica (fora na convulsão prévia, na doença cardíaca ou cerebrovascular, no idoso e na criança com menos de 20 kg), teste do glucagon
+    só na forma central, sequenciamento do CYP21A2 na hiperplasia adrenal congênita.
+  - **Dose do adulto sem dizer que é do adulto.** "5 a 10 g com sistema automatizado de insulina" passa da dose cheia de uma criança de 8 kg.
+  - **Fluxograma: quem fica entre dois cortes, e quem planeja engravidar.** Com 150 mg/dL no hospital, as setas davam insulina a todos; quem planeja engravidar
+    com doença de Graves ia para 12 a 18 meses de metimazol.
+  - **Risco iminente vem primeiro no texto.** No suicídio do adolescente, a urgência estava depois da orientação ambulatorial, e o aviso à família não previa a
+    violência em casa (o aviso vai ao conselho tutelar).
+  - **Item público não passa pelo professor:** é lido com o mesmo rigor. Um cartão no ar dava o cortisol normal como confirmação de insuficiência adrenal.
+  - **Página de aprovação:** ao atualizar um artefato de outra parte da conversa, passar sempre o endereço; sem ele, nasce uma página nova.
 - **🔀 OSCE: OS 114 CASOS LIDOS LADO A LADO, 37 CORRIGIDOS (2026-12-26, 06:55 UTC, só banco).** Cada caso tinha passado por três leituras, mas ninguém tinha
   comparado um com o outro. Três leitores, por tema, acharam 133 diferenças que a situação explica (idade, gestação, filtração, diretriz nomeada) e propuseram
   80 trocas; dois conferentes independentes corrigiram 16, reprovaram uma e somaram as gêmeas. Foram ao ar 89, 15 delas em critério de item essencial:

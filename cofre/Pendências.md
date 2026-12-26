@@ -20,10 +20,12 @@ semaglutida pela bula brasileira (site bloqueado na rede da sessão).
 - [ ] **Capítulos, itens 67 a 106 e 46 ajustes (26/12):** na página "Correções para aprovar", depois das três leituras, com quatro perguntas
   (81, prolactina com fármaco em uso; 84, gestação com obesidade; 85, idade para a bariátrica; 95, carboidrato abaixo de 54 mg/dL). São 596 trocas em 157
   textos, já na tabela de espera (`cap9a`), mais o núcleo da IA, seis cartões embutidos e as calculadoras lipídicas (v691). A aba Diretrizes já entrou.
+- [ ] **Capítulos, itens 107 a 125 e mais 9 ajustes (26/12):** na mesma página, sem perguntas. São 225 trocas em 71 textos, na tabela de espera (`cap10a`), e
+  entram depois dos itens 67 a 106. O remendo do código (`cap10/app107.patch`) já traz as duas listas, com a checagem completa passando. A aba Diretrizes já entrou.
 - [ ] **E-mail de agradecimento ao Édino:** texto pronto, só sai com o "sim".
 - ✅ **Capítulos, itens 32 a 66, 20 ajustes e título inteiro no card do Mural (professor, 24/12: "Pode aplicar tudo"):** banco em 24/12, 21:37 UTC, e
   código na v689 (ver `Decisões.md`).
-- **Núcleo da IA:** sobram 505 caracteres até o corte (o mínimo é 500). **Nada mais entra sem cortar antes.**
+- **Núcleo da IA:** sobram 505 caracteres até o corte (o mínimo é 500); com as duas listas aplicadas, exatamente 500. **Nada mais entra sem cortar antes.**
 
 ## 🩺 BANCO DE CASOS DO OSCE: COMPLETO, 114 DE 114 TEMAS (25/12/2026)
 
@@ -50,9 +52,11 @@ delegou a aprovação: publicar só com `VEREDITO: PUBLICAR`. Não dizer aos alu
   banco. Se o professor excluir um deles no painel, a cópia da revista aparece no lugar: é só excluir também.
 - ✅ **Radar, artigo repetido (25/12):** a ferramenta da tarefa diária reconhece o mesmo artigo já no Mural ou já ocultado e o tira sem escrita
   (ver `Decisões.md`). Conferido na rodada de 26/12: dois repetidos saíram sem escrita.
-- [ ] **Lista seguinte (itens 107 em diante, 26/12):** o que os leitores deixaram fora dos itens 67 a 106. Os mais sérios: cosintropina, metirosina e
-  fenoxibenzamina citadas sem o aviso de que não têm registro no Brasil; hiperaldosteronismo na gestação; sibutramina no adolescente; dose de carboidrato na
-  hipoglicemia da criança. Em escrita; depois, revisor, pente fino e página.
+- [ ] **Banco e Questão do Dia contra as correções 67 a 125 (26/12):** em curso (redator; depois revisor e pente fino). Três já achadas: ENDODIRECT-3124 (ácido
+  acetilsalicílico "até o parto"), 1572 (8 a 10 g com sistema automatizado) e 1912 (ginecomastia puberal sem exame). Prova oficial: só o comentário muda.
+- [ ] **OSCE, acertos pequenos em 12 casos (26/12):** cosintropina e glucagon nasal sem registro no Brasil, nome de dois fármacos. Em leitura independente.
+- [ ] **Sobras da lista 107 a 125, para a seguinte:** peso mínimo de 60 kg da semaglutida e da liraglutida no adolescente; hiperglicemia hospitalar fora da UTI (ADA e
+  SBD); dias de doença e hepatite C na aula 37; crise do feocromocitoma no capítulo; risco de suicídio na pessoa trans adulta; carboidrato antes do exercício.
 - [ ] **Quando os itens 67 a 106 entrarem, mudar também nos casos do OSCE:** "gluconato" → "gliconato" (22 vezes, quatro casos), a frase da idade da cirurgia em
   `pediatrica-obesidadetrat-01` (etapa 4) e o manguito em `obesidade-avaliacao-01`.
 
