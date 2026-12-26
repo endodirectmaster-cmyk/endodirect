@@ -8,6 +8,14 @@ atualizado: 2026-12-26
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **📝 QUESTÕES CONTRA OS CAPÍTULOS NOVOS: 175 PARA CORRIGIR, COM O PROFESSOR (2026-12-26, 13:45 UTC).** As correções 67 a 125 mudaram regras que o Banco e a Questão
+  do Dia ainda ensinavam. São 278 trocas em 41 temas: 155 questões do Banco e 20 da Questão do Dia, todas com redator, revisor e pente fino (144 questões
+  resolvidas às cegas, com a letra certa em todas). Nenhuma letra muda; nas 34 de prova oficial, só o comentário. O que as leituras ensinaram:
+  - **Corrigir capítulo é metade do trabalho.** A lista seguinte já traz as questões do mesmo tema (`questoes.md`), para as duas irem ao ar com pouca distância.
+  - **Alternativa dada como errada que uma diretriz defende.** Exemplos: ressonância no nódulo adrenal indeterminado; contracepção no homem trans com útero e
+    ovários; contraceptivo hormonal depois da cirurgia bariátrica (só o oral perde absorção). Muda a alternativa ou o enunciado; a letra, não.
+  - **Prova oficial com regra que mudou:** o comentário diz a regra da época e a de hoje, cada uma com a data.
+  - **Fora do tema da lista:** o pente fino achou o topiramato "contraindicado na epilepsia" (é anticonvulsivante; o risco é o glaucoma de ângulo fechado).
 - **✅ ITENS 67 A 125 E 55 AJUSTES NO AR (2026-12-26; professor: "Todas as correções").** Resposta à pergunta que juntava as duas listas e o conserto do robô da
   manhã. "Correções" era o nome das listas na pergunta e na página: apliquei só elas, com as sugestões nas quatro perguntas (81: 100 ng/mL; 84: critérios
   brasileiros; 85: aplicar; 95: 30 g). O robô manda e-mail a alunos e mexe em acesso do banco: pergunta de novo, sozinha.

@@ -48,10 +48,12 @@ delegou a aprovação: publicar só com `VEREDITO: PUBLICAR`. Não dizer aos alu
   banco. Se o professor excluir um deles no painel, a cópia da revista aparece no lugar: é só excluir também.
 - ✅ **Radar, artigo repetido (25/12):** a ferramenta da tarefa diária reconhece o mesmo artigo já no Mural ou já ocultado e o tira sem escrita
   (ver `Decisões.md`). Conferido na rodada de 26/12: dois repetidos saíram sem escrita.
-- [ ] **Banco e Questão do Dia contra as correções 67 a 125 (26/12):** em curso (redator; depois revisor e pente fino). Três já achadas: ENDODIRECT-3124 (ácido
-  acetilsalicílico "até o parto"), 1572 (8 a 10 g com sistema automatizado) e 1912 (ginecomastia puberal sem exame). Prova oficial: só o comentário muda.
+- [ ] **Banco e Questão do Dia contra as correções 67 a 125 (26/12):** três leituras feitas, 175 questões (155 do Banco, 20 da Questão do Dia), 278 trocas em 41
+  temas, na página "Questões para aprovar". Nenhuma letra certa muda; nas 34 de prova oficial, só o comentário. **À espera do "pode".** Depois de aplicar, o
+  professor abre o painel uma vez, para a arte dos próximos dias se refazer.
 - [ ] **Sobras da lista 107 a 125, para a seguinte:** peso mínimo de 60 kg da semaglutida e da liraglutida no adolescente; hiperglicemia hospitalar fora da UTI (ADA e
   SBD); dias de doença e hepatite C na aula 37; crise do feocromocitoma no capítulo; risco de suicídio na pessoa trans adulta; carboidrato antes do exercício.
+  Somadas pelas questões: pico do hCG na gestação, fármaco preferido na crise tireotóxica e "contra placebo" no capítulo da obesidade hipotalâmica.
 
 ## ❓ PERGUNTAS AO PROFESSOR DEPOIS DA SEGUNDA LEVA (22/12/2026)
 
