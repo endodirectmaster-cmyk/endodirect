@@ -58,6 +58,20 @@ const ok = (cond, msg) => { if (!cond) falhas.push(msg); };
   const n = await radar.montar(Object.assign({}, artigo, { regra: { categoria: 'carta', por: 'título' } }), null);
   ok(n.ocultar === true && /regra do professor \(30\/11\): carta/.test(n.motivo), '⚠️ o motivo das outras regras mudou: ' + JSON.stringify(n));
 
+  // 7. Página do Mural: o artigo da revista sem resumo publicado, com gêmeo já no Mural, também sai como "duplicado" (26/12/2026: o RSS
+  // colou o subtítulo no título da metanálise MATCH, o gêmeo não foi achado e ela voltava a cada 3 dias).
+  const artigoJs = require(path.join(RAIZ, '.claude', 'skills', 'mural-claude-code', 'artigo.js'));
+  const p3 = fs.mkdtempSync(path.join(os.tmpdir(), 'gemeo-'));
+  try {
+    const item = { source_id: 'journalrss:EJE:https://academic.oup.com/x', titulo: 'Adrenalectomy versus medical therapy: a meta-analysisMATCH Study' };
+    fs.writeFileSync(path.join(p3, 'a.fonte.json'), JSON.stringify({ item, fonte: null, motivo: 'sem_resumo' }));
+    const antes = await artigoJs.validar(p3);
+    ok(antes.falhas.length === 1 && antes.ocultar.length === 0, '⚠️ sem resposta, o artigo sem resumo deixou de contar como falha: ' + JSON.stringify(antes));
+    fs.writeFileSync(path.join(p3, 'a.resposta.json'), JSON.stringify({ ocultar: 'duplicado' }));
+    const depois = await artigoJs.validar(p3);
+    ok(depois.ocultar.length === 1 && /artigo repetido/.test(depois.ocultar[0]) && depois.falhas.length === 0 && depois.recusas.length === 0, '🧨 a página do Mural não aceitou "duplicado" no artigo sem texto: ' + JSON.stringify(depois));
+  } finally { fs.rmSync(p3, { recursive: true, force: true }); }
+
   if (falhas.length) { console.error('✗ radar: artigo repetido'); falhas.forEach((f) => console.error('  - ' + f)); process.exit(1); }
   console.log('✓ radar: o mesmo artigo, já no Mural ou já ocultado, não volta pela revista nem pelo PubMed');
 })().catch((e) => { console.error(e && e.stack || e); process.exit(1); });

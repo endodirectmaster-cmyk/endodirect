@@ -201,17 +201,20 @@ async function validar(pasta, opts) {
     const sid = item.source_id;
     // journalrss sem resumo publicado ('sem_resumo'): tentativas +1 e volta em alguns dias (o PubMed indexa depois do RSS).
     const origem = /^journalrss:/.test(sid) ? 'journalrss' : 'fila';
-    if (!fonte) { falhas.push({ sid, arq: f, meta: { motivo: motivoFonte || 'sem_texto', detalhe: '', numeros_fora: [], origem, em: Date.now(), por: 'claude-code' } }); continue; }
     const arqR = f.replace(/\.fonte\.json$/, '.resposta.json');
-    if (!fs.existsSync(arqR)) { semResposta.push(sid); continue; }
-    const txt = fs.readFileSync(arqR, 'utf8');
-    const j = P.jsonDaResposta(txt);
+    const txt = fs.existsSync(arqR) ? fs.readFileSync(arqR, 'utf8') : '';
+    const j = txt ? P.jsonDaResposta(txt) : null;
+    // A decisão de ocultar vale também para o artigo sem texto: em 26/12/2026, a metanálise MATCH voltava a cada 3 dias
+    // pela revista, sem resumo, porque o RSS cola o subtítulo no título e o gêmeo do PubMed, já no Mural, não era achado.
     if (j && j.ocultar && !j.card) {
-      const cat = P.categoriaOcultar(j.ocultar);
-      if (!cat) { recusas.push([sid, '"ocultar" só aceita ' + P.CATEGORIAS_OCULTAS.join(', ')]); continue; }
-      if (!ocultar.some((x) => x.sid === sid)) ocultar.push({ sid, motivo: 'regra do professor (30/11): ' + cat + ' (decisão do Claude Code)', titulo: String(item.titulo || '').slice(0, 140) });
+      const cat = P.categoriaOcultar(j.ocultar, ['duplicado']);
+      if (!cat) { recusas.push([sid, '"ocultar" só aceita ' + P.CATEGORIAS_OCULTAS.join(', ') + ' ou duplicado']); continue; }
+      const motivo = cat === 'duplicado' ? 'artigo repetido (decisão do Claude Code)' : 'regra do professor (30/11): ' + cat + ' (decisão do Claude Code)';
+      if (!ocultar.some((x) => x.sid === sid)) ocultar.push({ sid, motivo, titulo: String(item.titulo || '').slice(0, 140) });
       continue;
     }
+    if (!fonte) { falhas.push({ sid, arq: f, meta: { motivo: motivoFonte || 'sem_texto', detalhe: '', numeros_fora: [], origem, em: Date.now(), por: 'claude-code' } }); continue; }
+    if (!txt) { semResposta.push(sid); continue; }
     const out = await P.comIA(() => txt, () => M.gerarArtigo('claude-code', item, { fonte, fetch: global.fetch }));
     let motivo = '';
     if (!out.ok) motivo = out.motivo + (out.detalhe ? ' (' + out.detalhe + ')' : '') + (out.numeros_fora ? ': ' + out.numeros_fora.join(' ') : '');

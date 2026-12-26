@@ -316,6 +316,9 @@ corte é da ferramenta.
    - Dentro dos textos, nunca aspas duplas (use simples).
    - O texto mostra que é carta, resposta a carta, editorial, comentário, Perspective ou errata: grave no
      `<slug>.resposta.json` só `{"ocultar":"carta"}` (ou a categoria certa); o `validar` o põe no `ocultar.sql` da pasta.
+   - **Artigo da revista que falhou por `sem_resumo`:** procure o título no PubMed antes de deixá-lo voltar. O RSS às vezes cola o subtítulo no título, e o
+     gêmeo do PubMed, já no Mural, não é achado (metanálise MATCH, 26/12/2026). Se já está no Mural, grave `{"ocultar":"duplicado"}` no
+     `<slug>.resposta.json`, mesmo sem texto, e rode o `validar`.
    - **Estudo genético com uso diagnóstico direto fica** (professor, 12/12/2026, sobre o estudo funcional de variantes
      do HNF1B no diabetes monogênico, que eu tinha ocultado: *"Devolva esse estudo"*). A regra de 02/12 ("estudo
      genético sai") vale para randomização mendeliana, GWAS, colocalização e afins. Caracterização de variante que
