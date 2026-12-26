@@ -8,7 +8,7 @@ atualizado: 2026-12-26
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
-- **📝 QUESTÕES CONTRA OS CAPÍTULOS NOVOS: 175 PARA CORRIGIR, COM O PROFESSOR (2026-12-26, 13:45 UTC).** As correções 67 a 125 mudaram regras que o Banco e a Questão
+- **📝 QUESTÕES CONTRA OS CAPÍTULOS NOVOS: 175 PARA CORRIGIR, COM O PROFESSOR (2026-12-26, 13:35 UTC).** As correções 67 a 125 mudaram regras que o Banco e a Questão
   do Dia ainda ensinavam. São 278 trocas em 41 temas: 155 questões do Banco e 20 da Questão do Dia, todas com redator, revisor e pente fino (144 questões
   resolvidas às cegas, com a letra certa em todas). Nenhuma letra muda; nas 34 de prova oficial, só o comentário. O que as leituras ensinaram:
   - **Corrigir capítulo é metade do trabalho.** A lista seguinte já traz as questões do mesmo tema (`questoes.md`), para as duas irem ao ar com pouca distância.
