@@ -51,9 +51,13 @@ delegou a aprovação: publicar só com `VEREDITO: PUBLICAR`. Não dizer aos alu
 - [ ] **Banco e Questão do Dia contra as correções 67 a 125 (26/12):** três leituras feitas, 175 questões (155 do Banco, 20 da Questão do Dia), 278 trocas em 41
   temas, na página "Questões para aprovar". Nenhuma letra certa muda; nas 34 de prova oficial, só o comentário. **À espera do "pode".** Das 20 da
   Questão do Dia, 19 já saíram (o texto certo fica no histórico) e a que está na fila só muda o comentário: nenhuma arte se refaz.
-- [ ] **Sobras da lista 107 a 125, para a seguinte:** peso mínimo de 60 kg da semaglutida e da liraglutida no adolescente; hiperglicemia hospitalar fora da UTI (ADA e
-  SBD); dias de doença e hepatite C na aula 37; crise do feocromocitoma no capítulo; risco de suicídio na pessoa trans adulta; carboidrato antes do exercício.
-  Somadas pelas questões: pico do hCG na gestação, fármaco preferido na crise tireotóxica e "contra placebo" no capítulo da obesidade hipotalâmica.
+- [ ] **Lista seguinte dos capítulos, itens 126 a 133 e 10 ajustes (escrita em 26/12, em leitura):** peso mínimo de 60 kg da semaglutida e da liraglutida no adolescente;
+  insulina no hospital fora da UTI (ADA e SBD); dias de doença e hepatite C na aula 37; crise do feocromocitoma; risco de suicídio na pessoa trans adulta;
+  carboidrato antes do exercício; 17-hidroxiprogesterona na gestante e na criança; coluna lombar na fratura por estresse. Junto, 33 questões do Banco e da Questão do
+  Dia que ela toca e a quebra de linha que falta em 98 comentários (frases coladas, nenhuma palavra muda). Vai ao professor numa página só, depois das três leituras.
+- [ ] **Alternativa certa que se denuncia pelo tamanho (medido em 26/12, a propor ao professor):** em 411 das 2.893 questões Endodirect, a certa é pelo menos 1,6 vez a maior das
+  erradas e passa dela em 30 letras ou mais; 378 são da mesma leva, códigos 1500 a 2049. Nas provas oficiais são 4 em 1.050, e na fila da Questão do Dia, nenhuma. O
+  conserto é reescrever só as alternativas, sem mudar a letra nem a conduta, com as três leituras. Só com o "pode", porque mexe em muitas questões.
 
 - [ ] **Varredura de segunda-feira: "pede" e "pedem" no sentido de exigir** (palavra que o professor não quer; o `checa-jargao.js` não a acusa). Contagem de 26/12: 36 na aba
   Diretrizes, 20 nos capítulos, 5 em cartões e 107 no Banco. "Pedir exame" e "a questão pede" ficam. Só depois de a lista 126 em diante ir ao ar, para não mudar
