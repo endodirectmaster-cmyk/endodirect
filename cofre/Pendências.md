@@ -54,11 +54,10 @@ delegou a aprovação: publicar só com `VEREDITO: PUBLICAR`. Não dizer aos alu
   (ver `Decisões.md`). Conferido na rodada de 26/12: dois repetidos saíram sem escrita.
 - [ ] **Banco e Questão do Dia contra as correções 67 a 125 (26/12):** em curso (redator; depois revisor e pente fino). Três já achadas: ENDODIRECT-3124 (ácido
   acetilsalicílico "até o parto"), 1572 (8 a 10 g com sistema automatizado) e 1912 (ginecomastia puberal sem exame). Prova oficial: só o comentário muda.
-- [ ] **OSCE, acertos pequenos em 12 casos (26/12):** cosintropina e glucagon nasal sem registro no Brasil, nome de dois fármacos. Em leitura independente.
 - [ ] **Sobras da lista 107 a 125, para a seguinte:** peso mínimo de 60 kg da semaglutida e da liraglutida no adolescente; hiperglicemia hospitalar fora da UTI (ADA e
   SBD); dias de doença e hepatite C na aula 37; crise do feocromocitoma no capítulo; risco de suicídio na pessoa trans adulta; carboidrato antes do exercício.
-- [ ] **Quando os itens 67 a 106 entrarem, mudar também nos casos do OSCE:** "gluconato" → "gliconato" (22 vezes, quatro casos), a frase da idade da cirurgia em
-  `pediatrica-obesidadetrat-01` (etapa 4) e o manguito em `obesidade-avaliacao-01`.
+- [ ] **Quando os itens 67 a 106 entrarem:** no caso `obesidade-avaliacao-01`, só a nota ao professor sobre o manguito (o texto do aluno não muda). O resto dos
+  casos já foi acertado em 26/12 (ver `Decisões.md`).
 
 ## ❓ PERGUNTAS AO PROFESSOR DEPOIS DA SEGUNDA LEVA (22/12/2026)
 

@@ -8,6 +8,14 @@ atualizado: 2026-12-26
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **💊 OSCE: FÁRMACO SEM REGISTRO NO BRASIL, EM 13 CASOS (2026-12-26, 11:52 UTC, só banco).** O caso manda o aluno prescrever ou fazer o que não se compra aqui: glucagon
+  nasal, cosintropina, hidrocortisona oral. A frase diz agora que falta o registro e o que se faz no lugar. Também: gliconato de cálcio e nitroprusseto (DCB), e o
+  calcitriol na doença renal só no hiperparatireoidismo secundário grave. Um leitor independente refez nove das frases. O que ele ensinou:
+  - **Se a história traz o exame feito, a frase diz como** ("depende de importação"); senão o aluno não entende de onde veio o resultado.
+  - **A alternativa também tem risco.** O teste do glucagon, indicado ao idoso que não pode fazer o da insulina, causou hipotensão grave em 4 de 42 idosos
+    (10.1016/j.ghir.2014.11.002): pede monitorização.
+  - 114 de 114 casos iguais aos arquivos (md5); letra certa e número de itens não mudaram; dois testes da correção por IA como o esperado ("glucagon nasal" e
+    "gluconato" continuam contando). Cópias em `endodirect_tarefa_cc_bkp`, etapa `osce_caso`.
 - **📋 LISTA DE CAPÍTULOS, ITENS 107 A 125: TRÊS LEITURAS FEITAS, NA MESMA PÁGINA DA ANTERIOR (2026-12-26).** 19 itens e 9 ajustes, com o que os leitores
   tinham deixado fora dos itens 67 a 106. São 225 trocas em 71 textos à espera do "pode"; as 46 da aba Diretrizes, em 11 textos, entraram às 11:38 UTC (cópia
   `main-antes-cap10b-2026-12-26`; só a chave `diretrizes` mudou). Os dois revisores corrigiram 19 falhas graves, e o pente fino, mais 13. O que voltou:
