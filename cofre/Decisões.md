@@ -8,6 +8,14 @@ atualizado: 2026-12-26
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🧭 ABA DIRETRIZES: A PARTE PÚBLICA DOS ITENS 126 A 134 (2026-12-26, 19:04 UTC, só banco).** São 62 trocas em cinco itens: feocromocitoma, hiperplasia adrenal congênita,
+  hipercolesterolemia familiar, hipopituitarismo e inibidores de checkpoint. Quatro leituras; só a chave `diretrizes` mudou, 5 de 354 itens, 21 de 21 campos iguais ao
+  da última leitura. Cópia `main-antes-cap11b-2026-12-26`; tabelas `bkp_cap11b_20261226` e `_novo`. Os capítulos, as aulas e os cartões esperam o "pode".
+  - **A saída "Não" do fluxograma também é conduta.** No da hipercolesterolemia familiar, quem não fechava o critério terminava em "manejar como poligênica": o adulto
+    com LDL-c de 190 mg/dL ou mais ficava sem estatina de alta intensidade, a criança era lida pelo escore do adulto e a gestante chegava à estatina. As três leituras
+    acharam, cada uma, um pedaço. **Regra:** no fluxograma, percorrer a saída "Não" com quatro pessoas: adulto no limite, criança, gestante, idoso.
+  - **Frase nova do último leitor ganha outro leitor.** As 30 dele foram relidas na fonte por mim e por um leitor de confirmação, que ainda achou duas falhas de conduta.
+  - Siglas pela SBC: HFHe (heterozigótica) e HFHo (homozigótica); saíram "HeHF" e "HoHF", que não existem.
 - **📝 QUESTÕES CONTRA OS CAPÍTULOS NOVOS: 175 PARA CORRIGIR, COM O PROFESSOR (2026-12-26, 13:35 UTC).** As correções 67 a 125 mudaram regras que o Banco e a Questão
   do Dia ainda ensinavam. São 278 trocas em 41 temas: 155 questões do Banco e 20 da Questão do Dia, todas com redator, revisor e pente fino (144 questões
   resolvidas às cegas, com a letra certa em todas). Nenhuma letra muda; nas 34 de prova oficial, só o comentário. O que as leituras ensinaram:

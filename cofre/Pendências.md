@@ -51,10 +51,13 @@ delegou a aprovação: publicar só com `VEREDITO: PUBLICAR`. Não dizer aos alu
 - [ ] **Banco e Questão do Dia contra as correções 67 a 125 (26/12):** três leituras feitas, 175 questões (155 do Banco, 20 da Questão do Dia), 278 trocas em 41
   temas, na página "Questões para aprovar". Nenhuma letra certa muda; nas 34 de prova oficial, só o comentário. **À espera do "pode".** Das 20 da
   Questão do Dia, 19 já saíram (o texto certo fica no histórico) e a que está na fila só muda o comentário: nenhuma arte se refaz.
-- [ ] **Lista seguinte dos capítulos, itens 126 a 133 e 10 ajustes (escrita em 26/12, em leitura):** peso mínimo de 60 kg da semaglutida e da liraglutida no adolescente;
-  insulina no hospital fora da UTI (ADA e SBD); dias de doença e hepatite C na aula 37; crise do feocromocitoma; risco de suicídio na pessoa trans adulta;
-  carboidrato antes do exercício; 17-hidroxiprogesterona na gestante e na criança; coluna lombar na fratura por estresse. Junto, 33 questões do Banco e da Questão do
-  Dia que ela toca e a quebra de linha que falta em 98 comentários (frases coladas, nenhuma palavra muda). Vai ao professor numa página só, depois das três leituras.
+- [ ] **Itens 126 a 134 e 10 ajustes dos capítulos (26/12), à espera do "pode":** insulina no hospital fora da UTI; dias de doença; carboidrato antes do exercício;
+  hipercolesterolemia familiar (LDL-c de 190 mg/dL ou mais, criança, gestante); crise do feocromocitoma; risco de suicídio na pessoa trans adulta; peso mínimo de
+  60 kg da semaglutida e da liraglutida no adolescente; 17-hidroxiprogesterona na gestante e na criança; coluna lombar na fratura por estresse. São 157 trocas em 53
+  textos, com quatro leituras. Junto, 69 questões que a lista toca, a quebra de linha que falta em 98 comentários e a base que a IA consulta (na v692). Página
+  "Correções dos capítulos". A parte da aba Diretrizes já está no ar (ver `Decisões.md`).
+- [ ] **Comentários antigos do Banco (códigos até 1249): releitura por conteúdo.** O gabarito já tinha sido conferido; o comentário, nunca. Em cerca de 130 lidos por
+  acaso havia 9 erros graves, já corrigidos na lista acima. Faltam 929 questões, em 12 lotes por área; Adrenal e Tireoide em leitura desde 26/12.
 - [ ] **Alternativa certa que se denuncia pelo tamanho (medido em 26/12, a propor ao professor):** em 411 das 2.893 questões Endodirect, a certa é pelo menos 1,6 vez a maior das
   erradas e passa dela em 30 letras ou mais; 378 são da mesma leva, códigos 1500 a 2049. Nas provas oficiais são 4 em 1.050, e na fila da Questão do Dia, nenhuma. O
   conserto é reescrever só as alternativas, sem mudar a letra nem a conduta, com as três leituras. Só com o "pode", porque mexe em muitas questões.
