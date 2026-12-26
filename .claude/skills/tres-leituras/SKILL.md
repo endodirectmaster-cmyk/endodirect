@@ -80,6 +80,8 @@ Em todos: linguagem do professor (`cofre/Convenções de Trabalho.md`), fármaco
     injetável, alirocumabe). Consulte a base aberta da Anvisa e a lista da CMED, e ponha a data no texto.
 14. Frase com dois sentidos: "o betabloqueador só depois" (da cirurgia ou do alfabloqueio?); "duas aplicações semanais" (dois fármacos
     ou o mesmo duas vezes?). "Desfecho primário" só quando a fonte o chama assim.
+15. Substituto sem a ressalva dele. O texto tira o idoso do teste da insulina e o manda ao do glucagon, que causou hipotensão grave em
+    4 de 42 idosos. Quem troca exame ou fármaco por contraindicação confere também a do substituto (26/12/2026).
 
 ## Fora da regra
 

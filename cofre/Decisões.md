@@ -8,6 +8,11 @@ atualizado: 2026-12-26
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🩺 TESTE DO GLUCAGON: A MONITORIZAÇÃO ENTRA ONDE ELE É INDICADO (2026-12-26, 12:00 UTC, aba Diretrizes, só banco).** Os textos novos mandavam ao glucagon quem não
+  pode fazer o teste da insulina (idoso, doença cardíaca ou cerebrovascular), sem dizer que ele também tem risco: hipotensão grave em 4 de 42 idosos
+  (10.1016/j.ghir.2014.11.002). O motivo aparece uma vez por texto; nos pontos-chave e nos fluxogramas, só "monitorar pressão e glicemia". Leitor independente:
+  publicar. No ar nos itens 52 e 62 (2 textos, só a chave `diretrizes` mudou; cópia `main-antes-cap10c-2026-12-26`). Nos capítulos e na base da IA, entra com os
+  itens 107 a 125. **Regra:** texto que troca um exame ou fármaco por contraindicação confere também a contraindicação do substituto.
 - **💊 OSCE: FÁRMACO SEM REGISTRO NO BRASIL, EM 13 CASOS (2026-12-26, 11:52 UTC, só banco).** O caso manda o aluno prescrever ou fazer o que não se compra aqui: glucagon
   nasal, cosintropina, hidrocortisona oral. A frase diz agora que falta o registro e o que se faz no lugar. Também: gliconato de cálcio e nitroprusseto (DCB), e o
   calcitriol na doença renal só no hiperparatireoidismo secundário grave. Um leitor independente refez nove das frases. O que ele ensinou:
