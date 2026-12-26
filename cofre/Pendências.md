@@ -33,9 +33,8 @@ delegou a aprovação: publicar só com `VEREDITO: PUBLICAR`. Não dizer aos alu
 
 - **Ritmo (professor, 23/12, com o limite de uso renovado):** *"E em seguida já vai começando o outro e assim sucessivamente. Que agora está
   bem folgado."* Um lote começa quando o anterior libera vaga, sem perguntar. No máximo três agentes ao mesmo tempo.
-- [ ] **Em andamento (25 e 26/12):** leitura cruzada dos 114 casos, em três partes. As duas primeiras (adrenal, tireoide e água; diabetes e obesidade)
-  terminaram com 92 diferenças explicadas e 61 trocas em 27 casos, quase todas em critério de correção mais estreito, ou mais frouxo, que o de outro caso para
-  a mesma pergunta. A terceira (osso, lípides, gonadal e conduta) está em curso. As trocas passam por outro leitor antes de entrar.
+- ✅ **Leitura cruzada dos 114 casos (25 e 26/12):** 89 trocas em 37 casos no ar em 26/12, 06:55 UTC (ver `Decisões.md`). Método na skill `casos-osce`,
+  `COERENCIA.md`: caso novo compara o critério com o dos casos vizinhos antes do pente fino.
 - [ ] **Começo de 2027:** reler a etapa 2 de `diabetes-tecnologia-01`, que cita a recomendação final da Conitec contrária ao sensor em tempo real no
   tipo 1 (158ª reunião, 03/12/2026); a portaria ainda não tinha saído em 24/12.
 - [ ] **Quando saírem:** a portaria do protocolo da insuficiência pancreática exócrina (consulta pública nº 76/2025), para reler a etapa 5 de

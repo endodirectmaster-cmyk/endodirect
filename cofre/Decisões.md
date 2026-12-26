@@ -8,6 +8,16 @@ atualizado: 2026-12-26
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🔀 OSCE: OS 114 CASOS LIDOS LADO A LADO, 37 CORRIGIDOS (2026-12-26, 06:55 UTC, só banco).** Cada caso tinha passado por três leituras, mas ninguém tinha
+  comparado um com o outro. Três leitores, por tema, acharam 133 diferenças que a situação explica (idade, gestação, filtração, diretriz nomeada) e propuseram
+  80 trocas; dois conferentes independentes corrigiram 16, reprovaram uma e somaram as gêmeas. Foram ao ar 89, 15 delas em critério de item essencial:
+  - **O mais comum:** o critério de um caso mais estreito, ou mais frouxo, que o de outro para a mesma pergunta. Exemplos: 30 g de carboidrato passam a contar abaixo
+    de 54 mg/dL; creatinina sozinha não conta sem o potássio; só preservativo não conta com fármaco que faz mal ao feto; prednisona de até 7,5 mg/dia conta na
+    insuficiência adrenal (protocolo do Ministério da Saúde).
+  - **Gravidade do erro:** uma régua só. Perigoso é o que pode causar dano grave se alguém fizer; dano lento, que a consulta seguinte corrige, não é.
+  - **Exames:** LDL com referência antiga (130 mg/dL) passa a "conforme o risco", com valor dentro das metas da SBC de 2025.
+  - Letra certa e número de itens não mudaram. Os 114 casos conferem com os arquivos por md5. A correção por IA respondeu como o esperado em 21 de 21 testes. Cópias
+    em `endodirect_tarefa_cc_bkp`, etapa `osce_caso`; função no 410 (v145), chave apagada.
 - **📋 LISTA DE CAPÍTULOS, ITENS 67 A 106: TRÊS LEITURAS FEITAS, COM O PROFESSOR (2026-12-26).** 40 itens e 46 ajustes, em duas partes (glândulas e
   metabolismo), cada uma com redator, revisor e pente fino. O pente fino ainda achou 11 falhas graves, 6 delas em fluxograma:
   - **Paciente fora do padrão:** a gestante com MODY1 ou MODY3 ficava em sulfonilureia; a gestante entrava no fluxograma do TSH do adulto; a filtração
