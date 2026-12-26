@@ -55,6 +55,10 @@ delegou a aprovação: publicar só com `VEREDITO: PUBLICAR`. Não dizer aos alu
   SBD); dias de doença e hepatite C na aula 37; crise do feocromocitoma no capítulo; risco de suicídio na pessoa trans adulta; carboidrato antes do exercício.
   Somadas pelas questões: pico do hCG na gestação, fármaco preferido na crise tireotóxica e "contra placebo" no capítulo da obesidade hipotalâmica.
 
+- [ ] **Varredura de segunda-feira: "pede" e "pedem" no sentido de exigir** (palavra que o professor não quer; o `checa-jargao.js` não a acusa). Contagem de 26/12: 36 na aba
+  Diretrizes, 20 nos capítulos, 5 em cartões e 107 no Banco. "Pedir exame" e "a questão pede" ficam. Só depois de a lista 126 em diante ir ao ar, para não mudar
+  o texto de partida dela.
+
 ## ❓ PERGUNTAS AO PROFESSOR DEPOIS DA SEGUNDA LEVA (22/12/2026)
 
 - [ ] EndoTEEM, aula 67, 59:35: a caneta risca a alternativa B (correta) da questão da ezetimiba? Depende de ouvir o trecho.
