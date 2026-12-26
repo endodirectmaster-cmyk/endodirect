@@ -1,6 +1,6 @@
 ---
 tags: [cofre, diretrizes, automacao]
-atualizado: 2026-12-24
+atualizado: 2026-12-26
 ---
 
 # Diretrizes novas (varredura mensal)
@@ -210,6 +210,11 @@ farmacoterapia da obesidade) seguem na fila pelos mesmos motivos daquele dia.
 10.1097/IOP.0000000000003277), achado na revisão dos capítulos. Texto completo aberto no PMC (PMC13730303, CC BY-NC-ND: figura não se
 reproduz). Conferir em janeiro contra a ATA/ETA 2022, que a plataforma já tem: pulso com até 7,5 g por ciclo, prednisona com radioiodo conforme o
 risco e evidência insuficiente para o micofenolato, que o capítulo de Oftalmopatia e a aula 94 citam pela EUGOGO 2021.
+
+**Entrou na fila em 26/12:** 42179051, consenso da European Atherosclerosis Society 2026 sobre a hipercolesterolemia familiar na criança e no
+adolescente (Eur Heart J, 10.1093/eurheartj/ehag382), achado na revisão dos capítulos. Texto completo aberto no PMC (PMC13337236, CC BY-NC: figura
+não se reproduz). Diverge da SBC 2025, que a plataforma segue: estatina na primeira década de vida, idealmente a partir dos 6 anos (SBC: 8 a
+10 anos); meta de 135 mg/dL dos 6 aos 9 anos e de 115 a partir dos 10 ou, com outro agravante, desde os 6 (SBC: 130). O item novo diz as duas; se os capítulos também contam as duas, quem decide é o professor.
 
 ## PMIDs vistos
 
