@@ -63,8 +63,9 @@ delegou a aprovação: publicar só com `VEREDITO: PUBLICAR`. Não dizer aos alu
   (ver `Decisões.md`). Junto, 123 questões que a lista toca, com as três leituras, e a parte do aplicativo (três cartões, calculadora de levotiroxina e base da IA), testada
   numa cópia. A página está pronta e vai ao professor depois da dos comentários antigos. O item do hipotireoidismo subclínico a partir dos 65 anos depende da resposta
   sobre a ENDODIRECT-1108.
-- [ ] **Capítulos, itens 146 em diante (27/12):** redator a partir dos 23 pontos que os leitores deixaram anotados (insuficiência ovariana prematura sem pergunta de
-  contraindicação, janela da terapia hormonal, antirreabsortivo e função renal, evinacumabe e contracepção, levotiroxina na gestação e outros). Depois, revisor e último leitor.
+- [ ] **Capítulos, itens 146 em diante (27/12):** 17 itens e 13 ajustes (347 trocas), com redator, revisor e metade do último leitor. O principal: 37 fluxogramas levavam a gestante a
+  fármaco ou exame contraindicado (obesidade, diabetes, lípides, tireoide, hipoparatireoidismo), e a crise de hipocalcemia esperava os exames. **Parado em 27/12:** o limite
+  semanal de uso entrou em aviso e zera em 01/01/2027, 20:00 UTC. Falta a segunda metade do último leitor; depois, a aba Diretrizes vai ao ar e os capítulos vão ao professor.
 - [ ] **Ideia a propor:** o servidor mandar à IA a lista dos fármacos sem registro ativo no Brasil, para ela avisar ao citar um deles. No núcleo da IA não cabe.
 - [ ] **OSCE, `tireoide-hipotireoidismo-01`:** a frase do caso que cita o capítulo do hipotireoidismo muda junto com os itens 135 em diante.
 - [ ] **Alternativa certa que se denuncia pelo tamanho (medido em 26/12, a propor ao professor):** em 411 das 2.893 questões Endodirect, a certa é pelo menos 1,6 vez a maior das
