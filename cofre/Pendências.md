@@ -1,6 +1,6 @@
 ---
 tags: [cofre, pendencias]
-atualizado: 2026-12-26
+atualizado: 2026-12-27
 ---
 
 # Pendências
@@ -57,7 +57,15 @@ delegou a aprovação: publicar só com `VEREDITO: PUBLICAR`. Não dizer aos alu
   textos, com quatro leituras. Junto, 69 questões que a lista toca, a quebra de linha que falta em 98 comentários e a base que a IA consulta (na v692). Página
   "Correções dos capítulos". A parte da aba Diretrizes já está no ar (ver `Decisões.md`).
 - [ ] **Comentários antigos do Banco (códigos até 1249): releitura por conteúdo.** O gabarito já tinha sido conferido; o comentário, nunca. Em cerca de 130 lidos por
-  acaso havia 9 erros graves, já corrigidos na lista acima. Faltam 929 questões, em 12 lotes por área; Adrenal e Tireoide em leitura desde 26/12.
+  acaso havia 9 erros graves, já corrigidos na lista acima. São 929 questões. **Sete áreas fechadas em 26 e 27/12, com as três leituras** (Adrenal, Tireoide, Diabetes,
+  Neuroendocrinologia, Obesidade, Osteometabolismo e Endocrinologia Pediátrica): 878 trocas em 464 questões, 43 delas com frase que ensinava conduta insegura ou
+  desmentia a letra certa, e 40 com alternativa ou enunciado ajustado para a letra certa ficar sem disputa. Nenhuma letra certa muda. Em leitura: Endocrinologia
+  Feminina, Lípides e Endocrinologia Masculina; faltam Endocrinologia do Esporte e Endocrinologia Básica. A página só vai ao professor depois de ele responder às duas
+  abertas. Duas questões ficam para ele decidir: ENDODIRECT-1108 e ENDODIRECT-917.
+- [ ] **Capítulos, itens 135 em diante (27/12):** 13 itens e 8 ajustes escritos (coma mixedematoso, teste confirmatório do hiperaldosteronismo, interferentes das
+  metanefrinas, feocromocitoma metastático na gestação, fármacos sem registro no Brasil, polineuropatia, ressonância na puberdade precoce do menino, tireoide na
+  esteatose, pressão sistólica no diabetes de alto risco e outros), com o revisor desde 27/12; depois, o último leitor e a página. O item do hipotireoidismo subclínico
+  a partir dos 65 anos depende da resposta do professor sobre a ENDODIRECT-1108.
 - [ ] **Alternativa certa que se denuncia pelo tamanho (medido em 26/12, a propor ao professor):** em 411 das 2.893 questões Endodirect, a certa é pelo menos 1,6 vez a maior das
   erradas e passa dela em 30 letras ou mais; 378 são da mesma leva, códigos 1500 a 2049. Nas provas oficiais são 4 em 1.050, e na fila da Questão do Dia, nenhuma. O
   conserto é reescrever só as alternativas, sem mudar a letra nem a conduta, com as três leituras. Só com o "pode", porque mexe em muitas questões.
