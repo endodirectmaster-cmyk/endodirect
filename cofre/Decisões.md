@@ -1,6 +1,6 @@
 ---
 tags: [cofre, decisoes]
-atualizado: 2026-12-26
+atualizado: 2026-12-27
 ---
 
 # Decisões
@@ -8,6 +8,24 @@ atualizado: 2026-12-26
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🩺 OSCE: 19 CASOS CORRIGIDOS (2026-12-27, 07:13 UTC, só banco).** O principal é `feminina-menopausa-01`: a etapa do câncer de mama aceitava o fezolinetanto sozinho
+  para as ondas de calor, e a bula europeia não o recomenda durante o tratamento do câncer de mama, porque os estudos não incluíram essas mulheres. A resposta esperada
+  passa a ser venlafaxina ou outra opção estudada, e o fezolinetanto entra na lista de erros. Nos outros: fármaco sem registro no Brasil com a nota de como se faz,
+  nomes pela DCB e critérios iguais aos dos capítulos novos. Redator, revisor e último leitor (às cegas, 18 de 18 letras). 19 de 19 conferem com os arquivos; cópias em
+  `endodirect_tarefa_cc_bkp`. Correção testada com o modelo de verdade: resposta com venlafaxina, tudo certo; só com fezolinetanto, erro apontado.
+- **🧭 ABA DIRETRIZES: A PARTE PÚBLICA DOS ITENS 135 EM DIANTE (2026-12-27, 07:18 UTC, só banco).** São 81 trocas em 27 itens: coma mixedematoso sem levotiroxina injetável
+  no Brasil, três condições para dispensar o teste confirmatório do hiperaldosteronismo, interferentes das metanefrinas e teste da clonidina, feocromocitoma metastático na
+  gestação, Cushing na gestante, fármacos sem registro ativo, pressão sistólica no diabetes de alto risco, nódulo adrenal em equipe, cabergolina e controle de impulsos,
+  fezolinetanto e câncer de mama. Cinco leituras; só a chave `diretrizes` mudou, 27 de 354 itens, 51 de 51 campos iguais aos da última leitura; os oito fluxogramas
+  alterados foram desenhados no celular e no computador, sem estouro. Cópia `main-antes-cap12b-2026-12-27`; tabelas `bkp_cap12b_20261227` e `_novo`. Falta só a nota do
+  hipotireoidismo subclínico no item da dislipidemia, que espera a resposta sobre a ENDODIRECT-1108. Capítulos, aulas, cartões e mapas esperam o "pode".
+  - **Via do comprimido no coma:** "pela boca ou pela sonda" lido depressa põe comprimido na boca de quem não engole. Em todos os textos: pela sonda; pela boca, só com a
+    pessoa acordada e engolindo bem. **Regra:** a mesma frase de segurança vale para o texto longo e para o ponto-chave, o cartão e o mapa.
+  - **Fluxograma com o nome da diretriz e nota nossa dentro dele:** o rodapé diz o que é da diretriz e o que é do Endodirect.
+- **💬 COMENTÁRIOS ANTIGOS DO BANCO: RELEITURA TERMINADA (2026-12-27).** As questões até o código 1249, lidas pelo conteúdo do comentário nas doze áreas: 1.180 trocas em 613
+  questões. Em 55 havia frase que ensinava conduta insegura ou desmentia a letra certa; em 76 mudou uma alternativa ou o enunciado, para a letra certa ficar sem disputa.
+  Nenhuma letra certa muda; nas 91 de prova oficial, só o comentário. Redator, revisor, último leitor e um leitor de confirmação para as frases que só o último tinha lido.
+  - **A confirmação vale o custo:** em 138 frases novas do último leitor, 6 precisaram de acerto, uma delas grave. Frase escrita na última leitura nunca vai sozinha.
 - **🧭 ABA DIRETRIZES: A PARTE PÚBLICA DOS ITENS 126 A 134 (2026-12-26, 19:04 UTC, só banco).** São 62 trocas em cinco itens: feocromocitoma, hiperplasia adrenal congênita,
   hipercolesterolemia familiar, hipopituitarismo e inibidores de checkpoint. Quatro leituras; só a chave `diretrizes` mudou, 5 de 354 itens, 21 de 21 campos iguais ao
   da última leitura. Cópia `main-antes-cap11b-2026-12-26`; tabelas `bkp_cap11b_20261226` e `_novo`. Os capítulos, as aulas e os cartões esperam o "pode".
