@@ -59,9 +59,13 @@ delegou a aprovação: publicar só com `VEREDITO: PUBLICAR`. Não dizer aos alu
 - [ ] **Comentários antigos do Banco (códigos até 1249): releitura terminada em 27/12, à espera do "pode".** 1.180 trocas em 613 questões das doze áreas (ver `Decisões.md`).
   A página está pronta e só vai ao professor depois de ele responder às duas abertas. Duas questões ficam para ele decidir: ENDODIRECT-1108 (hipotireoidismo subclínico aos 76
   anos) e ENDODIRECT-917. Entra no banco depois das 175 questões, das 69 e dos itens 126 a 134.
-- [ ] **Capítulos, itens 135 em diante (27/12):** 11 itens e 14 ajustes, 254 trocas em capítulos, aulas, cartões e mapas, com cinco leituras; a aba Diretrizes já está no ar
-  (ver `Decisões.md`). Junto, 104 questões que a lista toca (redator pronto, revisor em 27/12). A página vai ao professor depois da dos comentários antigos. O item do
-  hipotireoidismo subclínico a partir dos 65 anos depende da resposta sobre a ENDODIRECT-1108.
+- [ ] **Capítulos, itens 135 a 145 (27/12):** 11 itens e 14 ajustes, 255 trocas em capítulos, aulas, cartões e mapas, com cinco leituras; a aba Diretrizes já está no ar
+  (ver `Decisões.md`). Junto, 123 questões que a lista toca, com as três leituras, e a parte do aplicativo (três cartões, calculadora de levotiroxina e base da IA), testada
+  numa cópia. A página está pronta e vai ao professor depois da dos comentários antigos. O item do hipotireoidismo subclínico a partir dos 65 anos depende da resposta
+  sobre a ENDODIRECT-1108.
+- [ ] **Capítulos, itens 146 em diante (27/12):** redator a partir dos 23 pontos que os leitores deixaram anotados (insuficiência ovariana prematura sem pergunta de
+  contraindicação, janela da terapia hormonal, antirreabsortivo e função renal, evinacumabe e contracepção, levotiroxina na gestação e outros). Depois, revisor e último leitor.
+- [ ] **Ideia a propor:** o servidor mandar à IA a lista dos fármacos sem registro ativo no Brasil, para ela avisar ao citar um deles. No núcleo da IA não cabe.
 - [ ] **OSCE, `tireoide-hipotireoidismo-01`:** a frase do caso que cita o capítulo do hipotireoidismo muda junto com os itens 135 em diante.
 - [ ] **Alternativa certa que se denuncia pelo tamanho (medido em 26/12, a propor ao professor):** em 411 das 2.893 questões Endodirect, a certa é pelo menos 1,6 vez a maior das
   erradas e passa dela em 30 letras ou mais; 378 são da mesma leva, códigos 1500 a 2049. Nas provas oficiais são 4 em 1.050, e na fila da Questão do Dia, nenhuma. O
