@@ -1,6 +1,6 @@
 ---
 tags: [cofre, dados, supabase]
-atualizado: 2026-12-25
+atualizado: 2026-12-28
 ---
 
 # Dados e Supabase
@@ -207,9 +207,12 @@ Armadilhas de redação da chamada, já pagas:
   vale para toda gravação no `payload`**, e não só para capítulos.
 - **Gravação que falha passa calada:** `savePayload` não olha a resposta. As marcas de 23 e 24/12 da campanha de novidades se perderam (4 pessoas receberam
   o mesmo e-mail em 23, 24 e 25/12), e o histórico do boletim ficou sem o dia 24.
-- **E-mail de 3 dias sem sair desde 12/12:** `endodirect_reengajamento_alvos` relê `payload->'trial_emails'` a cada linha (CTE `ledger` sem `materialized`) e
-  passa dos 8 s. Com `materialized`, 0,12 s (medido só com leitura).
-- **Conserto proposto, à espera do "pode":** o robô lê o acervo uma vez e grava só as próprias chaves, por função do banco; nada a gravar, nenhuma gravação.
+- **E-mail de 3 dias sem sair de 12/12 a 28/12:** `endodirect_reengajamento_alvos` relê `payload->'trial_emails'` a cada linha (CTE `ledger` sem `materialized`) e
+  passa dos 8 s. Com `materialized`, 0,12 s.
+- **Conserto no ar em 28/12 (banco às 20:23 UTC, código na v692):** `lib/estado-global.js` tem `buscaPartes` (traz só as chaves pedidas), `gravaPartes` (manda só o que mudou, por
+  `endodirect_robo_gravar`, que recusa chave editorial) e `marcaEnvios` (anota em `trial_emails` por `endodirect_robo_marcar`, **antes** do e-mail). As contagens dos e-mails vêm de
+  `endodirect_robo_contagens`. Nada a gravar, nenhuma gravação. A leitura da rodada cai de 273 MB para cerca de 25 MB, e a gravação, de 126 MB para cerca de 4 MB (calculado em 25/12).
+- **Regra para código novo do servidor:** nunca regravar o `payload` inteiro; chave nova do robô entra na lista fechada de `endodirect_robo_gravar`. Teste: `scripts/test-robo-da-manha.js`.
 - **Como conferir uma queda:** `query_logs` em `postgres_logs` com `event_message ilike '%database system was interrupted%'`, uma janela de 24 h por vez, e
   `pg_postmaster_start_time()`.
 

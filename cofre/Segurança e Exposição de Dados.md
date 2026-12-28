@@ -1,10 +1,19 @@
 ---
 tags: [cofre, seguranca, supabase]
-atualizado: 2026-12-12
+atualizado: 2026-12-28
 ---
 
 # Segurança e Exposição de Dados
 
+
+## 🔓 FUNÇÃO DO ROBÔ ABERTA A CONTA COMUM (2026-12-25) — FECHADA EM 28/12
+
+`endodirect_reengajamento_alvos`, que lista os assinantes parados para o e-mail de retorno, é `security definer` e tinha `execute` para `authenticated`: uma conta comum podia chamá-la
+pelo PostgREST. Nos registros de 18 a 28/12, só o robô a chamou, duas vezes por dia. `supabase/robo-da-manha.sql` tira o acesso e o deixa só para a chave do servidor.
+
+- **Regra:** função `security definer` que devolve dado de pessoa nasce com `revoke all … from public, anon, authenticated` e `grant execute … to service_role`, no mesmo arquivo.
+  O Supabase dá `execute` a `anon` e `authenticated` por padrão, e recriar com assinatura nova volta ao padrão.
+- **Como achar:** `has_function_privilege('authenticated', oid, 'execute')` nas funções `prosecdef` do schema `public`, e ler as que devolvem e-mail, nome ou acesso.
 
 ## 🔓 12 TABELAS DE BACKUP ABERTAS PELA CHAVE PÚBLICA (2026-12-05) — FECHADAS
 

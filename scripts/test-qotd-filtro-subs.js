@@ -95,11 +95,12 @@ function bloco(inicio) {
     { titulo: 'Artigo 1', texto: 'Resumo do artigo 1 com detalhes suficientes.', link: 'https://x/1', subespecialidade: 'Diabetes', publicationDate: '2026-11-18' },
     { titulo: 'Artigo 2', texto: 'Resumo do artigo 2 com detalhes suficientes.', link: 'https://x/2', subespecialidade: 'Tireoide', publicationDate: '2026-11-18' },
     { titulo: 'Artigo 3', texto: 'Resumo do artigo 3 com detalhes suficientes.', link: 'https://x/3', subespecialidade: 'Obesidade', publicationDate: '2026-11-18' }] };
-  const enviados = [];
+  const enviados = [], banco = require('./_banco-falso').bancoFalso(payload);
   global.fetch = async (url, opts) => {
-    const u = String(url), metodo = (opts && opts.method) || 'GET';
+    const u = String(url);
     const resp = (corpo) => ({ ok: true, status: 200, json: async () => corpo, text: async () => '' });
-    if (u.indexOf('endodirect_global_state') >= 0) return metodo === 'GET' ? resp([{ payload: JSON.parse(JSON.stringify(payload)) }]) : resp({});
+    const doBanco = banco.responde(u, opts);
+    if (doBanco) return doBanco;
     if (u.indexOf('/rpc/') >= 0) return resp(true);
     if (u.indexOf('/auth/v1/admin/users') >= 0) return resp({ users: [{ email: 'a@x.com' }, { email: 'b@x.com' }] });
     if (u.indexOf('qotdSubsFora') >= 0) return resp([{ user_id: 'ua', email: 'a@x.com', fora: null }, { user_id: 'ub', email: 'b@x.com', fora: ['Endocrinologia Pediátrica'] }]);

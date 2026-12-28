@@ -17,30 +17,31 @@ const { payloadDaResposta, confereParaGravar } = require('../lib/estado-global')
 const trial = require('../lib/trial-emails');
 const newsletter = require('../lib/newsletter');
 const instagram = require('../lib/instagram');
+const { bancoFalso, semEspera } = require('./_banco-falso');
 
 const resp = (status, corpo) => ({ ok: status >= 200 && status < 300, status, json: async () => corpo, text: async () => '' });
 const CHEIO = { provas: [{ id: 'q1' }], diretrizes: [{ id: 'd1' }], ig_stories: [{ id: 's1', status: 'queued' }], trial_emails: {} };
 
-// Banca: as leituras do estado global seguem a fila `leituras` (status por chamada).
-function banca(leituras, extra) {
+// Banca: as leituras do estado global seguem a fila `leituras` (status por chamada); `escrita` é o status das gravações.
+function banca(leituras, extra, escrita) {
   const gravados = [], enviados = [];
-  let n = 0;
+  const banco = bancoFalso(CHEIO, (tipo, n) => {
+    const st = tipo === 'leitura' ? leituras[Math.min(n - 1, leituras.length - 1)] : (escrita || 200);
+    return st === 200 ? 0 : st;
+  });
   global.fetch = async (url, opts) => {
     const u = String(url);
-    const metodo = (opts && opts.method) || 'GET';
-    if (u.indexOf('endodirect_global_state') >= 0 && metodo === 'GET') {
-      const st = leituras[Math.min(n, leituras.length - 1)]; n++;
-      return st === 200 ? resp(200, [{ payload: JSON.parse(JSON.stringify(CHEIO)) }]) : resp(st, { message: 'upstream' });
-    }
-    if (u.indexOf('endodirect_global_state') >= 0) { gravados.push(JSON.parse(opts.body)); return resp(200, {}); }
+    const r0 = banco.responde(u, opts);
+    if (r0) { if (r0.ok && opts && opts.method === 'POST' && u.indexOf('contagens') < 0) gravados.push(JSON.parse(opts.body)); return r0; }
     if (u.indexOf('api.resend.com') >= 0) { (JSON.parse(opts.body) || []).forEach(() => enviados.push(1)); return resp(200, {}); }
     if (extra) { const r = extra(u, opts); if (r) return r; }
     return resp(200, []);
   };
-  return { gravados, enviados };
+  return { gravados, enviados, banco };
 }
 
 (async () => {
+  const volta = semEspera();
   // 1. O ajudante: leitura que falhou lança; payload montado do nada não grava.
   for (const [nome, r] of [['503', resp(503, {})], ['sem linha', resp(200, [])], ['payload nulo', resp(200, [{ payload: null }])], ['payload lista', resp(200, [{ payload: [] }])]]) {
     let lancou = false;
@@ -62,15 +63,18 @@ function banca(leituras, extra) {
     ok('e-mails de degustação: nenhum e-mail enviado sem o ledger', b.enviados.length === 0, b.enviados.length + ' enviados');
     ok('e-mails de degustação: nada gravado', b.gravados.length === 0, b.gravados.length + ' gravações');
   }
-  // 3. O caso exato de 19/11: 1ª leitura OK, a releitura antes de gravar em 503. Grava sobre
-  //    a cópia da 1ª leitura, com tudo dentro, e nunca um payload só com o ledger.
+  // 3. O banco cai entre a leitura e a gravação (19/11, e de novo em 23 e 24/12/2026). Desde 25/12 a rotina não
+  //    regrava o payload: marca só quem recebe, antes do e-mail. Sem a marca, nenhum e-mail sai e o acervo fica igual.
   {
-    const b = banca([200, 503], (u) => (u.indexOf('/rpc/endodirect_trial_email_targets') >= 0 ? resp(200, [{ email: 'x@y.z', kind: 'winback' }]) : null));
+    const alvo = (u) => (u.indexOf('/rpc/endodirect_trial_email_targets') >= 0 ? resp(200, [{ email: 'x@y.z', kind: 'winback' }]) : null);
+    const b = banca([200], alvo, 503);
+    const r = await trial.sendTrialEmails();
+    ok('gravação em 503: nenhum e-mail sai', b.enviados.length === 0 && r.reason === 'marca_nao_gravada', JSON.stringify(r));
+    ok('gravação em 503: o acervo fica como estava', JSON.stringify(b.banco.acervo) === JSON.stringify(CHEIO) && b.banco.inteiras === 0);
+    const b2 = banca([200], alvo);
     await trial.sendTrialEmails();
-    const g = b.gravados[0] && b.gravados[0].payload;
-    ok('releitura em 503: grava 1 vez', b.gravados.length === 1, b.gravados.length + ' gravações');
-    ok('releitura em 503: o que vai ao banco mantém provas, Resumos e a fila', !!g && g.provas.length === 1 && g.diretrizes.length === 1 && g.ig_stories.length === 1);
-    ok('releitura em 503: e o ledger novo', !!g && g.trial_emails['x@y.z'] && !!g.trial_emails['x@y.z'].winback);
+    ok('banco de pé: a marca entra e o resto do acervo continua', !!(b2.banco.acervo.trial_emails['x@y.z'] || {}).winback && b2.banco.acervo.provas.length === 1
+      && b2.banco.acervo.diretrizes.length === 1 && b2.banco.acervo.ig_stories.length === 1 && b2.enviados.length === 1 && b2.banco.inteiras === 0);
   }
   // 4. Descadastro da newsletter durante a falha: não grava { newsletter_unsub } por cima de tudo.
   {
@@ -115,6 +119,7 @@ function banca(leituras, extra) {
     ok('leitura: 401 lança na hora, sem insistir', lancou && vistos.length === 1, vistos.length + ' chamada(s)');
   }
 
+  volta();
   if (bad) { console.log(bad + ' falha(s) no teste do estado global.'); process.exit(1); }
   console.log('ok — leitura do estado global que falha não vira payload vazio, e soluço passageiro é repetido');
 })().catch((e) => { console.error(e); process.exit(1); });

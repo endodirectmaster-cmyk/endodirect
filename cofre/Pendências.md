@@ -1,6 +1,6 @@
 ---
 tags: [cofre, pendencias]
-atualizado: 2026-12-26
+atualizado: 2026-12-28
 ---
 
 # Pendências
@@ -13,19 +13,14 @@ semaglutida pela bula brasileira (site bloqueado na rede da sessão).
 
 ## 📌 À ESPERA DO "PODE" (24/12/2026)
 
-- [ ] **Robô da manhã derrubando o banco (22, 23 e 24/12):** conserto no banco e no código, sem custo mensal, proposto em 25/12 e pronto numa cópia
-  separada (scratchpad `robo-manha/`: patch, SQL, ensaio e plano), com a checagem completa passando. Inclui fechar um acesso do banco. Na primeira rodada depois
-  dele, cerca de 19 assinantes parados há 3 dias ou mais recebem o e-mail de uma vez. Alternativa paga: servidor de 4 GB, cerca de US$ 45 a mais por mês.
-  Ver `Dados e Supabase.md`, "Quedas do banco no robô da manhã".
-- [ ] **Capítulos, itens 67 a 106 e 46 ajustes (26/12):** na página "Correções para aprovar", depois das três leituras, com quatro perguntas
-  (81, prolactina com fármaco em uso; 84, gestação com obesidade; 85, idade para a bariátrica; 95, carboidrato abaixo de 54 mg/dL). São 596 trocas em 157
-  textos, já na tabela de espera (`cap9a`), mais o núcleo da IA, seis cartões embutidos e as calculadoras lipídicas (v691). A aba Diretrizes já entrou.
-- [ ] **Capítulos, itens 107 a 125 e mais 9 ajustes (26/12):** na mesma página, sem perguntas. São 225 trocas em 71 textos, na tabela de espera (`cap10a`), e
-  entram depois dos itens 67 a 106. O remendo do código (`cap10/app107.patch`) já traz as duas listas, com a checagem completa passando. A aba Diretrizes já entrou.
+- ✅ **Robô da manhã derrubando o banco (professor, 28/12: "Acata as sugestões"):** funções no banco em 28/12 e código na v692 (ver `Decisões.md`).
+- [ ] **Robô da manhã, primeira rodada (29/12, 10:30 UTC):** conferir os erros da Vercel, o e-mail de 3 dias (9 pessoas de uma vez, pela conta de 28/12) e se o banco não religou
+  (`pg_postmaster_start_time()`).
+- ✅ **Capítulos, itens 67 a 125 e 55 ajustes (professor, 26/12: "Todas as correções"):** banco às 12:14 e 12:15 UTC e código na v691 (ver `Decisões.md`).
 - [ ] **E-mail de agradecimento ao Édino:** texto pronto, só sai com o "sim".
 - ✅ **Capítulos, itens 32 a 66, 20 ajustes e título inteiro no card do Mural (professor, 24/12: "Pode aplicar tudo"):** banco em 24/12, 21:37 UTC, e
   código na v689 (ver `Decisões.md`).
-- **Núcleo da IA:** sobram 505 caracteres até o corte (o mínimo é 500); com as duas listas aplicadas, exatamente 500. **Nada mais entra sem cortar antes.**
+- **Núcleo da IA:** sobram exatamente 500 caracteres até o corte, que é o mínimo aceito. **Nada mais entra sem cortar antes.**
 
 ## 🩺 BANCO DE CASOS DO OSCE: COMPLETO, 114 DE 114 TEMAS (25/12/2026)
 
@@ -52,12 +47,27 @@ delegou a aprovação: publicar só com `VEREDITO: PUBLICAR`. Não dizer aos alu
   banco. Se o professor excluir um deles no painel, a cópia da revista aparece no lugar: é só excluir também.
 - ✅ **Radar, artigo repetido (25/12):** a ferramenta da tarefa diária reconhece o mesmo artigo já no Mural ou já ocultado e o tira sem escrita
   (ver `Decisões.md`). Conferido na rodada de 26/12: dois repetidos saíram sem escrita.
-- [ ] **Banco e Questão do Dia contra as correções 67 a 125 (26/12):** em curso (redator; depois revisor e pente fino). Três já achadas: ENDODIRECT-3124 (ácido
-  acetilsalicílico "até o parto"), 1572 (8 a 10 g com sistema automatizado) e 1912 (ginecomastia puberal sem exame). Prova oficial: só o comentário muda.
-- [ ] **Sobras da lista 107 a 125, para a seguinte:** peso mínimo de 60 kg da semaglutida e da liraglutida no adolescente; hiperglicemia hospitalar fora da UTI (ADA e
-  SBD); dias de doença e hepatite C na aula 37; crise do feocromocitoma no capítulo; risco de suicídio na pessoa trans adulta; carboidrato antes do exercício.
-- [ ] **Quando os itens 67 a 106 entrarem:** no caso `obesidade-avaliacao-01`, só a nota ao professor sobre o manguito (o texto do aluno não muda). O resto dos
-  casos já foi acertado em 26/12 (ver `Decisões.md`).
+- ✅ **Banco e Questão do Dia contra as correções 67 a 125 (professor, 28/12: "Acata as sugestões"):** 278 trocas em 175 questões, no ar em 28/12 (ver `Decisões.md`).
+- ✅ **Itens 126 a 134, 10 ajustes e as questões da lista (professor, 28/12: "Acata as sugestões"):** no ar em 28/12, com a base da IA na v692 (ver `Decisões.md`).
+- [ ] **Comentários antigos do Banco (códigos até 1249): releitura terminada em 27/12, à espera do "pode".** 1.180 trocas em 613 questões das doze áreas (ver `Decisões.md`).
+  A página está pronta e vai ao professor depois de 1º de janeiro, como combinado em 28/12. Duas questões ficam para ele decidir: ENDODIRECT-1108 (hipotireoidismo subclínico aos 76
+  anos) e ENDODIRECT-917.
+- [ ] **Capítulos, itens 135 a 145 (27/12):** 11 itens e 14 ajustes, 255 trocas em capítulos, aulas, cartões e mapas, com cinco leituras; a aba Diretrizes já está no ar
+  (ver `Decisões.md`). Junto, 123 questões que a lista toca, com as três leituras, e a parte do aplicativo (três cartões, calculadora de levotiroxina e base da IA), testada
+  numa cópia. A página está pronta e vai ao professor depois da dos comentários antigos. O item do hipotireoidismo subclínico a partir dos 65 anos depende da resposta
+  sobre a ENDODIRECT-1108.
+- [ ] **Capítulos, itens 146 em diante (27/12):** 17 itens e 13 ajustes (347 trocas), com redator, revisor e metade do último leitor. O principal: 37 fluxogramas levavam a gestante a
+  fármaco ou exame contraindicado (obesidade, diabetes, lípides, tireoide, hipoparatireoidismo), e a crise de hipocalcemia esperava os exames. **Parado em 27/12:** o limite
+  semanal de uso entrou em aviso e zera em 01/01/2027, 20:00 UTC. Falta a segunda metade do último leitor; depois, a aba Diretrizes vai ao ar e os capítulos vão ao professor.
+- [ ] **Ideia a propor:** o servidor mandar à IA a lista dos fármacos sem registro ativo no Brasil, para ela avisar ao citar um deles. No núcleo da IA não cabe.
+- [ ] **OSCE, `tireoide-hipotireoidismo-01`:** a frase do caso que cita o capítulo do hipotireoidismo muda junto com os itens 135 em diante.
+- [ ] **Alternativa certa que se denuncia pelo tamanho (medido em 26/12, a propor ao professor):** em 411 das 2.893 questões Endodirect, a certa é pelo menos 1,6 vez a maior das
+  erradas e passa dela em 30 letras ou mais; 378 são da mesma leva, códigos 1500 a 2049. Nas provas oficiais são 4 em 1.050, e na fila da Questão do Dia, nenhuma. O
+  conserto é reescrever só as alternativas, sem mudar a letra nem a conduta, com as três leituras. Só com o "pode", porque mexe em muitas questões.
+
+- [ ] **Varredura de segunda-feira: "pede" e "pedem" no sentido de exigir** (palavra que o professor não quer; o `checa-jargao.js` não a acusa). Contagem de 26/12: 36 na aba
+  Diretrizes, 20 nos capítulos, 5 em cartões e 107 no Banco. "Pedir exame" e "a questão pede" ficam. Só depois de a lista 126 em diante ir ao ar, para não mudar
+  o texto de partida dela.
 
 ## ❓ PERGUNTAS AO PROFESSOR DEPOIS DA SEGUNDA LEVA (22/12/2026)
 

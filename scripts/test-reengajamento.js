@@ -77,9 +77,9 @@ const PAYLOAD = {
   ok('⚠️ existe cooldown, e ele vai para a RPC', REENG_COOLDOWN >= 14 && /p_cooldown:\s*[A-Za-z_]+/.test(SRC),
      'sem isso as mesmas pessoas recebem o mesmo e-mail todo dia até marcarem como spam');
   ok('a ausência que dispara é de 2 semanas', REENG_DIAS === 14);
-  // Idem: a chave do ledger passou a ser dinâmica (`[chave]: hoje`), porque cada
-  // nível precisa da sua própria memória de envio.
-  ok('o envio grava a data no ledger', /(reengajamento:\s*hoje|\[chave\]:\s*hoje)/.test(SRC),
+  // Idem: a chave do ledger é dinâmica, porque cada nível precisa da sua própria
+  // memória de envio (o comportamento é testado em test-robo-da-manha.js).
+  ok('o envio grava a data no ledger', /marcasPara\(lista, chave, todayISO\(\)\)/.test(SRC),
      'é a data gravada que o cooldown lê no dia seguinte');
   ok('⚠️ e a chave do ledger é a MESMA que a RPC consulta', /'reengajamento'/.test(SRC) || /reengajamento:/.test(SRC));
 }

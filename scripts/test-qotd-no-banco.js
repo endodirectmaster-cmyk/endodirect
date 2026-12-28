@@ -155,32 +155,27 @@ function ambos(s, provas, rotulo) {
 
 // ── 5. O robô posta e grava no MESMO save ────────────────────────────────────────────────
 (async function () {
-  const gravados = [];
-  let servidor;
-  const fetchFalso = async (url, opt) => {
-    if (opt && opt.method === 'POST') { gravados.push(JSON.parse(opt.body).payload); return { ok: true, json: async () => ({}) }; }
-    return { ok: true, json: async () => [{ payload: clone(servidor) }] };
-  };
+  const { bancoFalso } = require('./_banco-falso');
+  let banco = null;
+  const fetchFalso = async (url, opt) => banco.responde(url, opt) || { ok: true, status: 200, json: async () => [] };
   const fetchReal = global.fetch;
   global.fetch = fetchFalso;
   process.env.SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || 'chave-de-teste';
   try {
-    servidor = { provas: banco0(), ig_stories: [story({ id: 'velha', postedAt: Date.UTC(2026, 10, 10, 13), stem: 'Velha' }), story({ id: 'hoje', status: 'queued', postedAt: undefined, stem: 'De hoje' })] };
+    banco = bancoFalso({ provas: banco0(), ig_stories: [story({ id: 'velha', postedAt: Date.UTC(2026, 10, 10, 13), stem: 'Velha' }), story({ id: 'hoje', status: 'queued', postedAt: undefined, stem: 'De hoje' })] });
     const r = await lib.autoPostDailyQotd(new Date(Date.UTC(2026, 10, 13, 13, 0, 0)));
-    const g = gravados[0] || {};
-    ok('🧨 o robô posta a da fila E ela entra no Banco no mesmo save (com a antiga que faltava)', r.posted === true && r.banco === 2 && gravados.length === 1
+    const g = banco.acervo;
+    ok('🧨 o robô posta a da fila E ela entra no Banco no mesmo save (com a antiga que faltava)', r.posted === true && r.banco === 2 && banco.gravacoes.length === 1
       && (g.provas || []).some((p) => p.sourceId === 'qotd:hoje') && (g.provas || []).some((p) => p.sourceId === 'qotd:velha'));
 
-    gravados.length = 0;
-    servidor = g; // já postou hoje e o Banco está em dia
+    banco = bancoFalso(g); // já postou hoje e o Banco está em dia
     const r2 = await lib.autoPostDailyQotd(new Date(Date.UTC(2026, 10, 13, 18, 0, 0)));
-    ok('já postada hoje e Banco em dia: não grava nada', r2.posted === false && r2.reason === 'already_posted_today' && r2.banco === 0 && gravados.length === 0);
+    ok('já postada hoje e Banco em dia: não grava nada', r2.posted === false && r2.reason === 'already_posted_today' && r2.banco === 0 && banco.gravacoes.length === 0);
 
-    gravados.length = 0;
-    servidor = { provas: banco0(), ig_stories: [story({ id: 'x', postedAt: Date.UTC(2026, 10, 13, 12), stem: 'Postada por aba antiga' })] };
+    banco = bancoFalso({ provas: banco0(), ig_stories: [story({ id: 'x', postedAt: Date.UTC(2026, 10, 13, 12), stem: 'Postada por aba antiga' })] });
     const r3 = await lib.autoPostDailyQotd(new Date(Date.UTC(2026, 10, 13, 18, 0, 0)));
     ok('🧨 postada hoje por uma aba antiga do painel (sem a regra): o robô a põe no Banco', r3.reason === 'already_posted_today' && r3.banco === 1
-      && gravados.length === 1 && gravados[0].provas.some((p) => p.sourceId === 'qotd:x'));
+      && banco.gravacoes.length === 1 && banco.acervo.provas.some((p) => p.sourceId === 'qotd:x'));
   } finally {
     global.fetch = fetchReal;
   }

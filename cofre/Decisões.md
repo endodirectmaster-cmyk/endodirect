@@ -1,6 +1,6 @@
 ---
 tags: [cofre, decisoes]
-atualizado: 2026-12-26
+atualizado: 2026-12-28
 ---
 
 # Decisões
@@ -8,6 +8,64 @@ atualizado: 2026-12-26
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **✅ QUESTÕES, CAPÍTULOS 126 A 134 E ROBÔ DA MANHÃ NO AR (2026-12-28; professor: "Acata as sugestões").** Resposta à minha sugestão de aplicar logo os três e deixar o
+  resto para depois de 1º de janeiro (comentários antigos, itens 135 a 145 e itens 146 em diante).
+  - **Questões contra os itens 67 a 125 (20:20 UTC):** 278 trocas em 175 questões, 155 do Banco e 20 da Questão do Dia. Nenhuma letra certa mudou; 226 de 226 campos iguais aos da
+    última leitura. Cópia `main-antes-bancoq-2026-12-28`; tabelas `bkp_bancoq_20261228` e `_novo`. Uma das 20 tinha ido ao Banco depois de a lista fechar (ENDODIRECT-2221): a cópia
+    do Banco já estava com a meta certa. **Regra:** antes de gravar, procurar a gêmea que a postagem criou no intervalo.
+  - **Capítulos, itens 126 a 134 e 10 ajustes (20:21 UTC):** 157 trocas em 53 textos (25 capítulos, 19 aulas, 7 cartões e 2 mapas); 92 de 92 campos iguais. Cópia
+    `main-antes-cap11a-2026-12-28`; tabelas `bkp_cap11a_20261228` e `_novo`.
+  - **Questões da mesma lista (20:22 UTC):** 444 trocas em 138 questões: 69 que a lista toca e a quebra de linha que faltava em 98 comentários. 154 de 154 campos iguais. Cópia
+    `main-antes-bancoq2-2026-12-28`; tabelas `bkp_bancoq2_20261228` e `_novo`.
+  - **Código (v692):** duas linhas do núcleo da IA (obesidade pediátrica e diabetes no hospital), a base de consulta dos mesmos temas e o robô da manhã.
+  - **Robô da manhã (20:23 UTC no banco; código na v692):** cada etapa lê só as chaves de que precisa e grava só o que mudou, por três funções do banco, só para a chave do servidor
+    (`supabase/robo-da-manha.sql`). A marca do e-mail vem antes do envio: sem marca, ninguém recebe naquele dia e é alvo no seguinte. O toque de 3 dias, parado desde 12/12, volta. A
+    busca de assinantes parados deixou de aceitar conta comum (ver `Segurança e Exposição de Dados.md`). Ensaio com volta atrás antes de criar as funções. **A conferir em 29/12, 10:30
+    UTC:** primeira rodada, com 9 e-mails do toque de 3 dias de uma vez (eram 19 em 25/12).
+- **🩺 OSCE: 19 CASOS CORRIGIDOS (2026-12-27, 07:13 UTC, só banco).** O principal é `feminina-menopausa-01`: a etapa do câncer de mama aceitava o fezolinetanto sozinho
+  para as ondas de calor, e a bula europeia não o recomenda durante o tratamento do câncer de mama, porque os estudos não incluíram essas mulheres. A resposta esperada
+  passa a ser venlafaxina ou outra opção estudada, e o fezolinetanto entra na lista de erros. Nos outros: fármaco sem registro no Brasil com a nota de como se faz,
+  nomes pela DCB e critérios iguais aos dos capítulos novos. Redator, revisor e último leitor (às cegas, 18 de 18 letras). 19 de 19 conferem com os arquivos; cópias em
+  `endodirect_tarefa_cc_bkp`. Correção testada com o modelo de verdade: resposta com venlafaxina, tudo certo; só com fezolinetanto, erro apontado.
+- **🧭 ABA DIRETRIZES: A PARTE PÚBLICA DOS ITENS 135 EM DIANTE (2026-12-27, 07:18 UTC, só banco).** São 81 trocas em 27 itens: coma mixedematoso sem levotiroxina injetável
+  no Brasil, três condições para dispensar o teste confirmatório do hiperaldosteronismo, interferentes das metanefrinas e teste da clonidina, feocromocitoma metastático na
+  gestação, Cushing na gestante, fármacos sem registro ativo, pressão sistólica no diabetes de alto risco, nódulo adrenal em equipe, cabergolina e controle de impulsos,
+  fezolinetanto e câncer de mama. Cinco leituras; só a chave `diretrizes` mudou, 27 de 354 itens, 51 de 51 campos iguais aos da última leitura; os oito fluxogramas
+  alterados foram desenhados no celular e no computador, sem estouro. Cópia `main-antes-cap12b-2026-12-27`; tabelas `bkp_cap12b_20261227` e `_novo`. Falta só a nota do
+  hipotireoidismo subclínico no item da dislipidemia, que espera a resposta sobre a ENDODIRECT-1108. Capítulos, aulas, cartões e mapas esperam o "pode".
+  - **Via do comprimido no coma:** "pela boca ou pela sonda" lido depressa põe comprimido na boca de quem não engole. Em todos os textos: pela sonda; pela boca, só com a
+    pessoa acordada e engolindo bem. **Regra:** a mesma frase de segurança vale para o texto longo e para o ponto-chave, o cartão e o mapa.
+  - **Fluxograma com o nome da diretriz e nota nossa dentro dele:** o rodapé diz o que é da diretriz e o que é do Endodirect.
+- **💬 COMENTÁRIOS ANTIGOS DO BANCO: RELEITURA TERMINADA (2026-12-27).** As questões até o código 1249, lidas pelo conteúdo do comentário nas doze áreas: 1.180 trocas em 613
+  questões. Em 55 havia frase que ensinava conduta insegura ou desmentia a letra certa; em 76 mudou uma alternativa ou o enunciado, para a letra certa ficar sem disputa.
+  Nenhuma letra certa muda; nas 91 de prova oficial, só o comentário. Redator, revisor, último leitor e um leitor de confirmação para as frases que só o último tinha lido.
+  - **A confirmação vale o custo:** em 138 frases novas do último leitor, 6 precisaram de acerto, uma delas grave. Frase escrita na última leitura nunca vai sozinha.
+- **🧭 ABA DIRETRIZES: A PARTE PÚBLICA DOS ITENS 126 A 134 (2026-12-26, 19:04 UTC, só banco).** São 62 trocas em cinco itens: feocromocitoma, hiperplasia adrenal congênita,
+  hipercolesterolemia familiar, hipopituitarismo e inibidores de checkpoint. Quatro leituras; só a chave `diretrizes` mudou, 5 de 354 itens, 21 de 21 campos iguais ao
+  da última leitura. Cópia `main-antes-cap11b-2026-12-26`; tabelas `bkp_cap11b_20261226` e `_novo`. Os capítulos, as aulas e os cartões esperam o "pode".
+  - **A saída "Não" do fluxograma também é conduta.** No da hipercolesterolemia familiar, quem não fechava o critério terminava em "manejar como poligênica": o adulto
+    com LDL-c de 190 mg/dL ou mais ficava sem estatina de alta intensidade, a criança era lida pelo escore do adulto e a gestante chegava à estatina. As três leituras
+    acharam, cada uma, um pedaço. **Regra:** no fluxograma, percorrer a saída "Não" com quatro pessoas: adulto no limite, criança, gestante, idoso.
+  - **Frase nova do último leitor ganha outro leitor.** As 30 dele foram relidas na fonte por mim e por um leitor de confirmação, que ainda achou duas falhas de conduta.
+  - Siglas pela SBC: HFHe (heterozigótica) e HFHo (homozigótica); saíram "HeHF" e "HoHF", que não existem.
+- **📝 QUESTÕES CONTRA OS CAPÍTULOS NOVOS: 175 PARA CORRIGIR, COM O PROFESSOR (2026-12-26, 13:35 UTC).** As correções 67 a 125 mudaram regras que o Banco e a Questão
+  do Dia ainda ensinavam. São 278 trocas em 41 temas: 155 questões do Banco e 20 da Questão do Dia, todas com redator, revisor e pente fino (144 questões
+  resolvidas às cegas, com a letra certa em todas). Nenhuma letra muda; nas 34 de prova oficial, só o comentário. O que as leituras ensinaram:
+  - **Corrigir capítulo é metade do trabalho.** A lista seguinte já traz as questões do mesmo tema (`questoes.md`), para as duas irem ao ar com pouca distância.
+  - **Alternativa dada como errada que uma diretriz defende.** Exemplos: ressonância no nódulo adrenal indeterminado; contracepção no homem trans com útero e
+    ovários; contraceptivo hormonal depois da cirurgia bariátrica (só o oral perde absorção). Muda a alternativa ou o enunciado; a letra, não.
+  - **Prova oficial com regra que mudou:** o comentário diz a regra da época e a de hoje, cada uma com a data.
+  - **Fora do tema da lista:** o pente fino achou o topiramato "contraindicado na epilepsia" (é anticonvulsivante; o risco é o glaucoma de ângulo fechado).
+- **✅ ITENS 67 A 125 E 55 AJUSTES NO AR (2026-12-26; professor: "Todas as correções").** Resposta à pergunta que juntava as duas listas e o conserto do robô da
+  manhã. "Correções" era o nome das listas na pergunta e na página: apliquei só elas, com as sugestões nas quatro perguntas (81: 100 ng/mL; 84: critérios
+  brasileiros; 85: aplicar; 95: 30 g). O robô manda e-mail a alunos e mexe em acesso do banco: pergunta de novo, sozinha.
+  - **Banco:** itens 67 a 106 às 12:14 UTC (596 trocas em 157 textos: 82 capítulos, 37 aulas, 20 cartões, 18 mapas) e 107 a 125 às 12:15 UTC (225 em 71). Só as
+    quatro coleções mudaram; 228 de 228 textos iguais ao da última leitura, nenhum outro tocado. Cópias `main-antes-cap9a-2026-12-26` e
+    `main-antes-cap10a-2026-12-26`; tabelas `bkp_cap9a_20261226`, `bkp_cap10a_20261226` e as `_novo`.
+  - **Código (v691):** núcleo da IA, três extratos com a nota da cosintropina, oito cartões embutidos, calculadoras lipídicas (alirocumabe) e a lista da receita.
+    Sobram exatamente 500 letras no núcleo.
+  - **OSCE:** nota do manguito em `obesidade-avaliacao-01`; 114 de 114 casos iguais aos arquivos.
+  - **Falta alinhar o Banco e a Questão do Dia,** que ainda ensinam a regra antiga em cerca de cem questões (redator quase no fim; depois revisor e pente fino).
 - **🩺 TESTE DO GLUCAGON: A MONITORIZAÇÃO ENTRA ONDE ELE É INDICADO (2026-12-26, 12:00 UTC, aba Diretrizes, só banco).** Os textos novos mandavam ao glucagon quem não
   pode fazer o teste da insulina (idoso, doença cardíaca ou cerebrovascular), sem dizer que ele também tem risco: hipotensão grave em 4 de 42 idosos
   (10.1016/j.ghir.2014.11.002). O motivo aparece uma vez por texto; nos pontos-chave e nos fluxogramas, só "monitorar pressão e glicemia". Leitor independente:

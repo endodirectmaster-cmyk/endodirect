@@ -66,10 +66,11 @@ Em todos: linguagem do professor (`cofre/Convenções de Trabalho.md`), fármaco
 5. Exame de segurança que falta: potássio, sódio, cálcio, função renal, eletrocardiograma, gestação possível.
 6. Correção que apaga um dado certo junto com o errado.
 7. Número inventado pelo redator apesar da instrução. Número sem fonte aberta sai.
-8. Critério composto com duas leituras: "> 4 cm, se heterogênea ou > 20 UH" manda operar o nódulo de 3 cm com 30 UH. Por
-   extenso: "mais de 4 cm que também é heterogênea ou tem mais de 20 UH".
+8. Critério composto com duas leituras: "≥ 4 cm, se heterogênea ou > 20 UH" manda operar o nódulo de 3 cm com 30 UH. Por
+   extenso: "4 cm ou mais que também é heterogênea ou tem mais de 20 UH".
 9. A mesma regra, sem a ressalva nova, no cartão, no mapa, no fluxograma, no capítulo gêmeo e na aula. Em 24/12/2026, 20 trocas
-   aprovadas viraram 60 por isso. Buscar a palavra no banco inteiro antes de gravar.
+   aprovadas passaram a 60 por isso. Buscar a palavra no banco inteiro antes de gravar, **e nas questões**: em 26/12/2026, 59 itens de
+   capítulo deixaram 175 questões do Banco e da Questão do Dia com a regra antiga.
 10. Fluxograma certo no JSON e errado na tela. Desenhe com a função do aplicativo (`dirFluxoHTML`) e percorra o que aparece.
 11. Paciente fora do padrão no fluxograma (26/12/2026, seis das onze falhas graves achadas pelo pente fino na lista 67 a 106). Percorra com a gestante, a criança, o
     idoso e quem tem filtração baixa: o ramo "Não" deixava a gestante com MODY3 em sulfonilureia, e o da hipercalcemia oferecia

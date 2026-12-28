@@ -17,6 +17,7 @@ const fs = require('fs');
 const path = require('path');
 const RAIZ = path.join(__dirname, '..');
 const falhas = [];
+const { bancoFalso } = require('./_banco-falso');
 const ok = (c, m) => { if (!c) falhas.push(m); };
 
 process.env.SUPABASE_SERVICE_ROLE_KEY = 'chave-de-teste';
@@ -26,13 +27,14 @@ delete process.env.VAPID_PUBLIC_KEY; delete process.env.VAPID_PRIVATE_KEY;
 
 let estado, chamadas;
 function cenario(pendentes, sent) {
-  estado = { payload: { provas: [], radar_avisos: [{ t: 1 }], enquete_lembrete_sent: sent || undefined }, pendentes: pendentes }; // provas: payload real (19/11/2026)
-  chamadas = { rpc: 0, resend: [], patch: [] };
+  const banco = bancoFalso({ provas: [], radar_avisos: [{ t: 1 }], enquete_lembrete_sent: sent || undefined }); // provas: payload real (19/11/2026)
+  estado = { payload: banco.acervo, pendentes: pendentes };
+  chamadas = { rpc: 0, resend: [] };
   global.fetch = async (url, opt) => {
     url = String(url); opt = opt || {};
     if (url.includes('/rpc/endodirect_enquete_cme_pendentes')) { chamadas.rpc++; return { ok: true, json: async () => estado.pendentes.map((e) => ({ email: e })) }; }
-    if (url.includes('/rest/v1/endodirect_global_state') && (!opt.method || opt.method === 'GET')) return { ok: true, json: async () => [{ payload: JSON.parse(JSON.stringify(estado.payload)) }] };
-    if (url.includes('/rest/v1/endodirect_global_state') && opt.method === 'PATCH') { const b = JSON.parse(opt.body); chamadas.patch.push(b); estado.payload = b.payload; return { ok: true }; }
+    const doBanco = banco.responde(url, opt);
+    if (doBanco) return doBanco;
     if (url.includes('api.resend.com')) { chamadas.resend.push(JSON.parse(opt.body)); return { ok: true, json: async () => ({}) }; }
     if (url.includes('endodirect_push_subscriptions')) return { ok: true, json: async () => [] };
     return { ok: false, status: 404, json: async () => ({}), text: async () => '' };

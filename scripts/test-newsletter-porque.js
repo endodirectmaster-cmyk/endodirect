@@ -113,7 +113,7 @@ const um = (o) => ctx.muralItems({ radar_avisos: [item(o)] })[0];
   const bloco = src.slice(i0);
   const iClaim = bloco.indexOf('claimNewsletterDay(');
   const iEnvio = bloco.indexOf('sendViaResend(');
-  const iGrava = bloco.indexOf('newsletter_sent = today');
+  const iGrava = bloco.indexOf('newsletter_sent: today');
   const iSolta = bloco.indexOf('releaseNewsletterDay(');
 
   ok('a reserva do dia existe', iClaim > 0);

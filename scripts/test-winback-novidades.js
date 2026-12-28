@@ -23,11 +23,12 @@ const ok = (nome, cond, det) => { if (cond) return; bad++; console.log('  ✗ ' 
 process.env.RESEND_API_KEY = 're_teste';
 process.env.SUPABASE_SERVICE_ROLE_KEY = 'service_teste';
 const { sendWinbackNovidades, novidadesHtml, CAMPANHA } = require('../lib/trial-emails');
+const { bancoFalso } = require('./_banco-falso');
 
 // Banca de teste: intercepta por URL e registra o que foi enviado.
 function montarFetch({ alvos, payload, discussoes }) {
   const enviados = [];
-  const gravados = [];
+  const banco = bancoFalso(payload);
   global.fetch = async (url, opts) => {
     const u = String(url);
     if (u.indexOf('/rpc/endodirect_winback_targets') >= 0) {
@@ -36,20 +37,15 @@ function montarFetch({ alvos, payload, discussoes }) {
     if (u.indexOf('endodirect_mural_discussoes') >= 0) {
       return { ok: true, headers: { get: () => '0-0/' + discussoes }, json: async () => [] };
     }
-    if (u.indexOf('endodirect_global_state') >= 0 && (!opts || opts.method !== 'POST')) {
-      return { ok: true, json: async () => [{ payload }] };
-    }
-    if (u.indexOf('endodirect_global_state') >= 0) {          // savePayload
-      gravados.push(JSON.parse(opts.body).payload);
-      return { ok: true, json: async () => ({}) };
-    }
+    const doBanco = banco.responde(u, opts);
+    if (doBanco) return doBanco;
     if (u.indexOf('api.resend.com') >= 0) {
       JSON.parse(opts.body).forEach((m) => enviados.push({ to: m.to[0], subject: m.subject, html: m.html, headers: m.headers }));
       return { ok: true, json: async () => ({}) };
     }
     throw new Error('URL inesperada no teste: ' + u);
   };
-  return { enviados, gravados };
+  return { enviados, banco };
 }
 const alvo = (email) => ({ email, ultimo_uso: '2026-07-01T00:00:00Z', dias_parado: 33 });
 
@@ -60,7 +56,7 @@ const alvo = (email) => ({ email, ultimo_uso: '2026-07-01T00:00:00Z', dias_parad
       diretrizes: [{ tipo: 'artigo' }, { tipo: 'capitulo' }, { tipo: 'capitulo', rascunho: 'true' }],
       trial_emails: { 'ja@x.com': { [CAMPANHA]: '2026-08-03' }, 'winback@x.com': { winback: '2026-08-02' } }
     };
-    const { enviados, gravados } = montarFetch({
+    const { enviados, banco } = montarFetch({
       alvos: [alvo('novo@x.com'), alvo('ja@x.com'), alvo('winback@x.com')], payload, discussoes: 38
     });
     const r = await sendWinbackNovidades();
@@ -70,7 +66,7 @@ const alvo = (email) => ({ email, ultimo_uso: '2026-07-01T00:00:00Z', dias_parad
     ok('quem nunca recebeu nada recebe', paraQuem.indexOf('novo@x.com') >= 0);
     ok('o total bate', r.enviados === 2 && r.alvos === 2, JSON.stringify(r));
     // ⚠️ Sem gravar o ledger, a próxima execução do cron manda tudo de novo.
-    const led = gravados.length ? gravados[gravados.length - 1].trial_emails : {};
+    const led = banco.acervo.trial_emails || {};
     ok('⚠️ o ledger é gravado para os que receberam',
        !!(led['novo@x.com'] && led['novo@x.com'][CAMPANHA]) && !!(led['winback@x.com'] && led['winback@x.com'][CAMPANHA]),
        'sem isso o cron reenviaria amanhã');
