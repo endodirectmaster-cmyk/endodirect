@@ -546,6 +546,11 @@ rode o mesmo `gravar.sql` de novo.
    diário, evento velho) e deixe: a rodada do radar manda o que sobrou. Relatório: uma linha por item ("Breaking News:
    <título> (FDA), push enviado a N aparelhos" ou "Comunicado: <título> (Novo Nordisk)").
 
+**Anvisa, leitura direta (28/12/2026):** a ferramenta lê também as manchetes da página inicial da Anvisa
+(`https://www.gov.br/anvisa/pt-br`), com o endereço oficial, a data e o texto da notícia no `lote.md`. O Google News atrasa: o registro
+da insulina semanal saiu às 11h54 e a busca das 16h43 voltou vazia. Em `saude.json`, a linha é "Anvisa (página inicial)"; com
+`itens: 0`, o desenho da página mudou, e a leitura precisa de conserto (`manchetesAnvisa`, em noticias.js).
+
 ⚠️ A Anvisa e as buscas das empresas chegam pelo Google News (`news.google.com`; o gov.br não tem feed), e o feed da
 Lilly por `investor.lilly.com`. Se o proxy recusar esses hosts (403, como neste ambiente em 30/11), só a FDA é vista:
 diga isso numa linha só na primeira checagem do dia em que acontecer, não em toda checagem.

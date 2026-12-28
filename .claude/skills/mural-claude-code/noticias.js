@@ -44,11 +44,62 @@ select coalesce(jsonb_agg(distinct k) filter (where k is not null and k <> ''), 
 `;
 }
 
+// ── A PÁGINA INICIAL DA ANVISA, LIDA DIRETO (28/12/2026) ─────────────────────────────────────────────────────────────
+// A Anvisa não tem feed, e o Google Notícias atrasa: o registro da insulina semanal saiu às 11h54, a busca ainda vinha
+// vazia às 16h45, e um administrador publicou o aviso pelo painel com link de imprensa. As manchetes da página inicial
+// já trazem título, subtítulo e o endereço oficial. A listagem de notícias e a pasta do ano continuam sem os títulos.
+const ANVISA = 'https://www.gov.br/anvisa/pt-br';
+const PEDIDO = () => ({ headers: { 'User-Agent': 'EndodirectRadar/1.0', Accept: 'text/html' }, signal: AbortSignal.timeout(20000) });
+const ENTIDADES = { nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", ccedil: 'ç', Ccedil: 'Ç', atilde: 'ã', Atilde: 'Ã', otilde: 'õ', Otilde: 'Õ',
+  aacute: 'á', eacute: 'é', iacute: 'í', oacute: 'ó', uacute: 'ú', Aacute: 'Á', Eacute: 'É', Iacute: 'Í', Oacute: 'Ó', Uacute: 'Ú', acirc: 'â', ecirc: 'ê', ocirc: 'ô', agrave: 'à' };
+function textoHtml(html) {
+  return String(html || '').replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style|noscript)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<\/?[a-z][^>]*>/gi, ' ')
+    .replace(/&#(\d+);/g, (m, n) => String.fromCodePoint(Number(n))).replace(/&([a-z]+);/gi, (m, n) => (n in ENTIDADES ? ENTIDADES[n] : m)).replace(/\s+/g, ' ').trim();
+}
+function manchetesAnvisa(html) {
+  const vistos = new Set(), out = [];
+  const re = /<a\b[^>]*\bhref="((?:https:\/\/www\.gov\.br)?\/anvisa\/pt-br\/assuntos\/noticias-anvisa\/\d{4}\/[a-z0-9-]+)"[^>]*>([\s\S]*?)<\/a>/gi;
+  let m;
+  while ((m = re.exec(String(html || '')))) {
+    const link = m[1].indexOf('https://') === 0 ? m[1] : 'https://www.gov.br' + m[1];
+    const title = textoHtml((m[2].match(/<h\d\b[^>]*>([\s\S]*?)<\/h\d>/i) || [])[1]);
+    if (!title || vistos.has(link)) continue;
+    vistos.add(link);
+    out.push({ fonte: 'Anvisa', title, link, desc: textoHtml((m[2].match(/<p\b[^>]*>([\s\S]*?)<\/p>/i) || [])[1]), at: 0, sourceUrl: '', sourceName: '', official: true });
+  }
+  return out;
+}
+// Data de publicação (horário de Brasília) e texto da página da notícia, até o rodapé.
+function paginaAnvisa(html) {
+  const t = textoHtml(html);
+  const m = t.match(/Publicado em\s*(\d{2})\/(\d{2})\/(\d{4})(?:\s+(\d{2}):(\d{2}))?/);
+  if (!m) return { at: 0, desc: '' };
+  const depois = t.slice(m.index + m[0].length).replace(/^\s*Modificado (?:em \d{2}\/\d{2}\/\d{4}(?: \d{2}:\d{2})?|há \d+ \S+)/, '').replace(/^\s*Compartilhe\s*:?\s*(?:Foto: \S+\s)?/, '');
+  const fim = depois.search(/\s(?:Categorias|Links de compartilhamento)\s/);
+  return { at: Date.UTC(Number(m[3]), Number(m[2]) - 1, Number(m[1]), Number(m[4] || 12) + 3, Number(m[5] || 0)), desc: (fim >= 0 ? depois.slice(0, fim) : depois).trim().slice(0, 1800) };
+}
+// "Publicado em 28 de dezembro de 2026.": a trava de notícia velha (lib/news.js, dataDoEvento) vale pela data mais recente
+// escrita por extenso no texto. Sem esta, a página que só cita a aprovação antiga de outro país sairia como velha.
+function porExtenso(at) { return at ? 'Publicado em ' + new Date(at).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Sao_Paulo' }) + '.' : ''; }
+async function lerAnvisa(news) {
+  try {
+    const r = await fetch(ANVISA, PEDIDO());
+    if (!r.ok) return { ok: false, status: r.status, items: [] };
+    const items = manchetesAnvisa(await r.text());
+    // A manchete não traz a data: abre a página só das que podem interessar. Página que falhou fica sem data, e quem decide confere.
+    for (const it of items.filter(news.isRelevant)) {
+      try { const p = await fetch(it.link, PEDIDO()); if (p.ok) { const d = paginaAnvisa(await p.text()); it.at = d.at; it.desc = [it.desc, porExtenso(d.at), d.desc].filter(Boolean).join(' '); } } catch (e) { /* segue sem a data */ }
+    }
+    return { ok: true, status: r.status, items };
+  } catch (e) { return { ok: false, status: 0, error: (e && e.message) || 'fetch error', items: [] }; }
+}
+
 async function candidatas(chaves, pasta) {
   const news = P.lib('news.js');
   const exclude = new Set((Array.isArray(chaves) ? chaves : []).map(String));
-  const lista = await news.candidatasNews(exclude);
-  const saude = news.saudeDosFeeds();
+  const anvisa = await lerAnvisa(news);
+  const lista = await news.candidatasNews(exclude, [anvisa]);
+  const saude = [{ nome: 'Anvisa (página inicial)', url: ANVISA, official: true, ok: anvisa.ok, status: anvisa.status, itens: anvisa.items.length, erro: anvisa.error || '' }].concat(news.saudeDosFeeds());
   const cands = lista.map((it) => Object.assign({ id: news.newsKey(it) }, it));
   let sistema = '', instr = '';
   const blocos = [];
@@ -193,7 +244,7 @@ left join lateral (select x from public.endodirect_global_state g, jsonb_array_e
 `;
 }
 
-module.exports = { sqlChaves, candidatas, validar, sqlGravar, sqlFora };
+module.exports = { sqlChaves, candidatas, validar, sqlGravar, sqlFora, manchetesAnvisa, paginaAnvisa };
 
 if (require.main === module) {
   const [cmd, a, b] = process.argv.slice(2);

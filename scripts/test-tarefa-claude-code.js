@@ -169,6 +169,54 @@ const semDelete = (sql) => !/\bdelete\b/i.test(sql);
     ok('ensaio.sql: o mesmo SQL com a conferência como erro proposital (tudo desfeito)', ens.indexOf(sql.slice(0, sql.lastIndexOf('\n-- Conferência'))) === 0 && /raise exception 'ENSAIO \(nada gravado\): %', r;\nend \$ensaio\$;\n$/.test(ens));
   }
 
+  // ---- 3b. notícias: a página inicial da Anvisa, lida direto ---------------------------------------------------------
+  // 28/12/2026: a Anvisa publicou o registro da insulina semanal às 11h54, o Google Notícias só o mostrou depois da
+  // checagem das 16h43, e o aviso acabou saindo à mão com link de imprensa.
+  {
+    const news = require(path.join(RAIZ, 'lib', 'news.js'));
+    const base = '/anvisa/pt-br/assuntos/noticias-anvisa/2026/';
+    const manchete = (href, chapeu, titulo, sub) => '<a class="m" href="' + href + '"><div class="i"><img src="/x.jpeg" srcSet="/a 32w, /b 64w"/></div><div class="c"><div>' + chapeu
+      + '</div><h2>' + titulo + '</h2>' + (sub ? '<p>' + sub + ' </p>' : '') + '</div></a>';
+    const inicial = manchete(base + 'anvisa-aprova-registro-de-insulina-de-aplicacao-semanal', 'MEDICAMENTOS', 'Anvisa aprova registro de insulina de aplicação semanal', 'Produto é indicado para o tratamento de adultos com diabetes tipo 2')
+      + manchete(base + 'anvisa-aprova-registro-de-medicamento-para-obesidade', 'MEDICAMENTOS', 'Anvisa aprova registro de medicamento para obesidade', '')
+      + manchete(base + 'anvisa-proibe-dispositivos-medicos-irregulares', 'FISCALIZA&Ccedil;&Atilde;O', 'Anvisa proíbe dispositivos médicos irregulares', 'Entre os produtos est&atilde;o seringas de insulina')
+      + manchete('https://outro.com' + base + 'anvisa-aprova-insulina', 'X', 'Anvisa aprova insulina de outro site', '') + manchete(base + 'sem-titulo', 'X', '', '');
+    const ms = noticias.manchetesAnvisa(inicial);
+    ok('Anvisa direta: lê título, subtítulo e link oficial de cada manchete, só do próprio site', ms.length === 3 && ms[0].title === 'Anvisa aprova registro de insulina de aplicação semanal'
+      && ms[0].desc === 'Produto é indicado para o tratamento de adultos com diabetes tipo 2' && ms[0].link === 'https://www.gov.br' + base + 'anvisa-aprova-registro-de-insulina-de-aplicacao-semanal'
+      && ms.every((m) => news.fonteOficial(m) === 'Anvisa' && m.official === true), JSON.stringify(ms));
+    ok('Anvisa direta: manchetes com o mesmo começo têm chaves diferentes', new Set(ms.map(news.newsKey)).size === 3, ms.map(news.newsKey).join(' '));
+    const pagina = '<html><head><script>var a="Publicado em 01/01/2020 10:00"</script></head><body><h1>Anvisa aprova registro de insulina de aplicação semanal</h1><div>Produto é indicado</div><div><span>Publicado em</span> <span>28/12/2026 11:54</span></div>'
+      + '<div>Modificado há 6 horas</div><div>Compartilhe<!-- -->:</div><figcaption>Foto: Arquivo</figcaption><div id="content-core"><p>A Anvisa aprovou, nesta segunda-feira (28/12), o registro do medicamento Onswick (insulina alfaefsitora).</p></div><div>Categorias</div><p>rodapé</p></body></html>';
+    const pg = noticias.paginaAnvisa(pagina);
+    ok('Anvisa direta: a data vem da página da notícia, no horário de Brasília', pg.at === Date.UTC(2026, 11, 28, 14, 54), String(pg.at));
+    ok('Anvisa direta: o texto da notícia vai para o lote, sem script nem rodapé', /registro do medicamento Onswick/.test(pg.desc) && pg.desc.indexOf('A Anvisa aprovou') === 0 && !/2020|rodapé|Categorias/.test(pg.desc), pg.desc);
+    // Data relativa: notícia de mais de 30 dias sai pela trava, e este teste tem de valer em qualquer dia. A página cita uma
+    // aprovação antiga por extenso, que sozinha faria a notícia de hoje parecer velha.
+    const hoje = new Date(Date.now() - 86400000), dd = (n) => String(n).padStart(2, '0');
+    const recente = pagina.replace('28/12/2026 11:54', dd(hoje.getUTCDate()) + '/' + dd(hoje.getUTCMonth() + 1) + '/' + hoje.getUTCFullYear() + ' 11:54')
+      .replace('alfaefsitora).</p>', 'alfaefsitora).</p><p>Nos Estados Unidos, o produto foi aprovado em 15 de julho de 2024.</p>');
+    const atRecente = Date.UTC(hoje.getUTCFullYear(), hoje.getUTCMonth(), hoje.getUTCDate(), 14, 54);
+    const antes = global.fetch; let pedidos = [];
+    global.fetch = async (u) => { u = String(u); pedidos.push(u);
+      const corpo = u === 'https://www.gov.br/anvisa/pt-br' ? inicial : u.indexOf('insulina-de-aplicacao-semanal') > 0 ? recente
+        : u.indexOf('news.google.com') > 0 ? '<rss><item><title>Anvisa aprova registro de insulina de aplicação semanal - Governo Federal</title><link>https://news.google.com/rss/articles/abc</link><pubDate>' + new Date().toUTCString() + '</pubDate><source url="https://www.gov.br">Governo Federal</source></item></rss>' : '<rss></rss>';
+      return { ok: true, status: 200, text: async () => corpo }; };
+    try {
+      const d1 = tmp('anvisa'); const r1 = await noticias.candidatas([], d1);
+      const c1 = JSON.parse(fs.readFileSync(path.join(d1, 'candidatas.json'), 'utf8'));
+      const ins = c1.filter((c) => /insulina de aplicação semanal/.test(c.title));
+      ok('Anvisa direta: a notícia entra uma vez só, com o link da Anvisa, e não com o do Google', ins.length === 1 && ins[0].link === ms[0].link && ins[0].at === atRecente && /Onswick/.test(ins[0].desc), JSON.stringify(c1.map((c) => [c.title, c.link])));
+      ok('Anvisa direta: só abre a página das manchetes que podem interessar', pedidos.filter((u) => u.indexOf('noticias-anvisa/2026/') > 0).every((u) => u.indexOf('dispositivos') < 0), pedidos.join(' '));
+      ok('Anvisa direta: a leitura da página aparece na saúde dos feeds', JSON.parse(fs.readFileSync(path.join(d1, 'saude.json'), 'utf8')).some((f) => /Anvisa \(página inicial\)/.test(f.nome) && f.ok && f.itens === 3) && r1.feeds_com_falha.length === 0);
+      const d2 = tmp('anvisa2'); await noticias.candidatas([ms[0].link], d2);
+      ok('Anvisa direta: aviso já lançado à mão com o link da Anvisa tira também a versão do Google', JSON.parse(fs.readFileSync(path.join(d2, 'candidatas.json'), 'utf8')).every((c) => !/insulina de aplicação semanal/.test(c.title)));
+      global.fetch = async (u) => { if (String(u) === 'https://www.gov.br/anvisa/pt-br') throw new Error('sem rede'); return { ok: true, status: 200, text: async () => '<rss></rss>' }; };
+      const d3 = tmp('anvisa3'); const r3 = await noticias.candidatas([], d3);
+      ok('Anvisa direta: página fora do ar não derruba a checagem e aparece no relatório', r3.candidatas === 0 && r3.feeds_com_falha.some((f) => /Anvisa \(página inicial\) \(sem rede\)/.test(f)), JSON.stringify(r3));
+    } finally { global.fetch = antes; }
+  }
+
   // ---- 4. Mural ----------------------------------------------------------------------------------------------------
   {
     const d = tmp('mural');
