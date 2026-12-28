@@ -19,7 +19,7 @@ semaglutida pela bula brasileira (site bloqueado na rede da sessão).
 - [ ] **Robô da manhã, primeira rodada (29/12, 10:30 UTC):** conferir os erros da Vercel, o e-mail de 3 dias (9 pessoas de uma vez, pela conta de 28/12) e se o banco não religou
   (`pg_postmaster_start_time()`).
 - ✅ **Capítulos, itens 67 a 125 e 55 ajustes (professor, 26/12: "Todas as correções"):** banco às 12:14 e 12:15 UTC e código na v691 (ver `Decisões.md`).
-- [ ] **E-mail de agradecimento ao Édino:** texto pronto, só sai com o "sim".
+- ✅ **E-mail de agradecimento pelo depoimento (professor, 28/12: "Pode mandar"):** enviado em 28/12, com o link do depoimento e a descrição que aparece no site.
 - ✅ **Capítulos, itens 32 a 66, 20 ajustes e título inteiro no card do Mural (professor, 24/12: "Pode aplicar tudo"):** banco em 24/12, 21:37 UTC, e
   código na v689 (ver `Decisões.md`).
 - **Núcleo da IA:** sobram exatamente 500 caracteres até o corte, que é o mínimo aceito. **Nada mais entra sem cortar antes.**
