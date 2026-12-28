@@ -1,6 +1,6 @@
 ---
 tags: [cofre, decisoes]
-atualizado: 2026-12-27
+atualizado: 2026-12-28
 ---
 
 # Decisões
@@ -8,6 +8,20 @@ atualizado: 2026-12-27
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **✅ QUESTÕES, CAPÍTULOS 126 A 134 E ROBÔ DA MANHÃ NO AR (2026-12-28; professor: "Acata as sugestões").** Resposta à minha sugestão de aplicar logo os três e deixar o
+  resto para depois de 1º de janeiro (comentários antigos, itens 135 a 145 e itens 146 em diante).
+  - **Questões contra os itens 67 a 125 (20:20 UTC):** 278 trocas em 175 questões, 155 do Banco e 20 da Questão do Dia. Nenhuma letra certa mudou; 226 de 226 campos iguais aos da
+    última leitura. Cópia `main-antes-bancoq-2026-12-28`; tabelas `bkp_bancoq_20261228` e `_novo`. Uma das 20 tinha ido ao Banco depois de a lista fechar (ENDODIRECT-2221): a cópia
+    do Banco já estava com a meta certa. **Regra:** antes de gravar, procurar a gêmea que a postagem criou no intervalo.
+  - **Capítulos, itens 126 a 134 e 10 ajustes (20:21 UTC):** 157 trocas em 53 textos (25 capítulos, 19 aulas, 7 cartões e 2 mapas); 92 de 92 campos iguais. Cópia
+    `main-antes-cap11a-2026-12-28`; tabelas `bkp_cap11a_20261228` e `_novo`.
+  - **Questões da mesma lista (20:22 UTC):** 444 trocas em 138 questões: 69 que a lista toca e a quebra de linha que faltava em 98 comentários. 154 de 154 campos iguais. Cópia
+    `main-antes-bancoq2-2026-12-28`; tabelas `bkp_bancoq2_20261228` e `_novo`.
+  - **Código (v692):** duas linhas do núcleo da IA (obesidade pediátrica e diabetes no hospital), a base de consulta dos mesmos temas e o robô da manhã.
+  - **Robô da manhã (20:23 UTC no banco; código na v692):** cada etapa lê só as chaves de que precisa e grava só o que mudou, por três funções do banco, só para a chave do servidor
+    (`supabase/robo-da-manha.sql`). A marca do e-mail vem antes do envio: sem marca, ninguém recebe naquele dia e é alvo no seguinte. O toque de 3 dias, parado desde 12/12, volta. A
+    busca de assinantes parados deixou de aceitar conta comum (ver `Segurança e Exposição de Dados.md`). Ensaio com volta atrás antes de criar as funções. **A conferir em 29/12, 10:30
+    UTC:** primeira rodada, com 9 e-mails do toque de 3 dias de uma vez (eram 19 em 25/12).
 - **🩺 OSCE: 19 CASOS CORRIGIDOS (2026-12-27, 07:13 UTC, só banco).** O principal é `feminina-menopausa-01`: a etapa do câncer de mama aceitava o fezolinetanto sozinho
   para as ondas de calor, e a bula europeia não o recomenda durante o tratamento do câncer de mama, porque os estudos não incluíram essas mulheres. A resposta esperada
   passa a ser venlafaxina ou outra opção estudada, e o fezolinetanto entra na lista de erros. Nos outros: fármaco sem registro no Brasil com a nota de como se faz,

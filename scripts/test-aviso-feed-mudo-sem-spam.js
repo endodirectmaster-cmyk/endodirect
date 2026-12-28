@@ -11,6 +11,7 @@
 // avisar por MUDANÇA — conjunto novo, recuperação, e um lembrete por mês.
 const path = require('path');
 const alerta = require(path.join(__dirname, '..', 'lib', 'alert.js'));
+const { bancoFalso } = require('./_banco-falso');
 const falhas = [];
 const ok = (c, m) => { if (!c) falhas.push(m); };
 
@@ -22,19 +23,15 @@ const MUDO_B = [{ nome: 'ANVISA oficial', ok: false, status: 404, url: 'u1' },
 // Banco e Resend de mentira: guardam o payload e contam os e-mails.
 function montarAmbiente(payloadInicial) {
   // provas: payload real; sem elas o servidor recusa gravar (incidente de 19/11/2026)
-  const estado = { payload: Object.assign({ provas: [] }, payloadInicial), enviados: [] };
+  const banco = bancoFalso(Object.assign({ provas: [] }, payloadInicial));
+  const estado = { payload: banco.acervo, enviados: [] };
   process.env.RESEND_API_KEY = 'fake';
   process.env.SUPABASE_SERVICE_ROLE_KEY = 'fake';
   process.env.ALERT_TO = 'prof@exemplo.com';
   global.fetch = async (url, opts) => {
     const u = String(url);
-    if (u.indexOf('/rest/v1/endodirect_global_state') >= 0) {
-      if (!opts || !opts.method || opts.method === 'GET') {
-        return { ok: true, json: async () => [{ payload: estado.payload }] };
-      }
-      estado.payload = JSON.parse(opts.body).payload;         // grava
-      return { ok: true, text: async () => '' };
-    }
+    const doBanco = banco.responde(u, opts);
+    if (doBanco) return doBanco;
     if (u.indexOf('api.resend.com') >= 0) {
       estado.enviados.push(JSON.parse(opts.body)[0].subject);
       return { ok: true, text: async () => '' };

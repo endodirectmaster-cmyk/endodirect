@@ -875,6 +875,16 @@ try {
   fail('regressão do reengajamento falhou (verifique lib/trial-emails.js e a RPC endodirect_reengajamento_alvos):\n' + out);
 }
 
+// ⚠️ O robô da manhã lê e grava só a parte que interessa, e marca quem recebe ANTES do e-mail. Em 22, 23 e
+//     24/12/2026 ele derrubou o banco, e 4 pessoas receberam o mesmo e-mail três dias seguidos.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-robo-da-manha.js')], { stdio: 'pipe' });
+  ok('regressão robô da manhã: sem regravar o acervo inteiro, e a marca vem antes do e-mail');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão do robô da manhã falhou (lib/estado-global.js, lib/trial-emails.js, supabase/robo-da-manha.sql):\n' + out);
+}
+
 // ⚠️ Resumos nunca em branco + logo legível no celular. A tela de Resumos ficava
 //     só com o cabeçalho quando a carga falhava (a semente local não tem nenhum
 //     capítulo privado), e o erro morria num .catch mudo. O logo azul-marinho

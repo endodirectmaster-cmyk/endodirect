@@ -1,6 +1,6 @@
 ---
 tags: [cofre, pendencias]
-atualizado: 2026-12-27
+atualizado: 2026-12-28
 ---
 
 # Pendências
@@ -13,10 +13,9 @@ semaglutida pela bula brasileira (site bloqueado na rede da sessão).
 
 ## 📌 À ESPERA DO "PODE" (24/12/2026)
 
-- [ ] **Robô da manhã derrubando o banco (22, 23 e 24/12):** conserto no banco e no código, sem custo mensal, proposto em 25/12 e pronto numa cópia
-  separada (scratchpad `robo-manha/`: patch, SQL, ensaio e plano), com a checagem completa passando. Inclui fechar um acesso do banco. Na primeira rodada depois
-  dele, cerca de 19 assinantes parados há 3 dias ou mais recebem o e-mail de uma vez. Alternativa paga: servidor de 4 GB, cerca de US$ 45 a mais por mês.
-  Ver `Dados e Supabase.md`, "Quedas do banco no robô da manhã".
+- ✅ **Robô da manhã derrubando o banco (professor, 28/12: "Acata as sugestões"):** funções no banco em 28/12 e código na v692 (ver `Decisões.md`).
+- [ ] **Robô da manhã, primeira rodada (29/12, 10:30 UTC):** conferir os erros da Vercel, o e-mail de 3 dias (9 pessoas de uma vez, pela conta de 28/12) e se o banco não religou
+  (`pg_postmaster_start_time()`).
 - ✅ **Capítulos, itens 67 a 125 e 55 ajustes (professor, 26/12: "Todas as correções"):** banco às 12:14 e 12:15 UTC e código na v691 (ver `Decisões.md`).
 - [ ] **E-mail de agradecimento ao Édino:** texto pronto, só sai com o "sim".
 - ✅ **Capítulos, itens 32 a 66, 20 ajustes e título inteiro no card do Mural (professor, 24/12: "Pode aplicar tudo"):** banco em 24/12, 21:37 UTC, e
@@ -48,17 +47,11 @@ delegou a aprovação: publicar só com `VEREDITO: PUBLICAR`. Não dizer aos alu
   banco. Se o professor excluir um deles no painel, a cópia da revista aparece no lugar: é só excluir também.
 - ✅ **Radar, artigo repetido (25/12):** a ferramenta da tarefa diária reconhece o mesmo artigo já no Mural ou já ocultado e o tira sem escrita
   (ver `Decisões.md`). Conferido na rodada de 26/12: dois repetidos saíram sem escrita.
-- [ ] **Banco e Questão do Dia contra as correções 67 a 125 (26/12):** três leituras feitas, 175 questões (155 do Banco, 20 da Questão do Dia), 278 trocas em 41
-  temas, na página "Questões para aprovar". Nenhuma letra certa muda; nas 34 de prova oficial, só o comentário. **À espera do "pode".** Das 20 da
-  Questão do Dia, 19 já saíram (o texto certo fica no histórico) e a que está na fila só muda o comentário: nenhuma arte se refaz.
-- [ ] **Itens 126 a 134 e 10 ajustes dos capítulos (26/12), à espera do "pode":** insulina no hospital fora da UTI; dias de doença; carboidrato antes do exercício;
-  hipercolesterolemia familiar (LDL-c de 190 mg/dL ou mais, criança, gestante); crise do feocromocitoma; risco de suicídio na pessoa trans adulta; peso mínimo de
-  60 kg da semaglutida e da liraglutida no adolescente; 17-hidroxiprogesterona na gestante e na criança; coluna lombar na fratura por estresse. São 157 trocas em 53
-  textos, com quatro leituras. Junto, 69 questões que a lista toca, a quebra de linha que falta em 98 comentários e a base que a IA consulta (na v692). Página
-  "Correções dos capítulos". A parte da aba Diretrizes já está no ar (ver `Decisões.md`).
+- ✅ **Banco e Questão do Dia contra as correções 67 a 125 (professor, 28/12: "Acata as sugestões"):** 278 trocas em 175 questões, no ar em 28/12 (ver `Decisões.md`).
+- ✅ **Itens 126 a 134, 10 ajustes e as questões da lista (professor, 28/12: "Acata as sugestões"):** no ar em 28/12, com a base da IA na v692 (ver `Decisões.md`).
 - [ ] **Comentários antigos do Banco (códigos até 1249): releitura terminada em 27/12, à espera do "pode".** 1.180 trocas em 613 questões das doze áreas (ver `Decisões.md`).
-  A página está pronta e só vai ao professor depois de ele responder às duas abertas. Duas questões ficam para ele decidir: ENDODIRECT-1108 (hipotireoidismo subclínico aos 76
-  anos) e ENDODIRECT-917. Entra no banco depois das 175 questões, das 69 e dos itens 126 a 134.
+  A página está pronta e vai ao professor depois de 1º de janeiro, como combinado em 28/12. Duas questões ficam para ele decidir: ENDODIRECT-1108 (hipotireoidismo subclínico aos 76
+  anos) e ENDODIRECT-917.
 - [ ] **Capítulos, itens 135 a 145 (27/12):** 11 itens e 14 ajustes, 255 trocas em capítulos, aulas, cartões e mapas, com cinco leituras; a aba Diretrizes já está no ar
   (ver `Decisões.md`). Junto, 123 questões que a lista toca, com as três leituras, e a parte do aplicativo (três cartões, calculadora de levotiroxina e base da IA), testada
   numa cópia. A página está pronta e vai ao professor depois da dos comentários antigos. O item do hipotireoidismo subclínico a partir dos 65 anos depende da resposta

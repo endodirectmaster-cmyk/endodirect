@@ -148,30 +148,25 @@ console.error = () => {};
     resposta = () => ({ status: 200, body: JSON.stringify({ data: { id: 10, media: ['x'] } }) });
 
     // 4. Integração com o robô da Questão do Dia.
-    const gravados = []; let servidor;
-    const fetchRobo = async (url, opt) => {
-      if (/supabase|endodirect\.com\.br\/rest|\/rest\/v1\//.test(url)) {
-        if (opt && opt.method === 'POST') { gravados.push(JSON.parse(opt.body).payload); return { ok: true, json: async () => ({}) }; }
-        return { ok: true, json: async () => [{ payload: clone(servidor) }] };
-      }
-      return fetchFalso(url, opt);
-    };
+    const { bancoFalso } = require('./_banco-falso');
+    let banco = null;
+    const fetchRobo = async (url, opt) => banco.responde(url, opt) || fetchFalso(url, opt);
     global.fetch = fetchRobo;
     const naFila = Object.assign(clone(base), { id: 'q9', status: 'queued' }); naFila.storyArte = { url: URL_OK.replace('q1-', 'q9-'), hash: lib.igArteHash(naFila) };
-    servidor = { provas: [], ig_stories: [naFila] }; // payload real tem provas: sem elas o servidor recusa gravar (19/11/2026)
+    banco = bancoFalso({ provas: [], ig_stories: [naFila] }); // sem `provas` na leitura o robô não grava (19/11/2026)
     chamadas = [];
     let rr = await lib.autoPostDailyQotd(DIA(7, 30));
-    const ultimo = gravados[gravados.length - 1] || {};
+    const partes = banco.gravacoes.map((g) => g.p_partes), ultimo = banco.acervo;
     ok('🧨 o robô põe a questão no ar e agenda o story dela', rr.posted === true && rr.story && rr.story.agendado === true && chamadas.some((c) => c.opt.method === 'POST' && /scheduler/.test(c.url)));
-    ok('🧨 primeiro grava a questão no ar, depois a marca do story', gravados.length === 2 && gravados[0].ig_stories[0].status === 'posted' && !gravados[0].ig_story_auto && ultimo.ig_story_auto && ultimo.ig_story_auto.ok === true);
-    gravados.length = 0; chamadas = []; servidor = ultimo;
+    ok('🧨 primeiro grava a questão no ar, depois a marca do story', partes.length === 2 && partes[0].ig_stories[0].status === 'posted' && !partes[0].ig_story_auto && ultimo.ig_story_auto && ultimo.ig_story_auto.ok === true);
+    chamadas = []; banco = bancoFalso(ultimo);
     rr = await lib.autoPostDailyQotd(DIA(17, 0));
-    ok('🧨 healthcheck das 17h: nada de novo (nem story, nem save)', rr.reason === 'already_posted_today' && rr.story.motivo === 'ja_agendado' && !gravados.length && !chamadas.length);
+    ok('🧨 healthcheck das 17h: nada de novo (nem story, nem save)', rr.reason === 'already_posted_today' && rr.story.motivo === 'ja_agendado' && !banco.gravacoes.length && !chamadas.length);
     // "✓ Postada" pelo professor (sem o robô): o robô só agenda.
     const manual = Object.assign(clone(naFila), { status: 'posted', postedAt: DIA(9, 0).getTime() });
-    servidor = { provas: [], ig_stories: [manual] }; gravados.length = 0; chamadas = [];
+    banco = bancoFalso({ provas: [], ig_stories: [manual] }); chamadas = [];
     rr = await lib.autoPostDailyQotd(DIA(17, 0));
-    ok('🧨 questão postada à mão pelo professor: o robô agenda o story dela e grava a marca', rr.reason === 'already_posted_today' && rr.story.agendado === true && gravados.length === 1 && gravados[0].ig_story_auto.ok === true);
+    ok('🧨 questão postada à mão pelo professor: o robô agenda o story dela e grava a marca', rr.reason === 'already_posted_today' && rr.story.agendado === true && banco.gravacoes.length === 1 && banco.acervo.ig_story_auto.ok === true);
   } finally {
     global.fetch = fetchReal;
     delete process.env.METRICOOL_USER_TOKEN;
