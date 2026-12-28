@@ -15,8 +15,10 @@ Log de decisões de produto e técnicas (mais recentes no topo).
     inicial da Anvisa (`manchetesAnvisa`, em noticias.js), com o link oficial, a data e o texto. Testado no site de verdade.
   - **Armadilha da trava de notícia velha:** ela vale pela data por extenso mais recente do texto. Página que só cita a aprovação antiga de outro país sairia como velha; a data de
     publicação da página entra por extenso no texto.
-  - **A decidir com o professor:** o mesmo defeito no aviso do Yorvipath® (22/09, link da VEJA); alerta no painel quando o link de um Breaking News não for oficial; no aviso de hoje, o
-    nome "efsitora alfa" e o ® da marca.
+  - **Três ajustes no ar (professor, 28/12: "Pode ajustar"):** o aviso do Yorvipath® (22/09) trocou a VEJA pela página da Anvisa, no link e na fonte; o da insulina semanal diz
+    "efsitora alfa" e "Onswick®" (21:35 UTC, só os dois avisos mudaram, sem nova notificação); e o painel pergunta antes de publicar ou salvar um Breaking News com link que não seja da
+    FDA, do governo (gov.br, com Anvisa e Diário Oficial) ou de farmacêutica conhecida (v693). É alerta, não trava: quem publica pode seguir. Vale no "Novo aviso" e no editor do card;
+    link que já estava lá não pergunta de novo. Lista em `AVISO_HOSTS_OFICIAIS` (index.html); teste `scripts/test-breaking-fonte-oficial.js`.
 - **✅ QUESTÕES, CAPÍTULOS 126 A 134 E ROBÔ DA MANHÃ NO AR (2026-12-28; professor: "Acata as sugestões").** Resposta à minha sugestão de aplicar logo os três e deixar o
   resto para depois de 1º de janeiro (comentários antigos, itens 135 a 145 e itens 146 em diante).
   - **Questões contra os itens 67 a 125 (20:20 UTC):** 278 trocas em 175 questões, 155 do Banco e 20 da Questão do Dia. Nenhuma letra certa mudou; 226 de 226 campos iguais aos da

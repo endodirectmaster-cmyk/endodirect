@@ -12159,6 +12159,24 @@ function qotdPendingByCurator(){
 var breakingVistos={},breakingEmVoo=false;
 function breakingChave(a){return String((a&&(a.sourceId||(a.at!=null&&a.at!==''?'at:'+a.at:'')||a.link||a.titulo))||'');}
 function ehBreaking(a){return !!a&&(/breaking/i.test(String(a.tipo||''))||a.breaking===true);}
+// BREAKING NEWS SÓ COM FONTE OFICIAL, TAMBÉM NO PAINEL (28/12/2026; professor: "saiu de uma fonte não oficial"). O robô já
+// barra imprensa (fonteOficial, lib/news.js); o aviso publicado à mão não passava por nada, e dois saíram com link da VEJA e
+// da Âncora1. É alerta, não trava: quem publica pode seguir. Empresa que faltar na lista só gera uma pergunta a mais.
+var AVISO_HOSTS_OFICIAIS=['fda.gov','gov.br','novonordisk.com','novonordisk.com.br','novonordisk.us','novonordisk-us.com','lilly.com','lilly.com.br','astrazeneca.com','astrazeneca.com.br','astrazeneca-us.com',
+  'boehringer-ingelheim.com','sanofi.com','sanofi.com.br','novartis.com','novartis.com.br','amgen.com','amgen.com.br','bayer.com','bayer.com.br','pfizer.com','pfizer.com.br','merck.com','msd.com','msd.com.br',
+  'merckgroup.com','roche.com','roche.com.br','gsk.com','abbvie.com','abbvie.com.br','takeda.com','ipsen.com','recordati.com','recordatirarediseases.com','ascendispharma.com','adium.com.br','crinetics.com',
+  'neurocrine.com','corcept.com','ultragenyx.com','regeneron.com','kyowakirin.com','theramex.com','besins-healthcare.com','libbs.com.br','ems.com.br','eurofarma.com','eurofarma.com.br','hypera.com.br','biomm.com',
+  'ache.com.br','organon.com','astellas.com','chiesi.com','madrigalpharma.com','rhythmtx.com','esperion.com','arrowheadpharma.com','ionis.com','alnylam.com','zealandpharma.com','biolabfarma.com.br',
+  'uniaoquimica.com.br','cristalia.com.br','viatris.com','sandoz.com','biocon.com'];
+function avisoLinkHost(u){u=String(u||'').trim();try{return u?new URL(/^https?:\/\//i.test(u)?u:'https://'+u).hostname.toLowerCase().replace(/^www\./,''):'';}catch(e){return '';}}
+function avisoLinkOficial(u){var h=avisoLinkHost(u);return !!h&&AVISO_HOSTS_OFICIAIS.some(function(d){return h===d||h.slice(-(d.length+1))==='.'+d;});}
+// `orig`: o aviso antes da edição (nulo no aviso novo). Link que já estava lá não volta a perguntar.
+function breakingFonteOk(dados,orig){
+  if(!ehBreaking(dados)||!dados.link||avisoLinkOficial(dados.link))return true;
+  if(orig&&ehBreaking(orig)&&String(orig.link||'')===String(dados.link))return true;
+  var h=avisoLinkHost(dados.link);
+  return confirm((h?'O link é de '+h+', que não é fonte oficial.':'O link não é de uma fonte oficial.')+'\n\nPara Breaking News, use a página da FDA, da Anvisa, do Diário Oficial ou da própria empresa.\n\n'+(orig?'Salvar':'Publicar')+' assim mesmo?');
+}
 function breakingNovas(avs){return (avs||[]).filter(function(a){return ehBreaking(a)&&!(Number(a.pushAutoAt)>0)&&!breakingVistos[breakingChave(a)];});}
 function breakingAutoPush(p){
   if(!(currentUser&&currentUser.role==='admin')||breakingEmVoo)return;
@@ -38632,6 +38650,7 @@ bindAdmSec=function(sec){
         img:((document.getElementById('adm-av-img')||{}).value||'').trim()
       };
       dados=normalizeMuralAviso(dados,defaultMuralMap());
+      if(!breakingFonteOk(dados,admMuralEdit!==null?admAvisos[admMuralEdit]:null))return;   // antes de mudar qualquer coisa
       if(admMuralEdit!==null){
         var origAv=admAvisos[admMuralEdit];
         dados.at=(origAv&&origAv.at)||Date.now();
@@ -38869,6 +38888,7 @@ bindAdmSec=function(sec){
         img:((document.getElementById('mural-inline-img-url')||{}).value||'').trim()
       };
       dados=normalizeMuralAviso(dados,defaultMuralMap());
+      if(!breakingFonteOk(dados,orig))return;
       dados.at=(orig&&orig.at)||Date.now();
       var updatedAv=Object.assign({},orig,dados);
       // Edição de card do RADAR (auto): a persistência de radar_avisos é frágil — o

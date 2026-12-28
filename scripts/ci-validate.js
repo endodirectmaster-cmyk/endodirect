@@ -2966,6 +2966,15 @@ try {
   const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
   fail('regressão da IA ao editar o mural (index.html) falhou:\n' + out);
 }
+// BREAKING NEWS PUBLICADA À MÃO COM LINK DE IMPRENSA (28/12/2026). Professor: "saiu de uma fonte não oficial". O painel
+// avisa antes de publicar; quem publica pode seguir.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-breaking-fonte-oficial.js')], { stdio: 'pipe' });
+  ok('Breaking News no painel: alerta quando o link não é de fonte oficial');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão do alerta de fonte da Breaking News (index.html) falhou:\n' + out);
+}
 // CANTO DO TOPO NOVO (01/12/2026; o professor aprovou montar a prévia): perfil num bloco (avatar redondo com as iniciais
 // e o anel do plano, "Gold · Médico(a) Residente" e o menu da conta), Chat IA discreto e o sininho de novidades com as
 // mesmas fontes do Dashboard. O painel do professor tem o mesmo bloco, sem plano.

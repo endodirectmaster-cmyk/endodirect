@@ -14,8 +14,7 @@ semaglutida pela bula brasileira (site bloqueado na rede da sessão).
 ## 📌 À ESPERA DO "PODE" (24/12/2026)
 
 - ✅ **Robô da manhã derrubando o banco (professor, 28/12: "Acata as sugestões"):** funções no banco em 28/12 e código na v692 (ver `Decisões.md`).
-- [ ] **Breaking News só com fonte oficial (28/12), à espera do "pode":** trocar o link da VEJA no aviso do Yorvipath® pelo da Anvisa; alerta no painel ao publicar com link que não seja
-  da FDA, da Anvisa, do Diário Oficial ou da empresa; "efsitora alfa" e ® no aviso da insulina semanal (ver `Decisões.md`).
+- ✅ **Breaking News só com fonte oficial (professor, 28/12: "Pode ajustar"):** dois avisos corrigidos no banco e alerta no painel na v693 (ver `Decisões.md`).
 - [ ] **Robô da manhã, primeira rodada (29/12, 10:30 UTC):** conferir os erros da Vercel, o e-mail de 3 dias (9 pessoas de uma vez, pela conta de 28/12) e se o banco não religou
   (`pg_postmaster_start_time()`).
 - ✅ **Capítulos, itens 67 a 125 e 55 ajustes (professor, 26/12: "Todas as correções"):** banco às 12:14 e 12:15 UTC e código na v691 (ver `Decisões.md`).
