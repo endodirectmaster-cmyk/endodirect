@@ -8,6 +8,15 @@ atualizado: 2026-12-28
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **📰 BREAKING NEWS COM LINK DE IMPRENSA: LINK TROCADO E ANVISA LIDA DIRETO (2026-12-28, 21:00 UTC).** O aviso da insulina semanal (Onswick, efsitora alfa) abria a Âncora1. Não veio do
+  robô: um administrador publicou pelo painel às 16h54, com a fonte "Diário Oficial da União" e o link de imprensa. O link passou a ser o da notícia da Anvisa; só ele mudou, e a
+  notificação não saiu de novo (a chave dela é o horário do aviso). Cópia em `endodirect_tarefa_cc_bkp`, etapa `aviso_link`.
+  - **Por que o robô não publicou antes:** a página da Anvisa é das 11h54, e a busca das 16h43, que depende do Google Notícias, voltou vazia. Agora a rotina lê as manchetes da página
+    inicial da Anvisa (`manchetesAnvisa`, em noticias.js), com o link oficial, a data e o texto. Testado no site de verdade.
+  - **Armadilha da trava de notícia velha:** ela vale pela data por extenso mais recente do texto. Página que só cita a aprovação antiga de outro país sairia como velha; a data de
+    publicação da página entra por extenso no texto.
+  - **A decidir com o professor:** o mesmo defeito no aviso do Yorvipath® (22/09, link da VEJA); alerta no painel quando o link de um Breaking News não for oficial; no aviso de hoje, o
+    nome "efsitora alfa" e o ® da marca.
 - **✅ QUESTÕES, CAPÍTULOS 126 A 134 E ROBÔ DA MANHÃ NO AR (2026-12-28; professor: "Acata as sugestões").** Resposta à minha sugestão de aplicar logo os três e deixar o
   resto para depois de 1º de janeiro (comentários antigos, itens 135 a 145 e itens 146 em diante).
   - **Questões contra os itens 67 a 125 (20:20 UTC):** 278 trocas em 175 questões, 155 do Banco e 20 da Questão do Dia. Nenhuma letra certa mudou; 226 de 226 campos iguais aos da
