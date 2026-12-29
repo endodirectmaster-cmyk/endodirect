@@ -1,6 +1,6 @@
 ---
 tags: [cofre, decisoes]
-atualizado: 2026-12-28
+atualizado: 2026-12-29
 ---
 
 # Decisões
@@ -31,8 +31,10 @@ Log de decisões de produto e técnicas (mais recentes no topo).
   - **Código (v692):** duas linhas do núcleo da IA (obesidade pediátrica e diabetes no hospital), a base de consulta dos mesmos temas e o robô da manhã.
   - **Robô da manhã (20:23 UTC no banco; código na v692):** cada etapa lê só as chaves de que precisa e grava só o que mudou, por três funções do banco, só para a chave do servidor
     (`supabase/robo-da-manha.sql`). A marca do e-mail vem antes do envio: sem marca, ninguém recebe naquele dia e é alvo no seguinte. O toque de 3 dias, parado desde 12/12, volta. A
-    busca de assinantes parados deixou de aceitar conta comum (ver `Segurança e Exposição de Dados.md`). Ensaio com volta atrás antes de criar as funções. **A conferir em 29/12, 10:30
-    UTC:** primeira rodada, com 9 e-mails do toque de 3 dias de uma vez (eram 19 em 25/12).
+    busca de assinantes parados deixou de aceitar conta comum (ver `Segurança e Exposição de Dados.md`). Ensaio com volta atrás antes de criar as funções. **Primeira
+    rodada conferida (29/12, 10:30 UTC):** durou 41 s (antes, cerca de 80 s), sem erro na Vercel nem no Postgres, e o banco não religou. Boletim, notificação e Questão do Dia saíram, e a
+    questão entrou uma vez só no Banco. O toque de 3 dias foi a 22 pessoas, e não às 9 da conta de 28/12: para 14 delas, o intervalo de 21 dias desde o último lembrete (08/12) terminou
+    neste dia. Nenhuma das 22 usou a plataforma nos 3 dias anteriores, nenhuma está descadastrada e nenhuma marca antiga se perdeu.
 - **🩺 OSCE: 19 CASOS CORRIGIDOS (2026-12-27, 07:13 UTC, só banco).** O principal é `feminina-menopausa-01`: a etapa do câncer de mama aceitava o fezolinetanto sozinho
   para as ondas de calor, e a bula europeia não o recomenda durante o tratamento do câncer de mama, porque os estudos não incluíram essas mulheres. A resposta esperada
   passa a ser venlafaxina ou outra opção estudada, e o fezolinetanto entra na lista de erros. Nos outros: fármaco sem registro no Brasil com a nota de como se faz,

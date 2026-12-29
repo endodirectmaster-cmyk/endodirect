@@ -1,6 +1,6 @@
 ---
 tags: [cofre, pendencias]
-atualizado: 2026-12-28
+atualizado: 2026-12-29
 ---
 
 # Pendências
@@ -15,8 +15,8 @@ semaglutida pela bula brasileira (site bloqueado na rede da sessão).
 
 - ✅ **Robô da manhã derrubando o banco (professor, 28/12: "Acata as sugestões"):** funções no banco em 28/12 e código na v692 (ver `Decisões.md`).
 - ✅ **Breaking News só com fonte oficial (professor, 28/12: "Pode ajustar"):** dois avisos corrigidos no banco e alerta no painel na v693 (ver `Decisões.md`).
-- [ ] **Robô da manhã, primeira rodada (29/12, 10:30 UTC):** conferir os erros da Vercel, o e-mail de 3 dias (9 pessoas de uma vez, pela conta de 28/12) e se o banco não religou
-  (`pg_postmaster_start_time()`).
+- ✅ **Robô da manhã, primeira rodada com o código novo (29/12, 10:30 UTC):** 41 s, sem erro na Vercel nem no Postgres, e o banco não religou. Saíram 22 e-mails do toque de 3 dias
+  (ver `Decisões.md`).
 - ✅ **Capítulos, itens 67 a 125 e 55 ajustes (professor, 26/12: "Todas as correções"):** banco às 12:14 e 12:15 UTC e código na v691 (ver `Decisões.md`).
 - ✅ **E-mail de agradecimento pelo depoimento (professor, 28/12: "Pode mandar"):** enviado em 28/12, com o link do depoimento e a descrição que aparece no site.
 - ✅ **Capítulos, itens 32 a 66, 20 ajustes e título inteiro no card do Mural (professor, 24/12: "Pode aplicar tudo"):** banco em 24/12, 21:37 UTC, e
