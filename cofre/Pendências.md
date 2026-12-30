@@ -19,6 +19,8 @@ semaglutida pela bula brasileira (site bloqueado na rede da sessão).
   (ver `Decisões.md`).
 - [ ] **Story das 18h em dia de questão com figura:** trocar a consulta da tarefa diária em 01/01, depois das 17h, quando o limite semanal renova (a próxima questão com figura é a de
   02/01). Consulta pronta e testada em `Instagram Stories (Questão do Dia).md`.
+- [ ] **MEMED: enviar também o CPF e o CRM quando o médico os corrigir no formulário (professor, 30/12: "Ok, acato"):** fazer em 01/01, depois das 17h. Hoje `prescritorMudou` só compara o
+  nome, e `updateMemedPrescriber` só manda nome e sobrenome (`api/memed/token.js`). Antes, conferir quais campos a MEMED aceita trocar.
 - **A acompanhar: aba do Safari sem sessão logo após o link de confirmação do e-mail (30/12, 00:17 UTC, 1 caso).** Conta nova criada no app do iPhone; o link abriu no Safari, o login entrou
   (`endodirect_aparelho_entrar` com papel `authenticated`) e, 5 s depois, todas as chamadas daquela aba já saíam sem sessão: funções com 401 e quatro tentativas de salvar recusadas em
   `endodirect_app_state`. Não houve `/auth/v1/logout`, e nada no código apaga a sessão nesse caminho. A pessoa entrou pelo app um minuto depois e tudo foi salvo. Os 9 cadastros por
