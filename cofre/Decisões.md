@@ -1,6 +1,6 @@
 ---
 tags: [cofre, decisoes]
-atualizado: 2026-12-29
+atualizado: 2026-12-30
 ---
 
 # Decisões
@@ -8,6 +8,11 @@ atualizado: 2026-12-29
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2026-12
+- **🧨 TRÊS LISTAS PRONTAS PERDIDAS NA TROCA DE MÁQUINA (2026-12-30).** O serviço que hospeda a sessão trocou a máquina entre 12:46 e 19:45 UTC, e a pasta de rascunho foi junto. Estavam só ali:
+  os comentários antigos (1.180 trocas em 613 questões), os itens 135 a 145 (255 trocas, 123 questões e a parte do aplicativo) e os itens 146 em diante (347 trocas). Conferido: não há cópia
+  em `endodirect_carga_espera`, nas tabelas `bkp_`, no repositório nem nas páginas publicadas. Nada do que estava no ar mudou. Da lista 135 a 145, a parte pública segue no ar e serve de modelo.
+  - **Regra:** trabalho pronto à espera do "pode", ou parado no meio, vai para `endodirect_carga_espera` (tabela privada, um lote por lista) no mesmo dia, a cada leitura terminada. A pasta de
+    rascunho é só para o que se refaz em minutos. O repositório é público e não serve para conteúdo pago.
 - **📰 BREAKING NEWS COM LINK DE IMPRENSA: LINK TROCADO E ANVISA LIDA DIRETO (2026-12-28, 21:00 UTC).** O aviso da insulina semanal (Onswick, efsitora alfa) abria a Âncora1. Não veio do
   robô: um administrador publicou pelo painel às 16h54, com a fonte "Diário Oficial da União" e o link de imprensa. O link passou a ser o da notícia da Anvisa; só ele mudou, e a
   notificação não saiu de novo (a chave dela é o horário do aviso). Cópia em `endodirect_tarefa_cc_bkp`, etapa `aviso_link`.

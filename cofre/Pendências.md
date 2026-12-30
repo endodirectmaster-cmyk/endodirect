@@ -59,6 +59,9 @@ delegou a aprovação: publicar só com `VEREDITO: PUBLICAR`. Não dizer aos alu
   (ver `Decisões.md`). Conferido na rodada de 26/12: dois repetidos saíram sem escrita.
 - ✅ **Banco e Questão do Dia contra as correções 67 a 125 (professor, 28/12: "Acata as sugestões"):** 278 trocas em 175 questões, no ar em 28/12 (ver `Decisões.md`).
 - ✅ **Itens 126 a 134, 10 ajustes e as questões da lista (professor, 28/12: "Acata as sugestões"):** no ar em 28/12, com a base da IA na v692 (ver `Decisões.md`).
+- 🧨 **PERDA DE 30/12: as três listas abaixo (comentários antigos, itens 135 a 145 e itens 146 em diante) não existem mais.** Os arquivos estavam só na pasta de rascunho da sessão, e a
+  máquina foi trocada pelo serviço entre 12:46 e 19:45 UTC. O que estava no ar e no banco não mudou. Refazer só com o "sim" do professor, na ordem do risco clínico: fluxogramas da
+  gestante e crise de hipocalcemia, comentários com conduta insegura, itens 135 a 145 e o resto dos comentários (ver `Decisões.md`, 30/12).
 - [ ] **Comentários antigos do Banco (códigos até 1249): releitura terminada em 27/12, à espera do "pode".** 1.180 trocas em 613 questões das doze áreas (ver `Decisões.md`).
   A página está pronta e vai ao professor depois de 1º de janeiro, como combinado em 28/12. Duas questões ficam para ele decidir: ENDODIRECT-1108 (hipotireoidismo subclínico aos 76
   anos) e ENDODIRECT-917.
