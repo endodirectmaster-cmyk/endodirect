@@ -1,6 +1,6 @@
 ---
 tags: [cofre, pendencias]
-atualizado: 2026-12-29
+atualizado: 2026-12-30
 ---
 
 # Pendências
@@ -19,6 +19,11 @@ semaglutida pela bula brasileira (site bloqueado na rede da sessão).
   (ver `Decisões.md`).
 - [ ] **Story das 18h em dia de questão com figura:** trocar a consulta da tarefa diária em 01/01, depois das 17h, quando o limite semanal renova (a próxima questão com figura é a de
   02/01). Consulta pronta e testada em `Instagram Stories (Questão do Dia).md`.
+- **A acompanhar: aba do Safari sem sessão logo após o link de confirmação do e-mail (30/12, 00:17 UTC, 1 caso).** Conta nova criada no app do iPhone; o link abriu no Safari, o login entrou
+  (`endodirect_aparelho_entrar` com papel `authenticated`) e, 5 s depois, todas as chamadas daquela aba já saíam sem sessão: funções com 401 e quatro tentativas de salvar recusadas em
+  `endodirect_app_state`. Não houve `/auth/v1/logout`, e nada no código apaga a sessão nesse caminho. A pessoa entrou pelo app um minuto depois e tudo foi salvo. Os 9 cadastros por
+  e-mail confirmados desde 30/11 têm progresso salvo. **Se repetir:** procurar em `edge_logs` o `POST /rest/v1/endodirect_app_state` com 401 depois de um `GET /auth/v1/verify` do mesmo
+  navegador, e testar no WebKit.
 - ✅ **Capítulos, itens 67 a 125 e 55 ajustes (professor, 26/12: "Todas as correções"):** banco às 12:14 e 12:15 UTC e código na v691 (ver `Decisões.md`).
 - ✅ **E-mail de agradecimento pelo depoimento (professor, 28/12: "Pode mandar"):** enviado em 28/12, com o link do depoimento e a descrição que aparece no site.
 - ✅ **Capítulos, itens 32 a 66, 20 ajustes e título inteiro no card do Mural (professor, 24/12: "Pode aplicar tudo"):** banco em 24/12, 21:37 UTC, e
