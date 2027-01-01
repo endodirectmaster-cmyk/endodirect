@@ -19,8 +19,18 @@ Log de decisões de produto e técnicas (mais recentes no topo).
 - **📸 MURAL CONFERIDO NA TELA DO CELULAR, E O CAMPO QUE O ALUNO NÃO VÊ (2027-01-01).** Com `resultados.grupos`, a página não mostra `resultados.itens`, `resultados.tabelas` nem `discussao`:
   um alerta de segurança estava só ali. A regra entrou na skill. Ferramenta nova `foto.js`: fotografa card e página com o código do aplicativo e acusa texto cortado ou coberto. Primeira rodada:
   em 6 de 10 cards, a seta do meio cobria texto no celular ("IMC de 23 a 40", o sinal de menos de um intervalo). Correção pronta (seta na borda do card), à espera do "pode" por ser visual.
-- **🚚 PRIMEIRA GRAVAÇÃO REAL PELA TABELA DE ESPERA (2027-01-01, 22:22 UTC).** Dez páginas com card (204 kB) com um SQL de 3 kB, todas conferidas pelo md5, e sete figuras. A função
-  `gravar-diretriz` voltou ao 410.
+- **🚚 MURAL DE 01/01: 25 ARTIGOS NO AR PELA TABELA DE ESPERA (2027-01-01, 22:22 a 22:46 UTC).** Três levas (10, 10 e 5), cada uma com um SQL de 3 kB, todas conferidas pelo md5, e 11 com a
+  figura original. A função `gravar-diretriz` voltou ao 410 depois de cada leva. Seguem 27 preparados para 02/01.
+- **🃏 SLIDE 2 VAZIO EM 102 CARDS DO MURAL (2027-01-01, v698).** O card de antes de 06/12/2026 só tem `frase`, `resultado.grafico` e `resultado.numeros`; o slide 2, refeito em dezembro, lia apenas os
+  campos novos (`grupos`, `resultados`, `levar`, `conclusao_frase`). Dos 433 cards prontos, 199 são desse formato (31/10 a 30/11/2026): 102 abriam o slide 2 só com os botões "Abrir artigo" e
+  "Favoritar" (96 visíveis para o aluno) e 97 só com a conclusão (92 visíveis).
+  - **Conserto (`muralCardAntigo`, só na leitura, sem mexer no banco):** os números do estudo viram os números do slide (p-valor fica de fora); o esquema e a sequência viram a lista "Principais pontos"; a
+    revisão com barras mostra o gráfico com título e fonte; a frase vira a conclusão. Quando o único número é o tamanho da amostra (11 cards), entram os pontos. O card do formato novo passa direto.
+  - **Junto:** rótulo da barra e da fatia estreita quebra a linha no card e na página.
+  - **Provas:** `scripts/test-mural-card-antigo.js` no CI; `foto.js` passou a acusar "slide vazio". A varredura das 22:50 não o acusava: ela procurava texto cortado, não texto ausente.
+- **🔎 VARREDURA DE TELA DOS 422 ARTIGOS VISÍVEIS DO MURAL (2027-01-01, 22:50 UTC).** Cada card e cada página desenhados a 390 px com o código do aplicativo (`foto.js <arquivo.json> --so-texto`; a
+  consulta que monta o arquivo junta `radar_avisos` com `endodirect_mural_artigos`, em três partes). Nada fora da tela, nenhum "undefined", nenhuma marcação crua, nenhum texto cortado embaixo.
+  Achados: a seta do meio (ver `Pendências.md`) e o gráfico de proporção, que cortava o rótulo da fatia estreita em 4 páginas ("Massa magra c…"): agora ele quebra a linha (entra na v698).
 - **📊 GRÁFICO DE BARRAS DO MURAL: TÍTULO E ESCALA (2027-01-01, v697).** Dois defeitos achados na foto da página:
   1. **Sem título.** Os 558 gráficos de barras têm no banco um título (`resultado.subtitulo`; em 112, também `grafico.rotulo`), e a página do artigo só mostrava a legenda de baixo. No
      estudo do feocromocitoma, "Com metástase 2,8% · Sem metástase 1,3%" não dizia que era o Ki-67. Agora `muralGrafTitulo` põe o título em cima das barras, e não repete o que a legenda já diz.

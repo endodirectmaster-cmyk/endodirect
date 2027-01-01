@@ -548,6 +548,7 @@ Para gravar só os lotes já lidos, copie-os para uma pasta à parte e rode o `v
 - **Campos da página:** `contexto` (ou `introducao`), `desenho` e `desenho_mais`, os `grupos` e a figura do card, `resultados.grupos`, `limitacoes`,
   `conclusao` e `na_pratica`. Com `resultados.grupos`, a tela não mostra `resultados.itens` nem `resultados.tabelas`; `discussao` nunca aparece.
   Segurança, heterogeneidade ou ressalva escrita só nesses campos não chega ao aluno: diga isso a quem escreve, revisa e lê por último.
+  `desenho_mais` só aparece ao abrir "Ver o detalhe técnico": ressalva importante vai em `resultados.grupos` ou `limitacoes`.
 - **Gráfico de barras:** `resultado.subtitulo` (ou `grafico.rotulo`) é o título dele na página: diga o que as barras medem e a unidade. A
   `fonte`, embaixo, diz de onde vêm os números.
 - **Foto antes de dar por pronto:** `node $F/foto.js <pasta>` mostra cada card em slides e cada página na largura do celular, com o código do
