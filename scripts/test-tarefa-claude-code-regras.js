@@ -293,6 +293,11 @@ const news = require(path.join(RAIZ, 'lib', 'news.js'));
     ok('rpc endodirect_mural_artigos_cards: só status ok e o source_id pedido, sem filtro de prefixo', /a\.status = 'ok' and a\.card is not null/.test(cards) && /a\.source_id = any/.test(cards) && !/pubmed|journalrss|like/.test(cards));
   }
 
+  // ---- "pede/pedem" (01/01/2027): os autores recomendam, o quadro exige ----------------------------------------------
+  ok('"pedem" no card é recusado', !!P.vetadaEm({ card: { frase: 'Os autores pedem novos estudos.' } }));
+  ok('"Pede" na página é recusado', !!P.vetadaEm({ pagina: { discussao: ['Pede cautela na interpretação.'] } }));
+  ok('impede, pediatria e pedido passam', !P.vetadaEm({ pagina: { discussao: ['O efeito impede a conclusão; a pediatria e o pedido ficam, e os autores recomendam cautela.'] } }));
+
   // ---- RE_VETADAS com acento ----------------------------------------------------------------------------------------
   {
     [['pessoas diabéticas', true], ['os obesos', true], ['Pacientes diabéticos', true], ['em obesas', true], ['adultos obesos.', true],

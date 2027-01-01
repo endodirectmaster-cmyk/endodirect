@@ -435,6 +435,8 @@ oculto, a discussão ficou órfã e precisa ser retirada.
 - Nome comercial de medicamento, quando citado, sempre com ® logo depois, sem espaço: "orforglipron (Foundayo®)"
   (professor, 21/12/2026). A DCB vem antes; estudo, empresa e dispositivo não levam ®. O `pente-ia.js` acusa os dois. Sem "freio", "desmame/desmamar", "justamente". "T4 livre", nunca "FT4".
   "Mimetizar", nunca "imitar". Sem frase de efeito nem superlativo vago. As ferramentas recusam o que escapar.
+  Nunca "pede" ou "pedem" no lugar de exigir, indicar ou recomendar (01/01/2027: eram 84 no Mural, quase todas "os autores pedem
+  estudos"): os autores recomendam, o quadro exige ou indica. A ferramenta recusa no card, na página, na discussão e no resumo.
 - **🧨 NADA DE EXPRESSÃO DE IA (04/12/2026).** O professor, ao ler o título "O que o escore decide, e o que não
   decide" no capítulo de apoplexia: *"Isso é termo de IA, expressão genérica, frase de efeito de IA. Troque essa e
   outras expressões também. Faça um pente e coloque na sua skill para nunca usar esses tipos de expressões. Fica
@@ -518,6 +520,23 @@ oculto, a discussão ficou órfã e precisa ser retirada.
   pente fino continuam sendo dois agentes diferentes, com todas as etapas do dia num pedido só.
 - Limite de uso curto: publica-se menos, nunca com menos leituras. O que não couber fica para o dia seguinte.
 - Nunca leia o payload inteiro (~9,7 MB): use só os SQL acima. Não releia o que a ferramenta já conferiu.
+
+### Gravar pela tabela de espera (01/01/2027; o caminho para 2 páginas ou mais, e para as discussões)
+
+O `gravar.sql` leva o texto inteiro, e quem o roda reescreve tudo na chamada do conector (uma página com card dá uns 25 kB; 25
+páginas passavam de 600 kB). O `validar` escreve também, na pasta, `espera.json` (as linhas) e `gravar-espera.sql` (curto, com o
+mesmo backup, guarda e conferência por md5), e diz o nome do lote em `lote_espera`. Com o `VEREDITO: PUBLICAR` de todos os lotes:
+
+1. Copie `chave.js`, `envia.js` e `index-carga.ts` de `.claude/skills/casos-osce/` para `<scratchpad>/carga/`. Rode
+   `node artigo.js validar $T/mural` (a pasta de cima junta os lotes num par de arquivos só).
+2. `node chave.js 15` → `TOKEN_SHA` e `PRAZO`. Deploy da `gravar-diretriz` (`verify_jwt` false) com o `index-carga.ts` e os dois
+   valores no lugar de `__TOKEN_SHA__` e `__PRAZO__`. O token fica em `.tok` (0600), nunca é impresso.
+3. `node envia.js <lote_espera> linhas $T/mural/espera.json` → `linhas N`.
+4. Rode o `gravar-espera.sql` numa chamada. Toda linha com `card_confere` e `pagina_confere` true (discussões: `confere`).
+   `status` vazio = a linha não chegou à espera: envie de novo e repita o SQL (a guarda não grava duas vezes).
+5. Deploy do `index-410.ts` e apague o `.tok`. Confira o 410 com um `curl`.
+
+O pente fino, nesse caminho, termina no veredito; quem grava é a sessão principal.
 
 ## 8. Modo só notícias (checagem das 09h43 e das 16h43 de Brasília)
 

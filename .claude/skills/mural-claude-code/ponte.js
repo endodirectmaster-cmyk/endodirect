@@ -164,6 +164,25 @@ function gravarSql(pasta, sql) {
   gravar(path.join(pasta, 'ensaio.sql'), ensaio);
 }
 
+// CARGA PELA TABELA DE ESPERA (01/01/2027). O gravar.sql leva o texto inteiro das páginas, e quem o roda tem de reescrevê-lo
+// na chamada do conector (uma página com card dá uns 25 kB). Pela espera, os textos sobem por HTTP, direto do arquivo
+// (casos-osce/envia.js <lote> linhas <pasta>/espera.json), para endodirect_carga_espera (privada), e o gravar-espera.sql fica
+// curto: lê o lote de lá, com o mesmo backup, a mesma guarda e a mesma conferência por md5. Depois de conferida, a linha da
+// espera fica só com a data (o texto já está na tabela final).
+const loteEspera = (pref) => pref + '-' + new Date().toISOString().replace(/[-:T]/g, '').slice(0, 14);
+const chaveEspera = (sid) => (/^pubmed:\d+$/.test(sid) ? sid.replace(':', '-') : String(sid).split(':')[0].toLowerCase().replace(/[^a-z0-9]/g, '') + '-' + md5(sid).slice(0, 16));
+function gravarEspera(pasta, linhas, sql) {
+  const arqs = [path.join(pasta, 'espera.json'), path.join(pasta, 'gravar-espera.sql')];
+  if (!linhas.length) { arqs.forEach((a) => { if (fs.existsSync(a)) fs.unlinkSync(a); }); return ''; }
+  gravar(arqs[0], linhas.map((x) => ({ chave: chaveEspera(x.sid), dado: x })));
+  gravar(arqs[1], sql);
+  return arqs[1];
+}
+// A linha da espera já gravada na tabela final perde o texto: `igual` é a condição que compara as duas.
+const sqlEsvaziaEspera = (lote, tabela, igual) => `update public.endodirect_carga_espera e set dado = jsonb_build_object('gravado_em', now())
+from ${tabela} a where e.lote = ${q(lote)} and a.source_id = e.dado->>'sid' and ${igual};
+`;
+
 // ---------------------------------------------------------------------------------------------------------------------
 // Regras de escrita do professor (as mesmas de normCardV2/temVetada) aplicadas a todo texto que a ferramenta grava.
 // ---------------------------------------------------------------------------------------------------------------------
@@ -177,7 +196,9 @@ function textos(o, acc) {
 }
 function vetadaEm(o) {
   const { temVetada, temVetadaCard } = lib('mural-artigo.js');
-  const ft4 = (s) => /\bF\s?T[34]\b/.test(s);
+  // "FT4"/"FT3" (o professor quer "T4 livre") e "pede/pedem" no lugar de exigir, indicar ou recomendar (varredura de 01/01/2027:
+  // 84 em páginas e discussões, quase todas "os autores pedem estudos"). Aqui não há paciente que pede: a palavra nunca cabe.
+  const ft4 = (s) => /\bF\s?T[34]\b/.test(s) || /(^|[^\wÀ-ÿ])pedem?(?![\wÀ-ÿ])/i.test(s);
   // O jargão de IA de 07/12/2026 vale no card (o que o professor lê); na página, a régua é a de sempre.
   const card = o && typeof o === 'object' && !Array.isArray(o) && o.card ? o.card : null;
   const resto = card ? Object.assign({}, o, { card: null }) : o;
@@ -424,6 +445,6 @@ function jsonDaResposta(txt) {
 
 module.exports = {
   RAIZ, lib, garantirProxy, dormir, comIA, capturarPedido, lerJsonSql, lerJson, lerRespostas, arquivosFonte, gravar, gravarSql, slug, entidades,
-  q, jb, jbLinhas, jsonbTexto, md5, JANELA_RADAR_SQL, textos, vetadaEm, jsonDaResposta,
+  q, jb, jbLinhas, jsonbTexto, md5, loteEspera, chaveEspera, gravarEspera, sqlEsvaziaEspera, JANELA_RADAR_SQL, textos, vetadaEm, jsonDaResposta,
   CATEGORIAS_OCULTAS, tipoOculto, foraDoCriterio, categoriaOcultar, sqlOcultarBloco, sqlOcultarConf, sqlOcultar
 };

@@ -1,6 +1,6 @@
 ---
 tags: [cofre, dados, supabase]
-atualizado: 2026-12-29
+atualizado: 2027-01-01
 ---
 
 # Dados e Supabase
@@ -317,8 +317,10 @@ objeto: `jsonb_typeof` dava `string`, e `item->>'tema'` vinha nulo. O aluno veri
 - **🚪 MODO DE CARGA, O CAMINHO ATUAL (23/12/2026, v92):** a função só guarda o JSON na tabela de espera `endodirect_carga_espera` (`lote`, `chave`,
   `dado`, `sha`; RLS ligado, sem policy, sem acesso de anon) e sobe JPEG ao Storage. **Ela não toca mais no payload nem em `osce_casos`:** a
   gravação é um SQL curto a partir da espera, com cópia, md5 e conferência no mesmo comando. Serve a trocas de capítulo, diretriz nova e caso do
-  OSCE. Fonte e clientes no scratchpad `carga/` (`index-carga.ts`, `chave.js <minutos>`, `envia.js <lote> trocas|diretriz|osce …`). Depois do uso,
-  410 e chave apagada, como antes.
+  OSCE. Depois do uso, 410 e chave apagada, como antes.
+  - **Onde estão os arquivos (corrigido em 01/01/2027):** no repositório, em `.claude/skills/casos-osce/` (`index-carga.ts`, `index-410.ts`, `chave.js <minutos>`,
+    `envia.js <lote> trocas|diretriz|osce|linhas …`). Não se perderam na troca de máquina de 30/12.
+  - **Tipo `linhas` (01/01/2027):** `envia.js <lote> linhas espera.json` manda `[{chave, dado}]` prontos; é o que o Mural usa (`gravar-espera.sql`, seção 7 da skill `mural-claude-code`).
 
 - **Uso de 22/12/2026 (v70 a v77, quatro itens da aba Diretrizes):** fonte em `scratchpad/fn-gravar/index-dois-modos.ts`,
   com os modos `acrescentar` e `substituir`. O `substituir` exige a posição, o tema de guarda e o md5 do item antigo, e

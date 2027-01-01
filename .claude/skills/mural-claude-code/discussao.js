@@ -85,12 +85,19 @@ async function validar(pasta, opts) {
   }
   const sql = ok.length || falhas.length ? sqlGravar(ok, falhas, refazer) : '';
   P.gravarSql(pasta, sql);
+  const lote = P.loteEspera('discussao');
+  const sqlEspera = P.gravarEspera(pasta, linhasSql(ok), sqlGravar(ok, falhas, refazer, lote));
   return { ok: ok.map((x) => x.sid + ' (' + x.markdown.length + ' caracteres; tabelas ' + JSON.stringify(x.meta.tabelas_inseridas) + (x.fora.length ? '; números a conferir: ' + x.fora.join(' ') : '') + ')'),
-    falhas: falhas.map((x) => x.sid + ': ' + x.motivo), recusas, sem_resposta: semResposta, sql: sql ? path.join(pasta, 'gravar.sql') : '' };
+    falhas: falhas.map((x) => x.sid + ': ' + x.motivo), recusas, sem_resposta: semResposta, sql: sql ? path.join(pasta, 'gravar.sql') : '',
+    lote_espera: sqlEspera ? lote : '', sql_espera: sqlEspera };
 }
 
-function sqlGravar(ok, falhas, refazer) {
-  const linhas = ok.map((o) => ({ sid: o.sid, markdown: o.markdown, meta: o.meta }));
+const linhasSql = (ok) => ok.map((o) => ({ sid: o.sid, markdown: o.markdown, meta: o.meta }));
+// `lote`: lê as linhas da tabela de espera em vez de as levar escritas no SQL.
+function sqlGravar(ok, falhas, refazer, lote) {
+  const COLS = 'x(sid text, markdown text, meta jsonb)';
+  const fonteV = lote ? `select x.* from public.endodirect_carga_espera e cross join lateral jsonb_to_record(e.dado) as ${COLS} where e.lote = ${P.q(lote)} and e.dado ? 'sid'`
+    : `select * from jsonb_to_recordset(${P.jbLinhas(linhasSql(ok))}) as ${COLS}`;
   const partes = [`-- Discussões: ${ok.length} do Claude Code e ${falhas.length} falha(s) registrada(s) (discussao.js validar, ${new Date().toISOString()}).
 -- Uma transação: backup da linha anterior (ou null) em endodirect_tarefa_cc_bkp e upsert em endodirect_mural_discussoes
 -- (source_id, markdown, meta, updated_at), como o servidor gravava. ${refazer ? 'REFAZER: sobrescreve a que existir.' : 'Discussão que já existe não é tocada.'}`];
@@ -100,7 +107,7 @@ select 'discussao_falhou', x, null, null, 'falhou: sem_texto_integral (o PMC nã
 from unnest(array[${falhas.map((f) => P.q(f.sid)).join(', ')}]) x;`);
   }
   if (ok.length) {
-    partes.push(`with v as (select * from jsonb_to_recordset(${P.jbLinhas(linhas)}) as x(sid text, markdown text, meta jsonb)),
+    partes.push(`with v as (${fonteV}),
 bkp as (
   insert into public.endodirect_tarefa_cc_bkp (etapa, chave, antes, md5_antes, motivo)
   select 'discussao', v.sid, case when d.source_id is null then null else to_jsonb(d) end, case when d.source_id is null then null else md5(to_jsonb(d)::text) end, 'antes da discussão do Claude Code'
@@ -112,6 +119,7 @@ insert into public.endodirect_mural_discussoes as d (source_id, markdown, meta, 
 select v.sid, v.markdown, v.meta, now() from v
 on conflict (source_id) do ${refazer ? 'update set markdown = excluded.markdown, meta = excluded.meta, updated_at = now()' : 'nothing'}
 returning d.source_id, length(d.markdown) as caracteres, (select count(*) from bkp) as backups;`);
+    if (lote) partes.push(P.sqlEsvaziaEspera(lote, 'public.endodirect_mural_discussoes', "a.markdown = e.dado->>'markdown'").trim());
     partes.push(`-- Conferência (mesma transação; é o resultado que o conector mostra): o markdown gravado é o que a ferramenta montou.
 select v.sid, d.meta->>'modelo' as modelo, md5(d.markdown) = v.md5 as confere
 from (values ${ok.map((o) => '(' + P.q(o.sid) + ', ' + P.q(o.md5) + ')').join(',\n  ')}) v(sid, md5)
