@@ -3072,6 +3072,16 @@ try {
   fail('o SQL do lote do Mural voltou a sair numa linha única (.claude/skills/mural-claude-code/ponte.js jbLinhas):\n' + out);
 }
 
+// Mural e discussões gravados pela tabela de espera (01/01/2027): o texto sobe do arquivo por HTTP e o SQL só lê o lote,
+// com o mesmo backup, guarda e conferência por md5.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-mural-carga-espera.js')], { stdio: 'pipe' });
+  ok('tarefa do Claude Code: Mural e discussões pela tabela de espera (SQL curto, mesma conferência)');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('a gravação do Mural pela tabela de espera quebrou (.claude/skills/mural-claude-code/ponte.js gravarEspera):\n' + out);
+}
+
 // Lacunas do critério de inclusão do Mural achadas na rodada da noite de 11/12/2026 (17 de 39 artigos tinham de ficar
 // fora e a regra apontava só 3): INCLUI_SEMPRE valia também para o "tipo de estudo" do radar, e um rótulo errado dele
 // anulava todo o critério; "pré-clínico" não conhecia animal de produção nem o título in vitro terminado em "… cells";

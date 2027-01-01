@@ -8,6 +8,17 @@ atualizado: 2027-01-01
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2027-01
+- **🖼️ MURAL: ARTIGO COM RESUMO E SEM CARD NÃO APARECE PARA NINGUÉM (2027-01-01).** `muralExigeCard` (index.html) só deixa entrar item `pubmed:` ou `journalrss:` de 31/10/2026 em diante
+  depois que o card fica pronto, no painel do aluno e no do professor, e `muralCardSituacao` o esconde sem aviso. Nos dias de modo essencial (28/12 a 01/01) escrevi os resumos e deixei as
+  páginas para depois: 41 artigos ficaram prontos e invisíveis, e os meus relatos os chamavam de publicados. **Regra:** "no ar" só vale para artigo com card; em modo essencial, o relato diz
+  quantos resumos estão à espera do card. A fila se confere com `sql-fila` do `artigo.js` (campo `total`).
+- **🚚 MURAL GRAVADO PELA TABELA DE ESPERA (2027-01-01).** O `gravar.sql` de um artigo passa de 20 mil caracteres, e era preciso copiá-lo inteiro na chamada do conector. Agora `artigo.js` e
+  `discussao.js` escrevem também `espera.json` (o texto) e `gravar-espera.sql` (curto, que lê da `endodirect_carga_espera`, confere pelo md5 e esvazia a linha). Passo a passo na seção 7 da
+  skill `mural-claude-code`; teste `test-mural-carga-espera.js`. Detalhes em `Dados e Supabase.md`.
+- **✍️ "PEDE" E "PEDEM" NO SENTIDO DE EXIGIR: VARRIDOS (2027-01-01, 20:38 UTC).** 84 trechos em 76 textos do Mural (51 páginas, 25 discussões), 109 em 84 itens do acervo (Diretrizes, Resumos,
+  Banco, cartões, Questão do Dia e radar) e 3 no aplicativo. Os autores "recomendam", o quadro "exige" ou "indica". Ficaram os que são mesmo pedido de alguém ("os pais pedem", "a questão
+  pede"). O OSCE não tinha nenhum. As ferramentas do Mural recusam a palavra em texto novo, e a regra entrou no que a IA da plataforma recebe. Cópias: `bkp_pede_mural_20270101` e
+  `bkp_pede_payload_20270101` (com `_trocas`, `_novo` e `_md5`).
 - **⚕️ MEMED: CPF E CRM CORRIGIDOS NO FORMULÁRIO TAMBÉM VÃO (2027-01-01, v694; professor, 30/12: "Ok, acato").** O médico corrigia o CPF ou o CRM no Consultório e a receita seguia com o do
   primeiro cadastro. Agora o backend compara os três (nome, CPF e CRM com a UF) e manda só o que mudou. A Memed pode renovar o token quando o cadastro muda, e ele passou a ser lido de novo
   depois da troca. Se ela ainda mostrar o dado antigo, a tela avisa o médico. A documentação confirma a troca do CPF; a do CRM por esse caminho ela não confirma, e fica para conferir no

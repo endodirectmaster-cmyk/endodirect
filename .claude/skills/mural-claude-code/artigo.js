@@ -235,6 +235,9 @@ async function validar(pasta, opts) {
   }
   const sql = ok.length || falhas.length ? sqlGravar(ok, falhas, refazer) : '';
   P.gravarSql(pasta, sql);
+  // O caminho curto: textos pela tabela de espera, SQL pequeno (ver ponte.js, "CARGA PELA TABELA DE ESPERA").
+  const lote = P.loteEspera('mural');
+  const sqlEspera = P.gravarEspera(pasta, linhasSql(ok, falhas), sqlGravar(ok, falhas, refazer, lote));
   // Um SQL por artigo, ao lado do .fonte.json (o do lote leva o texto de até 5 páginas; este, de uma). Mesma guarda:
   // rodar os dois não grava duas vezes. O de um artigo que agora não passou é apagado do disco (não fica um velho).
   ok.forEach((o) => { porArq[o.arq] = sqlGravar([o], [], refazer); });
@@ -248,7 +251,7 @@ async function validar(pasta, opts) {
   if (ocultar.length) P.gravar(arqOc, ocultar);
   return { ok: ok.map((x) => x.sid + ' (' + x.base + (x.numeros_fora.length ? '; números a conferir: ' + x.numeros_fora.join(' ') : '') + ')'),
     falhas: falhas.map((x) => x.sid + ': ' + x.meta.motivo), ocultar: ocultar.map((x) => x.sid + ' — ' + x.motivo), recusas, sem_resposta: semResposta,
-    sql: sql ? path.join(pasta, 'gravar.sql') : '', sql_por_artigo: Object.keys(porArq).length, ocultar_sql: ocultar.length ? path.join(pasta, 'ocultar.sql') : '' };
+    sql: sql ? path.join(pasta, 'gravar.sql') : '', lote_espera: sqlEspera ? lote : '', sql_espera: sqlEspera, sql_por_artigo: Object.keys(porArq).length, ocultar_sql: ocultar.length ? path.join(pasta, 'ocultar.sql') : '' };
 }
 
 // `refazer`: grava POR CIMA de página que já está pronta (status ok). Existe desde 06/12/2026, quando
@@ -257,14 +260,18 @@ async function validar(pasta, opts) {
 // proíbe, e com razão: é onde se perde a guarda e a conferência por md5.
 // 🧨 Use só quando a FONTE melhorou (texto que chegou cortado, licença liberada). Refazer por gosto
 // apaga a página que o professor já pode ter revisado.
-function sqlGravar(ok, falhas, refazer) {
-  const linhas = ok.map((o) => ({ sid: o.sid, status: 'ok', card: o.card, pagina: o.pagina, base: o.base, meta: o.meta }))
-    .concat(falhas.map((f) => ({ sid: f.sid, status: 'falhou', card: null, pagina: null, base: null, meta: f.meta })));
+const linhasSql = (ok, falhas) => ok.map((o) => ({ sid: o.sid, status: 'ok', card: o.card, pagina: o.pagina, base: o.base, meta: o.meta }))
+  .concat(falhas.map((f) => ({ sid: f.sid, status: 'falhou', card: null, pagina: null, base: null, meta: f.meta })));
+// `lote`: lê as linhas da tabela de espera em vez de as levar escritas no SQL.
+function sqlGravar(ok, falhas, refazer, lote) {
+  const COLS = 'x(sid text, status text, card jsonb, pagina jsonb, base text, meta jsonb)';
+  const fonteV = lote ? `select x.* from public.endodirect_carga_espera e cross join lateral jsonb_to_record(e.dado) as ${COLS} where e.lote = ${P.q(lote)} and e.dado ? 'sid'`
+    : `select * from jsonb_to_recordset(${P.jbLinhas(linhasSql(ok, falhas))}) as ${COLS}`;
   const conf = ok.map((o) => '(' + [P.q(o.sid), P.q(o.md5_card), P.q(o.md5_pagina)].join(', ') + ')');
   return `-- Mural: ${ok.length} página(s) e ${falhas.length} falha(s) do Claude Code (artigo.js validar, ${new Date().toISOString()}).
 -- Uma transação: backup da linha anterior (ou null) em endodirect_tarefa_cc_bkp e upsert como o gravar() do lib. Guarda:
 -- página já pronta (status ok) não é sobrescrita${refazer ? ', EXCETO neste SQL: --refazer está ligado' : ''}. tentativas: +1 (sem_texto = 2).
-with v as (select * from jsonb_to_recordset(${P.jbLinhas(linhas)}) as x(sid text, status text, card jsonb, pagina jsonb, base text, meta jsonb)),
+with v as (${fonteV}),
 bkp as (
   insert into public.endodirect_tarefa_cc_bkp (etapa, chave, antes, md5_antes, motivo)
   select 'mural', v.sid, case when a.source_id is null then null else to_jsonb(a) end, case when a.source_id is null then null else md5(to_jsonb(a)::text) end, 'antes da gravação do Claude Code (linha nova: ' || v.status || ')'
@@ -279,7 +286,7 @@ on conflict (source_id) do update set status = excluded.status, card = excluded.
   tentativas = case when excluded.meta->>'motivo' = 'sem_texto' then 2 else a.tentativas + 1 end
 where a.status <> 'ok'${refazer ? ' or true' : ''}
 returning a.source_id, a.status, a.tentativas, (select count(*) from bkp) as backups;
-${conf.length ? `-- Conferência (mesma transação; é o resultado que o conector mostra): card e página gravados = os que a ferramenta montou; card com 'resultado'.
+${lote ? P.sqlEsvaziaEspera(lote, 'public.endodirect_mural_artigos', "a.status = e.dado->>'status' and a.card is not distinct from nullif(e.dado->'card', 'null'::jsonb) and a.pagina is not distinct from nullif(e.dado->'pagina', 'null'::jsonb)") : ''}${conf.length ? `-- Conferência (mesma transação; é o resultado que o conector mostra): card e página gravados = os que a ferramenta montou; card com 'resultado'.
 select v.sid, a.status, a.base, a.meta->>'modelo' as modelo, md5(a.card::text) = v.mc as card_confere, md5(a.pagina::text) = v.mp as pagina_confere,
   a.card ? 'resultado' as card_infografico
 from (values ${conf.join(',\n  ')}) v(sid, mc, mp) left join public.endodirect_mural_artigos a on a.source_id = v.sid;
