@@ -111,7 +111,7 @@ async function getMemedToken(p) {
   try { data = JSON.parse(raw); } catch (e) {}
   if (r.ok) {
     const token = data && data.data && data.data.attributes && data.data.attributes.token;
-    if (token) return token;
+    if (token) return { token, pendentes: [] };
     throw new Error('Token não retornado pela Memed.');
   }
   // Prescritor JÁ cadastrado para este id externo: em PRODUÇÃO o POST não
@@ -125,9 +125,9 @@ async function getMemedToken(p) {
       // O POST não mexe no prescritor já cadastrado: um nome corrigido depois do
       // 1º cadastro nunca chegava à Memed, e é esse nome que sai na receita
       // (23/11/2026: o nome do Google de um aluno veio errado e ficou gravado lá).
-      // Atualiza só quando mudou; falha aqui não impede abrir a prescrição.
-      if (prescritorMudou(ex.attrs, attributes)) await updateMemedPrescriber(externalId, qs, attributes);
-      return ex.token;
+      // Desde 01/01/2027 o CPF e o CRM corrigidos no formulário também vão.
+      // Atualiza só o que mudou; falha aqui não impede abrir a prescrição.
+      return sincronizaPrescritor(ex, externalId, qs, attributes);
     }
   }
   // Diagnóstico: status HTTP + corpo cru da Memed (revela a causa real).
@@ -153,6 +153,9 @@ async function getExistingMemedPrescriber(externalId, qs) {
       const attrs = (node && node.attributes) || null;
       const token = attrs && attrs.token;
       if (token) return { token, attrs };
+      // Resposta boa sem token: só os nomes dos campos (o corpo traz CPF e e-mail).
+      console.log('[memed-getexist] status=' + r.status + ' sem token, campos=' + Object.keys(attrs || {}).join(','));
+      return null;
     }
     console.log('[memed-getexist] status=' + r.status + ' body=' + String(raw).slice(0, 400));
   } catch (e) {
@@ -162,32 +165,73 @@ async function getExistingMemedPrescriber(externalId, qs) {
 }
 
 function normNome(s) { return String(s == null ? '' : s).trim().replace(/\s+/g, ' '); }
-// Sem os atributos (formato inesperado), tenta atualizar: o PATCH é inofensivo.
-function prescritorMudou(atual, novo) {
-  if (!atual || atual.nome == null) return true;
-  return normNome(atual.nome) !== normNome(novo.nome) || normNome(atual.sobrenome) !== normNome(novo.sobrenome);
+function soDigitos(s) { return String(s == null ? '' : s).replace(/\D/g, ''); }
+// CRM e UF como a Memed os devolve: `crm` e `uf` no GET; aceita também o objeto
+// `board` do cadastro. null = a resposta não trouxe o registro.
+function registroDe(a) {
+  const b = (a && a.board) || {};
+  const num = b.board_number != null ? b.board_number : (a && a.crm);
+  const uf = b.board_state != null ? b.board_state : (a && a.uf);
+  if (num == null && uf == null) return null;
+  return soDigitos(num).replace(/^0+/, '') + '/' + String(uf == null ? '' : uf).trim().toUpperCase();
+}
+// O que o formulário tem de diferente do cadastro da Memed.
+// Nome: sem os atributos (formato inesperado), tenta atualizar, porque o PATCH é
+// inofensivo. CPF e CRM: só quando a Memed mostra o valor que tem e ele é outro.
+function oQueMudou(atual, novo) {
+  const a = atual || {};
+  const nome = a.nome == null || normNome(a.nome) !== normNome(novo.nome) || normNome(a.sobrenome) !== normNome(novo.sobrenome);
+  const cpfVisivel = 'cpf' in a && !/[*x•]/i.test(String(a.cpf || ''));
+  const cpf = soDigitos(novo.cpf).length === 11 && cpfVisivel && soDigitos(a.cpf) !== soDigitos(novo.cpf);
+  const regNovo = registroDe({ board: novo.board }), regAtual = registroDe(a);
+  const crm = /^\d+\/[A-Z]{2}$/.test(regNovo || '') && regAtual !== null && regAtual !== regNovo;
+  return { nome, cpf, crm };
 }
 
-// Atualiza nome e sobrenome do prescritor já cadastrado (PATCH, JSON:API).
-// Só o nome: CPF e CRM ficam como a Memed validou no cadastro. O log leva só o
-// status e o título do erro, sem os dados do médico.
+// Leva à Memed o que o médico corrigiu no formulário e devolve o token vigente.
+// O nome vai num PATCH só dele: se a Memed recusar o CPF ou o CRM (por exemplo,
+// já cadastrado em outro prescritor), a correção do nome não se perde.
+// A Memed pode renovar o token quando o cadastro muda (doc do back-end), então,
+// depois de um PATCH aceito, ele é lido de novo. `pendentes` = CPF ou CRM que a
+// Memed ainda mostra como antes (recusou ou ainda vai validar): o front avisa o
+// médico, porque a receita pode sair com o dado antigo.
+async function sincronizaPrescritor(ex, externalId, qs, novo) {
+  const mudou = oQueMudou(ex.attrs, novo);
+  if (!mudou.nome && !mudou.cpf && !mudou.crm) return { token: ex.token, pendentes: [] };
+  let aceito = false;
+  if (mudou.nome) aceito = (await updateMemedPrescriber(externalId, qs, { nome: novo.nome, sobrenome: novo.sobrenome })) || aceito;
+  const registro = {};
+  if (mudou.cpf) registro.cpf = novo.cpf;
+  if (mudou.crm) registro.board = novo.board;
+  if (mudou.cpf || mudou.crm) aceito = (await updateMemedPrescriber(externalId, qs, registro)) || aceito;
+  const agora = aceito ? await getExistingMemedPrescriber(externalId, qs) : null;
+  const resta = agora ? oQueMudou(agora.attrs, novo) : mudou;
+  const pendentes = ['cpf', 'crm'].filter(function (c) { return mudou[c] && resta[c]; });
+  if (pendentes.length) console.log('[memed-patch] sem efeito em: ' + pendentes.join(','));
+  return { token: (agora && agora.token) || ex.token, pendentes };
+}
+
+// Atualiza só os campos enviados do prescritor já cadastrado (PATCH, JSON:API).
+// O external_id não vai no corpo: repetido, a Memed responde "já cadastrado".
+// O log leva os nomes dos campos, o status e o título do erro, sem os dados do
+// médico (os números do título são apagados).
 async function updateMemedPrescriber(externalId, qs, attributes) {
   const url = `${MEMED_API_BASE}/v1/sinapse-prescricao/usuarios/${encodeURIComponent(externalId)}?${qs}`;
-  const body = { data: { type: 'usuarios', attributes: { nome: attributes.nome, sobrenome: attributes.sobrenome } } };
+  const campos = '[memed-patch] campos=' + Object.keys(attributes).join(',');
   try {
     const r = await fetch(url, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json', Accept: 'application/vnd.api+json' },
-      body: JSON.stringify(body)
+      body: JSON.stringify({ data: { type: 'usuarios', attributes } })
     });
-    if (r.ok) { console.log('[memed-patch] status=' + r.status); return true; }
+    if (r.ok) { console.log(campos + ' status=' + r.status); return true; }
     const raw = await r.text().catch(() => '');
     let data = {};
     try { data = JSON.parse(raw); } catch (e) {}
     const e0 = data && data.errors && data.errors[0];
-    console.log('[memed-patch] status=' + r.status + ' erro=' + String((e0 && (e0.title || e0.code)) || '').slice(0, 120));
+    console.log(campos + ' status=' + r.status + ' erro=' + String((e0 && (e0.title || e0.code)) || '').replace(/\d[\d.\/-]{2,}/g, '#').slice(0, 120));
   } catch (e) {
-    console.log('[memed-patch] erro:', (e && e.message) || e);
+    console.log(campos + ' erro:', (e && e.message) || e);
   }
   return false;
 }
@@ -218,7 +262,7 @@ module.exports = async function handler(req, res) {
   if (!crm || !uf) return json(res, 400, { ok: false, error: 'Informe CRM e UF do prescritor.' });
 
   try {
-    const memedToken = await getMemedToken({
+    const prescritor = await getMemedToken({
       externalId: (user && user.id) || email,
       nome: b.nome || (user && user.user_metadata && user.user_metadata.name) || email,
       sobrenome: b.sobrenome || '',
@@ -228,7 +272,7 @@ module.exports = async function handler(req, res) {
       especialidade: b.especialidade ? String(b.especialidade).trim() : undefined,
       dataNascimento: b.nascimento ? String(b.nascimento).trim() : undefined
     });
-    return json(res, 200, { ok: true, configured: true, token: memedToken, color: MEMED_COLOR, script: MEMED_SCRIPT });
+    return json(res, 200, { ok: true, configured: true, token: prescritor.token, pendentes: prescritor.pendentes, color: MEMED_COLOR, script: MEMED_SCRIPT });
   } catch (error) {
     // Diagnóstico seguro: só comprimentos das chaves (NUNCA os valores, nem
     // fragmentos) + base. Homologação esperada: api-key=56, secret-key=55.

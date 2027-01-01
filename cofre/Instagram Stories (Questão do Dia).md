@@ -1,9 +1,49 @@
 ---
 tags: [cofre, integracoes, marketing]
-atualizado: 2026-12-21
+atualizado: 2027-01-01
 ---
 
 # Instagram Stories — "Questão do Dia"
+
+## ⏱️ STORY DAS 18H NÃO SAIU EM 23/12 E EM 29/12/2026 (CORRIGIDO EM 01/01/2027, 20:17 UTC)
+
+- **O que houve:** nos dois dias a questão trazia figura, e a tarefa diária (08:17) não agendou o story. A consulta que confere a arte passou do limite de 2 minutos do banco: 4 vezes
+  em 23/12 e 3 em 29/12 (`canceling statement due to statement timeout`, app `mgmt-api`). A questão saiu na plataforma normalmente.
+- **Causa:** o código da arte (FNV-1a) é calculado letra por letra, também sobre a figura, que fica guardada como texto (7 a 30 mil caracteres). A consulta antiga cruza a tabela inteira de
+  letras a cada passo. Em 21/11, 06/12 e 10/12, também com figura, ela ainda coube no limite.
+- **Correção:** a mesma conta com as letras num vetor, lido pela posição. Em 29/12: 15 questões (8 publicadas e as 7 da fila com figura) em 0,74 s, todas com o código igual ao da arte
+  guardada (v4). O formato da resposta é o mesmo; em 01/01 foi trocada só a consulta do passo 2 do texto da tarefa.
+- **Fila:** as próximas com figura são a 4ª (02/01), a 8ª, a 14ª, a 19ª, a 25ª, a 26ª e a 31ª.
+
+```sql
+with recursive g as materialized (select payload->'ig_stories' igs from public.endodirect_global_state where id='main'),
+q as materialized (
+  select x->>'id' id, x e from g, jsonb_array_elements(g.igs) x
+  where x->>'status'='posted' and (x->>'postedAt') ~ '^[0-9]+$'
+    and (to_timestamp((x->>'postedAt')::bigint/1000) at time zone 'America/Sao_Paulo')::date = (now() at time zone 'America/Sao_Paulo')::date
+  order by (x->>'postedAt')::bigint desc limit 1
+),
+t as materialized (
+  select chr(1)||coalesce(e->>'teem','')||chr(1)||coalesce(e->>'stem','')||chr(1)||coalesce(e->'options'->>'A','')||chr(1)||coalesce(e->'options'->>'B','')||chr(1)||coalesce(e->'options'->>'C','')||chr(1)||coalesce(e->'options'->>'D','')||chr(1)||coalesce(e->>'img','') s from q
+),
+c as materialized (select r.o, ascii(r.ch) cp from t, string_to_table(s, null) with ordinality r(ch,o)),
+u as (
+  select o, 1 k, case when cp>65535 then 55296+((cp-65536)>>10) else cp end x from c
+  union all select o, 2, 56320+((cp-65536)&1023) from c where cp>65535
+),
+a as materialized (select array_agg(x order by o,k) xs, count(*)::int n from u),
+v as (select d, (((((2166136261::bigint # 118) * 16777619) & 4294967295) # ascii(d)) * 16777619) & 4294967295 h0 from unnest(array['5','4','3','2']) d),
+h as (
+  select 0 i, (select h0 from v where d='5') h5, (select h0 from v where d='4') h4, (select h0 from v where d='3') h3, (select h0 from v where d='2') h2 from a
+  union all
+  select h.i+1, ((h.h5 # a.xs[h.i+1]) * 16777619) & 4294967295, ((h.h4 # a.xs[h.i+1]) * 16777619) & 4294967295,
+         ((h.h3 # a.xs[h.i+1]) * 16777619) & 4294967295, ((h.h2 # a.xs[h.i+1]) * 16777619) & 4294967295
+    from h, a where h.i < a.n
+)
+select (select id from q) id, (select e->'storyArte'->>'url' from q) arte_url, (select e->'storyArte'->>'hash' from q) arte_hash,
+  (select jsonb_build_object('v5', lpad(to_hex(h5),8,'0'), 'v4', lpad(to_hex(h4),8,'0'), 'v3', lpad(to_hex(h3),8,'0'), 'v2', lpad(to_hex(h2),8,'0'))
+     from h join a on a.n=h.i where exists (select 1 from q)) calculados;
+```
 
 ## 🩺 LOTE DO ADA 2027 E CONFERÊNCIA DA FILA (21/12/2026)
 

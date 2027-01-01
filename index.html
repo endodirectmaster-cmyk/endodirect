@@ -23924,9 +23924,14 @@ function prescPrewarm(){
     client.auth.getSession().then(function(res){
       var token=res&&res.data&&res.data.session&&res.data.session.access_token;if(!token)return;
       return fetch('/api/memed/token',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({nome:prescVal('memed-nome'),crm:crm,uf:uf.toUpperCase(),cpf:cpf,especialidade:esp,nascimento:nasc})})
-        .then(function(r){return r.json();}).then(function(d){if(d&&d.ok&&d.token)_prescWarm={token:d.token,color:d.color,script:d.script,sig:sig,ts:Date.now()};});
+        .then(function(r){return r.json();}).then(function(d){if(d&&d.ok&&d.token)_prescWarm={token:d.token,color:d.color,script:d.script,pendentes:d.pendentes,sig:sig,ts:Date.now()};});
     }).catch(function(){});
   }catch(e){}
+}
+// CPF ou CRM corrigido aqui e que a Memed ainda mostra como antes (recusou ou ainda vai validar).
+function prescAvisoPendente(p){
+  var n=(Array.isArray(p)?p:[]).map(function(c){return c==='cpf'?'CPF':c==='crm'?'CRM':'';}).filter(Boolean);
+  return n.length?' A Memed ainda não confirmou a correção do '+n.join(' e do ')+': confira os seus dados na receita antes de assinar.':'';
 }
 function prescMemedOpen(){
   var nome=prescVal('memed-nome'),crm=prescVal('memed-crm'),uf=prescVal('memed-uf').toUpperCase(),cpf=prescVal('memed-cpf');
@@ -23950,7 +23955,8 @@ function prescMemedOpen(){
   if(msg){msg.style.color='var(--t3)';msg.textContent='';}
   // Usa o token pré-aquecido (mesmo prescritor, < 3 min) e pula a ida ao backend.
   var warm=(_prescWarm&&_prescWarm.sig===prescSig()&&(Date.now()-_prescWarm.ts<180000))?_prescWarm:null;
-  var tokenP=warm?Promise.resolve({ok:true,token:warm.token,color:warm.color,script:warm.script}):
+  var aviso='';
+  var tokenP=warm?Promise.resolve({ok:true,token:warm.token,color:warm.color,script:warm.script,pendentes:warm.pendentes}):
     client.auth.getSession().then(function(res){
       var token=res&&res.data&&res.data.session&&res.data.session.access_token;
       if(!token)throw new Error('Sessão expirada. Entre novamente.');
@@ -23959,8 +23965,9 @@ function prescMemedOpen(){
     });
   tokenP.then(function(d){
     if(!d.ok||!d.token)throw new Error(d.error||'Falha ao conectar à Memed.');
+    aviso=prescAvisoPendente(d.pendentes);
     return prescMemedLaunch(d.token,d.color,d.script);
-  }).then(function(){if(msg){msg.style.color='var(--grn)';msg.textContent='Módulo Memed aberto.';}})
+  }).then(function(){if(msg){msg.style.color=aviso?'var(--yel)':'var(--grn)';msg.textContent='Módulo Memed aberto.'+aviso;}})
   .catch(function(e){_prescWarm=null;showErr('Erro: '+(e&&e.message||e));})
   .then(function(){var b=document.getElementById('memed-open');if(b){b.disabled=false;b.innerHTML='💊 Abrir prescrição';}});
 }

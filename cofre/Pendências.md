@@ -1,6 +1,6 @@
 ---
 tags: [cofre, pendencias]
-atualizado: 2026-12-28
+atualizado: 2027-01-01
 ---
 
 # Pendências
@@ -15,8 +15,16 @@ semaglutida pela bula brasileira (site bloqueado na rede da sessão).
 
 - ✅ **Robô da manhã derrubando o banco (professor, 28/12: "Acata as sugestões"):** funções no banco em 28/12 e código na v692 (ver `Decisões.md`).
 - ✅ **Breaking News só com fonte oficial (professor, 28/12: "Pode ajustar"):** dois avisos corrigidos no banco e alerta no painel na v693 (ver `Decisões.md`).
-- [ ] **Robô da manhã, primeira rodada (29/12, 10:30 UTC):** conferir os erros da Vercel, o e-mail de 3 dias (9 pessoas de uma vez, pela conta de 28/12) e se o banco não religou
-  (`pg_postmaster_start_time()`).
+- ✅ **Robô da manhã, primeira rodada com o código novo (29/12, 10:30 UTC):** 41 s, sem erro na Vercel nem no Postgres, e o banco não religou. Saíram 22 e-mails do toque de 3 dias
+  (ver `Decisões.md`).
+- ✅ **Story das 18h em dia de questão com figura:** consulta da tarefa diária trocada em 01/01, 20:17 UTC (ver `Decisões.md`). Falta ver o story de 02/01 agendado, depois das 08:30.
+- ✅ **MEMED: CPF e CRM corrigidos no formulário também vão (professor, 30/12: "Ok, acato"):** v694, em 01/01 (ver `Integrações.md`).
+- [ ] **MEMED, primeiro caso real:** procurar nos logs da Vercel `[memed-patch] campos=cpf` e `campos=board`. A documentação não confirma a troca do CRM por esse caminho.
+- **A acompanhar: aba do Safari sem sessão logo após o link de confirmação do e-mail (30/12, 00:17 UTC, 1 caso).** Conta nova criada no app do iPhone; o link abriu no Safari, o login entrou
+  (`endodirect_aparelho_entrar` com papel `authenticated`) e, 5 s depois, todas as chamadas daquela aba já saíam sem sessão: funções com 401 e quatro tentativas de salvar recusadas em
+  `endodirect_app_state`. Não houve `/auth/v1/logout`, e nada no código apaga a sessão nesse caminho. A pessoa entrou pelo app um minuto depois e tudo foi salvo. Os 9 cadastros por
+  e-mail confirmados desde 30/11 têm progresso salvo. **Se repetir:** procurar em `edge_logs` o `POST /rest/v1/endodirect_app_state` com 401 depois de um `GET /auth/v1/verify` do mesmo
+  navegador, e testar no WebKit.
 - ✅ **Capítulos, itens 67 a 125 e 55 ajustes (professor, 26/12: "Todas as correções"):** banco às 12:14 e 12:15 UTC e código na v691 (ver `Decisões.md`).
 - ✅ **E-mail de agradecimento pelo depoimento (professor, 28/12: "Pode mandar"):** enviado em 28/12, com o link do depoimento e a descrição que aparece no site.
 - ✅ **Capítulos, itens 32 a 66, 20 ajustes e título inteiro no card do Mural (professor, 24/12: "Pode aplicar tudo"):** banco em 24/12, 21:37 UTC, e
@@ -50,6 +58,9 @@ delegou a aprovação: publicar só com `VEREDITO: PUBLICAR`. Não dizer aos alu
   (ver `Decisões.md`). Conferido na rodada de 26/12: dois repetidos saíram sem escrita.
 - ✅ **Banco e Questão do Dia contra as correções 67 a 125 (professor, 28/12: "Acata as sugestões"):** 278 trocas em 175 questões, no ar em 28/12 (ver `Decisões.md`).
 - ✅ **Itens 126 a 134, 10 ajustes e as questões da lista (professor, 28/12: "Acata as sugestões"):** no ar em 28/12, com a base da IA na v692 (ver `Decisões.md`).
+- 🧨 **PERDA DE 30/12: as três listas abaixo (comentários antigos, itens 135 a 145 e itens 146 em diante) não existem mais.** Os arquivos estavam só na pasta de rascunho da sessão, e a
+  máquina foi trocada pelo serviço entre 12:46 e 19:45 UTC. O que estava no ar e no banco não mudou. Refazer só com o "sim" do professor, na ordem do risco clínico: fluxogramas da
+  gestante e crise de hipocalcemia, comentários com conduta insegura, itens 135 a 145 e o resto dos comentários (ver `Decisões.md`, 30/12).
 - [ ] **Comentários antigos do Banco (códigos até 1249): releitura terminada em 27/12, à espera do "pode".** 1.180 trocas em 613 questões das doze áreas (ver `Decisões.md`).
   A página está pronta e vai ao professor depois de 1º de janeiro, como combinado em 28/12. Duas questões ficam para ele decidir: ENDODIRECT-1108 (hipotireoidismo subclínico aos 76
   anos) e ENDODIRECT-917.

@@ -1,13 +1,26 @@
 ---
 tags: [cofre, decisoes]
-atualizado: 2026-12-28
+atualizado: 2027-01-01
 ---
 
 # Decisões
 
 Log de decisões de produto e técnicas (mais recentes no topo).
 
+## 2027-01
+- **⚕️ MEMED: CPF E CRM CORRIGIDOS NO FORMULÁRIO TAMBÉM VÃO (2027-01-01, v694; professor, 30/12: "Ok, acato").** O médico corrigia o CPF ou o CRM no Consultório e a receita seguia com o do
+  primeiro cadastro. Agora o backend compara os três (nome, CPF e CRM com a UF) e manda só o que mudou. A Memed pode renovar o token quando o cadastro muda, e ele passou a ser lido de novo
+  depois da troca. Se ela ainda mostrar o dado antigo, a tela avisa o médico. A documentação confirma a troca do CPF; a do CRM por esse caminho ela não confirma, e fica para conferir no
+  primeiro caso real. Detalhes em `Integrações.md`.
+- **⏱️ STORY DAS 18H EM DIA DE QUESTÃO COM FIGURA (2027-01-01, 20:17 UTC).** A consulta da tarefa diária das 08:17 foi trocada pela que lê as letras num vetor; o resto do texto da tarefa
+  ficou igual, letra por letra (conferido pelo md5). A questão de 01/01 deu o mesmo código da arte guardada. Primeira questão com figura depois da troca: 02/01.
+
 ## 2026-12
+- **🧨 TRÊS LISTAS PRONTAS PERDIDAS NA TROCA DE MÁQUINA (2026-12-30).** O serviço que hospeda a sessão trocou a máquina entre 12:46 e 19:45 UTC, e a pasta de rascunho foi junto. Estavam só ali:
+  os comentários antigos (1.180 trocas em 613 questões), os itens 135 a 145 (255 trocas, 123 questões e a parte do aplicativo) e os itens 146 em diante (347 trocas). Conferido: não há cópia
+  em `endodirect_carga_espera`, nas tabelas `bkp_`, no repositório nem nas páginas publicadas. Nada do que estava no ar mudou. Da lista 135 a 145, a parte pública segue no ar e serve de modelo.
+  - **Regra:** trabalho pronto à espera do "pode", ou parado no meio, vai para `endodirect_carga_espera` (tabela privada, um lote por lista) no mesmo dia, a cada leitura terminada. A pasta de
+    rascunho é só para o que se refaz em minutos. O repositório é público e não serve para conteúdo pago.
 - **📰 BREAKING NEWS COM LINK DE IMPRENSA: LINK TROCADO E ANVISA LIDA DIRETO (2026-12-28, 21:00 UTC).** O aviso da insulina semanal (Onswick, efsitora alfa) abria a Âncora1. Não veio do
   robô: um administrador publicou pelo painel às 16h54, com a fonte "Diário Oficial da União" e o link de imprensa. O link passou a ser o da notícia da Anvisa; só ele mudou, e a
   notificação não saiu de novo (a chave dela é o horário do aviso). Cópia em `endodirect_tarefa_cc_bkp`, etapa `aviso_link`.
@@ -31,8 +44,10 @@ Log de decisões de produto e técnicas (mais recentes no topo).
   - **Código (v692):** duas linhas do núcleo da IA (obesidade pediátrica e diabetes no hospital), a base de consulta dos mesmos temas e o robô da manhã.
   - **Robô da manhã (20:23 UTC no banco; código na v692):** cada etapa lê só as chaves de que precisa e grava só o que mudou, por três funções do banco, só para a chave do servidor
     (`supabase/robo-da-manha.sql`). A marca do e-mail vem antes do envio: sem marca, ninguém recebe naquele dia e é alvo no seguinte. O toque de 3 dias, parado desde 12/12, volta. A
-    busca de assinantes parados deixou de aceitar conta comum (ver `Segurança e Exposição de Dados.md`). Ensaio com volta atrás antes de criar as funções. **A conferir em 29/12, 10:30
-    UTC:** primeira rodada, com 9 e-mails do toque de 3 dias de uma vez (eram 19 em 25/12).
+    busca de assinantes parados deixou de aceitar conta comum (ver `Segurança e Exposição de Dados.md`). Ensaio com volta atrás antes de criar as funções. **Primeira
+    rodada conferida (29/12, 10:30 UTC):** durou 41 s (antes, cerca de 80 s), sem erro na Vercel nem no Postgres, e o banco não religou. Boletim, notificação e Questão do Dia saíram, e a
+    questão entrou uma vez só no Banco. O toque de 3 dias foi a 22 pessoas, e não às 9 da conta de 28/12: para 14 delas, o intervalo de 21 dias desde o último lembrete (08/12) terminou
+    neste dia. Nenhuma das 22 usou a plataforma nos 3 dias anteriores, nenhuma está descadastrada e nenhuma marca antiga se perdeu.
 - **🩺 OSCE: 19 CASOS CORRIGIDOS (2026-12-27, 07:13 UTC, só banco).** O principal é `feminina-menopausa-01`: a etapa do câncer de mama aceitava o fezolinetanto sozinho
   para as ondas de calor, e a bula europeia não o recomenda durante o tratamento do câncer de mama, porque os estudos não incluíram essas mulheres. A resposta esperada
   passa a ser venlafaxina ou outra opção estudada, e o fezolinetanto entra na lista de erros. Nos outros: fármaco sem registro no Brasil com a nota de como se faz,

@@ -2642,6 +2642,17 @@ try {
   fail('regressão do nome do prescritor na Memed (api/memed/token.js, prescSig no index.html) falhou:\n' + out);
 }
 
+// 🧨 CPF E CRM DO PRESCRITOR NA MEMED (01/01/2027). O médico corrigia o CPF ou o CRM no
+//     formulário e a receita seguia com o do 1º cadastro. Agora vai só o que mudou, o token
+//     é lido de novo e a tela avisa quando a Memed ainda mostra o dado antigo.
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-memed-prescritor-registro.js')], { stdio: 'pipe' });
+  ok('Memed: CPF e CRM corrigidos vão no PATCH, só o que mudou, token relido, aviso ao médico e log sem dado dele');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('regressão do CPF e do CRM do prescritor na Memed (api/memed/token.js, prescMemedOpen no index.html) falhou:\n' + out);
+}
+
 // 🧨 SÓCIO-FUNDADOR ENCERRA NA BLACK FRIDAY (30/11/2026 23h59). O cupom desliga sozinho
 //     na hora (FOUNDER_ATE em lib/founder.js), recusa sem cobrar e as faixas do site somem.
 try {

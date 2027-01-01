@@ -510,6 +510,10 @@ oculto, a discussão ficou órfã e precisa ser retirada.
      janelas do radar). Devolva uma linha: gravados, ocultados, recusados, segurados com o motivo, e a conferência."
   Assim o SQL grande (o texto vai inteiro nele) não passa pela conversa principal. Sem o conector no subagente, ele devolve
   o caminho do `gravar.sql` e a principal roda.
+- **Radar com leitura enxuta (30/12/2026):** `python3 -I $F/leitura.py` tira o resultado do SQL da conversa para o arquivo (`extrai`), mostra só os
+  abstracts escolhidos (`resumos`), monta `aluno.md` e `fonte.md` para os dois leitores (`monta`) e aplica as correções deles (`aplica`). Cada leitor recebe
+  esses dois arquivos, e não o `lote.md` inteiro. O pente fino grava por lote (`validar <pasta>/lote-N` → `lote-N/gravar.sql`), porque o SQL junto não cabe
+  bem numa chamada.
 - Pouco trabalho (até ~10 itens do radar, 1–2 lotes do Mural, 1 discussão): a principal escreve; o revisor e o leitor do
   pente fino continuam sendo dois agentes diferentes, com todas as etapas do dia num pedido só.
 - Limite de uso curto: publica-se menos, nunca com menos leituras. O que não couber fica para o dia seguinte.

@@ -1,6 +1,6 @@
 ---
 tags: [cofre, dados, supabase]
-atualizado: 2026-12-28
+atualizado: 2026-12-29
 ---
 
 # Dados e Supabase
@@ -212,6 +212,7 @@ Armadilhas de redação da chamada, já pagas:
 - **Conserto no ar em 28/12 (banco às 20:23 UTC, código na v692):** `lib/estado-global.js` tem `buscaPartes` (traz só as chaves pedidas), `gravaPartes` (manda só o que mudou, por
   `endodirect_robo_gravar`, que recusa chave editorial) e `marcaEnvios` (anota em `trial_emails` por `endodirect_robo_marcar`, **antes** do e-mail). As contagens dos e-mails vêm de
   `endodirect_robo_contagens`. Nada a gravar, nenhuma gravação. A leitura da rodada cai de 273 MB para cerca de 25 MB, e a gravação, de 126 MB para cerca de 4 MB (calculado em 25/12).
+  **Primeira rodada, em 29/12:** 41 s, todas as chamadas com 200, sem erro no Postgres e sem queda. Nove leituras, todas por chave; nenhuma leitura nem gravação do acervo inteiro.
 - **Regra para código novo do servidor:** nunca regravar o `payload` inteiro; chave nova do robô entra na lista fechada de `endodirect_robo_gravar`. Teste: `scripts/test-robo-da-manha.js`.
 - **Como conferir uma queda:** `query_logs` em `postgres_logs` com `event_message ilike '%database system was interrupted%'`, uma janela de 24 h por vez, e
   `pg_postmaster_start_time()`.
