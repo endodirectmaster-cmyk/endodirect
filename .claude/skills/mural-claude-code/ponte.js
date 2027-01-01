@@ -194,11 +194,14 @@ function textos(o, acc) {
   else if (typeof o === 'object') Object.keys(o).forEach((k) => textos(o[k], a));
   return a;
 }
+// O aluno nunca lê sobre o material que quem escreve recebeu. Em 01/01/2027 havia 15 textos no ar com "o texto fornecido está
+// truncado na seção…" (o artigo ia cortado, ver TETO_LEITURA). "Curva truncada em 5 anos" e "forma truncada" continuam valendo.
+const TEXTO_RECEBIDO = /texto (integral )?(fornecido|recebido|enviado|disponível|disponibilizado)|(trecho|excerto) (fornecido|recebido|enviado|disponível|disponibilizado)|texto[^.]{0,40} truncado/i;
 function vetadaEm(o) {
   const { temVetada, temVetadaCard } = lib('mural-artigo.js');
   // "FT4"/"FT3" (o professor quer "T4 livre") e "pede/pedem" no lugar de exigir, indicar ou recomendar (varredura de 01/01/2027:
   // 84 em páginas e discussões, quase todas "os autores pedem estudos"). Aqui não há paciente que pede: a palavra nunca cabe.
-  const ft4 = (s) => /\bF\s?T[34]\b/.test(s) || /(^|[^\wÀ-ÿ])pedem?(?![\wÀ-ÿ])/i.test(s);
+  const ft4 = (s) => /\bF\s?T[34]\b/.test(s) || /(^|[^\wÀ-ÿ])pedem?(?![\wÀ-ÿ])/i.test(s) || TEXTO_RECEBIDO.test(s);
   // O jargão de IA de 07/12/2026 vale no card (o que o professor lê); na página, a régua é a de sempre.
   const card = o && typeof o === 'object' && !Array.isArray(o) && o.card ? o.card : null;
   const resto = card ? Object.assign({}, o, { card: null }) : o;

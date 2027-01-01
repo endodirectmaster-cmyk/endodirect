@@ -77,8 +77,10 @@ delegou a aprovação: publicar só com `VEREDITO: PUBLICAR`. Não dizer aos alu
   erradas e passa dela em 30 letras ou mais; 378 são da mesma leva, códigos 1500 a 2049. Nas provas oficiais são 4 em 1.050, e na fila da Questão do Dia, nenhuma. O
   conserto é reescrever só as alternativas, sem mudar a letra nem a conduta, com as três leituras. Só com o "pode", porque mexe em muitas questões.
 
-- [ ] **Mural: 33 páginas escritas com o artigo cortado** (30/11 a 01/01; 22 com mais de 7.000 palavras, 11 entre 5.500 e 7.000). Ler só a parte que faltou de cada artigo e
-  completar segurança, limitações e conclusão da página. Conteúdo de rotina, não depende de "pode"; um agente por leva de dez, com as outras duas leituras.
+- [ ] **Mural: 64 páginas e 59 discussões no ar foram escritas com o artigo cortado** (93 artigos, medido em 01/01/2027 com o texto do PMC; a primeira conta, de 33 páginas, só via as do
+  Claude Code). São 64 das 133 páginas e 59 das 210 discussões com texto integral que aparecem no Mural, também as que a API escreveu antes de 30/11. Faltou a discussão ou as limitações em 46
+  páginas, a conclusão em 58 e parte dos resultados em 8. **Quinze textos diziam ao aluno que "o texto fornecido está truncado"**: são os primeiros. Um redator lê a parte que faltou e muda o
+  mínimo; revisor e pente fino leem só as mudanças. Conteúdo de rotina, não depende de "pode".
 - ✅ **"Pede" e "pedem" no sentido de exigir:** varridos em 01/01/2027 (ver `Decisões.md`). Falta só o texto do núcleo da IA (`CLINICAL_GUIDELINES`), que não muda sem o "pode".
 
 ## ❓ PERGUNTAS AO PROFESSOR DEPOIS DA SEGUNDA LEVA (22/12/2026)

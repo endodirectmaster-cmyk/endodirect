@@ -305,6 +305,11 @@ const news = require(path.join(RAIZ, 'lib', 'news.js'));
     ok('a discussão também recebe o artigo inteiro', /FIM DO ARTIGO/.test(D.montarPrompt(it, ft, P.TETO_LEITURA)));
   }
 
+  // ---- o aluno não lê sobre o texto que quem escreve recebeu (01/01/2027) ------------------------------------------
+  ['O texto fornecido está truncado na seção de limitações.', 'Os resultados não constam do trecho disponível.', 'O texto integral fornecido está truncado.',
+    'O texto está truncado antes dessa seção.'].forEach((s) => ok('recusa: ' + s, !!P.vetadaEm({ pagina: { limitacoes: [s] } })));
+  ['A curva foi truncada em 5 anos.', 'A forma truncada da inibina não tem atividade.', 'O fármaco está disponível no Brasil.'].forEach((s) => ok('aceita: ' + s, !P.vetadaEm({ pagina: { limitacoes: [s] } })));
+
   // ---- "pede/pedem" (01/01/2027): os autores recomendam, o quadro exige ----------------------------------------------
   ok('"pedem" no card é recusado', !!P.vetadaEm({ card: { frase: 'Os autores pedem novos estudos.' } }));
   ok('"Pede" na página é recusado', !!P.vetadaEm({ pagina: { discussao: ['Pede cautela na interpretação.'] } }));
