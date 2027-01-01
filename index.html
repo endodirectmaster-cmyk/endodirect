@@ -39200,8 +39200,11 @@ function muralTipoMeta(a,c){
     var fase=String((c&&(c.fase||c.fase_ensaio))||'').replace(/[^0-9]/g,'');
     m.rot=fase?('fase '+fase):'randomizado';
     // Seguimento aberto antes × depois não é a evidência de um randomizado: 3 bolinhas (professor, 07/12/2026).
-    if(String((c&&c.resultado_tipo)||'')==='extensao'){m.rot='extensão aberta';m.nivel=3;}
+    // Ensaio de braço único também é antes × depois, mas não é extensão de outro ensaio (01/01/2027, pralsetinibe).
+    if(String((c&&c.resultado_tipo)||'')==='extensao'){m.rot=/bra[cç]o [uú]nico/i.test(String((c&&c.pe)||''))?'braço único':'extensão aberta';m.nivel=3;}
   }
+  // O rodapé não chama de narrativa a revisão que o card descreve de outro jeito ("Revisão de coortes populacionais").
+  if(t==='revisao'&&/^revis/i.test(String((c&&c.pe)||''))&&!/narrativ/i.test(c.pe))m.rot='revisão';
   if(t==='metanalise'){
     var b=muralPlain(String((c&&c.metanalise_base)||''));
     // Subtipo curto no rodapé, para caber numa linha ao lado das bolinhas (professor, 07/12/2026).
