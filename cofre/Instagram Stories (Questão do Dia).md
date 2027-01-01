@@ -1,18 +1,18 @@
 ---
 tags: [cofre, integracoes, marketing]
-atualizado: 2026-12-29
+atualizado: 2027-01-01
 ---
 
 # Instagram Stories — "Questão do Dia"
 
-## ⏱️ STORY DAS 18H NÃO SAIU EM 23/12 E EM 29/12/2026 (CORREÇÃO PRONTA, APLICAR EM 01/01)
+## ⏱️ STORY DAS 18H NÃO SAIU EM 23/12 E EM 29/12/2026 (CORRIGIDO EM 01/01/2027, 20:17 UTC)
 
 - **O que houve:** nos dois dias a questão trazia figura, e a tarefa diária (08:17) não agendou o story. A consulta que confere a arte passou do limite de 2 minutos do banco: 4 vezes
   em 23/12 e 3 em 29/12 (`canceling statement due to statement timeout`, app `mgmt-api`). A questão saiu na plataforma normalmente.
 - **Causa:** o código da arte (FNV-1a) é calculado letra por letra, também sobre a figura, que fica guardada como texto (7 a 30 mil caracteres). A consulta antiga cruza a tabela inteira de
   letras a cada passo. Em 21/11, 06/12 e 10/12, também com figura, ela ainda coube no limite.
 - **Correção:** a mesma conta com as letras num vetor, lido pela posição. Em 29/12: 15 questões (8 publicadas e as 7 da fila com figura) em 0,74 s, todas com o código igual ao da arte
-  guardada (v4). O formato da resposta é o mesmo; troca-se só a consulta do passo 2 do texto da tarefa.
+  guardada (v4). O formato da resposta é o mesmo; em 01/01 foi trocada só a consulta do passo 2 do texto da tarefa.
 - **Fila:** as próximas com figura são a 4ª (02/01), a 8ª, a 14ª, a 19ª, a 25ª, a 26ª e a 31ª.
 
 ```sql

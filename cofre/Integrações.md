@@ -73,12 +73,21 @@ Chat IA, simulador de casos, prescrição (treino) e o radar (`summarizeWithAI`)
   cadastrado") e o backend só buscava o token pelo GET. Um nome corrigido depois do 1º cadastro nunca chegava à
   Memed, e é ele que sai impresso na receita (caso real: o nome do Google de um aluno veio escrito errado). Agora
   `api/memed/token.js` compara o nome do GET com o enviado e, se mudou, manda **PATCH** `/v1/sinapse-prescricao/
-  usuarios/<external_id>` só com `nome`/`sobrenome` (CPF e CRM ficam como a Memed validou). Falha no PATCH não
+  usuarios/<external_id>` só com `nome`/`sobrenome` (CPF e CRM: ver o item seguinte). Falha no PATCH não
   impede abrir a prescrição; o log `[memed-patch]` leva só status e título do erro. O formato do PATCH saiu do
   padrão JSON:API da Memed (a doc não abre daqui: o DNS de doc.memed.com.br é bloqueado), então **confira nos logs
   da Vercel** o primeiro `[memed-patch] status=` em produção. No front, o nome entra na assinatura do token
   pré-aquecido (`prescSig`), senão o nome corrigido reaproveitava o token antigo. Teste:
   `scripts/test-memed-prescritor-nome.js`.
+- **CPF e CRM do prescritor (01/01/2027, v694; professor: "Ok, acato"):** corrigidos no formulário do Consultório, também vão à Memed, e só o que mudou.
+  - **Documentação** ("Usuário Prescritor", lida pela busca, porque o site não abre da sessão): o PATCH leva em `data.attributes` só os campos a trocar, e o exemplo de lá é o do CPF. O GET
+    devolve `cpf`, `crm` e `uf`. O registro vai como no cadastro, no objeto `board`; a página de atualização **não diz** que ele é aceito ali. O `external_id` repetido no corpo dá "já
+    cadastrado", então nunca vai. O token pode ser renovado quando o cadastro muda: depois de um PATCH aceito, o backend lê o token de novo (antes devolvia o antigo, também na troca de nome).
+  - **Dois pedidos:** um para o nome e outro para CPF e CRM, para a recusa de um não perder o outro. Sem o valor atual na resposta (ou com ele mascarado), nada vai.
+  - **Aviso ao médico:** se a Memed ainda mostra o CPF ou o CRM antigo (recusou ou vai validar no CFM), a linha embaixo do botão diz que a correção não foi confirmada e que ele confira a
+    receita antes de assinar. A prescrição abre do mesmo jeito.
+  - **Conferir em produção:** o primeiro `[memed-patch] campos=cpf` e o primeiro `campos=board` nos logs da Vercel. Se `campos=board` vier recusado, a troca do CRM só sai pela conta do médico
+    na Memed ou pelo suporte dela (um CRM já usado em outra conta também é recusado). Teste: `scripts/test-memed-prescritor-registro.js`.
 - **Protocolos da conta Memed do próprio médico (23/11/2026):** o prescritor que a plataforma cadastra é outro
   usuário Memed (external_id = id do Supabase), então os protocolos da conta Memed pessoal não aparecem sozinhos.
   Segundo a central de ajuda da Memed ("Posso sincronizar a minha conta Memed ao prontuário?"), o médico sincroniza

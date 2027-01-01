@@ -1,11 +1,19 @@
 ---
 tags: [cofre, decisoes]
-atualizado: 2026-12-30
+atualizado: 2027-01-01
 ---
 
 # Decisões
 
 Log de decisões de produto e técnicas (mais recentes no topo).
+
+## 2027-01
+- **⚕️ MEMED: CPF E CRM CORRIGIDOS NO FORMULÁRIO TAMBÉM VÃO (2027-01-01, v694; professor, 30/12: "Ok, acato").** O médico corrigia o CPF ou o CRM no Consultório e a receita seguia com o do
+  primeiro cadastro. Agora o backend compara os três (nome, CPF e CRM com a UF) e manda só o que mudou. A Memed pode renovar o token quando o cadastro muda, e ele passou a ser lido de novo
+  depois da troca. Se ela ainda mostrar o dado antigo, a tela avisa o médico. A documentação confirma a troca do CPF; a do CRM por esse caminho ela não confirma, e fica para conferir no
+  primeiro caso real. Detalhes em `Integrações.md`.
+- **⏱️ STORY DAS 18H EM DIA DE QUESTÃO COM FIGURA (2027-01-01, 20:17 UTC).** A consulta da tarefa diária das 08:17 foi trocada pela que lê as letras num vetor; o resto do texto da tarefa
+  ficou igual, letra por letra (conferido pelo md5). A questão de 01/01 deu o mesmo código da arte guardada. Primeira questão com figura depois da troca: 02/01.
 
 ## 2026-12
 - **🧨 TRÊS LISTAS PRONTAS PERDIDAS NA TROCA DE MÁQUINA (2026-12-30).** O serviço que hospeda a sessão trocou a máquina entre 12:46 e 19:45 UTC, e a pasta de rascunho foi junto. Estavam só ali:

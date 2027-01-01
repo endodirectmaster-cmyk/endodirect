@@ -1,6 +1,6 @@
 ---
 tags: [cofre, pendencias]
-atualizado: 2026-12-30
+atualizado: 2027-01-01
 ---
 
 # Pendências
@@ -17,10 +17,9 @@ semaglutida pela bula brasileira (site bloqueado na rede da sessão).
 - ✅ **Breaking News só com fonte oficial (professor, 28/12: "Pode ajustar"):** dois avisos corrigidos no banco e alerta no painel na v693 (ver `Decisões.md`).
 - ✅ **Robô da manhã, primeira rodada com o código novo (29/12, 10:30 UTC):** 41 s, sem erro na Vercel nem no Postgres, e o banco não religou. Saíram 22 e-mails do toque de 3 dias
   (ver `Decisões.md`).
-- [ ] **Story das 18h em dia de questão com figura:** trocar a consulta da tarefa diária em 01/01, depois das 17h, quando o limite semanal renova (a próxima questão com figura é a de
-  02/01). Consulta pronta e testada em `Instagram Stories (Questão do Dia).md`.
-- [ ] **MEMED: enviar também o CPF e o CRM quando o médico os corrigir no formulário (professor, 30/12: "Ok, acato"):** fazer em 01/01, depois das 17h. Hoje `prescritorMudou` só compara o
-  nome, e `updateMemedPrescriber` só manda nome e sobrenome (`api/memed/token.js`). Antes, conferir quais campos a MEMED aceita trocar.
+- ✅ **Story das 18h em dia de questão com figura:** consulta da tarefa diária trocada em 01/01, 20:17 UTC (ver `Decisões.md`). Falta ver o story de 02/01 agendado, depois das 08:30.
+- ✅ **MEMED: CPF e CRM corrigidos no formulário também vão (professor, 30/12: "Ok, acato"):** v694, em 01/01 (ver `Integrações.md`).
+- [ ] **MEMED, primeiro caso real:** procurar nos logs da Vercel `[memed-patch] campos=cpf` e `campos=board`. A documentação não confirma a troca do CRM por esse caminho.
 - **A acompanhar: aba do Safari sem sessão logo após o link de confirmação do e-mail (30/12, 00:17 UTC, 1 caso).** Conta nova criada no app do iPhone; o link abriu no Safari, o login entrou
   (`endodirect_aparelho_entrar` com papel `authenticated`) e, 5 s depois, todas as chamadas daquela aba já saíam sem sessão: funções com 401 e quatro tentativas de salvar recusadas em
   `endodirect_app_state`. Não houve `/auth/v1/logout`, e nada no código apaga a sessão nesse caminho. A pessoa entrou pelo app um minuto depois e tudo foi salvo. Os 9 cadastros por
