@@ -13,6 +13,8 @@ semaglutida pela bula brasileira (site bloqueado na rede da sessão).
 
 ## 📌 À ESPERA DO "PODE" (24/12/2026)
 
+- [ ] **Seta do card do Mural no celular (imagem do antes e depois enviada em 01/01, 22:29 UTC):** em 8 dos 25 cards novos a seta do meio cobre parte do texto. Correção pronta, só no CSS:
+  `@media (hover:none)`, botão de 2 rem centrado na borda do card (`left`/`right` de −0,85 rem), com a área de toque ampliada por `::before`.
 - ✅ **Robô da manhã derrubando o banco (professor, 28/12: "Acata as sugestões"):** funções no banco em 28/12 e código na v692 (ver `Decisões.md`).
 - ✅ **Breaking News só com fonte oficial (professor, 28/12: "Pode ajustar"):** dois avisos corrigidos no banco e alerta no painel na v693 (ver `Decisões.md`).
 - ✅ **Robô da manhã, primeira rodada com o código novo (29/12, 10:30 UTC):** 41 s, sem erro na Vercel nem no Postgres, e o banco não religou. Saíram 22 e-mails do toque de 3 dias
