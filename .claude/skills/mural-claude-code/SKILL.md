@@ -308,6 +308,10 @@ corte é da ferramenta.
    de publicação do PubMed ou do Europe PMC, DOI do NEJM, página "L" da Oxford, título, tipo de estudo): não viram lote;
    vão para `$T/mural/ocultar.json` e `$T/mural/ocultar.sql` (radar_hidden com backup, `radar_oculto`). Rode o
    `ocultar.sql` fora das janelas do radar (ele mexe no payload) e confira `confere` true.
+   O texto vai **inteiro** (`TETO_LEITURA`; até 31/12/2026 ele era cortado em 45.000 caracteres e o redator não via o fim do
+   artigo) e traz, depois do corpo, **o conflito de interesses e o financiamento** declarados. Estudo pago pelo fabricante ou com
+   autor empregado dele: uma frase nas limitações, com o nome da empresa. O texto do aluno nunca fala do material recebido
+   ("texto fornecido", "trecho disponível", "truncado"); a ferramenta recusa.
 3. Escrever: um subagente por lote, no máximo 3 ao mesmo tempo, pelo protocolo da seção 7 (com 1 ou 2 lotes, escreva
    você; as duas leituras seguintes são sempre de outros agentes). Para cada artigo, `<pasta do lote>/<slug>.resposta.json` = exatamente `{"card":{…},"pagina":{…}}`.
    - O card-infográfico é obrigatório: `titulo_card`, `objetivo`, `desfecho`, `resultado` com `grafico` ou `numeros`,

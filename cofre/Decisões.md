@@ -13,6 +13,9 @@ Log de decisões de produto e técnicas (mais recentes no topo).
   `TETO_LEITURA` (200.000, em `ponte.js`); o teto do servidor não mudou. Teste em `test-tarefa-claude-code-regras.js`. **Medido no mesmo dia:**
   64 das 133 páginas e 59 das 210 discussões com texto integral no Mural saíram de artigo cortado (o teto é antigo e valia também para a API), e 15 delas diziam isso ao aluno. Ver `Pendências.md`.
   Lição: **o texto do aluno nunca fala do material que quem escreve recebeu** ("texto fornecido", "trecho disponível", "truncado"); `vetadaEm` passa a recusar.
+- **💰 CONFLITO DE INTERESSE E FINANCIAMENTO CHEGAM A QUEM ESCREVE (2027-01-01).** Ficam fora do corpo do artigo no PMC e nunca iam para o lote: uma revisão da eneboparatida paga pelo
+  fabricante, com quatro autores empregados dele, sairia sem essa informação. `parseDeclaracoes` (`lib/fulltext.js`) lê as duas declarações, e a regra de escrita é uma frase nas limitações,
+  com o nome da empresa, só quando há vínculo.
 - **🧹 VARREDURA DE EXPRESSÕES ADIADA EM 28/12, FEITA (2027-01-01, 20:52 UTC).** 116 trocas em 101 textos: "derruba" (reduz, compromete, invalida), "gargalo" (obstáculo), "liga" de associação,
   "jornada", "insights" em título traduzido, "cai em prova" fora dos blocos de prova, "o que importa". Uma delas era erro de verdade: no comentário da ENDODIRECT-1684, a SOMP "não vira"
   (era "não causa virilização"). Cópias em `bkp_jargao_20270101` (com `_trocas`, `_novo`, `_md5`). `checa-jargao.js` passou a acusar as quatro primeiras famílias; exceções novas em
