@@ -101,7 +101,7 @@ ok(/data-pod-key="'\+esc\(podKey\(p\)\)\+'"/.test(corpo('podCardHTML')) && /podB
 ok(/var PERSONAL_STATE_KEYS=\[[^\]]*'podOuvidos'/.test(html), '🧨 podOuvidos tem de ser chave PESSOAL (sincroniza entre aparelhos e não vai para o estado geral)');
 ok(/podOuvidos:DB\.podOuvidos,/.test(html) && /lsSet\('podOuvidos',DB\.podOuvidos\);/.test(corpo('persist')), 'podOuvidos vai para o servidor e fica no aparelho');
 ok(/if\(payload\.podOuvidos&&typeof payload\.podOuvidos==='object'&&!Array\.isArray\(payload\.podOuvidos\)\)DB\.podOuvidos=payload\.podOuvidos;/.test(html), 'o estado do servidor aplica os ouvidos');
-ok(/DB\.lidos=\{\};DB\.podOuvidos=\{\};\}catch\(e\)\{\}/.test(html), 'ao sair da conta, os ouvidos são limpos do aparelho');
+ok(/PERSONAL_STATE_KEYS\.concat\(\[[^\]]*\]\)\.forEach\(function\(k\)\{lsSet\(k,null\);\}\);/.test(html) && /DB\.lidos=\{\};DB\.podOuvidos=\{\};/.test(html), 'ao sair da conta, os ouvidos são limpos do aparelho');
 ok(/if\(podOcultaOuvidos\)\{if\(podOuvido\(ep\)\)podOcultaOuvidos=false;else lista=lista\.filter\(function\(p\)\{return !podOuvido\(p\);\}\);\}/.test(corpo('podcastAbrirEpisodio')), '🧨 abrir um episódio pelo Mural com "Ocultar os já ouvidos" ligado acha a página certa (e mostra o episódio mesmo se já ouvido)');
 ok(/> Ocultar os já ouvidos<\/label>/.test(corpo('podProgHTML')) && !/Esconder/.test(corpo('podProgHTML')+corpo('renderPodcasts')), 'a opção diz "Ocultar os já ouvidos" (professor, 27/11/2026: "Trocar esconder por ocultar")');
 ok(/\.pod-ouvido-tag\{/.test(html) && /\.pod-prog \.pod-oculta\{/.test(html), 'CSS do selo e da opção de esconder');

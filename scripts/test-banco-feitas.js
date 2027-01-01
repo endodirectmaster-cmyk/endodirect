@@ -140,7 +140,7 @@ const Q = { code: 'ADR-01', stem: 'Paciente com hipercortisolismo…', area: 'Ad
     ok(/qotd:DB\.qotd,feitas:DB\.feitas,/.test(corpo('userStatePayload')), 'userStatePayload: feitas vai para o app_state do aluno');
     ok(/if\(payload\.feitas&&typeof payload\.feitas==='object'\)DB\.feitas=mesclarFeitas\(payload\.feitas,DB\.feitas\);/.test(corpo('applyStatePayload')), 'applyStatePayload: união pela data (servidor × aparelho)');
     const clr = corpo('clearLocalUserData');
-    ok(/'perf','feitas','ck_billing'/.test(clr) && /DB\.feitas=\{\};/.test(clr), 'clearLocalUserData: trocar de conta no mesmo navegador não herda as respondidas da conta anterior');
+    ok(/PERSONAL_STATE_KEYS\.concat\(/.test(clr) && /DB\.feitas=\{\};/.test(clr), 'clearLocalUserData: trocar de conta no mesmo navegador não herda as respondidas da conta anterior');
     const so = corpo('selectOpt');
     ok(/if\(q\)\{try\{feitaRegistrar\(q,anulada\?null:ok,src,idx,anulada\?'anulada':''\);\}catch\(e\)\{\}\}/.test(so), 'selectOpt: toda resposta registra a questão como feita — anulada inclusive (como vista)');
     ok(!/data-exp-alt|qalt-|function explicarAlternativas|var altMemo|outras alternativas estão incorretas\?<\/button>/.test(html), '🧨 sem o botão "Por que as outras alternativas estão incorretas?" (saiu em 11/11/2026, pedido do professor), nem o código que chamava a IA');
@@ -151,9 +151,9 @@ const Q = { code: 'ADR-01', stem: 'Paciente com hipercortisolismo…', area: 'Ad
     // 13/11/2026: "Salvar todas" saiu com a lista paginada (o Banco passou a "Estudar" uma por vez);
     // fica o "💾 Salvar" de cada questão.
     ok(/\{code:q\.code\|\|genCode\(q\.area\),type:qtype,at:Date\.now\(\)\}/.test(corpo('saveOneQ')) && !/function saveAllQ\(/.test(html), 'salvar: a cópia preserva o código original — responder no banco salvo marca a mesma questão do Banco');
-    ok(/lsSet\(k,k==='feitas'\?DB\.feitas:payload\[k\]\)/.test(corpo('applyStatePayload')), 'applyStatePayload: a cópia local recebe a UNIÃO, não o payload cru do servidor');
+    ok(/somadas=\{feitas:1,[^}]*\};/.test(corpo('applyStatePayload')) && /lsSet\(k,somadas\[k\]\?DB\[k\]:payload\[k\]\)/.test(corpo('applyStatePayload')), 'applyStatePayload: a cópia local recebe a UNIÃO, não o payload cru do servidor');
     const iDl = html.lastIndexOf('doLogin=function(u){');
-    ok(/if\(!ownLocal\)\{try\{DB\.feitas=\{\};lsSet\('feitas',null\);\}catch\(e\)\{\}\}/.test(html.slice(iDl, iDl + 2500)), 'doLogin: trocou a conta neste navegador (qualquer papel) → as respondidas da anterior não se unem às desta');
+    ok(/if\(!ownLocal\)\{try\{DB\.feitas=\{\};lsSet\('feitas',null\);[^}]*\{\};lsSet\('favsFora',null\);\}catch\(e\)\{\}\}/.test(html.slice(iDl, iDl + 2500)), 'doLogin: trocou a conta neste navegador (qualquer papel) → as respondidas da anterior não se unem às desta');
     ok(/<input type="checkbox" id="q-naofeitas"[^>]*> Mostrar só as que ainda não respondi<\/label>/.test(html), 'tela: caixa "Mostrar só as que ainda não respondi"');
     ok(!/btn-sortear-5|function sortearNaoFeitas|Sortear 5 não respondidas/.test(html), '🧨 tela: sem o botão "Sortear 5 não respondidas" (a caixa já mostra só as não respondidas)');
     const upi = corpo('updateProvaInfo');

@@ -32,7 +32,7 @@ vm.createContext(ctx);
 vm.runInContext([
   trecho('esc'),
   trecho('favKey'), trecho('favLabel'), trecho('favSub'), trecho('favList'),
-  trecho('favIdx'), trecho('favHas'), trecho('favToggle'), trecho('favStarHTML')
+  trecho('favIdx'), trecho('favHas'), trecho('favTirado'), trecho('favMescla'), trecho('favToggle'), trecho('favStarHTML')
 ].join('\n'), ctx);
 
 // ---- 1. a chave nunca é vazia nos casos reais de cada tipo ------------------
@@ -123,5 +123,47 @@ ok('goPanel renderiza ao abrir', /if\(id==='favs'\)renderFavoritos\(\);/.test(SR
 ok('handler de captura com stopPropagation', /ev\.stopPropagation\(\);[^]{0,200}data-fav-t|stopPropagation\(\)/.test(
   SRC.slice(SRC.indexOf("closest('[data-fav-t]')"), SRC.indexOf("closest('[data-fav-t]')") + 400)));
 
-console.log(bad ? '\nFALHOU: ' + bad : '\n✓ favoritos: chave estável nos 5 tipos, alternância e estrela nos 5 cards');
+// ---- 8. o favorito CHEGA ao servidor (01/01/2027) ---------------------------
+// Estar em PERSONAL_STATE_KEYS só garantia a LEITURA. Em userStatePayload, que monta o que vai ao servidor, a chave
+// faltava: 0 de 208 contas tinham favorito gravado. Toda chave pessoal tem de estar nos dois lados.
+const chaves = ((SRC.match(/var PERSONAL_STATE_KEYS=\[([^\]]*)\]/) || [])[1] || '').match(/[a-zA-Z_]+/g) || [];
+const envio = trecho('userStatePayload');
+ok('achei as chaves pessoais e o envio', chaves.length > 20 && envio.length > 300);
+chaves.forEach((k) => ok('chave pessoal vai ao servidor: ' + k, new RegExp('[{,]' + k + ':').test(envio) || envio.includes('p.' + k + '=')));
+ok('leitura soma servidor e aparelho', /DB\.favs=_fv\.favs;DB\.favsFora=_fv\.fora;/.test(trecho('applyStatePayload')));
+ok('o aparelho guarda a lista somada, não a crua', /somadas=\{feitas:1,favs:1,favsFora:1,acervoVisto:1\}/.test(trecho('applyStatePayload')));
+
+// ---- 9. dois aparelhos: vale a última ação por item ------------------------
+const fv = (k, at, t) => ({ t: t || 'mural', k, tit: k, at });
+const nomes = (r) => r.favs.map((x) => x.k).join(',');
+let m = ctx.favMescla([fv('a', 10)], {}, [fv('b', 20)], {});
+ok('favoritos dos dois aparelhos se somam, o mais novo no alto', nomes(m) === 'b,a', nomes(m));
+m = ctx.favMescla([fv('a', 10)], {}, [], { 'mural|a': 30 });
+ok('tirado aqui não volta pela lista do servidor', nomes(m) === '' && m.fora['mural|a'] === 30);
+m = ctx.favMescla([], { 'mural|a': 30 }, [fv('a', 10), fv('c', 5)], {});
+ok('tirado em outro aparelho sai daqui', nomes(m) === 'c');
+m = ctx.favMescla([], { 'mural|a': 30 }, [fv('a', 40)], {});
+ok('favoritado de novo depois de tirado, fica', nomes(m) === 'a' && !('mural|a' in m.fora));
+m = ctx.favMescla([fv('x', 1, 'mapa')], undefined, [fv('x', 2, 'flashcard')], null);
+ok('mesmo texto em tipos diferentes convive na soma', m.favs.length === 2);
+m = ctx.favMescla(undefined, undefined, [fv('a', 1)], {});
+ok('servidor ainda sem a lista: a do aparelho fica', nomes(m) === 'a');
+const muitos = {}; for (let i = 1; i <= 500; i++) muitos['mural|k' + i] = i;
+m = ctx.favMescla([], muitos, [], {});
+ok('o registro dos tirados tem teto e guarda os mais novos', Object.keys(m.fora).length === 300 && m.fora['mural|k500'] === 500 && !m.fora['mural|k1']);
+ctx.DB.favs = []; ctx.DB.favsFora = {};
+ctx.favToggle('mural', art); ctx.favToggle('mural', art);
+ok('tirar registra a hora', ctx.DB.favsFora['mural|pubmed:9'] > 0);
+ok('a estrela também registra ao tirar', /lista\.splice\(i,1\);favTirado\(t,k\);/.test(SRC.slice(SRC.indexOf("closest('[data-fav-t]')"), SRC.indexOf("closest('[data-fav-t]')") + 500)));
+
+// ---- 10. outra conta no mesmo aparelho não herda nada ----------------------
+const apagadas = {}, base = {}; chaves.concat(['srNew', 'qotd', 'enqueteCme']).forEach((k) => { base[k] = { resto: 1 }; });
+const c2 = { DB: base, PERSONAL_STATE_KEYS: chaves, acervoVistoRef: 9, degTrials: { a: 1 }, lsSet: (k, v) => { apagadas[k] = v; }, localStorage: { removeItem: (k) => { apagadas[k] = null; } } };
+vm.createContext(c2); vm.runInContext(trecho('clearLocalUserData') + '\nclearLocalUserData();', c2);
+chaves.concat(['qotd_answered']).forEach((k) => ok('troca de conta limpa o aparelho: ' + k, apagadas[k] === null));
+const soNoAparelho = ['user_profile', 'deg_trials', 'ck_billing', 'presc_emitidas', 'adm_perfil']; // não moram em DB
+Object.keys(base).filter((k) => soNoAparelho.indexOf(k) < 0).forEach((k) => ok('troca de conta limpa a memória: ' + k, !(base[k] && base[k].resto)));
+ok('conta do professor também não herda os favoritos', /if\(!ownLocal\)\{try\{DB\.feitas=\{\};lsSet\('feitas',null\);DB\.favs=\[\];lsSet\('favs',null\);DB\.favsFora=\{\};/.test(SRC));
+
+console.log(bad ? '\nFALHOU: ' + bad : '\n✓ favoritos: chave estável nos 5 tipos, estrela nos 5 cards, lista no servidor e somada entre aparelhos');
 process.exit(bad ? 1 : 0);
