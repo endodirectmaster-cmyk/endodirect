@@ -119,7 +119,9 @@ async function texto(fila, pasta, opts) {
     if (aut[String(it.pmid || '')] && !it.autor) it.autor = aut[String(it.pmid || '')];
     if (rev[String(it.pmid || '')] && !it.revista_abrev) it.revista_abrev = rev[String(it.pmid || '')];
     if (prontos.length >= teto) { depois.push(it.source_id); continue; }
-    let fonte = await M.obterTexto(it).catch(() => null);
+    // 🧨 O teto de 45.000 caracteres do lib existe pelo preço da API. Aqui quem lê é um agente, e o corte tirava do artigo
+    // longo o fim da discussão, a segurança e as limitações (01/01/2027: 6 dos 21 textos; num deles, metade do artigo).
+    let fonte = await M.obterTexto(it, { teto: P.TETO_LEITURA }).catch(() => null);
     let motivo = 'sem_texto';
     if (!fonte && /^journalrss:/.test(it.source_id)) {
       // RSS de revista sem PMID/PMC: o resumo publicado, como o radar.js faz para o resumo do radar.

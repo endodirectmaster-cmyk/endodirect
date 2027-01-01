@@ -3082,6 +3082,15 @@ try {
   fail('a gravação do Mural pela tabela de espera quebrou (.claude/skills/mural-claude-code/ponte.js gravarEspera):\n' + out);
 }
 
+// Ficha rápida do Mural: a amostra é o número de participantes, nunca um resultado (01/01/2027)
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-mural-ficha-amostra.js')], { stdio: 'pipe' });
+  ok('Mural: a ficha rápida mostra a amostra, nunca um resultado do ensaio');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('a linha "Amostra" da ficha do Mural voltou a mostrar resultado (index.html muralAmostra):\n' + out);
+}
+
 // Lacunas do critério de inclusão do Mural achadas na rodada da noite de 11/12/2026 (17 de 39 artigos tinham de ficar
 // fora e a regra apontava só 3): INCLUI_SEMPRE valia também para o "tipo de estudo" do radar, e um rótulo errado dele
 // anulava todo o critério; "pré-clínico" não conhecia animal de produção nem o título in vitro terminado em "… cells";

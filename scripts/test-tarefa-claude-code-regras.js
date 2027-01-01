@@ -293,6 +293,37 @@ const news = require(path.join(RAIZ, 'lib', 'news.js'));
     ok('rpc endodirect_mural_artigos_cards: só status ok e o source_id pedido, sem filtro de prefixo', /a\.status = 'ok' and a\.card is not null/.test(cards) && /a\.source_id = any/.test(cards) && !/pubmed|journalrss|like/.test(cards));
   }
 
+  // ---- artigo longo chega inteiro a quem escreve (01/01/2027) -------------------------------------------------------
+  {
+    const D = require('../lib/discussao.js');
+    const ft = { licenca: { cc: 'CC BY', redistribuivel: true }, palavras: 9000, pmcid: 'PMC1', figuras: [], tabelas: [],
+      secoes: [{ titulo: 'Corpo', paragrafos: ['palavra '.repeat(9000)] }, { titulo: 'Limitações', paragrafos: ['FIM DO ARTIGO'] }] };
+    const it = { link: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1/', titulo: 'x' };
+    const curto = await M.obterTexto(it, { fetchFullText: async () => ft }), longo = await M.obterTexto(it, { fetchFullText: async () => ft, teto: P.TETO_LEITURA });
+    ok('o teto do lib continua para quem paga por token', /texto truncado/.test(curto.texto));
+    ok('com o teto de leitura, o artigo chega inteiro', /FIM DO ARTIGO/.test(longo.texto) && !/texto truncado/.test(longo.texto));
+    ok('a discussão também recebe o artigo inteiro', /FIM DO ARTIGO/.test(D.montarPrompt(it, ft, P.TETO_LEITURA)));
+  }
+
+  // ---- conflito de interesse e financiamento chegam a quem escreve (01/01/2027) -------------------------------------
+  {
+    const F = require('../lib/fulltext.js'), corpo = '<body><sec><title>Intro</title><p>' + 'palavra comum do texto '.repeat(200) + '</p></sec></body>';
+    const xml = (b) => '<article><front><funding-group><funding-statement>This work was funded by Empresa X.</funding-statement></funding-group></front>' + corpo + '<back>' + b + '</back></article>';
+    const a = F.parseJats(xml('<sec sec-type="COI-statement"><title>Conflict of interest</title><p>AB is an employee of Empresa X.</p></sec>'));
+    const b = F.parseJats(xml('<fn-group><fn fn-type="conflict"><p>CD has received fees from Empresa Y.</p></fn></fn-group>'));
+    const c = F.parseJats(xml('<sec><title>Competing interests</title><p>The authors declare no competing interests.</p></sec>'));
+    ok('conflito em seção própria', /AB is an employee of Empresa X/.test(a.declaracoes.conflito) && !/^Conflict of interest/.test(a.declaracoes.conflito));
+    ok('conflito em nota', /CD has received fees/.test(b.declaracoes.conflito)); ok('conflito pelo título', /no competing interests/.test(c.declaracoes.conflito));
+    ok('financiamento', /funded by Empresa X/.test(a.declaracoes.financiamento));
+    ok('vão no texto de quem escreve, mesmo com teto baixo', /Conflito de interesses e financiamento[\s\S]*employee of Empresa X/.test(F.fullTextForPrompt(a, 1200)));
+    ok('sem declaração, nada entra', !/Conflito de interesses/.test(F.fullTextForPrompt({ figuras: [], tabelas: [], secoes: [] }, 1200)));
+  }
+
+  // ---- o aluno não lê sobre o texto que quem escreve recebeu (01/01/2027) ------------------------------------------
+  ['O texto fornecido está truncado na seção de limitações.', 'Os resultados não constam do trecho disponível.', 'O texto integral fornecido está truncado.',
+    'O texto está truncado antes dessa seção.'].forEach((s) => ok('recusa: ' + s, !!P.vetadaEm({ pagina: { limitacoes: [s] } })));
+  ['A curva foi truncada em 5 anos.', 'A forma truncada da inibina não tem atividade.', 'O fármaco está disponível no Brasil.'].forEach((s) => ok('aceita: ' + s, !P.vetadaEm({ pagina: { limitacoes: [s] } })));
+
   // ---- "pede/pedem" (01/01/2027): os autores recomendam, o quadro exige ----------------------------------------------
   ok('"pedem" no card é recusado', !!P.vetadaEm({ card: { frase: 'Os autores pedem novos estudos.' } }));
   ok('"Pede" na página é recusado', !!P.vetadaEm({ pagina: { discussao: ['Pede cautela na interpretação.'] } }));
