@@ -81,6 +81,7 @@ delegou a aprovação: publicar só com `VEREDITO: PUBLICAR`. Não dizer aos alu
   Claude Code). São 64 das 133 páginas e 59 das 210 discussões com texto integral que aparecem no Mural, também as que a API escreveu antes de 30/11. Faltou a discussão ou as limitações em 46
   páginas, a conclusão em 58 e parte dos resultados em 8. **Quinze textos diziam ao aluno que "o texto fornecido está truncado"**: são os primeiros. Um redator lê a parte que faltou e muda o
   mínimo; revisor e pente fino leem só as mudanças. Conteúdo de rotina, não depende de "pode".
+  Fora do PMC e já conferidos: a diretriz ISPAD de CAD (43131056) e o REDEFINE 9 (43033821) saíram do PDF completo, sem corte.
 - ✅ **"Pede" e "pedem" no sentido de exigir:** varridos em 01/01/2027 (ver `Decisões.md`). Falta só o texto do núcleo da IA (`CLINICAL_GUIDELINES`), que não muda sem o "pode".
 
 ## ❓ PERGUNTAS AO PROFESSOR DEPOIS DA SEGUNDA LEVA (22/12/2026)
