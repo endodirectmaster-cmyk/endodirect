@@ -21,6 +21,15 @@ Log de decisões de produto e técnicas (mais recentes no topo).
   em 6 de 10 cards, a seta do meio cobria texto no celular ("IMC de 23 a 40", o sinal de menos de um intervalo). Correção pronta (seta na borda do card), à espera do "pode" por ser visual.
 - **🚚 MURAL DE 01/01: 25 ARTIGOS NO AR PELA TABELA DE ESPERA (2027-01-01, 22:22 a 22:46 UTC).** Três levas (10, 10 e 5), cada uma com um SQL de 3 kB, todas conferidas pelo md5, e 11 com a
   figura original. A função `gravar-diretriz` voltou ao 410 depois de cada leva. Seguem 27 preparados para 02/01.
+- **⭐ O FAVORITO NUNCA CHEGAVA AO SERVIDOR (2027-01-01, v699).** Desde 28/07/2026 a lista `favs` estava em `PERSONAL_STATE_KEYS` (o que o aplicativo LÊ do servidor), mas faltava em `userStatePayload` (o que
+  ele ENVIA): 0 de 208 contas tinham favorito gravado, e o aluno perdia a lista ao trocar de aparelho ou reinstalar. Com `acervoVisto` (a marca da última visita do sino) era igual.
+  - **Conserto:** as duas vão ao servidor. Favoritos de dois aparelhos se somam (`favMescla`) e, por item, vale a última ação: `favsFora` guarda quando cada um foi tirado, senão a lista do outro aparelho o traria de volta.
+  - **Troca de conta no mesmo aparelho:** `clearLocalUserData` tinha uma lista própria e esquecia revisões espaçadas, metas, progresso dos cursos, plano e favoritos, que iam para a conta nova no 1º save. Agora usa
+    `PERSONAL_STATE_KEYS` inteira.
+  - **Lição:** o teste conferia só que a chave estava na lista de leitura. `scripts/test-favoritos.js` passou a exigir que TODA chave pessoal esteja também no envio e na limpeza.
+- **🗑️ 59 ARTIGOS REPETIDOS FORA DO MURAL (2027-01-01).** O mesmo artigo aparecia duas vezes, pela revista (RSS) e pelo PubMed: 59 pares, de 05/10 a 11/11/2026, anteriores à regra de título do radar (15/11). Saiu a
+  versão da revista (`radar_hidden`, cópia em `endodirect_tarefa_cc_bkp`, etapa `radar_oculto`, motivo "limpeza de 01/01/2027"): nos 59, a do PubMed tinha a página maior, a discussão e o acesso aberto, e nenhum aluno
+  citava a outra. Pedido do professor de 20/07: *"cuidado pra não puxar duplicada de artigo no pubmed e nos periódicos"*.
 - **🃏 SLIDE 2 VAZIO EM 102 CARDS DO MURAL (2027-01-01, v698).** O card de antes de 06/12/2026 só tem `frase`, `resultado.grafico` e `resultado.numeros`; o slide 2, refeito em dezembro, lia apenas os
   campos novos (`grupos`, `resultados`, `levar`, `conclusao_frase`). Dos 433 cards prontos, 199 são desse formato (31/10 a 30/11/2026): 102 abriam o slide 2 só com os botões "Abrir artigo" e
   "Favoritar" (96 visíveis para o aluno) e 97 só com a conclusão (92 visíveis).

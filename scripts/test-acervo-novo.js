@@ -133,7 +133,7 @@ vm.runInContext([
   // Dashboard: a linha existe, e a marca de visita é pessoal e sincroniza.
   ok(/\}\)\.join\(''\)\+acervoNovosHTML\(\);/.test(html), '🧨 o Dashboard não mostra mais o que entrou desde a última visita');
   ok(/'plan','acervoVisto'\]\.forEach/.test(html), '🧨 `acervoVisto` não é persistido — a "última visita" nunca avança');
-  ok(/'favs','acervoVisto'\]/.test(html), '⚠️ `acervoVisto` fora das chaves pessoais — não sincroniza entre aparelhos');
+  ok(/PERSONAL_STATE_KEYS=\[[^\]]*'acervoVisto'/.test(html) && /,acervoVisto:DB\.acervoVisto,/.test(html), '⚠️ `acervoVisto` fora das chaves pessoais — não sincroniza entre aparelhos');
   const ref = corpo('acervoRefVisita');
   ok(/if\(acervoVistoRef===null\)/.test(ref) && /DB\.acervoVisto=Date\.now\(\)/.test(ref),
     '🧨 a referência da visita não é fixada uma vez por sessão — a contagem zeraria na segunda pintura do dashboard');

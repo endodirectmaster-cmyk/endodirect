@@ -11516,6 +11516,7 @@ var DB={
   // questão, mapa mental, flashcard). Chave PESSOAL — entra em
   // PERSONAL_STATE_KEYS e sincroniza entre dispositivos como o resto.
   favs:lsGet('favs')||[],
+  favsFora:lsGet('favsFora')||{}, // quando cada favorito foi tirado: {"<tipo>|<chave>": quando} (ver favMescla)
   q:lsGet('q')||[],
   fc:lsGet('fc')||[],
   mm:lsGet('mm')||[],
@@ -12417,7 +12418,7 @@ function persistPodcasts(){lsSet('podcasts',podcasts);queueRemoteStateSave();}
 
 function userStatePayload(){
   // adm_perfil é PESSOAL (vai no app_state do próprio admin, não no global).
-  var p={q:DB.q,fc:DB.fc,mm:DB.mm,notes:DB.notes,leitura:DB.leitura,grifos:DB.grifos,lidos:DB.lidos,osce:DB.osce,podOuvidos:DB.podOuvidos,vidPos:DB.vidPos,crono:DB.crono,sf_results:DB.sf_results,perf:DB.perf,perfTema:DB.perfTema,act:DB.act,srs:DB.srs,goal:DB.goal,cursoProg:DB.cursoProg,plan:DB.plan,qotd:DB.qotd,feitas:DB.feitas,enquete_cme:DB.enqueteCme,user_profile:lsGet('user_profile'),deg_trials:degTrials,ck_billing:lsGet('ck_billing'),presc_emitidas:lsGet('presc_emitidas')||[]};
+  var p={q:DB.q,fc:DB.fc,mm:DB.mm,notes:DB.notes,leitura:DB.leitura,grifos:DB.grifos,lidos:DB.lidos,osce:DB.osce,podOuvidos:DB.podOuvidos,vidPos:DB.vidPos,crono:DB.crono,sf_results:DB.sf_results,perf:DB.perf,perfTema:DB.perfTema,act:DB.act,srs:DB.srs,goal:DB.goal,cursoProg:DB.cursoProg,plan:DB.plan,qotd:DB.qotd,feitas:DB.feitas,favs:DB.favs,favsFora:DB.favsFora,acervoVisto:DB.acervoVisto,enquete_cme:DB.enqueteCme,user_profile:lsGet('user_profile'),deg_trials:degTrials,ck_billing:lsGet('ck_billing'),presc_emitidas:lsGet('presc_emitidas')||[]};
   if(currentUser&&currentUser.role==='admin'){
     // Nunca persiste o perfil de OUTRO admin: se o e-mail do perfil em memória
     // não bater com o da sessão (resíduo de localStorage antigo), reconstrói da
@@ -12487,7 +12488,7 @@ function currentStatePayload(){
 // Chaves PESSOAIS (vivem no app_state do próprio usuário). As demais são
 // CONTEÚDO GLOBAL (provas, mural/radar, podcasts, cursos, diretrizes…), que só
 // vêm do estado global/RPC de membro.
-var PERSONAL_STATE_KEYS=['q','fc','mm','notes','leitura','grifos','lidos','podOuvidos','osce','vidPos','crono','sf_results','perf','perfTema','act','srs','goal','cursoProg','plan','adm_perfil','user_profile','deg_trials','ck_billing','presc_emitidas','feitas','favs','acervoVisto'];
+var PERSONAL_STATE_KEYS=['q','fc','mm','notes','leitura','grifos','lidos','podOuvidos','osce','vidPos','crono','sf_results','perf','perfTema','act','srs','goal','cursoProg','plan','adm_perfil','user_profile','deg_trials','ck_billing','presc_emitidas','feitas','favs','acervoVisto','favsFora'];
 // personalOnly=true quando o payload é o app_state do PRÓPRIO usuário: aplica só
 // as chaves pessoais e NUNCA toca no conteúdo global. Sem isso, um app_state com
 // resíduo antigo de chaves globais (ex.: radar_avisos defasado) podia, ao
@@ -12517,6 +12518,10 @@ function applyStatePayload(payload,personalOnly){
   // recente — quem acabou de responder aqui não perde, e o que foi respondido
   // depois em outro aparelho não é sobrescrito por uma cópia local velha.
   if(payload.feitas&&typeof payload.feitas==='object')DB.feitas=mesclarFeitas(payload.feitas,DB.feitas);
+  // Favoritos: servidor e aparelho se somam; por item, vale a última ação (favoritar ou tirar).
+  if(Array.isArray(payload.favs)||payload.favsFora){var _fv=favMescla(payload.favs,payload.favsFora,DB.favs,DB.favsFora);DB.favs=_fv.favs;DB.favsFora=_fv.fora;}
+  // Última visita ao acervo: a mais recente entre os aparelhos.
+  if(Number(payload.acervoVisto)>0)DB.acervoVisto=Math.max(Number(payload.acervoVisto),Number(DB.acervoVisto)||0);
   if(payload.act&&typeof payload.act==='object')DB.act=payload.act;
   if(Array.isArray(payload.srs))DB.srs=payload.srs;
   if(payload.goal&&typeof payload.goal==='object')DB.goal=payload.goal;
@@ -12586,9 +12591,10 @@ function applyStatePayload(payload,personalOnly){
   }
   if(payload.deg_trials&&typeof payload.deg_trials==='object')degTrials=payload.deg_trials;
   var lsKeys=personalOnly?PERSONAL_STATE_KEYS:REMOTE_STATE_KEYS;
-  // `feitas` grava a UNIÃO já feita acima (DB.feitas), não a cópia crua do
-  // servidor: senão a resposta dada aqui e ainda não salva sumia do aparelho.
-  lsKeys.forEach(function(k){if(payload[k]===undefined)return;lsSet(k,k==='feitas'?DB.feitas:payload[k]);});
+  // Estas gravam a UNIÃO já feita acima (DB), não a cópia crua do servidor: senão
+  // a resposta ou o favorito dado aqui e ainda não salvo sumia do aparelho.
+  var somadas={feitas:1,favs:1,favsFora:1,acervoVisto:1};
+  lsKeys.forEach(function(k){if(payload[k]===undefined)return;lsSet(k,somadas[k]?DB[k]:payload[k]);});
 }
 function renderDegustacaoBar(){
   var app=document.getElementById('app-screen');if(!app)return;
@@ -14923,8 +14929,12 @@ var pendingOnboardCheck=false; // decidir o onboarding após o hydrate (com base
 // trocar de conta no mesmo navegador. Não toca em conteúdo global/admin. O
 // hydrate em seguida traz o estado REMOTO do usuário correto.
 function clearLocalUserData(){
-  ['user_profile','q','fc','mm','notes','crono','sf_results','perf','feitas','ck_billing','deg_trials','fc_seeded','mm_seeded','fc_shared_seeded','fc_member_seeded'].forEach(function(k){lsSet(k,null);});
-  try{DB.q=[];DB.fc=[];DB.mm=[];DB.notes=[];DB.crono=null;DB.sf_results=[];DB.perf={};DB.feitas={};DB.osce={};DB.leitura=null;DB.grifos=[];DB.lidos={};DB.podOuvidos={};}catch(e){}
+  // TODAS as chaves pessoais, e não uma lista à parte: as que ficavam de fora dela (revisões espaçadas, metas, progresso dos
+  // cursos, plano, favoritos) passavam da conta anterior para esta e iam para o servidor dela no 1º save (01/01/2027).
+  PERSONAL_STATE_KEYS.concat(['srNew','fc_seeded','mm_seeded','fc_shared_seeded','fc_member_seeded']).forEach(function(k){lsSet(k,null);});
+  try{localStorage.removeItem('qotd_answered');}catch(e){}
+  try{DB.q=[];DB.fc=[];DB.mm=[];DB.notes=[];DB.crono=null;DB.sf_results=[];DB.perf={};DB.feitas={};DB.osce={};DB.leitura=null;DB.grifos=[];DB.lidos={};DB.podOuvidos={};
+    DB.perfTema={};DB.act={};DB.srs=[];DB.srNew={};DB.goal={weekly:50};DB.cursoProg={};DB.plan=null;DB.favs=[];DB.favsFora={};DB.acervoVisto=0;DB.qotd={};DB.enqueteCme=null;acervoVistoRef=null;}catch(e){}
   try{lsSet('vidPos',null);DB.vidPos={};}catch(e){} // Videoaulas: o "continuar assistindo" é da conta, não do navegador
   try{degTrials={};}catch(e){}
 }
@@ -36710,7 +36720,8 @@ doLogin=function(u){
   lsSet('last_uid',uid);
   // As respondidas se UNEM ao app_state (mescla por chave): as da conta anterior
   // neste navegador nunca podem entrar nesta — inclusive na do professor.
-  if(!ownLocal){try{DB.feitas={};lsSet('feitas',null);}catch(e){}}
+  // Os favoritos também se somam: mesma regra.
+  if(!ownLocal){try{DB.feitas={};lsSet('feitas',null);DB.favs=[];lsSet('favs',null);DB.favsFora={};lsSet('favsFora',null);}catch(e){}}
   if(u.role==='admin'){
     // Perfil do professor é PESSOAL: inicia pela identidade da sessão para
     // nunca mostrar dados de outro admin. O perfil salvo do próprio admin é
@@ -37692,10 +37703,30 @@ function favSub(t,o){return String((o&&(o.sub||o.subespecialidade||o.cat||o.area
 function favList(){return Array.isArray(DB.favs)?DB.favs:(DB.favs=[]);}
 function favIdx(t,k){return favList().findIndex(function(x){return x&&x.t===t&&x.k===k;});}
 function favHas(t,o){var k=favKey(t,o);return !!k&&favIdx(t,k)>=0;}
+function favTirado(t,k){
+  if(!DB.favsFora||typeof DB.favsFora!=='object'||Array.isArray(DB.favsFora))DB.favsFora={};
+  DB.favsFora[t+'|'+k]=Date.now();lsSet('favsFora',DB.favsFora);
+}
+// Junta os favoritos de dois aparelhos (ou do aparelho com o servidor). Por item, vale a última ação: sem a hora em que
+// foi tirado, a lista do outro aparelho o traria de volta. Até a v698 a lista nem chegava ao servidor: era aplicada na
+// leitura, mas faltava em userStatePayload, e o favorito se perdia na troca de aparelho (0 de 208 contas, 01/01/2027).
+function favMescla(l1,f1,l2,f2){
+  var fora={},item={};
+  [f1,f2].forEach(function(f){if(f&&typeof f==='object'&&!Array.isArray(f))Object.keys(f).forEach(function(c){fora[c]=Math.max(fora[c]||0,Number(f[c])||0);});});
+  [l1,l2].forEach(function(l){(Array.isArray(l)?l:[]).forEach(function(x){
+    if(!x||!x.t||!x.k)return;
+    var c=x.t+'|'+x.k;if(!item[c]||(Number(x.at)||0)>(Number(item[c].at)||0))item[c]=x;
+  });});
+  var favs=Object.keys(item).filter(function(c){return (Number(item[c].at)||0)>=(fora[c]||0);}).map(function(c){return item[c];})
+    .sort(function(a,b){return (Number(b.at)||0)-(Number(a.at)||0);});
+  favs.forEach(function(x){delete fora[x.t+'|'+x.k];});
+  var novos={};Object.keys(fora).sort(function(a,b){return fora[b]-fora[a];}).slice(0,300).forEach(function(c){novos[c]=fora[c];});
+  return {favs:favs,fora:novos};
+}
 function favToggle(t,o){
   var k=favKey(t,o);if(!k)return false;
   var i=favIdx(t,k),lista=favList();
-  if(i>=0){lista.splice(i,1);}
+  if(i>=0){lista.splice(i,1);favTirado(t,k);}
   else{lista.unshift({t:t,k:k,tit:favLabel(t,o),sub:favSub(t,o),at:Date.now()});}
   lsSet('favs',lista);try{queueRemoteStateSave();}catch(e){}
   return i<0;
@@ -37721,7 +37752,7 @@ document.addEventListener('click',function(ev){
   if(!b)return;
   ev.preventDefault();ev.stopPropagation(); // não abrir o card ao clicar na estrela
   var t=b.dataset.favT,k=b.dataset.favK,i=favIdx(t,k),lista=favList();
-  if(i>=0){lista.splice(i,1);}
+  if(i>=0){lista.splice(i,1);favTirado(t,k);}
   else{
     // Reconstrói o rótulo a partir do próprio card: é o que sobra se o item sumir.
     var card=b.closest('[data-fav-tit]');
