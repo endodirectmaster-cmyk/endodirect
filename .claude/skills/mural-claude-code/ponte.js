@@ -443,7 +443,9 @@ function jsonDaResposta(txt) {
   try { return JSON.parse(s.slice(a, b + 1)); } catch (e) { return extrairJson(s); }
 }
 
-module.exports = {
+// Caracteres do artigo que vão para o lote: o texto inteiro (o maior visto tem 64 mil de corpo). Ver artigo.js, `texto`.
+const TETO_LEITURA = 200000;
+module.exports = { TETO_LEITURA,
   RAIZ, lib, garantirProxy, dormir, comIA, capturarPedido, lerJsonSql, lerJson, lerRespostas, arquivosFonte, gravar, gravarSql, slug, entidades,
   q, jb, jbLinhas, jsonbTexto, md5, loteEspera, chaveEspera, gravarEspera, sqlEsvaziaEspera, JANELA_RADAR_SQL, textos, vetadaEm, jsonDaResposta,
   CATEGORIAS_OCULTAS, tipoOculto, foraDoCriterio, categoriaOcultar, sqlOcultarBloco, sqlOcultarConf, sqlOcultar

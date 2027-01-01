@@ -8,6 +8,14 @@ atualizado: 2027-01-01
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2027-01
+- **🧨 ARTIGO LONGO CHEGAVA CORTADO A QUEM ESCREVE (2027-01-01).** O teto de 45.000 caracteres de `lib/mural-artigo.js` existe pelo preço da API e valia também para a tarefa do Claude Code.
+  Saía do lote o fim da discussão, com a segurança, as limitações e a conclusão: 6 dos 21 textos da rodada, e em dois deles quase metade do artigo. Agora `artigo.js` e `discussao.js` usam
+  `TETO_LEITURA` (200.000, em `ponte.js`); o teto do servidor não mudou. Teste em `test-tarefa-claude-code-regras.js`. **A conferir:** 22 páginas no ar com mais de 7.000 palavras, e 11 entre
+  5.500 e 7.000, foram escritas desde 30/11 com o texto cortado. Ver `Pendências.md`.
+- **🧹 VARREDURA DE EXPRESSÕES ADIADA EM 28/12, FEITA (2027-01-01, 20:52 UTC).** 116 trocas em 101 textos: "derruba" (reduz, compromete, invalida), "gargalo" (obstáculo), "liga" de associação,
+  "jornada", "insights" em título traduzido, "cai em prova" fora dos blocos de prova, "o que importa". Uma delas era erro de verdade: no comentário da ENDODIRECT-1684, a SOMP "não vira"
+  (era "não causa virilização"). Cópias em `bkp_jargao_20270101` (com `_trocas`, `_novo`, `_md5`). `checa-jargao.js` passou a acusar as quatro primeiras famílias; exceções novas em
+  `Convenções de Trabalho.md`.
 - **🖼️ MURAL: ARTIGO COM RESUMO E SEM CARD NÃO APARECE PARA NINGUÉM (2027-01-01).** `muralExigeCard` (index.html) só deixa entrar item `pubmed:` ou `journalrss:` de 31/10/2026 em diante
   depois que o card fica pronto, no painel do aluno e no do professor, e `muralCardSituacao` o esconde sem aviso. Nos dias de modo essencial (28/12 a 01/01) escrevi os resumos e deixei as
   páginas para depois: 41 artigos ficaram prontos e invisíveis, e os meus relatos os chamavam de publicados. **Regra:** "no ar" só vale para artigo com card; em modo essencial, o relato diz

@@ -54,7 +54,7 @@ async function texto(cands, pasta, limite) {
     P.gravar(path.join(dir, s + '.fonte.json'), { item: it, ft });
     P.gravar(path.join(dir, s + '.pedido.md'), '# Discussão: ' + it.sourceId + ' → grave só o markdown em ' + path.join(dir, s + '.md')
       + '\nDepois: node .claude/skills/mural-claude-code/discussao.js validar ' + dir + ' e rode o gravar.sql dessa pasta.'
-      + '\n\n## Sistema\n' + D.SISTEMA + '\n\n## Pedido\n' + D.montarPrompt(it, ft) + '\n');
+      + '\n\n## Sistema\n' + D.SISTEMA + '\n\n## Pedido\n' + D.montarPrompt(it, ft, P.TETO_LEITURA) + '\n');
     prontos.push(s + ' (' + ft.palavras + ' palavras, ' + ft.tabelas.length + ' tabela(s), licença ' + (ft.licenca.cc || 'não declarada') + ')');
     await P.dormir(400);
   }
@@ -79,7 +79,7 @@ async function validar(pasta, opts) {
     const vet = P.vetadaEm(out.markdown);
     if (vet) { recusas.push([item.sourceId, 'palavra vetada (ou FT4/FT3) em: ' + vet]); continue; }
     // Números do texto da discussão (antes das tabelas do artigo) que não estão no texto enviado: aviso, não bloqueio.
-    const fora = M.conferirNumeros([md.replace(/^[ \t]*\[\[TABELA:\d+\]\][ \t]*$/gm, '')], fullTextForPrompt(ft));
+    const fora = M.conferirNumeros([md.replace(/^[ \t]*\[\[TABELA:\d+\]\][ \t]*$/gm, '')], fullTextForPrompt(ft, P.TETO_LEITURA));
     const meta = Object.assign({}, out.meta, { modelo: 'claude-code' });
     ok.push({ sid: item.sourceId, markdown: out.markdown, meta, md5: P.md5(out.markdown), fora });
   }

@@ -1,6 +1,6 @@
 ---
 tags: [cofre, processo]
-atualizado: 2026-12-23
+atualizado: 2027-01-01
 ---
 
 # Convenções de Trabalho
@@ -108,6 +108,9 @@ Lista viva: o que já foi julgado e NÃO volta a ser trazido. Cada entrada nova 
   e da página do Mural (protótipo de 06/12). Não é bordão.
 - **"liga/ligar" no sentido literal:** o hormônio se liga ao receptor, a proteína ligadora, "liga o acompanhamento"
   no sentido de acionar. Só sai o "liga" de associação ("X liga obesidade a câncer").
+- **Termos técnicos que a varredura de 01/01/2027 acusou e ficam:** bócio mergulhante; anticorpo de captura, ensaio de captura, microdissecção por captura; "entrega" de
+  insulina, de fármaco, de oxigênio, de colesterol ou de dose; "se liga" ao receptor, à proteína, ao DNA; "basta" em critério diagnóstico ("um valor alterado basta");
+  "jornada" de trabalho e "mapeamento da jornada do paciente" (nome do método); "papel central" que os autores atribuem; "viram" do verbo ver.
 - **"essencial" no sentido de necessidade biológica** (14/12/2026, decisão dele): "a vitamina D e seu receptor são
   essenciais para a homeostase do cálcio", "vias essenciais para o desenvolvimento dos neurônios de GnRH", "células
   satélites, essenciais para a regeneração muscular". Fica. Já "órgãos/tecidos essenciais (cérebro)" sai: vira

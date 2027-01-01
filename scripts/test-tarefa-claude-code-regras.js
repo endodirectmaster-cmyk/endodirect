@@ -293,6 +293,18 @@ const news = require(path.join(RAIZ, 'lib', 'news.js'));
     ok('rpc endodirect_mural_artigos_cards: só status ok e o source_id pedido, sem filtro de prefixo', /a\.status = 'ok' and a\.card is not null/.test(cards) && /a\.source_id = any/.test(cards) && !/pubmed|journalrss|like/.test(cards));
   }
 
+  // ---- artigo longo chega inteiro a quem escreve (01/01/2027) -------------------------------------------------------
+  {
+    const D = require('../lib/discussao.js');
+    const ft = { licenca: { cc: 'CC BY', redistribuivel: true }, palavras: 9000, pmcid: 'PMC1', figuras: [], tabelas: [],
+      secoes: [{ titulo: 'Corpo', paragrafos: ['palavra '.repeat(9000)] }, { titulo: 'Limitações', paragrafos: ['FIM DO ARTIGO'] }] };
+    const it = { link: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1/', titulo: 'x' };
+    const curto = await M.obterTexto(it, { fetchFullText: async () => ft }), longo = await M.obterTexto(it, { fetchFullText: async () => ft, teto: P.TETO_LEITURA });
+    ok('o teto do lib continua para quem paga por token', /texto truncado/.test(curto.texto));
+    ok('com o teto de leitura, o artigo chega inteiro', /FIM DO ARTIGO/.test(longo.texto) && !/texto truncado/.test(longo.texto));
+    ok('a discussão também recebe o artigo inteiro', /FIM DO ARTIGO/.test(D.montarPrompt(it, ft, P.TETO_LEITURA)));
+  }
+
   // ---- "pede/pedem" (01/01/2027): os autores recomendam, o quadro exige ----------------------------------------------
   ok('"pedem" no card é recusado', !!P.vetadaEm({ card: { frase: 'Os autores pedem novos estudos.' } }));
   ok('"Pede" na página é recusado', !!P.vetadaEm({ pagina: { discussao: ['Pede cautela na interpretação.'] } }));

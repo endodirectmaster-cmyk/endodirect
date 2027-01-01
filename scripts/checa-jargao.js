@@ -44,6 +44,11 @@ const MARCAS = [
   [/\ba chave (é|do|da)\b/i,      'moldura retórica'],
   [/\b(pulo do gato|pegadinha|armadilha)\b/i, 'moldura retórica'],
   [/\btornando (a|o|as|os) .{1,40}errad[ao]s?\b/i, 'julgamento coloquial (não está indicada)'],
+  // 01/01/2027, varredura da segunda que ficou para depois: 31 textos com "derruba a glicemia", "derruba a alternativa C".
+  [/\bderrub(a|am|ar|ou|aram|ando)\b/i, 'verbo coloquial (reduz, compromete; "invalida a alternativa")'],
+  [/\bgargalos?\b/i,              'metáfora (obstáculo, etapa limitante)'],
+  [/\b(cai|caem) em prova\b/i,     'bordão (fora dos blocos de prova que o professor manteve)'],
+  [/\bque (realmente )?importa\b(?! ao?s? )/i, 'aposto avaliativo (diga o dado)'],
   [/(^|[^\wÀ-ÿ])é que faz parte\b/i, 'construção coloquial'], // \b não vale antes de "é" (não é letra ASCII)
 ];
 // Sigla e convenção do banco de questões do professor não são ênfase.
