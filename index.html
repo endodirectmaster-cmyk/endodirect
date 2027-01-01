@@ -40122,13 +40122,22 @@ function muralRelacionadosHTML(a){
   // "Só mostrar o que existe": sem link de verdade, a caixa inteira não aparece.
   return itens.length?'<div class="mv-lado-bl"><h3>Relacionado na plataforma</h3><div class="mv-rel">'+itens.join('')+'</div></div>':'';
 }
+// Tamanho da amostra da ficha. No ensaio clínico, o 1º grupo do card é a DIFERENÇA entre os braços (regra de 07/12/2026), e
+// 17 ensaios saíam com "Amostra: −9,7% no peso" (01/01/2027). O grupo só vale se for contagem; senão, o rodapé do card
+// ("ECR fase 2 · 166 adultos"), sem a duração. Sem número, a linha não aparece (saía "Amostra: Revisão narrativa").
+function muralAmostra(c){
+  if(!c)return '';
+  if(c.mini&&c.mini.length&&(c.mini[0]||{}).texto)return c.mini[0].texto;
+  var g=(c.grupos&&c.grupos[0])||null,topo=g?String(g.rotulo_topo||''):'';
+  if(g&&/^\d{1,3}(\.?\d{3})*$/.test(String(g.valor||'').trim())&&(!topo||/amostra|participa/i.test(topo)))return g.valor+' '+g.rotulo;
+  return String(c.pe||'').split('·').slice(1).map(function(s){return s.trim();}).filter(function(s){
+    return /\d/.test(s)&&!/^(até |por |em )?\d+([.,]\d+)?( [ae] \d+([.,]\d+)?)? (semanas?|meses|mês|anos?|dias?|horas?)$/i.test(s);
+  }).join(' · ');
+}
 // Ficha rápida: tipo, modelo ou tamanho da amostra, se há dado humano, nível em bolinhas, revista e ano.
 function muralFichaHTML(a,c){
   var tm=muralTipoMeta(a,c),tipo=muralTipoEstudo(a,c);
-  var modelo='';
-  if(c&&c.mini&&c.mini.length)modelo=(c.mini[0]||{}).texto||'';
-  if(!modelo&&c&&c.grupos&&c.grupos.length)modelo=c.grupos[0].valor+' '+c.grupos[0].rotulo;
-  if(!modelo&&c&&c.pe)modelo=String(c.pe).split('·').slice(1).join('·').trim()||String(c.pe);
+  var modelo=muralAmostra(c);
   var humanos;
   if(c&&c.mini&&c.mini.length===3)humanos=/^sem dados?$/i.test(String(c.mini[2].texto||'').trim())?'não':'sim';
   else humanos=tm.humanos?'sim':'não';

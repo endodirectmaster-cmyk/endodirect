@@ -16,6 +16,8 @@ Log de decisões de produto e técnicas (mais recentes no topo).
 - **💰 CONFLITO DE INTERESSE E FINANCIAMENTO CHEGAM A QUEM ESCREVE (2027-01-01).** Ficam fora do corpo do artigo no PMC e nunca iam para o lote: uma revisão da eneboparatida paga pelo
   fabricante, com quatro autores empregados dele, sairia sem essa informação. `parseDeclaracoes` (`lib/fulltext.js`) lê as duas declarações, e a regra de escrita é uma frase nas limitações,
   com o nome da empresa, só quando há vínculo.
+- **🔢 "AMOSTRA" DA FICHA RÁPIDA DO MURAL (2027-01-01, vai na v696).** A tela lia o primeiro grupo do card, que no ensaio clínico é a diferença entre os braços desde 07/12: 17 ensaios saíam com
+  "Amostra: −9,7% no peso". `muralAmostra` usa o grupo só quando é contagem; senão, o rodapé do card ("ECR fase 2 · 166 adultos"), sem a duração. Revisão sem número não mostra a linha.
 - **🧹 VARREDURA DE EXPRESSÕES ADIADA EM 28/12, FEITA (2027-01-01, 20:52 UTC).** 116 trocas em 101 textos: "derruba" (reduz, compromete, invalida), "gargalo" (obstáculo), "liga" de associação,
   "jornada", "insights" em título traduzido, "cai em prova" fora dos blocos de prova, "o que importa". Uma delas era erro de verdade: no comentário da ENDODIRECT-1684, a SOMP "não vira"
   (era "não causa virilização"). Cópias em `bkp_jargao_20270101` (com `_trocas`, `_novo`, `_md5`). `checa-jargao.js` passou a acusar as quatro primeiras famílias; exceções novas em
