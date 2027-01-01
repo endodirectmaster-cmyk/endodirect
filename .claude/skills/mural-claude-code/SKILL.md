@@ -541,6 +541,15 @@ mesmo backup, guarda e conferência por md5), e diz o nome do lote em `lote_espe
 5. Deploy do `index-410.ts` e apague o `.tok`. Confira o 410 com um `curl`.
 
 O pente fino, nesse caminho, termina no veredito; quem grava é a sessão principal.
+Para gravar só os lotes já lidos, copie-os para uma pasta à parte e rode o `validar` nela (o da pasta de cima levaria também os outros).
+
+### O que o aluno vê (01/01/2027)
+
+- **Campos da página:** `contexto` (ou `introducao`), `desenho` e `desenho_mais`, os `grupos` e a figura do card, `resultados.grupos`, `limitacoes`,
+  `conclusao` e `na_pratica`. Com `resultados.grupos`, a tela não mostra `resultados.itens` nem `resultados.tabelas`; `discussao` nunca aparece.
+  Segurança, heterogeneidade ou ressalva escrita só nesses campos não chega ao aluno: diga isso a quem escreve, revisa e lê por último.
+- **Foto antes de dar por pronto:** `node $F/foto.js <pasta>` mostra cada card em slides e cada página na largura do celular, com o código do
+  aplicativo, e acusa texto cortado, sob a seta ou fora da tela. As imagens ficam em `<pasta>/fotos/`; abra algumas.
 
 ## 8. Modo só notícias (checagem das 09h43 e das 16h43 de Brasília)
 

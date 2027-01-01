@@ -16,6 +16,11 @@ Log de decisões de produto e técnicas (mais recentes no topo).
 - **💰 CONFLITO DE INTERESSE E FINANCIAMENTO CHEGAM A QUEM ESCREVE (2027-01-01).** Ficam fora do corpo do artigo no PMC e nunca iam para o lote: uma revisão da eneboparatida paga pelo
   fabricante, com quatro autores empregados dele, sairia sem essa informação. `parseDeclaracoes` (`lib/fulltext.js`) lê as duas declarações, e a regra de escrita é uma frase nas limitações,
   com o nome da empresa, só quando há vínculo.
+- **📸 MURAL CONFERIDO NA TELA DO CELULAR, E O CAMPO QUE O ALUNO NÃO VÊ (2027-01-01).** Com `resultados.grupos`, a página não mostra `resultados.itens`, `resultados.tabelas` nem `discussao`:
+  um alerta de segurança estava só ali. A regra entrou na skill. Ferramenta nova `foto.js`: fotografa card e página com o código do aplicativo e acusa texto cortado ou coberto. Primeira rodada:
+  em 6 de 10 cards, a seta do meio cobria texto no celular ("IMC de 23 a 40", o sinal de menos de um intervalo). Correção pronta (seta na borda do card), à espera do "pode" por ser visual.
+- **🚚 PRIMEIRA GRAVAÇÃO REAL PELA TABELA DE ESPERA (2027-01-01, 22:22 UTC).** Dez páginas com card (204 kB) com um SQL de 3 kB, todas conferidas pelo md5, e sete figuras. A função
+  `gravar-diretriz` voltou ao 410.
 - **🔢 "AMOSTRA" DA FICHA RÁPIDA DO MURAL (2027-01-01, v696).** A tela lia o primeiro grupo do card, que no ensaio clínico é a diferença entre os braços desde 07/12: 17 ensaios saíam com
   "Amostra: −9,7% no peso". `muralAmostra` usa o grupo só quando é contagem; senão, o rodapé do card ("ECR fase 2 · 166 adultos"), sem a duração. Revisão sem número não mostra a linha. No
   rodapé, ensaio de braço único sai como "braço único" (antes, "extensão aberta"), e revisão que o card não chama de narrativa sai só como "revisão".
