@@ -5021,6 +5021,7 @@ html[data-theme="dark"] .mv-vd-sem b{color:#fbbf24}
    Com o rótulo na coluna de 7,2rem da regra geral, 367 das 537 páginas com gráfico de barras o cortavam com reticências
    (24/12/2026): "Fratura maior, FRAX tradicional" e "Fratura maior, com FRAXplus" viravam a mesma linha. */
 .mv-pag .mv3-fig>.mv-barras{gap:.7rem}
+.mv3-fig-g>.mv-rot{text-transform:none;letter-spacing:0;font-size:.78rem;font-weight:700;line-height:1.35;color:var(--t2);margin-bottom:.6rem}
 .mv-pag .mv3-fig .mv-barra{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"r r" "i b";row-gap:.25rem;column-gap:.6rem;font-size:.76rem}
 .mv-pag .mv3-fig .mv-barra span{grid-area:r;overflow:visible;text-overflow:clip;white-space:normal;line-height:1.35}
 .mv-pag .mv3-fig .mv-barra i{grid-area:i;height:.75rem}
@@ -5253,6 +5254,14 @@ html[data-theme="dark"] .mv-ficha-nao{color:#fbbf24}
 .mv-vis .mv-barra span{grid-area:r}
 .mv-vis .mv-barra i{grid-area:i;height:.85rem}
 .mv-vis .mv-barra b{grid-area:b}
+/* Escala única do gráfico (01/01/2027): cada linha calculava a própria coluna, e duas barras de −1,9% saíam com comprimentos diferentes. */
+@supports (grid-template-columns:subgrid){
+.mv-bz,.mv-for{display:grid;grid-template-columns:fit-content(50%) minmax(0,1fr) auto;column-gap:.5rem}
+.mv-for{grid-template-columns:fit-content(42%) minmax(0,1fr) auto auto}
+.mv-barras{display:grid;grid-template-columns:minmax(0,1fr) auto}
+.mv-bz>*,.mv-for>*,.mv-barras>*{grid-column:1/-1}
+.mv-bz>.mv-bz-l,.mv-for>.mv-for-l,.mv2-res .mv-barra,.mv-vis .mv-barra,.mv-pag .mv3-fig .mv-barra{grid-template-columns:subgrid}
+}
 .mv-vis .mv-esq-g{gap:.5rem}
 .mv-vis .mv-esq-t b{min-width:0}
 .mv-vis .mv-esq-t span{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
@@ -38968,6 +38977,16 @@ function muralResumoCurto(a,max){
   s=s.replace(/!\[[^\]]*\]\([^)]*\)/g,'').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/[*_#>`]/g,'').replace(/\s+/g,' ').trim();
   return s.length>max?s.slice(0,max).replace(/\s+\S*$/,'')+'…':s;
 }
+// O que as barras medem (01/01/2027): todo gráfico traz um título no banco ("Ki-67 mediano por grupo"), e a página do artigo
+// só mostrava a legenda de baixo ("Intervalo interquartil: …"). Legenda que já diz a mesma coisa não se repete.
+function muralGrafTitulo(r,semLegenda){
+  var g=(r&&r.grafico)||{};if(g.tipo!=='barras'&&g.tipo!=='proporcao')return '';
+  var n=function(s){return String(s||'').toLowerCase().replace(/[^0-9a-zà-ÿµ]+/g,' ').trim();};
+  var t=String(g.rotulo||r.subtitulo||'').trim();
+  if(!t||(!semLegenda&&n(r.fonte).indexOf(n(t))>=0))return '';
+  return /^[a-zà-ÿ][^A-Z]/.test(t)?t.charAt(0).toUpperCase()+t.slice(1):t;
+}
+function muralGrafTituloHTML(r){var t=muralGrafTitulo(r);return t?'<small class="mv-rot">'+esc(t)+'</small>':'';}
 function muralVisualHTML(v,comRotulo){
   if(!v||!v.itens||!v.itens.length)return '';
   if(v.tipo==='barras'){
@@ -39507,7 +39526,7 @@ function muralVisualCardHTML(a,c0,todos){
   var fo=muralForestHTML(c.forest);if(fo)blocos.push(fo);
   var tb=muralTabelaCardHTML(c.tabela,4);if(tb)blocos.push(tb);
   var ec=muralEscadaHTML(c.escada,3);if(ec)blocos.push(ec);
-  if(!blocos.length){var bz=muralBarrasZeroHTML(r.grafico,r.grafico&&r.grafico.rotulo);if(bz)blocos.push(bz);}
+  if(!blocos.length){var bz=muralBarrasZeroHTML(r.grafico,muralGrafTitulo(r,true));if(bz)blocos.push(bz);}
   // Com os três números grandes, o gráfico SEM negativo fica só no card completo ("Figura principal"): no
   // recolhido ele repetiria os mesmos valores logo abaixo deles.
   // "Não repetir a tabela em caixas de número" (professor, 07/12/2026): com tabela ou forest plot, os números
@@ -39558,7 +39577,7 @@ function muralCardMaisHTML(a,c){
   // FIGURA PRINCIPAL: a figura original quando a licença permite; senão o gráfico redesenhado, em tamanho maior.
   var r=c.resultado||{},graf=muralGraficoV2HTML(r.grafico),jaUsou=!c.mecanismo&&!c.grupos&&!c.forest&&!c.tabela&&!c.escada;
   var img=(a.img&&safeHttpUrl(a.img))?'<figure class="mv3-img"><img src="'+esc(a.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest(\'.mv3-img\').remove()"></figure>':'';
-  var fig=(!jaUsou&&graf)?('<div class="mv3-fig mv3-fig-g">'+graf+(r.fonte?'<em>'+esc(r.fonte)+'</em>':'')+'</div>'):'';
+  var fig=(!jaUsou&&graf)?('<div class="mv3-fig mv3-fig-g">'+muralGrafTituloHTML(r)+graf+(r.fonte?'<em>'+esc(r.fonte)+'</em>':'')+'</div>'):'';
   // RESULTADOS DETALHADOS, por tipo.
   var det='';
   if(tipo==='ecr'){
@@ -40186,7 +40205,7 @@ function muralPagina3HTML(a,d){
   corpo+=sec('des','Desenho do estudo',des);
   // 3. Mecanismo (estudo básico) ou figura principal + números (estudo clínico).
   var mec=muralMecanismoHTML(c.mecanismo),r=c.resultado||{},graf=muralGraficoV2HTML(r.grafico);
-  var figura=graf?('<div class="mv3-fig mv3-fig-g">'+graf+(r.fonte?'<em>'+esc(r.fonte)+'</em>':'')+'</div>'):'';
+  var figura=graf?('<div class="mv3-fig mv3-fig-g">'+muralGrafTituloHTML(r)+graf+(r.fonte?'<em>'+esc(r.fonte)+'</em>':'')+'</div>'):'';
   var img=(a.img&&safeHttpUrl(a.img))?'<figure class="mv3-img"><img src="'+esc(a.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest(\'.mv3-img\').remove()"></figure>':'';
   if(mec)corpo+=sec('mec','Mecanismo',mec+muralMiniHTML(c.mini)+figura+img);
   else{
