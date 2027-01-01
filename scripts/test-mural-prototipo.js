@@ -229,7 +229,7 @@ ok('sem data de publicação, a hora do radar serve de reserva', dp({ at: 1 }) =
     (html.match(/\nvar MV_VEREDITO=\{[^\n]*\};/) || [''])[0],
     corpo('muralTipoEstudo'), corpo('muralTipoMeta'), corpo('muralNivelHTML'), corpo('muralDataPub'), corpo('muralAnoDe'),
     corpo('muralRefCurta'), corpo('muralDoiDe'), corpo('muralNaPratica'), corpo('muralMecanismoHTML'), corpo('muralMiniHTML'),
-    corpo('muralGruposHTML'), corpo('muralRelacionadosHTML'), corpo('muralAmostra'), corpo('muralFichaHTML'), corpo('muralPagina3HTML')
+    corpo('muralGruposHTML'), corpo('muralRelacionadosHTML'), corpo('muralAmostra'), corpo('muralGrafTitulo'), corpo('muralGrafTituloHTML'), corpo('muralFichaHTML'), corpo('muralPagina3HTML')
   ].join('\n'), ctx);
   const ART = { sourceId: 'pubmed:1', pmid: '1', fonte: 'Metabolism', subespecialidade: 'Obesidade',
     titulo: 'Original title', titulo_pt: 'Título em português', publicationDate: '04/12/2026', at: 1,

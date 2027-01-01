@@ -27,4 +27,16 @@ const rot = [[{ tipo_estudo: 'ecr', resultado_tipo: 'extensao', pe: 'Ensaio de b
   [{ tipo_estudo: 'revisao', pe: 'Revisão de coortes populacionais' }, 'revisão'], [{ tipo_estudo: 'revisao', pe: 'Revisão narrativa' }, 'revisão narrativa'],
   [{ tipo_estudo: 'revisao', pe: 'Proposta de framework' }, 'revisão narrativa']].filter(([c, e]) => meta(c) !== e);
 if (rot.length) { rot.forEach(([c, e]) => console.log('✗', c.pe, '→', meta(c), '| esperado:', e)); process.exit(1); }
-console.log('ok: ficha do Mural mostra a amostra (' + casos.length + ' casos)');
+// Título do gráfico de barras: a página do artigo diz o que as barras medem (01/01/2027).
+const ti = h.indexOf('function muralGrafTitulo(r,semLegenda){'), tit = eval('(' + h.slice(ti, h.indexOf('\n}\n', ti) + 2) + ')');
+const g = (rotulo, subtitulo, fonte, tipo) => ({ grafico: { tipo: tipo || 'barras', rotulo }, subtitulo, fonte });
+const tg = [[g('Ki-67 do tumor primário, em mediana', 'Ki-67 mediano por grupo', 'Intervalo interquartil: 1,0–4,7%'), 0, 'Ki-67 do tumor primário, em mediana'],
+  [g('', 'mudança da HbA1c na semana 24', 'Análise por protocolo'), 0, 'Mudança da HbA1c na semana 24'],
+  [g('risco de úlcera em relação ao controle baixo', 'x', 'Risco de úlcera em relação ao controle baixo'), 0, ''],
+  [g('risco de úlcera', 'x', 'Risco de úlcera'), 1, 'Risco de úlcera'], [g('', 'pH arterial', ''), 0, 'pH arterial'],
+  [g('', 'sequência diagnóstica', '', 'esquema'), 0, ''], [null, 0, '']].filter(([r, s, e]) => tit(r, s) !== e);
+const escala = /@supports \(grid-template-columns:subgrid\)\{[\s\S]{0,420}\.mv-bz>\.mv-bz-l,\.mv-for>\.mv-for-l,[^{}]*\.mv-barra\{grid-template-columns:subgrid\}/.test(h); // barras iguais, comprimentos iguais
+if (!escala || tg.length || h.split("'+muralGrafTituloHTML(r)+graf+").length !== 3 || !/muralBarrasZeroHTML\(r\.grafico,muralGrafTitulo\(r,true\)\)/.test(h)) {
+  tg.forEach(([r, s, e]) => console.log('✗ título do gráfico', JSON.stringify(r), '→', tit(r, s), '| esperado:', e)); console.log('FALHOU: título do gráfico do Mural'); process.exit(1);
+}
+console.log('ok: ficha do Mural mostra a amostra (' + casos.length + ' casos) e o gráfico tem título');
