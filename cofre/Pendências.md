@@ -16,6 +16,12 @@ semaglutida pela bula brasileira (site bloqueado na rede da sessão).
 - [ ] **Seta do card do Mural no celular (imagem do antes e depois enviada em 01/01, 22:29 UTC):** em 8 dos 25 cards novos a seta do meio cobre parte do texto; na varredura dos 422 artigos visíveis,
   ela cobre texto em 92 e o botão "Abrir artigo" em 68. Correção pronta, só no CSS:
   `@media (hover:none)`, botão de 2 rem centrado na borda do card (`left`/`right` de −0,85 rem), com a área de toque ampliada por `::before`.
+- [ ] **Notificação no iPhone com duas contas no mesmo aparelho (achado em 01/01, 22:43 UTC; uma vez em 3 dias):** quem sai de uma conta e entra com outra no mesmo iPhone continua com o aparelho
+  registrado na conta anterior, porque a política `push_subs_update_own` só deixa o dono mudar a própria linha; o `upsert` por `endpoint` de `pushSaveSub` volta 403 e o erro é engolido em
+  `pushNativoIniciar`. Efeito: o lembrete diário e o filtro da Questão do Dia seguem a conta antiga; os avisos gerais chegam. Conserto: função no banco (`security definer`) que passa o `endpoint` para
+  `auth.uid()`, chamada por `pushSaveSub`. Mexe no banco, então espera o "pode".
+- [ ] **Dez artigos de 31/10/2026 que nunca apareceram no Mural:** entraram às 10:44–10:45 UTC do dia em que o card passou a ser exigido e já saíram da janela de 30 dias da fila. PMIDs 42964089, 42962686,
+  42961487, 42963373, 42964047, 42963906, 42964126, 42964092, 42961956 e 42964043. Fazer as páginas depois dos 27 da rodada de 02/01 (não dependem de aprovação).
 - ✅ **Robô da manhã derrubando o banco (professor, 28/12: "Acata as sugestões"):** funções no banco em 28/12 e código na v692 (ver `Decisões.md`).
 - ✅ **Breaking News só com fonte oficial (professor, 28/12: "Pode ajustar"):** dois avisos corrigidos no banco e alerta no painel na v693 (ver `Decisões.md`).
 - ✅ **Robô da manhã, primeira rodada com o código novo (29/12, 10:30 UTC):** 41 s, sem erro na Vercel nem no Postgres, e o banco não religou. Saíram 22 e-mails do toque de 3 dias
