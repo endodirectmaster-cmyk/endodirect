@@ -29,6 +29,8 @@ function carregar(pasta, ids) {
 function problemas() {
   const sai = [], slide = document.querySelector('#vc .mv-car-pg:not([aria-hidden="true"])') || document.querySelector('#vc');
   const setas = [...document.querySelectorAll('#vc .mv-car-sa')].filter((x) => getComputedStyle(x).display !== 'none').map((x) => x.getBoundingClientRect());
+  const bl = [...slide.querySelectorAll('.mv-car-bl')];
+  if (bl.length && !bl.some((b) => { const k = b.cloneNode(true); k.querySelectorAll('.mv-car-bts').forEach((x) => x.remove()); return k.textContent.trim() || k.querySelector('img'); })) sai.push('slide vazio: só os botões');
   const w = document.createTreeWalker(slide, NodeFilter.SHOW_TEXT); let n;
   while ((n = w.nextNode())) {
     const t = n.textContent.trim(); if (!t) continue;

@@ -5020,12 +5020,12 @@ html[data-theme="dark"] .mv-vd-sem b{color:#fbbf24}
 /* Página do artigo: o rótulo da barra ocupa a linha de cima, inteiro, e pode quebrar; a barra e o valor ficam embaixo.
    Com o rótulo na coluna de 7,2rem da regra geral, 367 das 537 páginas com gráfico de barras o cortavam com reticências
    (24/12/2026): "Fratura maior, FRAX tradicional" e "Fratura maior, com FRAXplus" viravam a mesma linha. */
-.mv-pag .mv3-fig>.mv-barras{gap:.7rem}
+.mvd-res .mv3-fig>.mv-barras,.mv-pag .mv3-fig>.mv-barras{gap:.7rem}
 .mv3-fig-g>.mv-rot{text-transform:none;letter-spacing:0;font-size:.78rem;font-weight:700;line-height:1.35;color:var(--t2);margin-bottom:.6rem}
-.mv-pag .mv3-fig .mv-barra{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"r r" "i b";row-gap:.25rem;column-gap:.6rem;font-size:.76rem}
-.mv-pag .mv3-fig .mv-barra span{grid-area:r;overflow:visible;text-overflow:clip;white-space:normal;line-height:1.35}
-.mv-pag .mv3-fig .mv-barra i{grid-area:i;height:.75rem}
-.mv-pag .mv3-fig .mv-barra b{grid-area:b}
+.mvd-res .mv3-fig .mv-barra,.mv-pag .mv3-fig .mv-barra{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"r r" "i b";row-gap:.25rem;column-gap:.6rem;font-size:.76rem}
+.mvd-res .mv3-fig .mv-barra span,.mv-pag .mv3-fig .mv-barra span{grid-area:r;overflow:visible;text-overflow:clip;white-space:normal;line-height:1.35}
+.mvd-res .mv3-fig .mv-barra i,.mv-pag .mv3-fig .mv-barra i{grid-area:i;height:.75rem}
+.mvd-res .mv3-fig .mv-barra b,.mv-pag .mv3-fig .mv-barra b{grid-area:b}
 .mv-pag .mv3-fig-g+.mv-gr,.mv-pag .mv-gr+.mv3-img,.mv-pag .mv3-fig-g+.mv3-img{margin-top:.45rem}
 .mv-pag .mv-mec+.mv-mini{margin-top:.5rem}
 /* coluna da direita, fixa ao rolar */
@@ -39741,6 +39741,19 @@ function muralDesDiretrizHTML(a,c,l){
     +l.slice(0,2).map(function(x){return '<div class="mvd-lin2"><small>'+esc(x.r)+'</small><span>'+esc(x.t)+'</span></div>';}).join('')
     +'</div>';
 }
+// Card de antes de 06/12/2026: não tem `grupos`, `resultados` nem `levar`, só a frase, o gráfico e os números de
+// `resultado`. Sem esta leitura, o slide 2 saía
+// só com os botões (102 cards) ou só com a conclusão (97), 01/01/2027.
+function muralCardAntigo(c){
+  if(!c||(c.grupos||[]).length||(c.resultados||[]).length||(c.levar||[]).length)return c;
+  var r=c.resultado||{},g=r.grafico||{},o=Object.assign({},c),tx=function(v){return String(v==null?'':v).trim();};
+  o.grupos=(r.numeros||[]).filter(function(x){return x&&tx(x.valor)&&tx(x.rotulo)&&!/^p\s*[=<>\u2264\u2265]/i.test(tx(x.valor));}).slice(0,3);
+  if(g.tipo==='esquema'||g.tipo==='sequencia'){o.levar=(g.itens||[]).filter(function(x){return x&&tx(x.rotulo)&&tx(x.texto);});o.antigo=true;}
+  // Número que só conta estudos ou participantes não é resultado: havendo os pontos do esquema, são eles que entram.
+  if((o.levar||[]).length&&o.grupos.every(function(x){return /^[\d.]+$/.test(tx(x.valor))&&/estudos|ensaios|artigos|relatos|participantes|pacientes|gestantes|inclu|randomizad/i.test(tx(x.rotulo));}))o.grupos=[];
+  if(!tx(c.conclusao_frase)&&!tx(c.conclusao))o.conclusao_frase=tx(c.frase).replace(/\*\*/g,'');
+  return o;
+}
 // Resultados do slide 2: os números-chave (fora de revisão e diretriz) e até 2 frases que não repetem esses números;
 // revisão: até 3 pontos principais numerados; diretriz: até 3 recomendações em lista de checagem.
 function muralCarResultHTML(a,c0){
@@ -39749,8 +39762,8 @@ function muralCarResultHTML(a,c0){
   var ns=function(v){return (String(v==null?'':v).match(/\d[\d.,]*\d|\d/g)||[]).filter(function(n){return n.length>2;});};
   var vistos={};(c.grupos||[]).forEach(function(x){ns(x.valor).concat(ns(x.nota)).forEach(function(n){vistos[n]=1;});});
   var res=(c.resultados||[]).filter(function(t){return String(t||'').trim();});
-  var lev=(c.levar||[]).filter(function(x){return x&&String(x.texto||'').trim()&&String(x.rotulo||x.titulo||'').trim();}).slice(0,3);
-  if(tp==='diretriz'){
+  var lev=(c.levar||[]).filter(function(x){return x&&String(x.texto||'').trim()&&String(x.rotulo||x.titulo||'').trim();}).slice(0,c.antigo?4:3);
+  if(tp==='diretriz'&&!c.antigo){
     rot='O que o documento recomenda';
     var it=lev.length?lev.map(function(x){return '<b>'+esc(x.rotulo||x.titulo)+':</b> '+esc(x.texto);}):res.slice(0,3).map(esc);
     if(it.length)h='<ul class="mvd-chk">'+it.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
@@ -39758,8 +39771,13 @@ function muralCarResultHTML(a,c0){
     var fr=res.filter(function(t){return !ns(t).some(function(n){return vistos[n];});}).slice(0,2);
     h=gr+(fr.length?'<ul class="mv3-li mvd-li">'+fr.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>':'');
   }else{
+    if(c.antigo)rot='Principais pontos';
     if(lev.length)h='<ol class="mvd-pts">'+lev.map(function(x){return '<li><b>'+esc(x.rotulo||x.titulo)+':</b> '+esc(x.texto)+'</li>';}).join('')+'</ol>';
     else if(res.length)h='<ul class="mv3-li mvd-li">'+res.slice(0,3).map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>';
+  }
+  if(!h){
+    var r0=c.resultado||{},g0=muralGraficoV2HTML(r0.grafico);
+    if(g0)h='<div class="mv3-fig mv3-fig-g">'+muralGrafTituloHTML(r0)+g0+(r0.fonte?'<em>'+esc(r0.fonte)+'</em>':'')+'</div>';
   }
   return h?'<div class="mvd-res"><small class="mv-rot">'+rot+'</small>'+h+'</div>':'';
 }
@@ -39775,6 +39793,7 @@ function muralCarBlocosHTML(a,c){
   // alternativo da imagem e no banco (img_credito). Se a imagem não carregar, o bloco sai e o card fica com 2 slides.
   var fig=(a.img&&safeHttpUrl(a.img))?a.img:'',pr=fig?3:2;
   if(fig)add('fig','<figure class="mvd-fig"><img src="'+esc(fig)+'" alt="'+esc(a.img_credito||'Figura do artigo')+'" loading="lazy" referrerpolicy="no-referrer" onerror="var b=this.closest(\'.mv-car-bl\');if(b)b.remove()"></figure>',2);
+  c=muralCardAntigo(c);
   add('res',muralCarResultHTML(a,c),pr);
   var conc=muralSemP(String(c.conclusao_frase||c.conclusao||'').trim());
   var fk=(typeof favKey==='function')?favKey('mural',a):'',fon=!!fk&&typeof favIdx==='function'&&favIdx('mural',fk)>=0;

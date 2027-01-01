@@ -3082,6 +3082,15 @@ try {
   fail('a gravação do Mural pela tabela de espera quebrou (.claude/skills/mural-claude-code/ponte.js gravarEspera):\n' + out);
 }
 
+// Card do Mural de antes de 06/12/2026: o slide 2 mostra resultados e conclusão, nunca só os botões (01/01/2027)
+try {
+  execFileSync(process.execPath, [path.join('scripts', 'test-mural-card-antigo.js')], { stdio: 'pipe' });
+  ok('Mural: o card antigo mostra resultados e conclusão no slide 2');
+} catch (e) {
+  const out = (e.stdout ? e.stdout.toString() : '') + (e.stderr ? e.stderr.toString() : '');
+  fail('o slide 2 do card antigo do Mural voltou a sair vazio (index.html muralCardAntigo):\n' + out);
+}
+
 // Ficha rápida do Mural: a amostra é o número de participantes, nunca um resultado (01/01/2027)
 try {
   execFileSync(process.execPath, [path.join('scripts', 'test-mural-ficha-amostra.js')], { stdio: 'pipe' });
