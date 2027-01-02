@@ -224,7 +224,7 @@ Dois comentários levaram a consensos que tinham entrado antes da janela (Pituit
 
 | PMID | Documento | Na plataforma | Destino |
 | --- | --- | --- | --- |
-| 42179051 | EAS 2026, hipercolesterolemia familiar na criança e no adolescente (Eur Heart J, PMC13337236) | **nova**: a posição 55 é a da SBC e trata sobretudo do adulto | em escrita (redator, revisor e pente fino) |
+| 42179051 | EAS 2026, hipercolesterolemia familiar na criança e no adolescente (Eur Heart J, PMC13337236) | **nova**: a posição 55 é a da SBC e trata sobretudo do adulto | **inserido**, posição 354, 02/01/2027, 03:40 UTC |
 | 42684865 | WSOPRAS e ITEDS 2026, doença ocular da tireoide (Ophthalmic Plast Reconstr Surg, PMC13730303) | **nova**: fica ao lado da posição 25 (ATA/ETA 2022), que continua valendo; o consenso é só de cirurgiões orbitários | em escrita |
 
 **À espera do PDF (quatro, todos temas que a aba não tem); a terceira vaga de janeiro é do primeiro que chegar:**
@@ -250,6 +250,7 @@ de cardiologia), 43237490 (diabetes pancreatogênico, sociedade chinesa), 432281
 
 | PMID | Documento | Destino | Data |
 | --- | --- | --- | --- |
+| 42179051 | EAS 2026, hipercolesterolemia familiar na criança e no adolescente (Eur Heart J) | **inserido**, posição 354 | 02/01/2027 |
 | sem PMID | PCDT do Ministério da Saúde 2026, diabetes tipo 2 (Portaria SCTIE/MS nº 13, de 21/02/2026; Conitec) | **inserido**, posição 351 | 22/12/2026 |
 | 43221984 | FD/MAS 2027, recomendações internacionais (J Bone Miner Res) | **atualizado**, posição 63 | 22/12/2026 |
 | 43131056 | ISPAD 2026, CAD e EHH na criança e no adolescente (Horm Res Paediatr) | **inserido**, posição 349 | 22/12/2026 |

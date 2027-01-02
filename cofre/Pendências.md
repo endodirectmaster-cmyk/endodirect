@@ -24,6 +24,9 @@ semaglutida pela bula brasileira (site bloqueado na rede da sessão).
   do limite de exclusão na entrada, e o texto diverge da Tabela 5. Fica fora (linha `falhou` com `pular`) até sair errata.
 - **Romosozumabe, critério das bulas (conferido em 02/01 pela busca; as páginas não abrem daqui):** Europa contraindica com história de infarto ou AVC; EUA e Brasil orientam não iniciar em quem teve um deles no último ano.
   O capítulo de osteoporose já diz "no último ano".
+- [ ] **Capítulos de lípides diante da EAS 2026 sobre a criança (02/01; depende do "pode"):** 18 trechos comparados, 12 que mudam conduta ou podem levar a erro. Os três mais sérios: o item 55 põe dose de adulto (atorvastatina 40 a 80 mg) ao lado de
+  "8 a 10 anos", no cartão 6 e no resumo; o item 111 diz "sem indicação" de perfil lipídico antes dos 2 anos, sem ressalvar a suspeita da forma homozigótica; o item 55 indica escore de cálcio no seguimento sem excluir a criança. Os outros acrescentam
+  a conduta da EAS ao lado da SBC 2025. A lista completa vai para a tabela privada `endodirect_carga_espera` (lote `capitulos-eas-2026`).
 - [ ] **Sugestão para o capítulo de DM1 (para a próxima lista; depende do "pode"):** no registro DPV (13.922 jovens; PMID 39701114), a alça fechada híbrida teve mais cetoacidose do que a bomba com sensor em alça aberta (1,74 contra 0,96 por 100 pacientes-ano;
   IRR 1,81; IC 95% 1,37 a 2,40), sem diferença significativa em hipoglicemia grave. O capítulo recomenda AID como preferido sem esse alerta. Achado ao conferir o 43041697, cuja revisão cita o estudo com o sentido trocado.
 - [ ] **Sugestão para o capítulo de incidentaloma adrenal e secreção autônoma leve de cortisol (para a próxima lista; depende do "pode"):** ensaio randomizado de 2025 (51 pessoas sorteadas, 24 meses; PMID 40214048, DOI

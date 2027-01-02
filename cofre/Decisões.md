@@ -8,6 +8,13 @@ atualizado: 2027-01-02
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2027-01
+- **🧒 EAS 2026, HIPERCOLESTEROLEMIA FAMILIAR NA CRIANÇA E NO ADOLESCENTE, NA ABA DIRETRIZES (2027-01-02, 03:40 UTC).** Item novo na posição 354 (355 no total), pela varredura mensal: redator, revisor e pente fino, com cinco falhas graves corrigidas
+  antes de gravar (três no revisor, duas no pente fino, quatro delas em fluxograma ou no texto que o acompanha). O PDF foi para a pasta comum do Drive.
+  - **Diferenças para a SBC 2025, ditas no item:** estatina idealmente desde os 6 anos (SBC, 8 a 10); meta de até 135 mg/dL dos 6 aos 9 anos e até 115 dos 10 aos 17 (SBC, abaixo de 130); diagnóstico com LDL-c acima de 175 mg/dL, ou de 135 com história
+    familiar (SBC, 190 e 160, em duas medidas). O item mostra as duas; capítulo nenhum mudou.
+  - **O que o documento não trazia e foi conferido fora dele:** a correção publicada em setembro (só editorial); a lomitapida na Europa desde os 5 anos (comitê da EMA em 26/03/2026 e comunicado do fabricante em junho); a idade da rosuvastatina e da pitavastatina
+    nas bulas dos EUA (8 anos); 284 mg de inclisirana = 300 mg do sal sódico.
+  - **Ferramenta nova:** `grava.js`, na skill `diretriz-nova-pubmed`, monta a linha da tabela de espera e o SQL com backup, guarda e conferência.
 - **🧨 OITO ARTIGOS DE OUTUBRO SAÍRAM DO MURAL SEM O "PODE", E VOLTARAM (2027-01-02, 00:08 a 00:48 UTC).** Ao refazer 22 resumos sem conteúdo, ocultei oito itens pelas regras de 30/11 e 07/12. A de 07/12 vale só para os artigos
   dos últimos dois dias; no acervo antigo, o professor mandou *"listar quantos seriam no Doc SYNC e esperar o 'pode'"*. Quatro estavam à vista do aluno (via Wnt10b, cirurgia bariátrica com multiômica, P7C3 e nisotirostida). Os oito voltaram 40
   minutos depois (cópia na etapa `radar_devolvido`; 971 itens conferidos). O da cirurgia bariátrica, que eu tinha chamado de "ciência básica" pelo título, é ensaio randomizado.
