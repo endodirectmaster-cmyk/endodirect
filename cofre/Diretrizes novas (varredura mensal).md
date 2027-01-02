@@ -1,6 +1,6 @@
 ---
 tags: [cofre, diretrizes, automacao]
-atualizado: 2026-12-26
+atualizado: 2027-01-02
 ---
 
 # Diretrizes novas (varredura mensal)
@@ -11,9 +11,8 @@ Registro da tarefa agendada "Diretrizes novas do PubMed: varredura mensal", pedi
 `.claude/skills/diretriz-nova-pubmed/SKILL.md`.
 
 - **Quando roda:** todo dia 1º, às 22h43 (horário de Brasília), nesta mesma sessão.
-- **Última varredura:** 22/12/2026, antecipada a pedido do professor (janela de 27/11 a 22/12, por data de entrada no
-  PubMed). A de 01/01/2027 continua agendada e olha de 17/12 em diante; antes de buscar, tenta de novo o texto completo
-  dos três que ficaram "à espera do PDF" em 22/12.
+- **Última varredura:** 02/01/2027 (01h43 UTC; 01/01 às 22h43 de Brasília), janela de 17/12/2026 a 02/01/2027 por data de entrada no PubMed. A anterior foi em
+  22/12/2026, antecipada a pedido do professor. A próxima é a de 01/02/2027.
 - **22/12/2026 (varredura):** nenhuma inserção, porque os três aprovados estavam sem texto completo alcançável.
 - **22/12/2026 (noite, a pedido do professor):** 4 gravações e 1 à espera do PDF (seção "Inserções de 22/12/2026", abaixo).
   O professor aprovou os cinco e mandou os PDFs de três; como a cota de dezembro já estava esgotada, as quatro gravações
@@ -215,6 +214,37 @@ risco e evidência insuficiente para o micofenolato, que o capítulo de Oftalmop
 adolescente (Eur Heart J, 10.1093/eurheartj/ehag382), achado na revisão dos capítulos. Texto completo aberto no PMC (PMC13337236, CC BY-NC: figura
 não se reproduz). Diverge da SBC 2025, que a plataforma segue: estatina na primeira década de vida, idealmente a partir dos 6 anos (SBC: 8 a
 10 anos); meta de 135 mg/dL dos 6 aos 9 anos e de 115 a partir dos 10 ou, com outro agravante, desde os 6 (SBC: 130). O item novo diz as duas; se os capítulos também contam as duas, quem decide é o professor.
+
+## 3ª varredura (02/01/2027)
+
+**Busca.** A (a) em três partes, a (b) e a (c) pelo conector (18 PMIDs), mais quatro buscas pela E-utilities com os temas no título e as sociedades em `[tiab]`: 55 PMIDs únicos, 49 novos. Nada estava "à espera do PDF" de dezembro.
+Dois comentários levaram a consensos que tinham entrado antes da janela (Pituitary Society e International Atherosclerosis Society).
+
+**Em escrita (cota de janeiro: 2 de 3), os dois da fila, com texto completo aberto no PMC:**
+
+| PMID | Documento | Na plataforma | Destino |
+| --- | --- | --- | --- |
+| 42179051 | EAS 2026, hipercolesterolemia familiar na criança e no adolescente (Eur Heart J, PMC13337236) | **nova**: a posição 55 é a da SBC e trata sobretudo do adulto | em escrita (redator, revisor e pente fino) |
+| 42684865 | WSOPRAS e ITEDS 2026, doença ocular da tireoide (Ophthalmic Plast Reconstr Surg, PMC13730303) | **nova**: fica ao lado da posição 25 (ATA/ETA 2022), que continua valendo; o consenso é só de cirurgiões orbitários | em escrita |
+
+**À espera do PDF (quatro, todos temas que a aba não tem); a terceira vaga de janeiro é do primeiro que chegar:**
+
+| PMID | Documento | Por que interessa | Texto completo |
+| --- | --- | --- | --- |
+| 43243773 | ESPE com outras dez sociedades, 2026, investigação endócrina na obesidade infantil (Obes Rev, 10.1111/obr.70273) | valores de referência próprios da obesidade para tireoide, eixo GH e IGF-1 e cortisol, e indicação de teste genético; a posição 41 (ESE 2020) é de adultos | Wiley, fora da rede da sessão; sem PMC |
+| 43230871 | SBRA, ABESO e FEBRASGO, 2026, tratamento farmacológico da obesidade na mulher em reprodução assistida (JBRA Assist Reprod, 10.5935/1518-0557.20260126) | posicionamento brasileiro; suspensão do agonista do GLP-1 antes da coleta de óvulos e da transferência | revista aberta, mas `www.jbra.com.br` está fora da rede da sessão; sem PMC ainda |
+| 43245037 | The Menopause Society e ISSWSH, 2027, síndrome geniturinária da menopausa na mulher com câncer de mama ou alto risco (Menopause, 10.1097/GME.0000000000002974) | atualização do consenso de 2018 | LWW, fora da rede da sessão |
+| 42642458 | Pituitary Society, 2026, teste genético nos adenomas hipofisários (Nat Rev Endocrinol, 10.1038/s41574-026-01291-4) | quem testar e que genes; achado pelo comentário 43254680 | Nature, só para assinantes |
+
+**Possíveis (ficaram de fora, com o motivo):** 43020860 (International Atherosclerosis Society 2026, hipertrigliceridemia, Nat Rev Cardiol: sociedade fora da lista, mas pode atualizar a posição 54), 42878500 (ACOG 2026, sintomas
+vasomotores, sono e humor na menopausa: fora da lista; o tema está na posição 29), 42709002 (AACE 2026, tecnologia em diabetes no adulto, Endocr Pract: o ADA 2027 cobre o tema), 43203123 e 43205863 (obesidade e insuficiência cardíaca, sociedades
+de cardiologia), 43237490 (diabetes pancreatogênico, sociedade chinesa), 43228175 (edema de medula óssea e osteoporose transitória, Delphi sem sociedade).
+
+**Saíram:** sociedades nacionais fora da lista (43242877, Itália; 43249428, Oriente Médio, África e Ásia; 43252221, Turquia; 43259260, China; 43261099, Polônia); tema fora da endocrinologia (43225316, 43240895, 43263840, 43229907, 43224147, 43225709,
+43256574, 43256575, 43256577, 43256588, 43265293, 43265305); estudo original, revisão, carta, errata, relato ou notícia (43200551, 43201344, 43202385, 43219010, 43228892, 43228942, 43231567, 43234040, 43239351, 43241201, 43242160, 43244228, 43244730,
+43247054, 43247996, 43252883, 43253757, 43254631, 43254680, 43257833, 43259530, 43260303, 43260600, 43260654, 43264527).
+
+**Fila de 02/12:** 43072764 (Cushing, Coreia e Japão) e 42962688 (IFSO, quem prescreve) seguem na fila, pelos motivos daquele dia.
 
 ## PMIDs vistos
 
