@@ -167,6 +167,10 @@ item antigo), `titulo` "", `fonte` ("Sociedade (Revista)"), `ano`, `url` ("https
 `flashcards`, `mapa`, `fluxogramas`, `at` (agora, em ms). Na atualização: o `at` do item antigo fica, e `atEdit`
 recebe agora.
 
+**Diretriz nova (desde 02/01/2027): `node .claude/skills/diretriz-nova-pubmed/grava.js <pasta> <rotulo>`** monta `espera.json` (a linha da tabela de
+espera) e `gravar.sql` (backup, guarda, acréscimo ao fim da lista e conferência, para rodar inteiro numa chamada). Recusa a pasta cujo `pente.md` não
+termina em `VEREDITO: PUBLICAR`. Os passos abaixo explicam o que ele faz e valem para a atualização de item, que ainda é feita à mão.
+
 1. **Backup** antes: `insert into endodirect_global_state_backup (id, payload, backed_up_at, motivo) select
    'main-antes-diretriz-nova-<data>', payload, now(), '<motivo>' from endodirect_global_state where id='main';`
    (insert simples: a tabela não tem chave única).
