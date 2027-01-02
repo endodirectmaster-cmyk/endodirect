@@ -11867,9 +11867,10 @@ function normalizeMuralType(tipo,titulo,texto,fonte){
   if(MURAL_TYPES.indexOf(raw)>=0)return raw;
   var p=muralPlain([raw,titulo,texto,fonte].join(' '));
   var pt=muralPlain([raw,titulo].join(' '));
-  // Metanálise/revisão sistemática ANTES de diretriz: "systematic review
-  // supporting ... guidelines" é metanálise, não a diretriz em si.
-  if(p.indexOf('meta-anal')>=0||p.indexOf('metanal')>=0||p.indexOf('systematic review')>=0||p.indexOf('revisao sistematica')>=0)return'Metanálise';
+  // Metanálise e revisão sistemática ANTES de diretriz: "systematic review supporting ... guidelines" não é a diretriz em si.
+  // Metanálise só com cálculo que combina estudos (professor, 07/12/2026); a revisão sistemática sem ela é Artigo de Revisão.
+  if(/revisao sistematica|systematic review|revisao de escopo|scoping review/.test(p)&&(/sem metanal|without (?:a )?meta-?anal|no meta-?anal|sintese narrativa|narrative(?:ly)? synthes/.test(p)||!/metanal|meta-?anal/.test(p)))return'Artigo de Revisão';
+  if(/metanal|meta-?anal/.test(p))return'Metanálise';
   // Diretriz/guideline: detectada pelo tipo ou TÍTULO (sinal forte e preciso).
   if(pt.indexOf('guideline')>=0||pt.indexOf('diretriz')>=0||pt.indexOf('consensus')>=0||pt.indexOf('consenso')>=0)return'Diretriz';
   if(p.indexOf('randomized')>=0||p.indexOf('randomised')>=0||p.indexOf('controlled trial')>=0||p.indexOf('clinical trial')>=0||p.indexOf('ensaio clinico')>=0||p.indexOf('trial')>=0)return'Ensaio Clínico';
@@ -39172,8 +39173,8 @@ var MV_TIPOS_AVISO={
 function muralTipoEstudo(a,c){
   var t=String((c&&c.tipo_estudo)||'').trim();
   if(MV_TIPOS[t])return t;
-  // O desenho escrito (studyType do radar e "pe" do card) decide primeiro. O rótulo do Mural, que chama de "Metanálise" toda
-  // revisão sistemática, e o título só entram quando ele não diz nada (01/01/2027: 11 revisões sem metanálise, duas coortes e
+  // O desenho escrito (studyType do radar e "pe" do card) decide primeiro. O rótulo do Mural, que até 02/01/2027 chamava de
+  // "Metanálise" toda revisão sistemática, e o título só entram quando ele não diz nada (01/01/2027: 11 revisões sem metanálise, duas coortes e
   // uma análise de três ensaios saíam com a etiqueta errada).
   var disp=muralDisplayType(a);
   return muralTipoPeloTexto([(a&&a.studyType)||'',(c&&c.pe)||''].join(' · '),'')

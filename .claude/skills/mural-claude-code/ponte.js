@@ -393,11 +393,20 @@ function categoriaOcultar(v, extras) {
 // Ocultar no radar_hidden (o mesmo caminho do "🗑 Excluir" do professor): backup do item em endodirect_tarefa_cc_bkp
 // ('radar_oculto', com o motivo) e a chave = sourceId (avisoKeyStr do site). `regra: true` oculta mesmo com
 // aiSummary:true (carta/editorial/errata/comunicado fora do critério); sem ela, só item ainda pendente (semAbstract).
+// ⚠️ O QUE O ALUNO JÁ VÊ NÃO SAI SEM O "PODE" (professor, 07/12/2026: para o acervo antigo, listar e esperar a aprovação dele). Item com
+// resumo e anterior a 31/10/2026 (formato antigo, sempre visível) ou com card pronto é pulado, e a conferência diz por quê. `pode: true`
+// só com a aprovação dele, ou no artigo repetido que continua no Mural pela outra cópia. Em 02/01/2027 quatro artigos de outubro
+// saíram do ar sem esta guarda; um deles, chamado de "ciência básica" pelo título, era um ensaio randomizado de cirurgia bariátrica.
 // Trecho de PL/pgSQL para dentro de um DO que já tem `p` (o payload travado), `n` e `r`.
+const MURAL_EXIGE_CARD_DESDE = 1793404800000; // 31/10/2026, o mesmo corte de muralExigeCard (index.html)
 function sqlOcultarBloco(ocultar) {
-  const lista = (ocultar || []).map((o) => ({ sid: o.sid, chave: o.chave || o.sid, motivo: o.motivo || 'oculto pelo Claude Code', regra: !!o.regra }));
-  return `  for r in select * from jsonb_to_recordset(${jb(lista)}) as x(sid text, chave text, motivo text, regra boolean) loop
+  const lista = (ocultar || []).map((o) => ({ sid: o.sid, chave: o.chave || o.sid, motivo: o.motivo || 'oculto pelo Claude Code', regra: !!o.regra, pode: !!o.pode }));
+  return `  for r in select * from jsonb_to_recordset(${jb(lista)}) as x(sid text, chave text, motivo text, regra boolean, pode boolean) loop
     continue when coalesce(p->'radar_hidden', '[]'::jsonb) ? r.chave;
+    continue when not coalesce(r.pode, false) and exists (select 1 from jsonb_array_elements(p->'radar_avisos') v
+      where v->>'sourceId' = r.sid and v->>'aiSummary' is distinct from 'false'
+        and ((case when v->>'at' ~ '^[0-9]+$' then (v->>'at')::numeric else 0 end) < ${MURAL_EXIGE_CARD_DESDE}
+          or exists (select 1 from public.endodirect_mural_artigos m where m.source_id = r.sid and m.status = 'ok' and m.card is not null)));
     continue when not exists (select 1 from jsonb_array_elements(p->'radar_avisos') v
       where v->>'sourceId' = r.sid and (coalesce(r.regra, false) or v->>'aiSummary' = 'false'));
     insert into public.endodirect_tarefa_cc_bkp (etapa, chave, antes, md5_antes, motivo)
@@ -409,8 +418,8 @@ function sqlOcultarBloco(ocultar) {
 `;
 }
 function sqlOcultarConf(ocultar) {
-  return `select h.sid, 'oculto' as situacao, coalesce((select payload->'radar_hidden' ? h.sid from public.endodirect_global_state where id = 'main'), false) as confere
-from (values ${(ocultar || []).length ? ocultar.map((o) => '(' + q(o.chave || o.sid) + ')').join(', ') : '(null::text)'}) h(sid) where h.sid is not null`;
+  return `select h.sid, case when o.sim then 'oculto' else 'não ocultado: o aluno já vê este item; listar e esperar o "pode" do professor' end as situacao, o.sim as confere
+from (values ${(ocultar || []).length ? ocultar.map((o) => '(' + q(o.chave || o.sid) + ')').join(', ') : '(null::text)'}) h(sid) cross join lateral (select coalesce((select payload->'radar_hidden' ? h.sid from public.endodirect_global_state where id = 'main'), false) as sim) o where h.sid is not null`;
 }
 // SQL inteiro só para ocultar (etapa do Mural: carta/editorial/errata achados na fila ou nos journalrss). Mexe no
 // payload: trava (FOR UPDATE) e recusa nas janelas do radar, como o do radar.

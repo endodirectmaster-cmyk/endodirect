@@ -242,6 +242,9 @@ async function escreverLote(dir, itens, k, total, regra) {
     'metanálise, ensaio clínico randomizado (fase 3 à frente; fase 2 entra quando é droga nova), depois o resto.',
     '"Ensaio Clínico" DEIXOU DE SER UM TIPO (02/12): um ensaio é "Estudo Original" — o estudo da CagriSema é um',
     '"original article" que é fase 3. Diga a fase e o desenho no "tipo"/"studyType", que a hierarquia do Mural lê de lá.',
+    '"Metanálise" só quando o artigo combina estudos por cálculo estatístico (07/12/2026): revisão sistemática, de escopo ou guarda-chuva',
+    'sem metanálise é "Artigo de Revisão". "Approach to the patient" e revisão clínica também são "Artigo de Revisão", nunca "Perspectiva',
+    'Clínica" (que o Mural esconde); recomendação de painel de especialistas é "Diretriz".',
     'Critério de inclusão (07/12/2026, revisto em 12/12): também NÃO vão ao Mural o estudo PRÉ-CLÍNICO (células, animais),',
     'a CIÊNCIA BÁSICA sem aplicação clínica (mecanismo molecular, via de sinalização, ômica, biomarcador ainda sem uso',
     'clínico) e o artigo de OUTRA ÁREA, fora da endocrinologia (oncologia não endócrina, imunologia tumoral, cardiologia sem',
@@ -290,6 +293,14 @@ function notaDeQuemEscreve(resp) {
   const m = t.match(/.{0,40}(?:\babstract\b|tipo inferid|classificação inferida|inferid[oa] (?:como|pela busca)|a busca inferiu|(?:texto|trecho|resumo) (?:fornecido|recebido|disponibilizado)).{0,40}/i);
   return m ? m[0].trim() : '';
 }
+// Metanálise só com cálculo que combina estudos (professor, 07/12/2026). Em 02/01/2027 havia 28 revisões sistemáticas ou de escopo,
+// sem nenhum cálculo, com o rótulo "Metanálise" no filtro do Mural. O sinal tem de estar no título, no resumo ou no desenho escrito.
+function metanaliseSemCalculo(it, resp) {
+  if (String((resp || {}).tipoMural || '').trim() !== 'Metanálise') return false;
+  const t = [it && it.titulo, it && it.abstract, (resp || {}).tipo].map((s) => String(s || '')).join(' ');
+  if (/sem metan[áa]lise|without (?:a )?meta-?analy|no meta-?analy|meta-?analy\w* (?:was|were) not (?:performed|possible|feasible|conducted)/i.test(t)) return true;
+  return !/metan[áa]lis|meta-?analy|meta-?regress|pooled|random-effects|fixed-effects?|indirect (?:treatment )?comparison|compara[çc][ãa]o indireta/i.test(t);
+}
 async function montar(it, resp) {
   const radar = P.lib('radar.js');
   // Regra do professor (30/11/2026): carta/editorial/errata/comentário/Perspective e comunicado fora do critério nunca
@@ -306,6 +317,7 @@ async function montar(it, resp) {
   if (!resp || typeof resp !== 'object' || !resp.resumo && !sem) return { recusa: 'resposta sem "resumo"' };
   const nota = sem ? '' : notaDeQuemEscreve(resp);
   if (nota) return { recusa: 'o texto fala ao aluno do material de quem escreveu ("' + nota + '"): em "tipo" vai só o desenho; o que falta se diz "o resumo publicado não informa…"' };
+  if (!sem && metanaliseSemCalculo(it, resp)) return { recusa: '"tipoMural":"Metanálise" só quando o artigo combina estudos por cálculo estatístico (professor, 07/12/2026); revisão sistemática ou de escopo sem metanálise é "Artigo de Revisão"' };
   const provisorio = sem && !resp.resumo;
   const txt = JSON.stringify(Object.assign({}, resp, { id: undefined }, provisorio ? { resumo: RESUMO_PROVISORIO } : {}));
   // O que o radar escreveu como tipo também vale para a regra ("Carta ao editor", "Errata", "Perspectiva clínica…").
@@ -401,7 +413,7 @@ ${P.sqlOcultarConf(ocultar)};
 `;
 }
 
-module.exports = { sqlPendentes, notaDeQuemEscreve, gemeoDecide, ler, validar, montar, sqlGravar, doiDe, semTags, buscarResumo, europePmc, criterioComunicado, CRITERIO_COMUNICADO, RESUMO_PROVISORIO };
+module.exports = { sqlPendentes, notaDeQuemEscreve, metanaliseSemCalculo, gemeoDecide, ler, validar, montar, sqlGravar, doiDe, semTags, buscarResumo, europePmc, criterioComunicado, CRITERIO_COMUNICADO, RESUMO_PROVISORIO };
 
 if (require.main === module) {
   const [cmd, a, b] = process.argv.slice(2);

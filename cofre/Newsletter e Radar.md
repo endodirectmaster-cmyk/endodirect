@@ -1,6 +1,6 @@
 ---
 tags: [cofre, newsletter, radar]
-atualizado: 2026-12-11
+atualizado: 2027-01-02
 ---
 
 # Newsletter e Radar
@@ -37,6 +37,9 @@ estudos qualitativos.
 - **Acervo antigo:** o professor limitou o pente-fino aos artigos dos ÚLTIMOS 2 DIAS. Para os mais antigos, listar
   no Doc SYNC quantos seriam e esperar a aprovação dele. Em 07/12/2026 ficaram listados 843 itens antigos fora do
   critério (só 20 com card, que é o que aparece na grade).
+- **Guarda desde 02/01/2027:** o SQL de ocultar pula o item que o aluno já vê, a menos que receba `pode: true` (aprovação do professor ou duplicata). Oito itens de outubro tinham saído sem a aprovação dele e voltaram no mesmo dia.
+- **"Metanálise" é só cálculo que combina estudos** (07/12): revisão sistemática ou de escopo sem metanálise é "Artigo de Revisão". Vale na etiqueta do card, no filtro e na instrução do radar (v701).
+- "Abordagem ao paciente" e revisão clínica com casos são "Artigo de Revisão"; recomendações de painel de especialistas são "Diretriz". "Perspectiva Clínica" fica escondida do aluno: só para o texto que se declara perspectiva, hipótese ou debate.
 - 🧨 Revisão narrativa com aplicação clínica ENTRA: o pente-fino de 07/12 tirou por engano a revisão de selênio e
   diabetes tipo 2, e ela teve de voltar. "Ciência básica" é mecanismo sem conduta, não qualquer revisão.
 
