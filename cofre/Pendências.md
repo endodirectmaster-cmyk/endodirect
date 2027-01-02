@@ -20,6 +20,8 @@ semaglutida pela bula brasileira (site bloqueado na rede da sessão).
   e HOMA-IR, transversal (S1530891X26012887). Os outros 36 saíram do filtro automático e ainda não foram lidos: 27 observacionais sem coorte clara, 6 de ciência básica, 2 pré-clínicos e 1 de fase 1. Regra de 07/12: só saem com a aprovação dele.
 - ✅ **Resumos antigos do Mural sem conteúdo e tipos "Perspectiva" errados (02/01):** 19 resumos de outubro, escritos pelo servidor só com o título, refeitos pelo resumo do PubMed, e quatro revisões e diretrizes que o aluno não via
   (42861543, 42865447, 42947680 e 43021691) com o tipo corrigido. No ar às 01:06 e 01:37 UTC (cópias nas etapas `radar_refeito` e `mural_tipo`). Falta a página da revisão de tromboembolismo no Cushing (S1530891X26013339), que só aparece com card.
+- **Artigo segurado no Mural (02/01): PMID 43249547**, coorte chinesa sobre índices triglicerídeos-glicose e diabetes tipo 2 com esteatose. Os intervalos de confiança são impossíveis para 62 casos, a glicemia de 2 horas dos casos já passava
+  do limite de exclusão na entrada, e o texto diverge da Tabela 5. Fica fora (linha `falhou` com `pular`) até sair errata.
 - **Romosozumabe, critério das bulas (conferido em 02/01 pela busca; as páginas não abrem daqui):** Europa contraindica com história de infarto ou AVC; EUA e Brasil orientam não iniciar em quem teve um deles no último ano.
   O capítulo de osteoporose já diz "no último ano".
 - [ ] **Sugestão para o capítulo de DM1 (para a próxima lista; depende do "pode"):** no registro DPV (13.922 jovens; PMID 39701114), a alça fechada híbrida teve mais cetoacidose do que a bomba com sensor em alça aberta (1,74 contra 0,96 por 100 pacientes-ano;
