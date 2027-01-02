@@ -16,10 +16,15 @@ semaglutida pela bula brasileira (site bloqueado na rede da sessão).
 - [ ] **Seta do card do Mural no celular (imagem do antes e depois enviada em 01/01, 22:29 UTC):** em 8 dos 25 cards novos a seta do meio cobre parte do texto; nos 411 artigos visíveis, medidos depois da v698 e sem os
   repetidos, ela cobre texto em 134 (o botão "Abrir artigo", em nenhum). Correção pronta, só no CSS:
   `@media (hover:none)`, botão de 2 rem centrado na borda do card (`left`/`right` de −0,85 rem), com a área de toque ampliada por `::before`.
-- [ ] **Artigos de outubro de 2026 fora do critério do Mural (lista para o "pode"; 02/01):** 40 estão à vista do aluno. Quatro foram lidos: Wnt10b (S8756328226003583), P7C3 (S0026049526003070), nisotirostida, fase 1 (S2212877826001365),
-  e HOMA-IR, transversal (S1530891X26012887). Os outros 36 saíram do filtro automático e ainda não foram lidos: 27 observacionais sem coorte clara, 6 de ciência básica, 2 pré-clínicos e 1 de fase 1. Regra de 07/12: só saem com a aprovação dele.
+- [ ] **Artigos de outubro de 2026 fora do critério do Mural (lista exata, lida nos resumos em 02/01, 06:40 UTC; esperando o "pode"):** 28 dos 41 examinados. Só saem com a aprovação dele (07/12).
+  - Estudo transversal (14): 42834228, 42840188, 42842353, 42843972, 42865399, 42875728, 42876832, 42886235, 42920592, 42921263, 42947715, 42952568, dom.71463 (revista) e S1530891X26012887 (revista).
+  - Ciência básica ou mecanismo (9): 42857004, 42886830, 42889580, 42927587, 42948624, 42908258, 42865381 (roedores), S8756328226003583 (Wnt10b) e S0026049526003070 (P7C3).
+  - Marcador sem uso clínico, caso-controle, série de casos e fase 1 (5): 42885146, 42905600, 42893705, 42959150 e S2212877826001365 (nisotirostida).
+  - Em dúvida, ficam (3): 42829367 (IA na cirurgia hipofisária), 42851554 (nomograma de cálculo biliar) e 42870906 (ablação no hipertireoidismo, 60 pessoas sem comparador).
+  - Coortes, ficam (10): 42834860, 42835433, 42845867, 42888249, 42898185, 42908842, 42937219, 42947552, 42953063 e EJE 195/4/590.
+  - De novembro e dezembro, revisões de mecanismo também esperando a decisão: 43016972, 43110340 e 43141682. **Nenhum destes é completado antes do "pode"** (lotes 6 a 15 da leva de páginas cortadas).
 - ✅ **Resumos antigos do Mural sem conteúdo e tipos "Perspectiva" errados (02/01):** 19 resumos de outubro, escritos pelo servidor só com o título, refeitos pelo resumo do PubMed, e quatro revisões e diretrizes que o aluno não via
-  (42861543, 42865447, 42947680 e 43021691) com o tipo corrigido. No ar às 01:06 e 01:37 UTC (cópias nas etapas `radar_refeito` e `mural_tipo`). Falta a página da revisão de tromboembolismo no Cushing (S1530891X26013339), que só aparece com card.
+  (42861543, 42865447, 42947680 e 43021691) com o tipo corrigido. No ar às 01:06 e 01:37 UTC (cópias nas etapas `radar_refeito` e `mural_tipo`). A página da revisão de tromboembolismo no Cushing (S1530891X26013339), que só aparece com card, está escrita e com o revisor, junto com dez artigos de 31/10 (cópia em `endodirect_carga_espera`, lote `seguro-mural3110-r1`).
 - **Artigo segurado no Mural (02/01): PMID 43249547**, coorte chinesa sobre índices triglicerídeos-glicose e diabetes tipo 2 com esteatose. Os intervalos de confiança são impossíveis para 62 casos, a glicemia de 2 horas dos casos já passava
   do limite de exclusão na entrada, e o texto diverge da Tabela 5. Fica fora (linha `falhou` com `pular`) até sair errata.
 - **Romosozumabe, critério das bulas (conferido em 02/01 pela busca; as páginas não abrem daqui):** Europa contraindica com história de infarto ou AVC; EUA e Brasil orientam não iniciar em quem teve um deles no último ano.
