@@ -31,7 +31,7 @@ semaglutida pela bula brasileira (site bloqueado na rede da sessão).
   - Coortes, ficam (10): 42834860, 42835433, 42845867, 42888249, 42898185, 42908842, 42937219, 42947552, 42953063 e EJE 195/4/590.
   - De novembro e dezembro, revisões de mecanismo também esperando a decisão: 43016972, 43110340 e 43141682. **Nenhum destes é completado antes do "pode"** (lotes 6 a 15 da leva de páginas cortadas).
 - ✅ **Resumos antigos do Mural sem conteúdo e tipos "Perspectiva" errados (02/01):** 19 resumos de outubro, escritos pelo servidor só com o título, refeitos pelo resumo do PubMed, e quatro revisões e diretrizes que o aluno não via
-  (42861543, 42865447, 42947680 e 43021691) com o tipo corrigido. No ar às 01:06 e 01:37 UTC (cópias nas etapas `radar_refeito` e `mural_tipo`). A página da revisão de tromboembolismo no Cushing (S1530891X26013339), que só aparece com card, está escrita e com o revisor, junto com dez artigos de 31/10 (cópia em `endodirect_carga_espera`, lote `seguro-mural3110-r2`).
+  (42861543, 42865447, 42947680 e 43021691) com o tipo corrigido. No ar às 01:06 e 01:37 UTC (cópias nas etapas `radar_refeito` e `mural_tipo`). A página da revisão de tromboembolismo no Cushing (S1530891X26013339), que só aparece com card, está no ar desde 07:30 UTC.
 - **Artigo segurado no Mural (02/01): PMID 43249547**, coorte chinesa sobre índices triglicerídeos-glicose e diabetes tipo 2 com esteatose. Os intervalos de confiança são impossíveis para 62 casos, a glicemia de 2 horas dos casos já passava
   do limite de exclusão na entrada, e o texto diverge da Tabela 5. Fica fora (linha `falhou` com `pular`) até sair errata.
 - **Romosozumabe, critério das bulas (conferido em 02/01 pela busca; as páginas não abrem daqui):** Europa contraindica com história de infarto ou AVC; EUA e Brasil orientam não iniciar em quem teve um deles no último ano.
@@ -51,8 +51,8 @@ semaglutida pela bula brasileira (site bloqueado na rede da sessão).
   registrado na conta anterior, porque a política `push_subs_update_own` só deixa o dono mudar a própria linha; o `upsert` por `endpoint` de `pushSaveSub` volta 403 e o erro é engolido em
   `pushNativoIniciar`. Efeito: o lembrete diário e o filtro da Questão do Dia seguem a conta antiga; os avisos gerais chegam. Conserto: função no banco (`security definer`) que passa o `endpoint` para
   `auth.uid()`, chamada por `pushSaveSub`. Mexe no banco, então espera o "pode".
-- [ ] **Dez artigos de 31/10/2026 que nunca apareceram no Mural:** entraram às 10:44–10:45 UTC do dia em que o card passou a ser exigido e já saíram da janela de 30 dias da fila. PMIDs 42964089, 42962686,
-  42961487, 42963373, 42964047, 42963906, 42964126, 42964092, 42961956 e 42964043. Fazer as páginas depois dos 27 da rodada de 02/01 (não dependem de aprovação).
+- ✅ **Dez artigos de 31/10/2026 que nunca tinham aparecido no Mural (no ar em 02/01, 07:30 UTC, quatro com a figura original):** entraram às 10:44–10:45 UTC do dia em que o card passou a ser exigido e já saíram da janela de 30 dias da fila. PMIDs 42964089, 42962686,
+  42961487, 42963373, 42964047, 42963906, 42964126, 42964092, 42961956 e 42964043.
 - ✅ **Robô da manhã derrubando o banco (professor, 28/12: "Acata as sugestões"):** funções no banco em 28/12 e código na v692 (ver `Decisões.md`).
 - ✅ **Breaking News só com fonte oficial (professor, 28/12: "Pode ajustar"):** dois avisos corrigidos no banco e alerta no painel na v693 (ver `Decisões.md`).
 - ✅ **Robô da manhã, primeira rodada com o código novo (29/12, 10:30 UTC):** 41 s, sem erro na Vercel nem no Postgres, e o banco não religou. Saíram 22 e-mails do toque de 3 dias
@@ -121,7 +121,7 @@ delegou a aprovação: publicar só com `VEREDITO: PUBLICAR`. Não dizer aos alu
   Claude Code). São 64 das 133 páginas e 59 das 210 discussões com texto integral que aparecem no Mural, também as que a API escreveu antes de 30/11. Faltou a discussão ou as limitações em 46
   páginas, a conclusão em 58 e parte dos resultados em 8. **Quinze textos diziam ao aluno que "o texto fornecido está truncado"**: são os primeiros. Um redator lê a parte que faltou e muda o
   mínimo; revisor e pente fino leem só as mudanças. Conteúdo de rotina, não depende de "pode".
-  **Andamento:** 15 artigos no ar até 02/01, 01:06 UTC (três lotes; cópias nas etapas `mural_completado` e `discussao_completada`). Faltam 78. Não completar antes do "pode" os quatro que o filtro chama de ciência básica
+  **Andamento:** 23 artigos no ar até 02/01, 07:30 UTC (lotes 1 a 5; cópias nas etapas `mural_completado` e `discussao_completada`). Faltam 70; os lotes 6 e 7 (18 artigos) estão com os redatores. Não completar antes do "pode" os quatro que o filtro chama de ciência básica
   (42857004, 42948624, 43016972 e 43141682): podem sair do Mural.
   Fora do PMC e já conferidos: a diretriz ISPAD de CAD (43131056) e o REDEFINE 9 (43033821) saíram do PDF completo, sem corte.
 - ✅ **"Pede" e "pedem" no sentido de exigir:** varridos em 01/01/2027 (ver `Decisões.md`). Falta só o texto do núcleo da IA (`CLINICAL_GUIDELINES`), que não muda sem o "pode".

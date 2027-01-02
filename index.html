@@ -5028,6 +5028,9 @@ html[data-theme="dark"] .mv-vd-sem b{color:#fbbf24}
 .mvd-res .mv3-fig .mv-barra b,.mv-pag .mv3-fig .mv-barra b{grid-area:b}
 .mv-pag .mv3-fig-g+.mv-gr,.mv-pag .mv-gr+.mv3-img,.mv-pag .mv3-fig-g+.mv3-img{margin-top:.45rem}
 .mv-pag .mv-mec+.mv-mini{margin-top:.5rem}
+/* Página do artigo e discussão: a sequência de passos, os chips e os mini-cards saem inteiros. O limite de linhas é do card
+   recolhido e vazava para cá: no celular, 76 das 114 páginas com sequência terminavam em reticências (02/01/2027). */
+:is(.mvd-res,.mv-pag) :is(.mv2-seq li>b,.mv2-seq li>em,.mv2-chips b,.mv2-chips em,.mv-mini span){display:block;-webkit-line-clamp:unset;white-space:normal;overflow:visible;text-overflow:clip}
 /* coluna da direita, fixa ao rolar */
 .mv-lado{display:flex;flex-direction:column;gap:.8rem;position:sticky;top:1rem;min-width:0}
 .mv-lado-bl{background:var(--surface);border:1px solid var(--bd);border-radius:14px;padding:.85rem .95rem}

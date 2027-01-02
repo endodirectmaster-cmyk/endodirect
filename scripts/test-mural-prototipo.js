@@ -314,6 +314,11 @@ ok('🧨 texto do CARD justificado, sem hifenização, última linha à esquerda
   /\.mv3-card :is\(\.mv3-conc,\.mv-leg,\.mv-nao,\.mv-for-n,\.mv-tb-n,\.mv3-p,\.mv3-cab p,\.mv-het p\),\n\.mv3-card :is\(\.mv-esc-l>span,\.mv-lev li,\.mv3-top li,\.mv3-li li,\.mv3-np span,\.mv-mini span\)\n\{text-align:justify;text-align-last:left;-webkit-hyphens:none;hyphens:none\}/.test(html));
 ok('🧨 texto da página justificado e sem hifenização, última linha à esquerda',
   /\.mv-pag :is\(p,li,dd,summary\)\{text-align:justify!important;text-align-last:left!important;-webkit-hyphens:none!important;hyphens:none!important\}/.test(html));
+// 02/01/2027: o limite de 2 linhas do card recolhido vazava para a página do artigo e para a discussão. No celular,
+// 76 das 114 páginas com sequência de passos terminavam em reticências ("detemir desde a 2…").
+ok('🧨 página do artigo e discussão: sequência, chips e mini-cards sem texto cortado',
+  /:is\(\.mvd-res,\.mv-pag\) :is\(\.mv2-seq li>b,\.mv2-seq li>em,\.mv2-chips b,\.mv2-chips em,\.mv-mini span\)\{display:block;-webkit-line-clamp:unset;white-space:normal;overflow:visible;text-overflow:clip\}/.test(html)
+  && html.indexOf(':is(.mvd-res,.mv-pag) :is(.mv2-seq li>b') > html.indexOf('.mv-mini span{display:-webkit-box'));
 ok('coluna da direita fixa ao rolar', /\.mv-lado\{[^}]*position:sticky/.test(html));
 ok('🧨 no celular, Ficha rápida e "Na prática" vêm DEPOIS do título, não antes',
   /\.mv-pag-main,\.mv-lado\{display:contents\}/.test(html)

@@ -8,6 +8,9 @@ atualizado: 2027-01-02
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2027-01
+- **✂️ TEXTO CORTADO NA "FIGURA PRINCIPAL" DA PÁGINA DO ARTIGO (2027-01-02, v702).** O limite de duas linhas do card recolhido (`.mv2-seq em`) valia também na página e na discussão. Medido com os dados do ar: no celular, 76 das 114 páginas com
+  sequência de passos terminavam em reticências ("detemir desde a 2…"); no computador, nenhuma. Em 07/12 o card tinha perdido os cortes ("nenhum texto cortado"), e a página ficou de fora. Correção só de estilo, com teste em `test-mural-prototipo.js`.
+  **Lição:** ao tirar um limite do card, conferir os outros lugares que desenham o mesmo bloco (página, discussão, lista de relacionados).
 - **🧒 HIPERCOLESTEROLEMIA FAMILIAR NA ABA DIRETRIZES: A CRIANÇA SEPARADA DO ADULTO (2027-01-02, 07:23 UTC).** O item da SBC (posição 55) recebeu os números da EAS 2026 ao lado dos da SBC 2025 (cortes de LDL-c, estatina idealmente aos 6 anos, metas por
   idade na forma heterozigótica e meta única na homozigótica) e passou a dizer que a estatina de alta potência, o escore de cálcio e o Doppler são do adulto; antes, a criança caía na dose do adulto. O item da EAS (posição 354) ganhou a
   dose da rosuvastatina por idade no estudo CHARON (até 10 mg dos 6 aos 9 anos, até 20 mg dos 10 aos 17), que a tabela do consenso não separa. Três leituras. Cópia: `main-antes-lista-jan27-diretrizes-2027-01-02`. O mesmo ajuste nos
