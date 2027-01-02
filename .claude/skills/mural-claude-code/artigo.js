@@ -193,7 +193,7 @@ async function validar(pasta, opts) {
   const comFalhas = !!(opts && opts.falhas);
   const refazer = !!(opts && opts.refazer);     // grava por cima de página pronta: só quando a fonte melhorou
   const arqs = P.arquivosFonte(pasta);
-  const ok = [], falhas = [], recusas = [], semResposta = [];
+  const ok = [], falhas = [], recusas = [], semResposta = [], avisos = [];
   // Ocultados: os que o `texto` já separou (ocultar.json desta pasta) + as respostas {"ocultar":"…"}.
   const arqOc = path.join(pasta, 'ocultar.json');
   const ocultar = fs.existsSync(arqOc) ? P.lerJson(arqOc).filter((x) => x && x.sid) : [];
@@ -232,6 +232,7 @@ async function validar(pasta, opts) {
     // A revista abreviada também vem do PubMed (ISOAbbreviation), nunca da leitura do texto.
     if (!out.card.revista_abrev && item.revista_abrev) out.card.revista_abrev = String(item.revista_abrev).slice(0, 40);
     const meta = Object.assign({}, out.meta, { modelo: 'claude-code', origem });
+    avisosCard(out.card, out.pagina).forEach((t) => avisos.push(sid + ': ' + t));
     ok.push({ sid, arq: f, card: out.card, pagina: out.pagina, base: out.base, meta,
       md5_card: P.md5(P.jsonbTexto(out.card)), md5_pagina: P.md5(P.jsonbTexto(out.pagina)), numeros_fora: out.meta.numeros_fora || [] });
   }
@@ -252,8 +253,26 @@ async function validar(pasta, opts) {
   P.gravar(path.join(pasta, 'ocultar.sql'), P.sqlOcultar(ocultar, 'Mural (artigo.js validar)'));
   if (ocultar.length) P.gravar(arqOc, ocultar);
   return { ok: ok.map((x) => x.sid + ' (' + x.base + (x.numeros_fora.length ? '; números a conferir: ' + x.numeros_fora.join(' ') : '') + ')'),
-    falhas: falhas.map((x) => x.sid + ': ' + x.meta.motivo), ocultar: ocultar.map((x) => x.sid + ' — ' + x.motivo), recusas, sem_resposta: semResposta,
+    avisos, falhas: falhas.map((x) => x.sid + ': ' + x.meta.motivo), ocultar: ocultar.map((x) => x.sid + ' — ' + x.motivo), recusas, sem_resposta: semResposta,
     sql: sql ? path.join(pasta, 'gravar.sql') : '', lote_espera: sqlEspera ? lote : '', sql_espera: sqlEspera, sql_por_artigo: Object.keys(porArq).length, ocultar_sql: ocultar.length ? path.join(pasta, 'ocultar.sql') : '' };
+}
+
+// Defeitos que a tela mostra e o texto não (02/01/2027: dez cards no ar com "11,7% · com placebo" e "1,21 vez", sem dizer do
+// quê). O "rotulo_topo" NÃO aparece na tela (professor, 07/12/2026: "sem rótulo solto dentro da caixa"): o grupo, a dose, o
+// prazo e a comparação têm de estar em "rotulo" ou "nota". Texto com "…" no fim passou do limite e foi cortado. Só avisa.
+function avisosCard(card, pagina) {
+  const av = [], gs = (card && card.grupos) || [], pl = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').match(/[a-z]{4,}|\d+/g) || [];
+  const geral = ['diferenca', 'amostra', 'desfecho', 'primario', 'seguranca', 'aumento', 'reducao', 'grupo', 'perda', 'para', 'mais', 'menos', 'com'];
+  gs.forEach((g, i) => {
+    const visto = pl([g.valor, g.rotulo, g.nota, card.titulo_card].join(' '));
+    const falta = pl(g.rotulo_topo).filter((w) => !geral.includes(w) && !visto.some((v) => v.slice(0, 5) === w.slice(0, 5)));
+    if (falta.length) av.push('rótulo de cima que a tela não mostra: "' + g.rotulo_topo + '" (ponha em rotulo ou nota de "' + g.valor + ' ' + g.rotulo + '")');
+    if (gs.some((h, j) => j < i && h.rotulo === g.rotulo && (h.nota || '') === (g.nota || ''))) av.push('dois números com o mesmo texto: "' + g.rotulo + '"');
+  });
+  const corta = (o, onde) => { if (typeof o === 'string') { if (/…$/.test(o)) av.push('texto cortado em ' + onde + ': "' + o.slice(-60) + '"'); }
+    else if (o && typeof o === 'object') Object.keys(o).forEach((k) => corta(o[k], onde + '.' + k)); };
+  corta(card, 'card'); corta(pagina, 'pagina');
+  return av;
 }
 
 // `refazer`: grava POR CIMA de página que já está pronta (status ok). Existe desde 06/12/2026, quando
@@ -295,7 +314,7 @@ from (values ${conf.join(',\n  ')}) v(sid, mc, mp) left join public.endodirect_m
 ` : ''}`;
 }
 
-module.exports = { sqlFila, sqlEsgotados, sqlJournalRss, texto, validar, sqlGravar, TETO_RODADA };
+module.exports = { sqlFila, sqlEsgotados, sqlJournalRss, texto, validar, sqlGravar, avisosCard, TETO_RODADA };
 
 if (require.main === module) {
   const [cmd, a, b] = process.argv.slice(2);

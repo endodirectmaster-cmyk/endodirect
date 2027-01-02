@@ -238,6 +238,14 @@ function respostaIA(texto, extra) {
     ok('🧨 refação dos cards antigos pela API desligada: a ação responde "pausado" e a cadeia não a dispara',
       /const CARD_V2_PELA_API = false;/.test(rr) && /if \(!CARD_V2_PELA_API\) return json\(res, 200, \{ ok: true, pausado: true/.test(rr)
       && (rr.match(/dispararCadeia\(\{ action: 'artigo_card_v2' \}\)/g) || []).length === (rr.match(/CARD_V2_PELA_API\b[^\n]*dispararCadeia\(\{ action: 'artigo_card_v2' \}\)|out\.processados >= 18\) \{ try \{ continuou = await dispararCadeia\(\{ action: 'artigo_card_v2' \}\)/g) || []).length); }
+  // 02/01/2027: dez cards no ar com o número sem dizer do quê, porque o "rotulo_topo" não aparece na tela.
+  { const { avisosCard } = require(path.join(__dirname, '..', '.claude', 'skills', 'mural-claude-code', 'artigo.js'));
+    const a1 = avisosCard({ titulo_card: 'O orforglipron reduz o peso?', grupos: [{ rotulo_topo: 'Perda de 5% ou mais', valor: '11,7%', rotulo: 'com placebo', nota: '' },
+      { rotulo_topo: 'Diferença', valor: '−13,3%', rotulo: 'no peso, 36 mg × placebo', nota: 'em 72 semanas' }] }, {});
+    const a2 = avisosCard({ grupos: [{ valor: '1,21 vez', rotulo: 'a chance de visão ruim', nota: 'sem significância' }, { valor: '1,14 vez', rotulo: 'a chance de visão ruim', nota: 'sem significância' }] }, { contexto: ['Frase que passou do limite e foi…'] });
+    const a3 = avisosCard({ grupos: [{ rotulo_topo: 'Semana 96', valor: '82,1%', rotulo: 'com IGF-1 até o limite superior', nota: 'na semana 96' }] }, { contexto: ['Frase inteira.'] });
+    ok('🧨 validador avisa: rótulo que a tela não mostra, dois números iguais e texto cortado; card completo não gera aviso',
+      a1.length === 1 && /Perda de 5%/.test(a1[0]) && a2.length === 2 && /mesmo texto/.test(a2[0]) && /cortado em pagina\.contexto/.test(a2[1]) && a3.length === 0, JSON.stringify([a1, a2, a3])); }
   console.log(bad ? '\nFALHOU: ' + bad : '\n✓ formato novo do Mural: JSON limpo, números conferidos com o texto, linguagem do professor, porta do aluno estreita');
   process.exit(bad ? 1 : 0);
 })();

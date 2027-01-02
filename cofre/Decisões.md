@@ -8,6 +8,25 @@ atualizado: 2027-01-02
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2027-01
+- **✂️ TEXTO CORTADO NA "FIGURA PRINCIPAL" DA PÁGINA DO ARTIGO (2027-01-02, v702).** O limite de duas linhas do card recolhido (`.mv2-seq em`) valia também na página e na discussão. Medido com os dados do ar: no celular, 76 das 114 páginas com
+  sequência de passos terminavam em reticências ("detemir desde a 2…"); no computador, nenhuma. Em 07/12 o card tinha perdido os cortes ("nenhum texto cortado"), e a página ficou de fora. Correção só de estilo, com teste em `test-mural-prototipo.js`.
+  **Lição:** ao tirar um limite do card, conferir os outros lugares que desenham o mesmo bloco (página, discussão, lista de relacionados).
+- **🧒 HIPERCOLESTEROLEMIA FAMILIAR NA ABA DIRETRIZES: A CRIANÇA SEPARADA DO ADULTO (2027-01-02, 07:23 UTC).** O item da SBC (posição 55) recebeu os números da EAS 2026 ao lado dos da SBC 2025 (cortes de LDL-c, estatina idealmente aos 6 anos, metas por
+  idade na forma heterozigótica e meta única na homozigótica) e passou a dizer que a estatina de alta potência, o escore de cálcio e o Doppler são do adulto; antes, a criança caía na dose do adulto. O item da EAS (posição 354) ganhou a
+  dose da rosuvastatina por idade no estudo CHARON (até 10 mg dos 6 aos 9 anos, até 20 mg dos 10 aos 17), que a tabela do consenso não separa. Três leituras. Cópia: `main-antes-lista-jan27-diretrizes-2027-01-02`. O mesmo ajuste nos
+  capítulos espera o "pode" ([[Pendências]], "Correções de janeiro").
+- **👁️ WSOPRAS E ITEDS 2026, DOENÇA OCULAR DA TIREOIDE, NA ABA DIRETRIZES (2027-01-02, 05:15 UTC).** Item novo na posição 355 (356 no total), pela varredura mensal: redator, revisor e pente fino, com doze falhas graves corrigidas
+  antes de ir ao ar. Fica ao lado da ATA/ETA 2022 (posição 25), que continua valendo: o consenso é só de cirurgiões orbitários e não gradua a evidência. As que mais pesavam estavam nos fluxogramas: a gestante ia para corticosteroide, biológico
+  ou radioiodo; quem tem corticosteroide contraindicado recebia opção com corticosteroide; a dose diária da neuropatia óptica podia ser lida como o total de três dias. **Lição:** depois do veredito, conferi o esquema atribuído à EUGOGO 2021
+  (o original é fechado) em artigos abertos que a citam (PMC9026539 e PMC10261203), e ele não batia: a dose é de 0,5 a 1 g por dia, com a segunda semana opcional, e não 1 g fixo por duas semanas. O erro vinha do capítulo de Oftalmopatia de
+  Graves, usado como fonte. **Capítulo da plataforma não é fonte: afirmação atribuída a outra sociedade se confere no original ou em quem a cita.**
+- **🧒 EAS 2026, HIPERCOLESTEROLEMIA FAMILIAR NA CRIANÇA E NO ADOLESCENTE, NA ABA DIRETRIZES (2027-01-02, 03:40 UTC).** Item novo na posição 354 (355 no total), pela varredura mensal: redator, revisor e pente fino, com cinco falhas graves corrigidas
+  antes de gravar (três no revisor, duas no pente fino, quatro delas em fluxograma ou no texto que o acompanha). O PDF foi para a pasta comum do Drive.
+  - **Diferenças para a SBC 2025, ditas no item:** estatina idealmente desde os 6 anos (SBC, 8 a 10); meta de até 135 mg/dL dos 6 aos 9 anos e até 115 dos 10 aos 17 (SBC, abaixo de 130); diagnóstico com LDL-c acima de 175 mg/dL, ou de 135 com história
+    familiar (SBC, 190 e 160, em duas medidas). O item mostra as duas; capítulo nenhum mudou.
+  - **O que o documento não trazia e foi conferido fora dele:** a correção publicada em setembro (só editorial); a lomitapida na Europa desde os 5 anos (comitê da EMA em 26/03/2026 e comunicado do fabricante em junho); a idade da rosuvastatina e da pitavastatina
+    nas bulas dos EUA (8 anos); 284 mg de inclisirana = 300 mg do sal sódico.
+  - **Ferramenta nova:** `grava.js`, na skill `diretriz-nova-pubmed`, monta a linha da tabela de espera e o SQL com backup, guarda e conferência.
 - **🧨 OITO ARTIGOS DE OUTUBRO SAÍRAM DO MURAL SEM O "PODE", E VOLTARAM (2027-01-02, 00:08 a 00:48 UTC).** Ao refazer 22 resumos sem conteúdo, ocultei oito itens pelas regras de 30/11 e 07/12. A de 07/12 vale só para os artigos
   dos últimos dois dias; no acervo antigo, o professor mandou *"listar quantos seriam no Doc SYNC e esperar o 'pode'"*. Quatro estavam à vista do aluno (via Wnt10b, cirurgia bariátrica com multiômica, P7C3 e nisotirostida). Os oito voltaram 40
   minutos depois (cópia na etapa `radar_devolvido`; 971 itens conferidos). O da cirurgia bariátrica, que eu tinha chamado de "ciência básica" pelo título, é ensaio randomizado.

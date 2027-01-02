@@ -5,6 +5,17 @@ atualizado: 2027-01-02
 
 # Newsletter e Radar
 
+## 🔢 NÚMERO GRANDE DO CARD: O QUE A TELA MOSTRA (2027-01-02)
+
+Desde 07/12 (professor: sem rótulo solto dentro da caixa) a tela desenha só `valor`, `rotulo` e `nota`; o `rotulo_topo` ficou no dado e não aparece.
+Quem escrevia continuava pondo nele o grupo, a dose ou o prazo: dez cards no ar tinham números iguais sem dizer a dose, ou porcentagem sem dizer de quem.
+Corrigidos em 02/01 (28 campos, cópia na etapa `mural`). Outros nove tinham frase cortada pelo limite de tamanho, com reticências no fim; também corrigidos.
+
+- **Escrita:** o que o número é, o grupo ou a dose, o prazo e o comparador vão inteiros em `rotulo` (34 caracteres) e `nota` (42). Está na instrução de `lib/mural-artigo.js`.
+- **Conferência:** `artigo.js validar` devolve `avisos` quando o `rotulo_topo` traz algo que não está em nenhum campo visível, quando dois números têm rótulo e nota iguais e
+  quando um texto termina em "…". Aviso não recusa: quem revisa resolve. Teste em `scripts/test-mural-artigo.js`.
+- Nas páginas antigas ainda há células de `resultados.tabelas` cortadas (61 artigos), mas essa parte não é desenhada quando a página tem `resultados.grupos`, e todas têm.
+
 ## 🕳️ AS LACUNAS DO CRITÉRIO DE INCLUSÃO (2026-12-11)
 
 Na rodada da noite de 11/12, 17 de 39 artigos tinham de ficar fora e a regra apontava 3. Corrigido: a inclusão

@@ -13,14 +13,35 @@ semaglutida pela bula brasileira (site bloqueado na rede da sessão).
 
 ## 📌 À ESPERA DO "PODE" (24/12/2026)
 
+- [ ] **Correções de janeiro: 15 itens, 87 trocas (página criada em 02/01, 07:24 UTC):** https://claude.ai/artifact/G5u773NDUyHjxZs5WMH33P. Saíram da comparação dos capítulos com a EAS 2026 e o WSOPRAS/ITEDS 2026: oftalmopatia de Graves
+  (neuropatia óptica e úlcera de córnea com a mesma conduta, radioterapia sem contraindicação, gestante e criança fora do fluxograma), hipercolesterolemia familiar na criança, alça fechada e cetoacidose, MACS e fratura. Alvos: capítulos
+  88, 93, 111, 114, 129 e 138; aulas 30, 59, 70, 94 e 104; base da IA. Redator, revisor (23 graves) e último leitor (mais 4 graves), todos os blocos com `VEREDITO: PUBLICAR`.
+  - **Onde está o texto pronto:** `endodirect_carga_espera`, lote `lista-janeiro-2027` (24 linhas: `trocas`, cada alvo com `antes` e `novo`, e as ferramentas). Se a máquina trocar, basta ler o lote; não refazer.
+  - **Ao aplicar:** a numeração da página (1 a 15) não é a das trocas (1 a 16); a tabela está na linha `pente-md` do lote. A troca T33 (fluxograma do capítulo 88) serve aos itens 2, 5 e 6: se um ficar de fora, ela é dividida. A base da IA sai na versão seguinte do aplicativo.
+- [ ] **Estatina na doença hepática ativa e na filtração baixa (achado do último leitor, 02/01; a fazer):** os fluxogramas da hipercolesterolemia familiar (capítulo 114 e item 55 da aba Diretrizes) levam à estatina de alta intensidade sem
+  perguntar por doença hepática ativa nem por filtração glomerular. A falta é anterior à lista de janeiro. Falta abrir a SBC 2025 e as bulas, escrever e passar pelas três leituras; o item 55 pode ir direto, o capítulo espera o "pode".
 - [ ] **Seta do card do Mural no celular (imagem do antes e depois enviada em 01/01, 22:29 UTC):** em 8 dos 25 cards novos a seta do meio cobre parte do texto; nos 411 artigos visíveis, medidos depois da v698 e sem os
   repetidos, ela cobre texto em 134 (o botão "Abrir artigo", em nenhum). Correção pronta, só no CSS:
   `@media (hover:none)`, botão de 2 rem centrado na borda do card (`left`/`right` de −0,85 rem), com a área de toque ampliada por `::before`.
-- [ ] **Artigos de outubro de 2026 fora do critério do Mural (lista para o "pode"; 02/01):** 40 estão à vista do aluno. Quatro foram lidos: Wnt10b (S8756328226003583), P7C3 (S0026049526003070), nisotirostida, fase 1 (S2212877826001365),
-  e HOMA-IR, transversal (S1530891X26012887). Os outros 36 saíram do filtro automático e ainda não foram lidos: 27 observacionais sem coorte clara, 6 de ciência básica, 2 pré-clínicos e 1 de fase 1. Regra de 07/12: só saem com a aprovação dele.
-- [ ] **22 resumos antigos do Mural sem conteúdo (achado em 01/01; não depende do "pode"):** itens de outubro de 2026, vindos do RSS das revistas e escritos pelo servidor só com o título ("O abstract não está disponível…"). Dezenove foram
-  reescritos pelo resumo que já saiu no PubMed, em dois lotes (11 e 8), em revisão. Os demais (resposta a carta, perspectiva, editorial e errata) o aluno não vê.
-- [ ] **Quatro revisões e diretrizes escondidas do aluno por estarem como "Perspectiva Clínica" (02/01; não depende do "pode"):** PMIDs 42861543, 42865447, 42947680 e 43021691. Correção do tipo e do texto em revisão.
+- [ ] **Artigos de outubro de 2026 fora do critério do Mural (lista exata, lida nos resumos em 02/01, 06:40 UTC; esperando o "pode"):** 28 dos 41 examinados. Só saem com a aprovação dele (07/12).
+  - Estudo transversal (14): 42834228, 42840188, 42842353, 42843972, 42865399, 42875728, 42876832, 42886235, 42920592, 42921263, 42947715, 42952568, dom.71463 (revista) e S1530891X26012887 (revista).
+  - Ciência básica ou mecanismo (9): 42857004, 42886830, 42889580, 42927587, 42948624, 42908258, 42865381 (roedores), S8756328226003583 (Wnt10b) e S0026049526003070 (P7C3).
+  - Marcador sem uso clínico, caso-controle, série de casos e fase 1 (5): 42885146, 42905600, 42893705, 42959150 e S2212877826001365 (nisotirostida).
+  - Em dúvida, ficam (3): 42829367 (IA na cirurgia hipofisária), 42851554 (nomograma de cálculo biliar) e 42870906 (ablação no hipertireoidismo, 60 pessoas sem comparador).
+  - Coortes, ficam (10): 42834860, 42835433, 42845867, 42888249, 42898185, 42908842, 42937219, 42947552, 42953063 e EJE 195/4/590.
+  - De novembro e dezembro, revisões de mecanismo também esperando a decisão: 43016972, 43110340 e 43141682. **Nenhum destes é completado antes do "pode"** (lotes 6 a 15 da leva de páginas cortadas).
+- ✅ **Resumos antigos do Mural sem conteúdo e tipos "Perspectiva" errados (02/01):** 19 resumos de outubro, escritos pelo servidor só com o título, refeitos pelo resumo do PubMed, e quatro revisões e diretrizes que o aluno não via
+  (42861543, 42865447, 42947680 e 43021691) com o tipo corrigido. No ar às 01:06 e 01:37 UTC (cópias nas etapas `radar_refeito` e `mural_tipo`). A página da revisão de tromboembolismo no Cushing (S1530891X26013339), que só aparece com card, está no ar desde 07:30 UTC.
+- **Artigo segurado no Mural (02/01): PMID 43249547**, coorte chinesa sobre índices triglicerídeos-glicose e diabetes tipo 2 com esteatose. Os intervalos de confiança são impossíveis para 62 casos, a glicemia de 2 horas dos casos já passava
+  do limite de exclusão na entrada, e o texto diverge da Tabela 5. Fica fora (linha `falhou` com `pular`) até sair errata.
+- **Romosozumabe, critério das bulas (conferido em 02/01 pela busca; as páginas não abrem daqui):** Europa contraindica com história de infarto ou AVC; EUA e Brasil orientam não iniciar em quem teve um deles no último ano.
+  O capítulo de osteoporose já diz "no último ano".
+- [ ] **Capítulo de Oftalmopatia de Graves diante da WSOPRAS/ITEDS 2026 (02/01; depende do "pode"):** 13 pontos que mudam conduta. Os mais sérios: a úlcera de córnea é tratada como a neuropatia óptica (pulso de corticosteroide, que pode piorar a
+  ceratopatia); a radioterapia aparece sem nenhuma contraindicação; a metilprednisolona da neuropatia óptica está em 1 g fixo por duas semanas (EUGOGO 2021 e ATA/ETA 2022: 0,5 a 1 g por dia); e o prazo da descompressão se contradiz dentro do
+  capítulo. A lista completa, com trecho atual, fonte e sugestão, está na tabela privada `endodirect_carga_espera`, lote `capitulos-ted-2026`.
+- [ ] **Capítulos de lípides diante da EAS 2026 sobre a criança (02/01; depende do "pode"):** 18 trechos comparados, 12 que mudam conduta ou podem levar a erro. Os três mais sérios: o item 55 põe dose de adulto (atorvastatina 40 a 80 mg) ao lado de
+  "8 a 10 anos", no cartão 6 e no resumo; o item 111 diz "sem indicação" de perfil lipídico antes dos 2 anos, sem ressalvar a suspeita da forma homozigótica; o item 55 indica escore de cálcio no seguimento sem excluir a criança. Os outros acrescentam
+  a conduta da EAS ao lado da SBC 2025. A lista completa vai para a tabela privada `endodirect_carga_espera` (lote `capitulos-eas-2026`).
 - [ ] **Sugestão para o capítulo de DM1 (para a próxima lista; depende do "pode"):** no registro DPV (13.922 jovens; PMID 39701114), a alça fechada híbrida teve mais cetoacidose do que a bomba com sensor em alça aberta (1,74 contra 0,96 por 100 pacientes-ano;
   IRR 1,81; IC 95% 1,37 a 2,40), sem diferença significativa em hipoglicemia grave. O capítulo recomenda AID como preferido sem esse alerta. Achado ao conferir o 43041697, cuja revisão cita o estudo com o sentido trocado.
 - [ ] **Sugestão para o capítulo de incidentaloma adrenal e secreção autônoma leve de cortisol (para a próxima lista; depende do "pode"):** ensaio randomizado de 2025 (51 pessoas sorteadas, 24 meses; PMID 40214048, DOI
@@ -30,8 +51,8 @@ semaglutida pela bula brasileira (site bloqueado na rede da sessão).
   registrado na conta anterior, porque a política `push_subs_update_own` só deixa o dono mudar a própria linha; o `upsert` por `endpoint` de `pushSaveSub` volta 403 e o erro é engolido em
   `pushNativoIniciar`. Efeito: o lembrete diário e o filtro da Questão do Dia seguem a conta antiga; os avisos gerais chegam. Conserto: função no banco (`security definer`) que passa o `endpoint` para
   `auth.uid()`, chamada por `pushSaveSub`. Mexe no banco, então espera o "pode".
-- [ ] **Dez artigos de 31/10/2026 que nunca apareceram no Mural:** entraram às 10:44–10:45 UTC do dia em que o card passou a ser exigido e já saíram da janela de 30 dias da fila. PMIDs 42964089, 42962686,
-  42961487, 42963373, 42964047, 42963906, 42964126, 42964092, 42961956 e 42964043. Fazer as páginas depois dos 27 da rodada de 02/01 (não dependem de aprovação).
+- ✅ **Dez artigos de 31/10/2026 que nunca tinham aparecido no Mural (no ar em 02/01, 07:30 UTC, quatro com a figura original):** entraram às 10:44–10:45 UTC do dia em que o card passou a ser exigido e já saíram da janela de 30 dias da fila. PMIDs 42964089, 42962686,
+  42961487, 42963373, 42964047, 42963906, 42964126, 42964092, 42961956 e 42964043.
 - ✅ **Robô da manhã derrubando o banco (professor, 28/12: "Acata as sugestões"):** funções no banco em 28/12 e código na v692 (ver `Decisões.md`).
 - ✅ **Breaking News só com fonte oficial (professor, 28/12: "Pode ajustar"):** dois avisos corrigidos no banco e alerta no painel na v693 (ver `Decisões.md`).
 - ✅ **Robô da manhã, primeira rodada com o código novo (29/12, 10:30 UTC):** 41 s, sem erro na Vercel nem no Postgres, e o banco não religou. Saíram 22 e-mails do toque de 3 dias
@@ -100,6 +121,8 @@ delegou a aprovação: publicar só com `VEREDITO: PUBLICAR`. Não dizer aos alu
   Claude Code). São 64 das 133 páginas e 59 das 210 discussões com texto integral que aparecem no Mural, também as que a API escreveu antes de 30/11. Faltou a discussão ou as limitações em 46
   páginas, a conclusão em 58 e parte dos resultados em 8. **Quinze textos diziam ao aluno que "o texto fornecido está truncado"**: são os primeiros. Um redator lê a parte que faltou e muda o
   mínimo; revisor e pente fino leem só as mudanças. Conteúdo de rotina, não depende de "pode".
+  **Andamento:** 23 artigos no ar até 02/01, 07:30 UTC (lotes 1 a 5; cópias nas etapas `mural_completado` e `discussao_completada`). Faltam 70; os lotes 6 e 7 (18 artigos) estão com os redatores. Não completar antes do "pode" os quatro que o filtro chama de ciência básica
+  (42857004, 42948624, 43016972 e 43141682): podem sair do Mural.
   Fora do PMC e já conferidos: a diretriz ISPAD de CAD (43131056) e o REDEFINE 9 (43033821) saíram do PDF completo, sem corte.
 - ✅ **"Pede" e "pedem" no sentido de exigir:** varridos em 01/01/2027 (ver `Decisões.md`). Falta só o texto do núcleo da IA (`CLINICAL_GUIDELINES`), que não muda sem o "pode".
 
