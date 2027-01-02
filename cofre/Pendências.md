@@ -121,7 +121,7 @@ delegou a aprovação: publicar só com `VEREDITO: PUBLICAR`. Não dizer aos alu
   Claude Code). São 64 das 133 páginas e 59 das 210 discussões com texto integral que aparecem no Mural, também as que a API escreveu antes de 30/11. Faltou a discussão ou as limitações em 46
   páginas, a conclusão em 58 e parte dos resultados em 8. **Quinze textos diziam ao aluno que "o texto fornecido está truncado"**: são os primeiros. Um redator lê a parte que faltou e muda o
   mínimo; revisor e pente fino leem só as mudanças. Conteúdo de rotina, não depende de "pode".
-  **Andamento:** 23 artigos no ar até 02/01, 07:30 UTC (lotes 1 a 5; cópias nas etapas `mural_completado` e `discussao_completada`). Faltam 70; os lotes 6 e 7 (18 artigos) estão com os redatores. Não completar antes do "pode" os quatro que o filtro chama de ciência básica
+  **Andamento:** 41 artigos no ar até 02/01, 08:35 UTC (lotes 1 a 7; cópias nas etapas `mural_completado` e `discussao_completada`). Faltam 52; os lotes 8, 9, 10 e dois do 11 (17 artigos) estão com os redatores. Não completar antes do "pode" os quatro que o filtro chama de ciência básica
   (42857004, 42948624, 43016972 e 43141682): podem sair do Mural.
   Fora do PMC e já conferidos: a diretriz ISPAD de CAD (43131056) e o REDEFINE 9 (43033821) saíram do PDF completo, sem corte.
 - ✅ **"Pede" e "pedem" no sentido de exigir:** varridos em 01/01/2027 (ver `Decisões.md`). Falta só o texto do núcleo da IA (`CLINICAL_GUIDELINES`), que não muda sem o "pode".
