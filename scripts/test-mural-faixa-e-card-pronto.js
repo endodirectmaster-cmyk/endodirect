@@ -315,11 +315,23 @@ const flush = () => new Promise((r) => setTimeout(r, 0));
   ok('🧨 dois slides: desenho (1); resultados, conclusão e botões (2)', JSON.stringify(ks(cc)) === JSON.stringify(['ficha', 'res', 'fim'])
     && JSON.stringify([].map.call(cc.querySelectorAll('.mv-car-bl'), (b) => b.getAttribute('data-pg'))) === JSON.stringify(['1', '2', '2'])
     && JSON.stringify([].map.call(cc.querySelectorAll('.mv-car-bl[data-s1]'), (b) => b.getAttribute('data-k'))) === JSON.stringify(['ficha']), JSON.stringify(ks(cc)));
-  const fi = cc.querySelector('.mv-car-bl[data-k="ficha"]');
-  ok('estudo original: faixa com tipo, N em destaque e seguimento curto', fi && !!fi.querySelector('.mvd-orig .mvd-sts-3') && /Coorte prospectiva/.test(fi.querySelector('.mvd-st').textContent)
-    && fi.querySelector('.mvd-st-n b').textContent === '178.791' && /participantes/i.test(fi.querySelector('.mvd-st-n').textContent) && /Seguimento13,3 anos/.test(fi.querySelector('.mvd-sts').textContent), fi ? fi.textContent : '');
+  const fi = cc.querySelector('.mv-car-bl[data-k="ficha"]'), semHifen = (el) => el.textContent.replace(/\u00ad/g, '');
+  ok('estudo original: faixa com tipo, N em destaque e seguimento curto', fi && !!fi.querySelector('.mvd-orig .mvd-sts-3') && /Coorte prospectiva/.test(semHifen(fi.querySelector('.mvd-st')))
+    && fi.querySelector('.mvd-st-n b').textContent === '178.791' && /participantes/i.test(semHifen(fi.querySelector('.mvd-st-n'))) && /Seguimento13,3 anos/.test(fi.querySelector('.mvd-sts').textContent), fi ? fi.textContent : '');
   ok('estudo original: desenho em fluxo P → E → D (coorte é Exposição, não Intervenção)', JSON.stringify([].map.call(fi.querySelectorAll('.mvd-flu i'), (x) => x.textContent)) === JSON.stringify(['P', 'E', 'D'])
     && /Exposição × comparação/.test(fi.textContent) && !/Intervenção/.test(fi.textContent) && /Coorte prospectiva do UK Biobank/.test(fi.querySelector('.mvd-sub').textContent));
+  // 02/01/2027: "226 434 pacientes" (espaço de milhar da revista) mostrava "226" na caixa do N, e "· 5 anos" mostrava os anos como N.
+  const pe = (t) => { const o = run(`muralDesPe({pe:${JSON.stringify(t)}})`); return [o.tipo, o.n, o.nRot, o.tempo].join('|'); }, h5 = run('muralDesOriginalHTML({},{pe:"Coorte pareada · 5 anos"},[],"observacional")');
+  ok('🧨 caixa do N: o espaço de milhar não corta o número', pe('Coorte retrospectiva · 226 434 pacientes') === 'Coorte retrospectiva|226.434|pacientes|'
+    && pe('Caso-controle · 1\u00a0325\u202f640 casos e 989 579 controles') === 'Caso-controle|1.325.640|casos e 989.579 controles|' && pe('Coorte · 445 e 574 adultos') === 'Coorte|445|e 574 adultos|'
+    && pe('Coorte · em 2025 300 pessoas') === 'Coorte|||', pe('Coorte retrospectiva · 226 434 pacientes'));
+  ok('🧨 caixa do N: tempo não é número de participantes, e o N depois dele vale', pe('Coorte pareada · 5 anos') === 'Coorte pareada|||5 anos' && pe('ECR · 12 semanas · 166 adultos') === 'ECR|166|adultos|12 semanas'
+    && /Seguimento5 anos/.test(h5.replace(/<[^>]+>/g, '')) && !/mvd-st-n/.test(h5), h5);
+  const hf = (t) => run(`muralHifen(${JSON.stringify(t)})`).replace(/\u00ad/g, '-');
+  ok('🧨 palavra longa da caixa ganha hífen opcional na sílaba, sem mudar o texto', hf('Farmacovigilância') === 'Far-ma-co-vi-gi-lân-cia' && hf('Coorte retrospectiva') === 'Coorte retros-pec-tiva'
+    && hf('endocrinologistas') === 'endo-cri-no-lo-gis-tas' && hf('sobreviventes') === 'sobre-vi-ven-tes' && hf('adultos') === 'adultos', hf('Farmacovigilância'));
+  ok('período com dois trechos longos fica só com o primeiro na caixa; o curto fica inteiro', run('muralDesCurto("Notificações de 2004 a 2025; centro único de 2012 a 2025")') === 'Notificações de 2004 a 2025'
+    && run('muralDesCurto("Seguimento médio de 13,3 anos")') === '13,3 anos' && run('muralDesCurto("Seguimento até 2024; mediana de 7 anos")') === 'Seguimento até 2024; mediana de 7 anos');
   const rs = cc.querySelector('.mv-car-bl[data-k="res"]');
   ok('🧨 resultados: os números-chave e só a frase que não repete um número deles', rs && rs.querySelectorAll('.mv-gr > div').length === 3 && /2\.763 casos/.test(rs.textContent) && !/1,20 vez maior/.test(rs.textContent));
   const fm = cc.querySelector('.mv-car-bl[data-k="fim"]');
