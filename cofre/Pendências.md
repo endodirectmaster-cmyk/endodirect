@@ -1,6 +1,6 @@
 ---
 tags: [cofre, pendencias]
-atualizado: 2027-01-01
+atualizado: 2027-01-02
 ---
 
 # Pendências
@@ -17,10 +17,13 @@ semaglutida pela bula brasileira (site bloqueado na rede da sessão).
   repetidos, ela cobre texto em 134 (o botão "Abrir artigo", em nenhum). Correção pronta, só no CSS:
   `@media (hover:none)`, botão de 2 rem centrado na borda do card (`left`/`right` de −0,85 rem), com a área de toque ampliada por `::before`.
 - [ ] **22 resumos antigos do Mural sem conteúdo (achado em 01/01, 23:53 UTC; não depende do "pode"):** itens de outubro de 2026, vindos do RSS das revistas e escritos pelo servidor só com o título ("O abstract não está disponível…").
-  Refazer pelo resumo já publicado no PubMed, com as três leituras (petrelintida ZUPREME 1, lonapegsomatropina em adultos, rastreio da secreção autônoma de cortisol, levotiroxina oral no coma mixedematoso, entre outros). O que for ciência
-  básica, capa de revista ou errata vai ao `radar_hidden` pelas regras de 30/11 e 07/12.
+  Em 02/01, 00:08 UTC: 8 ocultados pelas regras de 30/11 e 07/12 (ciência básica, pré-clínico, fase 1, resposta a carta, perspectiva, capa e errata; cópias na etapa `radar_oculto`). Onze reescritos pelo resumo que já saiu no PubMed, em
+  revisão. Dois continuam sem resumo publicado e não aparecem para o aluno (S1530891X26013339, tromboembolismo no Cushing, e S1530891X26012930, CGM no idoso): tentar de novo em fevereiro.
 - [ ] **Sugestão para o capítulo de DM1 (para a próxima lista; depende do "pode"):** no registro DPV (13.922 jovens; PMID 39701114), a alça fechada híbrida teve mais cetoacidose do que a bomba com sensor em alça aberta (1,74 contra 0,96 por 100 pacientes-ano;
   IRR 1,81; IC 95% 1,37 a 2,40), sem diferença significativa em hipoglicemia grave. O capítulo recomenda AID como preferido sem esse alerta. Achado ao conferir o 43041697, cuja revisão cita o estudo com o sentido trocado.
+- [ ] **Sugestão para o capítulo de incidentaloma adrenal e secreção autônoma leve de cortisol (para a próxima lista; depende do "pode"):** ensaio randomizado de 2025 (51 pessoas sorteadas, 24 meses; PMID 40214048, DOI
+  10.1210/clinem/dgaf227): fratura vertebral nova em 4,8% após adrenalectomia e 25% com conduta conservadora (p = 0,04; 1 e 7 eventos). Nenhum capítulo cita. Achado ao conferir o 43005463, cuja revisão troca o número de participantes do ensaio
+  pelo do estudo retrospectivo da mesma publicação.
 - [ ] **Notificação no iPhone com duas contas no mesmo aparelho (achado em 01/01, 22:43 UTC; uma vez em 3 dias):** quem sai de uma conta e entra com outra no mesmo iPhone continua com o aparelho
   registrado na conta anterior, porque a política `push_subs_update_own` só deixa o dono mudar a própria linha; o `upsert` por `endpoint` de `pushSaveSub` volta 403 e o erro é engolido em
   `pushNativoIniciar`. Efeito: o lembrete diário e o filtro da Questão do Dia seguem a conta antiga; os avisos gerais chegam. Conserto: função no banco (`security definer`) que passa o `endpoint` para
