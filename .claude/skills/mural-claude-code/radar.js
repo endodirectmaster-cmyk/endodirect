@@ -247,6 +247,8 @@ async function escreverLote(dir, itens, k, total, regra) {
     'clínico) e o artigo de OUTRA ÁREA, fora da endocrinologia (oncologia não endócrina, imunologia tumoral, cardiologia sem',
     'foco metabólico): responda só {"id":"<id>","ocultar":"pré-clínico|ciência básica|outra área"}. O filtro já tira',
     'pelo título boa parte disso; o que escapar, quem escreve decide.',
+    'O aluno lê o que você escreve: em "tipo" vai só o desenho do estudo ("Revisão narrativa"), sem comentar a classificação da busca;',
+    'nunca "abstract", "tipo inferido" ou "texto fornecido". O que o resumo não traz se escreve "o resumo publicado não informa…".',
     'O mesmo artigo duas vezes (pela revista e pelo PubMed, ou já no Mural com outro título): responda só',
     '{"id":"<id>","ocultar":"duplicado"} no que chegou depois. O de título igual a ferramenta já tira sozinha.', ''];
   if (grupos['comunicado de sociedade']) partes.push('**Comunicados de sociedade.** ' + CRITERIO_COMUNICADO, '');
@@ -281,6 +283,13 @@ function escolher(o, campos) { const r = {}; campos.forEach((k) => { if (o[k] !=
 // devolvia null por "JSON sem resumo", o buildJournalRssItem caía no resumo do RSS e o item era recusado com "aiSummary
 // não ficou true"). Com ele, o lib vê o semAbstract e decide o descarte como fazia; ele nunca chega ao banco.
 const RESUMO_PROVISORIO = '(sem resumo: semAbstract)';
+// O aluno lê "tipo", "resumo", "porque" e "cautela": nada ali fala do material de quem escreveu. 01/01/2027: 21 itens no ar diziam
+// "o tipo inferido como ensaio clínico randomizado não procede", e o card dessas revisões saía com a etiqueta "Ensaio clínico".
+function notaDeQuemEscreve(resp) {
+  const t = ['tituloPt', 'tipo', 'resumo', 'porque', 'cautela'].map((k) => String((resp || {})[k] || '')).join(' | ');
+  const m = t.match(/.{0,40}(?:\babstract\b|tipo inferid|classificação inferida|inferid[oa] (?:como|pela busca)|a busca inferiu|(?:texto|trecho|resumo) (?:fornecido|recebido|disponibilizado)).{0,40}/i);
+  return m ? m[0].trim() : '';
+}
 async function montar(it, resp) {
   const radar = P.lib('radar.js');
   // Regra do professor (30/11/2026): carta/editorial/errata/comentário/Perspective e comunicado fora do critério nunca
@@ -295,6 +304,8 @@ async function montar(it, resp) {
   }
   const sem = resp && resp.semAbstract === true;
   if (!resp || typeof resp !== 'object' || !resp.resumo && !sem) return { recusa: 'resposta sem "resumo"' };
+  const nota = sem ? '' : notaDeQuemEscreve(resp);
+  if (nota) return { recusa: 'o texto fala ao aluno do material de quem escreveu ("' + nota + '"): em "tipo" vai só o desenho; o que falta se diz "o resumo publicado não informa…"' };
   const provisorio = sem && !resp.resumo;
   const txt = JSON.stringify(Object.assign({}, resp, { id: undefined }, provisorio ? { resumo: RESUMO_PROVISORIO } : {}));
   // O que o radar escreveu como tipo também vale para a regra ("Carta ao editor", "Errata", "Perspectiva clínica…").
@@ -390,7 +401,7 @@ ${P.sqlOcultarConf(ocultar)};
 `;
 }
 
-module.exports = { sqlPendentes, gemeoDecide, ler, validar, montar, sqlGravar, doiDe, semTags, buscarResumo, europePmc, criterioComunicado, CRITERIO_COMUNICADO, RESUMO_PROVISORIO };
+module.exports = { sqlPendentes, notaDeQuemEscreve, gemeoDecide, ler, validar, montar, sqlGravar, doiDe, semTags, buscarResumo, europePmc, criterioComunicado, CRITERIO_COMUNICADO, RESUMO_PROVISORIO };
 
 if (require.main === module) {
   const [cmd, a, b] = process.argv.slice(2);
