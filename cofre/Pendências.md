@@ -19,7 +19,7 @@ semaglutida pela bula brasileira (site bloqueado na rede da sessão).
 - [ ] **Artigos de outubro de 2026 fora do critério do Mural (lista para o "pode"; 02/01):** 40 estão à vista do aluno. Quatro foram lidos: Wnt10b (S8756328226003583), P7C3 (S0026049526003070), nisotirostida, fase 1 (S2212877826001365),
   e HOMA-IR, transversal (S1530891X26012887). Os outros 36 saíram do filtro automático e ainda não foram lidos: 27 observacionais sem coorte clara, 6 de ciência básica, 2 pré-clínicos e 1 de fase 1. Regra de 07/12: só saem com a aprovação dele.
 - [ ] **22 resumos antigos do Mural sem conteúdo (achado em 01/01; não depende do "pode"):** itens de outubro de 2026, vindos do RSS das revistas e escritos pelo servidor só com o título ("O abstract não está disponível…"). Dezenove foram
-  reescritos pelo resumo que já saiu no PubMed, em dois lotes (11 e 8), em revisão. Os demais (resposta a carta, perspectiva, editorial e errata) o aluno não vê.
+  reescritos pelo resumo que já saiu no PubMed: 11 no ar em 02/01, 01:06 UTC (cópias na etapa `radar_refeito`), e 8 em revisão. Os demais (resposta a carta, perspectiva, editorial e errata) o aluno não vê.
 - [ ] **Quatro revisões e diretrizes escondidas do aluno por estarem como "Perspectiva Clínica" (02/01; não depende do "pode"):** PMIDs 42861543, 42865447, 42947680 e 43021691. Correção do tipo e do texto em revisão.
 - [ ] **Sugestão para o capítulo de DM1 (para a próxima lista; depende do "pode"):** no registro DPV (13.922 jovens; PMID 39701114), a alça fechada híbrida teve mais cetoacidose do que a bomba com sensor em alça aberta (1,74 contra 0,96 por 100 pacientes-ano;
   IRR 1,81; IC 95% 1,37 a 2,40), sem diferença significativa em hipoglicemia grave. O capítulo recomenda AID como preferido sem esse alerta. Achado ao conferir o 43041697, cuja revisão cita o estudo com o sentido trocado.
@@ -100,6 +100,8 @@ delegou a aprovação: publicar só com `VEREDITO: PUBLICAR`. Não dizer aos alu
   Claude Code). São 64 das 133 páginas e 59 das 210 discussões com texto integral que aparecem no Mural, também as que a API escreveu antes de 30/11. Faltou a discussão ou as limitações em 46
   páginas, a conclusão em 58 e parte dos resultados em 8. **Quinze textos diziam ao aluno que "o texto fornecido está truncado"**: são os primeiros. Um redator lê a parte que faltou e muda o
   mínimo; revisor e pente fino leem só as mudanças. Conteúdo de rotina, não depende de "pode".
+  **Andamento:** 15 artigos no ar até 02/01, 01:06 UTC (três lotes; cópias nas etapas `mural_completado` e `discussao_completada`). Faltam 78. Não completar antes do "pode" os quatro que o filtro chama de ciência básica
+  (42857004, 42948624, 43016972 e 43141682): podem sair do Mural.
   Fora do PMC e já conferidos: a diretriz ISPAD de CAD (43131056) e o REDEFINE 9 (43033821) saíram do PDF completo, sem corte.
 - ✅ **"Pede" e "pedem" no sentido de exigir:** varridos em 01/01/2027 (ver `Decisões.md`). Falta só o texto do núcleo da IA (`CLINICAL_GUIDELINES`), que não muda sem o "pode".
 
