@@ -121,7 +121,9 @@ Os de PubMed/RSS ficam OCULTOS para o aluno até ganharem o resumo (`muralResumo
      Lípides, Endocrinologia Feminina, Endocrinologia Masculina, Endocrinologia Pediátrica (`SUB_NAMES`).
    - `tipoMural`: exatamente um de Diretriz, Metanálise, Artigo de Revisão, Ensaio Clínico, Estudo Genético,
      Perspectiva Clínica, Estudo Original (`MURAL_TYPE_NAMES`).
-   - `tipo`: o desenho em português ("Ensaio clínico randomizado", "Coorte retrospectiva", "Relato de caso"…).
+   - `tipo`: o desenho em português ("Ensaio clínico randomizado", "Coorte retrospectiva", "Relato de caso"…), e só ele: a etiqueta do card sai daqui.
+     Nada de "o tipo inferido não procede" nem de "abstract" em `tipo`, `resumo`, `porque` ou `cautela` (01/01/2027: 21 itens no ar; a ferramenta recusa).
+     O que falta se escreve "o resumo publicado não informa…".
    - `semAbstract: true` só quando não há conteúdo científico (só título, aviso de copyright). Pode vir sem `resumo`: a
      ferramenta põe um resumo provisório só para o lib decidir o descarte (1ª rodada: o item era recusado com "aiSummary
      não ficou true"); o provisório nunca vai ao banco. O item vai para o `radar_hidden` (some do Mural e não volta),

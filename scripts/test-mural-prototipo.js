@@ -86,7 +86,7 @@ vm.runInContext([
   (html.match(/\nvar MV_CERTEZA=\{[\s\S]*?\n\};/) || [''])[0],
   (html.match(/\nvar MV_RESULTADO=\{[\s\S]*?\n\};/) || [''])[0],
   corpo('muralCertezaChip'), corpo('muralResultadoBadge'),
-  corpo('muralTipoEstudo'), corpo('muralTipoMeta'), corpo('muralNivelHTML'), corpo('muralDataPub'), corpo('muralAnoDe'), corpo('muralRefCurta')
+  corpo('muralTipoEstudo'), corpo('muralTipoPeloTexto'), corpo('muralTipoMeta'), corpo('muralNivelHTML'), corpo('muralDataPub'), corpo('muralAnoDe'), corpo('muralRefCurta')
 ].join('\n'), ctxc);
 const tipo = (a, c) => vm.runInContext('muralTipoEstudo(' + JSON.stringify(a) + ',' + JSON.stringify(c || null) + ')', ctxc);
 ok('tipo_estudo do gerador manda', tipo({}, { tipo_estudo: 'metanalise' }) === 'metanalise');
@@ -99,6 +99,21 @@ ok('diretriz pelo tipo do Mural', tipo({ __disp: 'Diretriz' }) === 'diretriz');
 ok('relato de caso pelo tipo do Mural', tipo({ __disp: 'Relato de Caso' }) === 'caso');
 ok('revisão narrativa', tipo({ studyType: 'Revisão narrativa' }) === 'revisao');
 ok('🧨 nada casa: observacional (nunca fica sem etiqueta)', tipo({ studyType: '' }) === 'observacional');
+// 01/01/2027: o desenho escrito decide antes do rótulo do Mural ("Metanálise" reúne ali toda revisão sistemática) e do título.
+[['Metanálise', 'Revisão sistemática', 'Revisão sistemática · 9 estudos', 'sistematica'],
+  ['Metanálise', 'Revisão de escopo com análise de dados individuais', 'Revisão de escopo · 136 estudos', 'sistematica'],
+  ['Metanálise', 'Revisão sistemática com meta-regressão', 'Revisão · 16 ensaios', 'metanalise'],
+  ['Metanálise', 'Revisão sistemática', 'Metanálise · 16 ECR', 'metanalise'],
+  ['Metanálise', '', '', 'metanalise'],
+  ['Estudo Original', 'Coorte retrospectiva com emulação de ensaio clínico alvo', 'Coorte retrospectiva', 'observacional'],
+  ['Estudo Original', 'Estudo de coorte prospectivo, aninhado em um ensaio clínico randomizado', 'Coorte prospectiva', 'observacional'],
+  ['Ensaio Clínico', 'Análise post hoc agrupada de ensaios clínicos fase III', 'Análise post hoc de 3 ECRs', 'ecr'],
+  ['Artigo de Revisão', 'Revisão narrativa (o tipo inferido como ensaio clínico randomizado não procede)', 'Revisão narrativa', 'revisao'],
+  ['Artigo de Revisão', 'Revisão narrativa de documentos de sociedades', 'Revisão narrativa · 8 posicionamentos', 'revisao'],
+  ['Diretriz', 'Orientação clínica (documento de posicionamento/consenso)', 'Orientação clínica', 'diretriz'],
+  ['Ensaio Clínico', '', '', 'ecr']
+].forEach(([disp, st, pe, esp]) => ok('etiqueta: ' + disp + ' + "' + st.slice(0, 60) + '" → ' + esp, tipo({ __disp: disp, studyType: st }, { pe }) === esp, tipo({ __disp: disp, studyType: st }, { pe })));
+ok('título com "consensus" não faz de um ensaio uma diretriz', tipo({ __disp: 'Ensaio Clínico', studyType: 'Análise secundária de ensaio clínico randomizado', titulo: 'Agreement with the consensus guideline' }) === 'ecr');
 const niv = (t) => vm.runInContext('muralTipoMeta({},{tipo_estudo:"' + t + '"}).nivel', ctxc);
 const meta = (c) => JSON.parse(vm.runInContext('JSON.stringify(muralTipoMeta({},' + JSON.stringify(c) + '))', ctxc));
 // 07/12/2026 (regras finais): metanálise de ECR vale 4 e só chega a 5 com certeza alta (GRADE).
@@ -227,7 +242,7 @@ ok('sem data de publicação, a hora do radar serve de reserva', dp({ at: 1 }) =
     (html.match(/\nvar MV_TIPOS_AVISO=\{[\s\S]*?\n\};/) || [''])[0],
     (html.match(/\nvar MV_CERTEZA=\{[\s\S]*?\n\};/) || [''])[0],
     (html.match(/\nvar MV_VEREDITO=\{[^\n]*\};/) || [''])[0],
-    corpo('muralTipoEstudo'), corpo('muralTipoMeta'), corpo('muralNivelHTML'), corpo('muralDataPub'), corpo('muralAnoDe'),
+    corpo('muralTipoEstudo'), corpo('muralTipoPeloTexto'), corpo('muralTipoMeta'), corpo('muralNivelHTML'), corpo('muralDataPub'), corpo('muralAnoDe'),
     corpo('muralRefCurta'), corpo('muralDoiDe'), corpo('muralNaPratica'), corpo('muralMecanismoHTML'), corpo('muralMiniHTML'),
     corpo('muralGruposHTML'), corpo('muralRelacionadosHTML'), corpo('muralAmostra'), corpo('muralGrafTitulo'), corpo('muralGrafTituloHTML'), corpo('muralFichaHTML'), corpo('muralPagina3HTML')
   ].join('\n'), ctx);

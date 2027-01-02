@@ -105,6 +105,11 @@ const news = require(path.join(RAIZ, 'lib', 'news.js'));
     ok('categoriaOcultar aceita as categorias da regra (com ou sem acento) e recusa o resto',
       P.categoriaOcultar('Comentario') === 'comentário' && P.categoriaOcultar('resposta') === 'resposta a carta' && P.categoriaOcultar('outro') === ''
       && P.categoriaOcultar('comunicado') === '' && P.categoriaOcultar('comunicado', ['comunicado']) === 'comunicado');
+    // Nada que fale do material de quem escreveu (01/01/2027)
+    [[{ tipo: 'Revisão narrativa (o tipo inferido como ensaio clínico randomizado não procede)', resumo: 'x' }, true], [{ tipo: 'Coorte', resumo: 'O abstract não detalha os métodos.' }, true],
+      [{ tipo: 'Coorte', resumo: 'x', cautela: 'O resumo fornecido não traz números.' }, true], [{ tipo: 'Coorte', resumo: 'O resumo publicado não informa o tamanho da amostra.' }, false],
+      [{ tipo: 'Revisão narrativa', resumo: 'A vantagem é em parte inferida de dados farmacológicos.' }, false]]
+      .forEach(([r, esp]) => ok('notaDeQuemEscreve ' + JSON.stringify(r).slice(0, 80) + ' → ' + (esp ? 'recusa' : 'passa'), !!radar.notaDeQuemEscreve(r) === esp, radar.notaDeQuemEscreve(r)));
     // Comunicado de sociedade (critério do professor, 30/11/2026)
     const crit = radar.criterioComunicado;
     [['4ª Corrida e Caminhada SBD', 'fora'], ['Dia das Crianças: celebrar também é cuidar!', 'fora'], ['Dia Mundial do Coração – Alimentação e Coração', 'fora'],

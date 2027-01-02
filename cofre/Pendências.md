@@ -13,9 +13,14 @@ semaglutida pela bula brasileira (site bloqueado na rede da sessão).
 
 ## 📌 À ESPERA DO "PODE" (24/12/2026)
 
-- [ ] **Seta do card do Mural no celular (imagem do antes e depois enviada em 01/01, 22:29 UTC):** em 8 dos 25 cards novos a seta do meio cobre parte do texto; na varredura dos 422 artigos visíveis,
-  ela cobre texto em 92 e o botão "Abrir artigo" em 68. Correção pronta, só no CSS:
+- [ ] **Seta do card do Mural no celular (imagem do antes e depois enviada em 01/01, 22:29 UTC):** em 8 dos 25 cards novos a seta do meio cobre parte do texto; nos 411 artigos visíveis, medidos depois da v698 e sem os
+  repetidos, ela cobre texto em 134 (o botão "Abrir artigo", em nenhum). Correção pronta, só no CSS:
   `@media (hover:none)`, botão de 2 rem centrado na borda do card (`left`/`right` de −0,85 rem), com a área de toque ampliada por `::before`.
+- [ ] **22 resumos antigos do Mural sem conteúdo (achado em 01/01, 23:53 UTC; não depende do "pode"):** itens de outubro de 2026, vindos do RSS das revistas e escritos pelo servidor só com o título ("O abstract não está disponível…").
+  Refazer pelo resumo já publicado no PubMed, com as três leituras (petrelintida ZUPREME 1, lonapegsomatropina em adultos, rastreio da secreção autônoma de cortisol, levotiroxina oral no coma mixedematoso, entre outros). O que for ciência
+  básica, capa de revista ou errata vai ao `radar_hidden` pelas regras de 30/11 e 07/12.
+- [ ] **Sugestão para o capítulo de DM1 (para a próxima lista; depende do "pode"):** no registro DPV (13.922 jovens; PMID 39701114), a alça fechada híbrida teve mais cetoacidose do que a bomba com sensor em alça aberta (1,74 contra 0,96 por 100 pacientes-ano;
+  IRR 1,81; IC 95% 1,37 a 2,40), sem diferença significativa em hipoglicemia grave. O capítulo recomenda AID como preferido sem esse alerta. Achado ao conferir o 43041697, cuja revisão cita o estudo com o sentido trocado.
 - [ ] **Notificação no iPhone com duas contas no mesmo aparelho (achado em 01/01, 22:43 UTC; uma vez em 3 dias):** quem sai de uma conta e entra com outra no mesmo iPhone continua com o aparelho
   registrado na conta anterior, porque a política `push_subs_update_own` só deixa o dono mudar a própria linha; o `upsert` por `endpoint` de `pushSaveSub` volta 403 e o erro é engolido em
   `pushNativoIniciar`. Efeito: o lembrete diário e o filtro da Questão do Dia seguem a conta antiga; os avisos gerais chegam. Conserto: função no banco (`security definer`) que passa o `endpoint` para

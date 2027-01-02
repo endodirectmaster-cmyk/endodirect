@@ -39172,22 +39172,36 @@ var MV_TIPOS_AVISO={
 function muralTipoEstudo(a,c){
   var t=String((c&&c.tipo_estudo)||'').trim();
   if(MV_TIPOS[t])return t;
+  // O desenho escrito (studyType do radar e "pe" do card) decide primeiro. O rótulo do Mural, que chama de "Metanálise" toda
+  // revisão sistemática, e o título só entram quando ele não diz nada (01/01/2027: 11 revisões sem metanálise, duas coortes e
+  // uma análise de três ensaios saíam com a etiqueta errada).
   var disp=muralDisplayType(a);
-  var p=muralPlain([(a&&a.studyType)||'',(c&&c.pe)||'',disp,(a&&a.titulo)||''].join(' '));
+  return muralTipoPeloTexto([(a&&a.studyType)||'',(c&&c.pe)||''].join(' · '),'')
+    ||muralTipoPeloTexto([disp,(a&&a.titulo)||''].join(' '),disp)
+    ||(disp==='Estudo Genético'?'preclinico':'observacional');
+}
+function muralTipoPeloTexto(txt,disp){
+  // Ensaio citado que não é o desenho do estudo: coorte que emula um ensaio, coorte aninhada, "não é ensaio clínico", randomização mendeliana.
+  var p=muralPlain(txt)
+    .replace(/emula\w* (?:de |do |um |o )*ensaios?(?: clinicos?)?(?: randomizados?)?/g,' ')
+    .replace(/aninhad\w* (?:a|ao|em|no) (?:um |o )?ensaios?(?: clinicos?)?(?: randomizados?)?/g,' ')
+    .replace(/nao (?:e|sao) (?:um |uma )?(?:ensaio|metanalise|diretriz)[^,;.)]*/g,' ')
+    .replace(/randomizacao mendeliana|mendelian randomi[sz]ation/g,' ');
   // Metanálise SÓ quando há cálculo estatístico combinando estudos (professor, 07/12/2026). Revisão sistemática
   // com síntese narrativa ou qualitativa, e a que diz "sem metanálise", entram como Artigo de revisão.
   if(/sem metanal|nao metanal|without meta-?anal|no meta-?anal|sintese narrativa|sintese qualitativa|narrative synthesis|qualitative synthesis|meta-agregacao|meta-sintese/.test(p))return'sistematica';
-  if(/metanal|meta-anal/.test(p))return'metanalise';
+  if(/metanal|meta-anal|meta-?regress/.test(p))return'metanalise';
   if(/revisao sistematica|systematic review|revisao de escopo|scoping review/.test(p))return'sistematica';
+  // "Revisão narrativa de posicionamentos" é revisão; só o documento da sociedade é diretriz.
+  if(/^(?:artigo de )?revisao narrativa|^artigo de revisao\b/.test(p.trim())&&disp==='')return'revisao';
   if(disp==='Diretriz'||/diretriz|consenso|guideline|consensus|posicionament/.test(p))return'diretriz';
   if(disp==='Relato de Caso'||/relato de caso|serie de casos|case report|case series/.test(p))return'caso';
   if(/camundong|murino|\brato\b|\bratos\b|in vitro|in vivo|linhagem celular|hepatocito|cultura de celula|bancada|pre-clinic|preclinic|modelo animal|knockout|translacional/.test(p))return'preclinico';
-  if(disp==='Ensaio Clínico'||/ensaio clinico|randomiz|\becr\b|\brct\b|controlled trial|crossover|cruzado|fase 2|fase 3/.test(p))return'ecr';
+  if(disp==='Ensaio Clínico'||/ensaios? clinicos?|randomiz|\becrs?\b|\brcts?\b|controlled trial|crossover|cruzado|fase 2|fase 3/.test(p))return'ecr';
   if(/qualitativ|entrevista|semiestruturad|grupo focal|focus group|analise tematica|fenomenolog|grounded theory|teoria fundamentada/.test(p))return'qualitativo';
   if(/coorte|cohort|caso-controle|case-control|transversal|cross-sectional|registro|observacional|prospectiv|retrospectiv/.test(p))return'observacional';
   if(disp==='Artigo de Revisão'||disp==='Perspectiva Clínica'||/revisao|review|perspectiva|editorial/.test(p))return'revisao';
-  if(disp==='Estudo Genético')return'preclinico';
-  return'observacional';
+  return'';
 }
 // ── MODELOS DE CARD POR TIPO DE ESTUDO (professor, 07/12/2026) ─────────────────────────────────────────
 // Três protótipos numa semana: "os outros modelos de card", "ensaio clínico e revisão" e "metanálise".

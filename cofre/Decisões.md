@@ -1,6 +1,6 @@
 ---
 tags: [cofre, decisoes]
-atualizado: 2027-01-01
+atualizado: 2027-01-02
 ---
 
 # Decisões
@@ -21,6 +21,14 @@ Log de decisões de produto e técnicas (mais recentes no topo).
   em 6 de 10 cards, a seta do meio cobria texto no celular ("IMC de 23 a 40", o sinal de menos de um intervalo). Correção pronta (seta na borda do card), à espera do "pode" por ser visual.
 - **🚚 MURAL DE 01/01: 25 ARTIGOS NO AR PELA TABELA DE ESPERA (2027-01-01, 22:22 a 22:46 UTC).** Três levas (10, 10 e 5), cada uma com um SQL de 3 kB, todas conferidas pelo md5, e 11 com a
   figura original. A função `gravar-diretriz` voltou ao 410 depois de cada leva. Seguem 27 preparados para 02/01.
+- **🏷️ ETIQUETA ERRADA DO TIPO DE ESTUDO EM 30 CARDS DO MURAL, 26 VISÍVEIS (2027-01-02, v700).** `muralTipoEstudo` juntava num texto só o desenho escrito (`studyType`, `pe`), o rótulo do Mural e o título.
+  Como o rótulo "Metanálise" reúne toda revisão sistemática, 11 revisões sem metanálise saíam como "Metanálise", contra a regra do professor de 07/12. Oito revisões narrativas saíam como "Ensaio clínico" ou "Diretriz".
+  - **Causa das oito:** o radar escrevia em `studyType`, e no texto do aluno, "o tipo inferido como ensaio clínico randomizado não procede". Saíram do banco as notas de 21 itens (cópia na etapa `radar_nota`, tabela
+    `bkp_radar_nota_20270102_trocas`), e `radar.js` passou a recusar "abstract", "tipo inferido" e "texto fornecido" (`notaDeQuemEscreve`).
+  - **Conserto no site:** o desenho escrito decide primeiro; o rótulo e o título só entram quando ele não diz nada. Coorte que emula ensaio, coorte aninhada e "não é ensaio clínico" deixam de contar como ensaio.
+  - **Falta:** 22 itens de outubro, do servidor antigo, ainda dizem "o abstract não está disponível" (ver `Pendências.md`).
+- **🔤 SOMP COM NOME ÚNICO NO MURAL (2027-01-01, 23:57 UTC).** 13 páginas, 40 discussões e 6 títulos passaram a "síndrome ovariana metabólica poliendócrina (SOMP)", com "(antiga SOP)" na primeira menção. Nome de critério, termo de busca e
+  legenda em inglês ficaram como os autores escreveram. Leitor independente: 28 consertos. Cópias nas etapas `mural_somp` e `discussao_somp` e na tabela `bkp_somp_titulos_20270102`.
 - **⭐ O FAVORITO NUNCA CHEGAVA AO SERVIDOR (2027-01-01, v699).** Desde 28/07/2026 a lista `favs` estava em `PERSONAL_STATE_KEYS` (o que o aplicativo LÊ do servidor), mas faltava em `userStatePayload` (o que
   ele ENVIA): 0 de 208 contas tinham favorito gravado, e o aluno perdia a lista ao trocar de aparelho ou reinstalar. Com `acervoVisto` (a marca da última visita do sino) era igual.
   - **Conserto:** as duas vão ao servidor. Favoritos de dois aparelhos se somam (`favMescla`) e, por item, vale a última ação: `favsFora` guarda quando cada um foi tirado, senão a lista do outro aparelho o traria de volta.
