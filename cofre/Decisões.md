@@ -8,6 +8,11 @@ atualizado: 2027-01-02
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2027-01
+- **👁️ WSOPRAS E ITEDS 2026, DOENÇA OCULAR DA TIREOIDE, NA ABA DIRETRIZES (2027-01-02, 05:15 UTC).** Item novo na posição 355 (356 no total), pela varredura mensal: redator, revisor e pente fino, com doze falhas graves corrigidas
+  antes de ir ao ar. Fica ao lado da ATA/ETA 2022 (posição 25), que continua valendo: o consenso é só de cirurgiões orbitários e não gradua a evidência. As que mais pesavam estavam nos fluxogramas: a gestante ia para corticosteroide, biológico
+  ou radioiodo; quem tem corticosteroide contraindicado recebia opção com corticosteroide; a dose diária da neuropatia óptica podia ser lida como o total de três dias. **Lição:** depois do veredito, conferi o esquema atribuído à EUGOGO 2021
+  (o original é fechado) em artigos abertos que a citam (PMC9026539 e PMC10261203), e ele não batia: a dose é de 0,5 a 1 g por dia, com a segunda semana opcional, e não 1 g fixo por duas semanas. O erro vinha do capítulo de Oftalmopatia de
+  Graves, usado como fonte. **Capítulo da plataforma não é fonte: afirmação atribuída a outra sociedade se confere no original ou em quem a cita.**
 - **🧒 EAS 2026, HIPERCOLESTEROLEMIA FAMILIAR NA CRIANÇA E NO ADOLESCENTE, NA ABA DIRETRIZES (2027-01-02, 03:40 UTC).** Item novo na posição 354 (355 no total), pela varredura mensal: redator, revisor e pente fino, com cinco falhas graves corrigidas
   antes de gravar (três no revisor, duas no pente fino, quatro delas em fluxograma ou no texto que o acompanha). O PDF foi para a pasta comum do Drive.
   - **Diferenças para a SBC 2025, ditas no item:** estatina idealmente desde os 6 anos (SBC, 8 a 10); meta de até 135 mg/dL dos 6 aos 9 anos e até 115 dos 10 aos 17 (SBC, abaixo de 130); diagnóstico com LDL-c acima de 175 mg/dL, ou de 135 com história

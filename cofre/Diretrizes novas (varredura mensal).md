@@ -220,12 +220,12 @@ não se reproduz). Diverge da SBC 2025, que a plataforma segue: estatina na prim
 **Busca.** A (a) em três partes, a (b) e a (c) pelo conector (18 PMIDs), mais quatro buscas pela E-utilities com os temas no título e as sociedades em `[tiab]`: 55 PMIDs únicos, 49 novos. Nada estava "à espera do PDF" de dezembro.
 Dois comentários levaram a consensos que tinham entrado antes da janela (Pituitary Society e International Atherosclerosis Society).
 
-**Em escrita (cota de janeiro: 2 de 3), os dois da fila, com texto completo aberto no PMC:**
+**Inseridos (cota de janeiro: 2 de 3), os dois da fila, com texto completo aberto no PMC:**
 
 | PMID | Documento | Na plataforma | Destino |
 | --- | --- | --- | --- |
 | 42179051 | EAS 2026, hipercolesterolemia familiar na criança e no adolescente (Eur Heart J, PMC13337236) | **nova**: a posição 55 é a da SBC e trata sobretudo do adulto | **inserido**, posição 354, 02/01/2027, 03:40 UTC |
-| 42684865 | WSOPRAS e ITEDS 2026, doença ocular da tireoide (Ophthalmic Plast Reconstr Surg, PMC13730303) | **nova**: fica ao lado da posição 25 (ATA/ETA 2022), que continua valendo; o consenso é só de cirurgiões orbitários | em escrita |
+| 42684865 | WSOPRAS e ITEDS 2026, doença ocular da tireoide (Ophthalmic Plast Reconstr Surg, PMC13730303) | **nova**: fica ao lado da posição 25 (ATA/ETA 2022), que continua valendo; o consenso é só de cirurgiões orbitários | **inserido**, posição 355, 02/01/2027, 05:15 UTC |
 
 **À espera do PDF (quatro, todos temas que a aba não tem); a terceira vaga de janeiro é do primeiro que chegar:**
 
@@ -250,6 +250,7 @@ de cardiologia), 43237490 (diabetes pancreatogênico, sociedade chinesa), 432281
 
 | PMID | Documento | Destino | Data |
 | --- | --- | --- | --- |
+| 42684865 | WSOPRAS e ITEDS 2026, doença ocular da tireoide (Ophthalmic Plast Reconstr Surg) | **inserido**, posição 355 | 02/01/2027 |
 | 42179051 | EAS 2026, hipercolesterolemia familiar na criança e no adolescente (Eur Heart J) | **inserido**, posição 354 | 02/01/2027 |
 | sem PMID | PCDT do Ministério da Saúde 2026, diabetes tipo 2 (Portaria SCTIE/MS nº 13, de 21/02/2026; Conitec) | **inserido**, posição 351 | 22/12/2026 |
 | 43221984 | FD/MAS 2027, recomendações internacionais (J Bone Miner Res) | **atualizado**, posição 63 | 22/12/2026 |

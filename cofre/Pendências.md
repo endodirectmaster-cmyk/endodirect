@@ -24,6 +24,9 @@ semaglutida pela bula brasileira (site bloqueado na rede da sessão).
   do limite de exclusão na entrada, e o texto diverge da Tabela 5. Fica fora (linha `falhou` com `pular`) até sair errata.
 - **Romosozumabe, critério das bulas (conferido em 02/01 pela busca; as páginas não abrem daqui):** Europa contraindica com história de infarto ou AVC; EUA e Brasil orientam não iniciar em quem teve um deles no último ano.
   O capítulo de osteoporose já diz "no último ano".
+- [ ] **Capítulo de Oftalmopatia de Graves diante da WSOPRAS/ITEDS 2026 (02/01; depende do "pode"):** 13 pontos que mudam conduta. Os mais sérios: a úlcera de córnea é tratada como a neuropatia óptica (pulso de corticosteroide, que pode piorar a
+  ceratopatia); a radioterapia aparece sem nenhuma contraindicação; a metilprednisolona da neuropatia óptica está em 1 g fixo por duas semanas (EUGOGO 2021 e ATA/ETA 2022: 0,5 a 1 g por dia); e o prazo da descompressão se contradiz dentro do
+  capítulo. A lista completa, com trecho atual, fonte e sugestão, está na tabela privada `endodirect_carga_espera`, lote `capitulos-ted-2026`.
 - [ ] **Capítulos de lípides diante da EAS 2026 sobre a criança (02/01; depende do "pode"):** 18 trechos comparados, 12 que mudam conduta ou podem levar a erro. Os três mais sérios: o item 55 põe dose de adulto (atorvastatina 40 a 80 mg) ao lado de
   "8 a 10 anos", no cartão 6 e no resumo; o item 111 diz "sem indicação" de perfil lipídico antes dos 2 anos, sem ressalvar a suspeita da forma homozigótica; o item 55 indica escore de cálcio no seguimento sem excluir a criança. Os outros acrescentam
   a conduta da EAS ao lado da SBC 2025. A lista completa vai para a tabela privada `endodirect_carga_espera` (lote `capitulos-eas-2026`).
