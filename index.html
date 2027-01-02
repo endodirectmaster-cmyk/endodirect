@@ -5111,9 +5111,11 @@ html[data-theme="dark"] .mv-ficha-nao{color:#fbbf24}
 .mvd-sts{display:grid;gap:.45rem}
 .mvd-sts-3{grid-template-columns:repeat(3,minmax(0,1fr))}.mvd-sts-2{grid-template-columns:repeat(2,minmax(0,1fr))}.mvd-sts-1{grid-template-columns:minmax(0,1fr)}
 .mvd-st{background:var(--s2);border:1px solid var(--bd);border-radius:10px;padding:.5rem .65rem;min-width:0;display:flex;flex-direction:column;gap:.15rem}
-.mvd-st b{font-size:.86rem;line-height:1.25;color:var(--tx)}
+.mvd-st b{font-size:.86rem;line-height:1.25;color:var(--tx)}.mvd-st b{overflow-wrap:break-word;min-width:0}.mvd-sts-3 .mvd-st{padding:.5rem}
 .mvd-st-n{border-color:var(--mvf,var(--blue));background:var(--surface)}
-.mvd-st-n b{font-size:1.45rem;line-height:1.05;color:var(--mvf,var(--blue));font-variant-numeric:tabular-nums}
+/* número grande (4.538.034) encolhe para caber numa linha: --c é a quantidade de caracteres */
+.mvd-st-n{container-type:inline-size}
+.mvd-st-n b{font-size:1.45rem;font-size:min(1.45rem,calc(100cqw/(var(--c,5)*.62)));line-height:1.05;white-space:nowrap;color:var(--mvf,var(--blue));font-variant-numeric:tabular-nums}
 .mvd-sub{margin:0;font-size:.76rem;line-height:1.45;color:var(--t2);font-style:italic}
 .mvd-flu{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .mvd-flu li{position:relative;display:grid;grid-template-columns:1.7rem minmax(0,1fr);gap:.6rem;padding:.4rem 0}
@@ -39719,10 +39721,25 @@ function muralDesLinhas(a,c){
 }
 function muralDesTira(l,re){for(var k=0;k<l.length;k++)if(re.test(l[k].r)){return l.splice(k,1)[0];}return null;}
 // "Coorte prospectiva · 178.791 participantes" → {tipo:'Coorte prospectiva', n:'178.791', nRot:'participantes'}.
+// Dois erros de leitura (02/01/2027): "226 434 pacientes", com o espaço de milhar da revista, mostrava "226" na caixa do N;
+// e "Coorte pareada · 5 anos" mostrava os anos como se fossem o N. O tempo agora vai para "Seguimento".
 function muralDesPe(c){
-  var ps=String(c.pe||'').split(/\s+·\s+/),o={tipo:(ps[0]||'').trim(),n:'',nRot:''};
-  for(var k=1;k<ps.length;k++){var m=ps[k].match(/^(\d[\d.,]*)\s+(.+)$/);if(m){o.n=m[1];o.nRot=m[2];break;}}
+  var ps=String(c.pe||'').split(/\s+·\s+/),o={tipo:(ps[0]||'').trim(),n:'',nRot:'',tempo:''};
+  for(var k=1;k<ps.length;k++){
+    var t=ps[k].replace(/(^|[^\d.,])(\d{1,3})((?:[ \u00a0\u2009\u202f]\d{3})+)(?!\d)/g,function(m,a,b,r){return a+b+r.replace(/[^\d]/g,'.');});
+    var m=t.match(/^(\d[\d.,]*)\s+(.+)$/);if(!m)continue;
+    if(/^(anos?|m[eê]s|meses|semanas?|dias?|horas?)$/i.test(m[2])){o.tempo=o.tempo||t;continue;}
+    o.n=m[1];o.nRot=m[2];break;
+  }
   return o;
+}
+// Hífen opcional (só aparece se a palavra não couber) nas sílabas seguras das palavras longas das caixas do slide 1:
+// "Farmacovigilância" e "retrospectiva" passavam da borda no celular. Três letras ou mais de cada lado.
+function muralHifen(t){
+  var V='aeiouáéíóúâêôãõàü',re=new RegExp('(['+V+'](?:[lmnrsxz]|[bcdgp](?![rlh]))?)(?=(?:[bcdfgptv][rl]|[lnc]h|[bcdfgjklmnpqrstvxz])u?['+V+'])','gi');
+  return String(t||'').replace(/[A-Za-zÀ-ÿ]{10,}/g,function(w){
+    return w.replace(re,function(m,a,i){var f=i+m.length;return f>=3&&w.length-f>=3?m+'\u00ad':m;});
+  });
 }
 // O "Tipo" do desenho que só repete o tipo do cabeçalho ("Revisão narrativa" duas vezes, professor 14/12/2026) não entra.
 function muralDesRepete(t,base){var a=muralPlain(String(t||'')).replace(/[^a-z0-9 ]/g,'').trim(),b=muralPlain(String(base||'')).replace(/[^a-z0-9 ]/g,'').trim();return !a||(!!b&&a===b);}
@@ -39740,7 +39757,8 @@ function muralDesSemTipo(t,base){
   }
   return t;
 }
-function muralDesCurto(t){return String(t||'').replace(/^seguimento\s+(m[ée]dio\s+)?de\s+/i,'').split(/,\s/)[0].trim();}
+// Período com dois trechos longos ("Notificações de 2004 a 2025; centro único de 2012 a 2025") fica só com o primeiro na caixa; a página traz os dois.
+function muralDesCurto(t){var s=String(t||'').replace(/^seguimento\s+(m[ée]dio\s+)?de\s+/i,'').split(/,\s/)[0].trim();return s.length>40?s.split(/;\s/)[0]:s;}
 function muralDesChips(t){
   return String(t||'').split(/,\s*|\s+e\s+|;\s*/).map(function(x){x=x.trim();return x?x.charAt(0).toUpperCase()+x.slice(1):'';}).filter(Boolean).slice(0,6);
 }
@@ -39758,11 +39776,11 @@ function muralCarDesenhoHTML(a,c){
 }
 function muralDesOriginalHTML(a,c,l,tp){
   var pe=muralDesPe(c),tipo=muralDesTira(l,/^tipo/i),seg=muralDesTira(l,/^seguimento|^dura/i);
-  var segT=seg?muralDesCurto(seg.t):String(c.seguimento||'').trim();
+  var segT=seg?muralDesCurto(seg.t):(String(c.seguimento||'').trim()||pe.tempo);
   var st=[];
-  st.push('<div class="mvd-st"><small>Tipo de estudo</small><b>'+esc(pe.tipo||(tipo?tipo.t.split(/\s+(?:do|da|de|em|com|sobre)\s+/)[0]:'Estudo'))+'</b></div>');
-  if(pe.n)st.push('<div class="mvd-st mvd-st-n"><small>'+esc(pe.nRot)+'</small><b>'+esc(pe.n)+'</b></div>');
-  if(segT)st.push('<div class="mvd-st"><small>Seguimento</small><b>'+esc(segT)+'</b></div>');
+  st.push('<div class="mvd-st"><small>Tipo de estudo</small><b>'+esc(muralHifen(pe.tipo||(tipo?tipo.t.split(/\s+(?:do|da|de|em|com|sobre)\s+/)[0]:'Estudo')))+'</b></div>');
+  if(pe.n)st.push('<div class="mvd-st mvd-st-n"><small>'+esc(muralHifen(pe.nRot))+'</small><b style="--c:'+Math.max(5,pe.n.length)+'">'+esc(pe.n)+'</b></div>');
+  if(segT)st.push('<div class="mvd-st"><small>Seguimento</small><b>'+esc(muralHifen(segT))+'</b></div>');
   var letra=function(r){return /^popula/i.test(r)?'P':/^interven/i.test(r)?'I':/^exposi/i.test(r)?'E':/^desfecho/i.test(r)?'D':r.charAt(0).toUpperCase();};
   return '<div class="mvd mvd-orig"><small class="mv-rot">Desenho do estudo</small>'
     +'<div class="mvd-sts mvd-sts-'+st.length+'">'+st.join('')+'</div>'

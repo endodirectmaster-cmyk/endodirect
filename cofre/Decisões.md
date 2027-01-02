@@ -8,6 +8,9 @@ atualizado: 2027-01-02
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2027-01
+- **🔢 NÚMERO DE PARTICIPANTES ERRADO E PALAVRA PARA FORA DA CAIXA NO SLIDE 1 DO MURAL (2027-01-02, v703).** "84 480 pacientes", com o espaço de milhar da revista, aparecia como "84" na caixa grande (18 cards, 5 deles ainda no Mural), e
+  "· 5 anos" aparecia como se fosse o N (6 cards). Agora o espaço de milhar é lido como ponto, e o tempo vai para "Seguimento". Em 1.006 cards medidos, palavra ou número encostava ou passava da borda em 102 (360 px) e em 70 (390 px); depois, em
+  nenhum: hífen opcional nas sílabas, número grande que encolhe para caber. **Lição:** quem lê número de texto tem de aceitar o espaço de milhar das revistas; e, na foto do lote, conferir se o número da caixa é o do artigo, e não só se o texto aparece.
 - **✂️ TEXTO CORTADO NA "FIGURA PRINCIPAL" DA PÁGINA DO ARTIGO (2027-01-02, v702).** O limite de duas linhas do card recolhido (`.mv2-seq em`) valia também na página e na discussão. Medido com os dados do ar: no celular, 76 das 114 páginas com
   sequência de passos terminavam em reticências ("detemir desde a 2…"); no computador, nenhuma. Em 07/12 o card tinha perdido os cortes ("nenhum texto cortado"), e a página ficou de fora. Correção só de estilo, com teste em `test-mural-prototipo.js`.
   **Lição:** ao tirar um limite do card, conferir os outros lugares que desenham o mesmo bloco (página, discussão, lista de relacionados).
