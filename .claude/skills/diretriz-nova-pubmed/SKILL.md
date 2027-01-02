@@ -24,6 +24,9 @@ vistos (inseridos, descartados com o motivo, à espera do PDF, na fila). Leia an
 
 ## 1. Buscar (PubMed `search_articles`, `datetype` "edat", `sort` "pub_date", até 100 por busca)
 
+O conector recusa mais de 20 operadores: divida a busca (a) em três, com 9 revistas cada. Complete pela E-utilities (`esearch.fcgi`, `datetype=edat`) com os temas no título, as sociedades em `[tiab]` e
+`Delphi[ti]`: em 02/01/2027, parte dos documentos úteis só apareceu ali (a declaração SBRA/ABESO/FEBRASGO, por exemplo). Comentário sobre um consenso novo leva ao original: procure-o pelo nome.
+
 Rode as três e junte sem repetir:
 
 a) Título de documento de recomendação nas revistas da área:
@@ -84,6 +87,10 @@ Baixou o PDF por 1, 2 ou 4? **Suba à pasta comum** (skill `artigos-do-drive`, "
 atualização de item antigo). As outras ficam "na fila" no registro e vão primeiro no mês seguinte.
 
 ## 5. Escrever (redator), conferir (revisor independente) e pente fino
+
+**Roteiro pronto (02/01/2027).** `REDATOR.md`, `REVISOR.md` e `PENTE.md` desta pasta dizem o que cada leitor faz; `confere.py` confere a forma dos seis arquivos, `ver.js` desenha o item com o código do
+aplicativo e `anvisa.py` diz se o fármaco tem registro ativo no Brasil. Monte a pasta (`fonte.txt`, `paginas/`, `exemplo/`, `plataforma/`) e passe a cada agente só os caminhos. Texto completo aberto: o PDF, as
+figuras e o suplemento vêm de `pmc-oa-opendata.s3.amazonaws.com/PMC<id>.1/`.
 
 Três leitores diferentes, sempre (professor, 23/12/2026; skill `tres-leituras`).
 
