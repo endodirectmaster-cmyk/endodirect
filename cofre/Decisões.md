@@ -8,6 +8,10 @@ atualizado: 2027-01-02
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2027-01
+- **🧒 HIPERCOLESTEROLEMIA FAMILIAR NA ABA DIRETRIZES: A CRIANÇA SEPARADA DO ADULTO (2027-01-02, 07:23 UTC).** O item da SBC (posição 55) recebeu os números da EAS 2026 ao lado dos da SBC 2025 (cortes de LDL-c, estatina idealmente aos 6 anos, metas por
+  idade na forma heterozigótica e meta única na homozigótica) e passou a dizer que a estatina de alta potência, o escore de cálcio e o Doppler são do adulto; antes, a criança caía na dose do adulto. O item da EAS (posição 354) ganhou a
+  dose da rosuvastatina por idade no estudo CHARON (até 10 mg dos 6 aos 9 anos, até 20 mg dos 10 aos 17), que a tabela do consenso não separa. Três leituras. Cópia: `main-antes-lista-jan27-diretrizes-2027-01-02`. O mesmo ajuste nos
+  capítulos espera o "pode" ([[Pendências]], "Correções de janeiro").
 - **👁️ WSOPRAS E ITEDS 2026, DOENÇA OCULAR DA TIREOIDE, NA ABA DIRETRIZES (2027-01-02, 05:15 UTC).** Item novo na posição 355 (356 no total), pela varredura mensal: redator, revisor e pente fino, com doze falhas graves corrigidas
   antes de ir ao ar. Fica ao lado da ATA/ETA 2022 (posição 25), que continua valendo: o consenso é só de cirurgiões orbitários e não gradua a evidência. As que mais pesavam estavam nos fluxogramas: a gestante ia para corticosteroide, biológico
   ou radioiodo; quem tem corticosteroide contraindicado recebia opção com corticosteroide; a dose diária da neuropatia óptica podia ser lida como o total de três dias. **Lição:** depois do veredito, conferi o esquema atribuído à EUGOGO 2021

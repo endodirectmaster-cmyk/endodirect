@@ -13,6 +13,13 @@ semaglutida pela bula brasileira (site bloqueado na rede da sessão).
 
 ## 📌 À ESPERA DO "PODE" (24/12/2026)
 
+- [ ] **Correções de janeiro: 15 itens, 87 trocas (página criada em 02/01, 07:24 UTC):** https://claude.ai/artifact/G5u773NDUyHjxZs5WMH33P. Saíram da comparação dos capítulos com a EAS 2026 e o WSOPRAS/ITEDS 2026: oftalmopatia de Graves
+  (neuropatia óptica e úlcera de córnea com a mesma conduta, radioterapia sem contraindicação, gestante e criança fora do fluxograma), hipercolesterolemia familiar na criança, alça fechada e cetoacidose, MACS e fratura. Alvos: capítulos
+  88, 93, 111, 114, 129 e 138; aulas 30, 59, 70, 94 e 104; base da IA. Redator, revisor (23 graves) e último leitor (mais 4 graves), todos os blocos com `VEREDITO: PUBLICAR`.
+  - **Onde está o texto pronto:** `endodirect_carga_espera`, lote `lista-janeiro-2027` (24 linhas: `trocas`, cada alvo com `antes` e `novo`, e as ferramentas). Se a máquina trocar, basta ler o lote; não refazer.
+  - **Ao aplicar:** a numeração da página (1 a 15) não é a das trocas (1 a 16); a tabela está na linha `pente-md` do lote. A troca T33 (fluxograma do capítulo 88) serve aos itens 2, 5 e 6: se um ficar de fora, ela é dividida. A base da IA sai na versão seguinte do aplicativo.
+- [ ] **Estatina na doença hepática ativa e na filtração baixa (achado do último leitor, 02/01; a fazer):** os fluxogramas da hipercolesterolemia familiar (capítulo 114 e item 55 da aba Diretrizes) levam à estatina de alta intensidade sem
+  perguntar por doença hepática ativa nem por filtração glomerular. A falta é anterior à lista de janeiro. Falta abrir a SBC 2025 e as bulas, escrever e passar pelas três leituras; o item 55 pode ir direto, o capítulo espera o "pode".
 - [ ] **Seta do card do Mural no celular (imagem do antes e depois enviada em 01/01, 22:29 UTC):** em 8 dos 25 cards novos a seta do meio cobre parte do texto; nos 411 artigos visíveis, medidos depois da v698 e sem os
   repetidos, ela cobre texto em 134 (o botão "Abrir artigo", em nenhum). Correção pronta, só no CSS:
   `@media (hover:none)`, botão de 2 rem centrado na borda do card (`left`/`right` de −0,85 rem), com a área de toque ampliada por `::before`.
@@ -24,7 +31,7 @@ semaglutida pela bula brasileira (site bloqueado na rede da sessão).
   - Coortes, ficam (10): 42834860, 42835433, 42845867, 42888249, 42898185, 42908842, 42937219, 42947552, 42953063 e EJE 195/4/590.
   - De novembro e dezembro, revisões de mecanismo também esperando a decisão: 43016972, 43110340 e 43141682. **Nenhum destes é completado antes do "pode"** (lotes 6 a 15 da leva de páginas cortadas).
 - ✅ **Resumos antigos do Mural sem conteúdo e tipos "Perspectiva" errados (02/01):** 19 resumos de outubro, escritos pelo servidor só com o título, refeitos pelo resumo do PubMed, e quatro revisões e diretrizes que o aluno não via
-  (42861543, 42865447, 42947680 e 43021691) com o tipo corrigido. No ar às 01:06 e 01:37 UTC (cópias nas etapas `radar_refeito` e `mural_tipo`). A página da revisão de tromboembolismo no Cushing (S1530891X26013339), que só aparece com card, está escrita e com o revisor, junto com dez artigos de 31/10 (cópia em `endodirect_carga_espera`, lote `seguro-mural3110-r1`).
+  (42861543, 42865447, 42947680 e 43021691) com o tipo corrigido. No ar às 01:06 e 01:37 UTC (cópias nas etapas `radar_refeito` e `mural_tipo`). A página da revisão de tromboembolismo no Cushing (S1530891X26013339), que só aparece com card, está escrita e com o revisor, junto com dez artigos de 31/10 (cópia em `endodirect_carga_espera`, lote `seguro-mural3110-r2`).
 - **Artigo segurado no Mural (02/01): PMID 43249547**, coorte chinesa sobre índices triglicerídeos-glicose e diabetes tipo 2 com esteatose. Os intervalos de confiança são impossíveis para 62 casos, a glicemia de 2 horas dos casos já passava
   do limite de exclusão na entrada, e o texto diverge da Tabela 5. Fica fora (linha `falhou` com `pular`) até sair errata.
 - **Romosozumabe, critério das bulas (conferido em 02/01 pela busca; as páginas não abrem daqui):** Europa contraindica com história de infarto ou AVC; EUA e Brasil orientam não iniciar em quem teve um deles no último ano.
