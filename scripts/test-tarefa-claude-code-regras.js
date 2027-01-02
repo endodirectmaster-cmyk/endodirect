@@ -156,9 +156,10 @@ const news = require(path.join(RAIZ, 'lib', 'news.js'));
     ok('1d: tipo escrito "Carta ao editor" → radar_hidden, mesmo com resumo', r.ocultar.indexOf(cartaPeloTipo.id) >= 0);
     ok('comunicado: "ocultar":"comunicado" e o fora do critério pelo título → radar_hidden; o posicionamento entra',
       r.ocultar.indexOf(soc1.id) >= 0 && r.ocultar.indexOf(soc2.id) >= 0 && r.resumos === 1, JSON.stringify(r));
-    const oc = JSON.parse(sql.match(/jsonb_to_recordset\('(\[[^\n]*?\])'::jsonb\) as x\(sid text, chave text, motivo text, regra boolean\)/)[1].replace(/''/g, "'"));
+    const oc = JSON.parse(sql.match(/jsonb_to_recordset\('(\[[^\n]*?\])'::jsonb\) as x\(sid text, chave text, motivo text, regra boolean, pode boolean\)/)[1].replace(/''/g, "'"));
     const por = (id) => oc.find((x) => x.sid === id) || {};
     ok('SQL: a regra oculta mesmo com aiSummary:true (regra: true); o semAbstract só o pendente', por(carta.id).regra === true && por(editorial.id).regra === true && por(soc2.id).regra === true && por(pm.id).regra === false);
+    ok('SQL: a rotina nunca declara pode:true, então o item que o aluno já vê não sai (07/12/2026)', oc.every((x) => x.pode === false) && /continue when not coalesce\(r\.pode, false\) and exists/.test(sql));
     ok('SQL: o motivo de cada ocultação vai para o backup', /regra do professor \(30\/11\): resposta a carta/.test(por(carta.id).motivo) && /semAbstract/.test(por(pm.id).motivo)
       && /select 'radar_oculto', r\.sid, v, md5\(v::text\), r\.motivo/.test(sql));
     ok('SQL: guarda (coalesce(r.regra, false) or aiSummary false), janela, trava e sem DELETE',

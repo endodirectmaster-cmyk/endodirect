@@ -119,8 +119,11 @@ Os de PubMed/RSS ficam OCULTOS para o aluno até ganharem o resumo (`muralResumo
    (comunicado de sociedade: só `tituloPt` e `resumo`, prosa formal de 4 a 8 linhas, sem tópicos nem emojis).
    - `subespecialidade`: exatamente um de Diabetes, Obesidade, Tireoide, Adrenal, Neuroendocrinologia, Osteometabolismo,
      Lípides, Endocrinologia Feminina, Endocrinologia Masculina, Endocrinologia Pediátrica (`SUB_NAMES`).
-   - `tipoMural`: exatamente um de Diretriz, Metanálise, Artigo de Revisão, Ensaio Clínico, Estudo Genético,
-     Perspectiva Clínica, Estudo Original (`MURAL_TYPE_NAMES`).
+   - `tipoMural`: exatamente um de Diretriz, Metanálise, Artigo de Revisão, Estudo Genético, Perspectiva Clínica, Estudo Original
+     (`MURAL_TYPE_NAMES`; o ensaio clínico é Estudo Original desde 02/12/2026). É o rótulo do filtro e do formato antigo.
+     **Metanálise só com cálculo que combina estudos** (07/12/2026), inclusive em rede ou por comparação indireta; revisão sistemática, de
+     escopo ou guarda-chuva sem metanálise é Artigo de Revisão (em 02/01/2027 havia 28 com o rótulo errado; a ferramenta recusa).
+     "Approach to the patient" e revisão clínica não são Perspectiva Clínica, que o Mural esconde; painel de especialistas é Diretriz.
    - `tipo`: o desenho em português ("Ensaio clínico randomizado", "Coorte retrospectiva", "Relato de caso"…), e só ele: a etiqueta do card sai daqui.
      Nada de "o tipo inferido não procede" nem de "abstract" em `tipo`, `resumo`, `porque` ou `cautela` (01/01/2027: 21 itens no ar; a ferramenta recusa).
      O que falta se escreve "o resumo publicado não informa…".

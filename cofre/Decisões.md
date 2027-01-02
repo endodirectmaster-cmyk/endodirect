@@ -8,6 +8,16 @@ atualizado: 2027-01-02
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2027-01
+- **🧨 OITO ARTIGOS DE OUTUBRO SAÍRAM DO MURAL SEM O "PODE", E VOLTARAM (2027-01-02, 00:08 a 00:48 UTC).** Ao refazer 22 resumos sem conteúdo, ocultei oito itens pelas regras de 30/11 e 07/12. A de 07/12 vale só para os artigos
+  dos últimos dois dias; no acervo antigo, o professor mandou *"listar quantos seriam no Doc SYNC e esperar o 'pode'"*. Quatro estavam à vista do aluno (via Wnt10b, cirurgia bariátrica com multiômica, P7C3 e nisotirostida). Os oito voltaram 40
+  minutos depois (cópia na etapa `radar_devolvido`; 971 itens conferidos). O da cirurgia bariátrica, que eu tinha chamado de "ciência básica" pelo título, é ensaio randomizado.
+  - **Guarda nova:** `sqlOcultarBloco` (`ponte.js`) pula o item que o aluno já vê (resumo pronto e data anterior a 31/10/2026, ou card pronto), a não ser com `pode: true`, que só entra com a aprovação do professor ou na duplicata.
+    Ensaio no banco real: 0 ocultados. Nenhum outro dia teve o problema (consulta em `endodirect_tarefa_cc_bkp`).
+  - **Lição:** classificar só depois de ler o resumo, nunca pelo título; e procurar a regra no cofre antes de ocultar.
+- **🏷️ "METANÁLISE" SÓ COM CÁLCULO, TAMBÉM NO FILTRO DO MURAL (2027-01-02, v701).** A v700 corrigiu a etiqueta do card, mas o filtro usa o campo `tipo`: 28 revisões sistemáticas ou de escopo sem metanálise continuavam em "Metanálise", contra a
+  regra do professor de 07/12. Conferidas uma a uma no PubMed e passadas a "Artigo de Revisão"; duas análises bibliométricas também, e uma comparação indireta entre ensaios foi para "Metanálise" (31 itens, etapa `radar_rotulo`).
+  - **Causa:** a instrução do radar (`lib/radar.js`) mandava chamar de Metanálise toda revisão sistemática, e `normalizeMuralType` fazia o mesmo com o item sem rótulo. As duas mudaram, e `radar.js` recusa "Metanálise" quando o resumo não fala em
+    cálculo combinado (`metanaliseSemCalculo`). Testes em `test-mural-tipos-de-estudo.js`.
 - **🧨 ARTIGO LONGO CHEGAVA CORTADO A QUEM ESCREVE (2027-01-01).** O teto de 45.000 caracteres de `lib/mural-artigo.js` existe pelo preço da API e valia também para a tarefa do Claude Code.
   Saía do lote o fim da discussão, com a segurança, as limitações e a conclusão: 6 dos 21 textos da rodada, e em dois deles quase metade do artigo. Agora `artigo.js` e `discussao.js` usam
   `TETO_LEITURA` (200.000, em `ponte.js`); o teto do servidor não mudou. Teste em `test-tarefa-claude-code-regras.js`. **Medido no mesmo dia:**

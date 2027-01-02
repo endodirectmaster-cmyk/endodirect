@@ -70,6 +70,37 @@ ok(!/'Ensaio Clínico'/.test(radar.slice(radar.indexOf('const MURAL_TYPE_NAMES')
 ok(/MURAL_TYPE_LEGADO = \{ 'ensaio clinico': 'Estudo Original' \}/.test(radar),
   'radar converte "ensaio clinico" caso a IA ainda responda o nome antigo');
 
+// ── 2a. "Metanálise" só com cálculo que combina estudos (professor, 07/12/2026) ────────────
+// Em 02/01/2027 o filtro "Metanálise" trazia 28 revisões sistemáticas ou de escopo sem cálculo nenhum: a instrução do radar mandava
+// chamar assim toda revisão sistemática, e o aplicativo fazia o mesmo com o item sem rótulo.
+const T = (titulo, texto) => caixa.tipo({ tipo: '', titulo: titulo, texto: texto || '' });
+ok(T('GLP-1 receptor agonists in MASLD: a systematic review') === 'Artigo de Revisão', 'revisão sistemática sem metanálise é Artigo de Revisão');
+ok(T('Osteoporosis after distal radius fracture: a scoping review') === 'Artigo de Revisão', 'revisão de escopo é Artigo de Revisão');
+ok(T('Levothyroxine in older adults: a systematic review and meta-analysis') === 'Metanálise', 'revisão sistemática com metanálise é Metanálise');
+ok(T('SGLT2 inhibitors: a network meta-analysis') === 'Metanálise', 'metanálise em rede é Metanálise');
+ok(T('Metformina na gestação: revisão sistemática', 'síntese narrativa, sem metanálise') === 'Artigo de Revisão', '"sem metanálise" no texto não vira Metanálise');
+ok(T('Systematic review supporting the 2026 guidelines') === 'Artigo de Revisão', 'a revisão que apoia a diretriz não é a diretriz');
+ok(caixa.tipo({ tipo: 'Metanálise', titulo: 'x: a systematic review' }) === 'Metanálise', 'o rótulo escolhido à mão é respeitado');
+ok(/Metanalise \(so quando o artigo combina estudos/.test(radar) && !/metanalise ou revisao sistematica/.test(radar), 'instrução do radar: Metanálise só com cálculo');
+const inferir = new Function(radar.slice(radar.indexOf('function inferStudyType'), radar.indexOf('\n}\n', radar.indexOf('function inferStudyType')) + 2) + '\nreturn inferStudyType;')();
+const I = (title, abstract, pt) => inferir({ title, abstract: abstract || '', publicationTypes: pt || [] });
+ok(I('X: a systematic review') === 'Revisao sistematica', 'palpite do radar: revisão sistemática');
+ok(I('X', 'We did a systematic review and meta-analysis of cohort studies') === 'Metanalise', 'palpite do radar: systematic review and meta-analysis');
+ok(I('X', '', ['Meta-Analysis']) === 'Metanalise', 'palpite do radar: tipo de publicação Meta-Analysis');
+ok(I('X: a systematic review', 'Previous meta-analyses were inconclusive') === 'Revisao sistematica', 'metanálise citada no resumo não muda o desenho');
+const F = require(path.join(raiz, '.claude', 'skills', 'mural-claude-code', 'radar.js'));
+ok(F.metanaliseSemCalculo({ titulo: 'X: a systematic review', abstract: 'synthesized narratively' }, { tipoMural: 'Metanálise', tipo: 'Revisão sistemática' }) === true, 'a ferramenta recusa Metanálise sem cálculo');
+ok(F.metanaliseSemCalculo({ titulo: 'X', abstract: 'no meta-analysis was performed' }, { tipoMural: 'Metanálise', tipo: 'Revisão sistemática' }) === true, 'a ferramenta recusa quando o resumo diz que não houve metanálise');
+ok(F.metanaliseSemCalculo({ titulo: 'X', abstract: 'the pooled odds ratio was 0.8' }, { tipoMural: 'Metanálise', tipo: 'Metanálise' }) === false, 'a ferramenta aceita a estimativa combinada');
+
+// ── 2c. O que o aluno já vê não sai do Mural sem o "pode" (professor, 07/12/2026) ─────────
+// Em 02/01/2027 quatro artigos de outubro foram ocultados pelo critério, sem a aprovação dele, e voltaram ao ar 40 minutos depois.
+const oc = P.sqlOcultar([{ sid: 'pubmed:1', motivo: 'regra do professor (07/12): ciência básica' }], 'teste');
+ok(/continue when not coalesce\(r\.pode, false\) and exists/.test(oc) && oc.indexOf('1793404800000') > 0, 'item visível é pulado sem pode:true');
+ok(/"pode":false/.test(oc) && /"pode":true/.test(P.sqlOcultar([{ sid: 'pubmed:1', pode: true }], 'teste')), 'pode:true só quando quem chama declara');
+ok(/listar e esperar o "pode"/.test(oc), 'a conferência diz por que o item não saiu');
+ok(html.indexOf('MURAL_CARD_OBRIGATORIO_DESDE') > 0, 'o corte do card obrigatório continua no aplicativo');
+
 // ── 2b. Tipo retirado não entra na fila das discussões ──────────────────────
 // 🧨 Achado na rodada de 02/12/2026: 4 dos 18 candidatos a discussão eram randomização mendeliana.
 // Entravam pelo RAMO DO TEXTO do SQL, porque o padrão 'randomi[sz]' casa com "mendelian randomization" —
