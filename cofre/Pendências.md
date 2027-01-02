@@ -13,13 +13,13 @@ semaglutida pela bula brasileira (site bloqueado na rede da sessão).
 
 ## 📌 À ESPERA DO "PODE" (24/12/2026)
 
-- [ ] **Correções de janeiro: 15 itens, 87 trocas (página criada em 02/01, 07:24 UTC):** https://claude.ai/artifact/G5u773NDUyHjxZs5WMH33P. Saíram da comparação dos capítulos com a EAS 2026 e o WSOPRAS/ITEDS 2026: oftalmopatia de Graves
+- [ ] **Correções de janeiro: 16 itens, 114 trocas (página criada em 02/01, 07:24 UTC; item 16, da estatina, acrescentado às 09:10 UTC):** https://claude.ai/artifact/G5u773NDUyHjxZs5WMH33P. Saíram da comparação dos capítulos com a EAS 2026 e o WSOPRAS/ITEDS 2026: oftalmopatia de Graves
   (neuropatia óptica e úlcera de córnea com a mesma conduta, radioterapia sem contraindicação, gestante e criança fora do fluxograma), hipercolesterolemia familiar na criança, alça fechada e cetoacidose, MACS e fratura. Alvos: capítulos
   88, 93, 111, 114, 129 e 138; aulas 30, 59, 70, 94 e 104; base da IA. Redator, revisor (23 graves) e último leitor (mais 4 graves), todos os blocos com `VEREDITO: PUBLICAR`.
   - **Onde está o texto pronto:** `endodirect_carga_espera`, lote `lista-janeiro-2027` (24 linhas: `trocas`, cada alvo com `antes` e `novo`, e as ferramentas). Se a máquina trocar, basta ler o lote; não refazer.
   - **Ao aplicar:** a numeração da página (1 a 15) não é a das trocas (1 a 16); a tabela está na linha `pente-md` do lote. A troca T33 (fluxograma do capítulo 88) serve aos itens 2, 5 e 6: se um ficar de fora, ela é dividida. A base da IA sai na versão seguinte do aplicativo.
-- [ ] **Estatina na doença hepática ativa e na filtração baixa (achado do último leitor, 02/01; a fazer):** os fluxogramas da hipercolesterolemia familiar (capítulo 114 e item 55 da aba Diretrizes) levam à estatina de alta intensidade sem
-  perguntar por doença hepática ativa nem por filtração glomerular. A falta é anterior à lista de janeiro. Falta abrir a SBC 2025 e as bulas, escrever e passar pelas três leituras; o item 55 pode ir direto, o capítulo espera o "pode".
+  - **Item 16, estatina na gestação, na doença hepática, no rim e com imunossupressor** (capítulos 114, 115 e 221; SBC 2025 e bulas): texto pronto no lote `lista-janeiro-2027-item16` (10 linhas). O 114 desse lote traz também os itens 10 a 14:
+    aplicar **só** este, e não o do lote anterior. Se o item 11 ou o 12 ficar de fora, as trocas T112 e T121 precisam de ajuste. O mesmo texto entrou na aba Diretrizes (posição 55) às 09:09 UTC; cópia `main-antes-lista-jan27-estatina55-2027-01-02`.
 - [ ] **Seta do card do Mural no celular (imagem do antes e depois enviada em 01/01, 22:29 UTC):** em 8 dos 25 cards novos a seta do meio cobre parte do texto; nos 411 artigos visíveis, medidos depois da v698 e sem os
   repetidos, ela cobre texto em 134 (o botão "Abrir artigo", em nenhum). Correção pronta, só no CSS:
   `@media (hover:none)`, botão de 2 rem centrado na borda do card (`left`/`right` de −0,85 rem), com a área de toque ampliada por `::before`.

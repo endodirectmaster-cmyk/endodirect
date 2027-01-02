@@ -8,6 +8,11 @@ atualizado: 2027-01-02
 Log de decisões de produto e técnicas (mais recentes no topo).
 
 ## 2027-01
+- **💊 ESTATINA: QUATRO LEITURAS ATÉ O FLUXOGRAMA FICAR SEGURO (2027-01-02, 09:09 UTC, aba Diretrizes, posição 55).** O item da hipercolesterolemia familiar levava à estatina de alta potência sem perguntar por doença hepática, diálise,
+  imunossupressor nem planejamento da gravidez. Regras da SBC 2025 e das bulas: contraindicada na doença hepática ativa, descompensada ou Child-Pugh C; dose baixa na Child-Pugh A e B, sem ezetimiba na B; transaminases acima de 3 vezes o
+  limite, ou altas sem causa, investigar antes; na diálise sem doença cardiovascular, não iniciar; com ciclosporina, tacrolimo, sirolimo ou everolimo, rosuvastatina até 5 mg ou atorvastatina até 10 mg; 60 dias sem estatina antes da
+  concepção. **Lição:** o revisor achou 7 falhas graves, o último leitor mais 5 e o leitor extra mais 3, sempre percorrendo o fluxograma com pessoas de verdade e, no fim, com **duas condições ao mesmo tempo** (diálise e hepatite, forma
+  homozigótica e transaminases altas). Texto que o último leitor escreve também precisa de outro leitor.
 - **🔢 NÚMERO DE PARTICIPANTES ERRADO E PALAVRA PARA FORA DA CAIXA NO SLIDE 1 DO MURAL (2027-01-02, v703).** "84 480 pacientes", com o espaço de milhar da revista, aparecia como "84" na caixa grande (18 cards, 5 deles ainda no Mural), e
   "· 5 anos" aparecia como se fosse o N (6 cards). Agora o espaço de milhar é lido como ponto, e o tempo vai para "Seguimento". Em 1.006 cards medidos, palavra ou número encostava ou passava da borda em 102 (360 px) e em 70 (390 px); depois, em
   nenhum: hífen opcional nas sílabas, número grande que encolhe para caber. **Lição:** quem lê número de texto tem de aceitar o espaço de milhar das revistas; e, na foto do lote, conferir se o número da caixa é o do artigo, e não só se o texto aparece.
